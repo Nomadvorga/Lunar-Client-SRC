@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "tool": "RecordStructureAudit",
+  "policy": "supplemental-record-structure-v4",
+  "mode": "selftest",
+  "strict_match_proven": false,
+  "runtime": false,
+  "whole": false,
+  "runtime_proven": false,
+  "whole_original_jar_proven": false,
+  "target_classes_loaded_or_executed": false,
+  "supplemental_record_facts_only": true,
+  "bounds": {
+    "class_bytes": 8388608,
+    "selected_classes": 32,
+    "nesting_depth": 64,
+    "zip_entries": 200000,
+    "major_version_range": "45..65; Record only >=60"
+  },
+  "limitations": [
+    "Not the existing strict oracle; no runtime, verifier, whole-jar or source-equivalence proof",
+    "Preserves ordered components, annotation elements, labels and handles; never invents missing components or accessors",
+    "Unknown attributes retain complete raw bytes and block supplemental equivalence",
+    "Signature syntax is checked for components; type-variable resolution, erasure compatibility and annotation type-path semantics are not proven",
+    "Accessor proof accepts only exact three-instruction field getters without handlers; all other code remains explicit, not guessed",
+    "Constructor stores are adjacency observations, not dataflow proof",
+    "Code offsets, opcode widths, max stack/locals, exception handlers and bootstrap order remain conservative comparison facts",
+    "Source/debug/StackMapTable excluded from supplemental comparison; use unchanged strict oracle for those and all other strict facts",
+    "Parser checks selected structural constraints; it is not a complete JVMS verifier"
+  ],
+  "tests": [
+    {
+      "test": "normal record exact identities and ObjectMethods",
+      "passed": true
+    },
+    {
+      "test": "zero component is present empty Record, not absent",
+      "passed": true
+    },
+    {
+      "test": "nested generic Signature and visible/invisible component/type annotations",
+      "passed": true
+    },
+    {
+      "test": "all strict prefixes fail closed",
+      "passed": true
+    },
+    {
+      "test": "trailing data fails closed",
+      "passed": true
+    },
+    {
+      "test": "bad magic fails closed",
+      "passed": true
+    },
+    {
+      "test": "oversized declared attribute fails closed",
+      "passed": true
+    },
+    {
+      "test": "illegal component Code attribute fails closed",
+      "passed": true
+    },
+    {
+      "test": "unknown component attribute retained and blocks equality",
+      "passed": true
+    },
+    {
+      "test": "malformed component Signature rejected",
+      "passed": true
+    },
+    {
+      "test": "illegal component type annotation target rejected",
+      "passed": true
+    },
+    {
+      "test": "malformed component annotation constant index rejected",
+      "passed": true
+    },
+    {
+      "test": "duplicate component Signature attribute rejected",
+      "passed": true
+    },
+    {
+      "test": "missing Record is not zero-component; constructor/getters still observed",
+      "passed": true
+    },
+    {
+      "test": "component identity rename does not rename field or accessor",
+      "passed": true
+    },
+    {
+      "test": "unused CP extension canonical equality",
+      "passed": true
+    },
+    {
+      "test": "instruction truncation and illegal wide rejected",
+      "passed": true
+    },
+    {
+      "test": "unsafe input entry rejected",
+      "passed": true
+    }
+  ],
+  "passed": 18,
+  "failed": 0,
+  "fixture_sha256": {
+    "Normal.class": "7b0b2f9da1d0a6a6b33d95f1f8bdbb44f6936f5636cbed67dabd98d05a80a5f0",
+    "Zero.class": "65a2b45b0fc3d352c7c7afa71421f515eead79c82526c8f89f937d80c81cffa8",
+    "Fixtures$Generic.class": "a25d283f1d6a8282dc3f82a15e22d13872dc30becf74523077aed5df042ce8cd"
+  }
+}
