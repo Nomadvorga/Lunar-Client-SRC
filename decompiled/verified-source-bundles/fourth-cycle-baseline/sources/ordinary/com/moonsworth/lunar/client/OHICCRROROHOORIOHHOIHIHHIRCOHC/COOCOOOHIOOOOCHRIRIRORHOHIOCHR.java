@@ -1,0 +1,22 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC;
+
+public enum COOCOOOHIOOOOCHRIRIRORHOHIOCHR {
+    CONSTRUCTOR,
+    INITIALIZED,
+    OPTIONS_INITIALIZED,
+    CHILDREN_INITIALIZED,
+    LOADING_CONFIG,
+    LOADED_CONFIG,
+    COMPLETE;
+
+
+    private COOCOOOHIOOOOCHRIRIRORHOHIOCHR() {
+    }
+
+    static {
+    }
+}
+

@@ -1,0 +1,44 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CRHICOOOCRHRIIHHOHHCRHICHIHROC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CRHICOOOCRHRIIHHOHHCRHICHIHROC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+
+public class CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+extends OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+    static final private long OHCCHIROIORROIHRHHHCHHIOIRCHHI = 100L;
+    public long RCOOOROOOIRCRIIHOOIIICOCCCIRII = 0L;
+
+    public CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC() {
+        super(240, "GPU");
+        this.OIHOHROHCHOIORRICOCRCHRIIHRIHI = 100;
+        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(12, "1.19");
+    }
+
+    @Override
+    protected int[] ROCIORCCCCHRRRORROICROOIHRRHCH() {
+        {
+            int n = this.IROIIROCIRCRHROROORHCCOIOIORIO();
+            if (n >= 120) {
+                return new int[]{100};
+            }
+        }
+        return new int[]{25, 50};
+    }
+
+    @Override
+    public String HCCHCOOHHRCRCCOROCHHCHRIIRCIRR(int n) {
+        return n + "%";
+    }
+
+    public void CRHIOOHRROIRHIOCIOCIOCIOHHOOCO() {
+        long l = System.currentTimeMillis();
+        if (l - this.RCOOOROOOIRCRIIHOOIIICOCCCIRII < 100L) {
+            return;
+        }
+        this.RCOOOROOOIRCRIIHOOIIICOCCCIRII = l;
+        this.RCOICIHIROCHHIHOICCIIOOIRHOHII((int)OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getGpuUtilization());
+    }
+}
