@@ -1,0 +1,591 @@
+{
+  "schema": "adapted-ledger-v5-fixture-summary",
+  "status": "PASS",
+  "tests": 36,
+  "passed": 36,
+  "failed": 0,
+  "validator_sha256": "bd320efaeea6473589af9f7b9f17937630943c52cc41379e80f2c570ebf48ac5",
+  "test_script_sha256": "5c6ec69deeccd82e113ddffed563fea9511a339fe7d7feab7e684f5d9bbdfb7c",
+  "source_compilations": 0,
+  "oracle_invocations": 0,
+  "target_executions": 0,
+  "synthetic_only": true,
+  "results": [
+    {
+      "name": "positive-complete-scopes-and-dedup",
+      "expected": "PASS",
+      "actual": "PASS",
+      "passed": true,
+      "message": "Ledger validated: historical=3; new adapted=0; final failures=2; fabric-mod/build/adapted-ledger-v5-fixtures-03/01-positive-complete-scopes-and-dedup/ledger.json",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/01-positive-complete-scopes-and-dedup/selection.json",
+        "sha256": "e2baea8b43eb0380b83f6ef9a32997824427e6dbebcfc9a991e45ddd5b5757dd"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/01-positive-complete-scopes-and-dedup/trust.json",
+        "sha256": "20d1688fcc78ef0c41d5eba64cfdf0a669a4c3614568ee5a7c63be1b43ffb9db"
+      },
+      "output_exists": true
+    },
+    {
+      "name": "positive-observation-only-no-promotion",
+      "expected": "PASS",
+      "actual": "PASS",
+      "passed": true,
+      "message": "Ledger validated: historical=3; new adapted=0; final failures=2; fabric-mod/build/adapted-ledger-v5-fixtures-03/02-positive-observation-only-no-promotion/ledger.json",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/02-positive-observation-only-no-promotion/selection.json",
+        "sha256": "8f44eb70a8090a171323328e881e2b6b93364a93d22e63d4a694a1b9b70c2195"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/02-positive-observation-only-no-promotion/trust.json",
+        "sha256": "ed550711facadb6a5c85a1d6e3f58a110715d4426d86d6d0088617e6a18391df"
+      },
+      "output_exists": true
+    },
+    {
+      "name": "counter-forgery",
+      "expected": "STRICT_COUNTER_MISMATCH",
+      "actual": "STRICT_COUNTER_MISMATCH",
+      "passed": true,
+      "message": "AdaptedLedgerV5: STRICT_COUNTER_MISMATCH",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/03-counter-forgery/selection.json",
+        "sha256": "915e3733b4de1adb0221f7d674241e62e33bc10dba59c68dedbc8b6100b7f6f4"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/03-counter-forgery/trust.json",
+        "sha256": "bbd18ba006e9cc9f02d12218c60ee54e50ed5f0800161fa3900ed7d49fd98ef5"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "fractional-counter-forgery",
+      "expected": "STRICT_INTEGER_COUNTER_REQUIRED",
+      "actual": "STRICT_INTEGER_COUNTER_REQUIRED",
+      "passed": true,
+      "message": "AdaptedLedgerV5: STRICT_INTEGER_COUNTER_REQUIRED",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/04-fractional-counter-forgery/selection.json",
+        "sha256": "4b00c0bdc2ea0b658a27e988ca1e63e379d149ce5e7995fcd54a83e0a08e8456"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/04-fractional-counter-forgery/trust.json",
+        "sha256": "4259f595dad8f5ef30eb7c8eb72794b9df37b77f876fe19c5227e857dcc74594"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "incomplete-strict-report",
+      "expected": "INCOMPLETE_STRICT_REPORT",
+      "actual": "INCOMPLETE_STRICT_REPORT",
+      "passed": true,
+      "message": "AdaptedLedgerV5: INCOMPLETE_STRICT_REPORT",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/05-incomplete-strict-report/selection.json",
+        "sha256": "9b9f9bb9a95d93b87d0de26512dd6f5dec18c1d364755a67efd3ce8e996ad5fc"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/05-incomplete-strict-report/trust.json",
+        "sha256": "f977bc9e6f3cab93b43e312f60070814786204f6abfe11b4fc297974e7213621"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "unknown-oracle-policy",
+      "expected": "STRICT_REPORT_IDENTITY",
+      "actual": "STRICT_REPORT_IDENTITY",
+      "passed": true,
+      "message": "AdaptedLedgerV5: STRICT_REPORT_IDENTITY",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/06-unknown-oracle-policy/selection.json",
+        "sha256": "be6752ac31d342f99c767a3e6d2295625f6d2591c918ddb8f20a1c77e65601c3"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/06-unknown-oracle-policy/trust.json",
+        "sha256": "70c376c480cad2cd36419249ebc15a41aff5845ad1216979d459ad4de93ebbe3"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "false-scope-success",
+      "expected": "FALSE_SCOPE_SUCCESS",
+      "actual": "FALSE_SCOPE_SUCCESS",
+      "passed": true,
+      "message": "AdaptedLedgerV5: FALSE_SCOPE_SUCCESS",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/07-false-scope-success/selection.json",
+        "sha256": "12d04002e980ce34bb62d5500c1ba59db13d37b8871e59f5f864ae94130d4ddf"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/07-false-scope-success/trust.json",
+        "sha256": "f84eafc3b0a553568123c2018bfac9de06c5cde6ea66c4d84420a1c8bfcb4a12"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "match-containing-difference",
+      "expected": "MATCH_WITH_FAILURE_FACTS",
+      "actual": "MATCH_WITH_FAILURE_FACTS",
+      "passed": true,
+      "message": "AdaptedLedgerV5: MATCH_WITH_FAILURE_FACTS",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/08-match-containing-difference/selection.json",
+        "sha256": "eb557ddea8f933a621980c5fae52b800ae4c171dc84f53f173b243c713a8bb77"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/08-match-containing-difference/trust.json",
+        "sha256": "b8ceb07fbff15a52704f8b910df75820dce8c990c9ea82b59ed0f8b655c4e9c6"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "mutated-original-class-hash",
+      "expected": "ORIGINAL_CLASS_HASH_MISMATCH",
+      "actual": "ORIGINAL_CLASS_HASH_MISMATCH",
+      "passed": true,
+      "message": "AdaptedLedgerV5: ORIGINAL_CLASS_HASH_MISMATCH",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/09-mutated-original-class-hash/selection.json",
+        "sha256": "981e570537e81d132a2d2eb6d76040448c864f538fe813f9af5975da72523d6a"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/09-mutated-original-class-hash/trust.json",
+        "sha256": "eb081fcce92c2b97c14c0d8e2ceef0eb6cae7e7731e6e16b9948f1452fc3778b"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "mutated-candidate-class-hash",
+      "expected": "STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "actual": "STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "passed": true,
+      "message": "AdaptedLedgerV5: STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/10-mutated-candidate-class-hash/selection.json",
+        "sha256": "011c1a5844906bf48b92739f325a2ab24f20d2c0830d6156b9086af58efc70e0"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/10-mutated-candidate-class-hash/trust.json",
+        "sha256": "b81c0dd5956818ae870ae05d4e3b5b082722251befe82a92ad278ebd1441c2e4"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "rehashed-report-outside-authority",
+      "expected": "EVIDENCE_NOT_AUTHENTICATED_BY_CATALOG",
+      "actual": "EVIDENCE_NOT_AUTHENTICATED_BY_CATALOG",
+      "passed": true,
+      "message": "AdaptedLedgerV5: EVIDENCE_NOT_AUTHENTICATED_BY_CATALOG",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/11-rehashed-report-outside-authority/selection.json",
+        "sha256": "45b680afe2b7d2c8b4cce0b658cd3d67493e08a5ee76f68735dcece8cf0aab20"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/11-rehashed-report-outside-authority/trust.json",
+        "sha256": "21d256650f9bfc0728d5ff31eb72797b18e804c610591837c8a07050366406b5"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "missing-source-owner",
+      "expected": "INCOMPLETE_COMPILER_SOURCE_SCOPE",
+      "actual": "INCOMPLETE_COMPILER_SOURCE_SCOPE",
+      "passed": true,
+      "message": "AdaptedLedgerV5: INCOMPLETE_COMPILER_SOURCE_SCOPE",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/12-missing-source-owner/selection.json",
+        "sha256": "0447ebf64f9f52dbc86bf1450db38fa2bbdb435f5c58096da1d7f49a3f089838"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/12-missing-source-owner/trust.json",
+        "sha256": "58181caf362bd16c6a4afb8a7fc90664722338ae5ec8cc78c60869540e8460b1"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "wrong-declared-owner",
+      "expected": "SOURCE_OWNER_NOT_DECLARED",
+      "actual": "SOURCE_OWNER_NOT_DECLARED",
+      "passed": true,
+      "message": "AdaptedLedgerV5: SOURCE_OWNER_NOT_DECLARED",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/13-wrong-declared-owner/selection.json",
+        "sha256": "7e0c065396f4ffda876ebdf682f9ff72388792f7d68f0fdca1d31eeed83a59b6"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/13-wrong-declared-owner/trust.json",
+        "sha256": "3040d9748f2b8487453ac838d94bb593f64211ef6122753569b928371fc34aba"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "source-not-compiler-input",
+      "expected": "SOURCE_NOT_RECORDED_COMPILER_INPUT",
+      "actual": "SOURCE_NOT_RECORDED_COMPILER_INPUT",
+      "passed": true,
+      "message": "AdaptedLedgerV5: SOURCE_NOT_RECORDED_COMPILER_INPUT",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/14-source-not-compiler-input/selection.json",
+        "sha256": "75c4e865ae9fb077e65812e2cb589f546609134e48b7d35c2ca416233a86231a"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/14-source-not-compiler-input/trust.json",
+        "sha256": "fdddd535c9982def1adbfdaeff6b825361f800a95dc81f3ada644db110a1cec4"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "missing-final-owner-binding",
+      "expected": "INCOMPLETE_FINAL_BINDINGS",
+      "actual": "INCOMPLETE_FINAL_BINDINGS",
+      "passed": true,
+      "message": "AdaptedLedgerV5: INCOMPLETE_FINAL_BINDINGS",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/15-missing-final-owner-binding/selection.json",
+        "sha256": "b3dfedba8afcf34ca0c8723a544291ce7b24bcf079b81afdc75a087cc21877e3"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/15-missing-final-owner-binding/trust.json",
+        "sha256": "e4452ed9efb4a1c3f4c4d9475ea6cbeb4547b8642ced16ed8d1cda07d1bf7bd9"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "missing-chain-link",
+      "expected": "MISSING_TRANSFORMATION_CHAIN_LINK",
+      "actual": "MISSING_TRANSFORMATION_CHAIN_LINK",
+      "passed": true,
+      "message": "AdaptedLedgerV5: MISSING_TRANSFORMATION_CHAIN_LINK",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/16-missing-chain-link/selection.json",
+        "sha256": "25c50399ba430ee78b08716be763b52f0307df69adfbd9878046545797cf202b"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/16-missing-chain-link/trust.json",
+        "sha256": "255aed5004419c06809d7cab813e2aef9d4d6b4b04ce7c6c812b34498c1f9f0e"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "missing-stage-specification",
+      "expected": "MISSING_OR_UNJUSTIFIED_STAGE_SPEC",
+      "actual": "MISSING_OR_UNJUSTIFIED_STAGE_SPEC",
+      "passed": true,
+      "message": "AdaptedLedgerV5: MISSING_OR_UNJUSTIFIED_STAGE_SPEC",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/17-missing-stage-specification/selection.json",
+        "sha256": "0b10305e83a2249bbc06b42d1e8dbb2e22c1086cc2f9b35ef9a85dec8bf71350"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/17-missing-stage-specification/trust.json",
+        "sha256": "d57b1ed22b0f65edcec304b4204338faa03c73aa8fc01731f4822273a6527e0a"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "missing-transform-tool",
+      "expected": "UNDOCUMENTED_TRANSFORMATION",
+      "actual": "UNDOCUMENTED_TRANSFORMATION",
+      "passed": true,
+      "message": "AdaptedLedgerV5: UNDOCUMENTED_TRANSFORMATION",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/18-missing-transform-tool/selection.json",
+        "sha256": "bbb535d44869f77b083dbf031421fdff3f1c7fb02662c1d1642e024dbdb5da12"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/18-missing-transform-tool/trust.json",
+        "sha256": "db9acb203b9a9b8e837cabb433196250cb8e311c0e4fcddc0c6627c44b1286ed"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "missing-class-link",
+      "expected": "INCOMPLETE_TRANSFORMATION_SCOPE",
+      "actual": "INCOMPLETE_TRANSFORMATION_SCOPE",
+      "passed": true,
+      "message": "AdaptedLedgerV5: INCOMPLETE_TRANSFORMATION_SCOPE",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/19-missing-class-link/selection.json",
+        "sha256": "77548625a605bde36732561584663288b12238975a051535255178e52c494a30"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/19-missing-class-link/trust.json",
+        "sha256": "1335fe1496c9073518573dfa7202934129ad9907d6b30858bdfdae8a1b71a94a"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "mutated-chain-projection",
+      "expected": "PROJECTION_MISMATCH",
+      "actual": "PROJECTION_MISMATCH",
+      "passed": true,
+      "message": "AdaptedLedgerV5: PROJECTION_MISMATCH",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/20-mutated-chain-projection/selection.json",
+        "sha256": "1a5d505bb15c5017cac67fc195f63b86241263bd1af6d1c114e49a87646f8073"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/20-mutated-chain-projection/trust.json",
+        "sha256": "158f7a915eb50871e65823453ec8e6e31df203d6a92f321bdcbdbf9b1fe61594"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "duplicate-scope-id",
+      "expected": "DUPLICATE_OR_INVALID_SCOPE",
+      "actual": "DUPLICATE_OR_INVALID_SCOPE",
+      "passed": true,
+      "message": "AdaptedLedgerV5: DUPLICATE_OR_INVALID_SCOPE",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/21-duplicate-scope-id/selection.json",
+        "sha256": "368681065ac4ede9621b74d45c6083f5d1aa71c608e98abe3506ee79f36fda02"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/21-duplicate-scope-id/trust.json",
+        "sha256": "0337b1c2986267b8eb236ccd393d9c053641d0e4ed3718a9658c9ab70df1dc16"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "duplicate-final-entry",
+      "expected": "STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "actual": "STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "passed": true,
+      "message": "AdaptedLedgerV5: STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/22-duplicate-final-entry/selection.json",
+        "sha256": "382050abd301235d4c1824d23927683e85ea3e8a640da204b8717f87aa7da556"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/22-duplicate-final-entry/trust.json",
+        "sha256": "4a5e42e258c30c1d4bbc6dfe65bf159de30d27dd4963761a0f399207e248a7e4"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "duplicate-ordinary-entry",
+      "expected": "DUPLICATE_ORDINARY_ENTRY",
+      "actual": "DUPLICATE_ORDINARY_ENTRY",
+      "passed": true,
+      "message": "AdaptedLedgerV5: DUPLICATE_ORDINARY_ENTRY",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/23-duplicate-ordinary-entry/selection.json",
+        "sha256": "40e8aaa3f54c1c10088ea126fcea2efbbbb94af5e1bef147da8a6d21d09e1a57"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/23-duplicate-ordinary-entry/trust.json",
+        "sha256": "1f60a35a426fd8758a1728bae6b3e2634b49f79f2a147bb161ee665e9aebb336"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "candidate-status-conflict",
+      "expected": "IDENTICAL_CANDIDATE_STATUS_CONFLICT",
+      "actual": "IDENTICAL_CANDIDATE_STATUS_CONFLICT",
+      "passed": true,
+      "message": "AdaptedLedgerV5: IDENTICAL_CANDIDATE_STATUS_CONFLICT",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/24-candidate-status-conflict/selection.json",
+        "sha256": "a5e431f093161405879344748aa78cf3d5e99cfc173ea09824e48dac16cd2860"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/24-candidate-status-conflict/trust.json",
+        "sha256": "282f254c122b76523a3e2fc1b9293edb19e4c03fa382fbd1e2cbe4c718c724ab"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "unjustified-historical-receipt",
+      "expected": "UNJUSTIFIED_HISTORICAL_CARRY",
+      "actual": "UNJUSTIFIED_HISTORICAL_CARRY",
+      "passed": true,
+      "message": "AdaptedLedgerV5: UNJUSTIFIED_HISTORICAL_CARRY",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/25-unjustified-historical-receipt/selection.json",
+        "sha256": "598ee776cd71eed9bb36387c5dad7a58e2c0f48b1a7f9d63cced72fefb959ee3"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/25-unjustified-historical-receipt/trust.json",
+        "sha256": "870665f7c6ae1f215b4d4f81781bab0607cd2233b9b0ed8a92a27ea062be9060"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "historical-blob-upgraded-by-new-report",
+      "expected": "HISTORICAL_REPORT_NOT_ATTESTED",
+      "actual": "HISTORICAL_REPORT_NOT_ATTESTED",
+      "passed": true,
+      "message": "AdaptedLedgerV5: HISTORICAL_REPORT_NOT_ATTESTED",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/26-historical-blob-upgraded-by-new-report/selection.json",
+        "sha256": "a07e72b5d888202c01b03ff2da354e4625419ae36513bc2c6c12fd43cb220c0c"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/26-historical-blob-upgraded-by-new-report/trust.json",
+        "sha256": "58139f89e3ca0283d9762d497492fb77e6f6da4380510f3a3e35dbdea03acfb2"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "compiler-exit-forgery",
+      "expected": "COMPILE_EXIT_MISMATCH",
+      "actual": "COMPILE_EXIT_MISMATCH",
+      "passed": true,
+      "message": "AdaptedLedgerV5: COMPILE_EXIT_MISMATCH",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/27-compiler-exit-forgery/selection.json",
+        "sha256": "42ad0c7f6fe2b1ec6bf1f5463fafd13939cab92c4927799c02fe31a06b946602"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/27-compiler-exit-forgery/trust.json",
+        "sha256": "db3e791444986a30237a636346b9dd4af8ef9e205ed23da91cb6c88ee53ee255"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "incomplete-emitted-inventory",
+      "expected": "INVENTORY_COUNT_MISMATCH",
+      "actual": "INVENTORY_COUNT_MISMATCH",
+      "passed": true,
+      "message": "AdaptedLedgerV5: INVENTORY_COUNT_MISMATCH",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/28-incomplete-emitted-inventory/selection.json",
+        "sha256": "5e7c4ba8ac0cbbb72dc30194428b50a7d07cb051fabf67acf4a4708497a987df"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/28-incomplete-emitted-inventory/trust.json",
+        "sha256": "66ea1839f5eeb33d83426b29a117f1aaa4415fd0cd1313ef8d58b20b4d888a97"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "duplicate-emitted-inventory",
+      "expected": "DUPLICATE_OR_INVALID_INVENTORY",
+      "actual": "DUPLICATE_OR_INVALID_INVENTORY",
+      "passed": true,
+      "message": "AdaptedLedgerV5: DUPLICATE_OR_INVALID_INVENTORY",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/29-duplicate-emitted-inventory/selection.json",
+        "sha256": "6f650058272fd17a8156f2484c475daece17648c081e28e318c3f8157e6cb916"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/29-duplicate-emitted-inventory/trust.json",
+        "sha256": "cf476e699c64dc940544807556c7589fa62d1604e127cedd0b1cdc542fb1d7f2"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "unresolved-observation-retained",
+      "expected": "PASS",
+      "actual": "PASS",
+      "passed": true,
+      "message": "Ledger validated: historical=0; new adapted=0; final failures=2; fabric-mod/build/adapted-ledger-v5-fixtures-03/30-unresolved-observation-retained/ledger.json",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/30-unresolved-observation-retained/selection.json",
+        "sha256": "cbe3aa8e6db389a1a108d31e51e2fb6c8178d6845f2be7b6f59c7ada873a74cf"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/30-unresolved-observation-retained/trust.json",
+        "sha256": "8d60b908184e051f833644abfd3b64ea17d92e92cd8420f731fef597dc8227a2"
+      },
+      "output_exists": true
+    },
+    {
+      "name": "positive-saved-baseline-cannot-become-new",
+      "expected": "PASS",
+      "actual": "PASS",
+      "passed": true,
+      "message": "Ledger validated: historical=0; new adapted=0; final failures=2; fabric-mod/build/adapted-ledger-v5-fixtures-03/31-positive-saved-baseline-cannot-become-new/ledger.json",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/31-positive-saved-baseline-cannot-become-new/selection.json",
+        "sha256": "4ccc98616d00bd9b4a5a16dc90b2dde3a1001467d36e0f43c951d685fde8a7d2"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/31-positive-saved-baseline-cannot-become-new/trust.json",
+        "sha256": "85e5d599a32d79b4fd2f396e8337e7f56fb1a7218589677102081b72c94c17ba"
+      },
+      "output_exists": true
+    },
+    {
+      "name": "case-forged-status",
+      "expected": "STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "actual": "STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "passed": true,
+      "message": "AdaptedLedgerV5: STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/32-case-forged-status/selection.json",
+        "sha256": "6f080b616e7b14edfd620e94881338bb57d79d25024a47599b985f17a683823a"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/32-case-forged-status/trust.json",
+        "sha256": "8b0a35d6f9135fa537c8d5a19fd2590a6dbf5ddc0efa544ce7f653a44963527d"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "hash-mutated-report-without-repin",
+      "expected": "HASH_DRIFT",
+      "actual": "HASH_DRIFT",
+      "passed": true,
+      "message": "AdaptedLedgerV5: HASH_DRIFT",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/33-hash-mutated-report-without-repin/selection.json",
+        "sha256": "a459256212a7d2dcde11c7ff16fd5ad29eb05c0727c336496ed80d4ee3c4d859"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/33-hash-mutated-report-without-repin/trust.json",
+        "sha256": "b1da1c2e935b3e3b5ec4c1817ce691fb1a50649763438476de6c2ec031a446a0"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "duplicate-json-keys",
+      "expected": "DUPLICATE_JSON_KEY",
+      "actual": "DUPLICATE_JSON_KEY",
+      "passed": true,
+      "message": "AdaptedLedgerV5: DUPLICATE_JSON_KEY",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/34-duplicate-json-keys/selection.json",
+        "sha256": "ea9355052389d728a30de20905886f2d7b60fcfe36a80d9fa899460be3d5011d"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/34-duplicate-json-keys/trust.json",
+        "sha256": "808ea1ca9b4a3274eab8ecc9a1e18e7ac4d3d066e77e4afc70bd9bf646a70f53"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "absent-source-file",
+      "expected": "MISSING_PIN",
+      "actual": "MISSING_PIN",
+      "passed": true,
+      "message": "AdaptedLedgerV5: MISSING_PIN",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/35-absent-source-file/selection.json",
+        "sha256": "5ba499660dd643305f4b017016b923ad8b2e64c28e43d9c1149a75934adc1c6e"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/35-absent-source-file/trust.json",
+        "sha256": "f3b28ded06757006287ae631ffe736dafda80c5524f1a17e1fa97cd5cdef01d6"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "path-traversal-source",
+      "expected": "UNSAFE_PATH_SEGMENT",
+      "actual": "UNSAFE_PATH_SEGMENT",
+      "passed": true,
+      "message": "AdaptedLedgerV5: UNSAFE_PATH_SEGMENT",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/36-path-traversal-source/selection.json",
+        "sha256": "ffe06a2f064d07c650a3c1a487b80accf60ac46f5fd6a3cd8c4740de32a8b31a"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-03/36-path-traversal-source/trust.json",
+        "sha256": "1f1409bfbbcd3cd6a77c194c76229bbbd6b70a893f262a0a7cfb675ddabbd7f8"
+      },
+      "output_exists": false
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "schema": "adapted-ledger-v5-fixture-progress",
+  "tests": [
+    {
+      "name": "positive-complete-scopes-and-dedup",
+      "expected": "PASS",
+      "actual": "PASS",
+      "passed": true,
+      "message": "Ledger validated: historical=3; new adapted=0; final failures=2; fabric-mod/build/adapted-ledger-v5-fixtures-01/01-positive-complete-scopes-and-dedup/ledger.json",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/01-positive-complete-scopes-and-dedup/selection.json",
+        "sha256": "380ef0ddeeee332dd0e747c74ee2759f3bf9500db523538c4b0c4f650cfa1cc2"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/01-positive-complete-scopes-and-dedup/trust.json",
+        "sha256": "bc262c9407f768b7a464227f1b0851b33fe1e799fd947783931c824fa3d2260b"
+      },
+      "output_exists": true
+    },
+    {
+      "name": "positive-observation-only-no-promotion",
+      "expected": "PASS",
+      "actual": "PASS",
+      "passed": true,
+      "message": "Ledger validated: historical=3; new adapted=0; final failures=2; fabric-mod/build/adapted-ledger-v5-fixtures-01/02-positive-observation-only-no-promotion/ledger.json",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/02-positive-observation-only-no-promotion/selection.json",
+        "sha256": "ababfc592fcd86b5e8aaa6521cc19ad3a1c7b83471cf7618689e3660a0671a99"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/02-positive-observation-only-no-promotion/trust.json",
+        "sha256": "067273ffebb67a20736e84feba44055a7882966cae566500525451ee4944cfb4"
+      },
+      "output_exists": true
+    },
+    {
+      "name": "counter-forgery",
+      "expected": "STRICT_COUNTER_MISMATCH",
+      "actual": "STRICT_COUNTER_MISMATCH",
+      "passed": true,
+      "message": "AdaptedLedgerV5: STRICT_COUNTER_MISMATCH",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/03-counter-forgery/selection.json",
+        "sha256": "b1ea66201648322be5f9a6105a1a99c4e56061cbab455c140bed8cd973cfdf4d"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/03-counter-forgery/trust.json",
+        "sha256": "48190f8839620aa3fdf9eee335eaabb633d7d18917012db1321db993c7ddb2c4"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "fractional-counter-forgery",
+      "expected": "STRICT_INTEGER_COUNTER_REQUIRED",
+      "actual": "STRICT_INTEGER_COUNTER_REQUIRED",
+      "passed": true,
+      "message": "AdaptedLedgerV5: STRICT_INTEGER_COUNTER_REQUIRED",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/04-fractional-counter-forgery/selection.json",
+        "sha256": "33d03f8870ace7907e92be5cd52e5100758a262748358e14f6fc436869656fc3"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/04-fractional-counter-forgery/trust.json",
+        "sha256": "d81d8f32c0da92d4a7eba80b6112dbf94e09957cd4e5d51bf297eeaca89aff43"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "incomplete-strict-report",
+      "expected": "INCOMPLETE_STRICT_REPORT",
+      "actual": "INCOMPLETE_STRICT_REPORT",
+      "passed": true,
+      "message": "AdaptedLedgerV5: INCOMPLETE_STRICT_REPORT",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/05-incomplete-strict-report/selection.json",
+        "sha256": "130c5703002a2f594a7e182b79e1a05fd0e0fa5abb95607d5b7682584868e59f"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/05-incomplete-strict-report/trust.json",
+        "sha256": "ce49869a3d09d08e8d0e1adc99c487bc1cb23890859a113858135a9feec72b5c"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "unknown-oracle-policy",
+      "expected": "STRICT_REPORT_IDENTITY",
+      "actual": "STRICT_REPORT_IDENTITY",
+      "passed": true,
+      "message": "AdaptedLedgerV5: STRICT_REPORT_IDENTITY",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/06-unknown-oracle-policy/selection.json",
+        "sha256": "c61657105b29b2626d78f25dba5b0439a10d7bf7f6f057602e29c0266d87ffbf"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/06-unknown-oracle-policy/trust.json",
+        "sha256": "52bd0f576dd1ea22e70ca766025cf0a216ad5dcbf2529b792300822eaf927cf4"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "false-scope-success",
+      "expected": "FALSE_SCOPE_SUCCESS",
+      "actual": "FALSE_SCOPE_SUCCESS",
+      "passed": true,
+      "message": "AdaptedLedgerV5: FALSE_SCOPE_SUCCESS",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/07-false-scope-success/selection.json",
+        "sha256": "b66dbd0c9e312fec3e3eddcd33e239be7bc3ed25f38665d3eff6c7e2ee967da3"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/07-false-scope-success/trust.json",
+        "sha256": "309bc75e66043934db53fd2497100b9dbc879f21bf1f74d131dac548c77c453c"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "match-containing-difference",
+      "expected": "MATCH_WITH_FAILURE_FACTS",
+      "actual": "MATCH_WITH_FAILURE_FACTS",
+      "passed": true,
+      "message": "AdaptedLedgerV5: MATCH_WITH_FAILURE_FACTS",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/08-match-containing-difference/selection.json",
+        "sha256": "81d04adf758ac9f53a55166c74c59dde1879e85a8fa55611e4b8e51e5ef7a654"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/08-match-containing-difference/trust.json",
+        "sha256": "8a1e6c8d8b2491d5dbfe51c0021fe188ece07c9d752ce726445872adf51e19c1"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "mutated-original-class-hash",
+      "expected": "ORIGINAL_CLASS_HASH_MISMATCH",
+      "actual": "ORIGINAL_CLASS_HASH_MISMATCH",
+      "passed": true,
+      "message": "AdaptedLedgerV5: ORIGINAL_CLASS_HASH_MISMATCH",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/09-mutated-original-class-hash/selection.json",
+        "sha256": "bec1bd8295e9370c7aa25b3ebdb832d30a395db1fc5677f6f0a5ce8db463de03"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/09-mutated-original-class-hash/trust.json",
+        "sha256": "3bd7c5fe36cbbdfd029ca628fe915b5c7df949084f3001dc81dce28f8d4613a4"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "mutated-candidate-class-hash",
+      "expected": "STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "actual": "STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "passed": true,
+      "message": "AdaptedLedgerV5: STRICT_ENTRY_OR_CANDIDATE_CONFLICT",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/10-mutated-candidate-class-hash/selection.json",
+        "sha256": "eb82ea749d7a8a8c6f6f7a5db4495b9c295280c0c8aca8986b256e371a1c1ed2"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/10-mutated-candidate-class-hash/trust.json",
+        "sha256": "dda68a093bcfc5c9ada00a33a670306a814de6b71e0e1686d2ba16f1c2b6b6e5"
+      },
+      "output_exists": false
+    },
+    {
+      "name": "rehashed-report-outside-authority",
+      "expected": "EVIDENCE_NOT_AUTHENTICATED_BY_CATALOG",
+      "actual": "UNEXPECTED_FAILURE",
+      "passed": false,
+      "message": "AdaptedLedgerV5: HISTORICAL_REPORT_NOT_ATTESTED",
+      "selection": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/11-rehashed-report-outside-authority/selection.json",
+        "sha256": "6f1fa451d32c83fb6a6e521695ec92439418772111b1e923e5b76fa4505778aa"
+      },
+      "catalog": {
+        "path": "fabric-mod/build/adapted-ledger-v5-fixtures-01/11-rehashed-report-outside-authority/trust.json",
+        "sha256": "ec8f2dc4b018d2fa984b88dd101ca394045b922a313bce0160e3e955c08aa6f7"
+      },
+      "output_exists": false
+    }
+  ]
+}
