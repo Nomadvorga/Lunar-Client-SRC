@@ -1,0 +1,64 @@
+{
+  "helperSources": [
+    {
+      "name": "audit.cjs",
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/helpers/audit.cjs",
+      "sha256": "45b392c610867468c17da46364f638f9e40f157a319fa02d02916bc73702ed12",
+      "timing": "Snapshot after invocation; current identical source except audit preparation-specific change separately preserved below."
+    },
+    {
+      "name": "carry.cjs",
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/helpers/carry.cjs",
+      "sha256": "75d7f65a11047e6fe810d51eadcf5624afd4f512cdb5bbc4f0afbd2479dd8bfc",
+      "timing": "Snapshot after invocation; current identical source except audit preparation-specific change separately preserved below."
+    },
+    {
+      "name": "stage.cjs",
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/helpers/stage.cjs",
+      "sha256": "287eb161e6c4ba026c06b1396ddf67d5e84c42d4149d660525ece7974a22cd19",
+      "timing": "Snapshot after invocation; current identical source except audit preparation-specific change separately preserved below."
+    },
+    {
+      "name": "verify.cjs",
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/helpers/verify.cjs",
+      "sha256": "eb867be6c300d1a0ee325b7f56355c33018b8bb2c0e58b21e610cb8a0d96b126",
+      "timing": "Snapshot after invocation; current identical source except audit preparation-specific change separately preserved below."
+    }
+  ],
+  "preparation": {
+    "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/helpers/audit-prepare-executed.cjs",
+    "sha256": "cbf98cbd32b59922da265b31741fb285070f5764be20607450a7f108145f136d",
+    "basis": "Reconstructed own just-executed source from the exact initial patch and the one subsequent write-function patch in this session. Not an unavailable historical stream. No pre-execution helper self-hash was captured.",
+    "changeBeforeCarry": {
+      "old": "typeof v==='string'?v:JSON.stringify(v,null,2)+'\\n'",
+      "new": "typeof v==='string'||Buffer.isBuffer(v)?v:JSON.stringify(v,null,2)+'\\n'",
+      "reason": "Allow binary source/report/ZIP preservation; preparation writes were JSON/text only, so no preparation output was corrupted."
+    }
+  },
+  "failures": [
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/helpers/verify-first-failed.cjs",
+      "sha256": "43145aa9e877d9546fcab1f9cc330ba849b0ef886aa335312945fa2642f88d81",
+      "exit": 1,
+      "reason": "Evidence checker incorrectly deleted original_only_count from the historical projection even though the full historical report already contains that count.",
+      "stdout": "evidence/verify-wrapper.stdout.log",
+      "stderr": "evidence/verify-wrapper.stderr.log",
+      "compilerOracleOrAdaptationReplayed": false
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/helpers/verify-second-failed.cjs",
+      "sha256": "9c50e30ad03edb32039d00bf26e33f8ae89a989ba3111c53520170d0acadcecf",
+      "exit": 1,
+      "reason": "Evidence checker assumed ZIP iteration order followed the selected-entry array. Replaced positional no-op checks with exact entry lookups.",
+      "stdout": "evidence/verify-corrected-wrapper.stdout.log",
+      "stderr": "evidence/verify-corrected-wrapper.stderr.log",
+      "compilerOracleOrAdaptationReplayed": false
+    }
+  ],
+  "successfulCheck": {
+    "sourceSha256": "eb867be6c300d1a0ee325b7f56355c33018b8bb2c0e58b21e610cb8a0d96b126",
+    "exit": 0,
+    "stdout": "evidence/verify-final-wrapper.stdout.log",
+    "stderr": "evidence/verify-final-wrapper.stderr.log"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "capturedAt": "2026-11-29T20:05:06.678Z",
+  "note": "Only file/evidence checks here; no target compiler, client, oracle, pruner or old fixture runs.",
+  "finalize": {
+    "command": "node decompiled/roundtrip-candidates/apollo-api-v7/finalize.cjs > decompiled/roundtrip-candidates/apollo-api-v7/evidence/finalize-wrapper.stdout.log 2> decompiled/roundtrip-candidates/apollo-api-v7/evidence/finalize-wrapper.stderr.log",
+    "exit": 0,
+    "sourceSha256": "19c037f6b2a1835e7759a18d05d27c4084335d8bc694bdf7631e6b5301003456"
+  },
+  "seal": {
+    "command": "node decompiled/roundtrip-candidates/apollo-api-v7/seal.cjs",
+    "sourceSha256": "a8d1f14d5f7d3275443796c412e767c1f573e576ae62cecb14ed25139a1aac05",
+    "cwd": "D:\\projects\\Lunar-client-crack",
+    "note": "Final process exit and terminal SHA are returned to the external client after inventory readback. No output redirection touches inventoried artifacts."
+  },
+  "readOnlySetupCommand": "node -e 'const fs=require(\"fs\");const b=JSON.parse(fs.readFileSync(\"decompiled/roundtrip-candidates/cycle-index-v6/class-index.json\")); console.log(b.classes.filter(x=>x.entry.startsWith(\"com/lunarclient/apollo/\")).map(x=>x.pipeline+\" \"+x.entry).join(\"\\n\"));'",
+  "failureSourceCopyCommands": [
+    {
+      "command": "node -e 'const fs=require(\"fs\");const p=\"decompiled/roundtrip-candidates/apollo-api-v7/\";fs.mkdirSync(p+\"evidence/helpers\",{recursive:true});fs.copyFileSync(p+\"verify.cjs\",p+\"evidence/helpers/verify-first-failed.cjs\");'",
+      "exit": 0
+    },
+    {
+      "command": "node -e 'const fs=require(\"fs\");const p=\"decompiled/roundtrip-candidates/apollo-api-v7/\";fs.copyFileSync(p+\"verify.cjs\",p+\"evidence/helpers/verify-second-failed.cjs\");'",
+      "exit": 0
+    }
+  ],
+  "jvm": [
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/adapted/candidate-javap.command.json",
+      "sha256": "0f8750454169a80408ab4357a014d4a3490efd95dcb38278f4583b399fae86a8",
+      "exit": 0,
+      "start": "2026-11-29T19:46:14.245Z",
+      "end": "2026-11-29T19:46:14.546Z"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/adapted/java-version.command.json",
+      "sha256": "57f6ea4816613ed8c050133664fc6681eba3812a3f466b5f6b5b1faa10d5c7b1",
+      "exit": 0,
+      "start": "2026-11-29T19:46:12.501Z",
+      "end": "2026-11-29T19:46:12.595Z"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/adapted/javac-version.command.json",
+      "sha256": "983c90c934579854b56a1254d21ec6c2b6eb836b45c587e6b3c3034d37df353f",
+      "exit": 0,
+      "start": "2026-11-29T19:46:12.595Z",
+      "end": "2026-11-29T19:46:12.819Z"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/adapted/original-javap.command.json",
+      "sha256": "fb0142e4a2bb0c0e2d980c137730f2f74d25b3cd782dae1227273555f2e152ee",
+      "exit": 0,
+      "start": "2026-11-29T19:46:12.819Z",
+      "end": "2026-11-29T19:46:13.346Z"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/adapted/prune.command.json",
+      "sha256": "78fc4bc5de36b8e86f810461bb1bf0d12bab060bfb03c3d3689a61f1e0d65830",
+      "exit": 0,
+      "start": "2026-11-29T19:46:13.347Z",
+      "end": "2026-11-29T19:46:13.725Z"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-api-v7/evidence/adapted/strict.command.json",
+      "sha256": "ade3f495de751fc62ae3ff573a8cc658d62ed93fbedbafb3d2e28668a12ef364",
+      "exit": 0,
+      "start": "2026-11-29T19:46:13.748Z",
+      "end": "2026-11-29T19:46:14.227Z"
+    }
+  ],
+  "backgroundCommands": 0
+}
