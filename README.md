@@ -78,12 +78,14 @@ compiler lookup exclusions and the distinction between a scoped structural match
 and whole-client parity. UI byte checks are documented in
 `ui-recovery/docs/FIDELITY-CHECK.md`.
 The latest fifteen-workstream checkpoint and deduplicated progress ledger are
-indexed in `fabric-mod/docs/deobfuscation/roundtrip/FOURTH-CYCLE.md`. Ordinary
+indexed in `fabric-mod/docs/deobfuscation/roundtrip/FIFTH-CYCLE.md`. Ordinary
 compilation, adapted class proofs and the separate WebOSR archive retain distinct
-evidence. A preserved, audited source selection is available under
-`decompiled/verified-source-bundles/fourth-cycle-baseline/`; its historical
-139 ordinary plus seven adapted identities are explicit. Earlier checkpoints
-remain in the checkpoint directory.
+evidence. The durable source selection under
+`decompiled/roundtrip-candidates/verified-source-bundle-v5/payload/` covers the
+preceding 155 ordinary plus 23 adapted identities in 128 Java source units;
+new fifth-cycle additions remain in their separate candidate scopes. The earlier
+`decompiled/verified-source-bundles/fourth-cycle-baseline/` archive and all earlier
+checkpoints are preserved.
 
 To rebuild the outputs, follow the commands in `RENDER-RECOVERY.md` and pass
 the path to a local CFR JAR with `-CfrJar`. No global dependencies or secrets
