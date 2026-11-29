@@ -1,0 +1,58 @@
+{
+  "controls": [
+    {
+      "label": "valid-exact-candidate",
+      "expectedReject": false,
+      "rejected": false,
+      "error": null
+    },
+    {
+      "label": "wrong-magic",
+      "expectedReject": true,
+      "rejected": true,
+      "error": "Error: Not a class"
+    },
+    {
+      "label": "truncated-class",
+      "expectedReject": true,
+      "rejected": true,
+      "error": "RangeError [ERR_OUT_OF_RANGE]: The value of \"offset\" is out of range. It must be >= 0 and <= 208. Received 209"
+    },
+    {
+      "label": "archive-duplicate",
+      "expectedReject": true,
+      "rejected": true,
+      "error": "Error: Duplicate ZIP entry: control/One.bin",
+      "fixture": "decompiled/roundtrip-candidates/render-math-v8/evidence/controls/archive-duplicate.zip",
+      "fixtureSha256": "0ef377b4ade7c573eac861f3ed2df1751b3315679ada338499c7c8197bc716d9"
+    },
+    {
+      "label": "archive-crc-corrupt",
+      "expectedReject": true,
+      "rejected": true,
+      "error": "Error: ZIP integrity control/One.bin",
+      "fixture": "decompiled/roundtrip-candidates/render-math-v8/evidence/controls/archive-crc-corrupt.zip",
+      "fixtureSha256": "8f27c7c903fa90bccc5035da0dcecb97fde47017213e5986bfe5cff30c28fb00"
+    }
+  ],
+  "validArchive": {
+    "path": "decompiled/roundtrip-candidates/render-math-v8/evidence/controls/archive-valid.zip",
+    "sha256": "979c8469c08c912c816f0508516c5dd3823bd5a4bc21b62895780a07bcbeec12",
+    "entries": [
+      {
+        "entry": "control/One.bin",
+        "bytes": 25,
+        "sha256": "691286fb977c29ac678b86830081e67aa7a76743a5df0e1bd7af145867f05dc7"
+      },
+      {
+        "entry": "control/Two.bin",
+        "bytes": 24,
+        "sha256": "8ec3b9341785fa11ab9e1a793b48388925d7e19627f14e4f7469a18eae05bbc8"
+      }
+    ],
+    "completeReadback": true
+  },
+  "allPassed": true,
+  "syntheticClientClassesCreated": false,
+  "candidateBytesChanged": false
+}

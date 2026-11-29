@@ -1,0 +1,82 @@
+[
+  {
+    "owner": "com/moonsworth/lunar/client/util/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR/COCIOCRRHIIRIROIHICIROOIIHCHIR",
+    "before": {
+      "path": "decompiled/roundtrip-candidates/render-math-v8/sources/h1/com/moonsworth/lunar/client/util/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR/COCIOCRRHIIRIROIHICIROOIIHCHIR.java",
+      "sha256": "2228af2cad8fe5f0e39e09f8205b4815547f2c5be5f0bd382358e36991ca1ef0"
+    },
+    "after": {
+      "path": "decompiled/roundtrip-candidates/render-math-v8/sources/h3/com/moonsworth/lunar/client/util/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR/COCIOCRRHIIRIROIHICIROOIIHCHIR.java",
+      "sha256": "2228af2cad8fe5f0e39e09f8205b4815547f2c5be5f0bd382358e36991ca1ef0"
+    },
+    "changes": [],
+    "justification": "Independently recompiled byte-identical carry of the H1 matrix interface; H1 whole strict scope failed.",
+    "bytecodeEvidence": {
+      "original": "decompiled/roundtrip-candidates/render-math-v8/evidence/original-selected-javap.stdout.log",
+      "originalSha256": "18f7932bba7220159f962827ccdec9f235a903c347ed37a1e54d4870a496fc10",
+      "candidate": "decompiled/roundtrip-candidates/render-math-v8/evidence/h1-candidate-javap.stdout.log",
+      "candidateSha256": "c6bd8529c9f13bb737b29c2c77ed7ea16113c7fb0007527cbc1e76fb702f6e1c",
+      "strictReport": "decompiled/roundtrip-candidates/render-math-v8/evidence/h1-strict.json",
+      "strictReportSha256": "f031e8da48a9f64d47263863fd163f837329f720dac414893d7e800a8bede7c2"
+    }
+  },
+  {
+    "owner": "com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+    "before": {
+      "path": "decompiled/roundtrip-candidates/render-math-v8/sources/h1/com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "sha256": "0c99b9ebc161994c93989ac651d97562cd7789c5484a788d2cbaf9aa040dc892"
+    },
+    "after": {
+      "path": "decompiled/roundtrip-candidates/render-math-v8/sources/h3/com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "sha256": "de32f189cec8cf567943014d3144dcbffd28cba23e2a41def35935887911026f"
+    },
+    "changes": [
+      {
+        "line": 23,
+        "before": "        Validate.validIndex((Object[])ArrayUtils.toObject((double[])dArray), (int)2);",
+        "after": "        Validate.validIndex(ArrayUtils.toObject((double[])dArray), (int)2);"
+      },
+      {
+        "line": 28,
+        "before": "        Validate.validIndex((Object[])ArrayUtils.toObject((float[])fArray), (int)2);",
+        "after": "        Validate.validIndex(ArrayUtils.toObject((float[])fArray), (int)2);"
+      }
+    ],
+    "justification": "Original javap has ArrayUtils.toObject then iconst then Validate.validIndex; H1 javac adds CHECKCAST java/lang/Object[] at instruction ordinal 2. Remove the explicit widening cast in native Java source; do not modify any emitted bytes.",
+    "bytecodeEvidence": {
+      "original": "decompiled/roundtrip-candidates/render-math-v8/evidence/original-selected-javap.stdout.log",
+      "originalSha256": "18f7932bba7220159f962827ccdec9f235a903c347ed37a1e54d4870a496fc10",
+      "candidate": "decompiled/roundtrip-candidates/render-math-v8/evidence/h1-candidate-javap.stdout.log",
+      "candidateSha256": "c6bd8529c9f13bb737b29c2c77ed7ea16113c7fb0007527cbc1e76fb702f6e1c",
+      "strictReport": "decompiled/roundtrip-candidates/render-math-v8/evidence/h1-strict.json",
+      "strictReportSha256": "f031e8da48a9f64d47263863fd163f837329f720dac414893d7e800a8bede7c2"
+    }
+  },
+  {
+    "owner": "com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+    "before": {
+      "path": "decompiled/roundtrip-candidates/render-math-v8/sources/h1/com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java",
+      "sha256": "97921e40199ac8733391df70e4677aac39bff6ad9215963dbe3b88d33051bb74"
+    },
+    "after": {
+      "path": "decompiled/roundtrip-candidates/render-math-v8/sources/h3/com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java",
+      "sha256": "b1be2138244e1b62b4578aca126907c6da65ad657b5a2fe5740735e68c8f4a11"
+    },
+    "changes": [
+      {
+        "line": 35,
+        "before": "        Validate.validIndex((Object[])ArrayUtils.toObject((double[])dArray), (int)1);",
+        "after": "        Validate.validIndex(ArrayUtils.toObject((double[])dArray), (int)1);"
+      }
+    ],
+    "justification": "Original javap has ArrayUtils.toObject then iconst then Validate.validIndex; H1 javac adds CHECKCAST java/lang/Object[] at instruction ordinal 2. Remove the explicit widening cast in native Java source; do not modify any emitted bytes.",
+    "bytecodeEvidence": {
+      "original": "decompiled/roundtrip-candidates/render-math-v8/evidence/original-selected-javap.stdout.log",
+      "originalSha256": "18f7932bba7220159f962827ccdec9f235a903c347ed37a1e54d4870a496fc10",
+      "candidate": "decompiled/roundtrip-candidates/render-math-v8/evidence/h1-candidate-javap.stdout.log",
+      "candidateSha256": "c6bd8529c9f13bb737b29c2c77ed7ea16113c7fb0007527cbc1e76fb702f6e1c",
+      "strictReport": "decompiled/roundtrip-candidates/render-math-v8/evidence/h1-strict.json",
+      "strictReportSha256": "f031e8da48a9f64d47263863fd163f837329f720dac414893d7e800a8bede7c2"
+    }
+  }
+]
