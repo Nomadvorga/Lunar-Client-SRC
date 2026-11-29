@@ -1,0 +1,109 @@
+{
+  "schema": "config-store-v6-prior-to-compilation-assessment-v1",
+  "disposition": "BLOCKED_NO_DEFENSIBLE_NEW_REPRESENTATION_HYPOTHESIS",
+  "newMaterialTargetHypothesesAdmitted": [],
+  "compilerExperimentsAdmitted": 0,
+  "sourceTextChanged": false,
+  "newSourceUnitCreated": false,
+  "newStaticEvidence": "Both lambda capture parameters and live frame locals use erasure of the captured local symbol type in the installed JDK17 compiler. The lambda receiver expression does not substitute a new captured symbol.",
+  "frameCompilerSource": {
+    "artifact": {
+      "path": "decompiled/roundtrip-candidates/config-store-v6/evidence/compiler/Code.java.json",
+      "sha256": "778b6787cba8e3f8a90d4471b4426ff41868dc6810266eddfcdfe15e23d35b13",
+      "bytes": 24905
+    },
+    "lines": [
+      1328,
+      1329,
+      1330,
+      1331
+    ]
+  },
+  "captureCompilerSource": {
+    "artifact": {
+      "path": "decompiled/roundtrip-candidates/config-store-v6/evidence/compiler/LambdaToMethod.java.json",
+      "sha256": "2fbd24378a22e77c56ddd0f2c16c8020c3d304100d8d16dcbcb7f2418808e0a5",
+      "bytes": 60103
+    },
+    "lines": [
+      430,
+      431,
+      432,
+      433,
+      2054,
+      2055,
+      2056,
+      2057,
+      2058,
+      2059,
+      2060,
+      2061
+    ]
+  },
+  "reviewedFamiliesNotExperiments": [
+    {
+      "family": "Existing concrete local plus interface receiver upcast",
+      "new": false,
+      "reason": "Already ruled out in v5: receiver method selection can change to Set.add, but captured-symbol erasure still supplies LinkedHashSet to both synthetic helper and invokedynamic. Not an eligible retry."
+    },
+    {
+      "family": "Inferred var, intersection or type-variable local with differently projected lambda use",
+      "newStaticAssessment": true,
+      "reason": "Changing the erased type of a single captured symbol changes both compiler paths together. An intersection or inferred local does not create a separately typed capture symbol. No material decoupling evidence, so no target compilation admitted."
+    },
+    {
+      "family": "Separate Set alias or pattern variable whose slot could share a concrete local",
+      "newStaticAssessment": true,
+      "reason": "The original method has exactly one collection store at PC7, an iterator store at PC17, the loop element store at PC36, and direct aload_1 at PC47 before invokedynamic. A separate alias requires a material data-movement/control-flow change absent from these instructions. No demonstrated installed-compiler alias elision or safe source lowering, so no target compilation admitted."
+    },
+    {
+      "family": "Different javac release, alternate compiler or whole-frame recomputation",
+      "newStaticAssessment": false,
+      "reason": "No original-bytecode-backed compiler-specific lowering hypothesis was established. Changing compiler version or recalculating/refining live frames without such a hypothesis is outside this bounded source-representation attempt. No alternative compiler availability or universal impossibility claim is made."
+    }
+  ],
+  "originalInstructionWitness": {
+    "carriedDisassembly": {
+      "path": "decompiled/roundtrip-candidates/config-store-v6/evidence/historical/evidence/v4-carried-evidence/original-00-javap.log",
+      "sha256": "0051a44bb4b88ffabcd2b608d52210e3fb655b07bbe3c5129d68de418273e796",
+      "bytes": 68456
+    },
+    "lineRanges": [
+      [
+        348,
+        400
+      ],
+      [
+        72,
+        72
+      ],
+      [
+        107,
+        110
+      ]
+    ],
+    "allocation": {
+      "pc": 0,
+      "owner": "java/util/LinkedHashSet"
+    },
+    "collectionStorePc": 7,
+    "iteratorStorePc": 17,
+    "loopElementStorePc": 36,
+    "addCallPc": 39,
+    "addCallOwner": "java/util/Set",
+    "captureLoadPc": 47,
+    "captureCallPc": 48,
+    "captureDescriptor": "(Ljava/util/Set;)Ljava/util/function/Predicate;",
+    "originalLiveFramePcs": [
+      18,
+      59
+    ],
+    "originalLiveFrameType": "java/util/LinkedHashSet"
+  },
+  "savedRemainingDifference": {
+    "fact": "method/[\"IROOOHHROICCHORCICOCRCORHIRROH\",\"()Ljava/util/Set;\"]/Code/StackMapTable",
+    "original": "[[253,8,[[7,[7,[1,\"java/util/LinkedHashSet\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,25,[[0],[7,[7,[1,\"java/util/LinkedHashSet\"]]]],[]]]",
+    "candidate": "[[253,8,[[7,[7,[1,\"java/util/Set\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,25,[[0],[7,[7,[1,\"java/util/Set\"]]]],[]]]"
+  },
+  "boundedConclusion": "No eligible new compiler experiment. Preserve the existing store MISMATCH. This is not a theorem excluding all Java sources or all compilers."
+}

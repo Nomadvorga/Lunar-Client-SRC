@@ -1,0 +1,848 @@
+{
+  "sourceArchive": {
+    "path": "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/lib/src.zip",
+    "sha256": "25ec3c49d851fda19da74aacef8cf33a67918026b9ac49d55e3b03af1baf4d4f",
+    "bytes": 50891593
+  },
+  "entry": "jdk.compiler/com/sun/tools/javac/comp/TransTypes.java",
+  "entrySha256": "f0028b77d896cb7f9cf62005b9babd455baf0cdd1ec6103d6badc83cc800e291",
+  "selection": "Exact local installed source excerpts; no compiler invocation.",
+  "lines": [
+    {
+      "line": 1,
+      "text": "/*"
+    },
+    {
+      "line": 484,
+      "text": "            tree.recvparam = translate(tree.recvparam, null);"
+    },
+    {
+      "line": 485,
+      "text": "            tree.thrown = translate(tree.thrown, null);"
+    },
+    {
+      "line": 486,
+      "text": "            tree.body = translate(tree.body, tree.sym.erasure(types).getReturnType());"
+    },
+    {
+      "line": 487,
+      "text": "            tree.type = erasure(tree.type);"
+    },
+    {
+      "line": 488,
+      "text": "            result = tree;"
+    },
+    {
+      "line": 489,
+      "text": "        } finally {"
+    },
+    {
+      "line": 490,
+      "text": "            returnType = prevRetType;"
+    },
+    {
+      "line": 491,
+      "text": "        }"
+    },
+    {
+      "line": 492,
+      "text": "    }"
+    },
+    {
+      "line": 493,
+      "text": ""
+    },
+    {
+      "line": 494,
+      "text": "    public void visitVarDef(JCVariableDecl tree) {"
+    },
+    {
+      "line": 495,
+      "text": "        tree.vartype = translate(tree.vartype, null);"
+    },
+    {
+      "line": 496,
+      "text": "        tree.init = translate(tree.init, tree.sym.erasure(types));"
+    },
+    {
+      "line": 497,
+      "text": "        tree.type = erasure(tree.type);"
+    },
+    {
+      "line": 498,
+      "text": "        result = tree;"
+    },
+    {
+      "line": 499,
+      "text": "    }"
+    },
+    {
+      "line": 500,
+      "text": ""
+    },
+    {
+      "line": 501,
+      "text": "    public void visitDoLoop(JCDoWhileLoop tree) {"
+    },
+    {
+      "line": 502,
+      "text": "        tree.body = translate(tree.body);"
+    },
+    {
+      "line": 503,
+      "text": "        tree.cond = translate(tree.cond, syms.booleanType);"
+    },
+    {
+      "line": 504,
+      "text": "        result = tree;"
+    },
+    {
+      "line": 505,
+      "text": "    }"
+    },
+    {
+      "line": 506,
+      "text": ""
+    },
+    {
+      "line": 507,
+      "text": "    public void visitWhileLoop(JCWhileLoop tree) {"
+    },
+    {
+      "line": 508,
+      "text": "        tree.cond = translate(tree.cond, syms.booleanType);"
+    },
+    {
+      "line": 531,
+      "text": ""
+    },
+    {
+      "line": 532,
+      "text": "    public void visitLambda(JCLambda tree) {"
+    },
+    {
+      "line": 533,
+      "text": "        Type prevRetType = returnType;"
+    },
+    {
+      "line": 534,
+      "text": "        try {"
+    },
+    {
+      "line": 535,
+      "text": "            returnType = erasure(tree.getDescriptorType(types)).getReturnType();"
+    },
+    {
+      "line": 536,
+      "text": "            tree.params = translate(tree.params);"
+    },
+    {
+      "line": 537,
+      "text": "            tree.body = translate(tree.body, tree.body.type == null || returnType.hasTag(VOID) ? null : returnType);"
+    },
+    {
+      "line": 538,
+      "text": "            if (!tree.type.isIntersection()) {"
+    },
+    {
+      "line": 539,
+      "text": "                tree.type = erasure(tree.type);"
+    },
+    {
+      "line": 540,
+      "text": "            } else {"
+    },
+    {
+      "line": 541,
+      "text": "                tree.type = types.erasure(types.findDescriptorSymbol(tree.type.tsym).owner.type);"
+    },
+    {
+      "line": 542,
+      "text": "            }"
+    },
+    {
+      "line": 543,
+      "text": "            result = tree;"
+    },
+    {
+      "line": 544,
+      "text": "        }"
+    },
+    {
+      "line": 545,
+      "text": "        finally {"
+    },
+    {
+      "line": 546,
+      "text": "            returnType = prevRetType;"
+    },
+    {
+      "line": 547,
+      "text": "        }"
+    },
+    {
+      "line": 548,
+      "text": "    }"
+    },
+    {
+      "line": 549,
+      "text": ""
+    },
+    {
+      "line": 550,
+      "text": "    public void visitSwitch(JCSwitch tree) {"
+    },
+    {
+      "line": 551,
+      "text": "        Type selsuper = types.supertype(tree.selector.type);"
+    },
+    {
+      "line": 552,
+      "text": "        boolean enumSwitch = selsuper != null &&"
+    },
+    {
+      "line": 553,
+      "text": "            selsuper.tsym == syms.enumSym;"
+    },
+    {
+      "line": 554,
+      "text": "        Type target = enumSwitch ? erasure(tree.selector.type) : syms.intType;"
+    },
+    {
+      "line": 555,
+      "text": "        tree.selector = translate(tree.selector, target);"
+    },
+    {
+      "line": 662,
+      "text": "        Symbol meth = TreeInfo.symbol(tree.meth);"
+    },
+    {
+      "line": 663,
+      "text": "        Type mt = meth.erasure(types);"
+    },
+    {
+      "line": 664,
+      "text": "        boolean useInstantiatedPtArgs ="
+    },
+    {
+      "line": 665,
+      "text": "                allowGraphInference && !types.isSignaturePolymorphic((MethodSymbol)meth.baseSymbol());"
+    },
+    {
+      "line": 666,
+      "text": "        List<Type> argtypes = useInstantiatedPtArgs ?"
+    },
+    {
+      "line": 667,
+      "text": "                tree.meth.type.getParameterTypes() :"
+    },
+    {
+      "line": 668,
+      "text": "                mt.getParameterTypes();"
+    },
+    {
+      "line": 669,
+      "text": "        if (meth.name == names.init && meth.owner == syms.enumSym)"
+    },
+    {
+      "line": 670,
+      "text": "            argtypes = argtypes.tail.tail;"
+    },
+    {
+      "line": 671,
+      "text": "        if (tree.varargsElement != null)"
+    },
+    {
+      "line": 672,
+      "text": "            tree.varargsElement = types.erasure(tree.varargsElement);"
+    },
+    {
+      "line": 673,
+      "text": "        else"
+    },
+    {
+      "line": 674,
+      "text": "            if (tree.args.length() != argtypes.length()) {"
+    },
+    {
+      "line": 675,
+      "text": "                Assert.error(String.format(\"Incorrect number of arguments; expected %d, found %d\","
+    },
+    {
+      "line": 676,
+      "text": "                        tree.args.length(), argtypes.length()));"
+    },
+    {
+      "line": 677,
+      "text": "            }"
+    },
+    {
+      "line": 678,
+      "text": "        tree.args = translateArgs(tree.args, argtypes, tree.varargsElement);"
+    },
+    {
+      "line": 679,
+      "text": ""
+    },
+    {
+      "line": 680,
+      "text": "        tree.type = types.erasure(tree.type);"
+    },
+    {
+      "line": 681,
+      "text": "        // Insert casts of method invocation results as needed."
+    },
+    {
+      "line": 682,
+      "text": "        result = retype(tree, mt.getReturnType(), pt);"
+    },
+    {
+      "line": 683,
+      "text": "    }"
+    },
+    {
+      "line": 684,
+      "text": ""
+    },
+    {
+      "line": 685,
+      "text": "    public void visitNewClass(JCNewClass tree) {"
+    },
+    {
+      "line": 686,
+      "text": "        if (tree.encl != null) {"
+    },
+    {
+      "line": 687,
+      "text": "            if (tree.def == null) {"
+    },
+    {
+      "line": 688,
+      "text": "                tree.encl = translate(tree.encl, erasure(tree.encl.type));"
+    },
+    {
+      "line": 689,
+      "text": "            } else {"
+    },
+    {
+      "line": 690,
+      "text": "                tree.args = tree.args.prepend(attr.makeNullCheck(tree.encl));"
+    },
+    {
+      "line": 691,
+      "text": "                tree.encl = null;"
+    },
+    {
+      "line": 692,
+      "text": "            }"
+    },
+    {
+      "line": 693,
+      "text": "        }"
+    },
+    {
+      "line": 694,
+      "text": ""
+    },
+    {
+      "line": 695,
+      "text": "        Type erasedConstructorType = tree.constructorType != null ?"
+    },
+    {
+      "line": 696,
+      "text": "                erasure(tree.constructorType) :"
+    },
+    {
+      "line": 697,
+      "text": "                null;"
+    },
+    {
+      "line": 698,
+      "text": ""
+    },
+    {
+      "line": 699,
+      "text": "        List<Type> argtypes = erasedConstructorType != null && allowGraphInference ?"
+    },
+    {
+      "line": 700,
+      "text": "                erasedConstructorType.getParameterTypes() :"
+    },
+    {
+      "line": 701,
+      "text": "                tree.constructor.erasure(types).getParameterTypes();"
+    },
+    {
+      "line": 702,
+      "text": ""
+    },
+    {
+      "line": 703,
+      "text": "        tree.clazz = translate(tree.clazz, null);"
+    },
+    {
+      "line": 704,
+      "text": "        if (tree.varargsElement != null)"
+    },
+    {
+      "line": 705,
+      "text": "            tree.varargsElement = types.erasure(tree.varargsElement);"
+    },
+    {
+      "line": 706,
+      "text": "        tree.args = translateArgs("
+    },
+    {
+      "line": 707,
+      "text": "            tree.args, argtypes, tree.varargsElement);"
+    },
+    {
+      "line": 708,
+      "text": "        tree.def = translate(tree.def, null);"
+    },
+    {
+      "line": 709,
+      "text": "        if (erasedConstructorType != null)"
+    },
+    {
+      "line": 710,
+      "text": "            tree.constructorType = erasedConstructorType;"
+    },
+    {
+      "line": 711,
+      "text": "        tree.type = erasure(tree.type);"
+    },
+    {
+      "line": 712,
+      "text": "        result = tree;"
+    },
+    {
+      "line": 713,
+      "text": "    }"
+    },
+    {
+      "line": 714,
+      "text": ""
+    },
+    {
+      "line": 715,
+      "text": "    public void visitNewArray(JCNewArray tree) {"
+    },
+    {
+      "line": 716,
+      "text": "        tree.elemtype = translate(tree.elemtype, null);"
+    },
+    {
+      "line": 717,
+      "text": "        translate(tree.dims, syms.intType);"
+    },
+    {
+      "line": 718,
+      "text": "        if (tree.type != null) {"
+    },
+    {
+      "line": 719,
+      "text": "            tree.elems = translate(tree.elems, erasure(types.elemtype(tree.type)));"
+    },
+    {
+      "line": 760,
+      "text": ""
+    },
+    {
+      "line": 761,
+      "text": "    public void visitAnnotatedType(JCAnnotatedType tree) {"
+    },
+    {
+      "line": 762,
+      "text": "        // For now, we need to keep the annotations in the tree because of the current"
+    },
+    {
+      "line": 763,
+      "text": "        // MultiCatch implementation wrt type annotations"
+    },
+    {
+      "line": 764,
+      "text": "        List<TypeCompound> mirrors = annotate.fromAnnotations(tree.annotations);"
+    },
+    {
+      "line": 765,
+      "text": "        tree.underlyingType = translate(tree.underlyingType);"
+    },
+    {
+      "line": 766,
+      "text": "        tree.type = tree.underlyingType.type.annotatedType(mirrors);"
+    },
+    {
+      "line": 767,
+      "text": "        result = tree;"
+    },
+    {
+      "line": 768,
+      "text": "    }"
+    },
+    {
+      "line": 769,
+      "text": ""
+    },
+    {
+      "line": 770,
+      "text": "    public void visitTypeCast(JCTypeCast tree) {"
+    },
+    {
+      "line": 771,
+      "text": "        tree.clazz = translate(tree.clazz, null);"
+    },
+    {
+      "line": 772,
+      "text": "        Type originalTarget = tree.type;"
+    },
+    {
+      "line": 773,
+      "text": "        tree.type = erasure(tree.type);"
+    },
+    {
+      "line": 774,
+      "text": "        JCExpression newExpression = translate(tree.expr, tree.type);"
+    },
+    {
+      "line": 775,
+      "text": "        if (newExpression != tree.expr) {"
+    },
+    {
+      "line": 776,
+      "text": "            JCTypeCast typeCast = newExpression.hasTag(Tag.TYPECAST)"
+    },
+    {
+      "line": 777,
+      "text": "                ? (JCTypeCast) newExpression"
+    },
+    {
+      "line": 778,
+      "text": "                : null;"
+    },
+    {
+      "line": 779,
+      "text": "            tree.expr = typeCast != null && types.isSameType(typeCast.type, tree.type)"
+    },
+    {
+      "line": 780,
+      "text": "                ? typeCast.expr"
+    },
+    {
+      "line": 781,
+      "text": "                : newExpression;"
+    },
+    {
+      "line": 782,
+      "text": "        }"
+    },
+    {
+      "line": 783,
+      "text": "        if (originalTarget.isIntersection()) {"
+    },
+    {
+      "line": 784,
+      "text": "            Type.IntersectionClassType ict = (Type.IntersectionClassType)originalTarget;"
+    },
+    {
+      "line": 805,
+      "text": "        // Insert casts of indexed expressions as needed."
+    },
+    {
+      "line": 806,
+      "text": "        result = retype(tree, types.elemtype(tree.indexed.type), pt);"
+    },
+    {
+      "line": 807,
+      "text": "    }"
+    },
+    {
+      "line": 808,
+      "text": ""
+    },
+    {
+      "line": 809,
+      "text": "    // There ought to be nothing to rewrite here;"
+    },
+    {
+      "line": 810,
+      "text": "    // we don't generate code."
+    },
+    {
+      "line": 811,
+      "text": "    public void visitAnnotation(JCAnnotation tree) {"
+    },
+    {
+      "line": 812,
+      "text": "        result = tree;"
+    },
+    {
+      "line": 813,
+      "text": "    }"
+    },
+    {
+      "line": 814,
+      "text": ""
+    },
+    {
+      "line": 815,
+      "text": "    public void visitIdent(JCIdent tree) {"
+    },
+    {
+      "line": 816,
+      "text": "        Type et = tree.sym.erasure(types);"
+    },
+    {
+      "line": 817,
+      "text": ""
+    },
+    {
+      "line": 818,
+      "text": "        // Map type variables to their bounds."
+    },
+    {
+      "line": 819,
+      "text": "        if (tree.sym.kind == TYP && tree.sym.type.hasTag(TYPEVAR)) {"
+    },
+    {
+      "line": 820,
+      "text": "            result = make.at(tree.pos).Type(et);"
+    },
+    {
+      "line": 821,
+      "text": "        } else"
+    },
+    {
+      "line": 822,
+      "text": "        // Map constants expressions to themselves."
+    },
+    {
+      "line": 823,
+      "text": "        if (tree.type.constValue() != null) {"
+    },
+    {
+      "line": 824,
+      "text": "            result = tree;"
+    },
+    {
+      "line": 825,
+      "text": "        }"
+    },
+    {
+      "line": 826,
+      "text": "        // Insert casts of variable uses as needed."
+    },
+    {
+      "line": 827,
+      "text": "        else if (tree.sym.kind == VAR) {"
+    },
+    {
+      "line": 828,
+      "text": "            result = retype(tree, et, pt);"
+    },
+    {
+      "line": 829,
+      "text": "        }"
+    },
+    {
+      "line": 860,
+      "text": "        Type t = types.skipTypeVars(tree.expr.type, false);"
+    },
+    {
+      "line": 861,
+      "text": "        Type receiverTarget = t.isCompound() ? erasure(tree.sym.owner.type) : erasure(t);"
+    },
+    {
+      "line": 862,
+      "text": "        if (tree.kind == ReferenceKind.UNBOUND) {"
+    },
+    {
+      "line": 863,
+      "text": "            tree.expr = make.Type(receiverTarget);"
+    },
+    {
+      "line": 864,
+      "text": "        } else {"
+    },
+    {
+      "line": 865,
+      "text": "            tree.expr = translate(tree.expr, receiverTarget);"
+    },
+    {
+      "line": 866,
+      "text": "        }"
+    },
+    {
+      "line": 867,
+      "text": "        if (!tree.type.isIntersection()) {"
+    },
+    {
+      "line": 868,
+      "text": "            tree.type = erasure(tree.type);"
+    },
+    {
+      "line": 869,
+      "text": "        } else {"
+    },
+    {
+      "line": 870,
+      "text": "            tree.type = types.erasure(types.findDescriptorSymbol(tree.type.tsym).owner.type);"
+    },
+    {
+      "line": 871,
+      "text": "        }"
+    },
+    {
+      "line": 872,
+      "text": "        if (tree.varargsElement != null)"
+    },
+    {
+      "line": 873,
+      "text": "            tree.varargsElement = erasure(tree.varargsElement);"
+    },
+    {
+      "line": 874,
+      "text": "        result = tree;"
+    },
+    {
+      "line": 875,
+      "text": "    }"
+    },
+    {
+      "line": 876,
+      "text": ""
+    },
+    {
+      "line": 877,
+      "text": "    public void visitTypeArray(JCArrayTypeTree tree) {"
+    },
+    {
+      "line": 878,
+      "text": "        tree.elemtype = translate(tree.elemtype, null);"
+    },
+    {
+      "line": 879,
+      "text": "        tree.type = erasure(tree.type);"
+    },
+    {
+      "line": 880,
+      "text": "        result = tree;"
+    },
+    {
+      "line": 881,
+      "text": "    }"
+    },
+    {
+      "line": 882,
+      "text": ""
+    },
+    {
+      "line": 883,
+      "text": "    /** Visitor method for parameterized types."
+    },
+    {
+      "line": 884,
+      "text": "     */"
+    },
+    {
+      "line": 891,
+      "text": "        tree.bounds = translate(tree.bounds, null);"
+    },
+    {
+      "line": 892,
+      "text": "        tree.type = erasure(tree.type);"
+    },
+    {
+      "line": 893,
+      "text": "        result = tree;"
+    },
+    {
+      "line": 894,
+      "text": "    }"
+    },
+    {
+      "line": 895,
+      "text": ""
+    },
+    {
+      "line": 896,
+      "text": "/**************************************************************************"
+    },
+    {
+      "line": 897,
+      "text": " * utility methods"
+    },
+    {
+      "line": 898,
+      "text": " *************************************************************************/"
+    },
+    {
+      "line": 899,
+      "text": ""
+    },
+    {
+      "line": 900,
+      "text": "    private Type erasure(Type t) {"
+    },
+    {
+      "line": 901,
+      "text": "        return types.erasure(t);"
+    },
+    {
+      "line": 902,
+      "text": "    }"
+    },
+    {
+      "line": 903,
+      "text": ""
+    },
+    {
+      "line": 904,
+      "text": "/**************************************************************************"
+    },
+    {
+      "line": 905,
+      "text": " * main method"
+    },
+    {
+      "line": 906,
+      "text": " *************************************************************************/"
+    },
+    {
+      "line": 907,
+      "text": ""
+    },
+    {
+      "line": 908,
+      "text": "    private Env<AttrContext> env;"
+    },
+    {
+      "line": 909,
+      "text": ""
+    },
+    {
+      "line": 910,
+      "text": "    private static final String statePreviousToFlowAssertMsg ="
+    },
+    {
+      "line": 911,
+      "text": "            \"The current compile state [%s] of class %s is previous to FLOW\";"
+    },
+    {
+      "line": 912,
+      "text": ""
+    },
+    {
+      "line": 913,
+      "text": "    void translateClass(ClassSymbol c) {"
+    },
+    {
+      "line": 914,
+      "text": "        Type st = types.supertype(c.type);"
+    },
+    {
+      "line": 915,
+      "text": "        // process superclass before derived"
+    }
+  ]
+}

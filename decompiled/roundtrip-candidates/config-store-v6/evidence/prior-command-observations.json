@@ -1,0 +1,46 @@
+{
+  "schema": "config-store-v6-retrospective-command-observations-v1",
+  "provenance": "Exact already completed client shell calls and observed exits in this session. Not reconstructed compiler receipts; no call was replayed.",
+  "commands": [
+    {
+      "command": "Get-ChildItem -Name 'decompiled/roundtrip-candidates/config-store-v6' -ErrorAction SilentlyContinue; Get-ChildItem 'C:\\Program Files\\Eclipse Adoptium' -Directory | Select-Object -ExpandProperty FullName; py -3 --version",
+      "workingDirectory": ".",
+      "exit": 0,
+      "observedOutput": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\nC:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\nC:\\Program Files\\Eclipse Adoptium\\jdk-25.0.4.7-hotspot\nC:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\nPython 3.14.5\n",
+      "role": "Read-only environment and new-scope absence inspection. No target compiler invoked."
+    },
+    {
+      "command": "py -3 -B decompiled/roundtrip-candidates/config-store-v6/audit.py protect",
+      "workingDirectory": ".",
+      "exit": 0,
+      "observedOutput": "{\"protectedInputs\": 536, \"originalAndOracleExpectedHashesConfirmed\": true}\n",
+      "role": "Pin original, oracle, sealed proof and actual installed JDK files before new analysis."
+    },
+    {
+      "command": "py -3 -B decompiled/roundtrip-candidates/config-store-v6/audit.py compiler-sources",
+      "workingDirectory": ".",
+      "exit": 0,
+      "observedOutput": "{\"compilerSourceEntriesRead\": 3, \"targetCompilerInvocations\": 0}\n",
+      "role": "Read three exact installed compiler source ZIP entries. No compiler invocation."
+    },
+    {
+      "command": "py -3 -B -c \"import json,pathlib; p=pathlib.Path('fabric-mod/docs/deobfuscation/roundtrip/evidence/2026-11-29-fifth-cycle/adapted-cycle-index/adapted-class-index.json'); d=json.loads(p.read_text(encoding='utf-8')); print({k:(len(v) if isinstance(v,(list,dict)) else v) for k,v in d.items()})\"",
+      "workingDirectory": ".",
+      "exit": 0,
+      "role": "Read-only top-level saved adapted-index schema inspection; cumulative_adapted_entries contains 41 entries."
+    },
+    {
+      "command": "py -3 -B decompiled/roundtrip-candidates/config-store-v6/audit.py historical",
+      "workingDirectory": ".",
+      "exit": 0,
+      "observedOutput": "{\"savedReportsValidated\": 16, \"savedFailedScopes\": 15, \"savedNonmatchClassObservations\": 26, \"archivedStageClasses\": 44, \"newOrdinary\": 0, \"newAdapted\": 0, \"targetCompilerInvocations\": 0}\n",
+      "role": "Validate authentic saved report/archive byte identities and carry complete old closures; no historical compiler/transformation/oracle replay."
+    }
+  ],
+  "readOnlyClientToolsAlsoUsed": ["read", "grep", "glob"],
+  "writeClientTool": "patch; all source/document writes confined to the new owned candidate subtree and matching new Fabric doc",
+  "gitCalls": 0,
+  "delegationCalls": 0,
+  "networkOrDownloadCalls": 0,
+  "targetLoadingOrExecutionCalls": 0
+}
