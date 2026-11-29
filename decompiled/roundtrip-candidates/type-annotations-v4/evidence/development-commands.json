@@ -1,0 +1,78 @@
+{
+  "schema": "type-annotations-v4-session-command-receipts",
+  "origin": "Commands and known results transcribed from this session's confirmed client shell results; no command was replayed to manufacture a receipt.",
+  "cwd": "D:/projects/Lunar-client-crack",
+  "compiler": "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe",
+  "launcher": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+  "strict_match_proven": false,
+  "runtime": false,
+  "whole": false,
+  "events": [
+    {
+      "id": "environment-probe",
+      "commands": [
+        ["C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe", "-version"],
+        ["C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe", "-version"]
+      ],
+      "exit": 0,
+      "observed": ["javac 17.0.19", "openjdk version 21.0.11; Temurin-21.0.11+10-LTS"]
+    },
+    {
+      "id": "interrupted-first-compilation",
+      "result": "The client reported Tool execution interrupted: shell during a server restart. A later directory read showed only partial tool class files, with no completed tests or real trials. Compilation was resumed, not treated as successful.",
+      "exit": null,
+      "tests_executed": 0,
+      "real_trials_executed": 0
+    },
+    {
+      "id": "first-completed-tool-and-fixture-compilation",
+      "commands": [
+        ["C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe", "-encoding", "UTF-8", "--release", "17", "-d", "fabric-mod/build/deobfuscation/roundtrip-agent-type-annotations-v4/tool-classes", "fabric-mod/tools/deobfuscation/TypeAnnotationAudit.java"],
+        ["C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe", "-encoding", "UTF-8", "--release", "17", "-g", "-d", "fabric-mod/build/deobfuscation/roundtrip-agent-type-annotations-v4/fixture-classes", "decompiled/roundtrip-candidates/type-annotations-v4/tests/JavacTargets.java"]
+      ],
+      "exit": 0,
+      "observed": "No compiler diagnostics. Follow-up local javap showed constructor type argument at NEW and method invocation type argument at ALOAD_0; the pre-test guard was relaxed accordingly."
+    },
+    {
+      "id": "initial-suite-compilation-and-run",
+      "commands": [
+        ["C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe", "-encoding", "UTF-8", "--release", "17", "-d", "fabric-mod/build/deobfuscation/roundtrip-agent-type-annotations-v4/tool-classes", "fabric-mod/tools/deobfuscation/TypeAnnotationAudit.java", "decompiled/roundtrip-candidates/type-annotations-v4/tests/TypeAnnotationAuditTest.java"],
+        ["C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe", "-encoding", "UTF-8", "--release", "17", "-g", "-d", "fabric-mod/build/deobfuscation/roundtrip-agent-type-annotations-v4/fixture-classes", "decompiled/roundtrip-candidates/type-annotations-v4/tests/JavacTargets.java"],
+        ["C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe", "-Xmx512m", "-cp", "fabric-mod/build/deobfuscation/roundtrip-agent-type-annotations-v4/tool-classes", "TypeAnnotationAuditTest", "fabric-mod/build/deobfuscation/roundtrip-agent-type-annotations-v4/fixture-classes", "fabric-mod/build/deobfuscation/roundtrip-agent-type-annotations-v4/tests-first.json"]
+      ],
+      "compile_exits": [0, 0],
+      "test_exit": 1,
+      "test_count": 174,
+      "failures": 3,
+      "successful_cases": 171,
+      "failure_reason": "Reference target opcode guard incorrectly required invokedynamic for a bound method-reference TYPE_ARGUMENT at qualifier ALOAD_0.",
+      "receipt": "evidence/tests-initial.json",
+      "source_hash_note": "Historical intermediate source/binary was not sealed or hashed as the final source. No claim that this batch ran against the final binary."
+    },
+    {
+      "id": "final-compilation-and-failed-cases-only-recheck",
+      "commands": [
+        ["C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe", "-encoding", "UTF-8", "--release", "17", "-d", "fabric-mod/build/deobfuscation/roundtrip-agent-type-annotations-v4/tool-classes", "fabric-mod/tools/deobfuscation/TypeAnnotationAudit.java", "decompiled/roundtrip-candidates/type-annotations-v4/tests/TypeAnnotationAuditTest.java"],
+        ["C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe", "-Xmx512m", "-cp", "fabric-mod/build/deobfuscation/roundtrip-agent-type-annotations-v4/tool-classes", "TypeAnnotationAuditTest", "fabric-mod/build/deobfuscation/roundtrip-agent-type-annotations-v4/fixture-classes", "fabric-mod/build/deobfuscation/roundtrip-agent-type-annotations-v4/tests-fixture-recheck.json", "--fixture-only"]
+      ],
+      "compile_exit": 0,
+      "test_exit": 0,
+      "test_count": 3,
+      "failures": 0,
+      "previously_successful_cases_skipped": 171,
+      "receipt": "evidence/tests-fixture-recheck.json",
+      "final_source_hashes": "final-inputs.json; recorded after final Java source edits",
+      "real_trial_commands": "evidence/commands/trial-01-lifecycle-controller.json and evidence/commands/trial-02-lifecycle-subscription.json"
+    },
+    {
+      "id": "real-trials-once-each",
+      "runner": ["decompiled/roundtrip-candidates/type-annotations-v4/reproduce.ps1", "-Phase", "Trials"],
+      "exit": 0,
+      "real_scopes": 2,
+      "original_classes_recompiled": 0,
+      "client_classes_loaded": 0,
+      "results": ["ANNOTATION_DIFFERENT", "ANNOTATION_DIFFERENT"],
+      "all_differences_preserved": true
+    }
+  ]
+}
