@@ -1,0 +1,38 @@
+[
+  {
+    "path": "pending dispatch",
+    "change": "raw local pending item; supplier.get assigned directly to T",
+    "evidence": "(Class,Event,Supplier)V PCs 86-95 and 109-115",
+    "sourceDeclarationChanged": false
+  },
+  {
+    "path": "supplier dispatch",
+    "change": "T event local and erased Consumer local",
+    "evidence": "(Class,Supplier)Event PCs 19-28,65-76,116-121",
+    "sourceDeclarationChanged": false
+  },
+  {
+    "path": "consumer dispatch lambda",
+    "change": "rename illegal local consumer to listenerConsumer",
+    "evidence": "synthetic ([Listener],Class,Event)V PCs 29-40",
+    "sourceDeclarationChanged": false
+  },
+  {
+    "path": "paired PRE/POST dispatch",
+    "change": "scoped PRE/POST locals, enhanced array loop, cancellation pattern",
+    "evidence": "(Class,Class,Function,Runnable)V PCs 88-105,117-177,189-206,266-326",
+    "sourceDeclarationChanged": false
+  },
+  {
+    "path": "pending replay",
+    "change": "raw local pending item keeps correlated Class/Consumer erasures",
+    "evidence": "OIHOIRCCRHOIIIRICRRRRCHOHIROOC()V field reads and existing descriptors",
+    "sourceDeclarationChanged": false
+  },
+  {
+    "path": "complete dispatcher enum",
+    "change": "remove incompatible Object casts in Pair.of supplier branches",
+    "evidence": "wrapEvents PCs 7-25,36-46,52-62; all 26 emitted instruction facts equal",
+    "sourceDeclarationChanged": false
+  }
+]

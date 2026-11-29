@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "tool": "RecoveredClassVerifier",
+  "policy": "resolved-class-structure-v1",
+  "scope": "exact relative .class entries present in recompiled directory; no multi-release overlay",
+  "target_classes_loaded_or_executed": false,
+  "selected_scope_matches": false,
+  "whole_original_jar_proven": false,
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "original_class_entries": 17432,
+  "selected": 1,
+  "matched": 0,
+  "mismatched": 1,
+  "original_missing": 0,
+  "unresolved": 0,
+  "original_only_count": 17431,
+  "errors": [],
+  "results": [
+    {
+      "entry": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "recompiled": "<absent>",
+          "original": "[[\"com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\",\"com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\",\"OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\",16409]]",
+          "fact": "class/InnerClasses"
+        },
+        {
+          "recompiled": "<absent>",
+          "original": "\"com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\"",
+          "fact": "class/NestHost"
+        },
+        {
+          "recompiled": "[[0,11,[],[]],[0,20,[],[]],[1,25,[],[[7,[7,[1,\"it/unimi/dsi/fastutil/Pair\"]]]]]]",
+          "original": "[[0,11,[],[]],[255,20,[[0],[0],[7,[7,[1,\"java/util/function/Supplier\"]]]],[]],[255,25,[],[[7,[7,[1,\"it/unimi/dsi/fastutil/Pair\"]]]]]]",
+          "fact": "method/[\"wrapEvents\",\"(Ljava/util/function/Supplier;Ljava/util/function/Supplier;)Lit/unimi/dsi/fastutil/Pair;\"]/Code/StackMapTable"
+        }
+      ],
+      "recompiled_sha256": "06a852351e4809f303f3aed7ad5a0eb9aecbce0c9f9f0b5a29301c813a51013a",
+      "original_sha256": "f251a6a9188262efc266192a6187f5d455e4e2c5617b0d8b51cb323baaeff940"
+    }
+  ],
+  "ignored": [
+    "SourceFile",
+    "SourceDebugExtension",
+    "LineNumberTable",
+    "LocalVariableTable",
+    "LocalVariableTypeTable",
+    "unused constant-pool entries",
+    "constant-pool numbering",
+    "member declaration order",
+    "ldc versus ldc_w encoding",
+    "switch padding"
+  ],
+  "limits": [
+    "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+    "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+    "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+    "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+  ],
+  "every_emitted_class_reported": true
+}
