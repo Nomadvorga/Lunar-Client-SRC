@@ -1,0 +1,20 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHRRIHORRHOCOIOROOCIHROHHCOIRH;
+
+public enum CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    HANDSHAKING,
+    PLAY,
+    STATUS,
+    LOGIN,
+    CONFIGURATION;
+
+
+    private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() {
+    }
+
+    static {
+    }
+}
+
