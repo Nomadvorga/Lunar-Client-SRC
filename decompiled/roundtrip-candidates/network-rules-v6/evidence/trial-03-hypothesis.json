@@ -1,0 +1,18 @@
+{
+  "experiment": 3,
+  "target_compiler_experiment": true,
+  "material_hypothesis": "The only remaining trial-02 adapted failure is the socket helper. Original bytecode assigns ServerSocket to slot 0 before the int result in slot 1 and places the normal close after the catch/suppression block. CFR try-with-resources printed result scope too early, and javac lowers a normal try-with-resources body with a different layout. An explicit nested try/catch with addSuppressed and the normal close after it should recover the original instruction/exception-table layout without inserting original code or frame bytes.",
+  "source_change": "Only OROOHIIIOOCRRHRROHIOHCOHOCHCRH: allocate socket, declare int result, nested catch(Throwable) closes and attaches suppressed close failure, rethrow primary; normal close then return result. IOException fallback and the other method stay unchanged.",
+  "remaining_sources_unchanged": true,
+  "selected_source_units": [
+    "com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+    "com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/HRIIORRRCCIIHRRIOHOHHIHROCIOHI",
+    "com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+    "com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+    "com/moonsworth/lunar/client/util/OICHOCHRCHHIOORCOHIOROOROHOIOO",
+    "com/moonsworth/lunar/client/CCHRCIIOCOOCHICHORRHRRORCHOIOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+  ],
+  "prior_report": "decompiled/roundtrip-candidates/network-rules-v6/evidence/trial-02-pruned-strict-selected.json",
+  "prior_report_sha256": "8ba75db2ffeeed78ffff20916c17339fedd6a5c197fe4b9988d46fa8f900826a",
+  "remaining_target_experiments_after_this": 0
+}
