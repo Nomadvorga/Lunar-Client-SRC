@@ -1,0 +1,232 @@
+{
+  "schema": "acceleration-research-result-v1",
+  "agent": "02-failure-classifier",
+  "task_date": "2026-11-30",
+  "status": "COMPLETE_METADATA_ONLY_RESEARCH",
+  "writes_confined_to": "decompiled/roundtrip-candidates/acceleration-research-v1/02-failure-classifier/",
+  "accepted_client_class_gains": 0,
+  "measured_speedup": null,
+  "execution_boundaries": {
+    "git_used": false,
+    "delegation_used": false,
+    "historical_workflows_rerun": false,
+    "historical_fixtures_rerun": false,
+    "compilers_or_oracles_rerun": false,
+    "historical_imports_or_joins_rerun": false,
+    "target_classes_parsed_afresh": false,
+    "target_classes_loaded_or_executed": false,
+    "network_used": false,
+    "executable_dependencies_downloaded": false,
+    "frozen_verifier_modified": false,
+    "shared_or_sealed_files_modified": false
+  },
+  "artifacts": {
+    "report": "RESULT.md",
+    "prototype": "classifier.mjs",
+    "synthetic_tests": "classifier.test.mjs",
+    "test_results": "synthetic-tests.tap",
+    "json_contract": "contract.schema.json",
+    "json_input_schema_pointer": "/$defs/Input",
+    "json_output_schema_pointer": "/$defs/Output",
+    "synthetic_input": "synthetic-input.json",
+    "synthetic_output": "synthetic-output.json",
+    "saved_metadata_inspector": "inspect-evidence.mjs",
+    "saved_metadata_observations": "observations.json",
+    "inspection_stdout": "inspection-summary.json",
+    "final_inventory": "inventory.json"
+  },
+  "observed_saved_metadata": {
+    "qualification": "Artifact, row and fact occurrences include historical carries, repeated stages and lossless projections. Counts are not unique identities, accepted gains, compiler invocation counts or new target measurements.",
+    "source_workstream_directories": 28,
+    "native_report_representations": 134,
+    "compressed_native_reports": 16,
+    "native_reports_quarantined_by_prototype": 0,
+    "selected_row_occurrences": 1393,
+    "status_occurrences": {
+      "MATCH": 1102,
+      "MISMATCH": 254,
+      "UNRESOLVED": 32,
+      "ORIGINAL_MISSING": 5
+    },
+    "native_40_fact_boundary_row_occurrences": 35,
+    "clipped_value_row_occurrences": 161,
+    "unsupported_attribute_reason_occurrences": {
+      "unsupported field attribute RuntimeInvisibleTypeAnnotations": 19,
+      "unsupported method attribute RuntimeInvisibleTypeAnnotations": 13
+    },
+    "equal_selected_evidence_content_groups": 25,
+    "compiler_related_text_files_selected_by_filename": 181,
+    "compiler_related_text_nonempty_files": 45,
+    "parsed_english_javac_source_diagnostic_occurrences": 211,
+    "compiler_print_cap_notices": 1,
+    "compiler_inventory_caveat": "Includes empty stdout, version queries and compiler-carry disassembly. Scope phase and numeric exit are deliberately unknown in the inspection until explicit native receipts are consumed.",
+    "malformed_json_inputs": 0,
+    "files_skipped_over_25_MiB_cutoff": 0,
+    "gzip_max_expanded_bytes": 67108864,
+    "pointers": {
+      "file_hashes_and_report_counts": "observations.json#/report_index",
+      "root_schema_variants": "observations.json#/schema_variants",
+      "scopes": "observations.json#/source_scopes",
+      "capped_compiler_log": "observations.json#/compiler_log_index",
+      "exact_examples": "observations.json#/examples",
+      "compiler_examples": "observations.json#/compiler_examples",
+      "supplements": "observations.json#/supplemental_observations"
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "kind": "OBSERVED_AND_SOURCE_DERIVED",
+      "summary": "Native strict statuses, report errors and compiler exits are separate dimensions. Unsupported attributes remain UNRESOLVED and can hide any further discrepancy.",
+      "evidence": ["E1", "E2", "E8"],
+      "classification": ["UNSUPPORTED_ATTRIBUTE", "UNRESOLVED_PARSE_OR_INPUT", "REPORT_ERROR", "MISSING_EXACT_ORIGINAL"]
+    },
+    {
+      "id": "F2",
+      "kind": "OBSERVED_AND_SOURCE_DERIVED",
+      "summary": "Compressed full native reports preserve serialized data but still retain first-40 fact and 300-UTF-16-unit value caps. Original-only projections are another independent completeness dimension. Identical clipped displays can represent differing full values.",
+      "evidence": ["E1", "E3", "E4", "E12"],
+      "required_completeness_fields": ["report_representation", "native_fact_inventory", "fact_values"]
+    },
+    {
+      "id": "F3",
+      "kind": "OBSERVED_SAVED_SUPPLEMENT",
+      "summary": "The final event supplement has five owners with two ordered metadata permutation facts apiece, plus a separate owner with seven instruction differences and one frame difference.",
+      "evidence": ["E5"],
+      "saved_owner_row_indices": {
+        "instruction_and_frame": [3],
+        "ordered_metadata_permutations": [14, 27, 31, 38, 43]
+      },
+      "native_status_overridden": false
+    },
+    {
+      "id": "F4",
+      "kind": "OBSERVED_SAVED_SUPPLEMENT",
+      "summary": "HUD editor inverse comparison has ten 4097-to-1 method declaration mask differences: missing ACC_SYNTHETIC, not ACC_BRIDGE or instruction changes.",
+      "evidence": ["E6"],
+      "all_differences": 10,
+      "mask_xor": 4096,
+      "native_status_overridden": false
+    },
+    {
+      "id": "F5",
+      "kind": "OBSERVED",
+      "summary": "Missing explicit dependency classfiles, package/type references, missing methods and excluded-owner source-closure failures need distinct labels. A missing symbol is not proof of a missing JAR or global supplier absence.",
+      "evidence": ["E7", "E8", "E9"],
+      "classification": ["MISSING_DEPENDENCY_CLASSFILE", "MISSING_PACKAGE_REFERENCE", "MISSING_TYPE_REFERENCE", "UNRESOLVED_SYMBOL", "SOURCE_TYPE_OR_OVERRIDE_ERROR", "DECLARATION_COLLISION"]
+    },
+    {
+      "id": "F6",
+      "kind": "SOURCE_DERIVED_AND_PROPOSED_CONTRACT",
+      "summary": "Parse embedded member JSON before suffixes; retain exact owner, descriptor, hashes, namespace and stage. Use canonical tuple signatures, preserve clipped observations separately, and restrict broad families to dashboards.",
+      "evidence": ["E1", "E5"],
+      "prototype_exports": ["classify", "classifyFact", "parseFact"],
+      "automatic_repair_or_acceptance": false
+    }
+  ],
+  "coordinator_contract": {
+    "input_schema": "saved-failure-classifier-input-v1",
+    "output_schema": "saved-failure-classifier-v1-prototype",
+    "input_kinds": ["strict", "compiler"],
+    "caller_verifies_artifact_and_receipt_hash_links": true,
+    "caller_assigns_namespace_stage_role_and_compile_phase": true,
+    "frozen_verifier_source_sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+    "always_acceptance_eligible": false,
+    "planner_pointers": {
+      "quarantine": ["/disposition", "/integrity_issues"],
+      "provenance": ["/scope_id", "/stage_id", "/invocation_id", "/namespace_id", "/comparison_role", "/artifact"],
+      "report_gates": ["/report_errors", "/selected_scope_matches", "/report_limits"],
+      "class_identity": ["/rows/*/entry", "/rows/*/owner", "/rows/*/status", "/rows/*/original_sha256", "/rows/*/recompiled_sha256"],
+      "fact_routing": ["/rows/*/categories", "/rows/*/facts/*/category", "/rows/*/facts/*/member", "/rows/*/facts/*/fact", "/rows/*/facts/*/underlying_family"],
+      "unsupported": ["/rows/*/unsupported/context", "/rows/*/unsupported/attribute", "/rows/*/unsupported/side", "/rows/*/unsupported/member_identity"],
+      "completeness": ["/rows/*/limits/fact_cap_reached_or_unknown", "/rows/*/limits/native_fact_set_exhaustive", "/rows/*/limits/any_values_clipped", "/rows/*/limits/unresolved_can_hide_additional_failures"],
+      "safe_identity": ["/rows/*/exact_key", "/rows/*/exact_signature", "/rows/*/facts/*/member_fact_identity", "/rows/*/facts/*/exact_signature"],
+      "dashboard_only": ["/rows/*/family_key"],
+      "compiler": ["/phase", "/exit_code", "/diagnostics/*/category", "/diagnostics/*/source_path", "/diagnostics/*/source_line", "/diagnostics/*/symbol", "/diagnostics/*/location", "/diagnostics/*/missing_class", "/diagnostics/*/raw_block", "/limits/compiler_reported_cap", "/limits/diagnostic_inventory_exhaustive", "/stderr_text"]
+    },
+    "pointer_notation": "Asterisks above are consumer path templates, not literal RFC 6901 pointers. Every emitted evidence pointer uses actual numeric indices.",
+    "supplement_families": [
+      {
+        "family": "event-bytecode",
+        "source": "decompiled/roundtrip-candidates/events-payload-v8/evidence/03-frames-bytecode.json",
+        "row_path_template": "/results/i",
+        "hash_fields": ["originalSha256", "candidateSha256"],
+        "differences_path_template": "/results/i/strictParserSupplement/allDifferences",
+        "count_field": "allDifferenceCount",
+        "difference_fields": {"fact": "fact", "original": "original", "recompiled": "candidate"}
+      },
+      {
+        "family": "unchanged-oracle-all-facts-v1",
+        "source": "decompiled/roundtrip-candidates/hud-editor-v8/evidence/trial-01/inverse.facts.json",
+        "row_path_template": "/results/i",
+        "hash_fields": ["baselineSha256", "candidateSha256"],
+        "differences_path_template": "/results/i/allDifferences",
+        "count_field": "allDifferenceCount",
+        "difference_fields": {"fact": "fact", "original": "baseline", "recompiled": "candidate"}
+      },
+      {
+        "family": "network-selected-full-facts-v7-v8",
+        "source_template": "decompiled/roundtrip-candidates/network-rules-vN/evidence/selected-full-facts.json",
+        "row_path_template": "/stages/s/classes/c",
+        "stage_fields": ["stage", "archive", "archive_sha256"],
+        "class_fields": ["entry", "sha256", "facts", "all_differences_unclipped"],
+        "original_hash_lookup": "stage=original, exact same entry; use its class sha256",
+        "difference_fields": {"fact": "fact", "original": "original", "recompiled": "recompiled"}
+      }
+    ],
+    "outside_prototype": ["coordinator qualification and acceptance", "source-closure and dependency planning", "artifact signature authentication", "original/candidate stage binding validation", "ordinary versus adapted accounting", "native report generation", "automatic repairs", "localized diagnostic parser coverage"]
+  },
+  "ranked_actions": [
+    {"rank": 1, "action": "Integrate schema/provenance normalization and independent compiler/strict/class/closure dimensions", "rerun_required": false},
+    {"rank": 2, "action": "Expose report representation, native fact cap and clipped value completeness; prefer saved full supplements for explanation", "rerun_required": false},
+    {"rank": 3, "action": "Route exact member/fact identities with multiple categories; do not automatically retry adaptation from a frame-only prefix", "rerun_required": false},
+    {"rank": 4, "action": "Use exact missing-reference witnesses in dependency-closed source planning, especially the excluded event owner", "rerun_required": false},
+    {"rank": 5, "action": "Keep unsupported-attribute parser coverage proposals separately versioned from the frozen verifier", "rerun_required": false}
+  ],
+  "tests": {
+    "kind": "NEW_SYNTHETIC_METADATA_ONLY",
+    "command": "node --test decompiled/roundtrip-candidates/acceleration-research-v1/02-failure-classifier/classifier.test.mjs",
+    "passed": 29,
+    "failed": 0,
+    "exit_code": 0,
+    "saved_output": "synthetic-tests.tap",
+    "json_schema_validation_scope": "JSON parsed and local references resolved; no independent general-purpose JSON Schema validator installed or claimed",
+    "standalone_cli_command": "node decompiled/roundtrip-candidates/acceleration-research-v1/02-failure-classifier/classifier.mjs decompiled/roundtrip-candidates/acceleration-research-v1/02-failure-classifier/synthetic-input.json",
+    "standalone_cli_expected_and_observed_category": "METHOD_FRAME",
+    "standalone_cli_acceptance_eligible": false,
+    "saved_evidence_inspection_command": "node decompiled/roundtrip-candidates/acceleration-research-v1/02-failure-classifier/inspect-evidence.mjs",
+    "saved_evidence_inspection_exit_code": 0
+  },
+  "limitations": [
+    "V8 saved handoff observations remain unaccepted unless the coordinator independently qualifies them.",
+    "The classifier never promotes an individual MATCH, complete selected scope, compiler success or supplemental equal facts into accepted source closure.",
+    "A native report at 40 facts can hide further differences; a native UNRESOLVED can hide all comparison differences.",
+    "Gzip is lossless only for what the verifier serialized. A full native report can contain clipped or capped details.",
+    "Original-only lists are unselected, unparsed and unverified by this policy.",
+    "The reason for an unsupported attribute does not serialize failing side or exact member descriptor.",
+    "Plain compiler messages do not supply reliable JVM descriptors or prove globally absent suppliers.",
+    "English source diagnostic grammar is a prototype. Localized/global/-XDrawDiagnostics input remains raw and incomplete.",
+    "Artifact/receipt hashes and provenance are supplied by the caller; the pure classifier does not independently authenticate them.",
+    "No benchmark, recovery speedup, full-client build, runtime equivalence or original source-text identity was established.",
+    "The initial Python alias command exited 1; implementation used installed Node. A guessed read-only receipt path was absent and is not cited as evidence."
+  ],
+  "evidence": [
+    {"id": "E1", "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java", "lines": [[143,145],[211,257],[260,312],[559,569],[643,663],[692,694]], "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991"},
+    {"id": "E2", "path": "decompiled/roundtrip-candidates/cycle-index-v7/all-failed-selected-observations.json", "lines": [[33,47]], "pointer": "/observations/1/result"},
+    {"id": "E3", "path": "decompiled/roundtrip-candidates/apollo-runtime-v8/evidence/trials/hypothesis-1/strict.selected.json", "lines": [[18,32],[46,56]], "pointers": ["/results/0", "/limits", "/originalOnlyOmission"]},
+    {"id": "E4", "path": "decompiled/roundtrip-candidates/apollo-runtime-v8/evidence/trials/hypothesis-1/strict.report-pins.json", "lines": [[1,6]], "pointers": ["/fullSha256", "/gzipSha256", "/completeReadback"]},
+    {"id": "E5", "path": "decompiled/roundtrip-candidates/events-payload-v8/evidence/03-frames-bytecode.json", "pointers": ["/role", "/results/3/strictParserSupplement/allDifferences", "/results/14/strictParserSupplement/allDifferences", "/results/27/strictParserSupplement/allDifferences", "/results/31/strictParserSupplement/allDifferences", "/results/38/strictParserSupplement/allDifferences", "/results/43/strictParserSupplement/allDifferences"]},
+    {"id": "E6", "path": "decompiled/roundtrip-candidates/hud-editor-v8/evidence/trial-01/inverse.facts.json", "pointers": ["/schema", "/results/0/baselineFactCount", "/results/0/candidateFactCount", "/results/0/equalFactCount", "/results/0/allDifferenceCount", "/results/0/allDifferences"]},
+    {"id": "E7", "path": "decompiled/roundtrip-candidates/events-payload-v8/evidence/01-compile-stderr.log", "lines": [[16,18],[104,112]]},
+    {"id": "E8", "path": "decompiled/roundtrip-candidates/events-payload-v8/evidence/04-compile-stderr.log", "lines": [[1,10]], "related": [{"path": "decompiled/roundtrip-candidates/events-payload-v8/evidence/04-compile-result.json", "pointer": "/exitCode"}, {"path": "decompiled/roundtrip-candidates/events-payload-v8/evidence/04-raw-strict-full.json", "pointer": "/errors/0"}]},
+    {"id": "E9", "path": "decompiled/roundtrip-candidates/events-payload-v8/RESULT.md", "lines": [[82,99]]},
+    {"id": "E10", "path": "decompiled/roundtrip-candidates/lifecycle-settings-v8/evidence/trial-02-raw-strict-full.json", "pointer": "/results/5"},
+    {"id": "E11", "path": "decompiled/roundtrip-candidates/network-rules-v8/evidence/trial-01-raw-strict-compression.json", "lines": [[1,8]]},
+    {"id": "E12", "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial01/strict-raw.json", "pointer": "/results/10/differences/0"},
+    {"id": "E13", "path": "decompiled/roundtrip-candidates/events-payload-v7/evidence/01-compile-stderr.log", "qualification": "Saved log prints 100 source diagnostics and an explicit javac error-cap notice."},
+    {"id": "E14", "path": "decompiled/roundtrip-candidates/cycle-index-v7/report-representation-audit.json", "lines": [[3,45]]},
+    {"id": "E15", "path": "decompiled/roundtrip-candidates/client-values-v8/evidence/trials/trial01/compile.invocation.json", "lines": [[2,4],[26,36]]},
+    {"id": "E16", "path": "decompiled/roundtrip-candidates/hud-editor-v8/evidence/commands/trial-01-compile.result.json", "lines": [[4,17]]},
+    {"id": "E17", "path": "decompiled/roundtrip-candidates/client-session-v8/RESULT.md", "lines": [[41,41]]}
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lunar-recovery:prototype:owner-closure-plan-input-v1",
+  "title": "Metadata-only owner closure planner prototype input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "compiler_context", "target_universe", "externals", "units", "edges"],
+  "properties": {
+    "schema": {"const": "owner-closure-plan-input-v1"},
+    "compiler_context": {"type": "string", "minLength": 1},
+    "target_universe": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/owner"}},
+    "externals": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["owner", "status", "compiler_context", "evidence"],
+        "properties": {
+          "owner": {"$ref": "#/$defs/owner"},
+          "status": {"enum": ["qualified", "unqualified"]},
+          "compiler_context": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "members", "closure_complete", "edges_complete", "eligible", "blockers"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "members": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/owner"}},
+          "closure_complete": {"type": "boolean"},
+          "edges_complete": {"type": "boolean"},
+          "eligible": {"type": "boolean"},
+          "selected_before": {"type": "boolean"},
+          "evidence": {"type": "string", "minLength": 1},
+          "blockers": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["code", "evidence"],
+              "properties": {
+                "code": {"type": "string", "minLength": 1},
+                "evidence": {"type": "string", "minLength": 1},
+                "entry": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "from", "to", "kind", "strength", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "from": {"$ref": "#/$defs/owner"},
+          "to": {"$ref": "#/$defs/owner"},
+          "kind": {"enum": ["inheritance", "interfaces", "descriptor", "annotation", "methodcode", "bootstrap", "metadata", "source-import", "source-type", "signature", "compiler-diagnostic", "lookup-abi", "reflectionstring"]},
+          "strength": {"enum": ["hard", "advisory"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "allOf": [{"if": {"properties": {"kind": {"const": "reflectionstring"}}}, "then": {"properties": {"strength": {"const": "advisory"}}}, "else": {"properties": {"strength": {"const": "hard"}}}}]
+      }
+    }
+  },
+  "$defs": {
+    "owner": {"type": "string", "minLength": 1, "maxLength": 4096,
+      "pattern": "^(?!/)(?!.*//)(?!.*[.\\\\:\\s\\u0000-\\u001f]).*[^/]$"}
+  },
+  "$comment": "Cross-record uniqueness, exact ownership, fixed target-deny policy, and qualified context equality require semantic validation. Context qualification, completeness, pins and proof eligibility must be verified by the integrating adapter; no boolean is a new compiler or verifier result. This schema is a contract artifact; no third-party JSON Schema engine is bundled."
+}

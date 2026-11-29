@@ -77,7 +77,12 @@ JAR. See `fabric-mod/docs/deobfuscation/ORIGINAL-ROUNDTRIP.md` for commands,
 compiler lookup exclusions and the distinction between a scoped structural match
 and whole-client parity. UI byte checks are documented in
 `ui-recovery/docs/FIDELITY-CHECK.md`.
-The latest fifteen-workstream checkpoint and deduplicated progress ledger are
+Current acceleration tooling and the correction of earlier unsupported readiness
+estimates are documented in
+`fabric-mod/docs/deobfuscation/roundtrip/ACCELERATION-RESEARCH.md`. The current
+independently committed confirmation covers 453 of 17,432 original classes
+(approximately 2.60%); whole-client readiness remains unknown.
+The latest sealed fifteen-workstream checkpoint and deduplicated progress ledger are
 indexed in `fabric-mod/docs/deobfuscation/roundtrip/SEVENTH-CYCLE.md`. Ordinary
 compilation, adapted class proofs and the separate WebOSR archive retain distinct
 evidence. The durable source selection under

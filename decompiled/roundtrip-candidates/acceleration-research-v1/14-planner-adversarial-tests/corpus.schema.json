@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:synthetic:planner-adversarial-corpus:1",
+  "title": "Portable NEW synthetic planner adversarial corpus envelope",
+  "description": "This schema validates fixture packaging, not report validity: input intentionally includes malformed report documents and byte streams. CONTRACT.md specifies the proposed report semantics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "synthetic", "expected_contract", "cases"],
+  "properties": {
+    "format": {"const": "planner-adversarial-corpus/1"},
+    "synthetic": {"const": true},
+    "expected_contract": {"const": "CONTRACT.md"},
+    "cases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/case"}}
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "purpose", "input", "expected"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]+$"},
+        "category": {"type": "string", "minLength": 1},
+        "purpose": {"type": "string", "minLength": 1},
+        "input": {"type": "object", "description": "Untrusted synthetic request/report/cache input, deliberately not constrained to valid reports."},
+        "expected": {"$ref": "#/$defs/expected"}
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "reasons", "plan_groups", "blocked_owners", "cache", "accepted", "commands"],
+      "properties": {
+        "decision": {"enum": ["READY_REVIEW", "BLOCKED", "REJECTED"]},
+        "reasons": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "plan_groups": {"type": "array", "items": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}},
+        "blocked_owners": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "cache": {"enum": ["ABSENT", "NOT_USED", "HIT_RECOMPUTED", "IGNORED_INCOMPLETE_KEY", "IGNORED_STALE", "IGNORED_CONCURRENT", "IGNORED_CORRUPT", "IGNORED_UNSAFE_PAYLOAD"]},
+        "accepted": {"const": false},
+        "commands": {"const": []}
+      }
+    }
+  }
+}

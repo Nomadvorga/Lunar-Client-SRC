@@ -1,0 +1,45 @@
+{
+  "schema": "saved-failure-classifier-input-v1",
+  "kind": "strict",
+  "scope_id": "NEW-SYNTHETIC-ONLY",
+  "namespace_id": "synthetic-original",
+  "stage_id": "synthetic-raw",
+  "comparison_role": "synthetic-control",
+  "verifier_source_sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+  "artifact": {
+    "path": "synthetic-never-an-original-proof.json",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "report": {
+    "schema_version": 1,
+    "tool": "RecoveredClassVerifier",
+    "policy": "resolved-class-structure-v1",
+    "original_jar_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "selected": 1,
+    "matched": 0,
+    "mismatched": 1,
+    "unresolved": 0,
+    "original_missing": 0,
+    "selected_scope_matches": false,
+    "target_classes_loaded_or_executed": false,
+    "original_only_count": 0,
+    "errors": [],
+    "limits": ["NEW SYNTHETIC METADATA ONLY; NO CLIENT EVIDENCE"],
+    "results": [
+      {
+        "entry": "synthetic/A.class",
+        "status": "MISMATCH",
+        "reason": "canonical class structure differs (first 40 differing facts retained)",
+        "original_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "recompiled_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "differences": [
+          {
+            "fact": "method/[\"run\",\"(Ljava/lang/String;)V\"]/Code/StackMapTable",
+            "original": "[[255,2,[],[]]]",
+            "recompiled": "[[0,2,[],[]]]"
+          }
+        ]
+      }
+    ]
+  }
+}

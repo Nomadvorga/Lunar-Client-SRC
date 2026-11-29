@@ -1,0 +1,163 @@
+{
+  "schema": "acceleration-research-child-result-v1",
+  "agent": 12,
+  "date": "2026-11-30",
+  "scope": "12-original-archive-index",
+  "status": "RESEARCH_AND_SYNTHETIC_PROTOTYPES_COMPLETE",
+  "productionIndexImplemented": false,
+  "productionIndexBuilt": false,
+  "acceptedRecoveryGains": 0,
+  "summary": "Propose an immutable archive-member catalog plus entry-independent hash-keyed class facts and separately keyed source/closure views. Preserve owner/nest/member/archive identities and reject stale or untrusted reuse.",
+  "artifacts": {
+    "report": "RESULT.md",
+    "wireSchema": "schema.json",
+    "wireSchemaId": "urn:lunar-recovery:original-archive-index:v1",
+    "wireExamples": "synthetic-wire-examples.jsonl",
+    "bytePrototype": "prototype.cjs",
+    "byteTests": "test-outcomes.json",
+    "schemaPrototype": "validate-contract.cjs",
+    "schemaTests": "schema-checks.json"
+  },
+  "observedSavedEvidence": {
+    "report": "fabric-mod/build/deobfuscation/bytecode/report.json",
+    "jsonPointers": ["/input", "/counters", "/artifacts", "/limits", "/interpretation"],
+    "originalArchiveExpectedSha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+    "originalArchiveReportedBytes": 58984756,
+    "reportedArchiveEntries": 18610,
+    "reportedParsedClassEntries": 17432,
+    "reportedFailedClassEntries": 0,
+    "reportedMultiReleaseClassEntries": 0,
+    "reportedInstructionReferenceRows": 1139661,
+    "reportedReferencesCsvBytes": 569468608,
+    "freshArchiveVerification": false,
+    "largeCsvReadOrHashPerformed": false
+  },
+  "graphContract": {
+    "recordTypes": ["manifest", "archiveMember", "classFacts", "parseFailure", "sourceBinding", "closureView"],
+    "archiveMemberKey": ["archiveSha256", "centralDirectoryOrdinal"],
+    "parsedClassKey": ["parserKey", "uncompressedClassSha256"],
+    "declarationKey": ["parsedClassKey", "kind", "declarationOrdinal"],
+    "symbolKey": ["kind", "owner", "name", "descriptor"],
+    "sourceBindingKey": ["sourceInventorySha256", "unitKey", "association"],
+    "graphEdges": ["ARCHIVE_MEMBER_BINDS_CLASS_CONTENT", "SUPER", "INTERFACE", "TYPE_REFERENCE", "MEMBER_REFERENCE", "INNER_OUTER", "ENCLOSING", "NEST_HOST", "NEST_MEMBER", "PERMITTED_SUBCLASS", "BOOTSTRAP_STATIC_LINKAGE", "SOURCE_UNIT_ASSOCIATION"],
+    "memberDispatch": "SYMBOLIC_UNRESOLVED",
+    "dynamicReferences": "UNKNOWN",
+    "sourceOnlyDynamicReferences": "UNKNOWN",
+    "releasePolicy": "PHYSICAL_NO_OVERLAY",
+    "closureDefaultReleasePolicy": "EXACT_BASE_NO_OVERLAY",
+    "casePolicy": "EXACT_RAW_NAMES; ASCII case-fold collision groups are diagnostic only",
+    "unicodePolicy": "NO_NORMALIZATION",
+    "duplicatePolicy": "ALL_EXACT_DUPLICATE_MEMBERS_INADMISSIBLE_EVEN_IF_BYTES_IDENTICAL",
+    "sourceHintsProveEmittedSet": false,
+    "nestGroupIsCompilationUnit": false,
+    "legacyImporterMustInventOrdinals": false,
+    "legacyImportSchemaProposal": "legacy-bytecode-tables-view-v1"
+  },
+  "cacheIdentity": {
+    "keyEncoding": "SHA256(ASCII(domainTag) || 00 || concatenated U32BE-byte-length-prefixed parts)",
+    "parserIdentityInputs": ["parser source digest", "executed binary/source-launcher digest", "Reader/codec digest", "wire schema digest", "feature profile digest", "limits document digest", "identifier/literal redaction policy digest"],
+    "classCacheEntryIndependent": true,
+    "memberOwnerBindingRecheckedOnCacheHit": true,
+    "crcIsContentIdentity": false,
+    "mtimeSizeOrCentralDirectoryHashIsArchiveIdentity": false,
+    "allowedArchiveBindings": ["IMMUTABLE_ADMISSION", "OFFLINE_SAVED_INDEX_ONLY"],
+    "immutableAdmissionProviderObserved": false,
+    "savedOnlyCurrentPathVerified": false,
+    "unverifiedMutablePathAction": "REJECT_MUTABLE_PATH_UNVERIFIED",
+    "staleRejectReasons": ["archive hash/size mismatch", "parser/config/schema/profile mismatch", "uncommitted or untrusted manifest", "artifact hash/count mismatch", "payload-key mismatch", "unsafe/reparse-point cache path", "source/dependency/transform input mismatch", "release policy mismatch", "required coverage incomplete", "proof original-class hash mismatch"],
+    "negativeCacheAllowed": "Deterministic byte parse/unsupported-version failures under exact parserKey only",
+    "negativeCacheExcluded": ["archive I/O failures", "path-owner binding failures", "traversal budget exhaustion", "untrusted receipts"]
+  },
+  "rankedActions": [
+    {
+      "rank": 1,
+      "priority": "P0",
+      "action": "Create shared saved-table adapter with explicit coverage gaps and exact owner resolution",
+      "integration": [
+        { "path": "fabric-mod/tools/deobfuscation/RecoveryDependencyFrontier.java", "lines": [126, 181] },
+        { "path": "fabric-mod/tools/deobfuscation/FindRecoveryDependencyInputsV5.java", "lines": [139, 190] }
+      ],
+      "boundary": "Saved table import only after independent receipt/artifact validation; do not invent native physical ordinals/CRC/ownership coverage. No large-table import run by this agent."
+    },
+    {
+      "rank": 2,
+      "priority": "P0",
+      "action": "Hash validated bytes before parse-cache lookup; persist entry-free immutable facts",
+      "integration": [
+        { "path": "fabric-mod/tools/deobfuscation/FindRecoveryDependencyInputsV5.java", "lines": [170, 172] },
+        { "path": "fabric-mod/tools/deobfuscation/BytecodeIndex.java", "lines": [283, 313] }
+      ],
+      "boundary": "Current CLASSES.putIfAbsent follows parsing; cached Data currently contains archive entry/release state. Keep binding checks outside reusable facts."
+    },
+    {
+      "rank": 3,
+      "priority": "P1",
+      "action": "Introduce a separately versioned metadata parser and attribute coverage profile",
+      "integration": [
+        { "path": "fabric-mod/tools/deobfuscation/BytecodeIndex.java", "lines": [338, 449] },
+        { "path": "fabric-mod/tools/deobfuscation/RecoveryDependencyFrontier.java", "lines": [213, 250] },
+        { "path": "fabric-mod/tools/deobfuscation/ClassAnnotationIndex.java", "lines": [491, 681] },
+        { "path": "fabric-mod/tools/deobfuscation/RecordStructureAudit.java", "lines": [144, 198] }
+      ],
+      "boundary": "Do not modify RecoveredClassVerifier.java or its version/attribute policy. Production attribute/ZIP compatibility remains untested."
+    },
+    {
+      "rank": 4,
+      "priority": "P1",
+      "action": "Build pinned source-unit/closure view and replace dollar-prefix planning hints",
+      "integration": [
+        { "path": "fabric-mod/tools/deobfuscation/RecoveryDependencyFrontier.java", "lines": [373, 383] },
+        { "path": "fabric-mod/tools/deobfuscation/SourceRecovery.java", "lines": [153, 189] },
+        { "path": "fabric-mod/tools/deobfuscation/SourceRecovery.java", "lines": [313, 359] }
+      ],
+      "boundary": "AST/SourceFile/nest hints do not establish anonymous/local emitted sets. SourceRecovery stays parser-only; ordinary/adapted and raw/final identities remain separate."
+    },
+    {
+      "rank": 5,
+      "priority": "P2",
+      "action": "Coordinator runs approved selected production compatibility and cold/warm I/O measurements",
+      "integration": [],
+      "boundary": "Not run here; no wall-clock speedup, production-parser parity or accepted recovery gains claimed."
+    }
+  ],
+  "newTests": {
+    "runtime": "Node v22.22.3",
+    "commands": [
+      "node decompiled/roundtrip-candidates/acceleration-research-v1/12-original-archive-index/prototype.cjs",
+      "node decompiled/roundtrip-candidates/acceleration-research-v1/12-original-archive-index/validate-contract.cjs"
+    ],
+    "byteZipCache": { "passed": 42, "failed": 0, "outcomes": "test-outcomes.json#/tests" },
+    "wireShapes": { "passed": 13, "failed": 0, "outcomes": "schema-checks.json#/tests" },
+    "totalPassed": 55,
+    "totalFailed": 0,
+    "syntheticIdenticalBaseMrPair": { "archiveMembers": 2, "parseCalls": 1, "parseCacheHits": 1, "wrongOwnerRecheckedAndRejected": true },
+    "originalArchivesOpened": 0,
+    "originalArchiveHashes": 0,
+    "jvmStarted": false,
+    "targetClassesLoaded": false,
+    "performanceSpeedupMeasured": false,
+    "productionParserCompatibilityProven": false
+  },
+  "limitations": [
+    "Prototype class UTF constant-pool parsing is ASCII-only; no general modified UTF-8, descriptor/bytecode verifier or complete CP validation.",
+    "Prototype ZIP parsing uses tiny in-memory bytes, stored/deflate only, rejects ZIP64/data descriptors/directories, and does not cover all overlap/trailing-deflate cases.",
+    "Shape checker implements only JSON Schema keywords used here; cross-record semantic invariants need separate production validation.",
+    "Wire examples use synthetic placeholder digests; they are not original client evidence or committed usable index artifacts.",
+    "Legacy saved CSV lacks raw names, central-directory ordinals, CRCs, original declaration ordering and ownership/complete CP coverage; native records cannot be fabricated from it.",
+    "No trusted immutable admission service was observed or implemented; mutable current-path identity cannot be asserted without it or an authorized fresh full identity measurement.",
+    "Source-only dynamic, reflection, resource, native and runtime-generated references remain UNKNOWN.",
+    "No accepted class count, full-client readiness, build, runtime parity or original source-text identity claim changes."
+  ],
+  "compliance": {
+    "readSharedReadmeFirst": true,
+    "writesRestrictedToAssignedDirectory": true,
+    "gitUsed": false,
+    "delegationUsed": false,
+    "originalArchivesOpenedOrHashed": false,
+    "historicalCompilersOrFixturesRerun": false,
+    "sharedToolsModified": false,
+    "frozenOracleModified": false,
+    "networkUsed": false,
+    "dependenciesInstalled": false
+  }
+}

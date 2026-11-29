@@ -1,0 +1,143 @@
+{
+  "schema": "acceleration-research-result-v1",
+  "agent": "01-dependency-closure",
+  "date": "2026-11-30",
+  "status": "COMPLETE_METADATA_ONLY_PROTOTYPE_AND_CONTRACT",
+  "write_scope": "decompiled/roundtrip-candidates/acceleration-research-v1/01-dependency-closure/",
+  "summary": "Select the greatest dependency-closed subset of atomic source emission units by reverse exclusion, preserving SCCs and actual-edge rejection witnesses. The saved events optional subset omitted an inherited failed parent; nested-member completeness alone did not prevent its compiler failure.",
+  "accepted_additions": {"ordinary": 0, "adapted": 0, "source_units": 0},
+  "observed_facts": [
+    {
+      "finding": "The historical optional subset selector checked all expected member results for MATCH but did not check inter-unit dependencies before registration.",
+      "evidence": [{"path": "decompiled/roundtrip-candidates/events-payload-v8/register-subset.ps1", "lines": [2, 13]}]
+    },
+    {
+      "finding": "The saved scope-03 compiler succeeded for 41 units / 55 classes; strict selected scope failed with 49 MATCH and 6 MISMATCH. None of those rows is promoted here.",
+      "evidence": [
+        {"path": "decompiled/roundtrip-candidates/events-payload-v8/evidence/03-compilation.json", "lines": [59, 62]},
+        {"path": "decompiled/roundtrip-candidates/events-payload-v8/evidence/03-frames-strict-full.json", "line": 1, "json_pointers": ["/selected_scope_matches", "/selected", "/matched", "/mismatched", "/results"]}
+      ]
+    },
+    {
+      "finding": "The registered 35-unit / 37-class optional subset retained a two-class source unit whose outer extends the excluded failed three-class parent unit. Actual compiler exit was 1 with zero emitted classes and two cannot-find-symbol errors.",
+      "retained_owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+      "excluded_owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+      "evidence": [
+        {"path": "decompiled/roundtrip-candidates/events-payload-v8/evidence/selection.json", "lines": [9838, 9853], "json_pointer": "/selected/34/originalClasses/1/originalSnapshot/super"},
+        {"path": "decompiled/roundtrip-candidates/events-payload-v8/subset-04-registration.json", "line": 30, "json_pointer": "/owners/26"},
+        {"path": "decompiled/roundtrip-candidates/events-payload-v8/subset-04-registration.json", "lines": [258, 285], "json_pointer": "/excludedFailures/5"},
+        {"path": "decompiled/roundtrip-candidates/events-payload-v8/evidence/04-compile-stderr.log", "lines": [1, 10]},
+        {"path": "decompiled/roundtrip-candidates/events-payload-v8/evidence/04-compilation.json", "lines": [42, 44]}
+      ]
+    },
+    {
+      "finding": "The actual donor selector excludes original target implementations and checks target/donor disjointness. Preserve that policy after subset exclusions.",
+      "evidence": [{"path": "decompiled/roundtrip-candidates/events-payload-v8/tools/EventDonorClosure.java", "lines": [24, 39]}]
+    },
+    {
+      "finding": "RecoveryDependencyFrontier is bounded static evidence, not closure. Enclosing filenames do not prove nested source recovery; per-class historical MATCH may come from incomplete scopes.",
+      "evidence": [
+        {"path": "fabric-mod/tools/deobfuscation/RecoveryDependencyFrontier.java", "lines": [375, 392]},
+        {"path": "fabric-mod/tools/deobfuscation/RecoveryDependencyFrontier.java", "lines": [400, 425]},
+        {"path": "fabric-mod/tools/deobfuscation/RecoveryDependencyFrontier.java", "lines": [446, 463]}
+      ]
+    },
+    {
+      "finding": "The saved frontier neighborhood has 334 nodes, 1135 edges, 40 expanded classes, 200 max_depth nodes and opaque Signature/StackMapTable while max_classes_hit is false. It is not the full events graph.",
+      "evidence": [{"path": "decompiled/roundtrip-candidates/dependency-frontier-v4/evidence/measured-01/report.json", "line": 1, "json_pointers": ["/budgets", "/nodes", "/edges", "/max_classes_hit", "/opaque_attributes", "/claims/full_closure"]}]
+    }
+  ],
+  "proposed_algorithm": {
+    "name": "atomic-source-unit-SCC-and-reverse-rejection-v1",
+    "status": "PROTOTYPE_NOT_INTEGRATED",
+    "identity": "Exact canonical slash-separated class owners; explicit class-to-emission-unit map; no dollar-prefix ownership inference.",
+    "edge_direction": "consumer unit -> required provider unit",
+    "atomic_selection": "All members of one source emission unit share one decision, including failed nested members and matching nested members of failed outers.",
+    "initial_rejections": ["explicitly excluded/ineligible unit", "non-MATCH or missing member evidence", "failed compiler scope via adapter eligibility", "incomplete member inventory", "incomplete required-edge coverage", "required excluded original target", "missing/ambiguous/unqualified or stale-context external provider"],
+    "selection": "Compute SCCs, propagate rejection backward over actual hard edges, retain the complement. This is the unique greatest closed subset under fixed monotone context and no capacity constraint.",
+    "witnesses": "Keep all direct reasons and one deterministic shortest real class-edge chain per propagated exclusion, terminal blocker, exact report pointers, component ID, and atomic members. Report previously retained units with rejected parent/provider witnesses.",
+    "advisory_policy": "reflectionstring only; typed dependency edges cannot be silently downgraded",
+    "donor_policy": "The full attempted target_universe stays denied even when owners are excluded. No qualified flag can reintroduce an original target provider.",
+    "scheduling": "Return dependency-first SCC order. Proposed source batches must include whole forward prerequisite closures. Budget packing and target-candidate provider alternatives are separate, unimplemented phases.",
+    "complexity": "Graph core O(V+E), plus deterministic sorting and witness-output cost. Materialized full witness paths may require quadratic space.",
+    "proof_scope": "Recorded metadata/reference closure only; no compiler success, strict acceptance, runtime closure, or source identity claim."
+  },
+  "prototype": {
+    "runtime_observed": "Node v22.22.3",
+    "python_available": false,
+    "dependencies_downloaded": false,
+    "main": "closure-planner.cjs",
+    "api": "const {plan} = require('./closure-planner.cjs'); const result = plan(input);",
+    "cli": "node decompiled/roundtrip-candidates/acceleration-research-v1/01-dependency-closure/closure-planner.cjs input.json",
+    "input_schema": "input.schema.json",
+    "integration_contract": "INTEGRATION.md",
+    "tests": "test-closure.cjs",
+    "saved_evidence_reader": "audit-saved.cjs",
+    "role": "Metadata-only prototype; adds zero client classes and performs zero target compiler/oracle executions."
+  },
+  "actual_tests": {
+    "command": "node decompiled/roundtrip-candidates/acceleration-research-v1/01-dependency-closure/test-closure.cjs",
+    "workdir": "D:/projects/Lunar-client-crack",
+    "passed": 24,
+    "failed": 0,
+    "directed_four_unit_graphs": 4096,
+    "graph_exclusion_configurations": 65536,
+    "all_candidate_subsets_checked": 1048576,
+    "feasible_subsets_found": 96256,
+    "independent_oracle": "Enumerate subsets and compare with union of every valid subset, rather than implementing reverse reachability again.",
+    "other_cases": ["independent owners", "retained child with rejected parent", "transitive exclusions", "correct dependency direction", "safe cycle", "failed cycle plus consumer", "failed outer with matching nested", "retained passing outer with failing nested witness", "dependency on nested member", "literal dollar top-level owner", "target donor bypass rejection", "qualified external and stale context", "reflection advisory policy", "typed edge downgrade rejection", "self edge", "terminal witness", "coverage truncation", "incomplete inventory", "duplicate ownership/edges", "unmapped source/missing gates", "deterministic shortest witness", "dependency-first order", "1500-unit safe chain"],
+    "artifact": "test-results.json"
+  },
+  "actual_saved_metadata_inspection": {
+    "command": "node decompiled/roundtrip-candidates/acceleration-research-v1/01-dependency-closure/audit-saved.cjs",
+    "assertions_passed": true,
+    "attempted_target_universe": {"units": 43, "classes": 57},
+    "scope03": {"units": 41, "classes": 55, "compiler_exit": 0, "selected_scope_matches": false, "MATCH": 49, "MISMATCH": 6},
+    "optional_subset": {"units": 35, "classes": 37, "compiler_exit": 1, "emitted_classes": 0},
+    "excluded_failure_closures": {"units": 6, "classes": 18, "removed_member_MATCH_rows": 12},
+    "partial_graph_edges": 14,
+    "partial_graph_policy": "Only saved original super/interfaces edges whose providers lie in the attempted target universe; all units explicitly mark required-edge coverage incomplete.",
+    "upper_bound_after_known_exclusions": {"units": 34, "classes": 35, "safe_to_dispatch": false},
+    "strict_metadata_selected_units": 0,
+    "coverage_gap_units": 41,
+    "verified": ["saved strict report hash equals subset basisReportSha256", "registered expected entries equal saved optional compilation expected entries", "exact saved member inventory/result membership", "actual original snapshot edge matches saved compiler diagnostic"],
+    "artifacts": ["saved-evidence-audit.json", "saved-metadata-input.json", "saved-metadata-plan.json"],
+    "input_pin_location": "saved-evidence-audit.json#/inputs",
+    "claims": "New read-only inspection of sealed saved evidence, not a new historical compiler/verifier measurement."
+  },
+  "ranked_actions": [
+    {"priority": "P0", "action": "Gate subset registration on known required dependencies; reject retained owners reaching failed/excluded parents and preserve exact witnesses. Keep all 57 attempted original targets denied as donors."},
+    {"priority": "P0", "action": "Add explicit member/edge completeness, compiler context pins, coverage gaps, failed-scope distinctions, pipeline identity and qualified-provider records to saved planning input."},
+    {"priority": "P1", "action": "Integrate the metadata graph core after a verified saved-report adapter, preserving whole source units, SCCs and reverse rejection witnesses. Keep verifier/policy frozen."},
+    {"priority": "P1", "action": "Qualify source-only import/type and transitive declaration/generic ABI coverage before dispatch; partial saved bytecode references are insufficient."},
+    {"priority": "P2", "action": "Add deterministic budgeted prerequisite-closure packing, compact witness storage and later meaningful authorized measurements. Do not claim an unmeasured speedup."}
+  ],
+  "integration_boundaries": {
+    "provided": ["concrete graph input JSON Schema", "iterative SCC implementation", "reverse exclusion greatest-subset core", "class-level rejection witnesses", "dependency-first component DAG order", "new synthetic tests and exhaustive oracle", "saved-evidence negative regression", "detailed adapter/scheduling contract"],
+    "not_implemented": ["strict JSON parser with duplicate-key rejection", "main planner adapter", "full source/classfile dependency parser", "archive rescan", "external declaration resolver/qualification service", "pipeline/source hash validation for arbitrary inputs", "budget packer", "earlier target-candidate provider alternatives", "fresh compiler/strict acceptance"],
+    "coordinator_owned": ["shared integration edits", "new versioned metadata adapters", "separately authorized future compiler/proof tasks", "registration and acceptance", "repository documentation and Git"]
+  },
+  "limitations": [
+    "No fully dependency-closed events subset is proved; 34 units / 35 classes is only a known-edge upper bound.",
+    "Input completeness/eligibility/qualification booleans and context labels require trusted adapter validation; the graph core cannot prove them.",
+    "Standard JSON.parse does not reject duplicate JSON object keys; production ingestion must add strict parsing.",
+    "No external JSON Schema validation engine was installed or run; the prototype performs its own semantic graph checks.",
+    "Saved source-closure inventory was checked against saved reports, not independently re-established from original archive bytes.",
+    "Saved frontier neighborhood is separate from the events graph and remains bounded/opaque.",
+    "Greatest-set proof assumes fixed monotone context and no pairwise incompatibility or hard capacity constraint.",
+    "Full rejection paths can produce quadratic output; production should store compact next-edge witnesses.",
+    "No runtime/JVM/client readiness, behavior/source-text identity, fresh strict acceptance, or speedup was established."
+  ],
+  "execution_boundaries": {
+    "historical_workflow_compiler_oracle_fixture_reruns": 0,
+    "client_or_native_execution": false,
+    "git_used": false,
+    "delegated": false,
+    "service_endpoints_contacted": false,
+    "executable_dependencies_downloaded": false,
+    "shared_or_sealed_files_modified": false,
+    "background_work_started": false,
+    "writes_finished_before_handoff": true
+  },
+  "deliverables": ["RESULT.md", "result.json", "INTEGRATION.md", "input.schema.json", "closure-planner.cjs", "test-closure.cjs", "test-results.json", "audit-saved.cjs", "saved-evidence-audit.json", "saved-metadata-input.json", "saved-metadata-plan.json"]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "acceleration-research-v1-result",
+  "agent": 8,
+  "date": "2026-11-30",
+  "status": "COMPLETE_RESEARCH_AND_METADATA_PROTOTYPE_NOT_INTEGRATED",
+  "write_scope": "decompiled/roundtrip-candidates/acceleration-research-v1/08-dependency-suppliers/",
+  "finding": "Reuse saved exact supplier observations, then qualify chosen bytes and API closure for each source scope. Gate source subsets on reverse required source dependencies before javac.",
+  "observed_prototype_results": {
+    "input_manifests": 7,
+    "supplier_observations": 3304,
+    "provider_records": 3248,
+    "distinct_owners": 3197,
+    "owners_with_competing_class_bytes": 45,
+    "saved_mr_owner_refusals": 6,
+    "synthetic_metadata_tests_passed": 33,
+    "synthetic_metadata_tests_failed": 0,
+    "archive_reads": 0,
+    "class_reads": 0,
+    "target_compilers": 0,
+    "new_ordinary_identities": 0,
+    "new_adapted_identities": 0
+  },
+  "ranked_actions": [
+    {"priority":"P0","action":"Source-unit closure and reverse-dependent fixed-point gate on subset selection","evidence":["decompiled/roundtrip-candidates/events-payload-v8/evidence/04-compile-stderr.log:1-10","decompiled/roundtrip-candidates/events-payload-v8/RESULT.md:88-99"]},
+    {"priority":"P0","action":"Import pinned saved supplier schemas with exact owner/entry/ABI and explicit unknown coverage","evidence":["catalog-summary.json#/inputPins","catalog-summary.json#/recurringMissLookups","planner-contract.json"]},
+    {"priority":"P1","action":"Qualify current scope-specific bytes, required member/API closure, exclusions, namespace, target platform and ordered classpath before reuse","evidence":["fabric-mod/tools/deobfuscation/FindRecoveryDependencyInputsV5.java:139-193","fabric-mod/tools/deobfuscation/RecoveryDependencyFrontier.java:101-104,419-424,456-463","decompiled/roundtrip-candidates/hud-modules-v8/prepare_second.py:29-54"]},
+    {"priority":"P1","action":"Represent resource requirements, platform ambiguity, opaque extraction and actual pin timing independently","evidence":["decompiled/roundtrip-candidates/hud-modules-v8/evidence/setup-failure-03.json:9-18","decompiled/roundtrip-candidates/dependency-inputs-v5/RESULT.md:174-179","fabric-mod/tools/deobfuscation/RecoveryDependencyFrontier.java:34-55"]}
+  ],
+  "concrete_findings": [
+    {"id":"five-old-misses-located","classification":"OBSERVED_SAVED_EVIDENCE","references":["decompiled/roundtrip-candidates/dependency-frontier-v4/evidence/measured-01/selected-report.md:17-95","decompiled/roundtrip-candidates/dependency-inputs-v5/local-supplier-catalog.json#/selected_existing_byte_suppliers/0","decompiled/roundtrip-candidates/dependency-inputs-v5/closure-assessment.json#/direct_original_member_requirements"]},
+    {"id":"event-subset-excluded-superclass","classification":"OBSERVED_FAILED_COMPILE","references":["decompiled/roundtrip-candidates/events-payload-v8/evidence/04-compile-stderr.log:1-10"]},
+    {"id":"event-asm-reference-sink-coverage","classification":"OBSERVED_PREPARATION_MISTAKE","references":["decompiled/roundtrip-candidates/events-payload-v8/RESULT.md:45-55","decompiled/roundtrip-candidates/events-payload-v8/tools/EventDonorClosure.java:15-19"]},
+    {"id":"bytebuf-saved-provider-available","classification":"SAVED_DECLARED_INPUT_MISS_WITH_SAVED_SUPPLIER","references":["decompiled/roundtrip-candidates/events-payload-v8/evidence/01-compile-stderr.log:109-112","decompiled/roundtrip-candidates/hud-editor-v7/evidence/dependency-selection.json:69-95"]},
+    {"id":"fastutil-pair-api-miss","classification":"NO_PROVIDER_IN_SEVEN_IMPORTED_MANIFESTS_NOT_GLOBAL_ABSENCE","references":["decompiled/roundtrip-candidates/events-payload-v8/evidence/02-compile-stderr.log:1-5","catalog-summary.json#/recurringMissLookups/1"]},
+    {"id":"native-version-donor-miss-and-gson-boundary","classification":"OBSERVED_PREPARATION_AND_SAVED_THREE_ENTRY_VIEW","references":["decompiled/roundtrip-candidates/hud-modules-v8/evidence/commands/trial-01-compile.stderr.log:19-23","decompiled/roundtrip-candidates/hud-modules-v8/evidence/native-version-dependency-view.json#/entries","decompiled/roundtrip-candidates/hud-modules-v8/evidence/setup-failure-04.json:8-16"]},
+    {"id":"resource-case-overreach","classification":"OBSERVED_PREPARATION_MISTAKE","references":["decompiled/roundtrip-candidates/hud-modules-v8/evidence/setup-failure-03.json:9-18","decompiled/roundtrip-candidates/hud-modules-v8/work.py:74-81"]},
+    {"id":"multi-release-policy-is-separate-from-base-admissibility","classification":"OBSERVED_CODE_AND_SAVED_REFUSALS","references":["fabric-mod/tools/deobfuscation/FindRecoveryDependencyInputsV5.java:164-172","catalog-summary.json#/exclusions"]},
+    {"id":"joml-owner-byte-alternatives","classification":"NEW_METADATA_DERIVATION","references":["catalog-summary.json#/competingByteOwners","catalog-summary.json#/stats/ownersWithCompetingClassBytes"]},
+    {"id":"helper-asm-analysis-missing","classification":"OBSERVED_HELPER_COMPILER_PREPARATION_FAILURE","references":["decompiled/roundtrip-candidates/events-payload-v8/RESULT.md:154-156"]}
+  ],
+  "artifacts": {
+    "report":"RESULT.md",
+    "planner_input_contract":"planner-contract.json",
+    "metadata_catalog":"catalog-prototype.json",
+    "compact_summary":"catalog-summary.json",
+    "catalog_and_graph_logic":"catalog-prototype.mjs",
+    "metadata_importer":"derive-catalog.mjs",
+    "synthetic_tests":"prototype-tests.mjs",
+    "synthetic_test_results":"prototype-tests.json",
+    "terminal_verification":"validation.json",
+    "artifact_inventory":"artifact-index.json"
+  },
+  "commands": [
+    {"command":"node decompiled/roundtrip-candidates/acceleration-research-v1/08-dependency-suppliers/prototype-tests.mjs","exit_code":0,"result":"33 passed, 0 failed; zero real class/archive reads"},
+    {"command":"node decompiled/roundtrip-candidates/acceleration-research-v1/08-dependency-suppliers/derive-catalog.mjs","exit_code":0,"result":"7 input manifests; 3304 observations; 3248 providers; 3197 owners; 45 competing-byte owners"}
+  ],
+  "environment_issue": {"operation":"Read-only shell search with rg","exit_code":1,"reason":"rg not installed","recovery":"Dedicated grep tools and bounded Node JSON reads; no installation"},
+  "pin_qualification":"Seven JSON buffers hashed before prototype parse and reread after. Earlier research reads already occurred. No pre-first-read claim, donor current-byte attestation, JDK preservation measurement or fabricated timing.",
+  "integration_boundaries": ["Coordinator-only shared planner/tools integration","Frozen verifier and policy unchanged","No original archives, sources, overlays or sealed proof edits","No Git, delegation, downloads, target execution or historical job replay","No unqualified whole-donor classpath fallback"],
+  "limitations": ["Metadata-only prototype is not a production classfile/ZIP/ABI verifier","Saved supplier records require current scope-specific byte and ABI qualification","No actual source scope compiled or real dependency closure proved","Pair and Nullable absence applies only to seven imported supplier manifests","No newly verified exact resource requirement","No runtime/native/resource parity or source identity claim","No benchmark or measured speedup","Historical and unreviewed source matches are not accepted gains"],
+  "open_questions": ["Which exact saved or bounded local Pair provider and declaration closure should the coordinator qualify?","Which opaque generic/annotation/API dependencies block each newly registered source scope?","Which runtime resources and computed lookup expressions require their own exact-entry evidence?","Does any outer frontier runner provide the before-content-use pins missing from the native entry point alone?"],
+  "real_byte_use_approved": false,
+  "dependency_closure_proven": false,
+  "runtime_closure_proven": false,
+  "speedup_measured": false
+}

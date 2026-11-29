@@ -1,0 +1,12 @@
+{
+  "schema": "prototype-development-failure-v1",
+  "command": "node decompiled/roundtrip-candidates/acceleration-research-v1/03-declaration-order/test-order.cjs",
+  "initialPassed": 21,
+  "initialFailed": 1,
+  "exitCode": 1,
+  "failedTest": "Attached annotation rejects",
+  "error": "Missing expected exception.",
+  "cause": "The span scanner checked whitespace following the last token before a declaration line but did not require that token to end the previous direct member.",
+  "fix": "Require a direct member boundary (outer open brace, direct field semicolon, or preceding member close brace) before accepting a nested declaration.",
+  "qualification": "A new synthetic prototype test failure, not a compiler/oracle/client experiment. No source or class files were written."
+}

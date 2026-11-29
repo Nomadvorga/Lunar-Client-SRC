@@ -1,0 +1,68 @@
+{
+  "schema": "research08-proposed-dependency-planner-input-v1",
+  "status": "DESIGN_NOT_INTEGRATED",
+  "identity": {
+    "owner": "case-sensitive slash binary name; preserve $",
+    "sourceUnit": "source hash plus exhaustive expected outer/nested/anonymous/synthetic output entries",
+    "supplier": ["archive SHA-256", "exact physical base entry", "entry SHA-256", "declared owner"],
+    "resource": ["exact case-sensitive path", "archive SHA-256", "entry SHA-256", "lookup context"],
+    "adaptedSupplier": "separate identity binding original supplier, transformation spec/tool/output hashes and reversibility audit"
+  },
+  "requiredTopLevelInputs": [
+    "originalArchivePin", "selectedSourceUnits", "reservedSelectedOriginalEntries", "sourceDependencyEdges",
+    "supplierCandidates", "explicitSupplierChoices", "acceptedSupplierReceipts", "targetPlatformReceipts",
+    "resources", "classpathOrderedSlots", "compilerOptions", "namespaceMappingSpecPin", "extractorCoverage"
+  ],
+  "nodeKinds": {
+    "SELECTED_SOURCE": ["sourceUnitId", "sourcePin", "expectedCompleteClassEntries", "pipeline"],
+    "ACCEPTED_REUSABLE_BYTE_SUPPLIER": ["supplierId", "currentBeforeUseProbeReceipt", "scopeExclusionReceipt", "abiReceipt", "coverage"],
+    "SUPPLIER_CANDIDATE": ["supplierId", "savedMetadataPinsAndPointers", "unknownGates"],
+    "UNKNOWN_DEPENDENCY": ["owner", "reason", "shortestWitness", "blockingForCompile", "boundedSearchQualification"],
+    "RESOURCE": ["exactPathOrUnknownExpression", "lookupContext", "usageWitness", "compileOrRuntimePhase", "probeStatus"],
+    "TARGET_PLATFORM": ["owner", "compilerRelease", "platformImageOrCtSymPin", "exactNameReceipt"]
+  },
+  "edgeFields": ["from", "to", "kind", "evidencePath", "jsonPointerOrLines", "memberName", "descriptor", "opcode", "site", "phase", "required", "coverage", "witness"],
+  "edgeKinds": [
+    "source-inheritance", "source-interface", "source-descriptor", "source-import", "source-annotation",
+    "selected-code-owner", "selected-bootstrap", "selected-metadata", "supplier-declaration",
+    "supplier-signature", "supplier-exception", "supplier-annotation", "resource-lookup", "reflection-hint"
+  ],
+  "unknownReasons": [
+    "NO_IMPORTED_SUPPLIER", "CANDIDATE_NOT_FRESHLY_PROBED", "EXCLUDED_SELECTED_SOURCE", "ABI_UNKNOWN",
+    "ABI_MISMATCH", "AMBIGUOUS_PROVIDER", "PHYSICAL_DUPLICATE", "CLASS_CASE_COLLISION", "MR_REFUSED",
+    "EXTRACTION_COVERAGE_GAP", "MISSING_PLATFORM_RECEIPT", "RESOURCE_UNKNOWN", "DEPTH_OR_CLASS_BUDGET_STOP"
+  ],
+  "acceptanceInvariants": [
+    "Every selected source unit has an exhaustive expected class closure, including all nested entries.",
+    "No original selected implementation, including removed failed selected units, is supplied by a binary lookup view.",
+    "Reverse required source dependents are removed or rescheduled as whole units after every scope reduction.",
+    "Metadata aliases and repeated historical observations are not physical duplicate ZIP entries.",
+    "Every admitted owner has one explicitly chosen physical provider; no order-based hiding of collisions.",
+    "Physical duplicate entries reject even when their bytes agree; case ambiguity is a class ownership check.",
+    "Any versioned alternative refuses admission in this v1 contract; an explicit separately reviewed release policy is future work.",
+    "A passing current byte/ABI receipt does not certify complete source, runtime or resource closure.",
+    "Target compiler release/platform differs from the runtime executing research helpers; a java/ prefix is not a platform receipt.",
+    "Resource requirements and unknown dynamic lookups remain separate from compile byte suppliers.",
+    "No full donor JAR is appended as an unqualified fallback; exact views bind every admitted entry and omitted owner.",
+    "Historical ordinary/adapted/incomplete source observations remain distinct and do not auto-accept supplier candidates."
+  ],
+  "qualificationPipeline": [
+    "Hash and pin source/evidence/tool/spec/JDK inputs before their relevant content use; record timing truthfully.",
+    "Lookup exact owner in saved metadata without directory/archive discovery.",
+    "Require explicit provider choice and approved bounded donor namespace; reject selected implementation overlap.",
+    "Inspect only the chosen archive or sealed exact view: safe paths, exact central-directory multiplicity, class case ambiguity, MR alternatives.",
+    "Read bounded entry bytes, require entry/declared-owner equality and expected SHA-256; parse actual class major and target requirements.",
+    "Probe required member descriptors and access/static/interface/constructor shape; resolve inherited members with a typed witness or keep unknown.",
+    "Follow declaration/signature/exception/annotation edges to a bounded fixed point across explicit existing boundaries; retain opaque attributes and stops.",
+    "Build scope-specific unchanged-byte lookup view or reuse an independently qualified one; preserve resources separately and record adaptation explicitly.",
+    "Read view entries back and pin after preparation and before javac; record actual classpath slot order and complete expanded argv.",
+    "After invocation compare all relevant input pins to their pre-use values; retain failure outputs and receipts."
+  ],
+  "cacheKeyFields": [
+    "catalogInputManifestHashes", "extractorVersionAndAttributeCoverage", "sourceUnitHashes", "reservedSelectedEntries",
+    "requiredEdgeSetAndAbiRequirements", "chosenArchiveAndEntryHashes", "exactLookupViewHash", "namespaceSpecAndToolHashes",
+    "compilerExecutableAndReleasePlatformPins", "orderedClasspathSlotHashes", "compilerOptionsIncludingProcImplicitSourcepath",
+    "resourcePolicyAndResourcePins", "qualificationPolicyVersion"
+  ],
+  "claims": {"implementedProductionResolver": false, "realByteUseApproved": false, "runtimeClosureProven": false}
+}

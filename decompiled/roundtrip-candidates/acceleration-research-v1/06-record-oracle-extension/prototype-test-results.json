@@ -1,0 +1,1802 @@
+{
+  "schema_version": 1,
+  "policy": "record-attribute-metadata-prototype-v1",
+  "executed_at": "2026-11-29T22:15:50.516Z",
+  "runtime": "v22.22.3",
+  "synthetic_only": true,
+  "full_classfile_parser": false,
+  "old_oracle_executed": false,
+  "java_or_compiler_executed": false,
+  "target_classes_loaded_or_executed": false,
+  "strict_match_proven": false,
+  "accepted_class_gains": 0,
+  "limits": {
+    "bytes": 1048576,
+    "pool_bytes": 1048576,
+    "depth": 64,
+    "nodes": 131072
+  },
+  "passed": 160,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "persisted complete metadata parses, all 13 annotation value tags retained",
+      "passed": true
+    },
+    {
+      "name": "absence and present-empty are different",
+      "passed": true
+    },
+    {
+      "name": "identical supported metadata equal, strict proof remains false",
+      "passed": true
+    },
+    {
+      "name": "CP renumbering and unused UTF8 slots do not affect resolved facts",
+      "passed": true
+    },
+    {
+      "name": "component declaration order remains significant",
+      "passed": true
+    },
+    {
+      "name": "component name mutation differs",
+      "passed": true
+    },
+    {
+      "name": "component descriptor mutation differs",
+      "passed": true
+    },
+    {
+      "name": "component attribute physical order is irrelevant after exact parsing",
+      "passed": true
+    },
+    {
+      "name": "signature text mutation differs without erasure normalization",
+      "passed": true
+    },
+    {
+      "name": "missing signature differs from present signature",
+      "passed": true
+    },
+    {
+      "name": "empty annotations attribute is not an absent attribute",
+      "passed": true
+    },
+    {
+      "name": "annotation table order remains significant",
+      "passed": true
+    },
+    {
+      "name": "annotation element-pair order remains conservatively significant",
+      "passed": true
+    },
+    {
+      "name": "annotation array order remains significant",
+      "passed": true
+    },
+    {
+      "name": "visible versus invisible declaration annotations differ",
+      "passed": true
+    },
+    {
+      "name": "visible versus invisible type annotations differ",
+      "passed": true
+    },
+    {
+      "name": "numeric bit identity F 00000000",
+      "passed": true
+    },
+    {
+      "name": "numeric bit identity D 0000000000000000",
+      "passed": true
+    },
+    {
+      "name": "numeric bit identity F 7fc00001",
+      "passed": true
+    },
+    {
+      "name": "numeric bit identity D 7ff8000000000001",
+      "passed": true
+    },
+    {
+      "name": "numeric bit identity J ffffffffffffffff",
+      "passed": true
+    },
+    {
+      "name": "all strict prefixes of complete attribute are refused",
+      "passed": true,
+      "detail": {
+        "prefix_count": 163
+      }
+    },
+    {
+      "name": "trailing data after Record envelope refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "trailing_bytes",
+        "detail": {}
+      }
+    },
+    {
+      "name": "trailing data inside declared payload refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "trailing_bytes",
+        "detail": {}
+      }
+    },
+    {
+      "name": "declared payload length 0 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "trailing_bytes",
+        "detail": {}
+      }
+    },
+    {
+      "name": "declared payload length 1 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "trailing_bytes",
+        "detail": {}
+      }
+    },
+    {
+      "name": "declared payload length 4294967295 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "byte_bound",
+        "detail": {}
+      }
+    },
+    {
+      "name": "declared payload length 1048577 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "byte_bound",
+        "detail": {}
+      }
+    },
+    {
+      "name": "component count greater than payload refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "truncated",
+        "detail": {}
+      }
+    },
+    {
+      "name": "nested attribute count greater than payload refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "truncated",
+        "detail": {}
+      }
+    },
+    {
+      "name": "zero CP index at attribute/name/descriptor offset 0 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_cp_index",
+        "detail": {}
+      }
+    },
+    {
+      "name": "out-of-range CP index at offset 0 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_cp_index",
+        "detail": {}
+      }
+    },
+    {
+      "name": "zero CP index at attribute/name/descriptor offset 8 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_cp_index",
+        "detail": {}
+      }
+    },
+    {
+      "name": "out-of-range CP index at offset 8 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_cp_index",
+        "detail": {}
+      }
+    },
+    {
+      "name": "zero CP index at attribute/name/descriptor offset 10 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_cp_index",
+        "detail": {}
+      }
+    },
+    {
+      "name": "out-of-range CP index at offset 10 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_cp_index",
+        "detail": {}
+      }
+    },
+    {
+      "name": "wrong CP tag in component descriptor refused",
+      "passed": true
+    },
+    {
+      "name": "wide CP hole cannot be a name",
+      "passed": true
+    },
+    {
+      "name": "wide CP terminal slot refused",
+      "passed": true
+    },
+    {
+      "name": "same unknown payload cannot bypass parsing",
+      "passed": true
+    },
+    {
+      "name": "component allowlist refuses Code",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "Code",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses ConstantValue",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "ConstantValue",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses Exceptions",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "Exceptions",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses Synthetic",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "Synthetic",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses Deprecated",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "Deprecated",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses SourceFile",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "SourceFile",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses SourceDebugExtension",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "SourceDebugExtension",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses InnerClasses",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "InnerClasses",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses EnclosingMethod",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "EnclosingMethod",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses BootstrapMethods",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "BootstrapMethods",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses MethodParameters",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "MethodParameters",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses AnnotationDefault",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "AnnotationDefault",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses RuntimeVisibleParameterAnnotations",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "RuntimeVisibleParameterAnnotations",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses RuntimeInvisibleParameterAnnotations",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "RuntimeInvisibleParameterAnnotations",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses StackMapTable",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "StackMapTable",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses LineNumberTable",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "LineNumberTable",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses LocalVariableTable",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "LocalVariableTable",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses LocalVariableTypeTable",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "LocalVariableTypeTable",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses NestHost",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "NestHost",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses NestMembers",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "NestMembers",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses Record",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "Record",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses PermittedSubclasses",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "PermittedSubclasses",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses Module",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "Module",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses ModulePackages",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "ModulePackages",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "component allowlist refuses ModuleMainClass",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_attribute",
+        "detail": {
+          "attr": "ModuleMainClass",
+          "payload_hex": ""
+        }
+      }
+    },
+    {
+      "name": "duplicate nested Signature refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "duplicate_component_attribute",
+        "detail": {
+          "attr": "Signature"
+        }
+      }
+    },
+    {
+      "name": "duplicate nested RuntimeVisibleAnnotations refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "duplicate_component_attribute",
+        "detail": {
+          "attr": "RuntimeVisibleAnnotations"
+        }
+      }
+    },
+    {
+      "name": "duplicate nested RuntimeInvisibleAnnotations refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "duplicate_component_attribute",
+        "detail": {
+          "attr": "RuntimeInvisibleAnnotations"
+        }
+      }
+    },
+    {
+      "name": "duplicate nested RuntimeVisibleTypeAnnotations refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "duplicate_component_attribute",
+        "detail": {
+          "attr": "RuntimeVisibleTypeAnnotations"
+        }
+      }
+    },
+    {
+      "name": "duplicate nested RuntimeInvisibleTypeAnnotations refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "duplicate_component_attribute",
+        "detail": {
+          "attr": "RuntimeInvisibleTypeAnnotations"
+        }
+      }
+    },
+    {
+      "name": "nonpreview Record major 60 accepted by proposed version gate",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            60,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "first",
+              "descriptor": "I",
+              "attributes": []
+            },
+            {
+              "name": "second",
+              "descriptor": "Ljava/lang/String;",
+              "attributes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "nonpreview Record major 61 accepted by proposed version gate",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            61,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "first",
+              "descriptor": "I",
+              "attributes": []
+            },
+            {
+              "name": "second",
+              "descriptor": "Ljava/lang/String;",
+              "attributes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "nonpreview Record major 65 accepted by proposed version gate",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            65,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "first",
+              "descriptor": "I",
+              "attributes": []
+            },
+            {
+              "name": "second",
+              "descriptor": "Ljava/lang/String;",
+              "attributes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "nonpreview Record major 69 accepted by proposed version gate",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            69,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "first",
+              "descriptor": "I",
+              "attributes": []
+            },
+            {
+              "name": "second",
+              "descriptor": "Ljava/lang/String;",
+              "attributes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pre-final Record major 45 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_record_version",
+        "detail": {}
+      }
+    },
+    {
+      "name": "pre-final Record major 58 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_record_version",
+        "detail": {}
+      }
+    },
+    {
+      "name": "pre-final Record major 59 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_record_version",
+        "detail": {}
+      }
+    },
+    {
+      "name": "out-of-policy major 44 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_major_version",
+        "detail": {}
+      }
+    },
+    {
+      "name": "out-of-policy major 70 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_major_version",
+        "detail": {}
+      }
+    },
+    {
+      "name": "Record minor 1 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_minor_preview",
+        "detail": {}
+      }
+    },
+    {
+      "name": "Record minor 65535 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_minor_preview",
+        "detail": {}
+      }
+    },
+    {
+      "name": "legacy supported 45.3 absent Record permitted by fragment gate",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            45,
+            3
+          ],
+          "record_attribute_present": false,
+          "record_components": null
+        }
+      }
+    },
+    {
+      "name": "legacy 45.4 restriction stays conservative",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_minor_preview",
+        "detail": {}
+      }
+    },
+    {
+      "name": "Record placement field refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "misplaced_record",
+        "detail": {}
+      }
+    },
+    {
+      "name": "Record placement method refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "misplaced_record",
+        "detail": {}
+      }
+    },
+    {
+      "name": "Record placement code refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "misplaced_record",
+        "detail": {}
+      }
+    },
+    {
+      "name": "Record placement component refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "misplaced_record",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid component name \"\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_unqualified_name",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid component name \"a.b\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_unqualified_name",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid component name \"a;b\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_unqualified_name",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid component name \"a[b\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_unqualified_name",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid component name \"a/b\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_unqualified_name",
+        "detail": {}
+      }
+    },
+    {
+      "name": "component name angle brackets are not the additional method-name restriction",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            61,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "<angle>",
+              "descriptor": "I",
+              "attributes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "duplicate component name rejected as unsupported shape",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_duplicate_component_name",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field descriptor V refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_descriptor",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field descriptor ()I refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_descriptor",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field descriptor [V refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_descriptor",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field descriptor L; refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_descriptor",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field descriptor Lfoo//Bar; refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_unqualified_name",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field descriptor Iextra refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_descriptor",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field descriptor Lfoo.Bar; refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_unqualified_name",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field descriptor 256-array refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "array_dimensions",
+        "detail": {}
+      }
+    },
+    {
+      "name": "255-dimensional field descriptor parsed structurally",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            61,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "x",
+              "descriptor": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I",
+              "attributes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "field signature grammar Ljava/lang/String;",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            61,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "x",
+              "descriptor": "Ljava/lang/Object;",
+              "attributes": [
+                {
+                  "name": "Signature",
+                  "value": "Ljava/lang/String;"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "field signature grammar TT;",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            61,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "x",
+              "descriptor": "Ljava/lang/Object;",
+              "attributes": [
+                {
+                  "name": "Signature",
+                  "value": "TT;"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "field signature grammar [I",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            61,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "x",
+              "descriptor": "Ljava/lang/Object;",
+              "attributes": [
+                {
+                  "name": "Signature",
+                  "value": "[I"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "field signature grammar Ljava/util/List<*>;",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            61,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "x",
+              "descriptor": "Ljava/lang/Object;",
+              "attributes": [
+                {
+                  "name": "Signature",
+                  "value": "Ljava/util/List<*>;"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "field signature grammar Ljava/util/List<-TT;>;",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            61,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "x",
+              "descriptor": "Ljava/lang/Object;",
+              "attributes": [
+                {
+                  "name": "Signature",
+                  "value": "Ljava/util/List<-TT;>;"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "field signature grammar Lpkg/Outer<TT;>.Inner<Ljava/lang/String;>;",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            61,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "x",
+              "descriptor": "Ljava/lang/Object;",
+              "attributes": [
+                {
+                  "name": "Signature",
+                  "value": "Lpkg/Outer<TT;>.Inner<Ljava/lang/String;>;"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "invalid field signature \"\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_field_signature",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field signature \"I\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_field_signature",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field signature \"V\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_field_signature",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field signature \"()V\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_field_signature",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field signature \"Ljava/util/List<>;\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_field_signature",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field signature \"Ljava/util/List<+I>;\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_field_signature",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field signature \"TT\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_field_signature",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field signature \"Ljava/lang/String;extra\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_field_signature",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field signature \"[V\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_field_signature",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field signature \"Ljava//lang/String;\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_field_signature",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid field signature \"<T:Ljava/lang/Object;>TT;\" refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_field_signature",
+        "detail": {}
+      }
+    },
+    {
+      "name": "signature depth bound fails closed",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "depth_bound",
+        "detail": {}
+      }
+    },
+    {
+      "name": "annotation CP numeric type 3 to 4 refused",
+      "passed": true
+    },
+    {
+      "name": "annotation CP numeric type 4 to 3 refused",
+      "passed": true
+    },
+    {
+      "name": "annotation CP numeric type 5 to 6 refused",
+      "passed": true
+    },
+    {
+      "name": "annotation CP numeric type 6 to 5 refused",
+      "passed": true
+    },
+    {
+      "name": "annotation type must be object descriptor",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_descriptor",
+        "detail": {}
+      }
+    },
+    {
+      "name": "enum type must be object descriptor",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_descriptor",
+        "detail": {}
+      }
+    },
+    {
+      "name": "class annotation descriptor malformed refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_descriptor",
+        "detail": {}
+      }
+    },
+    {
+      "name": "unknown annotation element tag refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_annotation_value_tag",
+        "detail": {
+          "tag": "?"
+        }
+      }
+    },
+    {
+      "name": "duplicate annotation element refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "duplicate_annotation_element",
+        "detail": {}
+      }
+    },
+    {
+      "name": "component type target 0 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_type_target",
+        "detail": {
+          "target_type": 0
+        }
+      }
+    },
+    {
+      "name": "component type target 16 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_type_target",
+        "detail": {
+          "target_type": 16
+        }
+      }
+    },
+    {
+      "name": "component type target 20 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_type_target",
+        "detail": {
+          "target_type": 20
+        }
+      }
+    },
+    {
+      "name": "component type target 22 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_type_target",
+        "detail": {
+          "target_type": 22
+        }
+      }
+    },
+    {
+      "name": "component type target 64 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_type_target",
+        "detail": {
+          "target_type": 64
+        }
+      }
+    },
+    {
+      "name": "component type target 71 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_type_target",
+        "detail": {
+          "target_type": 71
+        }
+      }
+    },
+    {
+      "name": "component type target 255 refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "unsupported_component_type_target",
+        "detail": {
+          "target_type": 255
+        }
+      }
+    },
+    {
+      "name": "invalid type path [[4,0]] refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_type_path",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid type path [[255,0]] refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_type_path",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid type path [[0,1]] refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_type_path",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid type path [[1,1]] refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_type_path",
+        "detail": {}
+      }
+    },
+    {
+      "name": "invalid type path [[2,1]] refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "invalid_type_path",
+        "detail": {}
+      }
+    },
+    {
+      "name": "type path argument index mutation remains significant",
+      "passed": true
+    },
+    {
+      "name": "annotation depth bound fails closed",
+      "passed": true
+    },
+    {
+      "name": "invalid MUTF8 00 refused even unused",
+      "passed": true
+    },
+    {
+      "name": "invalid MUTF8 f09f9a80 refused even unused",
+      "passed": true
+    },
+    {
+      "name": "invalid MUTF8 c181 refused even unused",
+      "passed": true
+    },
+    {
+      "name": "invalid MUTF8 e08081 refused even unused",
+      "passed": true
+    },
+    {
+      "name": "invalid MUTF8 c2 refused even unused",
+      "passed": true
+    },
+    {
+      "name": "invalid MUTF8 e1a0 refused even unused",
+      "passed": true
+    },
+    {
+      "name": "invalid MUTF8 e12080 refused even unused",
+      "passed": true
+    },
+    {
+      "name": "invalid MUTF8 80 refused even unused",
+      "passed": true
+    },
+    {
+      "name": "legal MUTF8 null/supplementary/isolated surrogate stays exact",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_PARSED",
+        "strict_match_proven": false,
+        "facts": {
+          "version": [
+            61,
+            0
+          ],
+          "record_attribute_present": true,
+          "record_components": [
+            {
+              "name": "value",
+              "descriptor": "Ljava/lang/String;",
+              "attributes": [
+                {
+                  "name": "RuntimeVisibleAnnotations",
+                  "value": [
+                    {
+                      "type": "Ltest/A;",
+                      "elements": [
+                        {
+                          "name": "s",
+                          "value": {
+                            "tag": "s",
+                            "value": "\u0000🚀\ud800"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "unsupported CP graph tag refused even unused",
+      "passed": true
+    },
+    {
+      "name": "invalid unused String CP reference refused",
+      "passed": true
+    },
+    {
+      "name": "CP String cannot substitute for annotation UTF8",
+      "passed": true
+    },
+    {
+      "name": "whole fragment byte bound refused",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "byte_bound",
+        "detail": {}
+      }
+    },
+    {
+      "name": "aggregate synthetic pool byte bound refused",
+      "passed": true
+    },
+    {
+      "name": "attribute name must resolve to Record",
+      "passed": true,
+      "detail": {
+        "policy": "record-attribute-metadata-prototype-v1",
+        "status": "PROTOTYPE_METADATA_UNRESOLVED",
+        "strict_match_proven": false,
+        "reason": "not_record_attribute",
+        "detail": {}
+      }
+    },
+    {
+      "name": "unresolved versus parsed pair remains unresolved",
+      "passed": true
+    }
+  ]
+}

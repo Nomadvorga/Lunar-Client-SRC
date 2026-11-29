@@ -1,0 +1,84 @@
+{
+  "schema": "saved-failure-classifier-v1-prototype",
+  "kind": "strict",
+  "scope_id": "NEW-SYNTHETIC-ONLY",
+  "stage_id": "synthetic-raw",
+  "invocation_id": null,
+  "namespace_id": "synthetic-original",
+  "comparison_role": "synthetic-control",
+  "artifact": {
+    "path": "synthetic-never-an-original-proof.json",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "integrity_issues": [],
+  "rows": [
+    {
+      "entry": "synthetic/A.class",
+      "owner": "synthetic/A",
+      "status": "MISMATCH",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "original_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "recompiled_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "categories": [
+        "METHOD_FRAME"
+      ],
+      "unsupported": null,
+      "facts": [
+        {
+          "fact": "method/[\"run\",\"(Ljava/lang/String;)V\"]/Code/StackMapTable",
+          "member": {
+            "member_kind": "method",
+            "name": "run",
+            "descriptor": "(Ljava/lang/String;)V",
+            "suffix": "Code/StackMapTable"
+          },
+          "original": "[[255,2,[],[]]]",
+          "recompiled": "[[0,2,[],[]]]",
+          "values_clipped": false,
+          "category": "METHOD_FRAME",
+          "evidence": {
+            "path": "synthetic-never-an-original-proof.json",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pointer": "/results/0/differences/0"
+          },
+          "member_fact_identity": "[\"saved-failure-classifier-v1-prototype\",\"synthetic-original\",\"synthetic-control\",\"resolved-class-structure-v1\",\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"synthetic/A.class\",\"method\",\"run\",\"(Ljava/lang/String;)V\",\"method/[\\\"run\\\",\\\"(Ljava/lang/String;)V\\\"]/Code/StackMapTable\"]",
+          "exact_signature": "265e1471132f8b3d6959dda17526ab4275b1704e840ac02247637bec7b016d3d"
+        }
+      ],
+      "evidence": {
+        "path": "synthetic-never-an-original-proof.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "pointer": "/results/0"
+      },
+      "limits": {
+        "frozen_cap_policy_bound": true,
+        "observed_fact_count": 1,
+        "fact_cap": 40,
+        "fact_cap_reached_or_unknown": false,
+        "native_fact_set_exhaustive": true,
+        "any_values_clipped": false,
+        "unresolved_can_hide_additional_failures": false,
+        "parse_failure_side_known": false
+      },
+      "acceptance_eligible": false,
+      "family_key": "[\"saved-failure-classifier-v1-prototype\",\"dashboard-only\",[\"METHOD_FRAME\"]]",
+      "exact_key": "[\"saved-failure-classifier-v1-prototype\",\"NEW-SYNTHETIC-ONLY\",\"synthetic-control\",\"synthetic-original\",\"resolved-class-structure-v1\",\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"synthetic-raw\",\"synthetic/A.class\",\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"MISMATCH\",\"canonical class structure differs (first 40 differing facts retained)\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"/results/0\",[{\"fact\":\"method/[\\\"run\\\",\\\"(Ljava/lang/String;)V\\\"]/Code/StackMapTable\",\"original\":\"[[255,2,[],[]]]\",\"recompiled\":\"[[0,2,[],[]]]\"}]]",
+      "exact_signature": "7b34492fb1b19dd20cc6b82e67d1724e9b7fdf2aee618b1a3f28afd80ab87747"
+    }
+  ],
+  "report_errors": [],
+  "target_classes_loaded_or_executed": false,
+  "acceptance_eligible": false,
+  "disposition": "OBSERVED_SELECTED_FAILURE",
+  "policy": "resolved-class-structure-v1",
+  "original_jar_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "report_limits": [
+    "NEW SYNTHETIC METADATA ONLY; NO CLIENT EVIDENCE"
+  ],
+  "selected_scope_matches": false,
+  "original_only": {
+    "count": 0,
+    "names_present": false,
+    "verified": false
+  }
+}

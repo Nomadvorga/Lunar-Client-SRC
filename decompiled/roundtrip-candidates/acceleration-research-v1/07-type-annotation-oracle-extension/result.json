@@ -1,0 +1,188 @@
+{
+  "schema": "acceleration-research-agent-result-v1",
+  "agent": "07",
+  "research_group_size": 15,
+  "topic": "separately versioned exact JVM type-annotation oracle extension",
+  "date": "2026-11-30",
+  "status": "RESEARCH_AND_METADATA_FRAGMENT_PROTOTYPE_COMPLETE",
+  "integration_status": "NOT_INTEGRATED",
+  "write_scope": "decompiled/roundtrip-candidates/acceleration-research-v1/07-type-annotation-oracle-extension/",
+  "summary": "Propose a new full structural policy retaining frozen core facts and ordered annotation pairs; demonstrate all 22 target encodings with new synthetic fragments, without granting strict matches.",
+  "frozen_policy": {
+    "id": "resolved-class-structure-v1",
+    "source": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+    "published_source_sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+    "fresh_text_hash_matches_published_pin": true,
+    "modified": false,
+    "historical_reports_rewritten": false
+  },
+  "proposed_policy": {
+    "id": "resolved-class-structure-v2-type-annotations-exact",
+    "implementation": "new separately named executable, source, build output, tests and report schema",
+    "implemented_as_full_verifier": false,
+    "attributes": ["RuntimeVisibleTypeAnnotations", "RuntimeInvisibleTypeAnnotations"],
+    "contexts": ["CLASS", "FIELD", "METHOD", "CODE"],
+    "target_types_hex": ["00", "01", "10", "11", "12", "13", "14", "15", "16", "17", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "4a", "4b"],
+    "all_target_info_unions": ["type_parameter_target", "supertype_target", "type_parameter_bound_target", "empty_target", "formal_parameter_target", "throws_target", "localvar_target", "catch_target", "offset_target", "type_argument_target"],
+    "element_tags": ["B", "C", "D", "F", "I", "J", "S", "Z", "s", "e", "c", "@", "["],
+    "type_path_kinds": [0, 1, 2, 3],
+    "new_attributes_major_range": [52, 69],
+    "new_attributes_minor": 0,
+    "old_only_version_acceptance": "unchanged v1 behavior: major 45..69; minor 0 or major45 minor0..3",
+    "deferred": ["Record", "record_component_info", "modules", "other unknown attributes", "all independent v1 refusal reasons"],
+    "ordered": ["annotation arrays", "annotation element pairs", "nested element pairs", "type paths", "local/resource range tables", "element arrays", "exception table ordinals"],
+    "presence": "missing, empty, visible, invisible and missing scope remain distinct",
+    "cp_identity": "resolved symbols with exact scalar raw bits and UTF-16 code units; no CP-index identity",
+    "offset_identity": "frozen instruction-ordinal labels; code-end sentinel only for permitted ends",
+    "extra_audit_normalization_allowed": false,
+    "formal_parameter_mapping": "preserve raw u1; descriptor parameter count is only a conservative upper cap, not source ordinal or local-slot mapping",
+    "path_semantic_inhabitation_proven": false,
+    "full_match_rule": "both complete class models parse successfully and every frozen core fact plus every new type-annotation fact agrees",
+    "resource_limits": {
+      "existing_core_max_class_bytes": 67108864,
+      "extension_attribute_bytes": 8388608,
+      "code_bytes_max": 65535,
+      "element_depth": 64,
+      "extension_nodes_aggregate_per_class": 250000,
+      "single_resolved_text_utf16_code_units": 1048576,
+      "aggregate_charged_text_utf16_code_units": 16777216,
+      "serialized_extension_utf8_bytes": 8388608,
+      "whole_report_cap": "required separately in future implementation; no old-only decision change may be hidden"
+    }
+  },
+  "measured_prototype": {
+    "parser": "prototype/type-annotations-v2-prototype.cjs",
+    "tests": "prototype/synthetic-mutations.cjs",
+    "report": "synthetic-test-results.json",
+    "command": "node prototype/synthetic-mutations.cjs",
+    "working_directory": "decompiled/roundtrip-candidates/acceleration-research-v1/07-type-annotation-oracle-extension",
+    "runtime": "Node.js v22.22.3",
+    "test_count": 266,
+    "passed": 266,
+    "failed": 0,
+    "complete_named_suite_on_reported_source_hashes": true,
+    "fixture_origin": "new in-memory metadata fragments only",
+    "positive_fixture_major": 61,
+    "statuses": ["SUPPLEMENTAL_FRAGMENT_EQUAL", "ANNOTATION_DIFFERENT", "UNRESOLVED"],
+    "trusted_supplied_context": true,
+    "full_class_parser": false,
+    "old_tool_imported_or_executed": false,
+    "full_oracle_compatibility_measured": false,
+    "actual_compiler_lowering_measured": false,
+    "offset_width_check": "supplied canonical arrays and offset maps only; no ldc or full bytecode decoder exercised",
+    "source_hashes": "synthetic-test-results.json#/inputs",
+    "limitations": [
+      "CP and modified UTF-8 decoding are supplied rather than implemented",
+      "Signature parsing and enclosing context extraction are not implemented",
+      "Code instructions, handlers and boundary map are trusted supplied synthetic data",
+      "missing or incoherent context can cause an unsuccessful process rather than a typed UNRESOLVED report",
+      "budgets apply to one fragment table rather than a complete class",
+      "all supported major versions are not positively exercised",
+      "no full scope, source closure, class legality, linking, type-flow or runtime check",
+      "no independent parser, fuzz campaign or measured throughput"
+    ]
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "kind": "source_inspection",
+      "finding": "Supplemental audit sorts element pairs and normalizes additional bytecode forms; adopting it wholesale would broaden frozen equality.",
+      "evidence": [
+        {"path": "fabric-mod/tools/deobfuscation/TypeAnnotationAudit.java", "lines": [598, 603]},
+        {"path": "fabric-mod/tools/deobfuscation/TypeAnnotationAudit.java", "lines": [349, 352]},
+        {"path": "fabric-mod/tools/deobfuscation/TypeAnnotationAudit.java", "lines": [408, 419]},
+        {"path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java", "lines": [697, 706]},
+        {"path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java", "lines": [729, 899]}
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "saved_evidence_inspection",
+      "finding": "HUD Visibility outer and builder have method/four-field invisible type-annotation parser barriers; saved complete scope is 1 MATCH and 2 UNRESOLVED, not a recovered closure.",
+      "evidence": [
+        {"path": "decompiled/roundtrip-candidates/hud-editor-v7/evidence/metadata-barriers.json", "pointers": ["/records/0", "/records/1"]},
+        {"path": "decompiled/roundtrip-candidates/hud-editor-v7/evidence/commands/original-disassembly-1.stdout.txt", "lines": [141, 147]},
+        {"path": "saved-evidence-readback.json", "pointers": ["/hud/saved_strict_summary", "/hud/saved_strict_rows"]}
+      ],
+      "fresh_binary_comparison": false
+    },
+    {
+      "id": "F3",
+      "kind": "saved_evidence_inspection",
+      "finding": "Dispatcher original saved javap has 3 invisible type-annotation sections/4 nodes versus none in candidate saved javap; saved assessment also has 7 instruction, 6 handler and 22 frame differences among 38 methods.",
+      "evidence": [
+        {"path": "decompiled/roundtrip-candidates/events-dependency-v5/evidence/dispatcher-implementation-assessment.json", "pointers": ["/instructionDifferentMethods", "/handlerDifferentMethods", "/frameDifferentMethods"]},
+        {"path": "decompiled/roundtrip-candidates/events-dependency-v5/evidence/03-names-bytecode.json", "pointers": ["/results/2/strictParserSupplement"]},
+        {"path": "saved-evidence-readback.json", "pointers": ["/dispatcher/original_saved_disassembly", "/dispatcher/candidate_saved_disassembly"]}
+      ],
+      "difference_categories_overlap": true,
+      "fresh_target_status_assigned": false
+    },
+    {
+      "id": "F4",
+      "kind": "saved_dependency_evidence_and_source_feasibility",
+      "finding": "Pinned bundled Nullable lacks TYPE_USE and TestOnly has SOURCE retention; parser coverage does not solve these source emission obstacles.",
+      "evidence": [
+        {"path": "decompiled/roundtrip-candidates/lifecycle-v3/evidence/annotation-blockers.json", "pointers": ["/actual_original_jar_dependencies", "/Nullable", "/TestOnly"]},
+        {"path": "decompiled/roundtrip-candidates/lifecycle-v3/evidence/setup/javap-annotation-Nullable.json", "pointers": ["/log"]},
+        {"path": "decompiled/roundtrip-candidates/lifecycle-v3/evidence/setup/javap-annotation-TestOnly.json", "pointers": ["/log"]}
+      ],
+      "dependency_replacement_permitted": false
+    },
+    {
+      "id": "F5",
+      "kind": "historical_test_qualification",
+      "finding": "Audit's 174 successful last observations are 171 initial passes plus only 3 corrected rechecks; no complete final-binary run.",
+      "evidence": [{"path": "fabric-mod/docs/deobfuscation/roundtrip/type-annotations-v4.md", "lines": [85, 93]}],
+      "historical_tests_rerun": false
+    }
+  ],
+  "official_sources": "official-sources.json",
+  "saved_evidence": {
+    "collector": "collect-saved-evidence.cjs",
+    "command": "node collect-saved-evidence.cjs",
+    "report": "saved-evidence-readback.json",
+    "input_text_source_pins": 17,
+    "post_read_pins_equal": true,
+    "scope": "saved text/JSON and source; no class or JAR reads",
+    "collector_filter_correction": "exact HUD barrier entries replace same-suffix regex; new text collector rerun only"
+  },
+  "compatibility_gates": [
+    {"id": "G0", "requirement": "Freeze/provenance and separate implementation/policy/cache namespaces", "status": "PENDING_INDEPENDENT_RELEASE_EVALUATION"},
+    {"id": "G1", "requirement": "No-type-attribute old fact/status/decision-diagnostic/selection equivalence", "status": "PENDING_INDEPENDENT_RELEASE_EVALUATION"},
+    {"id": "G2", "requirement": "Old-core projection and negative controls preserve frozen normalization", "status": "PENDING_INDEPENDENT_RELEASE_EVALUATION"},
+    {"id": "G3", "requirement": "Complete final-binary exact metadata suite with independent full-class fixtures", "status": "PENDING_FRAGMENT_DEMONSTRATION_ONLY"},
+    {"id": "G4", "requirement": "Real internally derived Signature/formal/synthetic/enclosing contexts", "status": "PENDING_INDEPENDENT_RELEASE_EVALUATION"},
+    {"id": "G5", "requirement": "Independent decoder and compiler expression/range/handler/label fixtures", "status": "PENDING_INDEPENDENT_RELEASE_EVALUATION"},
+    {"id": "G6", "requirement": "Whole-class limits and complete failure/output behavior without hidden old-only changes", "status": "PENDING_INDEPENDENT_RELEASE_EVALUATION"},
+    {"id": "G7", "requirement": "Real pinned source/dependency/retention feasibility and complete compilation closure", "status": "PENDING_INDEPENDENT_RELEASE_EVALUATION"},
+    {"id": "G8", "requirement": "Authorized independent full-policy HUD/dispatcher saved-pair scope evaluation", "status": "PENDING_INDEPENDENT_RELEASE_EVALUATION"},
+    {"id": "G9", "requirement": "Coordinator policy/closure acceptance before progress accounting", "status": "PENDING_INDEPENDENT_RELEASE_EVALUATION"}
+  ],
+  "ranked_actions": [
+    {"rank": 1, "priority": "P0", "action": "Freeze separate policy and preserve ordered pairs/core labels before integrating"},
+    {"rank": 2, "priority": "P1", "action": "Implement internally derived full context, aggregate budgets and independent new tests"},
+    {"rank": 3, "priority": "P2", "action": "Resolve actual annotation dependency/source emission feasibility before target compilation"},
+    {"rank": 4, "priority": "P3", "action": "Independently evaluate the full HUD Visibility outer/builder closure"},
+    {"rank": 5, "priority": "P4", "action": "Retain dispatcher as negative control until bytecode and nested metadata failures close"},
+    {"rank": 6, "priority": "P5", "action": "Benchmark only complete correct released parsing with fixed acceptance semantics"}
+  ],
+  "compliance": {
+    "writes_outside_assigned_directory": false,
+    "git_used": false,
+    "delegation_used": false,
+    "shared_tools_modified": false,
+    "original_or_generated_client_classes_read": false,
+    "target_classes_loaded_or_executed": false,
+    "historical_compilers_or_oracles_or_tests_executed": false,
+    "sealed_scopes_or_reports_modified": false,
+    "network": "official public Oracle specification text only",
+    "accepted_client_classes_added": 0,
+    "strict_match_proven": false,
+    "runtime_proven": false,
+    "whole_client_proven": false,
+    "speedup_measured": false
+  },
+  "deliverables": ["RESULT.md", "result.json", "official-sources.json", "saved-evidence-readback.json", "synthetic-test-results.json", "collect-saved-evidence.cjs", "prototype/type-annotations-v2-prototype.cjs", "prototype/synthetic-mutations.cjs"],
+  "handoff": "Research is complete; full parser integration, release gates, target evaluation and promotion remain coordinator work."
+}

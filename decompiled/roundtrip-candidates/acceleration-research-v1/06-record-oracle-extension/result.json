@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "agent": "06-record-oracle-extension",
+  "research_group_size": 15,
+  "research_context_date": "2026-11-30",
+  "status": "RESEARCH_COMPLETE_PROPOSED_EXTENSION_NOT_INSTALLED",
+  "summary": "Separately versioned exact Record/component metadata proposal, bounded independent synthetic fragment prototype, saved-evidence diagnostic inventory, and prospective full-class differential gates. Existing UNRESOLVED rows remain unchanged.",
+  "deliverables": {
+    "report": "RESULT.md",
+    "proposal_embedded_in": "RESULT.md",
+    "prototype": "record-metadata-prototype.mjs",
+    "prototype_runner": "test-prototype.mjs",
+    "prototype_fixtures": "synthetic-fixtures.json",
+    "binary_attribute_fragments": ["zero.record-attribute.bin", "annotated.record-attribute.bin"],
+    "actual_prototype_results": "prototype-test-results.json",
+    "saved_evidence_collector": "collect-evidence.mjs",
+    "saved_evidence_extract": "local-evidence.json",
+    "official_sources": "official-sources.json",
+    "future_full_oracle_gates": "differential-mutation-plan.json"
+  },
+  "policy_boundary": {
+    "immutable_original_source": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+    "immutable_original_policy": "resolved-class-structure-v1",
+    "proposed_future_policy": "resolved-class-structure-v2-record-r1",
+    "proposed_future_report_schema": 2,
+    "implemented_prototype_policy": "record-attribute-metadata-prototype-v1",
+    "new_full_class_oracle_implemented": false,
+    "strict_match_proven": false,
+    "legacy_common_fact_preservation_required": true,
+    "record_attribute_stripping_permitted": false,
+    "unknown_equal_raw_bytes_bypass_permitted": false,
+    "legacy_parser_or_policy_changed": false,
+    "old_reports_reclassified": false
+  },
+  "observed_counts": {
+    "scope": "Only the two named saved strict-status JSON files and the four-row saved supplemental selection; not a repository-wide census.",
+    "saved_record_blocked_rows": 6,
+    "unique_record_blocked_diagnostic_identities": 4,
+    "events_unique_identities": 2,
+    "webosr_unique_identities": 2,
+    "selected_originals": 4,
+    "selected_originals_with_Record_attribute": 0,
+    "selected_saved_generations_present": 2,
+    "selected_saved_generations_missing": 2,
+    "present_saved_generation_supplemental_mismatches": 2,
+    "demonstrated_new_strict_matches": 0,
+    "accepted_class_gains": 0,
+    "repository_wide_potential_candidates": null,
+    "projected_future_match_count": null,
+    "measured_recovery_speedup": null
+  },
+  "observed_findings": [
+    {
+      "finding": "v1 explicitly refuses Record and identical unsupported bytes do not bypass parsing.",
+      "evidence": [
+        {"path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java", "lines": [10, 14]},
+        {"path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java", "lines": [271, 294]},
+        {"path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java", "lines": [580, 695]},
+        {"path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java", "lines": [1147, 1165]}
+      ]
+    },
+    {
+      "finding": "Four attempts involving two event identities are saved as Record-blocked UNRESOLVED; attempts are not distinct candidates.",
+      "evidence": [{"path": "decompiled/roundtrip-candidates/events-v4/evidence/proof-01/all-selected-statuses.json", "json_pointers": ["/0", "/1", "/3", "/5"]}]
+    },
+    {
+      "finding": "Two WebOSR identities are saved as Record-blocked UNRESOLVED with metadata retained.",
+      "evidence": [{"path": "decompiled/roundtrip-candidates/webosr-v4/evidence/unresolved.json", "json_pointers": ["/results/0", "/results/1", "/record_attributes_not_removed"]}]
+    },
+    {
+      "finding": "All four selected originals lack Record. The two available saved WebOSR generations add Record and constructor metadata; event generations are missing in this supplemental selection.",
+      "evidence": [
+        {"path": "decompiled/roundtrip-candidates/record-structure-v4/evidence/selected-summary.json", "json_pointers": ["/0", "/1", "/2", "/3", "/2/differences", "/3/differences"]},
+        {"path": "decompiled/roundtrip-candidates/record-structure-v4/evidence/completion-proof.json", "lines": [2, 16]}
+      ]
+    },
+    {
+      "finding": "RecordStructureAudit is supplemental and excludes stack maps/debug from comparison; its major/minor gate and some name restrictions must not be copied as the strict extension.",
+      "evidence": [
+        {"path": "fabric-mod/tools/deobfuscation/RecordStructureAudit.java", "lines": [68, 69]},
+        {"path": "fabric-mod/tools/deobfuscation/RecordStructureAudit.java", "lines": [160, 164]},
+        {"path": "fabric-mod/tools/deobfuscation/RecordStructureAudit.java", "lines": [187, 194]},
+        {"path": "fabric-mod/tools/deobfuscation/RecordStructureAudit.java", "lines": [369, 399]},
+        {"path": "fabric-mod/tools/deobfuscation/RecordStructureAudit.java", "lines": [447, 465]}
+      ]
+    }
+  ],
+  "proposed_exact_support": {
+    "version_pin": "JVMS Java SE 25; retain v1 envelope 45..69 with its existing minor gate; Record only 60..69 minor 0",
+    "record_location": "class attribute only; at most one",
+    "record_fields": ["attribute_name_index:u2", "attribute_length:u4", "components_count:u2", "ordered components[components_count]"],
+    "component_fields": ["name_index:u2", "descriptor_index:u2", "attributes_count:u2", "attributes[attributes_count]"],
+    "allowed_component_attributes": ["Signature", "RuntimeVisibleAnnotations", "RuntimeInvisibleAnnotations", "RuntimeVisibleTypeAnnotations", "RuntimeInvisibleTypeAnnotations"],
+    "nested_attribute_multiplicity": "At most one of each allowed predefined name per component",
+    "annotation_value_tags": ["B", "C", "D", "F", "I", "J", "S", "Z", "s", "e", "c", "@", "["],
+    "component_type_annotation_target": {"target_type": 19, "target_info_bytes": 0, "type_path_kinds": [0, 1, 2, 3]},
+    "ordering": "Preserve component, annotation, element-pair, array-value and type-path order. Canonicalize only physical order of uniquely named supported component attributes.",
+    "CP": "Exact typed nonzero references; reject holes/range/tag errors; strict modified UTF8; raw numeric bits; resolve values rather than CP indices; retain v1 full CP/bootstrap validation.",
+    "unknowns": "Any unsupported metadata blocks strict comparison, including identical raw payloads. Preserve complete unknown component payload as diagnostics; never treat opaque CP-sensitive bytes as normalized facts.",
+    "signature_scope": "Complete FieldSignature syntax and exact text; no generic binding, erasure compatibility or semantic type-path applicability proof.",
+    "outside_component_type_annotations": "Still unresolved unless another separately specified policy extension covers them.",
+    "component_identity_inference": "Forbidden: no inference from Record superclass, fields, accessors, constructors or ObjectMethods labels.",
+    "absent_vs_present_empty": "Always distinct",
+    "new_fact_key": "class/Record",
+    "new_fact_shape": "ordered nested lists [name, descriptor, sortedAttributePairs], compatible with the existing list-based normalizer",
+    "common_non_Record_facts": "No new key when absent; legacy map must remain identical"
+  },
+  "actual_checks": [
+    {
+      "command": "node ./collect-evidence.mjs",
+      "working_directory": "decompiled/roundtrip-candidates/acceleration-research-v1/06-record-oracle-extension",
+      "exit_code": 0,
+      "result": "Read saved JSON only; 6 blocked rows, 4 distinct identities, 4 originals without Record, 2 available saved generation mismatches."
+    },
+    {
+      "command": "node ./test-prototype.mjs",
+      "working_directory": "decompiled/roundtrip-candidates/acceleration-research-v1/06-record-oracle-extension",
+      "runtime": "Node v22.22.3",
+      "exit_code": 0,
+      "passed_named_tests": 160,
+      "failed_named_tests": 0,
+      "strict_prefixes_exercised_inside_one_named_test": 163,
+      "report": "prototype-test-results.json",
+      "result_type": "Measured independent synthetic metadata-fragment behavior only"
+    }
+  ],
+  "ranked_actions": [
+    {"priority": "P0", "action": "Preserve v1, immutable saved statuses and independent acceptance; treat four observed identities only as diagnostic blockers."},
+    {"priority": "P1", "action": "Review and implement separate full-class v2 Record reader with a dedicated component allowlist and unchanged legacy structural facts."},
+    {"priority": "P1", "action": "Require the prospective full-oracle backward-compatibility and mutation gates in differential-mutation-plan.json before using v2 for proof."},
+    {"priority": "P2", "action": "Under separately authorized coordinator work, bind current candidates, diagnose remaining metadata differences and unsupported locations, then prove complete ordinary/adapted source closure."}
+  ],
+  "risks_and_limitations": [
+    "No full Java oracle implementation or old-vs-new differential was executed; no accepted class or source-equivalence result follows.",
+    "Prototype input is one synthetic Record envelope and a typed CP-slot table; it is not a binary classfile parser and supports only fixture CP tags 1 and 3..8.",
+    "Prototype does not parse members, instructions, exception tables, StackMapTable, bootstraps, class-level attribute multiplicity or propagated annotations outside components.",
+    "Prototype limits are deliberately independent: 1 MiB attribute fragment, 1 MiB synthetic pool bytes, depth 64, work nodes 131072; not the proposed full-oracle production limits.",
+    "Syntactic metadata equality does not establish JVM loadability, generic binding, annotation applicability, runtime parity, source identity or complete source closure.",
+    "The two existing available saved generation comparisons show mismatches rather than likely strict gains; event generation absence is scoped to the saved supplemental selection.",
+    "A dedicated reader is necessary because the old general switch has broad non-code checks for some attributes; reusing it unchanged for components could admit misplaced metadata.",
+    "Type annotations on fields, methods, class or code stay unsupported in this narrowly scoped extension.",
+    "Repeated component names are an explicitly conservative unsupported shape; no claim that JVMS 4.7.30 directly imposes uniqueness.",
+    "Repository-wide Record prevalence, expected future match yield and speedup were not measured."
+  ],
+  "operations": {
+    "writes_confined_to_assigned_child": true,
+    "git_used": false,
+    "delegation_used": false,
+    "historical_oracle_invoked": false,
+    "historical_fixtures_invoked": false,
+    "historical_byte_hash_suite_invoked": false,
+    "java_or_compiler_invoked": false,
+    "target_classes_loaded_or_executed": false,
+    "service_endpoints_contacted": false,
+    "executable_dependencies_downloaded": false,
+    "official_public_documentation_only": true
+  }
+}

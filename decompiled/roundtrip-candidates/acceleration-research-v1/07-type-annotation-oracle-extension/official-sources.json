@@ -1,0 +1,47 @@
+{
+  "schema": "agent07-official-primary-sources-v1",
+  "consulted_on": "2026-11-30",
+  "network_scope": "Oracle specification text only; no executable downloads or service endpoints",
+  "sources": [
+    {
+      "id": "JVMS17",
+      "url": "https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-4.html",
+      "publisher": "Oracle, Java Virtual Machine Specification, Java SE 17",
+      "method": "webfetch returned complete chapter in managed text storage; relevant sections read directly",
+      "sections": ["4.7", "4.7.9.1", "4.7.16", "4.7.16.1", "4.7.20", "4.7.20.1", "4.7.20.2", "4.7.21", "4.7.30"],
+      "niche_checks": [
+        "formal_parameter_index may, but need not, correspond to the same ordinal descriptor parameter",
+        "type_argument_target offsets identify expression instructions; no universal final-invoke/checkcast rule",
+        "class_info_index denotes a return descriptor, including V, through CONSTANT_Utf8",
+        "visible and invisible attributes use the type_annotation encoding and have separate singleton presence",
+        "record_component_info is also a legal field-type target location in Java SE 17"
+      ],
+      "copyright_handling": "No chapter or long excerpt copied; policy references section identifiers and independently specifies its own comparison rules."
+    },
+    {
+      "id": "JVMS25",
+      "url": "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html",
+      "publisher": "Oracle, Java Virtual Machine Specification, Java SE 25",
+      "method": "official chapter opened; type-annotation format, containing-context table and target union sections read",
+      "sections": ["4.7.20", "4.7.20.1", "4.7.20.2", "4.7.21"],
+      "niche_checks": [
+        "type-annotation tags and union shapes retained at the proposed class-version ceiling",
+        "formal parameter ordinal caveat remains explicit",
+        "record component support remains a separate containing-context decision"
+      ],
+      "qualification": "Review of specification endpoints is not an implementation or test of every intervening class version."
+    },
+    {
+      "id": "JLS17",
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-9.html",
+      "publisher": "Oracle, Java Language Specification, Java SE 17",
+      "method": "webfetch; relevant Target/Retention text inspected",
+      "sections": ["9.6.4.1", "9.6.4.2", "9.7.4"],
+      "niche_checks": [
+        "type-use applicability depends on the actual annotation declaration's Target",
+        "SOURCE retention requires exclusion from binary representation",
+        "the same syntactic annotation can apply to a declaration, a type, or both depending on Target"
+      ]
+    }
+  ]
+}

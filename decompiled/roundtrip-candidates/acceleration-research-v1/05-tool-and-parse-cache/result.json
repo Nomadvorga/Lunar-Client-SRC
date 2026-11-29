@@ -1,0 +1,292 @@
+{
+  "schema": "acceleration-research-agent-result-v1",
+  "agent": 5,
+  "research_group_size": 15,
+  "topic": "tool-and-parse-cache",
+  "date": "2026-11-30",
+  "status": "COMPLETE_RESEARCH_AND_METADATA_PROTOTYPE",
+  "write_scope": "decompiled/roundtrip-candidates/acceleration-research-v1/05-tool-and-parse-cache/",
+  "recommendation": "Reuse compiled verifier, worker and fixed tool bundles first with exact toolchain/build-closure keys and fresh downstream confirmation; defer archive/parser services and persistent workers until separate compatibility review and profiling.",
+  "observed_findings": [
+    {
+      "id": "verifier-build-repeated",
+      "finding": "Each successful target compilation invokes the host ToolProvider compiler to build the verifier, then launches a separate verifier JVM. The verifier build is not a separate javac subprocess.",
+      "references": [
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java:179-191"
+      ]
+    },
+    {
+      "id": "host-selected-jdk-split",
+      "finding": "The hidden-class worker is built by the host JDK with release 8, then executed with java beside the selected target javac. These compiler/runtime roles can differ.",
+      "references": [
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java:158-169",
+        "fabric-mod/tools/deobfuscation/OriginalSourceCompiler.java:24-57"
+      ]
+    },
+    {
+      "id": "archive-and-parse-repeat",
+      "finding": "Each verifier invocation hashes and indexes the original archive, parses selected original and rebuilt bytes, and rehashes the archive. Parser and Snapshot types are private; the frozen implementation accepts no cache input.",
+      "references": [
+        "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java:147-191",
+        "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java:260-297",
+        "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java:362",
+        "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java:525-558"
+      ]
+    },
+    {
+      "id": "ambient-input-gap",
+      "finding": "Ordinary ToolProvider tool builds omit explicit sourcepath/classpath, and ProcessBuilder inherits environment. Persistent cache reuse must close the effective search namespace and runtime environment or decline reuse.",
+      "references": [
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java:160-162",
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java:185-186",
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java:223-231"
+      ]
+    },
+    {
+      "id": "different-adapted-bundles",
+      "finding": "V5 builds five fixed sources with four ASM dependencies; the older adapted runner builds three fixed sources. Source/helper closure and ordered build/runtime dependency bytes must be distinguished.",
+      "references": [
+        "fabric-mod/tools/deobfuscation/Run-AdaptedRoundtripV5.ps1:278-286",
+        "fabric-mod/tools/deobfuscation/Run-AdaptedRoundtripV5.ps1:349-355",
+        "fabric-mod/tools/deobfuscation/Run-AdaptedRoundtrip.ps1:232-235",
+        "fabric-mod/tools/deobfuscation/Run-AdaptedRoundtrip.ps1:286"
+      ]
+    }
+  ],
+  "ranked_actions": [
+    {
+      "rank": 1,
+      "id": "compiled-frozen-verifier",
+      "stage": "tool-build",
+      "anchor": "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java:181-189",
+      "proposal": "Reuse the complete compiled verifier class inventory under the exact host JDK/build-source/flags/closure/policy key; populate a fresh run-local directory and execute the unchanged comparison afresh.",
+      "boundary": "Coordinator integration only; existing verifier source/policy remain frozen; no cached verdict acceptance.",
+      "timing_or_speedup_measured": false
+    },
+    {
+      "rank": 2,
+      "id": "compiled-lookup-worker",
+      "stage": "tool-build",
+      "anchor": "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java:158-169",
+      "proposal": "Reuse the worker build including anonymous/nested classes using host ToolProvider identity and release-8 flags; bind selected java/JDK and hidden-class list separately at target invocation.",
+      "boundary": "Preserve lookup-only exclusions, requested/observed diagnostics and all emitted candidate classes.",
+      "timing_or_speedup_measured": false
+    },
+    {
+      "rank": 3,
+      "id": "fixed-tool-and-coordinator-bundles",
+      "stage": "tool-build",
+      "anchors": [
+        "fabric-mod/tools/deobfuscation/Run-AdaptedRoundtripV5.ps1:349-355",
+        "fabric-mod/tools/deobfuscation/Run-AdaptedRoundtrip.ps1:286",
+        "fabric-mod/tools/deobfuscation/Run-OriginalRoundtrip.ps1:39-66"
+      ],
+      "proposal": "Cache each exact fixed source/helper bundle with ordered ASM dependency bytes and runtime closure; retain current source snapshots and actual loaded output inventory.",
+      "boundary": "Older three-source and V5 five-source plans cannot alias. Keep actual tool-code-source provenance at the new run location.",
+      "timing_or_speedup_measured": false
+    },
+    {
+      "rank": 4,
+      "id": "version-probe-and-coordinator-startup",
+      "stages": ["compiler-version", "new-multi-manifest-entrypoint"],
+      "anchors": [
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java:137-143",
+        "fabric-mod/tools/deobfuscation/Run-OriginalRoundtrip.ps1:72-80",
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java:32"
+      ],
+      "proposal": "Reuse a version-probe observation per fully pinned compiler identity, or run a new isolated multi-manifest coordinator entrypoint. Preserve per-batch failure reporting and actual target compiler/final verifier executions.",
+      "boundary": "Current main calls System.exit; do not call it repeatedly in one JVM. Reused version output is not a fresh version probe.",
+      "timing_or_speedup_measured": false
+    },
+    {
+      "rank": 5,
+      "id": "original-archive-entry-index",
+      "stage": "archive-index",
+      "anchors": [
+        "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java:147-195",
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java:92-97"
+      ],
+      "proposal": "In a new service, reuse a complete validated exact-entry index of an immutable original archive under full archive/JDK/indexer/policy keys.",
+      "boundary": "No duplicate collapse or runtime multi-release overlay; reject ineligible archives. The frozen verifier cannot import an index, and ZipFile still reads its central directory.",
+      "timing_or_speedup_measured": false
+    },
+    {
+      "rank": 6,
+      "id": "lazy-original-parse-snapshots",
+      "stage": "class-parse",
+      "anchors": [
+        "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java:279-289",
+        "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java:525-558",
+        "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java:159-162"
+      ],
+      "proposal": "Prototype a separately versioned advisory service for successful full canonical snapshots keyed by class bytes, archive/index/entry binding, exact parser/tool/JDK/policy/bounds/schema. Directory originals need full byte manifests.",
+      "boundary": "No change to frozen parser/policy; no acceptance use until separately authorized compatibility testing. Do not eagerly parse original-only entries or cache report excerpts as full facts.",
+      "timing_or_speedup_measured": false
+    },
+    {
+      "rank": 7,
+      "id": "persistent-tool-processes",
+      "stage": "deferred-worker-service",
+      "anchor": "fabric-mod/tools/deobfuscation/OriginalSourceCompiler.java:27-57",
+      "proposal": "Profile process stages first; only then consider isolated workers or standard-file-manager reuse with exact JDK/classpath/exclusion identity and complete state reset.",
+      "boundary": "Preserve timeouts and failure isolation; never load client classes; keep final strict confirmation fresh.",
+      "timing_or_speedup_measured": false
+    }
+  ],
+  "key_protocol": {
+    "definition": "SHA256(ASCII(roundtrip-metadata-cache-prototype-v1) || NUL || uint64be(canonical_json_length) || canonical_json)",
+    "canonicalization": "Sorted object properties, original array order, ASCII JSON escaping, no duplicate properties, no floats or constants, signed 64-bit integers, bounded size/depth.",
+    "required_manifest_properties": [
+      "schema", "stage", "protocol_sha256", "executables", "jdks", "tool_sources", "helper_sources",
+      "argv", "classpaths", "inputs", "oracle", "context", "scope"
+    ],
+    "covered_identifiers": [
+      "role-specific executable realpaths and complete executable bytes",
+      "distinct host ToolProvider and selected compiler/runtime JDK roles",
+      "complete immutable JDK file/directory/search-absence inventory digest",
+      "OS/native/provider runtime closure and effective JVM property manifest",
+      "all tool and helper sources and complete emitted tool-class inventories",
+      "complete effective environment after explicit sanitation and cwd",
+      "exact ordered compiler/JVM argv, argument-file bytes and parsing convention",
+      "ordered effective classpaths/module/boot/processor paths and transitive manifest lookup bytes",
+      "exact original archive bytes/index/entry binding or full directory-original inventory",
+      "frozen verifier source, literal policy, limits, canonicalization and snapshot schema",
+      "ordinary/adapted identity and stage-specific plan scope"
+    ],
+    "reuse_projection_rule": "Tool-build scope uses a stable target-independent tool plan and excludes unrelated candidate batch sources/JARs/manifests. Do not key verifier compilation on each target batch.",
+    "relocation": "Not implemented: literal argv paths remain key material. Fixed trusted tool build workspace or separately qualified logical-path protocol is required for cross-batch hits.",
+    "production_closure_collector_implemented": false,
+    "details": "RESULT.md#exact-proposed-cache-keys"
+  },
+  "publication_and_trust": {
+    "trust_anchor": "Expected commit-manifest SHA256 supplied from a trusted registry/producer receipt outside cache writer authority; not a checksum stored beside writable payloads.",
+    "publication": "Exclusive per-key lock, unique same-filesystem staging, complete envelope, file flush/fsync, non-replacing directory rename, immutable committed object.",
+    "read_rejection_cases": [
+      "missing or wrong external trust pin", "request/schema/policy mismatch", "tampered payload even with recomputed self-digest",
+      "partial/incomplete entry", "extra files", "symlink/reparse paths", "unknown input closure",
+      "noncanonical JSON", "size/depth overflow", "input/JDK/helper/dependency/flag/order/environment drift"
+    ],
+    "concurrent_writer_policy": "One complete winner; others busy/conflict or validate an independently trusted existing commit. Never overwrite or merge output trees.",
+    "stale_lock_policy": "No automatic deletion; busy/miss until owner-validated recovery under a new generation.",
+    "production_limitations": [
+      "Prototype is metadata-only and not an adversarial filesystem sandbox.",
+      "No authenticated registry, signatures, ACL isolation or producer attestation implemented.",
+      "No handle-based race-resistant no-follow operations or qualified Windows directory durability implemented.",
+      "No cached Java executable, target bytecode, parser snapshot or verification verdict is loaded or accepted."
+    ]
+  },
+  "provenance_policy": {
+    "execution_kinds": ["fresh-execution", "cache-hit", "saved-evidence"],
+    "origin_fields": ["run_id", "receipt_sha256", "kind", "elapsed_ns"],
+    "hit_fresh_execution": false,
+    "nonexecuted_current_compile_or_verification_elapsed": null,
+    "producer_elapsed_preserved_only_under_origin": true,
+    "current_lookup_elapsed_is_not_compile_speedup": true,
+    "fresh_downstream_execution_with_cached_tool_build_allowed_in_future_integration": true,
+    "replayed_verifier_output_is_fresh_verification": false,
+    "references": [
+      "fabric-mod/tools/deobfuscation/Run-AdaptedRoundtripV5.ps1:237-264",
+      "fabric-mod/tools/deobfuscation/Run-AdaptedRoundtripV5.ps1:379-393",
+      "fabric-mod/tools/deobfuscation/Save-OriginalRoundtripEvidence.ps1:45-60",
+      "fabric-mod/tools/deobfuscation/Save-OriginalRoundtripEvidence.ps1:107-115"
+    ]
+  },
+  "saved_evidence_observations": {
+    "source": "fabric-mod/docs/deobfuscation/roundtrip/evidence/2026-11-29-second-cycle",
+    "provenance_kind": "saved-evidence-not-reexecuted",
+    "selected_batches": 17,
+    "structural_match_batches": 6,
+    "verification_failed_batches": 8,
+    "compile_failed_batches": 3,
+    "batches_reaching_verification": 14,
+    "selected_comparison_rows": 90,
+    "distinct_entry_original_hash_pairs": 80,
+    "repeat_occurrences_after_first": 10,
+    "process_count_model": {
+      "formula": "1 + 3*B + S",
+      "B": 17,
+      "S": 14,
+      "modeled_external_processes": 66,
+      "observed_process_trace": false,
+      "in_process_verifier_builds_not_included_as_external_processes": true
+    },
+    "timings_available_or_measured": false,
+    "metadata_pin_evidence": "source-evidence.json#/saved_evidence",
+    "accepted_current_coverage_inferred": false
+  },
+  "prototype": {
+    "files": ["cache_protocol.py", "test_cache_protocol.py", "capture_evidence.py"],
+    "scope": "Synthetic JSON and invented byte-string descriptors only; no actual Java parser/compiler/cache loader.",
+    "supported_metadata_stages": ["tool-build", "compiler-version", "archive-index", "class-parse"],
+    "unsupported_stages": ["target-compile", "verification-result"],
+    "commands": [
+      {
+        "command": "python -B test_cache_protocol.py",
+        "exit": 1,
+        "result": "Windows Store python alias unavailable; no tests executed."
+      },
+      {
+        "command": "py -B test_cache_protocol.py",
+        "exit": 0,
+        "python": "3.14.5",
+        "tests_run": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "invalidation_mutations": 27,
+        "concurrent_writers": 8,
+        "committed_writers": 1,
+        "busy_or_conflict_writers": 7,
+        "result_artifact": "synthetic-test-results.json"
+      },
+      {
+        "command": "py -B capture_evidence.py",
+        "exit": 0,
+        "named_sources_pinned": 11,
+        "saved_comparison_jsons_consumed": 14,
+        "original_jar_opened": false,
+        "fresh_java_executions": 0,
+        "result_artifact": "source-evidence.json"
+      }
+    ],
+    "performance_speedup_measured": null,
+    "production_readiness_claimed": false
+  },
+  "parser_compatibility": {
+    "existing_source_sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+    "policy": "resolved-class-structure-v1",
+    "existing_source_or_policy_modified": false,
+    "new_parser_implemented": false,
+    "oracle_compatibility_tests_run": false,
+    "required_future_matrix": "RESULT.md#frozen-parser-compatibility-gate-for-later-work",
+    "attribute_switch_reference": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java:580-695"
+  },
+  "open_questions": [
+    "Production stage timing and cold/warm workload distribution.",
+    "Complete ordinary ambient classpath/sourcepath/environment closure and compatibility of a sanitized profile.",
+    "Stable tool build workspace or separately qualified relocation protocol.",
+    "Trusted registry ownership, immutable JDK/native/OS image manifests and Windows publication durability.",
+    "Parse snapshot serialization cost and compatibility approval for a separate service."
+  ],
+  "guardrails": {
+    "writes_outside_assigned_child": false,
+    "shared_runner_edited": false,
+    "verifier_edited": false,
+    "target_compilation_performed": false,
+    "java_executions": 0,
+    "client_or_native_classes_loaded_or_executed": false,
+    "old_tests_or_historical_workflows_run": false,
+    "original_archives_or_sealed_proof_scopes_modified": false,
+    "network_or_dependency_downloads": false,
+    "git_used": false,
+    "delegation_used": false,
+    "accepted_client_classes_added": 0,
+    "whole_client_parity_proven": false,
+    "source_text_identity_proven": false,
+    "unmeasured_speedup_claimed": false
+  },
+  "artifacts": [
+    "RESULT.md", "result.json", "cache_protocol.py", "test_cache_protocol.py",
+    "capture_evidence.py", "source-evidence.json", "synthetic-test-results.json"
+  ]
+}

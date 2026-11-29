@@ -1,0 +1,432 @@
+TAP version 13
+# Subtest: moves exact declarations while preserving prefix suffix and slot gaps
+ok 1 - moves exact declarations while preserving prefix suffix and slot gaps
+  ---
+  duration_ms: 3.7779
+  type: 'test'
+  ...
+# Subtest: supports CRLF and dollar signs without regex interpolation
+ok 2 - supports CRLF and dollar signs without regex interpolation
+  ---
+  duration_ms: 1.1314
+  type: 'test'
+  ...
+# Subtest: rejects attached annotation
+ok 3 - rejects attached annotation
+  ---
+  duration_ms: 0.4133
+  type: 'test'
+  ...
+# Subtest: rejects attached comment
+ok 4 - rejects attached comment
+  ---
+  duration_ms: 0.18
+  type: 'test'
+  ...
+# Subtest: rejects interleaved field
+ok 5 - rejects interleaved field
+  ---
+  duration_ms: 0.2435
+  type: 'test'
+  ...
+# Subtest: rejects trailing method
+ok 6 - rejects trailing method
+  ---
+  duration_ms: 0.1454
+  type: 'test'
+  ...
+# Subtest: rejects unicode preprocessing
+ok 7 - rejects unicode preprocessing
+  ---
+  duration_ms: 0.1494
+  type: 'test'
+  ...
+# Subtest: rejects non-ASCII bytes
+ok 8 - rejects non-ASCII bytes
+  ---
+  duration_ms: 0.0809
+  type: 'test'
+  ...
+# Subtest: rejects allocation initializer
+ok 9 - rejects allocation initializer
+  ---
+  duration_ms: 0.2729
+  type: 'test'
+  ...
+# Subtest: rejects text block
+ok 10 - rejects text block
+  ---
+  duration_ms: 0.2955
+  type: 'test'
+  ...
+# Subtest: rejects deeper class
+ok 11 - rejects deeper class
+  ---
+  duration_ms: 0.2061
+  type: 'test'
+  ...
+# Subtest: rejects interface
+ok 12 - rejects interface
+  ---
+  duration_ms: 0.1138
+  type: 'test'
+  ...
+# Subtest: rejects unbalanced body
+ok 13 - rejects unbalanced body
+  ---
+  duration_ms: 0.1078
+  type: 'test'
+  ...
+# Subtest: rejects another outer
+ok 14 - rejects another outer
+  ---
+  duration_ms: 0.1232
+  type: 'test'
+  ...
+# Subtest: rejects non-plain header
+ok 15 - rejects non-plain header
+  ---
+  duration_ms: 0.1216
+  type: 'test'
+  ...
+# Subtest: rejects missing duplicated foreign and no-op permutation members
+ok 16 - rejects missing duplicated foreign and no-op permutation members
+  ---
+  duration_ms: 0.5183
+  type: 'test'
+  ...
+# Subtest: rejects owner or source hash drift
+ok 17 - rejects owner or source hash drift
+  ---
+  duration_ms: 0.3265
+  type: 'test'
+  ...
+# Subtest: excludes a blocked parent, its nested matches and a dependent child; retains an independent cycle
+ok 18 - excludes a blocked parent, its nested matches and a dependent child; retains an independent cycle
+  ---
+  duration_ms: 17.2347
+  type: 'test'
+  ...
+# Subtest: string literals are not mistaken for typed references
+ok 19 - string literals are not mistaken for typed references
+  ---
+  duration_ms: 0.9723
+  type: 'test'
+  ...
+# Subtest: a typed class constant does produce a conservative dependency
+ok 20 - a typed class constant does produce a conservative dependency
+  ---
+  duration_ms: 0.9875
+  type: 'test'
+  ...
+# Subtest: candidate graph stages remain distinct from a later classification stage
+ok 21 - candidate graph stages remain distinct from a later classification stage
+  ---
+  duration_ms: 0.6455
+  type: 'test'
+  ...
+# Subtest: classification preserves multiple observed categories and never calls them exhaustive
+ok 22 - classification preserves multiple observed categories and never calls them exhaustive
+  ---
+  duration_ms: 1.192
+  type: 'test'
+  ...
+# Subtest: member names and descriptor strings cannot masquerade as attribute paths
+ok 23 - member names and descriptor strings cannot masquerade as attribute paths
+  ---
+  duration_ms: 0.6108
+  type: 'test'
+  ...
+# Subtest: native member-key parsing preserves array descriptors, closing brackets and escaped quotes
+ok 24 - native member-key parsing preserves array descriptors, closing brackets and escaped quotes
+  ---
+  duration_ms: 0.3955
+  type: 'test'
+  ...
+# Subtest: unknown fact formats remain unclassified instead of implying a known repair
+not ok 25 - unknown fact formats remain unclassified instead of implying a known repair
+  ---
+  duration_ms: 2.1711
+  type: 'test'
+  location: 'D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\acceleration\\plan.test.cjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'other-structural-difference'
+    -   'other-structural-facts'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'other-structural-facts'
+  actual:
+    0: 'other-structural-difference'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\projects\Lunar-client-crack\fabric-mod\tools\deobfuscation\acceleration\plan.test.cjs:93:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a nonzero saved compiler exit blocks every proposed source unit
+ok 26 - a nonzero saved compiler exit blocks every proposed source unit
+  ---
+  duration_ms: 1.1158
+  type: 'test'
+  ...
+# Subtest: strict report errors block the proposal even when some rows MATCH
+ok 27 - strict report errors block the proposal even when some rows MATCH
+  ---
+  duration_ms: 0.5962
+  type: 'test'
+  ...
+# Subtest: blocked chains use compact predecessors and bounded witness paths
+ok 28 - blocked chains use compact predecessors and bounded witness paths
+  ---
+  duration_ms: 4.4534
+  type: 'test'
+  ...
+# Subtest: rejects a changed strict policy
+ok 29 - rejects a changed strict policy
+  ---
+  duration_ms: 0.4369
+  type: 'test'
+  ...
+# Subtest: rejects a target-loading claim
+ok 30 - rejects a target-loading claim
+  ---
+  duration_ms: 0.2501
+  type: 'test'
+  ...
+# Subtest: rejects a missing nested result
+ok 31 - rejects a missing nested result
+  ---
+  duration_ms: 0.2126
+  type: 'test'
+  ...
+# Subtest: rejects a false aggregate count
+ok 32 - rejects a false aggregate count
+  ---
+  duration_ms: 0.1806
+  type: 'test'
+  ...
+# Subtest: rejects a MATCH row with a difference
+ok 33 - rejects a MATCH row with a difference
+  ---
+  duration_ms: 0.1783
+  type: 'test'
+  ...
+# Subtest: rejects an unknown result status
+ok 34 - rejects an unknown result status
+  ---
+  duration_ms: 0.1603
+  type: 'test'
+  ...
+# Subtest: rejects an original identity conflict between stages
+ok 35 - rejects an original identity conflict between stages
+  ---
+  duration_ms: 0.1904
+  type: 'test'
+  ...
+# Subtest: rejects a candidate snapshot/report conflict
+ok 36 - rejects a candidate snapshot/report conflict
+  ---
+  duration_ms: 0.3871
+  type: 'test'
+  ...
+# Subtest: rejects a missing outer class
+ok 37 - rejects a missing outer class
+  ---
+  duration_ms: 0.2535
+  type: 'test'
+  ...
+# Subtest: rejects ambiguous source ownership
+ok 38 - rejects ambiguous source ownership
+  ---
+  duration_ms: 0.1684
+  type: 'test'
+  ...
+# Subtest: rejects unsafe owner traversal
+ok 39 - rejects unsafe owner traversal
+  ---
+  duration_ms: 0.1205
+  type: 'test'
+  ...
+# Subtest: rejects a source digest without a SHA-256
+ok 40 - rejects a source digest without a SHA-256
+  ---
+  duration_ms: 0.1308
+  type: 'test'
+  ...
+# Subtest: rejects a previous subset with an omitted nested sibling
+ok 41 - rejects a previous subset with an omitted nested sibling
+  ---
+  duration_ms: 0.2445
+  type: 'test'
+  ...
+# Subtest: rejects a string rather than numeric exit
+ok 42 - rejects a string rather than numeric exit
+  ---
+  duration_ms: 0.1589
+  type: 'test'
+  ...
+# Subtest: rejects a partial emitted scope
+ok 43 - rejects a partial emitted scope
+  ---
+  duration_ms: 0.1348
+  type: 'test'
+  ...
+# Subtest: pinned reads reject drift and unsafe paths
+ok 44 - pinned reads reject drift and unsafe paths
+  ---
+  duration_ms: 3.3195
+  type: 'test'
+  ...
+# Subtest: gzip requires both compressed and expanded byte identities
+ok 45 - gzip requires both compressed and expanded byte identities
+  ---
+  duration_ms: 4.8555
+  type: 'test'
+  ...
+# Subtest: conflicting pins for one resolved input fail closed
+ok 46 - conflicting pins for one resolved input fail closed
+  ---
+  duration_ms: 1.3022
+  type: 'test'
+  ...
+# Subtest: duplicate decoded JSON keys and malformed UTF-8 cannot enter pinned metadata
+ok 47 - duplicate decoded JSON keys and malformed UTF-8 cannot enter pinned metadata
+  ---
+  duration_ms: 2.4159
+  type: 'test'
+  ...
+# Subtest: fresh output publication is read back and cannot overwrite a previous plan
+ok 48 - fresh output publication is read back and cannot overwrite a previous plan
+  ---
+  duration_ms: 32.0592
+  type: 'test'
+  ...
+# Subtest: retains native JSON values, escaped keys and one historical UTF-8 BOM
+ok 49 - retains native JSON values, escaped keys and one historical UTF-8 BOM
+  ---
+  duration_ms: 2.2402
+  type: 'test'
+  ...
+# Subtest: rejects duplicate root key
+ok 50 - rejects duplicate root key
+  ---
+  duration_ms: 0.4824
+  type: 'test'
+  ...
+# Subtest: rejects escaped duplicate key
+ok 51 - rejects escaped duplicate key
+  ---
+  duration_ms: 0.1508
+  type: 'test'
+  ...
+# Subtest: rejects nested duplicate key
+ok 52 - rejects nested duplicate key
+  ---
+  duration_ms: 0.1062
+  type: 'test'
+  ...
+# Subtest: rejects non-finite exponent
+ok 53 - rejects non-finite exponent
+  ---
+  duration_ms: 0.2331
+  type: 'test'
+  ...
+# Subtest: rejects unterminated string
+ok 54 - rejects unterminated string
+  ---
+  duration_ms: 0.1102
+  type: 'test'
+  ...
+# Subtest: rejects invalid Unicode escape
+ok 55 - rejects invalid Unicode escape
+  ---
+  duration_ms: 0.1956
+  type: 'test'
+  ...
+# Subtest: rejects invalid string escape
+ok 56 - rejects invalid string escape
+  ---
+  duration_ms: 0.0991
+  type: 'test'
+  ...
+# Subtest: rejects raw control character
+ok 57 - rejects raw control character
+  ---
+  duration_ms: 0.268
+  type: 'test'
+  ...
+# Subtest: rejects array trailing comma
+ok 58 - rejects array trailing comma
+  ---
+  duration_ms: 0.3054
+  type: 'test'
+  ...
+# Subtest: rejects object trailing comma
+ok 59 - rejects object trailing comma
+  ---
+  duration_ms: 0.1624
+  type: 'test'
+  ...
+# Subtest: rejects leading numeric zero
+ok 60 - rejects leading numeric zero
+  ---
+  duration_ms: 0.0691
+  type: 'test'
+  ...
+# Subtest: rejects trailing content
+ok 61 - rejects trailing content
+  ---
+  duration_ms: 0.0508
+  type: 'test'
+  ...
+# Subtest: rejects non-JSON whitespace
+ok 62 - rejects non-JSON whitespace
+  ---
+  duration_ms: 0.0434
+  type: 'test'
+  ...
+# Subtest: rejects empty input
+ok 63 - rejects empty input
+  ---
+  duration_ms: 0.0486
+  type: 'test'
+  ...
+# Subtest: rejects incomplete literal
+ok 64 - rejects incomplete literal
+  ---
+  duration_ms: 0.0419
+  type: 'test'
+  ...
+# Subtest: rejects malformed UTF-8 rather than replacing bytes
+ok 65 - rejects malformed UTF-8 rather than replacing bytes
+  ---
+  duration_ms: 0.2782
+  type: 'test'
+  ...
+# Subtest: enforces byte, string, depth and token bounds
+ok 66 - enforces byte, string, depth and token bounds
+  ---
+  duration_ms: 0.2027
+  type: 'test'
+  ...
+1..66
+# tests 66
+# suites 0
+# pass 65
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 168.5522

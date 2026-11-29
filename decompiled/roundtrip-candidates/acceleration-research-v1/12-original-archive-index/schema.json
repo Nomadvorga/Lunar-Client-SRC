@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lunar-recovery:original-archive-index:v1",
+  "title": "PROPOSED original archive index wire records v1",
+  "description": "Each JSONL line validates against one record alternative. Semantic invariants and canonical key encoding are specified in RESULT.md. This schema grants no equivalence or runtime claim.",
+  "oneOf": [
+    { "$ref": "#/$defs/manifest" },
+    { "$ref": "#/$defs/archiveMember" },
+    { "$ref": "#/$defs/classFacts" },
+    { "$ref": "#/$defs/parseFailure" },
+    { "$ref": "#/$defs/sourceBinding" },
+    { "$ref": "#/$defs/closureView" }
+  ],
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "uint": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "u2": { "type": "integer", "minimum": 0, "maximum": 65535 },
+    "nullableUint": { "anyOf": [{ "$ref": "#/$defs/uint" }, { "type": "null" }] },
+    "nullableSha": { "anyOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+    "text": { "type": "string", "maxLength": 65535 },
+    "nullableText": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+    "owner": { "type": "string", "minLength": 1, "maxLength": 4096 },
+    "nullableOwner": { "anyOf": [{ "$ref": "#/$defs/owner" }, { "type": "null" }] },
+    "memberId": {
+      "type": "object", "additionalProperties": false,
+      "required": ["archiveSha256", "centralDirectoryOrdinal"],
+      "properties": { "archiveSha256": { "$ref": "#/$defs/sha" }, "centralDirectoryOrdinal": { "$ref": "#/$defs/uint" } }
+    },
+    "symbol": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "owner", "name", "descriptor"],
+      "properties": {
+        "kind": { "enum": ["CLASS", "FIELD", "METHOD", "INTERFACE_METHOD"] },
+        "owner": { "$ref": "#/$defs/owner" }, "name": { "$ref": "#/$defs/nullableText" },
+        "descriptor": { "$ref": "#/$defs/nullableText" }
+      }
+    },
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "path", "sha256", "bytes", "rows", "recordType"],
+      "properties": {
+        "role": { "enum": ["CATALOG", "CLASS_FACTS_SHARD", "PARSE_FAILURES", "SOURCE_BINDINGS", "CLOSURE_VIEW"] },
+        "path": { "type": "string", "minLength": 1, "maxLength": 4096 },
+        "sha256": { "$ref": "#/$defs/sha" }, "bytes": { "$ref": "#/$defs/uint" },
+        "rows": { "$ref": "#/$defs/uint" }, "recordType": { "type": "string", "minLength": 1 }
+      }
+    },
+    "inputPin": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "label", "sha256", "bytes"],
+      "properties": { "role": { "type": "string", "minLength": 1 }, "label": { "$ref": "#/$defs/text" },
+        "sha256": { "$ref": "#/$defs/sha" }, "bytes": { "$ref": "#/$defs/uint" } }
+    },
+    "manifest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recordType", "schema", "state", "archiveSha256", "archiveBytes", "parserKey", "producerPins", "limits", "coverageProfile", "archiveBinding", "selection", "artifacts", "claims"],
+      "properties": {
+        "recordType": { "const": "manifest" }, "schema": { "const": "original-archive-index-v1" }, "state": { "const": "COMMITTED" },
+        "archiveSha256": { "$ref": "#/$defs/sha" }, "archiveBytes": { "$ref": "#/$defs/uint" },
+        "parserKey": { "$ref": "#/$defs/sha" }, "producerPins": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/inputPin" } },
+        "limits": { "$ref": "#/$defs/limits" }, "coverageProfile": { "type": "string", "minLength": 1 },
+        "archiveBinding": {
+          "type": "object", "additionalProperties": false, "required": ["kind", "receiptSha256", "currentPathVerified"],
+          "properties": { "kind": { "enum": ["IMMUTABLE_ADMISSION", "OFFLINE_SAVED_INDEX_ONLY"] },
+            "receiptSha256": { "$ref": "#/$defs/sha" }, "currentPathVerified": { "type": "boolean" } }
+        },
+        "selection": {
+          "type": "object", "additionalProperties": false,
+          "required": ["catalogComplete", "allClassPayloadsParsed", "releasePolicy", "manifestMultiRelease"],
+          "properties": { "catalogComplete": { "type": "boolean" }, "allClassPayloadsParsed": { "type": "boolean" },
+            "releasePolicy": { "const": "PHYSICAL_NO_OVERLAY" }, "manifestMultiRelease": { "type": ["boolean", "null"] } }
+        },
+        "artifacts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/artifact" } },
+        "claims": { "$ref": "#/$defs/noProofClaims" }
+      }
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["archiveBytes", "centralDirectoryBytes", "entries", "nameBytes", "classBytes", "expandedClassBytes", "referencesPerClass", "attributeDepth", "majorMin", "majorMax"],
+      "properties": {
+        "archiveBytes": { "$ref": "#/$defs/uint" }, "centralDirectoryBytes": { "$ref": "#/$defs/uint" },
+        "entries": { "$ref": "#/$defs/uint" }, "nameBytes": { "$ref": "#/$defs/uint" },
+        "classBytes": { "$ref": "#/$defs/uint" }, "expandedClassBytes": { "$ref": "#/$defs/uint" },
+        "referencesPerClass": { "$ref": "#/$defs/uint" }, "attributeDepth": { "$ref": "#/$defs/uint" },
+        "majorMin": { "$ref": "#/$defs/u2" }, "majorMax": { "$ref": "#/$defs/u2" }
+      }
+    },
+    "noProofClaims": {
+      "type": "object", "additionalProperties": false,
+      "required": ["equivalence", "runtime", "sourceIdentity", "jvmVerification", "dynamicReferenceCompleteness"],
+      "properties": { "equivalence": { "const": false }, "runtime": { "const": false }, "sourceIdentity": { "const": false },
+        "jvmVerification": { "const": false }, "dynamicReferenceCompleteness": { "const": "UNKNOWN" } }
+    },
+    "archiveMember": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recordType", "id", "rawNameBase64", "decodedName", "nameEncoding", "exactOccurrence", "pathStatus", "asciiCaseGroupSha256", "release", "logicalOwner", "zip", "payload", "binding"],
+      "properties": {
+        "recordType": { "const": "archiveMember" }, "id": { "$ref": "#/$defs/memberId" },
+        "rawNameBase64": { "type": "string", "maxLength": 87384 }, "decodedName": { "$ref": "#/$defs/nullableText" },
+        "nameEncoding": { "enum": ["UTF8_FLAG", "ASCII", "UNSUPPORTED_LEGACY", "MALFORMED"] },
+        "exactOccurrence": { "$ref": "#/$defs/uint" },
+        "pathStatus": { "enum": ["SAFE", "UNSAFE", "UNSUPPORTED_ENCODING", "MALFORMED_RELEASE", "DIRECTORY"] },
+        "asciiCaseGroupSha256": { "$ref": "#/$defs/nullableSha" }, "release": { "$ref": "#/$defs/nullableUint" },
+        "logicalOwner": { "$ref": "#/$defs/nullableOwner" },
+        "zip": {
+          "type": "object", "additionalProperties": false,
+          "required": ["flags", "compression", "crc32", "compressedBytes", "uncompressedBytes", "localHeaderOffset", "zip64", "localCentralAgreement"],
+          "properties": { "flags": { "$ref": "#/$defs/u2" }, "compression": { "$ref": "#/$defs/u2" },
+            "crc32": { "type": "string", "pattern": "^[0-9a-f]{8}$" }, "compressedBytes": { "$ref": "#/$defs/uint" },
+            "uncompressedBytes": { "$ref": "#/$defs/uint" }, "localHeaderOffset": { "$ref": "#/$defs/uint" },
+            "zip64": { "type": "boolean" }, "localCentralAgreement": { "enum": ["VERIFIED", "CONFLICT", "NOT_READ"] } }
+        },
+        "payload": {
+          "type": "object", "additionalProperties": false, "required": ["status", "sha256", "computedCrc32", "bytes"],
+          "properties": { "status": { "enum": ["VERIFIED", "NOT_READ", "CRC_FAILURE", "SIZE_FAILURE", "BOUND_FAILURE", "IO_FAILURE"] },
+            "sha256": { "$ref": "#/$defs/nullableSha" }, "computedCrc32": { "type": ["string", "null"], "pattern": "^[0-9a-f]{8}$" },
+            "bytes": { "$ref": "#/$defs/nullableUint" } }
+        },
+        "binding": {
+          "type": "object", "additionalProperties": false, "required": ["status", "parserKey", "classSha256", "declaredOwner"],
+          "properties": { "status": { "enum": ["PARSED_IDENTITY_MATCH", "NOT_PARSED", "PARSE_FAILED", "DUPLICATE_EXACT", "OWNER_MISMATCH", "INELIGIBLE_PATH", "NOT_CLASS"] },
+            "parserKey": { "$ref": "#/$defs/nullableSha" }, "classSha256": { "$ref": "#/$defs/nullableSha" }, "declaredOwner": { "$ref": "#/$defs/nullableOwner" } }
+        }
+      }
+    },
+    "declaration": {
+      "type": "object", "additionalProperties": false, "required": ["ordinal", "name", "descriptor", "access", "hasCode"],
+      "properties": { "ordinal": { "$ref": "#/$defs/uint" }, "name": { "$ref": "#/$defs/text" },
+        "descriptor": { "$ref": "#/$defs/text" }, "access": { "$ref": "#/$defs/u2" }, "hasCode": { "type": ["boolean", "null"] } }
+    },
+    "site": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "methodOrdinal", "fieldOrdinal", "attributeOrdinal", "offset", "cpIndex", "componentOrdinal", "index", "opcode", "role", "dimensions"],
+      "properties": {
+        "kind": { "enum": ["CP_CLASS", "CP_DESCRIPTOR", "DECL_DESCRIPTOR", "SUPER", "INTERFACE", "CODE_TYPE", "CODE_DYNAMIC", "MEMBER_DESCRIPTOR", "CATCH", "THROWS", "BOOTSTRAP", "ANNOTATION", "SIGNATURE", "STACKMAP", "DEBUG_TYPE", "RECORD_COMPONENT", "MODULE", "OWNERSHIP", "PERMITTED_SUBCLASS"] },
+        "methodOrdinal": { "$ref": "#/$defs/nullableUint" }, "fieldOrdinal": { "$ref": "#/$defs/nullableUint" },
+        "attributeOrdinal": { "$ref": "#/$defs/nullableUint" }, "offset": { "$ref": "#/$defs/nullableUint" },
+        "cpIndex": { "$ref": "#/$defs/nullableUint" }, "componentOrdinal": { "$ref": "#/$defs/nullableUint" },
+        "index": { "$ref": "#/$defs/nullableUint" }, "opcode": { "$ref": "#/$defs/nullableText" },
+        "role": { "$ref": "#/$defs/nullableText" }, "dimensions": { "$ref": "#/$defs/nullableUint" }
+      }
+    },
+    "typeReference": {
+      "type": "object", "additionalProperties": false, "required": ["ordinal", "targetOwner", "encodedType", "site"],
+      "properties": { "ordinal": { "$ref": "#/$defs/uint" }, "targetOwner": { "$ref": "#/$defs/owner" },
+        "encodedType": { "$ref": "#/$defs/nullableText" }, "site": { "$ref": "#/$defs/site" } }
+    },
+    "use": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "methodOrdinal", "offset", "opcode", "operandCpIndex", "bootstrapIndex", "argumentIndex", "handleKind"],
+      "properties": {
+        "kind": { "enum": ["CODE_MEMBER", "CODE_HANDLE_LITERAL", "BOOTSTRAP_HANDLE", "BOOTSTRAP_ARGUMENT_HANDLE"] },
+        "methodOrdinal": { "$ref": "#/$defs/nullableUint" }, "offset": { "$ref": "#/$defs/nullableUint" },
+        "opcode": { "$ref": "#/$defs/nullableText" }, "operandCpIndex": { "$ref": "#/$defs/uint" },
+        "bootstrapIndex": { "$ref": "#/$defs/nullableUint" }, "argumentIndex": { "$ref": "#/$defs/nullableUint" },
+        "handleKind": { "type": ["integer", "null"], "minimum": 1, "maximum": 9 }
+      }
+    },
+    "memberReference": {
+      "type": "object", "additionalProperties": false, "required": ["cpIndex", "symbol", "uses", "dispatch"],
+      "properties": { "cpIndex": { "$ref": "#/$defs/uint" }, "symbol": { "$ref": "#/$defs/symbol" },
+        "uses": { "type": "array", "items": { "$ref": "#/$defs/use" } }, "dispatch": { "const": "SYMBOLIC_UNRESOLVED" } }
+    },
+    "attribute": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ordinal", "parentAttributeOrdinal", "scope", "declarationOrdinal", "componentOrdinal", "name", "payloadOffset", "bytes", "sha256", "status", "feature"],
+      "properties": {
+        "ordinal": { "$ref": "#/$defs/uint" }, "parentAttributeOrdinal": { "$ref": "#/$defs/nullableUint" },
+        "scope": { "enum": ["CLASS", "FIELD", "METHOD", "CODE", "RECORD_COMPONENT"] },
+        "declarationOrdinal": { "$ref": "#/$defs/nullableUint" }, "componentOrdinal": { "$ref": "#/$defs/nullableUint" },
+        "name": { "$ref": "#/$defs/text" }, "payloadOffset": { "$ref": "#/$defs/uint" }, "bytes": { "$ref": "#/$defs/uint" },
+        "sha256": { "$ref": "#/$defs/sha" }, "status": { "enum": ["STRUCTURED", "OPAQUE", "UNSUPPORTED"] },
+        "feature": { "$ref": "#/$defs/text" }
+      }
+    },
+    "relationship": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ordinal", "kind", "fromOwner", "toOwner", "attributeOrdinal", "index", "simpleName", "access", "enclosingMethodName", "enclosingMethodDescriptor"],
+      "properties": {
+        "ordinal": { "$ref": "#/$defs/uint" }, "kind": { "enum": ["INNER_OUTER", "ENCLOSING", "NEST_HOST", "NEST_MEMBER", "PERMITTED_SUBCLASS"] },
+        "fromOwner": { "$ref": "#/$defs/owner" }, "toOwner": { "$ref": "#/$defs/nullableOwner" },
+        "attributeOrdinal": { "$ref": "#/$defs/uint" }, "index": { "$ref": "#/$defs/uint" },
+        "simpleName": { "$ref": "#/$defs/nullableText" }, "access": { "anyOf": [{ "$ref": "#/$defs/u2" }, { "type": "null" }] },
+        "enclosingMethodName": { "$ref": "#/$defs/nullableText" }, "enclosingMethodDescriptor": { "$ref": "#/$defs/nullableText" }
+      }
+    },
+    "coverage": {
+      "type": "object", "additionalProperties": false, "required": ["feature", "status", "reason"],
+      "properties": { "feature": { "enum": ["HEADER", "DECLARATIONS", "CP_CLASS_MEMBER_REFS", "CODE_OPERANDS", "BOOTSTRAP", "OWNERSHIP", "SOURCE_FILE", "ANNOTATIONS", "SIGNATURES", "RECORD", "PERMITTED_SUBCLASSES", "MODULES", "STACKMAP_TYPES", "DEBUG_TYPES", "ATTRIBUTE_INVENTORY"] },
+        "status": { "enum": ["COMPLETE", "OPAQUE", "UNSUPPORTED", "NOT_REQUESTED"] }, "reason": { "$ref": "#/$defs/nullableText" } }
+    },
+    "dynamicReference": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cpIndex", "kind", "name", "descriptor", "bootstrapIndex", "codeSites", "runtimeTarget"],
+      "properties": { "cpIndex": { "$ref": "#/$defs/uint" }, "kind": { "enum": ["DYNAMIC_CONSTANT", "INVOKEDYNAMIC"] },
+        "name": { "$ref": "#/$defs/text" }, "descriptor": { "$ref": "#/$defs/text" }, "bootstrapIndex": { "$ref": "#/$defs/uint" },
+        "codeSites": { "type": "array", "items": { "$ref": "#/$defs/site" } }, "runtimeTarget": { "const": "UNKNOWN" } }
+    },
+    "bootstrap": {
+      "type": "object", "additionalProperties": false, "required": ["index", "handleCpIndex", "arguments"],
+      "properties": { "index": { "$ref": "#/$defs/uint" }, "handleCpIndex": { "$ref": "#/$defs/uint" },
+        "arguments": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["index", "cpIndex", "kind", "nestedBootstrapIndex"],
+          "properties": { "index": { "$ref": "#/$defs/uint" }, "cpIndex": { "$ref": "#/$defs/uint" },
+            "kind": { "enum": ["INTEGER", "FLOAT", "LONG", "DOUBLE", "STRING_REDACTED", "CLASS", "METHOD_HANDLE", "METHOD_TYPE", "DYNAMIC_CONSTANT"] },
+            "nestedBootstrapIndex": { "$ref": "#/$defs/nullableUint" } }
+        } }
+      }
+    },
+    "classFacts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recordType", "schema", "parserKey", "classSha256", "bytes", "owner", "minor", "major", "access", "superclass", "interfaces", "sourceFile", "fields", "methods", "attributes", "relationships", "typeReferences", "memberReferences", "dynamicReferences", "bootstraps", "coverage", "claims"],
+      "properties": {
+        "recordType": { "const": "classFacts" }, "schema": { "const": "original-class-facts-v1" }, "parserKey": { "$ref": "#/$defs/sha" },
+        "classSha256": { "$ref": "#/$defs/sha" }, "bytes": { "$ref": "#/$defs/uint" }, "owner": { "$ref": "#/$defs/owner" },
+        "minor": { "$ref": "#/$defs/u2" }, "major": { "$ref": "#/$defs/u2" }, "access": { "$ref": "#/$defs/u2" },
+        "superclass": { "$ref": "#/$defs/nullableOwner" }, "interfaces": { "type": "array", "items": { "$ref": "#/$defs/owner" } },
+        "sourceFile": { "$ref": "#/$defs/nullableText" }, "fields": { "type": "array", "items": { "$ref": "#/$defs/declaration" } },
+        "methods": { "type": "array", "items": { "$ref": "#/$defs/declaration" } }, "attributes": { "type": "array", "items": { "$ref": "#/$defs/attribute" } },
+        "relationships": { "type": "array", "items": { "$ref": "#/$defs/relationship" } }, "typeReferences": { "type": "array", "items": { "$ref": "#/$defs/typeReference" } },
+        "memberReferences": { "type": "array", "items": { "$ref": "#/$defs/memberReference" } },
+        "dynamicReferences": { "type": "array", "items": { "$ref": "#/$defs/dynamicReference" } },
+        "bootstraps": { "type": "array", "items": { "$ref": "#/$defs/bootstrap" } },
+        "coverage": { "type": "array", "items": { "$ref": "#/$defs/coverage" } }, "claims": { "$ref": "#/$defs/noProofClaims" }
+      }
+    },
+    "parseFailure": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recordType", "parserKey", "classSha256", "bytes", "stage", "code", "offset"],
+      "properties": { "recordType": { "const": "parseFailure" }, "parserKey": { "$ref": "#/$defs/sha" },
+        "classSha256": { "$ref": "#/$defs/sha" }, "bytes": { "$ref": "#/$defs/uint" }, "stage": { "$ref": "#/$defs/text" },
+        "code": { "$ref": "#/$defs/text" }, "offset": { "$ref": "#/$defs/nullableUint" } }
+    },
+    "sourceBinding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recordType", "sourceInventorySha256", "unitKey", "sourcePath", "sourceSha256", "association", "members", "receiptSha256", "completeness", "mode", "dynamicReferences"],
+      "properties": {
+        "recordType": { "const": "sourceBinding" }, "sourceInventorySha256": { "$ref": "#/$defs/sha" }, "unitKey": { "$ref": "#/$defs/sha" },
+        "sourcePath": { "$ref": "#/$defs/text" }, "sourceSha256": { "$ref": "#/$defs/sha" },
+        "association": { "enum": ["COMPILER_EMITTED_RECEIPT", "AST_LEXICAL_DECLARATION", "SOURCEFILE_HINT", "OWNERSHIP_HINT", "FILENAME_HINT", "CONFLICT"] },
+        "members": { "type": "array", "items": { "$ref": "#/$defs/memberId" } }, "receiptSha256": { "$ref": "#/$defs/nullableSha" },
+        "completeness": { "enum": ["EMITTED_SET_OBSERVED", "LEXICAL_ONLY", "UNKNOWN", "CONFLICT"] },
+        "mode": { "enum": ["ORDINARY", "ADAPTED_RAW", "ADAPTED_FINAL", "UNCOMPILED"] }, "dynamicReferences": { "const": "UNKNOWN" }
+      }
+    },
+    "closureEdge": {
+      "type": "object", "additionalProperties": false,
+      "required": ["fromMember", "target", "kind", "witnessOrdinal", "resolution", "candidates"],
+      "properties": {
+        "fromMember": { "$ref": "#/$defs/memberId" }, "target": { "$ref": "#/$defs/symbol" },
+        "kind": { "enum": ["OWNER_GROUP", "NEST_GROUP", "STATIC_TYPE", "STATIC_MEMBER", "CP_ONLY", "ANNOTATION", "GENERIC", "DEBUG_ONLY", "PLATFORM", "SUPPLIER"] },
+        "witnessOrdinal": { "$ref": "#/$defs/uint" },
+        "resolution": { "enum": ["UNIQUE_ORIGINAL", "UNIQUE_SUPPLIER", "PLATFORM", "MISSING_IN_COMPLETE_CATALOG", "UNKNOWN_PARTIAL_CATALOG", "AMBIGUOUS", "MEMBER_UNRESOLVED"] },
+        "candidates": { "type": "array", "items": { "$ref": "#/$defs/memberId" } }
+      }
+    },
+    "closureView": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recordType", "schema", "viewKey", "indexManifestSha256", "sourceInventorySha256", "dependencyCatalogPins", "releasePolicy", "closurePolicySha256", "roots", "selectedUnits", "edges", "blockers", "status", "claims"],
+      "properties": {
+        "recordType": { "const": "closureView" }, "schema": { "const": "original-static-closure-view-v1" }, "viewKey": { "$ref": "#/$defs/sha" },
+        "indexManifestSha256": { "$ref": "#/$defs/sha" }, "sourceInventorySha256": { "$ref": "#/$defs/sha" },
+        "dependencyCatalogPins": { "type": "array", "items": { "$ref": "#/$defs/inputPin" } }, "releasePolicy": { "const": "EXACT_BASE_NO_OVERLAY" },
+        "closurePolicySha256": { "$ref": "#/$defs/sha" }, "roots": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/memberId" } },
+        "selectedUnits": { "type": "array", "items": { "$ref": "#/$defs/sha" } }, "edges": { "type": "array", "items": { "$ref": "#/$defs/closureEdge" } },
+        "blockers": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+          "required": ["code", "member", "witnessOrdinals"], "properties": { "code": { "$ref": "#/$defs/text" },
+            "member": { "anyOf": [{ "$ref": "#/$defs/memberId" }, { "type": "null" }] },
+            "witnessOrdinals": { "type": "array", "items": { "$ref": "#/$defs/uint" } } } } },
+        "status": { "enum": ["STATIC_PLAN_COMPLETE_FOR_POLICY", "BLOCKED", "TRUNCATED", "UNKNOWN_COVERAGE"] }, "claims": { "$ref": "#/$defs/noProofClaims" }
+      }
+    }
+  }
+}

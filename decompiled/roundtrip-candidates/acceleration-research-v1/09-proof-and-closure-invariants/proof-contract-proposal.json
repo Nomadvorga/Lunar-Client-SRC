@@ -1,0 +1,70 @@
+{
+  "schema": "portable-source-closure-proof-proposal-v1",
+  "status": "PROPOSED_FIELD_DICTIONARY_NOT_JSON_SCHEMA_OR_ACCEPTANCE",
+  "purpose": "Normalize existing authoritative evidence once, then perform bounded exact metadata joins without turning historical MATCH observations into new accepted identities.",
+  "trust_boundary": {
+    "ingestion": "Coordinator-owned extraction authenticates artifact bytes, complete inventories, original/oracle policy, exact native receipts and audit pointers. A self-consistent object is not its own trust root.",
+    "planner": "Reads a pinned normalized catalog and returns eligible, blocked, carried, or review-required. It cannot write acceptance or increment accepted-class counts.",
+    "admission": "Only an explicit coordinator-reviewed decision may add an exact identity/version/proof endpoint. Historical acceptance is carried without remeasurement or reclassification."
+  },
+  "portable_types": {
+    "sha256": "64 lowercase hexadecimal characters; identifies exact bytes, not a semantic or structural equivalence class",
+    "ArtifactRef": "{path: repository-relative forward-slash path, sha256, bytes, optional member_chain:[{name,sha256,bytes}], optional json_pointer or jsonl_line}; compressed reports additionally bind compressed and full expanded byte SHAs",
+    "Inventory": "Sorted unique [{entry,sha256,bytes,artifact_ref}]; reject duplicate logical owners before any set/map conversion",
+    "NativeReceipt": "{command_ref,result_ref,executable_ref,argv,expanded_argv,argfile_refs,cwd,numeric_exit,stdout_ref,stderr_ref,observed_times,timing_qualifications}; numeric_exit is an integer, never boolean/string/null",
+    "ClassState": "{stage_id,entry,sha256}; all three fields identify a graph endpoint",
+    "AdmissionEndpoint": "{original_archive_sha256,entry,source_version_id,compiler_invocation_id,candidate_sha256,pipeline,strict_observation_id,result_pointer,proof_path_id}"
+  },
+  "records": {
+    "roots": ["original_archive_ref", "original_class_inventory_ref", "oracle_source_ref", "oracle_runtime_or_compiled_tool_refs", "policy", "frozen_accepted_ledger_ref", "separate_exclusions_ref", "catalog_ref", "ingestion_validation_receipt_ref"],
+    "source_version": ["id", "declared_owners", "raw_source_ref", "selected_source_ref", "compiler_input_ref", "source_repair_refs", "source_bridge_ref_or_identity", "original_closure_inventory", "original_to_compiler_entry_map", "closure_algorithm_version"],
+    "compiler_invocation": ["id_bound_to_unique_native_invocation", "native_receipt", "ordered_source_version_bindings", "ordered_classpath_and_processorpath_refs", "jdk_and_options_refs", "complete_emitted_inventory", "exact_output_stage_id", "observed_or_historical_carry", "preserved_failures"],
+    "stage": ["id", "artifact_ref", "complete_class_inventory", "role", "origin_invocation_id_or_edge_ids"],
+    "edge": ["id", "kind", "input_stage_id", "output_stage_id", "native_receipt_or_explicit_carry_ref", "tool_and_spec_refs", "failed", "complete_class_links", "native_audit_refs", "preservation_qualifications"],
+    "class_link": ["input_entry", "input_sha256", "output_entry", "output_sha256", "byte_identical", "native_audit_ref_for_successful_transform_including_noop"],
+    "strict_observation": ["id_bound_to_native_invocation", "native_receipt", "report_representation_refs", "full_expanded_report_sha256", "original_archive_sha256", "oracle_source_sha256", "policy", "candidate_stage_id", "exact_selected_inventory", "complete_results", "errors", "limits", "original_only_retention_qualification", "selected_scope_matches"],
+    "class_proof": ["id", "source_version_id", "successful_compiler_invocation_id", "raw_state", "ordered_edge_ids", "final_state", "pipeline", "strict_observation_id", "result_pointer"],
+    "unit_claim": ["source_version_id", "complete_successful_compiler_witness_id", "selected_class_proof_ids", "original_closure_inventory_ref", "compiled_closure_complete", "accepted_selection_complete", "individual_only", "unit_classification", "missing_or_unaccepted_siblings"],
+    "admission": ["reviewed_decision_ref", "admission_mode", "exact_endpoint_allowlist", "frozen_baseline_ref", "novel_identity_set", "carried_identity_set", "measurement_kind", "policy_exceptions_or_legacy_qualifications"],
+    "history": ["all_captured_invocation_refs", "failed_compiler_complete_inventories_including_empty", "failed_strict_observations", "failed_transform_partial_inventories", "all_noop_links", "unavailable_evidence_qualifications"]
+  },
+  "edge_kinds": {
+    "TRANSFORMATION": "Requires successful actual operation receipt, complete input/output inventory relation, exact per-class native audit including byte-identical links, and tool/spec pins.",
+    "EXPLICIT_UNIT_SELECTION": "Hash-preserving subset from an existing stage. Supplies neither a new compile nor a new strict pass.",
+    "IDENTITY_SNAPSHOT_OR_CARRY": "Exact same endpoint bytes with explicit saved provenance. No invented transformation or native audit row.",
+    "INDEPENDENT_RECOMPILE_CARRY": "Historical relation only; proof must restart at the separate successful compiler invocation. Equal payload SHAs do not transfer success across invocations.",
+    "REINTEGRATION": "Explicit composition of already bound endpoints; not a compiler or oracle receipt. Every selected output keeps its own provenance."
+  },
+  "admission_modes": {
+    "COMPLETE_SELECTED_SCOPE": "Default for new registered whole/subset trials: compile exit integer 0, nonempty exact registered selected inventory, unchanged strict exit integer 0, all selected MATCH, no errors/missing originals/unresolved rows. Failed required scope blocks its claimed gains.",
+    "EXPLICIT_CLASS_QUALIFICATION": "Only when the reviewed scope decision explicitly permits it. Exact MATCH row may qualify a class from a successful compiler whose broader strict scope failed. Preserve that failure; derive unit completeness separately. Never infer this mode by filtering rows.",
+    "FROZEN_LEGACY_CARRY": "Carry exact previously accepted records, including old qualifications and missing audits, without claiming they newly satisfy a stricter contract. Zero new accepted identities and zero new measurements.",
+    "OBSERVATION_ONLY": "Includes rejected selected scope, unreviewed v8 handoff, isolated report MATCH, preservation-only comparison, failed compiler output, replay or repack. No accepted gain."
+  },
+  "fast_invariants": [
+    {"id":"P0", "predicate":"Admission policy and reviewed exact-endpoint allowlist are independent inputs. Report scans, class filenames and aggregate MATCH counts never mint admission."},
+    {"id":"P1", "predicate":"Original archive, each original class, unchanged oracle source/tool identity and resolved-class-structure-v1 policy are exact pinned roots. Empty-main-original preservation reports cannot qualify."},
+    {"id":"P2", "predicate":"Compute complete original closure from known lexical owner(s) and pinned original inventory. For v7 owner-prefix-v1: entry == owner+'.class' or entry starts with owner+'$'. Do not infer lexical owners by splitting a report entry at '$'."},
+    {"id":"P3", "predicate":"Selected source and actual invocation-bound compiler input either have equal byte SHAs or an exact saved bridge with both endpoints and replacement-span/identifier evidence. Source repairs remain separate from compiler spelling bridges."},
+    {"id":"P4", "predicate":"Proof begins at an integer-exit-0 compiler invocation whose complete emitted inventory exactly equals its retained raw stage, including all nested, anonymous, synthetic and unaccepted outputs. Explicit empty failure is retained but is not success."},
+    {"id":"P5", "predicate":"Replay metadata ClassState transitions, not historical tools: each edge exists, starts at the current stage/entry/SHA, ends at the cataloged output, and has its required native audit. Reject failed transforms and cross-invocation recompile carries as traversable success paths."},
+    {"id":"P6", "predicate":"Successful transform maps cover the whole registered input/output scope without owner collisions or silent deletion; retain NOOP links. Selection and reintegration must be explicit separate edge kinds."},
+    {"id":"P7", "predicate":"Strict pointer uses canonical /results/(0|[1-9][0-9]*) with nonnegative in-range index, and exact row entry/original SHA/candidate SHA/MATCH. Bind full report bytes, candidate selection, native exit, original archive, oracle and policy."},
+    {"id":"P8", "predicate":"Ordinary means an authentic direct, unchanged compiler-byte witness under the saved classification policy; source repair may still precede compilation. Adapted endpoint needs the audited adaptation path. A NOOP transformer does not automatically make an ordinary raw witness adapted or an adapted provenance ordinary."},
+    {"id":"P9", "predicate":"For one exact source byte version and complete successful compiler witness, accepted_selection_complete iff accepted identities equal the entire original closure. Derive mixed/ordinary/adapted from those class proofs. Keep compiled completeness and accepted-selection completeness distinct."},
+    {"id":"P10", "predicate":"New distinct gains are reviewed admitted identities minus the frozen accepted identity set and explicit exclusions, with ordinary/adapted disjoint and conflicting source/candidate selections rejected. Carried/replayed/independently recompiled duplicates add zero identities."},
+    {"id":"P11", "predicate":"Retain failed compiler/strict/stage observations and unavailable evidence as facts. Scope selection, source closure, compiler success, strict success and ledger admission are separate booleans or enums; none implies runtime/dependency/full-client parity."}
+  ],
+  "planning_precheck": {
+    "selected_owner_dependency_rule": "For the proposed source-unit subset, every recorded required selected-owner dependency must remain selected or have an explicitly authorized genuine ABI supply under this experiment's policy. Check whole source-unit dependencies and strongly connected components before dropping failing owners.",
+    "failure_behavior": "Unsatisfied dependency or incomplete dependency metadata blocks or marks review-required; it never changes the old strict result or manufactures a successful subset receipt.",
+    "limitations": "A metadata dependency precheck is not javac success, runtime dependency closure, or permission to insert excluded original target implementations into the donor view."
+  },
+  "portable_hashing": "Retain native raw-byte SHA256 separately from normalized semantic record digests. Specify canonical UTF-8 JSON encoding for any new normalized digest; never substitute a normalized digest for a native artifact/report SHA. Invocation IDs remain distinct even if bytes/argv/report hashes coincide.",
+  "prototype": {
+    "path": "metadata-contract-prototype.cjs",
+    "coverage": "Core normalized closure/source/compiler/inventory/path/audit/strict/policy/admission joins with entirely synthetic fixtures.",
+    "not_implemented": ["actual byte or archive authentication", "native metadata extraction", "multi-owner Java units", "partial report selectors", "source bridge span reconstruction", "native original/oracle/tool execution attestation", "terminal seal", "coordinator acceptance writer"],
+    "always_new_accepted_classes": 0
+  }
+}

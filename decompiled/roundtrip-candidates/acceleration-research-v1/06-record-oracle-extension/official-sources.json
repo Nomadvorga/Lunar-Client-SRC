@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "research_context_date": "2026-11-30",
+  "verification_method": "Read official Oracle Java SE 25 JVMS and JDK 25 API documentation with read-only webfetch; no executable dependencies downloaded.",
+  "version_pin_reason": "Deliberately pins the frozen parser's existing upper major version 69. This is not a claim about the latest Java release.",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.7.30",
+      "title": "JVMS Java SE 25, 4.7.30, Record",
+      "checked": ["single class-level Record attribute", "complete Record and record_component_info layout", "component declaration order", "UTF8 name and field-descriptor references"]
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/classfile/attribute/RecordComponentInfo.html",
+      "title": "JDK 25 RecordComponentInfo",
+      "checked": ["exact five predefined component attributes", "component name and field descriptor", "generic component type resides in component Signature"]
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/classfile/attribute/RecordAttribute.html",
+      "title": "JDK 25 RecordAttribute",
+      "checked": ["class-only", "no multiple instances", "CP references", "final introduction in Java SE 16, classfile major 60"]
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.7.9",
+      "title": "JVMS Java SE 25, 4.7.9 and 4.7.9.1",
+      "checked": ["Signature length and index", "FieldSignature is ReferenceTypeSignature", "class, type-variable, array and nested generic grammar", "wildcard grammar"]
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.7.16",
+      "title": "JVMS Java SE 25, 4.7.16, 4.7.16.1 and 4.7.17",
+      "checked": ["visible/invisible declaration annotation structure", "all element_value tags", "required CP types", "enum, class, nested annotation and array payloads"]
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.7.20",
+      "title": "JVMS Java SE 25, 4.7.20, 4.7.20.1, 4.7.20.2 and 4.7.21",
+      "checked": ["record component permits target_type 0x13", "empty_target", "ordered type_path", "path kinds 0..3", "zero argument index for path kinds 0..2"]
+    },
+    {
+      "id": "S7",
+      "url": "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.7.1",
+      "title": "JVMS Java SE 25, 4.7 and 4.7.1",
+      "checked": ["attribute envelopes and placement", "non-predefined attribute handling by JVMs differs from this proposed strict comparison policy"]
+    },
+    {
+      "id": "S8",
+      "url": "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.4.7",
+      "title": "JVMS Java SE 25, 4.1, 4.2.2, 4.3.2, 4.4.5 and 4.4.7",
+      "checked": ["unsigned fields and CP indices", "wide CP holes", "modified UTF8", "unqualified names versus additional method-name restriction", "field descriptors and array dimensions"]
+    },
+    {
+      "id": "S9",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/classfile/TypeAnnotation.TargetType.html",
+      "title": "JDK 25 TypeAnnotation.TargetType",
+      "checked": ["target types are contextual; FIELD, METHOD_RETURN and METHOD_FORMAL_PARAMETER are different identities"]
+    }
+  ],
+  "third_party_specifications_used": false,
+  "official_documentation_code_executed": false
+}

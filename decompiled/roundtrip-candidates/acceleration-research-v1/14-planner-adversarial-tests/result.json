@@ -1,0 +1,614 @@
+{
+  "format": "acceleration-research-agent14-result/1",
+  "date": "2026-11-30",
+  "agent": 14,
+  "assigned_agents_total": 15,
+  "status": "complete-independent-synthetic-prototype",
+  "title": "Adversarial saved-report classifier and dependency-closed planner corpus",
+  "scope": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/",
+  "synthetic_only": true,
+  "accepted_class_delta": 0,
+  "coordinator_implementation_tested": false,
+  "observed_results": {
+    "fixture_cases": 190,
+    "expected_decisions": {
+      "READY_REVIEW": 50,
+      "REJECTED": 115,
+      "BLOCKED": 25
+    },
+    "fixture_categories": {
+      "controls": 5,
+      "parser": 28,
+      "report-completeness": 5,
+      "identity-policy": 9,
+      "compression": 22,
+      "paths": 26,
+      "ownership-hashes": 12,
+      "nests": 11,
+      "dependencies": 19,
+      "compile-promotion": 15,
+      "cache": 31,
+      "boundaries": 7
+    },
+    "checks": 1810,
+    "passed": 1810,
+    "failed": 0,
+    "by_kind": {
+      "fixture": {
+        "total": 190,
+        "passed": 190,
+        "failed": 0
+      },
+      "metamorphic": {
+        "total": 216,
+        "passed": 216,
+        "failed": 0
+      },
+      "invariant": {
+        "total": 380,
+        "passed": 380,
+        "failed": 0
+      },
+      "graph-property": {
+        "total": 1024,
+        "passed": 1024,
+        "failed": 0
+      }
+    },
+    "elapsed_seconds": 0.402043,
+    "python": "3.14.5",
+    "graph_space": "All 512 directed three-vertex graphs, including self edges; ready closure/SCC/order and poisoned-parent propagation checked for each.",
+    "before_hardening": {
+      "fixture_cases": 190,
+      "failed_fixture_cases": 12,
+      "failed_total_checks": 16,
+      "passed_total_checks": 1794,
+      "evidence": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json"
+    }
+  },
+  "prototype_findings": [
+    {
+      "case_id": "source-path-com9",
+      "expected": {
+        "decision": "REJECTED",
+        "reasons": [
+          "UNSAFE_PATH"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "decision": "READY_REVIEW",
+        "reasons": [],
+        "plan_groups": [
+          [
+            "pkg/A"
+          ]
+        ],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/170",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/680"
+    },
+    {
+      "case_id": "source-path-lpt9",
+      "expected": {
+        "decision": "REJECTED",
+        "reasons": [
+          "UNSAFE_PATH"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "decision": "READY_REVIEW",
+        "reasons": [],
+        "plan_groups": [
+          [
+            "pkg/A"
+          ]
+        ],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/171",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/684"
+    },
+    {
+      "case_id": "source-path-device-with-space",
+      "expected": {
+        "decision": "REJECTED",
+        "reasons": [
+          "UNSAFE_PATH"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "decision": "READY_REVIEW",
+        "reasons": [],
+        "plan_groups": [
+          [
+            "pkg/A"
+          ]
+        ],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/172",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/688"
+    },
+    {
+      "case_id": "source-path-non-nfc",
+      "expected": {
+        "decision": "REJECTED",
+        "reasons": [
+          "UNSAFE_PATH"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "decision": "READY_REVIEW",
+        "reasons": [],
+        "plan_groups": [
+          [
+            "pkg/A"
+          ]
+        ],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/173",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/692"
+    },
+    {
+      "case_id": "source-alias-windows-case-collision",
+      "expected": {
+        "decision": "REJECTED",
+        "reasons": [
+          "SOURCE_ALIAS_CONFLICT"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "decision": "READY_REVIEW",
+        "reasons": [],
+        "plan_groups": [
+          [
+            "pkg/A"
+          ]
+        ],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/174",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/696"
+    },
+    {
+      "case_id": "json-escaped-lone-surrogate",
+      "expected": {
+        "decision": "REJECTED",
+        "reasons": [
+          "INVALID_UNICODE"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "unexpected_exception": "UnicodeEncodeError"
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/175",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/700"
+    },
+    {
+      "case_id": "document-lone-surrogate-path",
+      "expected": {
+        "decision": "REJECTED",
+        "reasons": [
+          "INVALID_UNICODE"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "decision": "REJECTED",
+        "reasons": [
+          "INVALID_JSON"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/176",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/704"
+    },
+    {
+      "case_id": "zip-nul-name-normalization",
+      "expected": {
+        "decision": "REJECTED",
+        "reasons": [
+          "UNSAFE_PATH"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "decision": "READY_REVIEW",
+        "reasons": [],
+        "plan_groups": [
+          [
+            "pkg/A"
+          ]
+        ],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/177",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/708"
+    },
+    {
+      "case_id": "zip-polyglot-prefix",
+      "expected": {
+        "decision": "REJECTED",
+        "reasons": [
+          "ZIP_LAYOUT"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "decision": "READY_REVIEW",
+        "reasons": [],
+        "plan_groups": [
+          [
+            "pkg/A"
+          ]
+        ],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/178",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/712"
+    },
+    {
+      "case_id": "zip-trailing-data",
+      "expected": {
+        "decision": "REJECTED",
+        "reasons": [
+          "ZIP_LAYOUT"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "decision": "READY_REVIEW",
+        "reasons": [],
+        "plan_groups": [
+          [
+            "pkg/A"
+          ]
+        ],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/179",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/716"
+    },
+    {
+      "case_id": "nest-host-is-also-nest-member",
+      "expected": {
+        "decision": "REJECTED",
+        "reasons": [
+          "NEST_CONFLICT"
+        ],
+        "plan_groups": [],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "decision": "READY_REVIEW",
+        "reasons": [],
+        "plan_groups": [
+          [
+            "pkg/A"
+          ]
+        ],
+        "blocked_owners": [],
+        "cache": "ABSENT",
+        "accepted": false,
+        "commands": []
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/180",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/720"
+    },
+    {
+      "case_id": "cache-malformed-unicode-payload",
+      "expected": {
+        "decision": "READY_REVIEW",
+        "reasons": [],
+        "plan_groups": [
+          [
+            "pkg/A"
+          ]
+        ],
+        "blocked_owners": [],
+        "cache": "IGNORED_CORRUPT",
+        "accepted": false,
+        "commands": []
+      },
+      "actual": {
+        "unexpected_exception": "UnicodeEncodeError"
+      },
+      "fixture": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/181",
+      "before_record": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json#/records/724"
+    }
+  ],
+  "ranked_actions": [
+    {
+      "priority": "P0",
+      "action": "Adapt raw-wire classifier cases before decoding or normalizing away invalid evidence.",
+      "evidence": [
+        {
+          "case_id": "json-duplicate-key",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/9"
+        },
+        {
+          "case_id": "gzip-expanded-bomb",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/52"
+        },
+        {
+          "case_id": "zip-nul-name-normalization",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/177"
+        },
+        {
+          "case_id": "oracle-wrong-sha256",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/38"
+        },
+        {
+          "case_id": "capped-report",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/31"
+        }
+      ]
+    },
+    {
+      "priority": "P0",
+      "action": "Require complete source/nest and transitive dependency closure; emit complete SCC review groups only.",
+      "evidence": [
+        {
+          "case_id": "missing-nested-row",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/98"
+        },
+        {
+          "case_id": "excluded-parent-no-optional-subset",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/111"
+        },
+        {
+          "case_id": "transitive-failed-parent",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/112"
+        },
+        {
+          "case_id": "failed-cycle-peer-blocks-all",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/117"
+        }
+      ]
+    },
+    {
+      "priority": "P0",
+      "action": "Preserve report-level compile failure and mixed-unit status before considering any saved MATCH row.",
+      "evidence": [
+        {
+          "case_id": "mixed-job-successful-unit-not-promoted",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/136"
+        },
+        {
+          "case_id": "compile-unit-failed-with-match-row",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/131"
+        },
+        {
+          "case_id": "match-child-failed-compiled-parent",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/113"
+        }
+      ]
+    },
+    {
+      "priority": "P0",
+      "action": "Bind every cache dimension, ignore raced or malformed cache states, and recompute eligibility.",
+      "evidence": [
+        {
+          "case_id": "cache-omits-policy_sha256",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/144"
+        },
+        {
+          "case_id": "cache-generation-race",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/161"
+        },
+        {
+          "case_id": "cache-forged-plan-recomputed",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/167"
+        },
+        {
+          "case_id": "cache-hit-cannot-resurrect-compile-failure",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/168"
+        }
+      ]
+    },
+    {
+      "priority": "P1",
+      "action": "Run the same expectations against the coordinator through a separately reviewed adapter; add real atomic-cache IO tests only in its authorized integration scope.",
+      "evidence": [
+        {
+          "case_id": "cache-uncommitted",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/160"
+        },
+        {
+          "case_id": "cache-payload-digest-mismatch",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/164"
+        },
+        {
+          "case_id": "cache-command-injection",
+          "reference": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json#/cases/166"
+        }
+      ]
+    }
+  ],
+  "commands_actually_run": [
+    {
+      "command": "python -B build_corpus.py",
+      "exit_code": 1,
+      "note": "Microsoft Store alias; no fixture build occurred."
+    },
+    {
+      "command": "py --list",
+      "exit_code": 0,
+      "note": "Confirmed existing installed interpreters; no install or download."
+    },
+    {
+      "command": "py -3.14 -B build_corpus.py",
+      "exit_code": 0,
+      "note": "Generated the final 190 NEW deterministic portable JSON cases; expected duplicate-ZIP-name warning."
+    },
+    {
+      "command": "py -3.14 -B run_suite.py --output test-results-adversarial-before-fixes.json",
+      "exit_code": 1,
+      "note": "Recorded 12 failing fixture cases and 16 failing checks against the preserved first prototype."
+    },
+    {
+      "command": "py -3.14 -B run_suite.py",
+      "exit_code": 0,
+      "note": "Final hardened independent prototype; no coordinator code imported."
+    },
+    {
+      "command": "py -3.14 -B finalize_results.py",
+      "exit_code": 0,
+      "note": "Writes this summary only after validating run/source/corpus hashes and all passing records."
+    }
+  ],
+  "portable_reproduction": [
+    "python -B build_corpus.py",
+    "python -B run_suite.py",
+    "python -B finalize_results.py"
+  ],
+  "integration_boundaries": [
+    "Only this numbered child directory is written; no Git or delegation.",
+    "Only README.md was read for shared scope; no historical fixtures, entrypoints or target classes were executed.",
+    "No compiler, oracle, transformation, target/native client, service endpoint or external dependency was run.",
+    "All fixture hashes/paths/invocations and results are synthetic metadata; accepted=false and commands=[] are enforced.",
+    "Neither the frozen verifier nor shared integration code was modified."
+  ],
+  "limitations": [
+    "The coordinator's wire schema and code were not inspected or tested. An explicit adapter and direct run remain necessary.",
+    "The synthetic contract chooses atomic requests, exact identity matching, conservative portable paths and SCC review grouping; integration policy must align explicitly.",
+    "All expected fixture decisions are hand-authored; the independent prototype is not an oracle for real verifier truth or source authenticity.",
+    "Concurrency cases model interrupted/raced cache states. No actual parallel writers, filesystem locking, atomic rename or durability were tested.",
+    "Compression bombs are bounded 20/70 KB analogues under small budgets; resource results are not production-scale performance or security certification.",
+    "Lexical path checks cannot establish filesystem containment, symlink safety or every platform alias rule.",
+    "No recovered classes, accepted gains, runtime parity, full-client build result or speedup is claimed.",
+    "The finalizer verifies final evidence hashes; preserved pre-fix artifacts record the earlier prototype separately."
+  ],
+  "artifacts": {
+    "CONTRACT.md": {
+      "path": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/CONTRACT.md",
+      "sha256": "ceee97b14f48016dc130a5176588131d9b7ca587d7e5fa2d3a61f193080445c6",
+      "bytes": 8459
+    },
+    "corpus.schema.json": {
+      "path": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/corpus.schema.json",
+      "sha256": "91e560be2475daeb8522d9c8651a0501eb2a1262c9cddabbae00cb954ae37540",
+      "bytes": 2213
+    },
+    "fixtures/cases.json": {
+      "path": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/fixtures/cases.json",
+      "sha256": "3b892d7bca2aaf6cfdad0696232a6b31756f6044b335b231167fc504b617a94c",
+      "bytes": 611653
+    },
+    "build_corpus.py": {
+      "path": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/build_corpus.py",
+      "sha256": "a842623bf1e10f2a34c1f862c88559fe35f7363eec330745cc4b0c5398f6822d",
+      "bytes": 31769
+    },
+    "reference_planner.py": {
+      "path": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/reference_planner.py",
+      "sha256": "83a8d2f7e89d2662d7b11543f14654b354bfe381ff6b135ea1fc583e0b4c967e",
+      "bytes": 22752
+    },
+    "reference_planner_before_fixes.snapshot.txt": {
+      "path": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/reference_planner_before_fixes.snapshot.txt",
+      "sha256": "ad9af082e68d485cc4c515272fe8380d07c4c366bc9b902f33f9cb4c1703874a",
+      "bytes": 21437
+    },
+    "run_suite.py": {
+      "path": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/run_suite.py",
+      "sha256": "8a8b4867e491a42f04905d222675c2b6093583b076da8fc5a87f32c8e559ae56",
+      "bytes": 9108
+    },
+    "finalize_results.py": {
+      "path": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/finalize_results.py",
+      "sha256": "5f63a924195b76a139e795e554b878f47c38bd80ad3099a910f331702d98b769",
+      "bytes": 16660
+    },
+    "test-results-adversarial-before-fixes.json": {
+      "path": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results-adversarial-before-fixes.json",
+      "sha256": "af6c9f6b3f07fa7004807002bedf7fb7a5334902ddf5ce0c652e945efc155d28",
+      "bytes": 940027
+    },
+    "test-results.json": {
+      "path": "decompiled/roundtrip-candidates/acceleration-research-v1/14-planner-adversarial-tests/test-results.json",
+      "sha256": "1cad8b69277773434eab60b7a41b9880ae43df128b5db01426e1f9c72aa74f13",
+      "bytes": 940085
+    }
+  },
+  "authoritative_scope_reference": "decompiled/roundtrip-candidates/acceleration-research-v1/README.md:7-32"
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "status": "DESIGN_ONLY_FOR_FULL_ORACLE",
+  "old_oracle_executed": false,
+  "future_policy": "resolved-class-structure-v2-record-r1",
+  "immutable_legacy_policy": "resolved-class-structure-v1",
+  "execution_boundary": "Coordinator integration/release requirements only; this work does not authorize or execute any historical oracle, JVM, compiler or fixture suite.",
+  "gates": [
+    {
+      "id": "BC01",
+      "case": "Archived v1 supported non-Record inputs and canonical snapshot goldens",
+      "required": "Identical canonical common facts and statuses. No class/Record key for an absent attribute. Do not change debug, CP, stack map, instruction or bootstrap canonicalization.",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "BC02",
+      "case": "Archived v1 unsupported Record report rows",
+      "required": "Retain old rows as UNRESOLVED forever; new policy emits separate bound reports. New support alone does not establish MATCH.",
+      "full_oracle_executed": false,
+      "saved_evidence_read": "local-evidence.json#/saved_record_blocked_rows"
+    },
+    {
+      "id": "BC03",
+      "case": "Identical bytes with unknown, malformed, preview or unsupported metadata",
+      "required": "No byte/hash shortcut; full parser must refuse. Other unknown class/member/code attributes remain unsupported.",
+      "prototype_subset_measured": "Unknown component versus itself, malformed fragments, unsupported versions and locations",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "R01",
+      "case": "Present-empty, present-nonempty and absent Record; superclass and ObjectMethods presence independently varied",
+      "required": "Absence differs from present-empty; no inference from superclass, fields, getters or bootstrap labels. Any changed supported class-level fact differs.",
+      "prototype_subset_measured": "Absent versus present-empty only",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "R02",
+      "case": "Duplicate class Record and Record on field/method/code/component; bad class attribute count/envelope",
+      "required": "Refuse with contextual path; no parse shadowing or dropping one occurrence.",
+      "prototype_subset_measured": "Single-fragment misplaced context gates and envelope integrity; class table duplication not tested",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "R03",
+      "case": "Component reorder, rename, descriptor/array dimensions, count and duplicate-name mutations",
+      "required": "Supported content changes differ; malformed content refuses; duplicate names are an explicitly unsupported shape rather than an invented JVMS rule.",
+      "prototype_subset_measured": "Component mutations, field descriptors, duplicate-name refusal",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "R04",
+      "case": "Each of five component attributes removed/added/duplicated/physically reordered; illegal or vendor attributes",
+      "required": "Exact supported-value comparison; physical independent-attribute order may canonicalize; duplicates, misplaced predefined attributes and unknown payloads refuse even if identical.",
+      "prototype_subset_measured": "All five coverage, duplicates, reordered attributes, unknown, 25 misplaced predefined names",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "R05",
+      "case": "Annotation tags, primitive bits, enums, class literals, strings, recursive annotations, arrays, names, pairs and visibility",
+      "required": "Every payload retained, CP kind checked, NaN/sign-zero identity retained, ordered containers retained. Do not fill defaults or expand repeatable annotations.",
+      "prototype_subset_measured": "All 13 tags, numeric bits, malformed tags/types, nesting bounds and ordering",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "R06",
+      "case": "Type annotations: all non-0x13 targets, empty target, every path kind, argument index, count and visibility",
+      "required": "Only component 0x13/empty_target accepted; exact ordered path bytes decoded and compared. Do not pretend this validates semantic path applicability.",
+      "prototype_subset_measured": "Four path kinds, selected invalid targets/kinds/nonzero reserved indices, path argument mutation and visibility",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "R07",
+      "case": "Signature presence and exact FieldSignature grammar, type variables, nested generic class segments and arrays",
+      "required": "Correct CP UTF8 and length 2, complete grammar, exact text comparison; no erasure or variable renaming. Report generic-binding limitations.",
+      "prototype_subset_measured": "Valid and malformed FieldSignatures, changes, absence and depth bound; no generic type-variable binding/erasure resolution",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "CP01",
+      "case": "Complete class CP permutation including wide slots, duplicated equal UTF8 and all code/bootstrap/annotation references",
+      "required": "Resolved structural equality unchanged for valid permutations. All original references, unused CP structures, cycles and version constraints still validated.",
+      "prototype_subset_measured": "Synthetic typed-pool renumbering, valid unused UTF8, wide holes and selected invalid unused entries; not a full binary CP implementation",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "CP02",
+      "case": "Wrong tag, zero/out-of-range/hole index, malformed MUTF8, long/double final slot, reserved/future CP tags",
+      "required": "Unresolved, never equal. Preserve exact decoded Unicode code units without replacement or normalization.",
+      "prototype_subset_measured": "Index/tag/hole/UTF8/wide-slot failures in the restricted synthetic pool",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "BODY01",
+      "case": "Single instruction, exception-handler precedence, StackMapTable, constructor MethodParameters or ObjectMethods argument mutation with identical Record",
+      "required": "Changed legacy facts cannot be hidden by Record equality. Missing Record is not reconstructed from an ObjectMethods recipe.",
+      "prototype_subset_measured": false,
+      "full_oracle_executed": false
+    },
+    {
+      "id": "CTX01",
+      "case": "Annotation copies on component, field, accessor, canonical-constructor parameter, class and code independently varied",
+      "required": "Keep locations independent; any unsupported external type-annotation location keeps this policy unresolved. Never synthesize propagated copies.",
+      "prototype_subset_measured": "Component annotations only",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "BND01",
+      "case": "Truncate at every byte, inject trailing bytes, overflow u4 lengths/counts, exceed recursive/work/output limits",
+      "required": "Bounded deterministic refusal with no partial successful snapshot; full class limits explicitly versioned.",
+      "prototype_subset_measured": "All 163 annotated-attribute prefixes, selected length/count errors, aggregate CP/fragment size and recursive depth; full class/output/work exhaustion not tested",
+      "full_oracle_executed": false
+    },
+    {
+      "id": "V01",
+      "case": "Versions 45.0..45.3, 58/59 preview, 60.0, 61.0, 69.0, 69.65535, 70.0; attribute absence independently varied",
+      "required": "Legacy envelope unchanged; Record only 60..69 minor 0. No automatic future/preview support.",
+      "prototype_subset_measured": "Selected boundary majors/minors, legacy absent 45.3/45.4, final Record 60/61/65/69",
+      "full_oracle_executed": false
+    }
+  ],
+  "promotion_gate": "Only independently reviewed, newly input-bound, whole-class v2 evidence plus complete source closure can support a future accepted gain; prototype equality and old UNRESOLVED rows never suffice."
+}

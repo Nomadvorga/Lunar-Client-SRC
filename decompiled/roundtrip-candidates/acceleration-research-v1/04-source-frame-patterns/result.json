@@ -1,0 +1,346 @@
+{
+  "schema": "source-frame-repair-research-v1",
+  "agent": "04-source-frame-patterns",
+  "research_date": "2026-11-30",
+  "status": "RESEARCH_COMPLETE_NO_TARGET_EXECUTION",
+  "summary": "Propose eight bounded source templates, including one composite equals/hashCode recipe; prioritize return ordering, witnessed literal-null Throwable casts, and receiver-owner casts. Preserve live Set/LinkedHashSet and monitor-type blockers.",
+  "accounting": {
+    "new_target_compiles": 0,
+    "new_oracle_runs": 0,
+    "new_adapter_runs": 0,
+    "historical_fixture_runs": 0,
+    "target_classes_loaded_or_executed": false,
+    "git_used": false,
+    "delegation_used": false,
+    "new_accepted_classes": 0,
+    "shared_tools_changed": false,
+    "writes_confined_to": "decompiled/roundtrip-candidates/acceleration-research-v1/04-source-frame-patterns/",
+    "baseline_change": 0,
+    "observations_are_fresh_target_measurements": false
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "decompiled/roundtrip-candidates/network-rules-v8/evidence/selected-full-facts.json",
+      "json_pointers": ["/stages/0/classes/3/facts", "/stages/1/classes/3/facts", "/stages/2/classes/3/facts", "/stages/0/classes/4/facts", "/stages/1/classes/4/facts", "/stages/2/classes/4/facts"],
+      "observation": "Original/raw/repaired null predicate and two delegating constructors; fully resolved instruction operands. Stage 0 original, 1 trial01 raw, 2 trial02 raw, 3 trial02 pruned."
+    },
+    {
+      "id": "E2",
+      "path": "decompiled/roundtrip-candidates/network-rules-v8/evidence/trial-02-source.patch",
+      "lines": [[3, 12], [17, 32], [37, 48]],
+      "observation": "Exact before/after source edits for early false return, two literal Throwable casts and positive loop guard."
+    },
+    {
+      "id": "E3",
+      "path": "decompiled/roundtrip-candidates/apollo-common-v7/evidence/bytecode-source-basis.md",
+      "lines": [[5, 11]],
+      "observation": "Explicit equals false/true return resolves instruction differences, leaves two equals/hashCode frame facts; saved final result adapted."
+    },
+    {
+      "id": "E4",
+      "path": "decompiled/roundtrip-candidates/client-session-v7/evidence/source-patches.json",
+      "lines": [[3, 9]],
+      "json_pointers": ["/0/before", "/0/after", "/0/justification"],
+      "supporting_path": "decompiled/roundtrip-candidates/client-session-v7/RESULT.md",
+      "supporting_lines": [[37, 49], [56, 60]],
+      "observation": "String declarations preserved; Object receiver casts restore invocation owners. Failed compiler-scope and complete later-scope results remain distinct."
+    },
+    {
+      "id": "E5",
+      "path": "decompiled/roundtrip-candidates/client-values-v7/source-justification.md",
+      "lines": [[7, 10], [18, 20]],
+      "observation": "Positive branch, lexical slots, synchronized source alias removal and Java17 if/else-if binding shapes backed by original saved disassembly."
+    },
+    {
+      "id": "E6a",
+      "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial01/sources/com/moonsworth/lunar/client/util/CORCRIRHROCICICHRHCIRCIHRHCIIO.java",
+      "lines": [[12, 38]],
+      "observation": "Rejected hoisted formatting temporaries and assignment expressions."
+    },
+    {
+      "id": "E6b",
+      "path": "decompiled/roundtrip-candidates/client-values-v7/src/com/moonsworth/lunar/client/util/CORCRIRHROCICICHRHCIRCIHRHCIIO.java",
+      "lines": [[15, 39]],
+      "observation": "Accepted source representation with lexical for/local scopes; saved final result may still require declared adaptation."
+    },
+    {
+      "id": "E6c",
+      "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/original-disassembly/CORCRIRHROCICICHRHCIRCIHRHCIIO.stdout.log",
+      "lines": [[56, 85], [131, 154]],
+      "observation": "Original maxLocals 8; first pass slots 1-5 and second pass array slot2/index3/end4/output5/point6/format7."
+    },
+    {
+      "id": "E6d",
+      "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial02/sources/com/moonsworth/lunar/client/util/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "lines": [[20, 30]],
+      "supporting_path": "decompiled/roundtrip-candidates/client-values-v7/src/com/moonsworth/lunar/client/util/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "supporting_lines": [[20, 29]],
+      "observation": "Rejected independent pattern if statements versus final if/else-if representation."
+    },
+    {
+      "id": "E7",
+      "path": "decompiled/roundtrip-candidates/config-values-v8/RESULT.md",
+      "lines": [[60, 73], [93, 95]],
+      "observation": "Loop-local lifetimes and positive inner break resolve source code differences; dead-local frames adapted separately; live collection blocker excluded."
+    },
+    {
+      "id": "E8",
+      "path": "decompiled/roundtrip-candidates/network-rules-v7/RESULT.md",
+      "lines": [[25, 27], [40, 40], [50, 50]],
+      "supporting_path": "decompiled/roundtrip-candidates/network-rules-v7/evidence/selected-full-facts.json",
+      "json_pointers": ["/stages/0/classes/8/facts", "/stages/6/classes/1/facts"],
+      "observation": "Live monitor AtomicReference/Object mismatch survives pruning; JDK17/21/25 inspections all allocate objectType; incomplete blocklist source closure."
+    },
+    {
+      "id": "E9",
+      "path": "decompiled/roundtrip-candidates/config-store-v6/source-representation-assessment.md",
+      "lines": [[23, 38], [50, 60], [64, 83], [93, 97]],
+      "observation": "Carried blocker: LinkedHashSet live frames at bytecode PCs18/59 versus Set capture/helper descriptors. Local-symbol erasure couples frame and lambda capture typing in inspected installed javac."
+    },
+    {
+      "id": "E10",
+      "path": "decompiled/roundtrip-candidates/events-payload-v8/RESULT.md",
+      "lines": [[63, 99], [133, 141]],
+      "observation": "55-output scope has six residual failed owners, 49 matches unaccepted; optional passing-only subset compiler fails because a retained event extends an excluded owner."
+    },
+    {
+      "id": "E11",
+      "path": "decompiled/roundtrip-candidates/events-payload-v8/evidence/03-frames-bytecode.json",
+      "json_pointers": ["/results/3/strictParserSupplement/allDifferences", "/results/3/strictParserSupplement/originalFacts", "/results/3/strictParserSupplement/candidateFacts", "/results/3/physicalMethodComparison"],
+      "source_path": "decompiled/roundtrip-candidates/events-payload-v8/sources/com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/IHRRIHORRHOCOIOROOCIHROHHCOIRH.java",
+      "source_lines": [[21, 31]],
+      "observation": "Specific unaccepted entity search: invocation owner, assignment DUP and terminal branch layout; seven instruction differences plus one frame fact, 34 instructions each."
+    },
+    {
+      "id": "E12",
+      "path": "decompiled/roundtrip-candidates/events-payload-v7/evidence/03-source-changes.json",
+      "json_pointers": ["/changed/0/extra", "/changed/0/originalEquals", "/changed/0/candidateBeforeEquals"],
+      "supporting_path": "decompiled/roundtrip-candidates/events-payload-v7/RESULT.md",
+      "supporting_lines": [[54, 62]],
+      "observation": "Float.compare equality tail repaired to explicit false/true returns, alongside separately evidenced nested declaration-order changes."
+    },
+    {
+      "id": "E13a",
+      "path": "decompiled/render-complete/raw/com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java",
+      "lines": [[6, 6], [13, 14]],
+      "observation": "Child world bridge extends original invocation-owner parent interface. Raw declaration source is evidence, not a compiled replacement supplier."
+    },
+    {
+      "id": "E13b",
+      "path": "decompiled/render-complete/raw/com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/COCICIOHOOIIHHHIRCHORHIIHOHRIR/HRIIORRRCCIIHRRIOHOHHIHROCIOHI.java",
+      "lines": [[24, 24], [35, 35]],
+      "observation": "Original parent interface declares bridge$getEntities with List return."
+    },
+    {
+      "id": "E14",
+      "path": "decompiled/roundtrip-candidates/client-values-v7/src/com/moonsworth/lunar/client/util/IIOCHICCOCIOOHOOIRIROHRHHIOIHH.java",
+      "lines": [[65, 73]],
+      "supporting_path": "decompiled/roundtrip-candidates/client-values-v7/source-justification.md",
+      "supporting_lines": [[9, 9]],
+      "observation": "Existing Object lock read reused directly by synchronized, avoiding extra explicit source alias."
+    },
+    {
+      "id": "E15",
+      "path": "fabric-mod/tools/deobfuscation/PruneDeadFrameLocals.java",
+      "lines": [[250, 262], [279, 282], [357, 357], [383, 409], [423, 423], [440, 440]],
+      "observation": "Candidate-only liveness; exception edges, uninitialized pins, dead-slot replacement only, unchanged stack and non-frame bytes, absent CP rejection and idempotence."
+    },
+    {
+      "id": "E16",
+      "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+      "lines": [[14, 14], [291, 309], [1147, 1147], [1164, 1165]],
+      "supporting_path": "decompiled/roundtrip-candidates/acceleration-research-v1/README.md",
+      "supporting_lines": [[19, 28], [34, 48]],
+      "observation": "Frozen policy and first40 summary cap; unsupported structures and identical unsupported-byte rejection; research cannot promote incomplete source closures or fabricate fresh measurements."
+    }
+  ],
+  "registry": {
+    "version": "source-frame-template-proposals-v1",
+    "bounded_entry_count": 8,
+    "automatic_rewrites_enabled": false,
+    "global_preconditions": [
+      "Exact owner, method descriptor, source hash and unambiguous AST span are resolved against a saved compiler input.",
+      "Original and candidate evidence is complete and untruncated; no first40 summary used as exhaustive facts.",
+      "Pinned installed compiler, target release, options, genuine declarations and full emitted source closure are known.",
+      "Every changed evaluation, slot, invocation, branch and handler boundary is witnessed; side-effect count/order and null behavior preserved.",
+      "One bounded material hypothesis is recorded with expected full difference reduction and residual facts; previous rejected variants are deduplicated.",
+      "Templates only propose source changes; new compilation, adapters and frozen strict acceptance are separate coordinator gates."
+    ],
+    "templates": [
+      {
+        "id": "S01", "rank": 1, "name": "Explicit terminal return polarity",
+        "risk": "LOW_ISOLATED_MEDIUM_COMPOSITE",
+        "source_before": "return good; or final negated/null-sensitive conditional expression",
+        "source_after": "if (bad) return false; return true; with polarity chosen from original instructions",
+        "preconditions": ["Only the terminal expression/returns change.", "Single original evaluation retained, including short circuit and comparison kind.", "Original has the exact desired terminal return order and branch target; never infer from equals method name."],
+        "instruction_witnesses": ["Network isolated original: ALOAD_1; IFNONNULL target ordinal4; ICONST_0; IRETURN; ICONST_1; IRETURN. Raw: IFNULL, ICONST_1, GOTO, ICONST_0, IRETURN.", "Events v7 final Float.compare tail: IFEQ target59; ICONST_0; IRETURN; ICONST_1; IRETURN at ordinals56-60."],
+        "evidence": ["E1", "E2", "E3", "E12"],
+        "tests_before_hypothesis": ["Both return polarities and wrong target rejection.", "Null/null, null/non-null and side-effecting short-circuit AST witnesses preserve evaluation order.", "NaN/signed-zero comparison call remains unchanged in metadata.", "Protected regions or altered limits force review, not narrow automatic matching."],
+        "prototype_coverage": "Exact six-instruction isolated null-test witness only; proposal route, no rewrite."
+      },
+      {
+        "id": "S02", "rank": 2, "name": "Positive guarded loop body or inner break",
+        "risk": "MEDIUM",
+        "source_before": "if (!guard) continue; body; or inverted labeled continue",
+        "source_after": "if (guard) { body; } or original positive guard plus exact inner break",
+        "preconditions": ["Original lacks candidate extra GOTO and branch target is known.", "Same loop latch/iterator increment, labels, short-circuit evaluation and null guards.", "No motion across finally, catch, monitor, or observable condition evaluation."],
+        "instruction_witnesses": ["Network source patch removes inverted continue around equalsIgnoreCase and restores positive nested return.", "Client values filter skips append directly on false original guard.", "Config values original guard targets inner break after loop-local string scopes."],
+        "evidence": ["E2", "E5", "E7", "E11"],
+        "tests_before_hypothesis": ["Nested loop labels and continue/break target rejection.", "Null guard and method-call order preserved.", "For/while/enhanced-for latches remain exact.", "Try/finally or monitor-crossing cases reject."]
+      },
+      {
+        "id": "S03", "rank": 3, "name": "Witnessed literal null Throwable cast",
+        "risk": "LOW_EXACT_SITE_ONLY",
+        "source_before": "this(..., null, ...);",
+        "source_after": "this(..., (Throwable)null, ...);",
+        "preconditions": ["Argument is literal null, not a nullable expression.", "Original has adjacent ACONST_NULL and CHECKCAST java/lang/Throwable at the exact argument site.", "Same exact constructor owner and descriptor before/after; overload ambiguity excludes proposal.", "No extra casts or artificial references are introduced to satisfy an adapter."],
+        "instruction_witnesses": ["Network original constructors have missing cast at instruction ordinals3 and5 respectively; deleting that one cast yields raw candidate instructions exactly.", "Trial02 raw exception matches; existing frame stage is a byte-identical no-op for this ordinary identity."],
+        "evidence": ["E1", "E2"],
+        "tests_before_hypothesis": ["Positive literal cast, wrong cast type, nonliteral predecessor and changed invocation tail.", "Missing limits and protected handler reject narrow match.", "Overloaded Throwable/Exception/Object constructors retain exact selection.", "Already-cast source is idempotent; other null arguments stay unchanged."],
+        "prototype_coverage": "Exact one missing ACONST_NULL-adjacent Throwable cast per constructor with unchanged limits/empty handlers; two saved sites recognized."
+      },
+      {
+        "id": "S04", "rank": 4, "name": "Receiver-owner cast preserving local type",
+        "risk": "MEDIUM_OBJECT_FAMILY_HIGH_NEW_INTERFACE_FAMILY",
+        "source_before": "string.equals(other), string.hashCode(), or childWorld.bridge$getEntities()",
+        "source_after": "((Object)string).equals(other), ((Object)string).hashCode(), or ((OriginalParent)childWorld).bridge$getEntities()",
+        "preconditions": ["Original invocation owner/name/descriptor/kind is known.", "Preserve String/UUID/child-interface local type and lexical lifetime.", "Genuine declarations prove widening relationship and same method; predicted cast emits no new CHECKCAST.", "No overload, default-method or dispatch change is allowed."],
+        "instruction_witnesses": ["Session generated equals/hashCode call java/lang/Object despite String-valued locals.", "Events v8 ordinal7 original parent-interface owner versus candidate child owner; raw child interface extends that parent."],
+        "evidence": ["E4", "E11", "E13a", "E13b"],
+        "tests_before_hypothesis": ["Invocation owners change only where witnessed; opcode/descriptor preserved.", "No runtime CHECKCAST emitted for widening receiver.", "Do not change local frame types, generic capture erasure or method overload selection.", "Subtype/default-method and unknown declaration relation reject without new evidence."]
+      },
+      {
+        "id": "S05", "rank": 5, "name": "Lexical lifetime and assignment temporary recovery",
+        "risk": "HIGH",
+        "source_before": "Hoisted locals, repeated assignments, assignment embedded in condition",
+        "source_after": "Declarations at witnessed for/body scopes; separate local initializer followed by guarded use",
+        "preconditions": ["Per-method slot ledger covers every load/store, category2 pair and original maxLocals.", "No captured/local symbol typing conflict; reject aliases absent from original code.", "Preserve exception/error behavior, evaluation order and every original conversion."],
+        "instruction_witnesses": ["Formatter count1; first i2/end3/point4/format5; array2; second i3/end4/output5/point6/format7.", "Events v8 original ASTORE4; ALOAD4 versus candidate DUP; ASTORE4 at ordinals22/23."],
+        "evidence": ["E5", "E6a", "E6b", "E6c", "E7", "E11"],
+        "tests_before_hypothesis": ["Slot reuse across disjoint loops and preserved locals8 limit.", "Assignment DUP removal only with exact store/load witness.", "Wide locals, capture, exception-only use and branch merge reject without full ledger.", "String/code-point operation order and exceptional bounds behavior remain untouched."]
+      },
+      {
+        "id": "S06", "rank": 6, "name": "One mutually exclusive pattern statement",
+        "risk": "HIGH_COMPILER_SENSITIVE",
+        "source_before": "if (x instanceof boolean[] a) return ...; if (x instanceof char[] b) return ...;",
+        "source_after": "if (x instanceof boolean[] a) { ... } else if (x instanceof char[] b) { ... }",
+        "preconditions": ["Pinned Java17 pattern lowering and all bindings/narrowing relations known.", "Original mutually exclusive arm slot plan agrees; each selected arm exits.", "No binding escapes or extra expression evaluation introduced."],
+        "instruction_witnesses": ["Saved trial02 independent if statements recycle wrong locals; final else-if yields first-operand boolean/char slots3/4 and second operand slot5."],
+        "evidence": ["E5", "E6d"],
+        "tests_before_hypothesis": ["Independent-if negative versus else-if positive slots.", "Non-returning first arm and escaping binding reject.", "Array/null/reflection fallback remains exact; no Objects.equals replacement.", "Target release or compiler mismatch rejects cached hypothesis reuse."]
+      },
+      {
+        "id": "S07", "rank": 7, "name": "Remove redundant explicit source monitor alias",
+        "risk": "HIGH",
+        "source_before": "Object lock = this.lock; Object alias = lock; synchronized (alias) { body; }",
+        "source_after": "Object lock = this.lock; synchronized (lock) { body; }",
+        "preconditions": ["Extra alias is a source artifact, not the compiler monitor temporary.", "Read volatile/shared lock expression once; preserve monitor identity and all body writes.", "Original source local1, synthetic monitor2, Throwable handler3 and exception regions match predicted lowering.", "If only live monitor frame type differs after instructions already match, STOP rather than applying this template."],
+        "instruction_witnesses": ["Client values saved source directly synchronizes on object at line67 and removes CFR extra object2.", "Network v7 AtomicReference/Object live monitor mismatch is an explicit negative example, not repairable by this template."],
+        "evidence": ["E5", "E14", "E8"],
+        "tests_before_hypothesis": ["Single lock evaluation and exact MONITORENTER/MONITOREXIT and handler layout.", "Alias reassignment, nested monitors, exception edges and different lock identities reject.", "Already-correct Object source monitor is unchanged.", "Curated live monitor-type-only blocker is never retagged."]
+      },
+      {
+        "id": "S08", "rank": 8, "name": "Witnessed generated equals/hashCode composite recipe",
+        "risk": "MEDIUM_COMPOUND_REVIEW",
+        "composes": ["S01", "S04"],
+        "source_before": "Generated-style equality tail or call-owner mismatch",
+        "source_after": "Only witnessed explicit returns and receiver casts; retain exact generated algorithm",
+        "preconditions": ["Identity, instanceof, canEqual, field/getter order and null guard structure retained.", "Preserve observed multiplier59/null sentinel43, primitive comparison calls and all annotations.", "Every changed call/branch independently satisfies S01 or S04; leave already-correct hashCode unchanged."],
+        "instruction_witnesses": ["Session String-local Object.equals/hashCode plus terminal false/true.", "Apollo UUID equality final explicit return; hashCode otherwise unchanged.", "Events Float.compare terminal branch changes without replacing Float.compare or hashCode."],
+        "evidence": ["E3", "E4", "E12"],
+        "tests_before_hypothesis": ["Class/type/canEqual guards and field order remain exact.", "Float.compare and Double.compare metadata preserved for NaN/signed zero behavior.", "Reject Objects.equals/hash, regenerated Lombok, reordered fields and guessed generator version.", "Any residual equals/hashCode frame-only difference routes separately to candidate liveness review."]
+      }
+    ]
+  },
+  "ranked_actions": [
+    {"rank": 1, "action": "Integrate metadata-only proposal routing and exact S01/S03 recognizers before new compiler scheduling.", "boundary": "No source rewriting or acceptance; add AST/source hash binding first.", "evidence": ["E1", "E2", "E3", "E12"]},
+    {"rank": 2, "action": "Admit reviewed S04 Object receiver casts and S08 generated-method recipe using exact call-owner witnesses.", "boundary": "Preserve local declaration types and hashCode algorithm.", "evidence": ["E3", "E4"]},
+    {"rank": 3, "action": "Prepare one new entity-search combined S04+S05+S02 source hypothesis with exact invocation/slot/branch predictions.", "boundary": "Untested; genuine selected-view declarations and dependency-closed scope required before compilation.", "evidence": ["E10", "E11", "E13a", "E13b"]},
+    {"rank": 4, "action": "Add S05/S06/S07 only as high-risk reviewed proposals with full local/exception ledgers.", "boundary": "No global lifetime/pattern/monitor normalization.", "evidence": ["E5", "E6a", "E6b", "E6c", "E6d", "E7", "E14"]},
+    {"rank": 5, "action": "Cache hard stops for the known collection and monitor live-type blockers and missing-CP adapter rejections.", "boundary": "Reopen only with a material compiler/source-lowering witness, never cosmetic retries.", "evidence": ["E8", "E9", "E15"]},
+    {"rank": 6, "action": "Hand five events-v8 declaration-order-only failures to research03 and subset dependency failure to closure planners.", "boundary": "49 saved matches remain unaccepted; no source closure promotion.", "evidence": ["E10", "E11"]}
+  ],
+  "top_unaccepted_candidate": {
+    "status": "UNTESTED_SOURCE_HYPOTHESIS_ONLY",
+    "entry": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/IHRRIHORRHOCOIOROOCIHROHHCOIRH.class",
+    "method": "ICOIIOIRORRHIOCIHRRIRCOICHOCHO()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;",
+    "templates": ["S04", "S05", "S02"],
+    "source_lines": [26, 29],
+    "source_of_full_facts": "E11",
+    "original_parent_receiver_owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/COCICIOHOOIIHHHIRCHORHIIHOHRIR/HRIIORRRCCIIHRRIOHOHHIHROCIOHI",
+    "candidate_child_receiver_owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+    "predicted_instruction_changes": [
+      {"ordinal": 7, "original": "INVOKEINTERFACE parent.bridge$getEntities:()Ljava/util/List;", "candidate": "INVOKEINTERFACE child.bridge$getEntities:()Ljava/util/List;", "proposal": "Widen receiver expression to genuine original parent; retain child-typed world local."},
+      {"ordinals": [22, 23], "original": "ASTORE4; ALOAD4", "candidate": "DUP; ASTORE4", "proposal": "Separate explicit player-local declaration from predicate call inside positive instanceof arm."},
+      {"ordinals": [28, 29, 30, 31], "original": "IFEQ target31; ALOAD4; ARETURN; GOTO target10", "candidate": "IFNE target30; GOTO target10; ALOAD4; ARETURN", "proposal": "Positive skin-equality guard returns player; otherwise normal loop continuation."}
+    ],
+    "saved_difference_count": 8,
+    "saved_instruction_difference_count": 7,
+    "saved_frame_difference_count": 1,
+    "original_and_candidate_instruction_count": 34,
+    "target_numbers_are": "INSTRUCTION_ORDINALS_NOT_BYTECODE_PCS",
+    "next_required_tests": ["Confirm exact genuine declaration view for parent-child widening.", "Predict slot4 and all branch targets without adding CHECKCAST or reevaluating skin getters.", "Register one material full-scope hypothesis; preserve complete nested/dependency closure.", "Inspect residual frame fact separately; do not assume it is dead or adapter-fixable."],
+    "expected_new_matches": null
+  },
+  "hard_blockers": [
+    {"id": "B01", "kind": "LIVE_COLLECTION_CAPTURE_TYPE", "evidence": ["E9"], "original": "LinkedHashSet local at bytecode PCs18/59", "candidate": "Set local", "coupled_fact": "invokedynamic captures Set; synthetic predicate helper accepts Set", "forbidden_retry_families": ["var/intersection/type-variable spelling without distinct lowering", "concrete local plus interface receiver cast already considered", "new Set alias/pattern without original movement witness", "random compiler version change"], "reopen_only_if": "Evidence-backed lowering decouples concrete live frame and interface capture while retaining original instructions, limits and helper descriptors."},
+    {"id": "B02", "kind": "LIVE_SYNTHETIC_MONITOR_TYPE", "evidence": ["E8"], "original": "AtomicReference monitor local", "candidate": "Object monitor local", "installed_compiler_inspection": "JDK17/21/25 Gen.visitSynchronized allocates syms.objectType", "reopen_only_if": "A demonstrated source/compiler lowering yields original live monitor type and exact code/handler layout; extra source alias removal is not a type refinement."},
+    {"id": "B03", "kind": "MISSING_CANDIDATE_CP_METADATA", "evidence": ["E15"], "reopen_only_if": "A separately authorized valid implementation proposal preserves the frozen adapter contract; no CP insertion, forced encoding, dummy source reference or original-frame graft is permitted."}
+  ],
+  "forbidden_automatic_rewrites": [
+    "Original Code/instruction/frame/maxima/handler/metadata grafting or instruction copying into candidate outputs.",
+    "Retagging live reference locals, especially Set/LinkedHashSet or AtomicReference/Object, to match original frames.",
+    "Adding constant-pool entries or artificial source constants/casts/references solely to bypass adapter rejection.",
+    "COMPUTE_FRAMES, COMPUTE_MAXS, original-directed frame recomputation or hierarchy guessing.",
+    "Unsupported Record/type-annotation stripping, parser-policy weakening, ignored differences or equality bypass of parsing.",
+    "Global polarity/continue/else-if/lifetime/monitor normalization based on textual similarity.",
+    "Changing declared local type to force invocation owner or live frame when receiver-only source evidence is required.",
+    "Global null casting, nonliteral nullable casts or any constructor-overload change.",
+    "Objects.equals/hash replacement, primitive equality in place of Float.compare/Double.compare, regenerated Lombok, reordered fields or guessed generator versions.",
+    "Code motion across handlers/finally/monitor boundaries, lock reevaluation or changed synchronized identity.",
+    "Captured aliases or synthetic method/field renames outside separately declared existing adapter policies.",
+    "Promoting individual MATCH siblings from incomplete source closure or failed compiler scopes.",
+    "Treating StackMapTable-only differences as proved dead locals or automatically adapter-fixable.",
+    "Replaying historical compilers/oracles/adapters/fixtures, loading targets or labeling saved matches fresh measurements in this research."
+  ],
+  "prototype": {
+    "file": "prototype.py",
+    "output": "prototype-results.json",
+    "command": "py -3.14 -B decompiled/roundtrip-candidates/acceleration-research-v1/04-source-frame-patterns/prototype.py",
+    "actual_final_exit": 0,
+    "new_synthetic_controls_passed": 24,
+    "new_synthetic_controls_failed": 0,
+    "development_runs": ["Initial prototype exit0 with19 controls", "Added five cast-specific controls; changed prototype exit0 with24 controls"],
+    "saved_network_stage_class_observations": 21,
+    "saved_network_routes": {"METADATA_EQUAL_NO_FRESH_ACCEPTANCE": 14, "SOURCE_WITNESS_REVIEW": 3, "FRAME_LIVENESS_REVIEW": 4},
+    "saved_event_routes": {"SOURCE_WITNESS_REVIEW": 1, "DECLARATION_ORDER_HANDOFF": 5},
+    "curated_live_monitor_case": "BLOCKED_LIVE_REFERENCE",
+    "recognizers_implemented": ["S01 six-instruction isolated null predicate", "S03 exact missing literal-null Throwable cast per constructor"],
+    "input_pin_kind": "CURRENT_RESEARCH_READ_SHA256_NOT_HISTORICAL_BEFORE_EXECUTION",
+    "limitations": ["No Java AST parser or source edits.", "No classfile parsing, CFG construction or liveness inference.", "Curated blocker annotation is external evidence, not derived proof.", "Other templates are design entries, not implemented rewrites.", "No compile/runtime/strict speedup or new target pass measured."]
+  },
+  "integration_boundaries": [
+    "Coordinator alone edits shared integration tools and repository documentation.",
+    "RecoveredClassVerifier.java and resolved-class-structure-v1 stay frozen.",
+    "Run proposal metadata before compiler scheduling; source AST binding and dependency closure remain separate required gates.",
+    "Any candidate-only existing adapters require full scope pinning, CP/instruction/limits/handler/non-frame preservation, idempotence and independent unchanged external strict gate.",
+    "Keep ordinary, adapted, mixed, individual-only, compiler-failed and selected-scope-failed identities distinct.",
+    "No new accepted source or class identities result from this research."
+  ],
+  "final_validation": {
+    "file": "validate.py",
+    "output": "validation.json",
+    "command": "py -3.14 -B decompiled/roundtrip-candidates/acceleration-research-v1/04-source-frame-patterns/validate.py",
+    "actual_exit": 0,
+    "checks_passed": 76,
+    "checks_failed": 0,
+    "coverage": ["Indexed evidence paths and line bounds", "JSON pointers", "Current input-read SHA256 values", "Registry required fields and evidence IDs", "One S01 and two S03 saved metadata witnesses", "Seven entity-search instruction differences plus one frame fact", "Equal34 instruction counts", "No automatic rewrite, compiler admission or fresh acceptance"]
+  },
+  "open_questions": [
+    "Whether the proposed entity-search receiver widening and positive local/branch representation reproduce original code under the exact selected compiler view; no target compilation performed.",
+    "Which residual frame occurrences are dead for new candidates; full candidate liveness is required and not implemented here.",
+    "Whether any materially different evidenced compiler lowering can reopen the live collection or monitor blockers; current evidence does not establish universal source impossibility.",
+    "How many future unaccepted source closures satisfy the bounded AST plus instruction preconditions; no corpus-wide yield or speedup measured."
+  ]
+}

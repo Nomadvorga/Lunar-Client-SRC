@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lunar-research:saved-failure-classifier-v1",
+  "title": "Metadata-only classifier input and output contract (prototype)",
+  "$comment": "Use #/$defs/Input for input and #/$defs/Output for output. Caller verifies artifact bytes and receipt links. This schema makes no acceptance or source-closure claim.",
+  "oneOf": [
+    { "$ref": "#/$defs/Input" },
+    { "$ref": "#/$defs/Output" }
+  ],
+  "$defs": {
+    "Sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "Artifact": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/Sha256" },
+        "pointer": { "type": "string", "description": "Optional RFC 6901 base pointer in the decoded JSON document; empty means root." },
+        "encoding": { "enum": ["json", "gzip-json", "text"] },
+        "expanded_sha256": { "$ref": "#/$defs/Sha256" }
+      },
+      "additionalProperties": true
+    },
+    "Context": {
+      "type": "object",
+      "required": ["schema", "kind", "scope_id", "namespace_id", "artifact"],
+      "properties": {
+        "schema": { "const": "saved-failure-classifier-input-v1" },
+        "kind": { "enum": ["strict", "compiler"] },
+        "scope_id": { "type": "string", "minLength": 1 },
+        "namespace_id": { "type": "string", "minLength": 1, "description": "Exact identity domain/view; never guess original namespace from a filename." },
+        "artifact": { "$ref": "#/$defs/Artifact" }
+      }
+    },
+    "Difference": {
+      "type": "object",
+      "required": ["fact", "original", "recompiled"],
+      "properties": {
+        "fact": { "type": "string" },
+        "original": { "type": "string" },
+        "recompiled": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "NativeRow": {
+      "type": "object",
+      "required": ["entry", "status", "reason", "original_sha256", "recompiled_sha256", "differences"],
+      "properties": {
+        "entry": { "type": "string", "pattern": "\\.class$" },
+        "status": { "enum": ["MATCH", "MISMATCH", "UNRESOLVED", "ORIGINAL_MISSING"] },
+        "reason": { "type": "string" },
+        "original_sha256": { "type": "string", "pattern": "^([a-f0-9]{64})?$" },
+        "recompiled_sha256": { "type": "string", "pattern": "^([a-f0-9]{64})?$" },
+        "differences": { "type": "array", "items": { "$ref": "#/$defs/Difference" } }
+      },
+      "additionalProperties": true
+    },
+    "NativeReport": {
+      "type": "object",
+      "required": ["schema_version", "tool", "policy", "original_jar_sha256", "selected", "matched", "mismatched", "unresolved", "original_missing", "selected_scope_matches", "target_classes_loaded_or_executed", "errors", "limits", "results", "original_only_count"],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "tool": { "const": "RecoveredClassVerifier" },
+        "policy": { "const": "resolved-class-structure-v1" },
+        "original_jar_sha256": { "type": "string", "pattern": "^([a-f0-9]{64})?$" },
+        "selected": { "type": "integer", "minimum": 0 },
+        "matched": { "type": "integer", "minimum": 0 },
+        "mismatched": { "type": "integer", "minimum": 0 },
+        "unresolved": { "type": "integer", "minimum": 0 },
+        "original_missing": { "type": "integer", "minimum": 0 },
+        "selected_scope_matches": { "type": "boolean" },
+        "target_classes_loaded_or_executed": { "const": false },
+        "original_only_count": { "type": "integer", "minimum": 0 },
+        "original_only": { "type": "array", "items": { "type": "string" } },
+        "errors": { "type": "array", "items": { "type": "string" } },
+        "limits": { "type": "array", "items": { "type": "string" } },
+        "results": { "type": "array", "items": { "$ref": "#/$defs/NativeRow" } }
+      },
+      "additionalProperties": true
+    },
+    "StrictInput": {
+      "allOf": [
+        { "$ref": "#/$defs/Context" },
+        {
+          "type": "object",
+          "required": ["stage_id", "comparison_role", "verifier_source_sha256", "report"],
+          "properties": {
+            "kind": { "const": "strict" },
+            "stage_id": { "type": "string", "minLength": 1 },
+            "comparison_role": { "type": "string", "minLength": 1, "description": "E.g. original-to-candidate, candidate-preservation, historical-control, or explicit UNQUALIFIED. Classification is not comparison qualification." },
+            "verifier_source_sha256": { "$ref": "#/$defs/Sha256" },
+            "report": { "$ref": "#/$defs/NativeReport" }
+          }
+        }
+      ]
+    },
+    "CompilerInput": {
+      "allOf": [
+        { "$ref": "#/$defs/Context" },
+        {
+          "type": "object",
+          "required": ["invocation_id", "phase", "exit_code", "stderr_text", "stderr_complete"],
+          "properties": {
+            "kind": { "const": "compiler" },
+            "invocation_id": { "type": "string", "minLength": 1 },
+            "phase": { "enum": ["target_compile", "helper_compile", "unknown"] },
+            "exit_code": { "type": ["integer", "null"] },
+            "stderr_text": { "type": "string" },
+            "stderr_complete": { "type": "boolean", "description": "Complete saved log bytes decoded by caller, not a claim that javac printed every error." }
+          }
+        }
+      ]
+    },
+    "Input": { "oneOf": [ { "$ref": "#/$defs/StrictInput" }, { "$ref": "#/$defs/CompilerInput" } ] },
+    "Member": {
+      "type": ["object", "null"],
+      "properties": {
+        "member_kind": { "enum": ["class", "method", "field"] },
+        "name": { "type": ["string", "null"] },
+        "descriptor": { "type": ["string", "null"] },
+        "suffix": { "type": "string" }
+      }
+    },
+    "ClassifiedFact": {
+      "allOf": [
+        { "$ref": "#/$defs/Difference" },
+        {
+          "type": "object",
+          "required": ["category", "member", "values_clipped", "evidence", "member_fact_identity", "exact_signature"],
+          "properties": {
+            "category": { "type": "string" },
+            "member": { "$ref": "#/$defs/Member" },
+            "values_clipped": { "type": "boolean" },
+            "permutation_proven": { "type": "boolean" },
+            "evidence": { "$ref": "#/$defs/Artifact" },
+            "member_fact_identity": { "type": "string", "description": "Canonical JSON tuple preserving exact entry, namespace, comparison role, member name, descriptor, fact, original class and original archive. A grouping identity, not repair authorization." },
+            "exact_signature": { "$ref": "#/$defs/Sha256" }
+          }
+        }
+      ]
+    },
+    "ClassifiedRow": {
+      "type": "object",
+      "required": ["entry", "owner", "status", "reason", "original_sha256", "recompiled_sha256", "categories", "facts", "limits", "evidence", "exact_key", "exact_signature", "family_key", "acceptance_eligible"],
+      "properties": {
+        "entry": { "type": "string" },
+        "owner": { "type": "string" },
+        "status": { "enum": ["MATCH", "MISMATCH", "UNRESOLVED", "ORIGINAL_MISSING"] },
+        "reason": { "type": "string" },
+        "original_sha256": { "type": "string" },
+        "recompiled_sha256": { "type": "string" },
+        "categories": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "facts": { "type": "array", "items": { "$ref": "#/$defs/ClassifiedFact" } },
+        "evidence": { "$ref": "#/$defs/Artifact" },
+        "limits": {
+          "type": "object",
+          "required": ["frozen_cap_policy_bound", "observed_fact_count", "fact_cap_reached_or_unknown", "native_fact_set_exhaustive", "any_values_clipped", "unresolved_can_hide_additional_failures"],
+          "properties": {
+            "frozen_cap_policy_bound": { "type": "boolean" },
+            "observed_fact_count": { "type": "integer", "minimum": 0 },
+            "fact_cap": { "type": ["integer", "null"] },
+            "fact_cap_reached_or_unknown": { "type": "boolean" },
+            "native_fact_set_exhaustive": { "type": "boolean" },
+            "any_values_clipped": { "type": "boolean" },
+            "unresolved_can_hide_additional_failures": { "type": "boolean" }
+          }
+        },
+        "exact_key": { "type": "string" },
+        "exact_signature": { "$ref": "#/$defs/Sha256" },
+        "family_key": { "type": "string" },
+        "acceptance_eligible": { "const": false }
+      },
+      "additionalProperties": true
+    },
+    "Diagnostic": {
+      "type": "object",
+      "required": ["source_path", "source_line", "source_column", "severity", "message", "symbol", "location", "missing_class", "category", "descriptor", "raw_block", "evidence", "exact_key", "exact_signature"],
+      "properties": {
+        "source_path": { "type": "string" },
+        "source_line": { "type": "integer", "minimum": 1 },
+        "source_column": { "type": ["integer", "null"] },
+        "severity": { "enum": ["error", "warning", "note"] },
+        "message": { "type": "string" },
+        "symbol": { "type": ["string", "null"] },
+        "location": { "type": ["string", "null"] },
+        "missing_class": { "type": ["string", "null"] },
+        "category": { "type": "string" },
+        "descriptor": { "const": null },
+        "raw_block": { "type": "string" },
+        "evidence": { "$ref": "#/$defs/Artifact" },
+        "exact_key": { "type": "string" },
+        "exact_signature": { "$ref": "#/$defs/Sha256" }
+      },
+      "additionalProperties": true
+    },
+    "Output": {
+      "type": "object",
+      "required": ["schema", "kind", "scope_id", "namespace_id", "artifact", "disposition", "integrity_issues", "rows", "report_errors", "target_classes_loaded_or_executed", "acceptance_eligible"],
+      "properties": {
+        "schema": { "const": "saved-failure-classifier-v1-prototype" },
+        "kind": { "enum": ["strict", "compiler"] },
+        "scope_id": { "type": "string" },
+        "namespace_id": { "type": "string" },
+        "artifact": { "$ref": "#/$defs/Artifact" },
+        "disposition": { "enum": ["QUARANTINE", "OBSERVED_SELECTED_MATCH", "OBSERVED_SELECTED_FAILURE", "OBSERVED_COMPILER_SUCCESS", "OBSERVED_COMPILER_FAILURE", "COMPILER_EXIT_UNKNOWN"] },
+        "integrity_issues": { "type": "array", "items": { "type": "string" } },
+        "rows": { "type": "array", "items": { "$ref": "#/$defs/ClassifiedRow" } },
+        "report_errors": { "type": "array" },
+        "report_limits": { "type": "array", "items": { "type": "string" } },
+        "diagnostics": { "type": "array", "items": { "$ref": "#/$defs/Diagnostic" } },
+        "phase": { "enum": ["target_compile", "helper_compile", "unknown"] },
+        "exit_code": { "type": ["integer", "null"] },
+        "stderr_text": { "type": "string" },
+        "target_classes_loaded_or_executed": { "const": false },
+        "acceptance_eligible": { "const": false }
+      },
+      "additionalProperties": true
+    }
+  }
+}
