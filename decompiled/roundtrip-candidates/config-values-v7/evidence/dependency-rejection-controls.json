@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "controls": [
+    {
+      "control": "duplicate-real-donor-name",
+      "result": "REJECT",
+      "reason": "duplicate donor ZIP entry",
+      "scope": "new post-compile seal validator; in-memory name-list perturbation only; no class bytes fabricated or executed"
+    },
+    {
+      "control": "duplicate-real-selected-owner",
+      "result": "REJECT",
+      "reason": "duplicate selected owner",
+      "scope": "new post-compile seal validator; in-memory name-list perturbation only; no class bytes fabricated or executed"
+    },
+    {
+      "control": "missing-base-owner",
+      "result": "REJECT",
+      "reason": "missing exact base entry",
+      "scope": "new post-compile seal validator; in-memory name-list perturbation only; no class bytes fabricated or executed"
+    },
+    {
+      "control": "multi-release-owner-alternative",
+      "result": "REJECT",
+      "reason": "ambiguous multi-release owner",
+      "scope": "new post-compile seal validator; in-memory name-list perturbation only; no class bytes fabricated or executed"
+    },
+    {
+      "control": "original-client-owner-as-annotation",
+      "result": "REJECT",
+      "reason": "client owner forbidden in annotation view",
+      "scope": "new post-compile seal validator; in-memory name-list perturbation only; no class bytes fabricated or executed"
+    }
+  ],
+  "timing": "After trial01; independent sealing validation, not a retroactive claim about the already saved extraction invocation.",
+  "realViewUnchanged": {
+    "path": "decompiled/roundtrip-candidates/config-values-v7/dependencies/annotations-exact.jar",
+    "sha256": "9f18222f0967ed99e5414f64f5418145b5ec90494ac0f665943d639267655231",
+    "bytes": 3384
+  },
+  "existingFixturesReplayed": false
+}

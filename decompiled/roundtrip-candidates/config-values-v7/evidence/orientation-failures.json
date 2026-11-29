@@ -1,0 +1,36 @@
+{
+  "schema": "config-values-v7-orientation-observations-v1",
+  "captureTiming": "Written after completed orientation; exact messages are carried from tool history, not claimed to be contemporaneously captured process logs.",
+  "targetCompilerOrOracleInvocations": 0,
+  "observations": [
+    {
+      "operation": "read decompiled/roundtrip-candidates/config-v4/RESULT.md",
+      "result": "File not found",
+      "disposition": "Read existing config-v5 result and source justification instead; no old experiment run."
+    },
+    {
+      "operation": "Get-ChildItem decompiled/modern/com/moonsworth/lunar/client",
+      "result": "Path unavailable",
+      "disposition": "Selected the genuine existing decompiled/render-complete/raw tree."
+    },
+    {
+      "operation": "Get-Command java,javac,python,rg",
+      "exit": 1,
+      "result": "rg command not found",
+      "disposition": "Used PowerShell selection and Python for static local metadata reads."
+    },
+    {
+      "operation": "python -B -c <read-only raw-source/baseline inventory>",
+      "exit": 1,
+      "result": "Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.",
+      "disposition": "Used installed py -3; actual Python executable pinned. No installation or download."
+    },
+    {
+      "operation": "grep config under decompiled/original-full",
+      "result": "No matches; subsequent file listing showed that directory tree had no source files in the inspected storage package.",
+      "disposition": "No conclusion about source availability was drawn from the empty grep; used existing render-complete/raw sources."
+    }
+  ],
+  "failedTargetTrials": [],
+  "oldCompilerOracleOrFixturesReplayed": false
+}
