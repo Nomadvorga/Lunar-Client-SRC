@@ -1,0 +1,93 @@
+{
+  "tool": "fabric-mod/tools/deobfuscation/PruneDeadFrameLocals.java",
+  "tool_sha256": "432f66bdacc0020f0f712e40c72fcb3b8399a9119f7d2e5d7127a6ecccca70b6",
+  "encoding": "compact",
+  "asm": [
+    {
+      "path": "decompiled/roundtrip-candidates/events-dependency-v5/dependencies/asm-9.8.jar",
+      "sha256": "876eab6a83daecad5ca67eb9fcabb063c97b5aeb8cf1fca7a989ecde17522051"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/events-dependency-v5/dependencies/asm-tree-9.8.jar",
+      "sha256": "14b7880cb7c85eed101e2710432fc3ffb83275532a6a894dc4c4095d49ad59f1"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/events-dependency-v5/dependencies/asm-analysis-9.8.jar",
+      "sha256": "e640732fbcd3c6271925a504f125e38384688f4dfbbf92c8622dfcee0d09edb9"
+    }
+  ],
+  "snapshot_exit": 0,
+  "transformation_exit": 0,
+  "strict_exit": 0,
+  "preservation_strict_exit": 1,
+  "input": {
+    "directory": "fabric-mod/build/apollo-common-v7-entity-explicit-returns-validated/classes",
+    "archive": "decompiled/roundtrip-candidates/apollo-common-v7/evidence/trials/entity-explicit-returns-validated/source-derived-classes.zip",
+    "archive_sha256": "fdb39a50128ed8030343c2b6b1fd0c13e4a1eaaca07126f87352345946bafb3a",
+    "readback": true,
+    "classes": [
+      {
+        "entry": "com/lunarclient/apollo/common/ApolloEntity.class",
+        "sha256": "851abb4e49a12f785a32ff4430a9226637468bd3c6737646a93c3858c6b01203",
+        "bytes": 1233
+      }
+    ]
+  },
+  "output": {
+    "directory": "fabric-mod/build/apollo-common-v7-entity-pruned/classes",
+    "archive": "decompiled/roundtrip-candidates/apollo-common-v7/evidence/trials/entity-explicit-returns-validated/pruned-classes.zip",
+    "archive_sha256": "f795b03567f5306b76dacbf33fabc07d8b34dcf393b2271dc8b4485e4fa46541",
+    "readback": true,
+    "classes": [
+      {
+        "entry": "com/lunarclient/apollo/common/ApolloEntity.class",
+        "sha256": "8029ff5b58ef120c77683ecc89aa2788a150536dbc8e1cf71001b24c9794cda8",
+        "bytes": 1244
+      }
+    ]
+  },
+  "strict": {
+    "policy": "resolved-class-structure-v1",
+    "selected": 1,
+    "matched": 1,
+    "mismatched": 0,
+    "unresolved": 0,
+    "errors": [],
+    "selected_scope_matches": true,
+    "results": [
+      {
+        "original_sha256": "eee9afcd3c81d17cc31f3c07dcbed03c71500c11636d4981dc6002d6a2f78469",
+        "entry": "com/lunarclient/apollo/common/ApolloEntity.class",
+        "reason": "",
+        "status": "MATCH",
+        "differences": [],
+        "recompiled_sha256": "8029ff5b58ef120c77683ecc89aa2788a150536dbc8e1cf71001b24c9794cda8"
+      }
+    ]
+  },
+  "original_not_supplied_to_transform": true,
+  "unchanged_pruner": true,
+  "only_candidate_stackmap_stage": true,
+  "other_stages": [
+    {
+      "name": "namespace-restoration",
+      "status": "NOT_INVOKED_NO_NAMESPACE_CHANGE"
+    },
+    {
+      "name": "compiler-metadata-restoration",
+      "status": "NOT_INVOKED_NO_METADATA_CHANGE"
+    },
+    {
+      "name": "synthetic-name-restoration",
+      "status": "NOT_INVOKED_NO_SYNTHETIC_NAMES"
+    },
+    {
+      "name": "captured-field-restoration",
+      "status": "NOT_INVOKED_NO_CAPTURED_FIELDS"
+    },
+    {
+      "name": "stackmap-recomputation",
+      "status": "NOT_INVOKED_EXISTING_SOURCE_FRAMES_USED"
+    }
+  ]
+}

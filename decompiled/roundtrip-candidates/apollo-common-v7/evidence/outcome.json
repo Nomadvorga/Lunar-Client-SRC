@@ -1,0 +1,334 @@
+{
+  "schema": "apollo-common-v7-outcome",
+  "status": "ADAPTED_STRUCTURAL_MATCH_MANUAL_EVIDENCE",
+  "baseline": {
+    "ordinary": 204,
+    "adapted": 126,
+    "union": 330,
+    "historical_excluded": 92
+  },
+  "new_ordinary_entries": [],
+  "new_adapted_entries": [
+    "com/lunarclient/apollo/common/ApolloEntity.class"
+  ],
+  "new_ordinary_count": 0,
+  "new_adapted_count": 1,
+  "passing_complete_source_units": 1,
+  "wholly_ordinary_complete_source_units": 0,
+  "adapted_complete_source_units": 1,
+  "baseline_overlap": {
+    "frozen": false,
+    "historical": false
+  },
+  "source_units": [
+    {
+      "unit": "com/lunarclient/apollo/common/ApolloEntity.java",
+      "source_sha256": "0dd219d26c7f3817ec03d54d3fccde02cf454659b7c2f90708841ad46879b41d",
+      "raw_sha256": "494c3e4bb47f29dfd14068a4f3b9e10a5dbd2e223a82160566ca687872dbb587",
+      "compiler_exit": 0,
+      "expected_entries": [
+        "com/lunarclient/apollo/common/ApolloEntity.class"
+      ],
+      "emitted_entries": [
+        "com/lunarclient/apollo/common/ApolloEntity.class"
+      ],
+      "complete": true,
+      "ordinary": false,
+      "adapted": true,
+      "final_results": [
+        {
+          "original_sha256": "eee9afcd3c81d17cc31f3c07dcbed03c71500c11636d4981dc6002d6a2f78469",
+          "entry": "com/lunarclient/apollo/common/ApolloEntity.class",
+          "reason": "",
+          "status": "MATCH",
+          "differences": [],
+          "recompiled_sha256": "8029ff5b58ef120c77683ecc89aa2788a150536dbc8e1cf71001b24c9794cda8"
+        }
+      ]
+    }
+  ],
+  "compiler_hypotheses": 1,
+  "target_compiler_invocations": 1,
+  "optional_final_subset_compilations": 0,
+  "target_compiler_failures": 0,
+  "ordinary_strict_scopes_failed": 1,
+  "runner_precompile_validation_failures": 1,
+  "preparation_helper_failures": 1,
+  "ordinary_runner_report_is_authentic": true,
+  "coordinator_report_created": false,
+  "ordinary_registered_manifest": null,
+  "adapted_runner_receipt_created": false,
+  "manual_evidence": true,
+  "stages": [
+    {
+      "name": "source-derived-javac8",
+      "directory": "fabric-mod/build/apollo-common-v7-entity-explicit-returns-validated/classes",
+      "archive": "decompiled/roundtrip-candidates/apollo-common-v7/evidence/trials/entity-explicit-returns-validated/source-derived-classes.zip",
+      "archive_sha256": "fdb39a50128ed8030343c2b6b1fd0c13e4a1eaaca07126f87352345946bafb3a",
+      "readback": true,
+      "classes": [
+        {
+          "entry": "com/lunarclient/apollo/common/ApolloEntity.class",
+          "sha256": "851abb4e49a12f785a32ff4430a9226637468bd3c6737646a93c3858c6b01203",
+          "bytes": 1233
+        }
+      ],
+      "strict_report": "decompiled/roundtrip-candidates/apollo-common-v7/evidence/trials/entity-explicit-returns-validated/runner/class-equivalence.json",
+      "strict_selected": 1,
+      "strict_mismatched": 1
+    },
+    {
+      "name": "candidate-only-frame-pruning",
+      "directory": "fabric-mod/build/apollo-common-v7-entity-pruned/classes",
+      "archive": "decompiled/roundtrip-candidates/apollo-common-v7/evidence/trials/entity-explicit-returns-validated/pruned-classes.zip",
+      "archive_sha256": "f795b03567f5306b76dacbf33fabc07d8b34dcf393b2271dc8b4485e4fa46541",
+      "readback": true,
+      "classes": [
+        {
+          "entry": "com/lunarclient/apollo/common/ApolloEntity.class",
+          "sha256": "8029ff5b58ef120c77683ecc89aa2788a150536dbc8e1cf71001b24c9794cda8",
+          "bytes": 1244
+        }
+      ],
+      "strict_report": "decompiled/roundtrip-candidates/apollo-common-v7/evidence/trials/entity-explicit-returns-validated/pruned-strict.json",
+      "strict_selected": 1,
+      "strict_matched": 1,
+      "modified_frames": 6,
+      "pruned_slots": 21,
+      "methods_including_noop": [
+        {
+          "method": "<init>(ILjava/util/UUID;)V",
+          "nodes": 9,
+          "edges": 8,
+          "exception_edges": 0,
+          "fixpoint_work": 25,
+          "frames": 0,
+          "changes": []
+        },
+        {
+          "method": "getEntityId()I",
+          "nodes": 3,
+          "edges": 2,
+          "exception_edges": 0,
+          "fixpoint_work": 7,
+          "frames": 0,
+          "changes": []
+        },
+        {
+          "method": "getEntityUuid()Ljava/util/UUID;",
+          "nodes": 3,
+          "edges": 2,
+          "exception_edges": 0,
+          "fixpoint_work": 7,
+          "frames": 0,
+          "changes": []
+        },
+        {
+          "method": "equals(Ljava/lang/Object;)Z",
+          "nodes": 51,
+          "edges": 52,
+          "exception_edges": 0,
+          "fixpoint_work": 155,
+          "frames": 6,
+          "changes": [
+            {
+              "frame": 2,
+              "pc": 34,
+              "before_local_slots": [
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity",
+                "OBJECT:java/lang/Object",
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity"
+              ],
+              "after_local_slots": [
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity",
+                "TOP",
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity"
+              ],
+              "live_slots": [
+                0,
+                2
+              ],
+              "pruned_start_slots": [
+                1
+              ],
+              "stack_slots_unchanged": []
+            },
+            {
+              "frame": 3,
+              "pc": 57,
+              "before_local_slots": [
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity",
+                "OBJECT:java/lang/Object",
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity",
+                "OBJECT:java/util/UUID",
+                "OBJECT:java/util/UUID"
+              ],
+              "after_local_slots": [
+                "TOP",
+                "TOP",
+                "TOP",
+                "OBJECT:java/util/UUID",
+                "OBJECT:java/util/UUID"
+              ],
+              "live_slots": [
+                3,
+                4
+              ],
+              "pruned_start_slots": [
+                0,
+                1,
+                2
+              ],
+              "stack_slots_unchanged": []
+            },
+            {
+              "frame": 4,
+              "pc": 66,
+              "before_local_slots": [
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity",
+                "OBJECT:java/lang/Object",
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity",
+                "OBJECT:java/util/UUID",
+                "OBJECT:java/util/UUID"
+              ],
+              "after_local_slots": [],
+              "live_slots": [],
+              "pruned_start_slots": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "stack_slots_unchanged": []
+            },
+            {
+              "frame": 5,
+              "pc": 68,
+              "before_local_slots": [
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity",
+                "OBJECT:java/lang/Object",
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity",
+                "OBJECT:java/util/UUID",
+                "OBJECT:java/util/UUID"
+              ],
+              "after_local_slots": [],
+              "live_slots": [],
+              "pruned_start_slots": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "stack_slots_unchanged": []
+            }
+          ]
+        },
+        {
+          "method": "hashCode()I",
+          "nodes": 31,
+          "edges": 31,
+          "exception_edges": 0,
+          "fixpoint_work": 93,
+          "frames": 2,
+          "changes": [
+            {
+              "frame": 0,
+              "pc": 33,
+              "before_local_slots": [
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity",
+                "INTEGER",
+                "INTEGER",
+                "OBJECT:java/util/UUID"
+              ],
+              "after_local_slots": [
+                "TOP",
+                "TOP",
+                "TOP",
+                "OBJECT:java/util/UUID"
+              ],
+              "live_slots": [
+                3
+              ],
+              "pruned_start_slots": [
+                0,
+                1,
+                2
+              ],
+              "stack_slots_unchanged": [
+                "INTEGER"
+              ]
+            },
+            {
+              "frame": 1,
+              "pc": 37,
+              "before_local_slots": [
+                "OBJECT:com/lunarclient/apollo/common/ApolloEntity",
+                "INTEGER",
+                "INTEGER",
+                "OBJECT:java/util/UUID"
+              ],
+              "after_local_slots": [],
+              "live_slots": [],
+              "pruned_start_slots": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "stack_slots_unchanged": [
+                "INTEGER",
+                "INTEGER"
+              ]
+            }
+          ]
+        },
+        {
+          "method": "toString()Ljava/lang/String;",
+          "nodes": 17,
+          "edges": 16,
+          "exception_edges": 0,
+          "fixpoint_work": 49,
+          "frames": 0,
+          "changes": []
+        }
+      ]
+    },
+    {
+      "name": "namespace-restoration",
+      "status": "NOT_INVOKED_NO_NAMESPACE_CHANGE"
+    },
+    {
+      "name": "compiler-metadata-restoration",
+      "status": "NOT_INVOKED_NO_METADATA_CHANGE"
+    },
+    {
+      "name": "synthetic-name-restoration",
+      "status": "NOT_INVOKED_NO_SYNTHETIC_NAMES"
+    },
+    {
+      "name": "captured-field-restoration",
+      "status": "NOT_INVOKED_NO_CAPTURED_FIELDS"
+    },
+    {
+      "name": "stackmap-recomputation",
+      "status": "NOT_INVOKED_EXISTING_SOURCE_FRAMES_USED"
+    }
+  ],
+  "all_emitted_class_stages_archived": true,
+  "all_selected_comparisons_retained": true,
+  "failed_scope_qualification": "One ordinary strict scope is VERIFICATION_FAILED after successful complete compilation. It remains MISMATCH and is not relabeled as an ordinary match. One earlier wrapper validation exited before javac; its two complete empty collector ZIPs are not failed javac output. No partially successful compiler scope exists.",
+  "limitations": [
+    "Structural equality under the unchanged oracle is not source identity, byte identity, full JVM verification, runtime behavior or integration proof.",
+    "Only ApolloEntity is newly measured. Other remaining common/option identities are carried exclusions, including type annotations, Configurate absence, frame-only Ranges and runtime implementations.",
+    "No historical compiler/oracle/self-test fixtures were replayed. One initial rejected runner invocation did not reach javac.",
+    "No coordinator report, registered ordinary manifest, adapted-runner receipt or seventh-cycle global counts are fabricated.",
+    "Some documentation/index orientation reads preceded their direct pins. Their late timing is explicit in protected-hashes.json."
+  ],
+  "no_target_loading_execution": true,
+  "no_downloads": true,
+  "no_delegation": true,
+  "no_git_commands": true,
+  "no_background_mutations": true
+}

@@ -1,0 +1,30 @@
+{
+  "ordinal": 1,
+  "materially_new": true,
+  "unit": "com/lunarclient/apollo/common/ApolloEntity.java",
+  "old_text": "        return !(uUID == null ? uUID2 != null : !((Object)uUID).equals(uUID2));",
+  "new_text": "        if (uUID == null ? uUID2 != null : !((Object)uUID).equals(uUID2)) {\n            return false;\n        }\n        return true;",
+  "raw_sha256": "494c3e4bb47f29dfd14068a4f3b9e10a5dbd2e223a82160566ca687872dbb587",
+  "candidate_sha256": "0dd219d26c7f3817ec03d54d3fccde02cf454659b7c2f90708841ad46879b41d",
+  "basis": "Original javap lines 313-325: null-aware comparison branches to offset 66 iconst_0/ireturn or offset 68 iconst_1/ireturn. The v3 raw expression manufactured a boolean result instead. Explicit failure return restores the observed control-flow shape. No prior compiler hypothesis of this explicit-return source is replayed.",
+  "expected": [
+    {
+      "entry": "com/lunarclient/apollo/common/ApolloEntity.class",
+      "sha256": "eee9afcd3c81d17cc31f3c07dcbed03c71500c11636d4981dc6002d6a2f78469",
+      "baseline": null,
+      "historical": false
+    }
+  ],
+  "generic_adaptation": "If raw source-derived output retains only frame mismatches, consume unchanged existing PruneDeadFrameLocals.java read-only; no original instructions/frames enter its inputs.",
+  "budget": {
+    "maximum_materially_new": 3,
+    "used": 1,
+    "optional_final_subset": 0
+  },
+  "dependencies": [
+    "lombok.Generated from genuine already local lombok-1.18.30.jar",
+    "JDK8 java.util.UUID and java.lang types"
+  ],
+  "original_archive_not_compiler_classpath": true,
+  "annotations_preserved": true
+}

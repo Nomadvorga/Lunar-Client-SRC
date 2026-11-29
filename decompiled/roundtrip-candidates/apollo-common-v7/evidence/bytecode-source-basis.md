@@ -1,0 +1,11 @@
+# Source-to-bytecode basis
+
+The only selected complete source is `com/lunarclient/apollo/common/ApolloEntity.java`; original closure has exactly `ApolloEntity.class` and no nested/synthetic classes. Current original bytes are SHA-256 `eee9afcd3c81d17cc31f3c07dcbed03c71500c11636d4981dc6002d6a2f78469`. They were obtained from the pinned original JAR solely for inventory/disassembly/strict comparison, never as output replacement.
+
+The raw CFR source at line 47 returns a negated conditional expression. Original disassembly lines 313–325 instead performs null-sensitive comparison, returns false at offsets 66–67, then true at 68–69. The new source changes that one return into an if-return-false followed by return-true. Constructor, fields, accessors, hashCode, toString, Generated annotations, UUID local declarations and all other expressions remain unchanged. Exact raw and compiler source snapshots and replacement text are retained beside the hypothesis manifest.
+
+The successful installed JDK8 compilation emits one class. Its complete strict report lists only two differing facts, equals/Code/StackMapTable and hashCode/Code/StackMapTable. Thus the explicit-return change removes the previous instruction mismatch; it does not itself establish an ordinary class match.
+
+The unchanged existing candidate-only PruneDeadFrameLocals.java uses compiled candidate frames and instructions plus a SHA-pinned input spec. Its argument list contains no original JAR or original frame data. It changes six frames and prunes 21 local slots, preserves non-stack-map bytes under its built-in guard, and leaves all no-op methods explicitly in its full report. A separate unchanged-oracle candidate-before/after comparison confirms that its only differing facts are the same two StackMapTable attributes. That preservation comparison intentionally exits 1 because frames changed. Final comparison against the original independently exits 0, selected=matched=1.
+
+No namespace/name/metadata restoration or stack-map recomputation runs. Their explicit NOT_INVOKED records are not claimed as executed no-op transforms. No bytes, attributes, constant-pool entries or annotations are grafted. This yields one complete adapted source unit, zero ordinary units.
