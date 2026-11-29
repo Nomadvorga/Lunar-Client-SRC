@@ -78,12 +78,13 @@ compiler lookup exclusions and the distinction between a scoped structural match
 and whole-client parity. UI byte checks are documented in
 `ui-recovery/docs/FIDELITY-CHECK.md`.
 The latest fifteen-workstream checkpoint and deduplicated progress ledger are
-indexed in `fabric-mod/docs/deobfuscation/roundtrip/FIFTH-CYCLE.md`. Ordinary
+indexed in `fabric-mod/docs/deobfuscation/roundtrip/SIXTH-CYCLE.md`. Ordinary
 compilation, adapted class proofs and the separate WebOSR archive retain distinct
 evidence. The durable source selection under
-`decompiled/roundtrip-candidates/verified-source-bundle-v5/payload/` covers the
-preceding 155 ordinary plus 23 adapted identities in 128 Java source units;
-new fifth-cycle additions remain in their separate candidate scopes. The earlier
+`decompiled/roundtrip-candidates/verified-source-bundle-v6/` covers the
+preceding 192 ordinary plus 41 adapted identities, with 175 lexical source units
+and explicit historical source-version qualifications. New sixth-cycle additions
+remain in their separate candidate scopes. The earlier
 `decompiled/verified-source-bundles/fourth-cycle-baseline/` archive and all earlier
 checkpoints are preserved.
 
