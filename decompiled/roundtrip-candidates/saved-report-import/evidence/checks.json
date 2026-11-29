@@ -1,0 +1,38 @@
+{
+  "schema": "original-roundtrip-import-checks-v1",
+  "passed": 6,
+  "failed": 0,
+  "no_source_compilation_or_oracle_execution_repeated": true,
+  "tests": [
+    {
+      "name": "saved mixed results imported and revalidated without recompiling",
+      "passed": true
+    },
+    {
+      "name": "duplicate batch rejected",
+      "passed": true,
+      "rejection": "Invalid or repeated batch."
+    },
+    {
+      "name": "existing destination rejected",
+      "passed": true,
+      "rejection": "Choose a new import directory."
+    },
+    {
+      "name": "mutated generated class rejected by unchanged ledger validator",
+      "passed": true,
+      "rejection": "Generated class changed: fixture-match/fixture/Value.class"
+    },
+    {
+      "name": "postprocessed result refused from ordinary ledger",
+      "passed": true,
+      "rejection": "Only ordinary source coordinator results for this original JAR may be imported."
+    },
+    {
+      "name": "different original identity rejected",
+      "passed": true,
+      "rejection": "Only ordinary source coordinator results for this original JAR may be imported."
+    }
+  ],
+  "output": "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-self-test-18222474843740290416\\fabric-mod\\build\\import-checks-59083de7"
+}
