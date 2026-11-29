@@ -1,0 +1,536 @@
+public interface com.lunarclient.apollo.api.ApiRequest<T extends com.lunarclient.apollo.api.ApiResponse> {
+  public abstract com.lunarclient.apollo.api.ApiServiceType getService();
+    descriptor: ()Lcom/lunarclient/apollo/api/ApiServiceType;
+
+  public abstract com.lunarclient.apollo.api.ApiRequestType getType();
+    descriptor: ()Lcom/lunarclient/apollo/api/ApiRequestType;
+
+  public abstract java.lang.String getRoute();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.reflect.Type getResponseType();
+    descriptor: ()Ljava/lang/reflect/Type;
+}
+public interface com.lunarclient.apollo.async.Future<T extends com.lunarclient.apollo.api.ApiResponse> {
+  public abstract com.lunarclient.apollo.async.Future<T> onSuccess(com.lunarclient.apollo.async.Handler<T>);
+    descriptor: (Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+
+  public abstract com.lunarclient.apollo.async.Future<T> onFailure(com.lunarclient.apollo.async.Handler<java.lang.Throwable>);
+    descriptor: (Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+
+  public abstract void handleSuccess(T);
+    descriptor: (Lcom/lunarclient/apollo/api/ApiResponse;)V
+
+  public abstract void handleFailure(java.lang.Throwable);
+    descriptor: (Ljava/lang/Throwable;)V
+}
+public interface com.lunarclient.apollo.event.ApolloListener {
+  public <T extends com.lunarclient.apollo.event.Event> void handle(java.lang.Class<T>, java.util.function.Consumer<T>);
+    descriptor: (Ljava/lang/Class;Ljava/util/function/Consumer;)V
+}
+public interface com.lunarclient.apollo.event.Listen extends java.lang.annotation.Annotation {
+}
+public interface com.lunarclient.apollo.module.ApolloModuleManager {
+  public abstract boolean isEnabled(java.lang.Class<? extends com.lunarclient.apollo.module.ApolloModule>);
+    descriptor: (Ljava/lang/Class;)Z
+
+  public abstract <T extends com.lunarclient.apollo.module.ApolloModule> T getModule(java.lang.Class<T>);
+    descriptor: (Ljava/lang/Class;)Lcom/lunarclient/apollo/module/ApolloModule;
+
+  public abstract java.util.Collection<com.lunarclient.apollo.module.ApolloModule> getModules();
+    descriptor: ()Ljava/util/Collection;
+}
+public interface com.lunarclient.apollo.module.ModuleDefinition extends java.lang.annotation.Annotation {
+  public abstract java.lang.String id();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract java.lang.String name();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract com.lunarclient.apollo.util.ConfigTarget configTarget();
+    descriptor: ()Lcom/lunarclient/apollo/util/ConfigTarget;
+}
+public interface com.lunarclient.apollo.world.ApolloWorld extends com.lunarclient.apollo.recipients.Recipients {
+  public abstract java.lang.String getName();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract java.util.Collection<com.lunarclient.apollo.player.ApolloPlayer> getPlayers();
+    descriptor: ()Ljava/util/Collection;
+}
+public interface com.lunarclient.apollo.world.ApolloWorldManager {
+  public abstract java.util.Optional<com.lunarclient.apollo.world.ApolloWorld> getWorld(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+
+  public abstract java.util.Collection<com.lunarclient.apollo.world.ApolloWorld> getWorlds();
+    descriptor: ()Ljava/util/Collection;
+}
+public interface com.lunarclient.apollo.recipients.Recipients {
+  public static com.lunarclient.apollo.recipients.ForwardingRecipients of(java.lang.Iterable<? extends com.lunarclient.apollo.recipients.Recipients>);
+    descriptor: (Ljava/lang/Iterable;)Lcom/lunarclient/apollo/recipients/ForwardingRecipients;
+
+  public static com.lunarclient.apollo.recipients.ForwardingRecipients ofEveryone();
+    descriptor: ()Lcom/lunarclient/apollo/recipients/ForwardingRecipients;
+
+  public void forEach(java.util.function.Consumer<? super com.lunarclient.apollo.recipients.Recipients>);
+    descriptor: (Ljava/util/function/Consumer;)V
+
+  private static java.lang.Iterable lambda$ofEveryone$1();
+    descriptor: ()Ljava/lang/Iterable;
+
+  private static java.lang.Iterable lambda$of$0(java.lang.Iterable);
+    descriptor: (Ljava/lang/Iterable;)Ljava/lang/Iterable;
+}
+public interface com.lunarclient.apollo.recipients.ForwardingRecipients extends com.lunarclient.apollo.recipients.Recipients {
+  public abstract java.lang.Iterable<? extends com.lunarclient.apollo.recipients.Recipients> recipients();
+    descriptor: ()Ljava/lang/Iterable;
+
+  public void forEach(java.util.function.Consumer<? super com.lunarclient.apollo.recipients.Recipients>);
+    descriptor: (Ljava/util/function/Consumer;)V
+}
+public interface com.lunarclient.apollo.stats.metadata.ApolloMetadataManager {
+  public abstract com.lunarclient.apollo.stats.metadata.PlatformMetadata extract();
+    descriptor: ()Lcom/lunarclient/apollo/stats/metadata/PlatformMetadata;
+
+  public abstract void clear();
+    descriptor: ()V
+}
+public interface com.lunarclient.apollo.stats.ApolloStats {
+  public abstract boolean isOnlineMode();
+    descriptor: ()Z
+
+  public abstract java.lang.String getIcon();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract java.lang.String getVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract java.util.List<com.lunarclient.apollo.stats.ApolloPluginDescription> getPlugins();
+    descriptor: ()Ljava/util/List;
+
+  public abstract java.lang.String getPlatformSubtype();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract java.lang.String getPlatformVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract int getTotalPlayers();
+    descriptor: ()I
+}
+public interface com.lunarclient.apollo.player.ApolloPlayerManager {
+  public boolean hasSupport(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)Z
+
+  public abstract java.util.Optional<com.lunarclient.apollo.player.ApolloPlayer> getPlayer(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)Ljava/util/Optional;
+
+  public abstract java.util.Collection<com.lunarclient.apollo.player.ApolloPlayer> getPlayers();
+    descriptor: ()Ljava/util/Collection;
+}
+public interface com.lunarclient.apollo.player.ApolloPlayer extends com.lunarclient.apollo.recipients.Recipients,net.kyori.adventure.audience.ForwardingAudience$Single {
+  public abstract java.util.UUID getUniqueId();
+    descriptor: ()Ljava/util/UUID;
+
+  public abstract java.lang.String getName();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract java.util.Optional<com.lunarclient.apollo.world.ApolloWorld> getWorld();
+    descriptor: ()Ljava/util/Optional;
+
+  public abstract java.util.Optional<com.lunarclient.apollo.common.location.ApolloLocation> getLocation();
+    descriptor: ()Ljava/util/Optional;
+
+  public boolean hasPermission(com.lunarclient.apollo.option.Options, com.lunarclient.apollo.option.Option<java.lang.String, ?, ?>);
+    descriptor: (Lcom/lunarclient/apollo/option/Options;Lcom/lunarclient/apollo/option/Option;)Z
+
+  public abstract boolean hasPermission(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  public abstract java.lang.Object getPlayer();
+    descriptor: ()Ljava/lang/Object;
+
+  public abstract com.lunarclient.apollo.client.version.MinecraftVersion getMinecraftVersion();
+    descriptor: ()Lcom/lunarclient/apollo/client/version/MinecraftVersion;
+
+  public abstract com.lunarclient.apollo.client.version.LunarClientVersion getLunarClientVersion();
+    descriptor: ()Lcom/lunarclient/apollo/client/version/LunarClientVersion;
+
+  public abstract java.util.List<com.lunarclient.apollo.client.mod.LunarClientMod> getInstalledMods();
+    descriptor: ()Ljava/util/List;
+
+  public abstract com.lunarclient.apollo.module.tebex.TebexEmbeddedCheckoutSupport getTebexEmbeddedCheckoutSupport();
+    descriptor: ()Lcom/lunarclient/apollo/module/tebex/TebexEmbeddedCheckoutSupport;
+
+  public abstract com.lunarclient.apollo.module.paynow.PayNowEmbeddedCheckoutSupport getPayNowEmbeddedCheckoutSupport();
+    descriptor: ()Lcom/lunarclient/apollo/module/paynow/PayNowEmbeddedCheckoutSupport;
+}
+public interface com.lunarclient.apollo.option.Options extends java.lang.Iterable<com.lunarclient.apollo.option.Option<?, ?, ?>> {
+  public static com.lunarclient.apollo.option.Options empty();
+    descriptor: ()Lcom/lunarclient/apollo/option/Options;
+
+  public abstract <T, C extends com.lunarclient.apollo.option.Option<T, ?, ?>> T get(C);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+
+  public abstract <T, C extends com.lunarclient.apollo.option.Option<T, ?, ?>> T get(com.lunarclient.apollo.player.ApolloPlayer, C);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+
+  public abstract <T, C extends com.lunarclient.apollo.option.Option<T, ?, ?>> java.util.Optional<T> getDirect(C);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;)Ljava/util/Optional;
+
+  public abstract <T, C extends com.lunarclient.apollo.option.Option<T, ?, ?>> java.util.Optional<T> getDirect(com.lunarclient.apollo.player.ApolloPlayer, C);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;)Ljava/util/Optional;
+
+  public abstract <T> void set(com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+
+  public abstract <T> void set(com.lunarclient.apollo.player.ApolloPlayer, com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+
+  public abstract <T> void add(com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+
+  public abstract <T> void add(com.lunarclient.apollo.player.ApolloPlayer, com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+
+  public abstract <T> void remove(com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+
+  public abstract <T> void remove(com.lunarclient.apollo.player.ApolloPlayer, com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+
+  public abstract <T> void replace(com.lunarclient.apollo.option.Option<?, ?, ?>, java.util.function.BiFunction<com.lunarclient.apollo.option.Option<?, ?, ?>, T, T>);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;Ljava/util/function/BiFunction;)V
+
+  public abstract <T> void replace(com.lunarclient.apollo.player.ApolloPlayer, com.lunarclient.apollo.option.Option<?, ?, ?>, java.util.function.BiFunction<com.lunarclient.apollo.option.Option<?, ?, ?>, T, T>);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;Ljava/util/function/BiFunction;)V
+
+  public abstract <T, C extends com.lunarclient.apollo.option.Option<T, ?, ?>> void register(C);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;)V
+
+  public abstract java.util.Map<java.lang.String, com.lunarclient.apollo.option.Option<?, ?, ?>> getRegistry();
+    descriptor: ()Ljava/util/Map;
+}
+public interface com.lunarclient.apollo.ApolloPlatform {
+  public abstract com.lunarclient.apollo.ApolloPlatform$Kind getKind();
+    descriptor: ()Lcom/lunarclient/apollo/ApolloPlatform$Kind;
+
+  public abstract com.lunarclient.apollo.ApolloPlatform$Platform getPlatform();
+    descriptor: ()Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+
+  public abstract com.lunarclient.apollo.option.Options getOptions();
+    descriptor: ()Lcom/lunarclient/apollo/option/Options;
+
+  public abstract java.lang.String getApolloVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public abstract java.util.logging.Logger getPlatformLogger();
+    descriptor: ()Ljava/util/logging/Logger;
+
+  public abstract com.lunarclient.apollo.stats.ApolloStats getStats();
+    descriptor: ()Lcom/lunarclient/apollo/stats/ApolloStats;
+
+  public abstract java.lang.Object getPlugin();
+    descriptor: ()Ljava/lang/Object;
+}
+public final class com.lunarclient.apollo.api.response.DownloadFileResponse implements com.lunarclient.apollo.api.ApiResponse {
+  public com.lunarclient.apollo.api.response.DownloadFileResponse();
+    descriptor: ()V
+}
+public final class com.lunarclient.apollo.api.response.ServerHeartbeatResponse implements com.lunarclient.apollo.api.ApiResponse {
+  boolean success;
+    descriptor: Z
+  public com.lunarclient.apollo.api.response.ServerHeartbeatResponse();
+    descriptor: ()V
+}
+public final class com.lunarclient.apollo.api.response.ServerStartResponse implements com.lunarclient.apollo.api.ApiResponse {
+  boolean success;
+    descriptor: Z
+  public com.lunarclient.apollo.api.response.ServerStartResponse();
+    descriptor: ()V
+}
+public final class com.lunarclient.apollo.api.ApiServiceType extends java.lang.Enum<com.lunarclient.apollo.api.ApiServiceType> {
+  public static final com.lunarclient.apollo.api.ApiServiceType API;
+    descriptor: Lcom/lunarclient/apollo/api/ApiServiceType;
+  public static final com.lunarclient.apollo.api.ApiServiceType ANALYTICS;
+    descriptor: Lcom/lunarclient/apollo/api/ApiServiceType;
+  private final java.lang.String url;
+    descriptor: Ljava/lang/String;
+  private static final com.lunarclient.apollo.api.ApiServiceType[] $VALUES;
+    descriptor: [Lcom/lunarclient/apollo/api/ApiServiceType;
+  public static com.lunarclient.apollo.api.ApiServiceType[] values();
+    descriptor: ()[Lcom/lunarclient/apollo/api/ApiServiceType;
+
+  public static com.lunarclient.apollo.api.ApiServiceType valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/lunarclient/apollo/api/ApiServiceType;
+
+  public java.lang.String getUrl();
+    descriptor: ()Ljava/lang/String;
+
+  private com.lunarclient.apollo.api.ApiServiceType(java.lang.String);
+    descriptor: (Ljava/lang/String;ILjava/lang/String;)V
+
+  static {};
+    descriptor: ()V
+}
+public final class com.lunarclient.apollo.api.response.VersionResponse implements com.lunarclient.apollo.api.ApiResponse {
+  java.lang.String version;
+    descriptor: Ljava/lang/String;
+  com.lunarclient.apollo.api.response.VersionResponse$Assets assets;
+    descriptor: Lcom/lunarclient/apollo/api/response/VersionResponse$Assets;
+  public com.lunarclient.apollo.api.response.VersionResponse();
+    descriptor: ()V
+
+  public java.lang.String getVersion();
+    descriptor: ()Ljava/lang/String;
+
+  public com.lunarclient.apollo.api.response.VersionResponse$Assets getAssets();
+    descriptor: ()Lcom/lunarclient/apollo/api/response/VersionResponse$Assets;
+}
+public final class com.lunarclient.apollo.api.request.VersionRequest implements com.lunarclient.apollo.api.ApiRequest<com.lunarclient.apollo.api.response.VersionResponse> {
+  public com.lunarclient.apollo.api.ApiServiceType getService();
+    descriptor: ()Lcom/lunarclient/apollo/api/ApiServiceType;
+
+  public com.lunarclient.apollo.api.ApiRequestType getType();
+    descriptor: ()Lcom/lunarclient/apollo/api/ApiRequestType;
+
+  public java.lang.String getRoute();
+    descriptor: ()Ljava/lang/String;
+
+  com.lunarclient.apollo.api.request.VersionRequest();
+    descriptor: ()V
+
+  public static com.lunarclient.apollo.api.request.VersionRequest$VersionRequestBuilder builder();
+    descriptor: ()Lcom/lunarclient/apollo/api/request/VersionRequest$VersionRequestBuilder;
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+}
+public final class com.lunarclient.apollo.common.icon.ResourceLocationIcon extends com.lunarclient.apollo.common.icon.Icon {
+  java.lang.String resourceLocation;
+    descriptor: Ljava/lang/String;
+  com.lunarclient.apollo.common.icon.ResourceLocationIcon(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public static com.lunarclient.apollo.common.icon.ResourceLocationIcon$ResourceLocationIconBuilder builder();
+    descriptor: ()Lcom/lunarclient/apollo/common/icon/ResourceLocationIcon$ResourceLocationIconBuilder;
+
+  public java.lang.String getResourceLocation();
+    descriptor: ()Ljava/lang/String;
+}
+public final class com.lunarclient.apollo.module.modsetting.InstalledModsRequest extends com.lunarclient.apollo.roundtrip.ApolloRequest<com.lunarclient.apollo.module.modsetting.InstalledModsResponse> {
+  com.lunarclient.apollo.module.modsetting.InstalledModsRequest();
+    descriptor: ()V
+
+  public static com.lunarclient.apollo.module.modsetting.InstalledModsRequest$InstalledModsRequestBuilder builder();
+    descriptor: ()Lcom/lunarclient/apollo/module/modsetting/InstalledModsRequest$InstalledModsRequestBuilder;
+}
+public abstract class com.lunarclient.apollo.module.paynow.PayNowModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.paynow.PayNowModule();
+    descriptor: ()V
+
+  public abstract void displayPayNowEmbeddedCheckout(com.lunarclient.apollo.recipients.Recipients, java.lang.String);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/lang/String;)V
+}
+public abstract class com.lunarclient.apollo.module.nickhider.NickHiderModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.nickhider.NickHiderModule();
+    descriptor: ()V
+
+  public abstract void overrideNick(com.lunarclient.apollo.recipients.Recipients, java.lang.String);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/lang/String;)V
+
+  public abstract void resetNick(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+}
+public abstract class com.lunarclient.apollo.module.tebex.TebexModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.tebex.TebexModule();
+    descriptor: ()V
+
+  public abstract void displayTebexEmbeddedCheckout(com.lunarclient.apollo.recipients.Recipients, java.lang.String);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/lang/String;)V
+
+  public abstract void displayTebexEmbeddedCheckout(com.lunarclient.apollo.recipients.Recipients, java.lang.String, java.lang.String);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/lang/String;Ljava/lang/String;)V
+}
+public abstract class com.lunarclient.apollo.module.chat.ChatModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.chat.ChatModule();
+    descriptor: ()V
+
+  public abstract void displayLiveChatMessage(com.lunarclient.apollo.recipients.Recipients, net.kyori.adventure.text.Component, int);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Lnet/kyori/adventure/text/Component;I)V
+
+  public abstract void removeLiveChatMessage(com.lunarclient.apollo.recipients.Recipients, int);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;I)V
+}
+public abstract class com.lunarclient.apollo.module.richpresence.RichPresenceModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.richpresence.RichPresenceModule();
+    descriptor: ()V
+
+  public abstract void overrideServerRichPresence(com.lunarclient.apollo.recipients.Recipients, com.lunarclient.apollo.module.richpresence.ServerRichPresence);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Lcom/lunarclient/apollo/module/richpresence/ServerRichPresence;)V
+
+  public abstract void resetServerRichPresence(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+}
+public abstract class com.lunarclient.apollo.module.vignette.VignetteModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.vignette.VignetteModule();
+    descriptor: ()V
+
+  public abstract void displayVignette(com.lunarclient.apollo.recipients.Recipients, com.lunarclient.apollo.module.vignette.Vignette);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Lcom/lunarclient/apollo/module/vignette/Vignette;)V
+
+  public abstract void resetVignette(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+}
+public abstract class com.lunarclient.apollo.module.team.TeamModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.team.TeamModule();
+    descriptor: ()V
+
+  public abstract void updateTeamMembers(com.lunarclient.apollo.recipients.Recipients, java.util.List<com.lunarclient.apollo.module.team.TeamMember>);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/List;)V
+
+  public abstract void resetTeamMembers(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+}
+public abstract class com.lunarclient.apollo.module.nametag.NametagModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.nametag.NametagModule();
+    descriptor: ()V
+
+  public abstract void overrideNametag(com.lunarclient.apollo.recipients.Recipients, java.util.UUID, com.lunarclient.apollo.module.nametag.Nametag);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/UUID;Lcom/lunarclient/apollo/module/nametag/Nametag;)V
+
+  public abstract void resetNametag(com.lunarclient.apollo.recipients.Recipients, java.util.UUID);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/UUID;)V
+
+  public abstract void resetNametags(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+}
+public abstract class com.lunarclient.apollo.module.beam.BeamModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.beam.BeamModule();
+    descriptor: ()V
+
+  public abstract void displayBeam(com.lunarclient.apollo.recipients.Recipients, com.lunarclient.apollo.module.beam.Beam);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Lcom/lunarclient/apollo/module/beam/Beam;)V
+
+  public abstract void removeBeam(com.lunarclient.apollo.recipients.Recipients, java.lang.String);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/lang/String;)V
+
+  public abstract void removeBeam(com.lunarclient.apollo.recipients.Recipients, com.lunarclient.apollo.module.beam.Beam);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Lcom/lunarclient/apollo/module/beam/Beam;)V
+
+  public abstract void resetBeams(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+}
+public abstract class com.lunarclient.apollo.module.border.BorderModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.border.BorderModule();
+    descriptor: ()V
+
+  public abstract void displayBorder(com.lunarclient.apollo.recipients.Recipients, com.lunarclient.apollo.module.border.Border);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Lcom/lunarclient/apollo/module/border/Border;)V
+
+  public abstract void removeBorder(com.lunarclient.apollo.recipients.Recipients, java.lang.String);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/lang/String;)V
+
+  public abstract void removeBorder(com.lunarclient.apollo.recipients.Recipients, com.lunarclient.apollo.module.border.Border);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Lcom/lunarclient/apollo/module/border/Border;)V
+
+  public abstract void resetBorders(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+}
+public abstract class com.lunarclient.apollo.module.cooldown.CooldownModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.cooldown.CooldownModule();
+    descriptor: ()V
+
+  public abstract void displayCooldown(com.lunarclient.apollo.recipients.Recipients, com.lunarclient.apollo.module.cooldown.Cooldown);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Lcom/lunarclient/apollo/module/cooldown/Cooldown;)V
+
+  public abstract void removeCooldown(com.lunarclient.apollo.recipients.Recipients, java.lang.String);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/lang/String;)V
+
+  public abstract void removeCooldown(com.lunarclient.apollo.recipients.Recipients, com.lunarclient.apollo.module.cooldown.Cooldown);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Lcom/lunarclient/apollo/module/cooldown/Cooldown;)V
+
+  public abstract void resetCooldowns(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+}
+public abstract class com.lunarclient.apollo.module.hologram.HologramModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.hologram.HologramModule();
+    descriptor: ()V
+
+  public abstract void displayHologram(com.lunarclient.apollo.recipients.Recipients, com.lunarclient.apollo.module.hologram.Hologram);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Lcom/lunarclient/apollo/module/hologram/Hologram;)V
+
+  public abstract void removeHologram(com.lunarclient.apollo.recipients.Recipients, java.lang.String);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/lang/String;)V
+
+  public abstract void removeHologram(com.lunarclient.apollo.recipients.Recipients, com.lunarclient.apollo.module.hologram.Hologram);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Lcom/lunarclient/apollo/module/hologram/Hologram;)V
+
+  public abstract void resetHolograms(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+}
+public abstract class com.lunarclient.apollo.module.entity.EntityModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.entity.EntityModule();
+    descriptor: ()V
+
+  public abstract void overrideRainbowSheep(com.lunarclient.apollo.recipients.Recipients, java.util.List<com.lunarclient.apollo.common.ApolloEntity>);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/List;)V
+
+  public abstract void resetRainbowSheep(com.lunarclient.apollo.recipients.Recipients, java.util.List<com.lunarclient.apollo.common.ApolloEntity>);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/List;)V
+
+  public abstract void flipEntity(com.lunarclient.apollo.recipients.Recipients, java.util.List<com.lunarclient.apollo.common.ApolloEntity>);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/List;)V
+
+  public abstract void resetFlippedEntity(com.lunarclient.apollo.recipients.Recipients, java.util.List<com.lunarclient.apollo.common.ApolloEntity>);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/List;)V
+}
+public abstract class com.lunarclient.apollo.module.limb.LimbModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.limb.LimbModule();
+    descriptor: ()V
+
+  public abstract void hideArmorPieces(com.lunarclient.apollo.recipients.Recipients, java.util.UUID, java.util.Collection<com.lunarclient.apollo.module.limb.ArmorPiece>);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/UUID;Ljava/util/Collection;)V
+
+  public abstract void resetArmorPieces(com.lunarclient.apollo.recipients.Recipients, java.util.UUID, java.util.Collection<com.lunarclient.apollo.module.limb.ArmorPiece>);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/UUID;Ljava/util/Collection;)V
+
+  public abstract void hideBodyParts(com.lunarclient.apollo.recipients.Recipients, java.util.UUID, java.util.Collection<com.lunarclient.apollo.module.limb.BodyPart>);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/UUID;Ljava/util/Collection;)V
+
+  public abstract void resetBodyParts(com.lunarclient.apollo.recipients.Recipients, java.util.UUID, java.util.Collection<com.lunarclient.apollo.module.limb.BodyPart>);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/UUID;Ljava/util/Collection;)V
+}
+public abstract class com.lunarclient.apollo.module.staffmod.StaffModModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.staffmod.StaffModModule();
+    descriptor: ()V
+
+  public abstract void enableStaffMods(com.lunarclient.apollo.recipients.Recipients, java.util.List<com.lunarclient.apollo.module.staffmod.StaffMod>);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/List;)V
+
+  public abstract void disableStaffMods(com.lunarclient.apollo.recipients.Recipients, java.util.List<com.lunarclient.apollo.module.staffmod.StaffMod>);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/List;)V
+
+  public abstract void enableAllStaffMods(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+
+  public abstract void disableAllStaffMods(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+}
+public abstract class com.lunarclient.apollo.module.glow.GlowModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.glow.GlowModule();
+    descriptor: ()V
+
+  public boolean isClientNotify();
+    descriptor: ()Z
+
+  public abstract void overrideGlow(com.lunarclient.apollo.recipients.Recipients, java.util.UUID);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/UUID;)V
+
+  public abstract void overrideGlow(com.lunarclient.apollo.recipients.Recipients, java.util.UUID, java.awt.Color);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/UUID;Ljava/awt/Color;)V
+
+  public abstract void resetGlow(com.lunarclient.apollo.recipients.Recipients, java.util.UUID);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;Ljava/util/UUID;)V
+
+  public abstract void resetGlow(com.lunarclient.apollo.recipients.Recipients);
+    descriptor: (Lcom/lunarclient/apollo/recipients/Recipients;)V
+}

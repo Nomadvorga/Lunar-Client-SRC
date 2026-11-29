@@ -1,0 +1,197 @@
+{
+  "source": "com/lunarclient/apollo/ApolloPlatform.java",
+  "rawSource": "decompiled/render-complete/raw/com/lunarclient/apollo/ApolloPlatform.java",
+  "rawSha256": "41ca6d35005ca47b61aec0a2a7eb3b6bcd6321062630e97beab4e30f3096a67e",
+  "rejectedRawCopy": "decompiled/roundtrip-candidates/apollo-public-v2/evidence/excluded-raw/ApolloPlatform.java",
+  "rejectedRawCopySha256": "41ca6d35005ca47b61aec0a2a7eb3b6bcd6321062630e97beab4e30f3096a67e",
+  "candidateSource": "decompiled/roundtrip-candidates/apollo-public-v2/sources/com/lunarclient/apollo/ApolloPlatform.java",
+  "candidateSha256": "0806f6e0b8f3b3c40013ab14fd0731dcb5774bb9214b235b0becc531eabc949b",
+  "repair": {
+    "change": "Move unchanged Kind nested enum declaration before unchanged Platform nested enum declaration. The file patch also removes one terminal blank line. No statements, names, signatures, annotations, visibility, or constants change.",
+    "basis": "Original ApolloPlatform.class InnerClasses table lists Platform then Kind. The raw CFR declaration order emits Kind then Platform with actual javac 8. Reversing the two unchanged source declaration blocks restores the exact original class attribute and preserves both nested enum class structures.",
+    "originalAndCandidateDetails": [
+      "decompiled/roundtrip-candidates/apollo-public-v2/evidence/original-failures-jdk8-verbose.txt",
+      "decompiled/roundtrip-candidates/apollo-public-v2/evidence/candidate-failures-jdk8-verbose.txt"
+    ],
+    "initialFailure": [
+      {
+        "status": "MISMATCH",
+        "differences": [
+          {
+            "original": "[[\"com/lunarclient/apollo/ApolloPlatform$Platform\",\"com/lunarclient/apollo/ApolloPlatform\",\"Platform\",16409],[\"com/lunarclient/apollo/ApolloPlatform$Kind\",\"com/lunarclient/apollo/ApolloPlatform\",\"Kind\",16409],[\"org/jetbrains/annotations/ApiStatus$NonExtendable\",\"org/jetbrains/annotations/ApiStatus\",... [truncated]",
+            "fact": "class/InnerClasses",
+            "recompiled": "[[\"com/lunarclient/apollo/ApolloPlatform$Kind\",\"com/lunarclient/apollo/ApolloPlatform\",\"Kind\",16409],[\"com/lunarclient/apollo/ApolloPlatform$Platform\",\"com/lunarclient/apollo/ApolloPlatform\",\"Platform\",16409],[\"org/jetbrains/annotations/ApiStatus$NonExtendable\",\"org/jetbrains/annotations/ApiStatus\",... [truncated]"
+          }
+        ],
+        "recompiled_sha256": "d97ac48f204df16d6d71a1b0ea7a8cb9ec712bcd0e56d7b938a16ca6a822496f",
+        "original_sha256": "0b23139db329531dc396ee84b0c37d35a8286afc22e7167b35a40ea885b10e74",
+        "entry": "com/lunarclient/apollo/ApolloPlatform.class",
+        "reason": "canonical class structure differs (first 40 differing facts retained)"
+      }
+    ],
+    "validation": "Both enum declaration blocks and all characters outside the moved blocks apart from terminal newline formatting are proven unchanged before compilation."
+  },
+  "commands": [
+    {
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javap.exe",
+      "arguments": [
+        "-J-Xmx768m",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "-p",
+        "-c",
+        "-s",
+        "-verbose",
+        "com.lunarclient.apollo.ApolloPlatform",
+        "com.lunarclient.apollo.option.Options",
+        "com.lunarclient.apollo.player.ApolloPlayer",
+        "com.lunarclient.apollo.player.ApolloPlayerManager",
+        "com.lunarclient.apollo.recipients.ForwardingRecipients",
+        "com.lunarclient.apollo.stats.ApolloStats"
+      ],
+      "exitCode": 0,
+      "output": "decompiled/roundtrip-candidates/apollo-public-v2/evidence/original-failures-jdk8-verbose.txt",
+      "sha256": "ece2c5f8e23a79956bd569ad0f606569a547b0ec5771875bd92fa5940107f7b7"
+    },
+    {
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javap.exe",
+      "arguments": [
+        "-J-Xmx768m",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-apollo-public-v2\\trial-all-emitted",
+        "-p",
+        "-c",
+        "-s",
+        "-verbose",
+        "com.lunarclient.apollo.ApolloPlatform",
+        "com.lunarclient.apollo.option.Options",
+        "com.lunarclient.apollo.player.ApolloPlayer",
+        "com.lunarclient.apollo.player.ApolloPlayerManager",
+        "com.lunarclient.apollo.recipients.ForwardingRecipients",
+        "com.lunarclient.apollo.stats.ApolloStats"
+      ],
+      "exitCode": 0,
+      "output": "decompiled/roundtrip-candidates/apollo-public-v2/evidence/candidate-failures-jdk8-verbose.txt",
+      "sha256": "ca09daf963ece1391e1c2525eed8df3b2b0f9610690a7e04c7e7a2bc1e69e644"
+    },
+    {
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javac.exe",
+      "arguments": [
+        "-J-Xmx768m",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-proc:none",
+        "-implicit:none",
+        "-encoding",
+        "UTF-8",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-apollo-public-v2\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events\\dependencies\\lombok-1.18.30.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-apollo-public-v2\\repair-platform-2\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-public-v2\\sources\\com\\lunarclient\\apollo\\ApolloPlatform.java"
+      ],
+      "exitCode": 0,
+      "output": []
+    },
+    {
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "arguments": [
+        "-Xmx768m",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\RecoveredClassVerifier.java",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-apollo-public-v2\\repair-platform-2\\classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-apollo-public-v2\\repair-platform-2\\strict-repair.json"
+      ],
+      "exitCode": 0,
+      "output": [
+        "selected=3 matched=3 mismatched=0 original_missing=0 unresolved=0 original_only=17429 errors=0 selected_scope=MATCH"
+      ]
+    }
+  ],
+  "emitted": [
+    {
+      "entry": "com/lunarclient/apollo/ApolloPlatform.class",
+      "sha256": "aaf270cfb41ff637f7cbbe27fb1143e918d7280f24c0d05a1e49fc04bb6a35b6"
+    },
+    {
+      "entry": "com/lunarclient/apollo/ApolloPlatform$Kind.class",
+      "sha256": "47b146c50a6b3838d88bb459d9e4849e43f8a6a6d43bbebee1abc9c8e8627157"
+    },
+    {
+      "entry": "com/lunarclient/apollo/ApolloPlatform$Platform.class",
+      "sha256": "ecdddcf096472bd5202e0fdb9e7e6ae69d440dfadf501213e8dc454683d2ab60"
+    }
+  ],
+  "strictReport": {
+    "schema_version": 1,
+    "tool": "RecoveredClassVerifier",
+    "policy": "resolved-class-structure-v1",
+    "scope": "exact relative .class entries present in recompiled directory; no multi-release overlay",
+    "target_classes_loaded_or_executed": false,
+    "selected_scope_matches": true,
+    "whole_original_jar_proven": false,
+    "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+    "original_class_entries": 17432,
+    "selected": 3,
+    "matched": 3,
+    "mismatched": 0,
+    "original_missing": 0,
+    "unresolved": 0,
+    "original_only_count": 17429,
+    "errors": [],
+    "results": [
+      {
+        "entry": "com/lunarclient/apollo/ApolloPlatform$Kind.class",
+        "reason": "",
+        "status": "MATCH",
+        "differences": [],
+        "recompiled_sha256": "47b146c50a6b3838d88bb459d9e4849e43f8a6a6d43bbebee1abc9c8e8627157",
+        "original_sha256": "a180d3217c79dad95e289e499873159c897d75c7b580d46db271b89456f2c341"
+      },
+      {
+        "entry": "com/lunarclient/apollo/ApolloPlatform$Platform.class",
+        "reason": "",
+        "status": "MATCH",
+        "differences": [],
+        "recompiled_sha256": "ecdddcf096472bd5202e0fdb9e7e6ae69d440dfadf501213e8dc454683d2ab60",
+        "original_sha256": "274f851f3ff028d0776c5e00db1bc5b03095de092a262dfdbabbd2cd1881a301"
+      },
+      {
+        "entry": "com/lunarclient/apollo/ApolloPlatform.class",
+        "reason": "",
+        "status": "MATCH",
+        "differences": [],
+        "recompiled_sha256": "aaf270cfb41ff637f7cbbe27fb1143e918d7280f24c0d05a1e49fc04bb6a35b6",
+        "original_sha256": "0b23139db329531dc396ee84b0c37d35a8286afc22e7167b35a40ea885b10e74"
+      }
+    ],
+    "ignored": [
+      "SourceFile",
+      "SourceDebugExtension",
+      "LineNumberTable",
+      "LocalVariableTable",
+      "LocalVariableTypeTable",
+      "unused constant-pool entries",
+      "constant-pool numbering",
+      "member declaration order",
+      "ldc versus ldc_w encoding",
+      "switch padding"
+    ],
+    "limits": [
+      "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+      "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+      "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+      "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+    ]
+  },
+  "rawReportSha256": "87a3326b33a8eba4ea88fd4b000515a30d651af522607d355f20e4f2680b1624",
+  "compactReportSha256": "8a097397631b047b41a023283b06c871b6f08a0d40b95b147d63c6b059d381d6",
+  "preparationFailure": "The initial repair-platform and repair-platform-1 attempts stopped at the exact outside-block text guard before javac or verification: the patch tool removes one trailing blank line even after a blank-line patch. Both empty build directories are retained. This fresh repair-platform-2 measurement permits only the terminal newline formatting difference, validates both unchanged declaration blocks and all other surrounding characters, then compiles and strictly compares every emitted class."
+}
