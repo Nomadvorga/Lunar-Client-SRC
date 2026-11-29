@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {root,own,evidence,files,sha,rel,write,read} from './run.mjs';
+
+const output=evidence('artifacts-seal.json');
+if(fs.existsSync(output))throw Error('Seal exists; no further writes permitted');
+const report=read(evidence('report.json'));
+if(report.final.matched!==35||report.final.mismatched!==0||report.final.unresolved!==2)throw Error('Unexpected sealed measurement');
+const linkage=read(evidence('experiment-02-source-linkage.json'));
+if(linkage.length!==27||linkage.filter(r=>r.baseline_sha256!==r.selected_sha256).length!==1)throw Error('Source experiment scope drift');
+for(const row of linkage)for(const [p,h] of [[row.baseline_source,row.baseline_sha256],[row.selected_source,row.selected_sha256],[row.compiler_input,row.compiler_input_sha256]])if(sha(path.join(root,p))!==h)throw Error('Compiler/source provenance drift '+p);
+const selected=read(evidence('final-selected-classes.json'));
+if(selected.classes.length!==37||selected.output_inventory.length!==37)throw Error('Final selected count');
+for(const row of selected.output_inventory)if(sha(path.join(root,row.path))!==row.sha256)throw Error('Final output drift');
+for(const row of read(evidence('protected-after.json')).inputs)if(sha(row.path)!==row.sha256)throw Error('Protected input drift');
+const doc=path.join(root,'fabric-mod/docs/deobfuscation/roundtrip/webosr-v4.md');
+const entries=[...files(own),doc].filter(p=>path.resolve(p)!==path.resolve(output)).sort();
+if(entries.some(p=>/[\\/](?:build|node_modules|\.git)[\\/]/.test(p)||/\.(class|jar|dll)$/i.test(p)))throw Error('Non-durable artifact included');
+const rows=entries.map(p=>({path:rel(p),bytes:fs.statSync(p).size,sha256:sha(p)}));
+write(output,{schema_version:1,scope:'Every authored script, source, documentation and durable evidence in webosr-v4, excluding this inventory only',file_count:rows.length,excluded:[rel(output)],checks:{compiler_sources:27,changed_source_files:1,final_classes:37,protected_inputs_unchanged:true,no_measurement_reexecution:true},files:rows,final_write:true});
+for(const row of rows)if(sha(path.join(root,row.path))!==row.sha256)throw Error('Postseal drift '+row.path);
+console.log(JSON.stringify({seal_path:rel(output),sha256:sha(output),files:rows.length,all_inventory_hashes_verified:true,no_further_file_writes:true}));

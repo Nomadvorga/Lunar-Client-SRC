@@ -1,0 +1,1921 @@
+{
+  "baseline_source": "decompiled/roundtrip-candidates/webosr-v3/source-overlay/com/moonsworth/webosr/javascript/FunctionBus.java",
+  "baseline_sha256": "9a483a48145f66821b15b7145cecae76c41455065bd01d2989198d1e31680591",
+  "selected_source": "decompiled/roundtrip-candidates/webosr-v4/source-overlay/com/moonsworth/webosr/javascript/FunctionBus.java",
+  "selected_sha256": "4a55bc059e743a3376fee4aa4e3ab623bb6ba4851e91cd89cb8af5b842d83318",
+  "diff": "evidence/FunctionBus-v3-to-v4.patch",
+  "edits": [
+    {
+      "change": "Class local first; scoped instance map and separately assigned class map",
+      "proof": "original javap lines 5065,5079-5081,5091-5093"
+    },
+    {
+      "change": "Remove duplicate boolean local; declare MethodHandle after annotation/static checks",
+      "proof": "original javap lines 5127,5138,5147,5157"
+    },
+    {
+      "change": "Use no-bytecode widening casts to Map on HashMap put/isEmpty calls",
+      "proof": "original javap lines 5244,5251,5256,5269 use invokeinterface while frames retain concrete HashMap types"
+    },
+    {
+      "change": "Use positive equalsIgnoreCase branch returning enum constant",
+      "proof": "original stringToObject instruction differences 118-122 in preserved baseline and original javap excerpt"
+    }
+  ],
+  "original_bytecode_excerpts": [
+    {
+      "start": 5055,
+      "end": 5284,
+      "reason": "subscribe slot allocation, cache assignments, interface calls and exception interval",
+      "source": "decompiled/roundtrip-candidates/webosr-v3/evidence/original/original-javap.txt",
+      "source_sha256": "441d0c3e5f68913f53682c61dcdbcff1340e69767bb595a9bf80c63953a8428e",
+      "lines": [
+        {
+          "line": 5055,
+          "text": "  public void subscribe(java.lang.Object);"
+        },
+        {
+          "line": 5056,
+          "text": "    descriptor: (Ljava/lang/Object;)V"
+        },
+        {
+          "line": 5057,
+          "text": "    flags: (0x0001) ACC_PUBLIC"
+        },
+        {
+          "line": 5058,
+          "text": "    Code:"
+        },
+        {
+          "line": 5059,
+          "text": "      stack=13, locals=25, args_size=2"
+        },
+        {
+          "line": 5060,
+          "text": "         0: aload_1"
+        },
+        {
+          "line": 5061,
+          "text": "         1: instanceof    #21                 // class java/lang/Class"
+        },
+        {
+          "line": 5062,
+          "text": "         4: ifeq          17"
+        },
+        {
+          "line": 5063,
+          "text": "         7: aload_1"
+        },
+        {
+          "line": 5064,
+          "text": "         8: checkcast     #21                 // class java/lang/Class"
+        },
+        {
+          "line": 5065,
+          "text": "        11: astore_2"
+        },
+        {
+          "line": 5066,
+          "text": "        12: aconst_null"
+        },
+        {
+          "line": 5067,
+          "text": "        13: astore_1"
+        },
+        {
+          "line": 5068,
+          "text": "        14: goto          22"
+        },
+        {
+          "line": 5069,
+          "text": "        17: aload_1"
+        },
+        {
+          "line": 5070,
+          "text": "        18: invokevirtual #120                // Method java/lang/Object.getClass:()Ljava/lang/Class;"
+        },
+        {
+          "line": 5071,
+          "text": "        21: astore_2"
+        },
+        {
+          "line": 5072,
+          "text": "        22: aload_1"
+        },
+        {
+          "line": 5073,
+          "text": "        23: ifnull        54"
+        },
+        {
+          "line": 5074,
+          "text": "        26: aload_0"
+        },
+        {
+          "line": 5075,
+          "text": "        27: getfield      #52                 // Field cache:Ljava/util/Map;"
+        },
+        {
+          "line": 5076,
+          "text": "        30: aload_1"
+        },
+        {
+          "line": 5077,
+          "text": "        31: invokeinterface #154,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;"
+        },
+        {
+          "line": 5078,
+          "text": "        36: checkcast     #47                 // class java/util/Map"
+        },
+        {
+          "line": 5079,
+          "text": "        39: astore_3"
+        },
+        {
+          "line": 5080,
+          "text": "        40: aload_3"
+        },
+        {
+          "line": 5081,
+          "text": "        41: ifnull        54"
+        },
+        {
+          "line": 5082,
+          "text": "        44: aload_0"
+        },
+        {
+          "line": 5083,
+          "text": "        45: getfield      #54                 // Field routines:Ljava/util/Map;"
+        },
+        {
+          "line": 5084,
+          "text": "        48: aload_3"
+        },
+        {
+          "line": 5085,
+          "text": "        49: invokeinterface #157,  2          // InterfaceMethod java/util/Map.putAll:(Ljava/util/Map;)V"
+        },
+        {
+          "line": 5086,
+          "text": "        54: aload_0"
+        },
+        {
+          "line": 5087,
+          "text": "        55: getfield      #52                 // Field cache:Ljava/util/Map;"
+        },
+        {
+          "line": 5088,
+          "text": "        58: aload_2"
+        },
+        {
+          "line": 5089,
+          "text": "        59: invokeinterface #154,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;"
+        },
+        {
+          "line": 5090,
+          "text": "        64: checkcast     #47                 // class java/util/Map"
+        },
+        {
+          "line": 5091,
+          "text": "        67: astore_3"
+        },
+        {
+          "line": 5092,
+          "text": "        68: aload_3"
+        },
+        {
+          "line": 5093,
+          "text": "        69: ifnull        82"
+        },
+        {
+          "line": 5094,
+          "text": "        72: aload_0"
+        },
+        {
+          "line": 5095,
+          "text": "        73: getfield      #54                 // Field routines:Ljava/util/Map;"
+        },
+        {
+          "line": 5096,
+          "text": "        76: aload_3"
+        },
+        {
+          "line": 5097,
+          "text": "        77: invokeinterface #157,  2          // InterfaceMethod java/util/Map.putAll:(Ljava/util/Map;)V"
+        },
+        {
+          "line": 5098,
+          "text": "        82: invokestatic  #132                // Method java/lang/invoke/MethodHandles.lookup:()Ljava/lang/invoke/MethodHandles$Lookup;"
+        },
+        {
+          "line": 5099,
+          "text": "        85: astore        4"
+        },
+        {
+          "line": 5100,
+          "text": "        87: new           #46                 // class java/util/HashMap"
+        },
+        {
+          "line": 5101,
+          "text": "        90: dup"
+        },
+        {
+          "line": 5102,
+          "text": "        91: invokespecial #143                // Method java/util/HashMap.\"<init>\":()V"
+        },
+        {
+          "line": 5103,
+          "text": "        94: astore        5"
+        },
+        {
+          "line": 5104,
+          "text": "        96: new           #46                 // class java/util/HashMap"
+        },
+        {
+          "line": 5105,
+          "text": "        99: dup"
+        },
+        {
+          "line": 5106,
+          "text": "       100: invokespecial #143                // Method java/util/HashMap.\"<init>\":()V"
+        },
+        {
+          "line": 5107,
+          "text": "       103: astore        6"
+        },
+        {
+          "line": 5108,
+          "text": "       105: aload_2"
+        },
+        {
+          "line": 5109,
+          "text": "       106: invokevirtual #96                 // Method java/lang/Class.getMethods:()[Ljava/lang/reflect/Method;"
+        },
+        {
+          "line": 5110,
+          "text": "       109: astore        7"
+        },
+        {
+          "line": 5111,
+          "text": "       111: aload         7"
+        },
+        {
+          "line": 5112,
+          "text": "       113: arraylength"
+        },
+        {
+          "line": 5113,
+          "text": "       114: istore        8"
+        },
+        {
+          "line": 5114,
+          "text": "       116: iconst_0"
+        },
+        {
+          "line": 5115,
+          "text": "       117: istore        9"
+        },
+        {
+          "line": 5116,
+          "text": "       119: iload         9"
+        },
+        {
+          "line": 5117,
+          "text": "       121: iload         8"
+        },
+        {
+          "line": 5118,
+          "text": "       123: if_icmpge     430"
+        },
+        {
+          "line": 5119,
+          "text": "       126: aload         7"
+        },
+        {
+          "line": 5120,
+          "text": "       128: iload         9"
+        },
+        {
+          "line": 5121,
+          "text": "       130: aaload"
+        },
+        {
+          "line": 5122,
+          "text": "       131: astore        10"
+        },
+        {
+          "line": 5123,
+          "text": "       133: aload         10"
+        },
+        {
+          "line": 5124,
+          "text": "       135: ldc           #13                 // class com/moonsworth/webosr/javascript/CallbackJS"
+        },
+        {
+          "line": 5125,
+          "text": "       137: invokevirtual #135                // Method java/lang/reflect/Method.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;"
+        },
+        {
+          "line": 5126,
+          "text": "       140: checkcast     #13                 // class com/moonsworth/webosr/javascript/CallbackJS"
+        },
+        {
+          "line": 5127,
+          "text": "       143: astore        11"
+        },
+        {
+          "line": 5128,
+          "text": "       145: aload         11"
+        },
+        {
+          "line": 5129,
+          "text": "       147: ifnonnull     153"
+        },
+        {
+          "line": 5130,
+          "text": "       150: goto          424"
+        },
+        {
+          "line": 5131,
+          "text": "       153: aload         10"
+        },
+        {
+          "line": 5132,
+          "text": "       155: invokevirtual #136                // Method java/lang/reflect/Method.getModifiers:()I"
+        },
+        {
+          "line": 5133,
+          "text": "       158: invokestatic  #139                // Method java/lang/reflect/Modifier.isStatic:(I)Z"
+        },
+        {
+          "line": 5134,
+          "text": "       161: ifne          168"
+        },
+        {
+          "line": 5135,
+          "text": "       164: iconst_1"
+        },
+        {
+          "line": 5136,
+          "text": "       165: goto          169"
+        },
+        {
+          "line": 5137,
+          "text": "       168: iconst_0"
+        },
+        {
+          "line": 5138,
+          "text": "       169: istore        12"
+        },
+        {
+          "line": 5139,
+          "text": "       171: iload         12"
+        },
+        {
+          "line": 5140,
+          "text": "       173: ifeq          183"
+        },
+        {
+          "line": 5141,
+          "text": "       176: aload_1"
+        },
+        {
+          "line": 5142,
+          "text": "       177: ifnonnull     183"
+        },
+        {
+          "line": 5143,
+          "text": "       180: goto          424"
+        },
+        {
+          "line": 5144,
+          "text": "       183: aload         4"
+        },
+        {
+          "line": 5145,
+          "text": "       185: aload         10"
+        },
+        {
+          "line": 5146,
+          "text": "       187: invokevirtual #133                // Method java/lang/invoke/MethodHandles$Lookup.unreflect:(Ljava/lang/reflect/Method;)Ljava/lang/invoke/MethodHandle;"
+        },
+        {
+          "line": 5147,
+          "text": "       190: astore        13"
+        },
+        {
+          "line": 5148,
+          "text": "       192: goto          207"
+        },
+        {
+          "line": 5149,
+          "text": "       195: astore        14"
+        },
+        {
+          "line": 5150,
+          "text": "       197: new           #32                 // class java/lang/RuntimeException"
+        },
+        {
+          "line": 5151,
+          "text": "       200: dup"
+        },
+        {
+          "line": 5152,
+          "text": "       201: aload         14"
+        },
+        {
+          "line": 5153,
+          "text": "       203: invokespecial #122                // Method java/lang/RuntimeException.\"<init>\":(Ljava/lang/Throwable;)V"
+        },
+        {
+          "line": 5154,
+          "text": "       206: athrow"
+        },
+        {
+          "line": 5155,
+          "text": "       207: aload         10"
+        },
+        {
+          "line": 5156,
+          "text": "       209: invokevirtual #137                // Method java/lang/reflect/Method.getParameters:()[Ljava/lang/reflect/Parameter;"
+        },
+        {
+          "line": 5157,
+          "text": "       212: astore        14"
+        },
+        {
+          "line": 5158,
+          "text": "       214: iconst_0"
+        },
+        {
+          "line": 5159,
+          "text": "       215: istore        15"
+        },
+        {
+          "line": 5160,
+          "text": "       217: iconst_0"
+        },
+        {
+          "line": 5161,
+          "text": "       218: istore        16"
+        },
+        {
+          "line": 5162,
+          "text": "       220: iconst_0"
+        },
+        {
+          "line": 5163,
+          "text": "       221: istore        17"
+        },
+        {
+          "line": 5164,
+          "text": "       223: aconst_null"
+        },
+        {
+          "line": 5165,
+          "text": "       224: astore        18"
+        },
+        {
+          "line": 5166,
+          "text": "       226: iconst_0"
+        },
+        {
+          "line": 5167,
+          "text": "       227: istore        19"
+        },
+        {
+          "line": 5168,
+          "text": "       229: aload         14"
+        },
+        {
+          "line": 5169,
+          "text": "       231: astore        20"
+        },
+        {
+          "line": 5170,
+          "text": "       233: aload         20"
+        },
+        {
+          "line": 5171,
+          "text": "       235: arraylength"
+        },
+        {
+          "line": 5172,
+          "text": "       236: istore        21"
+        },
+        {
+          "line": 5173,
+          "text": "       238: iconst_0"
+        },
+        {
+          "line": 5174,
+          "text": "       239: istore        22"
+        },
+        {
+          "line": 5175,
+          "text": "       241: iload         22"
+        },
+        {
+          "line": 5176,
+          "text": "       243: iload         21"
+        },
+        {
+          "line": 5177,
+          "text": "       245: if_icmpge     335"
+        },
+        {
+          "line": 5178,
+          "text": "       248: aload         20"
+        },
+        {
+          "line": 5179,
+          "text": "       250: iload         22"
+        },
+        {
+          "line": 5180,
+          "text": "       252: aaload"
+        },
+        {
+          "line": 5181,
+          "text": "       253: astore        23"
+        },
+        {
+          "line": 5182,
+          "text": "       255: aload         23"
+        },
+        {
+          "line": 5183,
+          "text": "       257: invokevirtual #141                // Method java/lang/reflect/Parameter.getType:()Ljava/lang/Class;"
+        },
+        {
+          "line": 5184,
+          "text": "       260: astore        24"
+        },
+        {
+          "line": 5185,
+          "text": "       262: aload         24"
+        },
+        {
+          "line": 5186,
+          "text": "       264: ldc           #16                 // class com/moonsworth/webosr/wrappers/Browser"
+        },
+        {
+          "line": 5187,
+          "text": "       266: if_acmpne     275"
+        },
+        {
+          "line": 5188,
+          "text": "       269: iconst_1"
+        },
+        {
+          "line": 5189,
+          "text": "       270: istore        15"
+        },
+        {
+          "line": 5190,
+          "text": "       272: goto          329"
+        },
+        {
+          "line": 5191,
+          "text": "       275: aload         24"
+        },
+        {
+          "line": 5192,
+          "text": "       277: ldc           #17                 // class com/moonsworth/webosr/wrappers/PromiseJS"
+        },
+        {
+          "line": 5193,
+          "text": "       279: if_acmpne     313"
+        },
+        {
+          "line": 5194,
+          "text": "       282: iload         16"
+        },
+        {
+          "line": 5195,
+          "text": "       284: ifeq          297"
+        },
+        {
+          "line": 5196,
+          "text": "       287: new           #26                 // class java/lang/IllegalArgumentException"
+        },
+        {
+          "line": 5197,
+          "text": "       290: dup"
+        },
+        {
+          "line": 5198,
+          "text": "       291: ldc           #4                  // String Multiple PromiseJS parameters are not allowed on the same method"
+        },
+        {
+          "line": 5199,
+          "text": "       293: invokespecial #106                // Method java/lang/IllegalArgumentException.\"<init>\":(Ljava/lang/String;)V"
+        },
+        {
+          "line": 5200,
+          "text": "       296: athrow"
+        },
+        {
+          "line": 5201,
+          "text": "       297: iconst_1"
+        },
+        {
+          "line": 5202,
+          "text": "       298: istore        16"
+        },
+        {
+          "line": 5203,
+          "text": "       300: aload         23"
+        },
+        {
+          "line": 5204,
+          "text": "       302: invokevirtual #140                // Method java/lang/reflect/Parameter.getParameterizedType:()Ljava/lang/reflect/Type;"
+        },
+        {
+          "line": 5205,
+          "text": "       305: invokevirtual #120                // Method java/lang/Object.getClass:()Ljava/lang/Class;"
+        },
+        {
+          "line": 5206,
+          "text": "       308: astore        18"
+        },
+        {
+          "line": 5207,
+          "text": "       310: goto          329"
+        },
+        {
+          "line": 5208,
+          "text": "       313: aload         24"
+        },
+        {
+          "line": 5209,
+          "text": "       315: ldc           #9                  // class \"[Ljava/lang/String;\""
+        },
+        {
+          "line": 5210,
+          "text": "       317: if_acmpne     326"
+        },
+        {
+          "line": 5211,
+          "text": "       320: iconst_1"
+        },
+        {
+          "line": 5212,
+          "text": "       321: istore        17"
+        },
+        {
+          "line": 5213,
+          "text": "       323: goto          329"
+        },
+        {
+          "line": 5214,
+          "text": "       326: iinc          19, 1"
+        },
+        {
+          "line": 5215,
+          "text": "       329: iinc          22, 1"
+        },
+        {
+          "line": 5216,
+          "text": "       332: goto          241"
+        },
+        {
+          "line": 5217,
+          "text": "       335: new           #15                 // class com/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair"
+        },
+        {
+          "line": 5218,
+          "text": "       338: dup"
+        },
+        {
+          "line": 5219,
+          "text": "       339: iload         12"
+        },
+        {
+          "line": 5220,
+          "text": "       341: ifeq          348"
+        },
+        {
+          "line": 5221,
+          "text": "       344: aload_1"
+        },
+        {
+          "line": 5222,
+          "text": "       345: goto          349"
+        },
+        {
+          "line": 5223,
+          "text": "       348: aconst_null"
+        },
+        {
+          "line": 5224,
+          "text": "       349: aload         13"
+        },
+        {
+          "line": 5225,
+          "text": "       351: aload         11"
+        },
+        {
+          "line": 5226,
+          "text": "       353: invokeinterface #150,  1          // InterfaceMethod com/moonsworth/webosr/javascript/CallbackJS.async:()Z"
+        },
+        {
+          "line": 5227,
+          "text": "       358: iload         12"
+        },
+        {
+          "line": 5228,
+          "text": "       360: aload         14"
+        },
+        {
+          "line": 5229,
+          "text": "       362: aload         10"
+        },
+        {
+          "line": 5230,
+          "text": "       364: invokevirtual #138                // Method java/lang/reflect/Method.getReturnType:()Ljava/lang/Class;"
+        },
+        {
+          "line": 5231,
+          "text": "       367: iload         15"
+        },
+        {
+          "line": 5232,
+          "text": "       369: iload         16"
+        },
+        {
+          "line": 5233,
+          "text": "       371: aload         18"
+        },
+        {
+          "line": 5234,
+          "text": "       373: iload         17"
+        },
+        {
+          "line": 5235,
+          "text": "       375: iload         19"
+        },
+        {
+          "line": 5236,
+          "text": "       377: invokespecial #82                 // Method com/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair.\"<init>\":(Ljava/lang/Object;Ljava/lang/invoke/MethodHandle;ZZ[Ljava/lang/reflect/Parameter;Ljava/lang/Class;ZZLjava/lang/Class;ZI)V"
+        },
+        {
+          "line": 5237,
+          "text": "       380: astore        20"
+        },
+        {
+          "line": 5238,
+          "text": "       382: iload         12"
+        },
+        {
+          "line": 5239,
+          "text": "       384: ifeq          407"
+        },
+        {
+          "line": 5240,
+          "text": "       387: aload         5"
+        },
+        {
+          "line": 5241,
+          "text": "       389: aload         11"
+        },
+        {
+          "line": 5242,
+          "text": "       391: invokeinterface #151,  1          // InterfaceMethod com/moonsworth/webosr/javascript/CallbackJS.value:()Ljava/lang/String;"
+        },
+        {
+          "line": 5243,
+          "text": "       396: aload         20"
+        },
+        {
+          "line": 5244,
+          "text": "       398: invokeinterface #156,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+        },
+        {
+          "line": 5245,
+          "text": "       403: pop"
+        },
+        {
+          "line": 5246,
+          "text": "       404: goto          424"
+        },
+        {
+          "line": 5247,
+          "text": "       407: aload         6"
+        },
+        {
+          "line": 5248,
+          "text": "       409: aload         11"
+        },
+        {
+          "line": 5249,
+          "text": "       411: invokeinterface #151,  1          // InterfaceMethod com/moonsworth/webosr/javascript/CallbackJS.value:()Ljava/lang/String;"
+        },
+        {
+          "line": 5250,
+          "text": "       416: aload         20"
+        },
+        {
+          "line": 5251,
+          "text": "       418: invokeinterface #156,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+        },
+        {
+          "line": 5252,
+          "text": "       423: pop"
+        },
+        {
+          "line": 5253,
+          "text": "       424: iinc          9, 1"
+        },
+        {
+          "line": 5254,
+          "text": "       427: goto          119"
+        },
+        {
+          "line": 5255,
+          "text": "       430: aload         5"
+        },
+        {
+          "line": 5256,
+          "text": "       432: invokeinterface #155,  1          // InterfaceMethod java/util/Map.isEmpty:()Z"
+        },
+        {
+          "line": 5257,
+          "text": "       437: ifne          464"
+        },
+        {
+          "line": 5258,
+          "text": "       440: aload_0"
+        },
+        {
+          "line": 5259,
+          "text": "       441: getfield      #54                 // Field routines:Ljava/util/Map;"
+        },
+        {
+          "line": 5260,
+          "text": "       444: aload         5"
+        },
+        {
+          "line": 5261,
+          "text": "       446: invokeinterface #157,  2          // InterfaceMethod java/util/Map.putAll:(Ljava/util/Map;)V"
+        },
+        {
+          "line": 5262,
+          "text": "       451: aload_0"
+        },
+        {
+          "line": 5263,
+          "text": "       452: getfield      #52                 // Field cache:Ljava/util/Map;"
+        },
+        {
+          "line": 5264,
+          "text": "       455: aload_1"
+        },
+        {
+          "line": 5265,
+          "text": "       456: aload         5"
+        },
+        {
+          "line": 5266,
+          "text": "       458: invokeinterface #156,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+        },
+        {
+          "line": 5267,
+          "text": "       463: pop"
+        },
+        {
+          "line": 5268,
+          "text": "       464: aload         6"
+        },
+        {
+          "line": 5269,
+          "text": "       466: invokeinterface #155,  1          // InterfaceMethod java/util/Map.isEmpty:()Z"
+        },
+        {
+          "line": 5270,
+          "text": "       471: ifne          498"
+        },
+        {
+          "line": 5271,
+          "text": "       474: aload_0"
+        },
+        {
+          "line": 5272,
+          "text": "       475: getfield      #54                 // Field routines:Ljava/util/Map;"
+        },
+        {
+          "line": 5273,
+          "text": "       478: aload         6"
+        },
+        {
+          "line": 5274,
+          "text": "       480: invokeinterface #157,  2          // InterfaceMethod java/util/Map.putAll:(Ljava/util/Map;)V"
+        },
+        {
+          "line": 5275,
+          "text": "       485: aload_0"
+        },
+        {
+          "line": 5276,
+          "text": "       486: getfield      #52                 // Field cache:Ljava/util/Map;"
+        },
+        {
+          "line": 5277,
+          "text": "       489: aload_2"
+        },
+        {
+          "line": 5278,
+          "text": "       490: aload         6"
+        },
+        {
+          "line": 5279,
+          "text": "       492: invokeinterface #156,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+        },
+        {
+          "line": 5280,
+          "text": "       497: pop"
+        },
+        {
+          "line": 5281,
+          "text": "       498: return"
+        },
+        {
+          "line": 5282,
+          "text": "      Exception table:"
+        },
+        {
+          "line": 5283,
+          "text": "         from    to  target type"
+        },
+        {
+          "line": 5284,
+          "text": "           183   192   195   Class java/lang/IllegalAccessException"
+        }
+      ]
+    },
+    {
+      "start": 5862,
+      "end": 6100,
+      "reason": "stringToObject enum positive predicate and return/loop topology",
+      "source": "decompiled/roundtrip-candidates/webosr-v3/evidence/original/original-javap.txt",
+      "source_sha256": "441d0c3e5f68913f53682c61dcdbcff1340e69767bb595a9bf80c63953a8428e",
+      "lines": [
+        {
+          "line": 5862,
+          "text": "  protected java.lang.Object stringToObject(java.lang.String, java.lang.Class<?>);"
+        },
+        {
+          "line": 5863,
+          "text": "    descriptor: (Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;"
+        },
+        {
+          "line": 5864,
+          "text": "    flags: (0x0004) ACC_PROTECTED"
+        },
+        {
+          "line": 5865,
+          "text": "    Code:"
+        },
+        {
+          "line": 5866,
+          "text": "      stack=3, locals=7, args_size=3"
+        },
+        {
+          "line": 5867,
+          "text": "         0: aload_2"
+        },
+        {
+          "line": 5868,
+          "text": "         1: ldc           #34                 // class java/lang/String"
+        },
+        {
+          "line": 5869,
+          "text": "         3: if_acmpne     8"
+        },
+        {
+          "line": 5870,
+          "text": "         6: aload_1"
+        },
+        {
+          "line": 5871,
+          "text": "         7: areturn"
+        },
+        {
+          "line": 5872,
+          "text": "         8: aload_2"
+        },
+        {
+          "line": 5873,
+          "text": "         9: ldc           #27                 // class java/lang/Integer"
+        },
+        {
+          "line": 5874,
+          "text": "        11: if_acmpeq     21"
+        },
+        {
+          "line": 5875,
+          "text": "        14: aload_2"
+        },
+        {
+          "line": 5876,
+          "text": "        15: getstatic     #70                 // Field java/lang/Integer.TYPE:Ljava/lang/Class;"
+        },
+        {
+          "line": 5877,
+          "text": "        18: if_acmpne     29"
+        },
+        {
+          "line": 5878,
+          "text": "        21: aload_1"
+        },
+        {
+          "line": 5879,
+          "text": "        22: invokestatic  #107                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I"
+        },
+        {
+          "line": 5880,
+          "text": "        25: invokestatic  #109                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;"
+        },
+        {
+          "line": 5881,
+          "text": "        28: areturn"
+        },
+        {
+          "line": 5882,
+          "text": "        29: aload_2"
+        },
+        {
+          "line": 5883,
+          "text": "        30: ldc           #22                 // class java/lang/Double"
+        },
+        {
+          "line": 5884,
+          "text": "        32: if_acmpeq     42"
+        },
+        {
+          "line": 5885,
+          "text": "        35: aload_2"
+        },
+        {
+          "line": 5886,
+          "text": "        36: getstatic     #68                 // Field java/lang/Double.TYPE:Ljava/lang/Class;"
+        },
+        {
+          "line": 5887,
+          "text": "        39: if_acmpne     50"
+        },
+        {
+          "line": 5888,
+          "text": "        42: aload_1"
+        },
+        {
+          "line": 5889,
+          "text": "        43: invokestatic  #99                 // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D"
+        },
+        {
+          "line": 5890,
+          "text": "        46: invokestatic  #101                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;"
+        },
+        {
+          "line": 5891,
+          "text": "        49: areturn"
+        },
+        {
+          "line": 5892,
+          "text": "        50: aload_2"
+        },
+        {
+          "line": 5893,
+          "text": "        51: ldc           #18                 // class java/lang/Boolean"
+        },
+        {
+          "line": 5894,
+          "text": "        53: if_acmpeq     63"
+        },
+        {
+          "line": 5895,
+          "text": "        56: aload_2"
+        },
+        {
+          "line": 5896,
+          "text": "        57: getstatic     #65                 // Field java/lang/Boolean.TYPE:Ljava/lang/Class;"
+        },
+        {
+          "line": 5897,
+          "text": "        60: if_acmpne     71"
+        },
+        {
+          "line": 5898,
+          "text": "        63: aload_1"
+        },
+        {
+          "line": 5899,
+          "text": "        64: invokestatic  #87                 // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z"
+        },
+        {
+          "line": 5900,
+          "text": "        67: invokestatic  #89                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;"
+        },
+        {
+          "line": 5901,
+          "text": "        70: areturn"
+        },
+        {
+          "line": 5902,
+          "text": "        71: aload_2"
+        },
+        {
+          "line": 5903,
+          "text": "        72: ldc           #24                 // class java/lang/Float"
+        },
+        {
+          "line": 5904,
+          "text": "        74: if_acmpeq     84"
+        },
+        {
+          "line": 5905,
+          "text": "        77: aload_2"
+        },
+        {
+          "line": 5906,
+          "text": "        78: getstatic     #69                 // Field java/lang/Float.TYPE:Ljava/lang/Class;"
+        },
+        {
+          "line": 5907,
+          "text": "        81: if_acmpne     92"
+        },
+        {
+          "line": 5908,
+          "text": "        84: aload_1"
+        },
+        {
+          "line": 5909,
+          "text": "        85: invokestatic  #103                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F"
+        },
+        {
+          "line": 5910,
+          "text": "        88: invokestatic  #105                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;"
+        },
+        {
+          "line": 5911,
+          "text": "        91: areturn"
+        },
+        {
+          "line": 5912,
+          "text": "        92: aload_2"
+        },
+        {
+          "line": 5913,
+          "text": "        93: ldc           #28                 // class java/lang/Long"
+        },
+        {
+          "line": 5914,
+          "text": "        95: if_acmpeq     105"
+        },
+        {
+          "line": 5915,
+          "text": "        98: aload_2"
+        },
+        {
+          "line": 5916,
+          "text": "        99: getstatic     #71                 // Field java/lang/Long.TYPE:Ljava/lang/Class;"
+        },
+        {
+          "line": 5917,
+          "text": "       102: if_acmpne     113"
+        },
+        {
+          "line": 5918,
+          "text": "       105: aload_1"
+        },
+        {
+          "line": 5919,
+          "text": "       106: invokestatic  #110                // Method java/lang/Long.parseLong:(Ljava/lang/String;)J"
+        },
+        {
+          "line": 5920,
+          "text": "       109: invokestatic  #112                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;"
+        },
+        {
+          "line": 5921,
+          "text": "       112: areturn"
+        },
+        {
+          "line": 5922,
+          "text": "       113: aload_2"
+        },
+        {
+          "line": 5923,
+          "text": "       114: ldc           #33                 // class java/lang/Short"
+        },
+        {
+          "line": 5924,
+          "text": "       116: if_acmpeq     126"
+        },
+        {
+          "line": 5925,
+          "text": "       119: aload_2"
+        },
+        {
+          "line": 5926,
+          "text": "       120: getstatic     #72                 // Field java/lang/Short.TYPE:Ljava/lang/Class;"
+        },
+        {
+          "line": 5927,
+          "text": "       123: if_acmpne     134"
+        },
+        {
+          "line": 5928,
+          "text": "       126: aload_1"
+        },
+        {
+          "line": 5929,
+          "text": "       127: invokestatic  #123                // Method java/lang/Short.parseShort:(Ljava/lang/String;)S"
+        },
+        {
+          "line": 5930,
+          "text": "       130: invokestatic  #125                // Method java/lang/Short.valueOf:(S)Ljava/lang/Short;"
+        },
+        {
+          "line": 5931,
+          "text": "       133: areturn"
+        },
+        {
+          "line": 5932,
+          "text": "       134: aload_2"
+        },
+        {
+          "line": 5933,
+          "text": "       135: ldc           #19                 // class java/lang/Byte"
+        },
+        {
+          "line": 5934,
+          "text": "       137: if_acmpeq     147"
+        },
+        {
+          "line": 5935,
+          "text": "       140: aload_2"
+        },
+        {
+          "line": 5936,
+          "text": "       141: getstatic     #66                 // Field java/lang/Byte.TYPE:Ljava/lang/Class;"
+        },
+        {
+          "line": 5937,
+          "text": "       144: if_acmpne     155"
+        },
+        {
+          "line": 5938,
+          "text": "       147: aload_1"
+        },
+        {
+          "line": 5939,
+          "text": "       148: invokestatic  #90                 // Method java/lang/Byte.parseByte:(Ljava/lang/String;)B"
+        },
+        {
+          "line": 5940,
+          "text": "       151: invokestatic  #92                 // Method java/lang/Byte.valueOf:(B)Ljava/lang/Byte;"
+        },
+        {
+          "line": 5941,
+          "text": "       154: areturn"
+        },
+        {
+          "line": 5942,
+          "text": "       155: aload_2"
+        },
+        {
+          "line": 5943,
+          "text": "       156: ldc           #20                 // class java/lang/Character"
+        },
+        {
+          "line": 5944,
+          "text": "       158: if_acmpeq     168"
+        },
+        {
+          "line": 5945,
+          "text": "       161: aload_2"
+        },
+        {
+          "line": 5946,
+          "text": "       162: getstatic     #67                 // Field java/lang/Character.TYPE:Ljava/lang/Class;"
+        },
+        {
+          "line": 5947,
+          "text": "       165: if_acmpne     199"
+        },
+        {
+          "line": 5948,
+          "text": "       168: aload_1"
+        },
+        {
+          "line": 5949,
+          "text": "       169: invokevirtual #128                // Method java/lang/String.length:()I"
+        },
+        {
+          "line": 5950,
+          "text": "       172: iconst_1"
+        },
+        {
+          "line": 5951,
+          "text": "       173: if_icmpeq     190"
+        },
+        {
+          "line": 5952,
+          "text": "       176: new           #26                 // class java/lang/IllegalArgumentException"
+        },
+        {
+          "line": 5953,
+          "text": "       179: dup"
+        },
+        {
+          "line": 5954,
+          "text": "       180: aload_1"
+        },
+        {
+          "line": 5955,
+          "text": "       181: invokedynamic #163,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;"
+        },
+        {
+          "line": 5956,
+          "text": "       186: invokespecial #106                // Method java/lang/IllegalArgumentException.\"<init>\":(Ljava/lang/String;)V"
+        },
+        {
+          "line": 5957,
+          "text": "       189: athrow"
+        },
+        {
+          "line": 5958,
+          "text": "       190: aload_1"
+        },
+        {
+          "line": 5959,
+          "text": "       191: iconst_0"
+        },
+        {
+          "line": 5960,
+          "text": "       192: invokevirtual #126                // Method java/lang/String.charAt:(I)C"
+        },
+        {
+          "line": 5961,
+          "text": "       195: invokestatic  #94                 // Method java/lang/Character.valueOf:(C)Ljava/lang/Character;"
+        },
+        {
+          "line": 5962,
+          "text": "       198: areturn"
+        },
+        {
+          "line": 5963,
+          "text": "       199: aload_2"
+        },
+        {
+          "line": 5964,
+          "text": "       200: invokevirtual #98                 // Method java/lang/Class.isEnum:()Z"
+        },
+        {
+          "line": 5965,
+          "text": "       203: ifeq          266"
+        },
+        {
+          "line": 5966,
+          "text": "       206: aload_2"
+        },
+        {
+          "line": 5967,
+          "text": "       207: invokevirtual #95                 // Method java/lang/Class.getEnumConstants:()[Ljava/lang/Object;"
+        },
+        {
+          "line": 5968,
+          "text": "       210: astore_3"
+        },
+        {
+          "line": 5969,
+          "text": "       211: aload_3"
+        },
+        {
+          "line": 5970,
+          "text": "       212: arraylength"
+        },
+        {
+          "line": 5971,
+          "text": "       213: istore        4"
+        },
+        {
+          "line": 5972,
+          "text": "       215: iconst_0"
+        },
+        {
+          "line": 5973,
+          "text": "       216: istore        5"
+        },
+        {
+          "line": 5974,
+          "text": "       218: iload         5"
+        },
+        {
+          "line": 5975,
+          "text": "       220: iload         4"
+        },
+        {
+          "line": 5976,
+          "text": "       222: if_icmpge     252"
+        },
+        {
+          "line": 5977,
+          "text": "       225: aload_3"
+        },
+        {
+          "line": 5978,
+          "text": "       226: iload         5"
+        },
+        {
+          "line": 5979,
+          "text": "       228: aaload"
+        },
+        {
+          "line": 5980,
+          "text": "       229: astore        6"
+        },
+        {
+          "line": 5981,
+          "text": "       231: aload         6"
+        },
+        {
+          "line": 5982,
+          "text": "       233: invokevirtual #121                // Method java/lang/Object.toString:()Ljava/lang/String;"
+        },
+        {
+          "line": 5983,
+          "text": "       236: aload_1"
+        },
+        {
+          "line": 5984,
+          "text": "       237: invokevirtual #127                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z"
+        },
+        {
+          "line": 5985,
+          "text": "       240: ifeq          246"
+        },
+        {
+          "line": 5986,
+          "text": "       243: aload         6"
+        },
+        {
+          "line": 5987,
+          "text": "       245: areturn"
+        },
+        {
+          "line": 5988,
+          "text": "       246: iinc          5, 1"
+        },
+        {
+          "line": 5989,
+          "text": "       249: goto          218"
+        },
+        {
+          "line": 5990,
+          "text": "       252: new           #26                 // class java/lang/IllegalArgumentException"
+        },
+        {
+          "line": 5991,
+          "text": "       255: dup"
+        },
+        {
+          "line": 5992,
+          "text": "       256: aload_1"
+        },
+        {
+          "line": 5993,
+          "text": "       257: invokedynamic #164,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;"
+        },
+        {
+          "line": 5994,
+          "text": "       262: invokespecial #106                // Method java/lang/IllegalArgumentException.\"<init>\":(Ljava/lang/String;)V"
+        },
+        {
+          "line": 5995,
+          "text": "       265: athrow"
+        },
+        {
+          "line": 5996,
+          "text": "       266: aload_2"
+        },
+        {
+          "line": 5997,
+          "text": "       267: ldc           #48                 // class java/util/UUID"
+        },
+        {
+          "line": 5998,
+          "text": "       269: if_acmpne     277"
+        },
+        {
+          "line": 5999,
+          "text": "       272: aload_1"
+        },
+        {
+          "line": 6000,
+          "text": "       273: invokestatic  #144                // Method java/util/UUID.fromString:(Ljava/lang/String;)Ljava/util/UUID;"
+        },
+        {
+          "line": 6001,
+          "text": "       276: areturn"
+        },
+        {
+          "line": 6002,
+          "text": "       277: new           #26                 // class java/lang/IllegalArgumentException"
+        },
+        {
+          "line": 6003,
+          "text": "       280: dup"
+        },
+        {
+          "line": 6004,
+          "text": "       281: aload_1"
+        },
+        {
+          "line": 6005,
+          "text": "       282: invokedynamic #165,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;"
+        },
+        {
+          "line": 6006,
+          "text": "       287: invokespecial #106                // Method java/lang/IllegalArgumentException.\"<init>\":(Ljava/lang/String;)V"
+        },
+        {
+          "line": 6007,
+          "text": "       290: athrow"
+        },
+        {
+          "line": 6008,
+          "text": "      LineNumberTable:"
+        },
+        {
+          "line": 6009,
+          "text": "        line 349: 0"
+        },
+        {
+          "line": 6010,
+          "text": "        line 350: 6"
+        },
+        {
+          "line": 6011,
+          "text": "        line 351: 8"
+        },
+        {
+          "line": 6012,
+          "text": "        line 352: 21"
+        },
+        {
+          "line": 6013,
+          "text": "        line 353: 29"
+        },
+        {
+          "line": 6014,
+          "text": "        line 354: 42"
+        },
+        {
+          "line": 6015,
+          "text": "        line 355: 50"
+        },
+        {
+          "line": 6016,
+          "text": "        line 356: 63"
+        },
+        {
+          "line": 6017,
+          "text": "        line 357: 71"
+        },
+        {
+          "line": 6018,
+          "text": "        line 358: 84"
+        },
+        {
+          "line": 6019,
+          "text": "        line 359: 92"
+        },
+        {
+          "line": 6020,
+          "text": "        line 360: 105"
+        },
+        {
+          "line": 6021,
+          "text": "        line 361: 113"
+        },
+        {
+          "line": 6022,
+          "text": "        line 362: 126"
+        },
+        {
+          "line": 6023,
+          "text": "        line 363: 134"
+        },
+        {
+          "line": 6024,
+          "text": "        line 364: 147"
+        },
+        {
+          "line": 6025,
+          "text": "        line 365: 155"
+        },
+        {
+          "line": 6026,
+          "text": "        line 366: 168"
+        },
+        {
+          "line": 6027,
+          "text": "        line 367: 176"
+        },
+        {
+          "line": 6028,
+          "text": "        line 369: 190"
+        },
+        {
+          "line": 6029,
+          "text": "        line 370: 199"
+        },
+        {
+          "line": 6030,
+          "text": "        line 371: 206"
+        },
+        {
+          "line": 6031,
+          "text": "        line 372: 231"
+        },
+        {
+          "line": 6032,
+          "text": "        line 373: 243"
+        },
+        {
+          "line": 6033,
+          "text": "        line 371: 246"
+        },
+        {
+          "line": 6034,
+          "text": "        line 376: 252"
+        },
+        {
+          "line": 6035,
+          "text": "        line 377: 266"
+        },
+        {
+          "line": 6036,
+          "text": "        line 378: 272"
+        },
+        {
+          "line": 6037,
+          "text": "        line 381: 277"
+        },
+        {
+          "line": 6038,
+          "text": "      StackMapTable: number_of_entries = 23"
+        },
+        {
+          "line": 6039,
+          "text": "        frame_type = 255 /* full_frame */"
+        },
+        {
+          "line": 6040,
+          "text": "          offset_delta = 8"
+        },
+        {
+          "line": 6041,
+          "text": "          locals = [ top, class java/lang/String, class java/lang/Class ]"
+        },
+        {
+          "line": 6042,
+          "text": "          stack = []"
+        },
+        {
+          "line": 6043,
+          "text": "        frame_type = 250 /* chop */"
+        },
+        {
+          "line": 6044,
+          "text": "          offset_delta = 12"
+        },
+        {
+          "line": 6045,
+          "text": "        frame_type = 252 /* append */"
+        },
+        {
+          "line": 6046,
+          "text": "          offset_delta = 7"
+        },
+        {
+          "line": 6047,
+          "text": "          locals = [ class java/lang/Class ]"
+        },
+        {
+          "line": 6048,
+          "text": "        frame_type = 250 /* chop */"
+        },
+        {
+          "line": 6049,
+          "text": "          offset_delta = 12"
+        },
+        {
+          "line": 6050,
+          "text": "        frame_type = 252 /* append */"
+        },
+        {
+          "line": 6051,
+          "text": "          offset_delta = 7"
+        },
+        {
+          "line": 6052,
+          "text": "          locals = [ class java/lang/Class ]"
+        },
+        {
+          "line": 6053,
+          "text": "        frame_type = 250 /* chop */"
+        },
+        {
+          "line": 6054,
+          "text": "          offset_delta = 12"
+        },
+        {
+          "line": 6055,
+          "text": "        frame_type = 252 /* append */"
+        },
+        {
+          "line": 6056,
+          "text": "          offset_delta = 7"
+        },
+        {
+          "line": 6057,
+          "text": "          locals = [ class java/lang/Class ]"
+        },
+        {
+          "line": 6058,
+          "text": "        frame_type = 250 /* chop */"
+        },
+        {
+          "line": 6059,
+          "text": "          offset_delta = 12"
+        },
+        {
+          "line": 6060,
+          "text": "        frame_type = 252 /* append */"
+        },
+        {
+          "line": 6061,
+          "text": "          offset_delta = 7"
+        },
+        {
+          "line": 6062,
+          "text": "          locals = [ class java/lang/Class ]"
+        },
+        {
+          "line": 6063,
+          "text": "        frame_type = 250 /* chop */"
+        },
+        {
+          "line": 6064,
+          "text": "          offset_delta = 12"
+        },
+        {
+          "line": 6065,
+          "text": "        frame_type = 252 /* append */"
+        },
+        {
+          "line": 6066,
+          "text": "          offset_delta = 7"
+        },
+        {
+          "line": 6067,
+          "text": "          locals = [ class java/lang/Class ]"
+        },
+        {
+          "line": 6068,
+          "text": "        frame_type = 250 /* chop */"
+        },
+        {
+          "line": 6069,
+          "text": "          offset_delta = 12"
+        },
+        {
+          "line": 6070,
+          "text": "        frame_type = 252 /* append */"
+        },
+        {
+          "line": 6071,
+          "text": "          offset_delta = 7"
+        },
+        {
+          "line": 6072,
+          "text": "          locals = [ class java/lang/Class ]"
+        },
+        {
+          "line": 6073,
+          "text": "        frame_type = 250 /* chop */"
+        },
+        {
+          "line": 6074,
+          "text": "          offset_delta = 12"
+        },
+        {
+          "line": 6075,
+          "text": "        frame_type = 252 /* append */"
+        },
+        {
+          "line": 6076,
+          "text": "          offset_delta = 7"
+        },
+        {
+          "line": 6077,
+          "text": "          locals = [ class java/lang/Class ]"
+        },
+        {
+          "line": 6078,
+          "text": "        frame_type = 250 /* chop */"
+        },
+        {
+          "line": 6079,
+          "text": "          offset_delta = 12"
+        },
+        {
+          "line": 6080,
+          "text": "        frame_type = 21 /* same */"
+        },
+        {
+          "line": 6081,
+          "text": "        frame_type = 252 /* append */"
+        },
+        {
+          "line": 6082,
+          "text": "          offset_delta = 8"
+        },
+        {
+          "line": 6083,
+          "text": "          locals = [ class java/lang/Class ]"
+        },
+        {
+          "line": 6084,
+          "text": "        frame_type = 255 /* full_frame */"
+        },
+        {
+          "line": 6085,
+          "text": "          offset_delta = 18"
+        },
+        {
+          "line": 6086,
+          "text": "          locals = [ top, class java/lang/String, top, class \"[Ljava/lang/Object;\", int, int ]"
+        },
+        {
+          "line": 6087,
+          "text": "          stack = []"
+        },
+        {
+          "line": 6088,
+          "text": "        frame_type = 27 /* same */"
+        },
+        {
+          "line": 6089,
+          "text": "        frame_type = 255 /* full_frame */"
+        },
+        {
+          "line": 6090,
+          "text": "          offset_delta = 5"
+        },
+        {
+          "line": 6091,
+          "text": "          locals = [ top, class java/lang/String ]"
+        },
+        {
+          "line": 6092,
+          "text": "          stack = []"
+        },
+        {
+          "line": 6093,
+          "text": "        frame_type = 252 /* append */"
+        },
+        {
+          "line": 6094,
+          "text": "          offset_delta = 13"
+        },
+        {
+          "line": 6095,
+          "text": "          locals = [ class java/lang/Class ]"
+        },
+        {
+          "line": 6096,
+          "text": "        frame_type = 250 /* chop */"
+        },
+        {
+          "line": 6097,
+          "text": "          offset_delta = 10"
+        },
+        {
+          "line": 6098,
+          "text": "    Signature: #337                         // (Ljava/lang/String;Ljava/lang/Class<*>;)Ljava/lang/Object;"
+        },
+        {
+          "line": 6099,
+          "text": ""
+        },
+        {
+          "line": 6100,
+          "text": "  protected java.lang.String objectToString(java.lang.Object, java.lang.Class<?>);"
+        }
+      ]
+    }
+  ]
+}
