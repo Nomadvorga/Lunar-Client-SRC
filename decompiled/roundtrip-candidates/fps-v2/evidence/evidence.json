@@ -1,0 +1,990 @@
+{
+  "schema": "roundtrip-agent-recovery-cycle-v2",
+  "id": "fps-v2",
+  "status": "COMPILE_FAILED",
+  "currentAttempt": "qualified-type-04",
+  "currentManifest": {
+    "path": "fabric-mod/tools/deobfuscation/roundtrip-batches/fps-v2.json",
+    "sha256": "6e72c37fe2a5ddb03d8a76e237c9e0f27f0bb9918925e2ba3cf6c88a2bdc4a54"
+  },
+  "baselineManifest": {
+    "path": "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-manifest.json",
+    "sha256": "22cae71b8f37787a5a6f4d2866a64bc308ef25228b67000208a5cd7c960a6c92"
+  },
+  "baselineReplayManifest": {
+    "path": "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-replay-manifest.json",
+    "sha256": "7ae7666de1675dd26f0d568fd37f062d9ef35d62a7fcfaafcabacec1e1dd87d1"
+  },
+  "originalArchive": {
+    "path": "lunar-original.jar",
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "archiveCounts": {
+    "zipEntryCount": 18610,
+    "uniqueOriginalClassCount": 17432,
+    "selectedOriginalClassCount": 1,
+    "unselectedOriginalClassCount": 17431,
+    "originalOnlyCountRelativeToEmittedClasses": 17432,
+    "verifierOriginalOnlyCount": null,
+    "explanation": "Verifier did not run. These are exact ZIP set counts: zero emitted classes, one intended selected original. The giant names list is omitted."
+  },
+  "source": {
+    "path": "decompiled/roundtrip-candidates/fps-v2/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+    "sha256": "f5da77b5cc06ed7bb1cad59bb64ba93dc30ddf21b6a47b59ea14d57b6922af38"
+  },
+  "priorSource": {
+    "path": "decompiled/roundtrip-candidates/fps/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+    "sha256": "6920bd0e2dd7a2a10b1903961f1b8a6526943bbb72c75a0ccaaa1cb3074c0d53"
+  },
+  "selectedRawSource": {
+    "path": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+    "sha256": "fa8c901316cfa9c98159ad7b456fd0647cef51631d1ab74cff01790dc1c77a7c"
+  },
+  "sourceChanges": {
+    "retained": "Remove one single-type import and fully qualify only its existing settings parameter with the exact original descriptor type.",
+    "justification": "Original FPS javap: public settings method descriptor at lines 203-205; constant-pool class #10 and Methodref #30. No statements, inheritance, lambda, modifiers, field types, or method inventory changed.",
+    "effect": "After the HUD filter, 4 diagnostics become 3 by removing the duplicate failed import. The underlying settings type is still unresolved; this is not type-resolution or equivalence progress.",
+    "rejected": "On-demand settings import produced the same four diagnostics; snapshot and complete log retained."
+  },
+  "hiddenClasspathClasses": {
+    "retainedFromFirstCycle": {
+      "name": "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "reason": "Real source-package ancestor class; original selected FPS contains no reference to that type."
+    },
+    "added": {
+      "name": "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "entrySha256": "92531e745361ef5b4882c3f6a8b9418cd07bf03ed0b52296fdc6b278cd269332",
+      "entrySize": 837,
+      "reason": "Original command abstraction blocks all three HUD package imports in baseline diagnostics. FPS has no superclass/interface/field/method descriptor, Class constant, or instruction targeting this command abstraction. The superclass has an unrelated overload accepting it; FPS uses the distinct original RHRIIIOICIOOICOHOIHHIIRORHORIR,Object overload (original CP32, PC57). Resolving that unused command overload type is unnecessary for the selected source. Removing only this lookup entry eliminates six diagnostics with unchanged source."
+    },
+    "explicitlyNotHidden": {
+      "name": "com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "entrySha256": "c104217d2c40a7942950426ad64083f150c73e9668f30b60562a473d0714c1ea",
+      "reason": "This Boolean option class blocks the settings-group package, but its actual type is REQUIRED by the owned field descriptor, new instruction, constructor call, and reverseOrder accessor (original CP9, CP24, CP28, CP29). Hiding it is outside the permitted unused-type exception."
+    },
+    "classfileBytesRewritten": false,
+    "originalJarBytesPreserved": true
+  },
+  "attempts": [
+    {
+      "attempt": "baseline-01",
+      "change": "Unchanged first-cycle source and lookup filter, rebased into fps-v2.",
+      "proofDirectory": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-01",
+      "command": [
+        "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+        "-Xmx768m",
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java",
+        "--workspace-root",
+        ".",
+        "--manifest",
+        "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-manifest.json",
+        "--output",
+        "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-01",
+        "--javac",
+        "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe",
+        "--timeout-seconds",
+        "180"
+      ],
+      "manifestSnapshot": "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-manifest.json",
+      "workingDirectory": "D:/projects/Lunar-client-crack",
+      "coordinatorExit": 1,
+      "status": "COMPILE_FAILED",
+      "compilerVersion": "javac 17.0.19",
+      "compileExit": 1,
+      "errorCount": 10,
+      "generatedClassEntries": [],
+      "emittedClassCount": 0,
+      "verificationExecuted": false,
+      "comparedClassCount": 0,
+      "matchedClassCount": 0,
+      "selected": [
+        {
+          "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+          "status": "NOT_COMPILED",
+          "originalSha256": "592ae2bb2c161e73eb61b13353e02e08ee980d104a3ab1ae13b774adcc3cdb61",
+          "sourceSha256": "6920bd0e2dd7a2a10b1903961f1b8a6526943bbb72c75a0ccaaa1cb3074c0d53",
+          "sourceSnapshot": "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "recompiledSha256": null,
+          "differences": null
+        }
+      ],
+      "diagnostics": [
+        {
+          "line": 6,
+          "exactText": "cannot find symbol\r\nimport com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;\r\n                                                                                                ^\r\n  symbol:   class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\r\n  location: class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+        },
+        {
+          "line": 7,
+          "exactText": "cannot find symbol\r\nimport com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;\r\n                                                                                                ^\r\n  symbol:   class ICOIIRIRRICCHHCCHRIHCHIROCOOHO\r\n  location: class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+        },
+        {
+          "line": 8,
+          "exactText": "cannot find symbol\r\nimport com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OHICCRROROHOORIOHHOIHIHHIRCOHC;\r\n                                                                                                ^\r\n  symbol:   class OHICCRROROHOORIOHHOIHIHHIRCOHC\r\n  location: class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+        },
+        {
+          "line": 9,
+          "exactText": "cannot find symbol\r\nimport com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOOIOHCCCRHHIIRHHIORRIOIRORICO;\r\n                                                                                                ^\r\n  symbol:   class OOOIOHCCCRHHIIRHHIORRIOIRORICO\r\n  location: class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+        },
+        {
+          "line": 27,
+          "exactText": "cannot find symbol\r\n    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\r\n                                               ^\r\n  symbol:   class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\r\n  location: class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+        },
+        {
+          "line": 12,
+          "exactText": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC is not abstract and does not override abstract method RRHOIIORCCIIIOHRICCCOIRCCORIII() in RRHICHRIRRRCORIIIOICHIOIROCCRO\r\npublic class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\r\n       ^"
+        },
+        {
+          "line": 27,
+          "exactText": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO) in CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cannot implement <T>CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<? extends T>) in ROHRORIOICHORHHHCRCIIRRHCCCOIR\r\n    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\r\n                ^\r\n  return type void is not compatible with T\r\n  where T is a type-variable:\r\n    T extends Object declared in method <T>CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<? extends T>)"
+        },
+        {
+          "line": 18,
+          "exactText": "cannot find symbol\r\n        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRHICOOOCRHRIIHHOHHCRHICHIHROC.OIRHRHHCOOIOCRHOOCIHOOOROCHOIO, OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(70.0f, 46.0f, ICOIIRIRRICCHHCCHRIHCHIROCOOHO.TOP_LEFT, OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(10, 18, 22, 50, 56, 62), bl -> this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this.OORHHRHRRHCRROICOOCICIORCHOHHI.CRROCOHOCHOCHHCOCRCRHCOROOIIIR() != false ? \"reverse\" : \"fps\", this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(\"fps\", this.mc.bridge$getDebugFPS()))));\r\n                                                                                                                                                                                       ^\r\n  symbol:   variable ICOIIRIRRICCHHCCHRIHCHIROCOOHO\r\n  location: class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+        },
+        {
+          "line": 18,
+          "exactText": "cannot find symbol\r\n        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRHICOOOCRHRIIHHOHHCRHICHIHROC.OIRHRHHCOOIOCRHOOCIHOOOROCHOIO, OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(70.0f, 46.0f, ICOIIRIRRICCHHCCHRIHCHIROCOOHO.TOP_LEFT, OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(10, 18, 22, 50, 56, 62), bl -> this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this.OORHHRHRRHCRROICOOCICIORCHOHHI.CRROCOHOCHOCHHCOCRCRHCOROOIIIR() != false ? \"reverse\" : \"fps\", this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(\"fps\", this.mc.bridge$getDebugFPS()))));\r\n                                                                                                           ^\r\n  symbol:   variable OHICCRROROHOORIOHHOIHIHHIRCOHC\r\n  location: class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+        },
+        {
+          "line": 18,
+          "exactText": "cannot find symbol\r\n        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRHICOOOCRHRIIHHOHHCRHICHIHROC.OIRHRHHCOOIOCRHOOCIHOOOROCHOIO, OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(70.0f, 46.0f, ICOIIRIRRICCHHCCHRIHCHIROCOOHO.TOP_LEFT, OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(10, 18, 22, 50, 56, 62), bl -> this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this.OORHHRHRRHCRROICOOCICIORCHOHHI.CRROCOHOCHOCHHCOCRCRHCOROOIIIR() != false ? \"reverse\" : \"fps\", this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(\"fps\", this.mc.bridge$getDebugFPS()))));\r\n                                                                                                                                                                                                                                ^\r\n  symbol:   variable OOOIOHCCCRHHIIRHHIORRIOIRORICO\r\n  location: class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+        }
+      ],
+      "compilerCommand": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\baseline-01\\compiler-worker-classes",
+        "OriginalSourceCompiler",
+        "--arguments",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\baseline-01\\compiler-worker.args",
+        "--source-count",
+        "1",
+        "--hidden-classes",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC"
+      ],
+      "javacArguments": [
+        "-proc:none",
+        "-implicit:none",
+        "-encoding",
+        "UTF-8",
+        "-g:none",
+        "--release",
+        "17",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\baseline-01\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar;D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\production-smoke\\libraries\\it\\unimi\\dsi\\fastutil\\8.5.15\\fastutil-8.5.15.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\baseline-01\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\sources\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+      ],
+      "inputs": [
+        {
+          "path": "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-manifest.json",
+          "sha256": "22cae71b8f37787a5a6f4d2866a64bc308ef25228b67000208a5cd7c960a6c92"
+        },
+        {
+          "path": "lunar-original.jar",
+          "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+        },
+        {
+          "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+          "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/fps-v2/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "sha256": "6920bd0e2dd7a2a10b1903961f1b8a6526943bbb72c75a0ccaaa1cb3074c0d53"
+        },
+        {
+          "path": "fabric-mod/tools/production-smoke/libraries/it/unimi/dsi/fastutil/8.5.15/fastutil-8.5.15.jar",
+          "sha256": "cffeb6673bdf1e6e4377d684df2f55ac359cf5cf6df613e05e62deeea500936a"
+        },
+        {
+          "path": "fabric-mod/tools/deobfuscation/OriginalSourceCompiler.java",
+          "sha256": "c4a5854fe3a42fa87518b83a26be410466ac60ced9de6717852675c6ea6baa1b"
+        }
+      ],
+      "proofHashes": [
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-01/report.json",
+          "sha256": "e96348372a52f7e60bf03c1f4a9ff7e8c6cb59df0a4872f78cabeb2f43157735"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-01/compile.log",
+          "sha256": "09952648d366c252a3815defe77ce7b18f22e2862dedd0b35c4078b86166d00e"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-01/compiler.args",
+          "sha256": "27008ccce13f447d2d366e097d25069f5fd27d581c04c1b9a23b8a8211b67654"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-01/compiler-worker.args",
+          "sha256": "182f78eb8e9cdee75b99d0d9805fb19c208ae61bf0c90585595e74b7b6857576"
+        }
+      ]
+    },
+    {
+      "attempt": "hud-filter-02",
+      "change": "Hide exactly the unrelated HUD import-package collision class; source unchanged.",
+      "proofDirectory": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/hud-filter-02",
+      "command": [
+        "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+        "-Xmx768m",
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java",
+        "--workspace-root",
+        ".",
+        "--manifest",
+        "fabric-mod/tools/deobfuscation/roundtrip-batches/fps-v2.json",
+        "--output",
+        "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/hud-filter-02",
+        "--javac",
+        "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe",
+        "--timeout-seconds",
+        "180"
+      ],
+      "manifestSnapshot": "decompiled/roundtrip-candidates/fps-v2/evidence/hud-filter-manifest.json",
+      "workingDirectory": "D:/projects/Lunar-client-crack",
+      "coordinatorExit": 1,
+      "status": "COMPILE_FAILED",
+      "compilerVersion": "javac 17.0.19",
+      "compileExit": 1,
+      "errorCount": 4,
+      "generatedClassEntries": [],
+      "emittedClassCount": 0,
+      "verificationExecuted": false,
+      "comparedClassCount": 0,
+      "matchedClassCount": 0,
+      "selected": [
+        {
+          "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+          "status": "NOT_COMPILED",
+          "originalSha256": "592ae2bb2c161e73eb61b13353e02e08ee980d104a3ab1ae13b774adcc3cdb61",
+          "sourceSha256": "6920bd0e2dd7a2a10b1903961f1b8a6526943bbb72c75a0ccaaa1cb3074c0d53",
+          "sourceSnapshot": "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "recompiledSha256": null,
+          "differences": null
+        }
+      ],
+      "diagnostics": [
+        {
+          "line": 6,
+          "exactText": "cannot find symbol\r\nimport com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;\r\n                                                                                                ^\r\n  symbol:   class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\r\n  location: class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+        },
+        {
+          "line": 27,
+          "exactText": "cannot find symbol\r\n    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\r\n                                               ^\r\n  symbol:   class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\r\n  location: class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+        },
+        {
+          "line": 12,
+          "exactText": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC is not abstract and does not override abstract method RRHOIIORCCIIIOHRICCCOIRCCORIII() in RRHICHRIRRRCORIIIOICHIOIROCCRO\r\npublic class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\r\n       ^"
+        },
+        {
+          "line": 27,
+          "exactText": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO) in CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cannot implement <T>CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<? extends T>) in ROHRORIOICHORHHHCRCIIRRHCCCOIR\r\n    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\r\n                ^\r\n  return type void is not compatible with T\r\n  where T is a type-variable:\r\n    T extends Object declared in method <T>CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<? extends T>)"
+        }
+      ],
+      "compilerCommand": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\hud-filter-02\\compiler-worker-classes",
+        "OriginalSourceCompiler",
+        "--arguments",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\hud-filter-02\\compiler-worker.args",
+        "--source-count",
+        "1",
+        "--hidden-classes",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC,com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+      ],
+      "javacArguments": [
+        "-proc:none",
+        "-implicit:none",
+        "-encoding",
+        "UTF-8",
+        "-g:none",
+        "--release",
+        "17",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\hud-filter-02\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar;D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\production-smoke\\libraries\\it\\unimi\\dsi\\fastutil\\8.5.15\\fastutil-8.5.15.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\hud-filter-02\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\sources\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+      ],
+      "inputs": [
+        {
+          "path": "fabric-mod/tools/deobfuscation/roundtrip-batches/fps-v2.json",
+          "sha256": "6e72c37fe2a5ddb03d8a76e237c9e0f27f0bb9918925e2ba3cf6c88a2bdc4a54"
+        },
+        {
+          "path": "lunar-original.jar",
+          "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+        },
+        {
+          "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+          "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/fps-v2/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "sha256": "6920bd0e2dd7a2a10b1903961f1b8a6526943bbb72c75a0ccaaa1cb3074c0d53"
+        },
+        {
+          "path": "fabric-mod/tools/production-smoke/libraries/it/unimi/dsi/fastutil/8.5.15/fastutil-8.5.15.jar",
+          "sha256": "cffeb6673bdf1e6e4377d684df2f55ac359cf5cf6df613e05e62deeea500936a"
+        },
+        {
+          "path": "fabric-mod/tools/deobfuscation/OriginalSourceCompiler.java",
+          "sha256": "c4a5854fe3a42fa87518b83a26be410466ac60ced9de6717852675c6ea6baa1b"
+        }
+      ],
+      "proofHashes": [
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/hud-filter-02/report.json",
+          "sha256": "4b1b1eae74fb9f66cd626795f96f9d3e5d155b02c83c334e1b38e1c8dbc7c74d"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/hud-filter-02/compile.log",
+          "sha256": "9c2940a365a9ed9a4a24563fc97db10ec910bc94ad8e5db01bbbe3a11020ab45"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/hud-filter-02/compiler.args",
+          "sha256": "cabec17e5ef31cad106687f8ad5d553e3a6f9fb469ad90969e5db5b70cb27f00"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/hud-filter-02/compiler-worker.args",
+          "sha256": "071a393c2819ba3dde3f7ea6dc9f6993c26c66283fc723747c747f269ebf39b2"
+        }
+      ]
+    },
+    {
+      "attempt": "wildcard-import-03",
+      "change": "Rejected experiment: on-demand settings import still resolves through the required Boolean option class.",
+      "proofDirectory": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/wildcard-import-03",
+      "command": [
+        "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+        "-Xmx768m",
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java",
+        "--workspace-root",
+        ".",
+        "--manifest",
+        "fabric-mod/tools/deobfuscation/roundtrip-batches/fps-v2.json",
+        "--output",
+        "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/wildcard-import-03",
+        "--javac",
+        "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe",
+        "--timeout-seconds",
+        "180"
+      ],
+      "manifestSnapshot": "decompiled/roundtrip-candidates/fps-v2/evidence/hud-filter-manifest.json",
+      "workingDirectory": "D:/projects/Lunar-client-crack",
+      "coordinatorExit": 1,
+      "status": "COMPILE_FAILED",
+      "compilerVersion": "javac 17.0.19",
+      "compileExit": 1,
+      "errorCount": 4,
+      "generatedClassEntries": [],
+      "emittedClassCount": 0,
+      "verificationExecuted": false,
+      "comparedClassCount": 0,
+      "matchedClassCount": 0,
+      "selected": [
+        {
+          "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+          "status": "NOT_COMPILED",
+          "originalSha256": "592ae2bb2c161e73eb61b13353e02e08ee980d104a3ab1ae13b774adcc3cdb61",
+          "sourceSha256": "555f7b44e7a93c56c00194a5ae2fb2d70b8f7b785dcf1450733d0aaf6c4719e6",
+          "sourceSnapshot": "decompiled/roundtrip-candidates/fps-v2/evidence/source-snapshots/wildcard.java.txt",
+          "recompiledSha256": null,
+          "differences": null
+        }
+      ],
+      "diagnostics": [
+        {
+          "line": 6,
+          "exactText": "cannot find symbol\r\nimport com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.*;\r\n                                                                                                ^\r\n  symbol:   class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\r\n  location: class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+        },
+        {
+          "line": 27,
+          "exactText": "cannot find symbol\r\n    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\r\n                                               ^\r\n  symbol:   class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\r\n  location: class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+        },
+        {
+          "line": 12,
+          "exactText": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC is not abstract and does not override abstract method RRHOIIORCCIIIOHRICCCOIRCCORIII() in RRHICHRIRRRCORIIIOICHIOIROCCRO\r\npublic class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\r\n       ^"
+        },
+        {
+          "line": 27,
+          "exactText": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO) in CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cannot implement <T>CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<? extends T>) in ROHRORIOICHORHHHCRCIIRRHCCCOIR\r\n    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\r\n                ^\r\n  return type void is not compatible with T\r\n  where T is a type-variable:\r\n    T extends Object declared in method <T>CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<? extends T>)"
+        }
+      ],
+      "compilerCommand": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\wildcard-import-03\\compiler-worker-classes",
+        "OriginalSourceCompiler",
+        "--arguments",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\wildcard-import-03\\compiler-worker.args",
+        "--source-count",
+        "1",
+        "--hidden-classes",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC,com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+      ],
+      "javacArguments": [
+        "-proc:none",
+        "-implicit:none",
+        "-encoding",
+        "UTF-8",
+        "-g:none",
+        "--release",
+        "17",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\wildcard-import-03\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar;D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\production-smoke\\libraries\\it\\unimi\\dsi\\fastutil\\8.5.15\\fastutil-8.5.15.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\wildcard-import-03\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\sources\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+      ],
+      "inputs": [
+        {
+          "path": "fabric-mod/tools/deobfuscation/roundtrip-batches/fps-v2.json",
+          "sha256": "6e72c37fe2a5ddb03d8a76e237c9e0f27f0bb9918925e2ba3cf6c88a2bdc4a54"
+        },
+        {
+          "path": "lunar-original.jar",
+          "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+        },
+        {
+          "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+          "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/fps-v2/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "sha256": "555f7b44e7a93c56c00194a5ae2fb2d70b8f7b785dcf1450733d0aaf6c4719e6"
+        },
+        {
+          "path": "fabric-mod/tools/production-smoke/libraries/it/unimi/dsi/fastutil/8.5.15/fastutil-8.5.15.jar",
+          "sha256": "cffeb6673bdf1e6e4377d684df2f55ac359cf5cf6df613e05e62deeea500936a"
+        },
+        {
+          "path": "fabric-mod/tools/deobfuscation/OriginalSourceCompiler.java",
+          "sha256": "c4a5854fe3a42fa87518b83a26be410466ac60ced9de6717852675c6ea6baa1b"
+        }
+      ],
+      "proofHashes": [
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/wildcard-import-03/report.json",
+          "sha256": "cb58351ed7a14667dc921b4ba2cfc1307937fd63957e48dc38c7c5d6ce9516a7"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/wildcard-import-03/compile.log",
+          "sha256": "d6c05878c561a9a1d407aa7df42d39b5af76b8eab8c0b284f462cba582614041"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/wildcard-import-03/compiler.args",
+          "sha256": "8db45e05676772f63ff876f30f835a7c5378e992baa998168874d3fa16163db4"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/wildcard-import-03/compiler-worker.args",
+          "sha256": "505d447822b6b053d5ffbfd168894da748ccae3b2a2b1464d8e312123277720f"
+        }
+      ]
+    },
+    {
+      "attempt": "qualified-type-04",
+      "change": "Retained: remove the failed single-type settings import; spell its exact bytecode parameter type in the existing method.",
+      "proofDirectory": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/qualified-type-04",
+      "command": [
+        "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+        "-Xmx768m",
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java",
+        "--workspace-root",
+        ".",
+        "--manifest",
+        "fabric-mod/tools/deobfuscation/roundtrip-batches/fps-v2.json",
+        "--output",
+        "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/qualified-type-04",
+        "--javac",
+        "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe",
+        "--timeout-seconds",
+        "180"
+      ],
+      "manifestSnapshot": "fabric-mod/tools/deobfuscation/roundtrip-batches/fps-v2.json",
+      "workingDirectory": "D:/projects/Lunar-client-crack",
+      "coordinatorExit": 1,
+      "status": "COMPILE_FAILED",
+      "compilerVersion": "javac 17.0.19",
+      "compileExit": 1,
+      "errorCount": 3,
+      "generatedClassEntries": [],
+      "emittedClassCount": 0,
+      "verificationExecuted": false,
+      "comparedClassCount": 0,
+      "matchedClassCount": 0,
+      "selected": [
+        {
+          "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+          "status": "NOT_COMPILED",
+          "originalSha256": "592ae2bb2c161e73eb61b13353e02e08ee980d104a3ab1ae13b774adcc3cdb61",
+          "sourceSha256": "f5da77b5cc06ed7bb1cad59bb64ba93dc30ddf21b6a47b59ea14d57b6922af38",
+          "sourceSnapshot": "decompiled/roundtrip-candidates/fps-v2/evidence/source-snapshots/qualified.java.txt",
+          "recompiledSha256": null,
+          "differences": null
+        }
+      ],
+      "diagnostics": [
+        {
+          "line": 26,
+          "exactText": "cannot find symbol\r\n    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\r\n                                                                                                                                        ^\r\n  symbol:   class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\r\n  location: class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+        },
+        {
+          "line": 11,
+          "exactText": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC is not abstract and does not override abstract method RRHOIIORCCIIIOHRICCCOIRCCORIII() in RRHICHRIRRRCORIIIOICHIOIROCCRO\r\npublic class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\r\n       ^"
+        },
+        {
+          "line": 26,
+          "exactText": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO) in CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cannot implement <T>CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<? extends T>) in ROHRORIOICHORHHHCRCIIRRHCCCOIR\r\n    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\r\n                ^\r\n  return type void is not compatible with T\r\n  where T is a type-variable:\r\n    T extends Object declared in method <T>CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<? extends T>)"
+        }
+      ],
+      "compilerCommand": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\qualified-type-04\\compiler-worker-classes",
+        "OriginalSourceCompiler",
+        "--arguments",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\qualified-type-04\\compiler-worker.args",
+        "--source-count",
+        "1",
+        "--hidden-classes",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC,com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+      ],
+      "javacArguments": [
+        "-proc:none",
+        "-implicit:none",
+        "-encoding",
+        "UTF-8",
+        "-g:none",
+        "--release",
+        "17",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\qualified-type-04\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar;D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\production-smoke\\libraries\\it\\unimi\\dsi\\fastutil\\8.5.15\\fastutil-8.5.15.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\qualified-type-04\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\sources\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+      ],
+      "inputs": [
+        {
+          "path": "fabric-mod/tools/deobfuscation/roundtrip-batches/fps-v2.json",
+          "sha256": "6e72c37fe2a5ddb03d8a76e237c9e0f27f0bb9918925e2ba3cf6c88a2bdc4a54"
+        },
+        {
+          "path": "lunar-original.jar",
+          "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+        },
+        {
+          "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+          "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/fps-v2/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "sha256": "f5da77b5cc06ed7bb1cad59bb64ba93dc30ddf21b6a47b59ea14d57b6922af38"
+        },
+        {
+          "path": "fabric-mod/tools/production-smoke/libraries/it/unimi/dsi/fastutil/8.5.15/fastutil-8.5.15.jar",
+          "sha256": "cffeb6673bdf1e6e4377d684df2f55ac359cf5cf6df613e05e62deeea500936a"
+        },
+        {
+          "path": "fabric-mod/tools/deobfuscation/OriginalSourceCompiler.java",
+          "sha256": "c4a5854fe3a42fa87518b83a26be410466ac60ced9de6717852675c6ea6baa1b"
+        }
+      ],
+      "proofHashes": [
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/qualified-type-04/report.json",
+          "sha256": "35c7099a397a44edbacc9623d48ec179aab9b70dcc87f446e153c38ee9bb796c"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/qualified-type-04/compile.log",
+          "sha256": "74f224ac9a1756aece64e4d4692850353011a802d4eb5b2c4e494bdac5d1d0f7"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/qualified-type-04/compiler.args",
+          "sha256": "ecea2a4b14ec17e9b36bc0ed24cf9098ebd23fb189d8bd9edceb4f0143239863"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/qualified-type-04/compiler-worker.args",
+          "sha256": "5c41a21523b4eb3954b5166b840e64cf8cc5f714c811deb55959676fea4e5dd8"
+        }
+      ]
+    },
+    {
+      "attempt": "baseline-replay-05",
+      "change": "Reproduce the original ten-error baseline from its immutable source snapshot, using the fps-v2 reproducer.",
+      "proofDirectory": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-replay-05",
+      "command": [
+        "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+        "-Xmx768m",
+        "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java",
+        "--workspace-root",
+        ".",
+        "--manifest",
+        "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-replay-manifest.json",
+        "--output",
+        "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-replay-05",
+        "--javac",
+        "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe",
+        "--timeout-seconds",
+        "180"
+      ],
+      "manifestSnapshot": "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-replay-manifest.json",
+      "workingDirectory": "D:/projects/Lunar-client-crack",
+      "coordinatorExit": 1,
+      "status": "COMPILE_FAILED",
+      "compilerVersion": "javac 17.0.19",
+      "compileExit": 1,
+      "errorCount": 10,
+      "generatedClassEntries": [],
+      "emittedClassCount": 0,
+      "verificationExecuted": false,
+      "comparedClassCount": 0,
+      "matchedClassCount": 0,
+      "selected": [
+        {
+          "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+          "status": "NOT_COMPILED",
+          "originalSha256": "592ae2bb2c161e73eb61b13353e02e08ee980d104a3ab1ae13b774adcc3cdb61",
+          "sourceSha256": "6920bd0e2dd7a2a10b1903961f1b8a6526943bbb72c75a0ccaaa1cb3074c0d53",
+          "sourceSnapshot": "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "recompiledSha256": null,
+          "differences": null
+        }
+      ],
+      "diagnostics": [
+        {
+          "line": 6,
+          "exactText": "cannot find symbol\r\nimport com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;\r\n                                                                                                ^\r\n  symbol:   class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\r\n  location: class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+        },
+        {
+          "line": 7,
+          "exactText": "cannot find symbol\r\nimport com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;\r\n                                                                                                ^\r\n  symbol:   class ICOIIRIRRICCHHCCHRIHCHIROCOOHO\r\n  location: class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+        },
+        {
+          "line": 8,
+          "exactText": "cannot find symbol\r\nimport com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OHICCRROROHOORIOHHOIHIHHIRCOHC;\r\n                                                                                                ^\r\n  symbol:   class OHICCRROROHOORIOHHOIHIHHIRCOHC\r\n  location: class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+        },
+        {
+          "line": 9,
+          "exactText": "cannot find symbol\r\nimport com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOOIOHCCCRHHIIRHHIORRIOIRORICO;\r\n                                                                                                ^\r\n  symbol:   class OOOIOHCCCRHHIIRHHIORRIOIRORICO\r\n  location: class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+        },
+        {
+          "line": 27,
+          "exactText": "cannot find symbol\r\n    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\r\n                                               ^\r\n  symbol:   class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\r\n  location: class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+        },
+        {
+          "line": 12,
+          "exactText": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC is not abstract and does not override abstract method RRHOIIORCCIIIOHRICCCOIRCCORIII() in RRHICHRIRRRCORIIIOICHIOIROCCRO\r\npublic class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\r\n       ^"
+        },
+        {
+          "line": 27,
+          "exactText": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO) in CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cannot implement <T>CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<? extends T>) in ROHRORIOICHORHHHCRCIIRRHCCCOIR\r\n    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\r\n                ^\r\n  return type void is not compatible with T\r\n  where T is a type-variable:\r\n    T extends Object declared in method <T>CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<? extends T>)"
+        },
+        {
+          "line": 18,
+          "exactText": "cannot find symbol\r\n        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRHICOOOCRHRIIHHOHHCRHICHIHROC.OIRHRHHCOOIOCRHOOCIHOOOROCHOIO, OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(70.0f, 46.0f, ICOIIRIRRICCHHCCHRIHCHIROCOOHO.TOP_LEFT, OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(10, 18, 22, 50, 56, 62), bl -> this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this.OORHHRHRRHCRROICOOCICIORCHOHHI.CRROCOHOCHOCHHCOCRCRHCOROOIIIR() != false ? \"reverse\" : \"fps\", this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(\"fps\", this.mc.bridge$getDebugFPS()))));\r\n                                                                                                                                                                                       ^\r\n  symbol:   variable ICOIIRIRRICCHHCCHRIHCHIROCOOHO\r\n  location: class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+        },
+        {
+          "line": 18,
+          "exactText": "cannot find symbol\r\n        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRHICOOOCRHRIIHHOHHCRHICHIHROC.OIRHRHHCOOIOCRHOOCIHOOOROCHOIO, OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(70.0f, 46.0f, ICOIIRIRRICCHHCCHRIHCHIROCOOHO.TOP_LEFT, OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(10, 18, 22, 50, 56, 62), bl -> this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this.OORHHRHRRHCRROICOOCICIORCHOHHI.CRROCOHOCHOCHHCOCRCRHCOROOIIIR() != false ? \"reverse\" : \"fps\", this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(\"fps\", this.mc.bridge$getDebugFPS()))));\r\n                                                                                                           ^\r\n  symbol:   variable OHICCRROROHOORIOHHOIHIHHIRCOHC\r\n  location: class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+        },
+        {
+          "line": 18,
+          "exactText": "cannot find symbol\r\n        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRHICOOOCRHRIIHHOHHCRHICHIHROC.OIRHRHHCOOIOCRHOOCIHOOOROCHOIO, OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(70.0f, 46.0f, ICOIIRIRRICCHHCCHRIHCHIROCOOHO.TOP_LEFT, OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(10, 18, 22, 50, 56, 62), bl -> this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this.OORHHRHRRHCRROICOOCICIORCHOHHI.CRROCOHOCHOCHHCOCRCRHCOROOIIIR() != false ? \"reverse\" : \"fps\", this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(\"fps\", this.mc.bridge$getDebugFPS()))));\r\n                                                                                                                                                                                                                                ^\r\n  symbol:   variable OOOIOHCCCRHHIIRHHIORRIOIRORICO\r\n  location: class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+        }
+      ],
+      "compilerCommand": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\baseline-replay-05\\compiler-worker-classes",
+        "OriginalSourceCompiler",
+        "--arguments",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\baseline-replay-05\\compiler-worker.args",
+        "--source-count",
+        "1",
+        "--hidden-classes",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC"
+      ],
+      "javacArguments": [
+        "-proc:none",
+        "-implicit:none",
+        "-encoding",
+        "UTF-8",
+        "-g:none",
+        "--release",
+        "17",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\baseline-replay-05\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar;D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\production-smoke\\libraries\\it\\unimi\\dsi\\fastutil\\8.5.15\\fastutil-8.5.15.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-fps-v2\\baseline-replay-05\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\evidence\\baseline-sources\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+      ],
+      "inputs": [
+        {
+          "sha256": "7ae7666de1675dd26f0d568fd37f062d9ef35d62a7fcfaafcabacec1e1dd87d1",
+          "path": "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-replay-manifest.json"
+        },
+        {
+          "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+          "path": "lunar-original.jar"
+        },
+        {
+          "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+          "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java"
+        },
+        {
+          "sha256": "6920bd0e2dd7a2a10b1903961f1b8a6526943bbb72c75a0ccaaa1cb3074c0d53",
+          "path": "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+        },
+        {
+          "sha256": "cffeb6673bdf1e6e4377d684df2f55ac359cf5cf6df613e05e62deeea500936a",
+          "path": "fabric-mod/tools/production-smoke/libraries/it/unimi/dsi/fastutil/8.5.15/fastutil-8.5.15.jar"
+        },
+        {
+          "sha256": "c4a5854fe3a42fa87518b83a26be410466ac60ced9de6717852675c6ea6baa1b",
+          "path": "fabric-mod/tools/deobfuscation/OriginalSourceCompiler.java"
+        }
+      ],
+      "proofHashes": [
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-replay-05/report.json",
+          "sha256": "1a48da43b730c32a308cee2f154845c920ac4ac99730af8e02d52d77a8ec3f4f"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-replay-05/compile.log",
+          "sha256": "b7664ffb6ec9a6977f1e301dc709e48ed0904dfe5b58c3c6bfc9d8bed49a943d"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-replay-05/compiler.args",
+          "sha256": "4444c508f45f7cfc578c56d110de2852f72fd42741f3c552dd0c27aff507d7f4"
+        },
+        {
+          "path": "fabric-mod/build/deobfuscation/roundtrip-agent-fps-v2/baseline-replay-05/compiler-worker.args",
+          "sha256": "803f68cda1e0ec0145039106e24318123ffebcb3fe0ce8c8357611dc7effb3c9"
+        }
+      ]
+    }
+  ],
+  "currentSelected": [
+    {
+      "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "status": "NOT_COMPILED",
+      "originalSha256": "592ae2bb2c161e73eb61b13353e02e08ee980d104a3ab1ae13b774adcc3cdb61",
+      "sourceSha256": "f5da77b5cc06ed7bb1cad59bb64ba93dc30ddf21b6a47b59ea14d57b6922af38",
+      "sourceSnapshot": "decompiled/roundtrip-candidates/fps-v2/evidence/source-snapshots/qualified.java.txt",
+      "recompiledSha256": null,
+      "differences": null
+    }
+  ],
+  "remainingSyntheticBlocker": {
+    "implementationOwner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "name": "RRHOIIORCCIIIOHRICCCOIRCCORIII",
+    "descriptor": "()Lcom/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;",
+    "implementationFlags": "0x1001 ACC_PUBLIC | ACC_SYNTHETIC",
+    "interfaceOwner": "com/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+    "interfaceFlags": "0x0401 ACC_PUBLIC | ACC_ABSTRACT",
+    "exactImplementation": [
+      "0: aload_0",
+      "1: invokevirtual #207 HRCHIIOIOHCCICORIOHHCRROCCOHIH()Lcom/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;",
+      "4: areturn"
+    ],
+    "delegateName": "HRCHIIOIOHCCICORIOHHCRROCCOHIH",
+    "delegateDescriptor": "()Lcom/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;",
+    "delegateFlags": "0x0001 ACC_PUBLIC",
+    "fpsReferencesEitherMethod": false,
+    "noOverrideAdded": "The original FPS owner has four methods and no RRHOIIORCCIIIOHRICCCOIRCCORIII method. No FPS call can be redirected to the delegate. Adding an override or changing class abstractness would change the original owner."
+  },
+  "otherRemainingBlockers": [
+    "Exact settings-group parameter type cannot resolve through the required Boolean option class/package collision.",
+    "javac also emits the generic void-versus-T return diagnostic while the parameter remains unresolved; independence is not established."
+  ],
+  "verifier": {
+    "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+    "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+    "policy": "resolved-class-structure-v1",
+    "modified": false,
+    "executed": false,
+    "comparedClassCount": 0,
+    "reason": "All attempts exited compilation with zero emitted classes. Every emitted class set is empty; no comparison is claimed and null differences means unmeasured."
+  },
+  "tools": [
+    {
+      "path": "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java",
+      "sha256": "63d7507081512b07ef3a75ca6e31990f6dda38d5fc3199b2fc398333a0cc6a0a"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/OriginalSourceCompiler.java",
+      "sha256": "c4a5854fe3a42fa87518b83a26be410466ac60ced9de6717852675c6ea6baa1b"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+      "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991"
+    },
+    {
+      "path": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "sha256": "5e0fab9f07952ceb6e71eb9fd33e1ed69959904ca00cf70869b7baf516a98016"
+    },
+    {
+      "path": "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe",
+      "sha256": "988446ceec6e33ce0420ddf2489bb13d3a2278b4c8745309123dfa8f2c0dd0ce"
+    },
+    {
+      "path": "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javap.exe",
+      "sha256": "0f38cc32e9b63831c4cd83214498e156ba519ca9262954d294c929aa79436910"
+    },
+    {
+      "path": "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/java.exe",
+      "sha256": "b3afe83e1ab067da4c56f1a7b2ba4c14ec832d694333f35b2b45178e9ac596ef"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "lunar-original.jar",
+      "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+    },
+    {
+      "path": "fabric-mod/tools/production-smoke/libraries/it/unimi/dsi/fastutil/8.5.15/fastutil-8.5.15.jar",
+      "sha256": "cffeb6673bdf1e6e4377d684df2f55ac359cf5cf6df613e05e62deeea500936a"
+    }
+  ],
+  "inspectionCommands": [
+    [
+      "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javap.exe",
+      "-J-Xmx768m",
+      "-p",
+      "-v",
+      "-c",
+      "-s",
+      "-classpath",
+      "lunar-original.jar",
+      "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OCOIRIOIHHHOOIRICRIOCRORIIOROI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+    ],
+    [
+      "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javap.exe",
+      "-J-Xmx768m",
+      "-p",
+      "-v",
+      "-c",
+      "-s",
+      "-classpath",
+      "lunar-original.jar",
+      "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+    ],
+    [
+      "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javap.exe",
+      "-J-Xmx768m",
+      "-p",
+      "-v",
+      "-c",
+      "-s",
+      "-classpath",
+      "lunar-original.jar",
+      "com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.RRHICHRIRRRCORIIIOICHIOIROCCRO"
+    ],
+    [
+      "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javap.exe",
+      "-J-Xmx768m",
+      "-p",
+      "-s",
+      "-classpath",
+      "lunar-original.jar",
+      "com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC"
+    ],
+    [
+      "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javap.exe",
+      "-J-Xmx768m",
+      "-p",
+      "-s",
+      "-classpath",
+      "lunar-original.jar",
+      "com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+    ]
+  ],
+  "originalEntryHashes": "decompiled/roundtrip-candidates/fps-v2/evidence/original-entry-hashes.json",
+  "firstCyclePreservation": [
+    {
+      "path": "fabric-mod/tools/deobfuscation/roundtrip-batches/fps.json",
+      "preservedCopy": "decompiled/roundtrip-candidates/fps-v2/evidence/prior/manifest.json",
+      "sha256": "16aa5dea5c82c07b215baf6cb15e6bfce4538c219af12228952b7813660ca294",
+      "identical": true
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/fps.md",
+      "preservedCopy": "decompiled/roundtrip-candidates/fps-v2/evidence/prior/fps.md",
+      "sha256": "f304be33b24d320a1cfdb58e909b85bc5bc94969f878535e15ef1bd7903c14a5",
+      "identical": true
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/fps/reproduce.ps1",
+      "preservedCopy": "decompiled/roundtrip-candidates/fps-v2/evidence/prior/reproduce.ps1",
+      "sha256": "5b487cb6af1a3ee7c2b49bef6ef352c6fa1ad1a1df0a6f2c3c25603b52d7cd7b",
+      "identical": true
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/fps/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "preservedCopy": "decompiled/roundtrip-candidates/fps-v2/evidence/baseline-sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "sha256": "6920bd0e2dd7a2a10b1903961f1b8a6526943bbb72c75a0ccaaa1cb3074c0d53",
+      "identical": true
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/fps/evidence/compile-result.json",
+      "preservedCopy": "decompiled/roundtrip-candidates/fps-v2/evidence/prior/compile-result.json",
+      "sha256": "6cf1247a61f1ac5ca3d67b3808e42ce6a7f3ff2466501d4aa588af6dd627ce32",
+      "identical": true
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/fps/evidence/evidence.json",
+      "preservedCopy": "decompiled/roundtrip-candidates/fps-v2/evidence/prior/evidence.json",
+      "sha256": "2da9597052b7aa4a2d9eed5533511939c2cd39b395eac881960c5c32ca789796",
+      "identical": true
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/fps/evidence/filtered-jdk17-attempt-01.json",
+      "preservedCopy": "decompiled/roundtrip-candidates/fps-v2/evidence/prior/filtered-jdk17-attempt-01.json",
+      "sha256": "05233df9be8ebb30a5fb5e14ae9ad2f4eb3e4cb588868d50b32b09d0f96f9d99",
+      "identical": true
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/fps/evidence/hidden-classpath-derivation.json",
+      "preservedCopy": "decompiled/roundtrip-candidates/fps-v2/evidence/prior/hidden-classpath-derivation.json",
+      "sha256": "78e373b9394cf84e7947009e47184c0fd0e13910adbaf7fff5a5dec5c7ecdf5c",
+      "identical": true
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/fps/evidence/manifest-before-classpath-filter.json",
+      "preservedCopy": "decompiled/roundtrip-candidates/fps-v2/evidence/prior/manifest-before-classpath-filter.json",
+      "sha256": "f2d77631f26f8c908edd9072a31826e10dfd20b1e3b4591eee379861b9e6877d",
+      "identical": true
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/fps/evidence/strict-comparison.json",
+      "preservedCopy": "decompiled/roundtrip-candidates/fps-v2/evidence/prior/strict-comparison.json",
+      "sha256": "1a5feca40bce3ab6d2f66420d3f7498f20fe94c992ae00f54701e0f2af657b40",
+      "identical": true
+    }
+  ],
+  "limits": [
+    "Not a structural, source-text, behavioral, or whole-client match.",
+    "Original FPS callback CHHOCHRCRRORIOIHOOCCCHIHRIHROC(Z)Ljava/lang/String; has flags 0x1002 ACC_PRIVATE|ACC_SYNTHETIC. CFR lambda identity/metadata remain unmeasured.",
+    "No new FPS methods, source stubs, dependency replacements, byte/frame patches, remapping, shared-tool edits, Gradle, Git, downloads, nested agents, or target class execution.",
+    "Giant original_only names omitted; exact archive and set counts retained."
+  ]
+}

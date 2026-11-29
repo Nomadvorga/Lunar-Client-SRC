@@ -1,0 +1,52 @@
+{
+  "schema": "roundtrip-hidden-classpath-derivation-v1",
+  "id": "fps",
+  "rule": "Hide only original JAR class entries whose internal name is exactly an ancestor package name of an explicitly selected FPS source.",
+  "originalJar": "lunar-original.jar",
+  "originalJarSha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "originalJarEntryCount": 18610,
+  "originalClassCount": 17432,
+  "source": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+  "sourceSha256": "6920bd0e2dd7a2a10b1903961f1b8a6526943bbb72c75a0ccaaa1cb3074c0d53",
+  "declaredPackage": "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OCOIRIOIHHHOOIRICRIOCRORIIOROI",
+  "ancestorChecks": [
+    {"package": "com", "classEntryPresent": false},
+    {"package": "com/moonsworth", "classEntryPresent": false},
+    {"package": "com/moonsworth/lunar", "classEntryPresent": false},
+    {"package": "com/moonsworth/lunar/client", "classEntryPresent": false},
+    {"package": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC", "classEntryPresent": false},
+    {"package": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC", "classEntryPresent": true},
+    {"package": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI", "classEntryPresent": false}
+  ],
+  "hiddenClasspathClasses": [
+    "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC"
+  ],
+  "originalEntryEvidence": [
+    {
+      "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+      "sha256": "91c124b4865724934530fcd430055abf74778e43dc54fac2670f9aa6488ad2a6",
+      "size": 3085,
+      "exactAncestorMatch": true,
+      "observedHiddenByCompiler": true
+    }
+  ],
+  "notHidden": [
+    {
+      "entry": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "sha256": "c104217d2c40a7942950426ad64083f150c73e9668f30b60562a473d0714c1ea",
+      "reason": "Not a selected source package ancestor; this original Boolean option class is also directly needed by FPS constructor PCs6/16 and callback PC5."
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "sha256": "92531e745361ef5b4882c3f6a8b9418cd07bf03ed0b52296fdc6b278cd269332",
+      "reason": "Not a selected source package ancestor; no wider dependency exclusions were authorized or applied."
+    }
+  ],
+  "preChangeManifest": "decompiled/roundtrip-candidates/fps/evidence/manifest-before-classpath-filter.json",
+  "preChangeManifestSha256": "f2d77631f26f8c908edd9072a31826e10dfd20b1e3b4591eee379861b9e6877d",
+  "currentManifest": "fabric-mod/tools/deobfuscation/roundtrip-batches/fps.json",
+  "currentManifestSha256": "16aa5dea5c82c07b215baf6cb15e6bfce4538c219af12228952b7813660ca294",
+  "manifestChange": "Only the explicit one-element hiddenClasspathClasses property was added.",
+  "classfileRewriting": false,
+  "targetClassesLoadedOrExecuted": false
+}
