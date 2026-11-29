@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "tool": "RecoveredClassVerifier",
+  "policy": "resolved-class-structure-v1",
+  "scope": "exact relative .class entries present in recompiled directory; no multi-release overlay",
+  "target_classes_loaded_or_executed": false,
+  "selected_scope_matches": false,
+  "whole_original_jar_proven": false,
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "original_class_entries": 17432,
+  "selected": 3,
+  "matched": 1,
+  "mismatched": 2,
+  "original_missing": 0,
+  "unresolved": 0,
+  "original_only_count": 17429,
+  "errors": [],
+  "results": [
+    {
+      "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO$1.class",
+      "reason": "",
+      "status": "MATCH",
+      "differences": [],
+      "recompiled_sha256": "b1737379e4b73c5ee64615cb8462b0cc77892f0b02bdd8535074931402d1652b",
+      "original_sha256": "75cd5a63251c95bc063f8ca54b11e5da4cef78bccf5e440a2fcabb5e4294c946"
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "recompiled": "[[0,6,[],[]],[252,18,[[7,[7,[1,\"com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\"]]]],[]],[255,37,[[0],[1],[1],[7,[7,[1,\"java/util/function/BiFunction\"]]],[0],[0],[7,[7,[1,\"java/util/List\"]]],[7,[7,[1,\"[Ljava/lang/String;\"]]],[1... [truncated]",
+          "original": "[[0,6,[],[]],[252,18,[[7,[7,[1,\"com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\"]]]],[]],[255,37,[[0],[1],[1],[7,[7,[1,\"java/util/function/BiFunction\"]]],[0],[0],[7,[7,[1,\"java/util/ArrayList\"]]],[7,[7,[1,\"[Ljava/lang/String;\"]... [truncated]",
+          "fact": "method/[\"CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\",\"(Ljava/lang/String;IILjava/util/function/BiFunction;)Ljava/util/List;\"]/Code/StackMapTable"
+        }
+      ],
+      "recompiled_sha256": "8ac350c7a276bee276ed1786012da490d7729216e39f0fe25b8f21ff3e084bae",
+      "original_sha256": "5e26cd1673a3c77bc70fa331b6c938f7eeb69a9ca350467e9b90c4b3969e33ab"
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "recompiled": "[[253,8,[[7,[7,[1,\"java/util/Set\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,25,[[0],[7,[7,[1,\"java/util/Set\"]]]],[]]]",
+          "original": "[[253,8,[[7,[7,[1,\"java/util/LinkedHashSet\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,25,[[0],[7,[7,[1,\"java/util/LinkedHashSet\"]]]],[]]]",
+          "fact": "method/[\"IROOOHHROICCHORCICOCRCORHIRROH\",\"()Ljava/util/Set;\"]/Code/StackMapTable"
+        }
+      ],
+      "recompiled_sha256": "dad7497d551bca338740248f941715d6fdbbd85b752d8fd8483073053d436074",
+      "original_sha256": "193054a7bb18796c92baf6ddff5c374282162789144741af46151057525600c3"
+    }
+  ],
+  "ignored": [
+    "SourceFile",
+    "SourceDebugExtension",
+    "LineNumberTable",
+    "LocalVariableTable",
+    "LocalVariableTypeTable",
+    "unused constant-pool entries",
+    "constant-pool numbering",
+    "member declaration order",
+    "ldc versus ldc_w encoding",
+    "switch padding"
+  ],
+  "limits": [
+    "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+    "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+    "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+    "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+  ]
+}

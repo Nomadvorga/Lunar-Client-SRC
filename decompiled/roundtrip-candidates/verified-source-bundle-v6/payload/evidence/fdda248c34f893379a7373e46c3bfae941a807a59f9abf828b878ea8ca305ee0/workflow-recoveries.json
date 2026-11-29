@@ -1,0 +1,18 @@
+{
+  "recoveries": [
+    {
+      "stage": "local-archive-scan initial invocation",
+      "exitCode": 1,
+      "cause": "rg command unavailable in this Windows shell",
+      "measurementsCompleted": 0,
+      "recovery": "Use read-only .NET file enumeration; no archive or compiler measurement is replayed."
+    },
+    {
+      "stage": "finalize-evidence initial invocation",
+      "exitCode": 1,
+      "cause": "PowerShell Select-Object does not expand ordered dictionary entry keys",
+      "completedBeforeFailure": "All four ZIP class archives validated; complete selected statuses and archive inventory saved; baseline count preflight passed",
+      "recovery": "Read back saved statuses and inventory, use ForEach-Object for entry access, resume reporting from those files with archive hash checks. No compiler, strict verifier, bytecode export, transform, or archive creation is replayed."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "config-v5-identity-dedup-v1",
+  "baselineInputs": [
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/evidence/2026-11-29-fourth-cycle/adapted-class-index.json",
+      "sha256": "b04b19bb60d22e1b45325504ce42b5d812cd0a8e35f46016b59babc42ef67300",
+      "bytes": 29528
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/evidence/2026-11-29-fourth-cycle/cumulative-ledger.json",
+      "sha256": "61d4e1bae84da2e3a9a6bdc3a77b170e5753ad4f95047b3dcb4050ac091ab38b",
+      "bytes": 220738
+    }
+  ],
+  "baselineOrdinaryCount": 155,
+  "baselineNonoverlappingAdaptedCount": 23,
+  "newOrdinary": [],
+  "newAdapted": [
+    {
+      "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+      "original_sha256": "5e26cd1673a3c77bc70fa331b6c938f7eeb69a9ca350467e9b90c4b3969e33ab",
+      "recompiled_sha256": "71e8782231359e33c982065ef8bed73ab3c18645ebcd1272d59dde16d4175dd0",
+      "differences": [],
+      "status": "MATCH",
+      "reason": "",
+      "uncappedDifferenceCount": 0
+    }
+  ],
+  "alreadyAcceptedMatchesNotCounted": [
+    {
+      "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO$1.class",
+      "original_sha256": "75cd5a63251c95bc063f8ca54b11e5da4cef78bccf5e440a2fcabb5e4294c946",
+      "recompiled_sha256": "b1737379e4b73c5ee64615cb8462b0cc77892f0b02bdd8535074931402d1652b",
+      "differences": [],
+      "status": "MATCH",
+      "reason": "",
+      "uncappedDifferenceCount": 0
+    }
+  ],
+  "finalSubsetFailures": [],
+  "finalFullScopeFailures": [
+    {
+      "original_sha256": "193054a7bb18796c92baf6ddff5c374282162789144741af46151057525600c3",
+      "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "fact": "method/[\"IROOOHHROICCHORCICOCRCORHIRROH\",\"()Ljava/util/Set;\"]/Code/StackMapTable",
+          "recompiled": "[[253,8,[[7,[7,[1,\"java/util/Set\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,25,[[0],[7,[7,[1,\"java/util/Set\"]]]],[]]]",
+          "original": "[[253,8,[[7,[7,[1,\"java/util/LinkedHashSet\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,25,[[0],[7,[7,[1,\"java/util/LinkedHashSet\"]]]],[]]]"
+        }
+      ],
+      "recompiled_sha256": "dad7497d551bca338740248f941715d6fdbbd85b752d8fd8483073053d436074",
+      "uncappedDifferenceCount": 1
+    }
+  ],
+  "fullSelectedScope": [
+    "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO$1.class",
+    "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+    "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class"
+  ],
+  "finalReport": "decompiled/roundtrip-candidates/config-v5/evidence/final-subset-strict-final-all-two.json",
+  "finalReportSha256": "32d8aafb9a5eed72960709320f0a2ddd2001cfc7579a7b9cd130e6a50b95df58"
+}

@@ -1,0 +1,187 @@
+{
+  "jdkSourceArchive": "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/lib/src.zip",
+  "archiveSha256": "25ec3c49d851fda19da74aacef8cf33a67918026b9ac49d55e3b03af1baf4d4f",
+  "entry": "jdk.compiler/com/sun/tools/javac/comp/LambdaToMethod.java",
+  "entrySha256": "84076f519306829d79f5b22ce80cf935a461d3801ed13c81e60b29a315ac7ce6",
+  "selectedLines": [
+    {
+      "line": 118,
+      "text": "    private final boolean forceSerializable;"
+    },
+    {
+      "line": 119,
+      "text": ""
+    },
+    {
+      "line": 120,
+      "text": "    /** true if line or local variable debug info has been requested */"
+    },
+    {
+      "line": 121,
+      "text": "    private final boolean debugLinesOrVars;"
+    },
+    {
+      "line": 122,
+      "text": ""
+    },
+    {
+      "line": 123,
+      "text": "    /** dump statistics about lambda method deduplication */"
+    },
+    {
+      "line": 124,
+      "text": "    private final boolean verboseDeduplication;"
+    },
+    {
+      "line": 125,
+      "text": ""
+    },
+    {
+      "line": 126,
+      "text": "    /** deduplicate lambda implementation methods */"
+    },
+    {
+      "line": 127,
+      "text": "    private final boolean deduplicateLambdas;"
+    },
+    {
+      "line": 128,
+      "text": ""
+    },
+    {
+      "line": 164,
+      "text": "        Options options = Options.instance(context);"
+    },
+    {
+      "line": 165,
+      "text": "        dumpLambdaToMethodStats = options.isSet(\"debug.dumpLambdaToMethodStats\");"
+    },
+    {
+      "line": 166,
+      "text": "        attr = Attr.instance(context);"
+    },
+    {
+      "line": 167,
+      "text": "        forceSerializable = options.isSet(\"forceSerializable\");"
+    },
+    {
+      "line": 168,
+      "text": "        boolean lineDebugInfo ="
+    },
+    {
+      "line": 169,
+      "text": "            options.isUnset(Option.G_CUSTOM) ||"
+    },
+    {
+      "line": 170,
+      "text": "            options.isSet(Option.G_CUSTOM, \"lines\");"
+    },
+    {
+      "line": 171,
+      "text": "        boolean varDebugInfo ="
+    },
+    {
+      "line": 172,
+      "text": "            options.isUnset(Option.G_CUSTOM)"
+    },
+    {
+      "line": 173,
+      "text": "            ? options.isSet(Option.G)"
+    },
+    {
+      "line": 174,
+      "text": "            : options.isSet(Option.G_CUSTOM, \"vars\");"
+    },
+    {
+      "line": 175,
+      "text": "        debugLinesOrVars = lineDebugInfo || varDebugInfo;"
+    },
+    {
+      "line": 176,
+      "text": "        verboseDeduplication = options.isSet(\"debug.dumpLambdaToMethodDeduplication\");"
+    },
+    {
+      "line": 177,
+      "text": "        deduplicateLambdas = options.getBoolean(\"deduplicateLambdas\", true);"
+    },
+    {
+      "line": 178,
+      "text": "        nestmateLambdas = Target.instance(context).runtimeUseNestAccess();"
+    },
+    {
+      "line": 389,
+      "text": "        //to refer to the static method parameters (rather than i.e. accessing"
+    },
+    {
+      "line": 390,
+      "text": "        //captured members directly)."
+    },
+    {
+      "line": 391,
+      "text": "        lambdaDecl.body = translate(makeLambdaBody(tree, lambdaDecl));"
+    },
+    {
+      "line": 392,
+      "text": ""
+    },
+    {
+      "line": 393,
+      "text": "        boolean dedupe = false;"
+    },
+    {
+      "line": 394,
+      "text": "        if (deduplicateLambdas && !debugLinesOrVars && !localContext.isSerializable()) {"
+    },
+    {
+      "line": 395,
+      "text": "            DedupedLambda dedupedLambda = new DedupedLambda(lambdaDecl.sym, lambdaDecl.body);"
+    },
+    {
+      "line": 396,
+      "text": "            DedupedLambda existing = kInfo.dedupedLambdas.putIfAbsent(dedupedLambda, dedupedLambda);"
+    },
+    {
+      "line": 397,
+      "text": "            if (existing != null) {"
+    },
+    {
+      "line": 398,
+      "text": "                sym = existing.symbol;"
+    },
+    {
+      "line": 399,
+      "text": "                dedupe = true;"
+    },
+    {
+      "line": 400,
+      "text": "                if (verboseDeduplication) log.note(tree, Notes.VerboseL2mDeduplicate(sym));"
+    },
+    {
+      "line": 401,
+      "text": "            }"
+    },
+    {
+      "line": 402,
+      "text": "        }"
+    },
+    {
+      "line": 403,
+      "text": "        if (!dedupe) {"
+    },
+    {
+      "line": 404,
+      "text": "            //Add the method to the list of methods to be added to this class."
+    },
+    {
+      "line": 405,
+      "text": "            kInfo.addMethod(lambdaDecl);"
+    },
+    {
+      "line": 406,
+      "text": "        }"
+    }
+  ],
+  "option": "-XDdeduplicateLambdas=false",
+  "usedInTrials": ["trial-02", "trial-03", "final-subset"],
+  "reason": "Preserve separate lambda implementation methods for distinct call sites without changing source behavior, metadata stripping or generated instruction rewriting."
+}

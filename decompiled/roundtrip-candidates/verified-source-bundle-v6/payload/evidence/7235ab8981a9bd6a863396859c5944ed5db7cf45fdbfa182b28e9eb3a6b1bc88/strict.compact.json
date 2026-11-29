@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "tool": "RecoveredClassVerifier",
+  "policy": "resolved-class-structure-v1",
+  "scope": "exact relative .class entries present in recompiled directory; no multi-release overlay",
+  "target_classes_loaded_or_executed": false,
+  "selected_scope_matches": false,
+  "whole_original_jar_proven": false,
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "original_class_entries": 17432,
+  "selected": 9,
+  "matched": 5,
+  "mismatched": 4,
+  "original_missing": 0,
+  "unresolved": 0,
+  "original_only_count": 17423,
+  "errors": [],
+  "results": [
+    {
+      "original_sha256": "7edaa6f3c0fbabdefcd09b65d9e317d5675cd68bc8d96973af92047f41509ea7",
+      "recompiled_sha256": "fffb6e9fd83417b55728e7c97dc04a1354b9b0da8c97cc1b481953adbd320f73",
+      "differences": [],
+      "status": "MATCH",
+      "reason": "",
+      "entry": "com/lunarclient/apollo/command/type/LunarClientCommand.class"
+    },
+    {
+      "original_sha256": "f655238bb56e5433e48fc8856779e024a269a418ab7e8a26c65d7c46c05c89ae",
+      "recompiled_sha256": "e4499fd87f5322d7b9c6239486a867ffdad10295533260b16686db40b37ba25b",
+      "differences": [
+        {
+          "fact": "method/[\"lambda$onReceivePacket$0\",\"(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage;)V\"]/Code/StackMapTable",
+          "original": "[[255,26,[[0],[0],[0],[0],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,36,[],[]]]",
+          "recompiled": "[[254,26,[[7,[7,[1,\"com/lunarclient/apollo/event/packetenrichment/melee/ApolloPlayerAttackEvent\"]]],[7,[7,[1,\"com/lunarclient/apollo/event/EventBus$EventResult\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,36,[],[]]]"
+        },
+        {
+          "fact": "method/[\"lambda$onReceivePacket$1\",\"(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage;)V\"]/Code/StackMapTable",
+          "original": "[[255,21,[[0],[0],[0],[0],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,31,[],[]]]",
+          "recompiled": "[[254,21,[[7,[7,[1,\"com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatOpenEvent\"]]],[7,[7,[1,\"com/lunarclient/apollo/event/EventBus$EventResult\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,31,[],[]]]"
+        },
+        {
+          "fact": "method/[\"lambda$onReceivePacket$2\",\"(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage;)V\"]/Code/StackMapTable",
+          "original": "[[255,21,[[0],[0],[0],[0],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,31,[],[]]]",
+          "recompiled": "[[254,21,[[7,[7,[1,\"com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatCloseEvent\"]]],[7,[7,[1,\"com/lunarclient/apollo/event/EventBus$EventResult\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,31,[],[]]]"
+        },
+        {
+          "fact": "method/[\"lambda$onReceivePacket$3\",\"(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage;)V\"]/Code/StackMapTable",
+          "original": "[[255,23,[[0],[0],[0],[0],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,33,[],[]]]",
+          "recompiled": "[[254,23,[[7,[7,[1,\"com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemEvent\"]]],[7,[7,[1,\"com/lunarclient/apollo/event/EventBus$EventResult\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,33,[],[]]]"
+        },
+        {
+          "fact": "method/[\"lambda$onReceivePacket$4\",\"(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage;)V\"]/Code/StackMapTable",
+          "original": "[[255,24,[[0],[0],[0],[0],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,34,[],[]]]",
+          "recompiled": "[[254,24,[[7,[7,[1,\"com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemBucketEvent\"]]],[7,[7,[1,\"com/lunarclient/apollo/event/EventBus$EventResult\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,34,[],[]]]"
+        },
+        {
+          "fact": "method/[\"onReceivePacket\",\"(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)V\"]/Code/StackMapTable",
+          "original": "[[255,15,[[0],[7,[7,[1,\"com/lunarclient/apollo/event/ApolloReceivePacketEvent\"]]],[7,[7,[1,\"com/lunarclient/apollo/option/Options\"]]]],[]],[0,27,[],[]],[0,39,[],[]],[0,51,[],[]],[248,63,[],[]]]",
+          "recompiled": "[[252,15,[[7,[7,[1,\"com/lunarclient/apollo/option/Options\"]]]],[]],[0,27,[],[]],[0,39,[],[]],[0,51,[],[]],[0,63,[],[]]]"
+        }
+      ],
+      "status": "MISMATCH",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "entry": "com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.class"
+    },
+    {
+      "original_sha256": "fe1d59434e2728b52a9b3bb6f4d65a2817f660466894eccb9a10f55e6e687e92",
+      "recompiled_sha256": "1206fea255108c9176c7df781c2797ae54e315f878e51155f468dd43ccc26f1a",
+      "differences": [],
+      "status": "MATCH",
+      "reason": "",
+      "entry": "com/lunarclient/apollo/module/packetenrichment/raytrace/MissResult.class"
+    },
+    {
+      "original_sha256": "c06196cb477e5c3da34c752b972fdb278d5b75c8887c37ac906aa57ee263fed3",
+      "recompiled_sha256": "7271e82f019f943d56bc0471d35aebfb787a87bf9b5d0bcc30f5012f5d9bdb3e",
+      "differences": [],
+      "status": "MATCH",
+      "reason": "",
+      "entry": "com/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult.class"
+    },
+    {
+      "original_sha256": "af91f12f33365d438c5d9903772f75c5c379a338ed910c581b4856da85908006",
+      "recompiled_sha256": "e7b39f2a699f69717efbf3110c35db6debc8cd86ac2f356b53078d47f065f7cb",
+      "differences": [
+        {
+          "fact": "method/[\"lambda$receivePacket$0\",\"([BLcom/lunarclient/apollo/player/ApolloPlayer;)V\"]/Code/StackMapTable",
+          "original": "[[255,6,[],[[7,[7,[1,\"java/lang/Throwable\"]]]]],[0,12,[],[]]]",
+          "recompiled": "[[1,6,[],[[7,[7,[1,\"java/lang/Throwable\"]]]]],[0,12,[],[]]]"
+        },
+        {
+          "fact": "method/[\"receivePacket\",\"(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V\"]/Code/StackMapTable",
+          "original": "[[255,12,[[0],[0],[0],[0],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,22,[],[]]]",
+          "recompiled": "[[253,12,[[7,[7,[1,\"com/lunarclient/apollo/event/EventBus$EventResult\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,22,[],[]]]"
+        },
+        {
+          "fact": "method/[\"sendPacket\",\"(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V\"]/Code/StackMapTable",
+          "original": "[[255,18,[[0],[0],[0],[7,[7,[1,\"com/lunarclient/apollo/event/EventBus$EventResult\"]]]],[]],[255,22,[[0],[0],[0],[0],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[255,32,[],[]]]",
+          "recompiled": "[[252,18,[[7,[7,[1,\"com/lunarclient/apollo/event/EventBus$EventResult\"]]]],[]],[252,22,[[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,32,[],[]]]"
+        }
+      ],
+      "status": "MISMATCH",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "entry": "com/lunarclient/apollo/network/ApolloNetworkManager.class"
+    },
+    {
+      "original_sha256": "043dcfc2c6b058ba56934cd4b2a93751971c39ab78a3126579a7f70e3a9766ef",
+      "recompiled_sha256": "d3dd85cf894de31b6931fd9a22367c6fb66892f18524ebc0cbf6f6423f9ed5f1",
+      "differences": [],
+      "status": "MATCH",
+      "reason": "",
+      "entry": "com/lunarclient/apollo/stats/metadata/PlatformMetadata.class"
+    },
+    {
+      "original_sha256": "39db3a018ccfb43559cace32d8411b898b7c04f0cdb292bd8b1512a2dcffc456",
+      "recompiled_sha256": "94bfefc217d57574ae15d0fa905e77c913ec15f16e0dada6b796d447d026a9f3",
+      "differences": [
+        {
+          "fact": "method/[\"<init>\",\"(Ljava/lang/String;)V\"]/Code/StackMapTable",
+          "original": "[[255,18,[[7,[7,[1,\"com/lunarclient/apollo/version/ApolloVersion\"]]],[0],[7,[7,[1,\"[Ljava/lang/String;\"]]]],[]],[255,37,[],[[7,[7,[1,\"java/lang/NumberFormatException\"]]]]],[0,43,[],[]]]",
+          "recompiled": "[[255,18,[[7,[7,[1,\"com/lunarclient/apollo/version/ApolloVersion\"]]],[7,[7,[1,\"java/lang/String\"]]],[7,[7,[1,\"[Ljava/lang/String;\"]]]],[]],[1,37,[],[[7,[7,[1,\"java/lang/NumberFormatException\"]]]]],[0,43,[],[]]]"
+        },
+        {
+          "fact": "method/[\"isUpdateAvailable\",\"(Lcom/lunarclient/apollo/version/ApolloVersion;)Z\"]/Code/StackMapTable",
+          "original": "[[0,7,[],[]],[0,14,[],[]],[0,21,[],[]],[0,28,[],[]],[249,35,[],[]],[1,36,[],[[1]]]]",
+          "recompiled": "[[0,7,[],[]],[0,14,[],[]],[0,21,[],[]],[0,28,[],[]],[0,35,[],[]],[1,36,[],[[1]]]]"
+        }
+      ],
+      "status": "MISMATCH",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "entry": "com/lunarclient/apollo/version/ApolloVersion.class"
+    },
+    {
+      "original_sha256": "7af5b7468be5158ec1035cdfd7e67793c0a6ca9567e9835c1200d248f3f087f8",
+      "recompiled_sha256": "fa4431f8864c53f71bac256642d24a45ed894f18a0f06790ea26589f1823101b",
+      "differences": [],
+      "status": "MATCH",
+      "reason": "",
+      "entry": "com/lunarclient/apollo/version/ApolloVersionManager$1.class"
+    },
+    {
+      "original_sha256": "ece7d274871188b37bae11547aa6dfa42032c813e4f8d3ac5dbf12143a3de35a",
+      "recompiled_sha256": "7e76c9ca506ff50b558513b5d98a041c1c31e23e66be4cb282a9ccfc84960d36",
+      "differences": [
+        {
+          "fact": "class/InnerClasses",
+          "original": "[[\"com/lunarclient/apollo/version/ApolloVersionManager$1\",\"\",\"\",4104],[\"com/lunarclient/apollo/ApolloPlatform$Platform\",\"com/lunarclient/apollo/ApolloPlatform\",\"Platform\",16409],[\"com/lunarclient/apollo/api/response/VersionResponse$Assets\",\"com/lunarclient/apollo/api/response/VersionResponse\",\"Asset... [truncated]",
+          "recompiled": "[[\"com/lunarclient/apollo/version/ApolloVersionManager$1\",\"\",\"\",4104],[\"com/lunarclient/apollo/ApolloPlatform$Platform\",\"com/lunarclient/apollo/ApolloPlatform\",\"Platform\",16409],[\"com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder\",\"com/lunarclient/apollo/option/SimpleOption\",\"SimpleOpti... [truncated]"
+        },
+        {
+          "fact": "method/[\"forceUpdate\",\"(Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V\"]/Code/StackMapTable",
+          "original": "[[0,10,[],[]],[0,19,[],[]],[255,31,[[7,[7,[1,\"com/lunarclient/apollo/version/ApolloVersionManager\"]]],[0],[7,[7,[1,\"java/util/function/Consumer\"]]],[7,[7,[1,\"java/lang/String\"]]]],[]],[255,45,[],[[7,[7,[1,\"java/net/URISyntaxException\"]]]]],[255,49,[[7,[7,[1,\"com/lunarclient/apollo/version/ApolloVers... [truncated]",
+          "recompiled": "[[0,10,[],[]],[0,19,[],[]],[253,31,[[0],[7,[7,[1,\"java/lang/String\"]]]],[]],[255,45,[[7,[7,[1,\"com/lunarclient/apollo/version/ApolloVersionManager\"]]],[7,[7,[1,\"com/lunarclient/apollo/ApolloPlatform$Platform\"]]],[7,[7,[1,\"java/util/function/Consumer\"]]],[0],[7,[7,[1,\"java/lang/String\"]]],[7,[7,[1,\"j... [truncated]"
+        },
+        {
+          "fact": "method/[\"forceUpdate\",\"(Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V\"]/Code/instruction/00022",
+          "original": "[78,[]]",
+          "recompiled": "[58,[4]]"
+        },
+        {
+          "fact": "method/[\"forceUpdate\",\"(Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V\"]/Code/instruction/00023",
+          "original": "[45,[]]",
+          "recompiled": "[25,[4]]"
+        },
+        {
+          "fact": "method/[\"forceUpdate\",\"(Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V\"]/Code/instruction/00037",
+          "original": "[58,[4]]",
+          "recompiled": "[58,[5]]"
+        },
+        {
+          "fact": "method/[\"forceUpdate\",\"(Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V\"]/Code/instruction/00040",
+          "original": "[25,[4]]",
+          "recompiled": "[25,[5]]"
+        },
+        {
+          "fact": "method/[\"forceUpdate\",\"(Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V\"]/Code/instruction/00043",
+          "original": "[58,[5]]",
+          "recompiled": "[78,[]]"
+        },
+        {
+          "fact": "method/[\"forceUpdate\",\"(Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V\"]/Code/instruction/00049",
+          "original": "[45,[]]",
+          "recompiled": "[25,[4]]"
+        },
+        {
+          "fact": "method/[\"forceUpdate\",\"(Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V\"]/Code/instruction/00063",
+          "original": "[25,[5]]",
+          "recompiled": "[45,[]]"
+        },
+        {
+          "fact": "method/[\"forceUpdate\",\"(Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V\"]/Code/instruction/00076",
+          "original": "[45,[]]",
+          "recompiled": "[25,[4]]"
+        },
+        {
+          "fact": "method/[\"forceUpdate\",\"(Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V\"]/Code/instruction/00087",
+          "original": "[25,[5]]",
+          "recompiled": "[45,[]]"
+        },
+        {
+          "fact": "method/[\"getPlatformUrl\",\"(Lcom/lunarclient/apollo/ApolloPlatform$Platform;)Ljava/lang/String;\"]/Code/StackMapTable",
+          "original": "[[255,9,[[0],[0],[7,[7,[1,\"com/lunarclient/apollo/api/response/VersionResponse$Assets\"]]]],[]],[0,12,[],[]],[0,15,[],[]],[0,18,[],[]],[248,21,[],[]]]",
+          "recompiled": "[[252,9,[[7,[7,[1,\"com/lunarclient/apollo/api/response/VersionResponse$Assets\"]]]],[]],[0,12,[],[]],[0,15,[],[]],[0,18,[],[]],[0,21,[],[]]]"
+        },
+        {
+          "fact": "method/[\"lambda$checkForUpdates$0\",\"(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V\"]/Code/StackMapTable",
+          "original": "[[252,19,[[7,[7,[1,\"java/lang/String\"]]]],[]],[255,42,[],[]]]",
+          "recompiled": "[[254,19,[[7,[7,[1,\"com/lunarclient/apollo/version/ApolloVersion\"]]],[7,[7,[1,\"java/lang/String\"]]],[7,[7,[1,\"com/lunarclient/apollo/version/ApolloVersion\"]]]],[]],[252,42,[[7,[7,[1,\"java/util/logging/Logger\"]]]],[]]]"
+        },
+        {
+          "fact": "method/[\"lambda$checkForUpdates$0\",\"(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V\"]/Code/instruction/00002",
+          "original": "[78,[]]",
+          "recompiled": "[58,[4]]"
+        },
+        {
+          "fact": "method/[\"lambda$checkForUpdates$0\",\"(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V\"]/Code/instruction/00008",
+          "original": "[58,[4]]",
+          "recompiled": "[58,[5]]"
+        },
+        {
+          "fact": "method/[\"lambda$checkForUpdates$0\",\"(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V\"]/Code/instruction/00009",
+          "original": "[187,[[7,[1,\"com/lunarclient/apollo/version/ApolloVersion\"]]]]",
+          "recompiled": "[25,[5]]"
+        },
+        {
+          "fact": "method/[\"lambda$checkForUpdates$0\",\"(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V\"]/Code/instruction/00010",
+          "original": "[89,[]]",
+          "recompiled": "[187,[[7,[1,\"com/lunarclient/apollo/version/ApolloVersion\"]]]]"
+        },
+        {
+          "fact": "method/[\"lambda$checkForUpdates$0\",\"(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V\"]/Code/instruction/00011",
+          "original": "[45,[]]",
+          "recompiled": "[89,[]]"
+        },
+        {
+          "fact": "method/[\"lambda$checkForUpdates$0\",\"(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V\"]/Code/instruction/00012",
+          "original": "[183,[[10,[7,[1,\"com/lunarclient/apollo/version/ApolloVersion\"]],[12,[1,\"<init>\"],[1,\"(Ljava/lang/String;)V\"]]]]]",
+          "recompiled": "[25,[4]]"
+        },
+        {
+          "fact": "method/[\"lambda$checkForUpdates$0\",\"(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V\"]/Code/instruction/00013",
+          "original": "[58,[5]]",
+          "recompiled": "[183,[[10,[7,[1,\"com/lunarclient/apollo/version/ApolloVersion\"]],[12,[1,\"<init>\"],[1,\"(Ljava/lang/String;)V\"]]]]]"
+        },
+        {
+          "fact": "method/[\"lambda$checkForUpdates$0\",\"(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V\"]/Code/instruction/00014",
+          "original": "[25,[4]]",
+          "recompiled": "[89,[]]"
+        },
+        {
+          "fact": "method/[\"lambda$checkForUpdates$0\",\"(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V\"]/Code/instruction/00015",
+          "original": "[25,[5]]",
+          "recompiled": "[78,[]]"
+        },
+        {
+          "fact": "method/[\"lambda$checkForUpdates$0\",\"(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V\"]/Code/instruction/00031",
+          "original": "[45,[]]",
+          "recompiled": "[25,[4]]"
+        }
+      ],
+      "status": "MISMATCH",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "entry": "com/lunarclient/apollo/version/ApolloVersionManager.class"
+    }
+  ],
+  "ignored": [
+    "SourceFile",
+    "SourceDebugExtension",
+    "LineNumberTable",
+    "LocalVariableTable",
+    "LocalVariableTypeTable",
+    "unused constant-pool entries",
+    "constant-pool numbering",
+    "member declaration order",
+    "ldc versus ldc_w encoding",
+    "switch padding"
+  ],
+  "limits": [
+    "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+    "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+    "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+    "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+  ]
+}

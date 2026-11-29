@@ -1,0 +1,20 @@
+{
+  "operation": "finalize.ps1",
+  "firstInvocation": "shell background timeout 120000 ms; exit 143 SIGTERM; no output",
+  "completedBeforeTimeout": [
+    "record-inventory-validation.json",
+    "namespace-view-summary.json",
+    "namespace-view-audit.jsonl",
+    "namespace-view-artifacts.json",
+    "namespace-restore-summary.json",
+    "namespace-restore-audit.jsonl",
+    "namespace-restore-artifacts.json"
+  ],
+  "resume": "Skip these existing completed artifacts and continue dependency/protection/report assembly only, with a larger shell timeout.",
+  "secondInvocation": "Reporting-only resume stalled before writing dependency-preflight.json. Stopped only own pwsh PID 6580 after validating its exact process name and start time 2026-11-29 19:31:27; exit 4294967295.",
+  "secondRecovery": "Use the already-recorded actual compiler dependency hashes and missing-Hint diagnostic rather than an optional new ZIP availability scan. No unsupported global or Attachment availability claim is made. Continue the remaining protection hash pass and report assembly.",
+  "compilerReplayed": false,
+  "strictOracleReplayed": false,
+  "frameTransformReplayed": false,
+  "sealWrittenAtTimeout": false
+}
