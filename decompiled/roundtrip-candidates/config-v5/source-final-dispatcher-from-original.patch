@@ -1,0 +1,42 @@
+--- original-raw/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java
++++ final-source/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java
+@@ -101,8 +101,7 @@
+     }
+ 
+     public static boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Object object, JsonObject jsonObject) {
+-        int n;
+-        int n2 = n = jsonObject.has("version") ? jsonObject.get("version").getAsInt() : 0;
++        int n = jsonObject.has("version") ? jsonObject.get("version").getAsInt() : 0;
+         if (n == IOHHRRIHOHRIRIHCRRRIOOIIORIRIH) {
+             return false;
+         }
+@@ -151,8 +150,9 @@
+     private static String CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(String string, int n, Predicate<String> predicate, BiFunction<com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC, String, String[]> biFunction) {
+         List<String> list = ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(string, IOHHRRIHOHRIRIHCRRRIOOIIORIRIH, n, biFunction);
+         for (String string2 : list) {
+-            if (!predicate.test(string2)) continue;
+-            return string2;
++            if (predicate.test(string2)) {
++                return string2;
++            }
+         }
+         return string;
+     }
+@@ -162,14 +162,15 @@
+         if (n <= n2) {
+             return Collections.singletonList(string);
+         }
+-        if ((cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC = ICOIIRIRRICCHHCCHRIHCHIROCOOHO.ROORORRCOCCHHROCCIRCIROICOOOII(--n)) == null) {
++        cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC = ICOIIRIRRICCHHCCHRIHCHIROCOOHO.ROORORRCOCCHHROCCIRCIROICOOOII(--n);
++        if (cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC == null) {
+             return ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(string, n, n2, biFunction);
+         }
+         String[] stringArray = biFunction.apply(cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC, string);
+         ArrayList<String> arrayList = new ArrayList<String>();
+         if (stringArray != null) {
+             for (String string2 : stringArray) {
+-                arrayList.addAll(ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(string2, n, n2, biFunction));
++                ((List<String>) arrayList).addAll(ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(string2, n, n2, biFunction));
+             }
+         }
+         return arrayList;
