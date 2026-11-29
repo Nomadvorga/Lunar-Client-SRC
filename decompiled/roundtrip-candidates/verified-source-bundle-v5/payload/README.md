@@ -1,0 +1,3 @@
+# Stable fourth-cycle verified source bundle
+
+155 ordinary + 23 adapted class identities. All actual selected compilation-unit bytes and complete strict reports are present. Source units can also declare unproven owners or siblings: selection.json is the only class coverage claim. All class stages remain external hash-pinned historical evidence, not copied binaries. No compiler, oracle, target loading/execution or historical command replay occurred. Original JAR, lookup-view JARs and installed JDKs remain external. Commands contain historical absolute paths, partial batch inputs and external dependencies; they are evidence, not a portable tested standalone build. Concurrent v5 additions excluded.

@@ -1,0 +1,45 @@
+--- diagnostic-v1.java
++++ diagnostic-v2.java
+@@ -79,7 +79,7 @@
+         try(var walk=Files.walk(root)) {files=walk.filter(p->p.toString().endsWith(".class")).sorted().toList();}
+         List<Object> classes=new ArrayList<>(),correspondence=new ArrayList<>();
+         List<String> tsv=new ArrayList<>(List.of("synthetic-method-names-v1"));
+-        Map<String,String> rules=new TreeMap<>();
++        Map<String,String> rules=new TreeMap<>();Set<String> blocked=new TreeSet<>();
+         try(ZipFile zip=new ZipFile(args[1])) {
+             for(Path p:files) {
+                 String entry=root.relativize(p).toString().replace('\\','/');byte[] candidate=Files.readAllBytes(p),original;
+@@ -101,8 +101,11 @@
+                         "decision",allowed?"NAME_ONLY_RULE":"BLOCKED_DESCRIPTOR_OR_ACCESS"));
+                     if(allowed&&!fm.name.equals(tm.name)) {
+                         String rule="method\t"+b.name+"\t"+fm.name+"\t"+tm.name+"\t"+fm.desc+"\t"+String.format("%04x",fm.access);
+-                        String prior=rules.putIfAbsent(b.name+"."+key(fm),rule);
+-                        if(prior!=null&&!prior.equals(rule))throw new IllegalStateException("ambiguous correspondence");
++                        String ruleKey=b.name+"."+key(fm);
++                        if(!blocked.contains(ruleKey)) {
++                            String prior=rules.putIfAbsent(ruleKey,rule);
++                            if(prior!=null&&!prior.equals(rule)) {rules.remove(ruleKey);blocked.add(ruleKey);}
++                        }
+                     }
+                 }
+             }
+@@ -110,7 +113,7 @@
+         if(mapping) {tsv.addAll(rules.values());Files.writeString(Path.of(args[4]),String.join("\n",tsv)+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);}
+         Files.writeString(Path.of(args[3]),json(m("schema","config-v4-read-only-evidence-v1","targetClassesLoadedOrExecuted",false,
+             "strictPolicyChanged",false,"allEmittedClassCount",files.size(),"mappingRuleCount",rules.size(),
+-            "correspondence",correspondence,"classes",classes))+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);
++            "ambiguousCandidateHelpersBlocked",blocked,"correspondence",correspondence,"classes",classes))+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);
+         System.out.println("Read-only all-emitted evidence: classes="+files.size()+" nameRules="+rules.size());
+     }
+ }
+--- diagnostic-v2.java
++++ ConfigV4Evidence.java
+@@ -113,7 +113,7 @@
+         if(mapping) {tsv.addAll(rules.values());Files.writeString(Path.of(args[4]),String.join("\n",tsv)+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);}
+         Files.writeString(Path.of(args[3]),json(m("schema","config-v4-read-only-evidence-v1","targetClassesLoadedOrExecuted",false,
+             "strictPolicyChanged",false,"allEmittedClassCount",files.size(),"mappingRuleCount",rules.size(),
+-            "ambiguousCandidateHelpersBlocked",blocked,"correspondence",correspondence,"classes",classes))+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);
++            "ambiguousCandidateHelpersBlocked",List.copyOf(blocked),"correspondence",correspondence,"classes",classes))+"\n",StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);
+         System.out.println("Read-only all-emitted evidence: classes="+files.size()+" nameRules="+rules.size());
+     }
+ }
