@@ -1,0 +1,166 @@
+{
+  "schema": "roundtrip-agent-evidence-v1",
+  "id": "fps",
+  "status": "COMPILE_BLOCKED",
+  "recordRole": "Historical unfiltered JDK25 provenance; original bytecode and source identities remain applicable.",
+  "latestAttempt": "decompiled/roundtrip-candidates/fps/evidence/filtered-jdk17-attempt-01.json",
+  "hiddenClasspathDerivation": "decompiled/roundtrip-candidates/fps/evidence/hidden-classpath-derivation.json",
+  "durableCompileResult": "decompiled/roundtrip-candidates/fps/evidence/compile-result.json",
+  "durableStrictComparison": "decompiled/roundtrip-candidates/fps/evidence/strict-comparison.json",
+  "original": {
+    "jar": "lunar-original.jar",
+    "jarSha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+    "jarEntries": 18610,
+    "classEntries": 17432,
+    "uniqueClassEntries": 17432,
+    "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+    "classSha256": "592ae2bb2c161e73eb61b13353e02e08ee980d104a3ab1ae13b774adcc3cdb61",
+    "classSize": 4783,
+    "majorVersion": 61,
+    "minorVersion": 0,
+    "release": 17,
+    "fields": 1,
+    "methods": 4,
+    "ownedPhysicalClasses": 1,
+    "ownedHelperClasses": 0
+  },
+  "selection": {
+    "trace": "fabric-mod/docs/generated/native-module-traces.csv:25",
+    "traceStatus": "UNIQUE_CANDIDATE",
+    "traceEvidence": "ID_LITERAL_MATCH",
+    "flowEvidence": "fabric-mod/docs/deobfuscation/HUD-EVENT-FLOWS.md:116-142,182-187",
+    "recoveredOverlayExists": false,
+    "selectedSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+    "selectedSourceSha256": "fa8c901316cfa9c98159ad7b456fd0647cef51631d1ab74cff01790dc1c77a7c",
+    "readableAlternativeSha256": "b34778e48bcd0d78a771a3242d84d94a77307909b50702c0b036e361d68d03e0",
+    "candidateSource": "decompiled/roundtrip-candidates/fps/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+    "candidateSha256": "6920bd0e2dd7a2a10b1903961f1b8a6526943bbb72c75a0ccaaa1cb3074c0d53",
+    "candidateDifference": "One redundant terminal LF removed; Java text otherwise identical to selected raw source.",
+    "repairs": [],
+    "reasonNoRepairApplied": "Observed class/package and inherited synthetic API obstacles are in original dependency metadata. No FPS-local source fix was established that preserves the original owner, methods and logic; no stubs, invented overrides, dependency patches or renames were introduced."
+  },
+  "bytecode": {
+    "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "offsetUnits": "Zero-based JVM Code program counters within the named original method; not source-line numbers or whole-class byte offsets.",
+    "methods": [
+      {
+        "name": "<init>",
+        "descriptor": "()V",
+        "codePcRange": [0, 61],
+        "sites": [
+          {"pc": 2, "cp": 35, "meaning": "Original superclass constructor with false"},
+          {"pc": 16, "cp": 28, "meaning": "reverseOrder Boolean option constructor"},
+          {"pc": 19, "cp": 24, "meaning": "FPS-owned option field assignment"},
+          {"pc": 26, "cp": 2, "meaning": "70.0f x position"},
+          {"pc": 28, "cp": 1, "meaning": "46.0f y position"},
+          {"pc": 30, "cp": 26, "meaning": "TOP_LEFT anchor"},
+          {"pc": 45, "cp": 37, "meaning": "Shared renderer options factory; arguments 10,18,22,50,56,62"},
+          {"pc": 49, "cp": 43, "bootstrap": 0, "meaning": "Boolean2ObjectFunction capturing this, targeting original private synthetic CHHOCHRCRRORIOIHOOCCCHIHRIHROC(Z)Ljava/lang/String; via REF_invokeVirtual"},
+          {"pc": 54, "cp": 36, "meaning": "Shared typed HUD renderer factory"},
+          {"pc": 57, "cp": 32, "meaning": "Attach renderer under OIRHRHHCOOIOCRHOOCIHOOOROCHOIO"}
+        ]
+      },
+      {
+        "name": "getId",
+        "descriptor": "()Ljava/lang/String;",
+        "codePcRange": [0, 2],
+        "sites": [{"pc": 0, "cp": 3, "meaning": "Literal FPS"}]
+      },
+      {
+        "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "descriptor": "(Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+        "codePcRange": [0, 16],
+        "sites": [{"pc": 12, "cp": 30, "meaning": "Register the single owned reverseOrder option in supplied settings group"}]
+      },
+      {
+        "name": "CHHOCHRCRRORIOIHOOCCCHIHRIHROC",
+        "descriptor": "(Z)Ljava/lang/String;",
+        "flags": ["ACC_PRIVATE", "ACC_SYNTHETIC"],
+        "codePcRange": [0, 49],
+        "sites": [
+          {"pc": 5, "cp": 29, "meaning": "Read reverseOrder Boolean"},
+          {"pc": 11, "meaning": "Select reverse at PC14 or fps at PC19"},
+          {"pc": 34, "cp": 42, "meaning": "bridge$getDebugFPS()I"},
+          {"pc": 42, "cp": 33, "meaning": "Update fps translation argument"},
+          {"pc": 46, "cp": 34, "meaning": "Format selected translation with one Object argument"}
+        ],
+        "unverifiedSourceBoundary": "CFR inlines this original synthetic method into a lambda. Its exact recovered method identity and synthetic flag have not been roundtripped because compilation is blocked."
+      }
+    ]
+  },
+  "compile": {
+    "reproducer": "pwsh -NoProfile -File decompiled/roundtrip-candidates/fps/reproduce.ps1",
+    "workingDirectory": "D:/projects/Lunar-client-crack",
+    "compiler": "C:/Program Files/Eclipse Adoptium/jdk-25.0.4.7-hotspot/bin/javac.exe",
+    "compilerVersion": "javac 25.0.4",
+    "command": "javac -J-Xmx768m --release 17 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-fps/empty-sourcepath -classpath \"lunar-original.jar;fabric-mod/tools/production-smoke/libraries/it/unimi/dsi/fastutil/8.5.15/fastutil-8.5.15.jar\" -d fabric-mod/build/deobfuscation/roundtrip-agent-fps/classes decompiled/roundtrip-candidates/fps/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+    "actualAbsoluteArguments": "fabric-mod/build/deobfuscation/roundtrip-agent-fps/compile-command.json",
+    "heapLimitMiB": 768,
+    "sourcepathEmpty": true,
+    "exitCode": 1,
+    "errors": 11,
+    "emittedClasses": 0,
+    "diagnostics": "fabric-mod/build/deobfuscation/roundtrip-agent-fps/compile.txt",
+    "diagnosticsSha256": "5b9755d85af105bdc61ea238fa3fe6667cbe8bb938beac4970b0aa60a0f5f45f",
+    "initialAttempt": "Original JAR alone also produced 11 errors and zero classes; retained in compile-initial.txt and classes-initial/ under the same proof directory.",
+    "dependencies": [
+      {"path": "lunar-original.jar", "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"},
+      {"path": "fabric-mod/tools/production-smoke/libraries/it/unimi/dsi/fastutil/8.5.15/fastutil-8.5.15.jar", "sha256": "cffeb6673bdf1e6e4377d684df2f55ac359cf5cf6df613e05e62deeea500936a", "reason": "Original FPS invokedynamic and typed renderer factory descriptors reference it/unimi/dsi/fastutil/booleans/Boolean2ObjectFunction"}
+    ]
+  },
+  "blockers": [
+    {
+      "kind": "ORIGINAL_CLASS_PACKAGE_COLLISION",
+      "exactError": "package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC clashes with class of same name",
+      "candidateLine": 4,
+      "originalConflictingEntry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+      "originalConflictingEntrySha256": "91c124b4865724934530fcd430055abf74778e43dc54fac2670f9aa6488ad2a6",
+      "otherObservedCollisions": [
+        {"entry": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class", "sha256": "c104217d2c40a7942950426ad64083f150c73e9668f30b60562a473d0714c1ea"},
+        {"entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class", "sha256": "92531e745361ef5b4882c3f6a8b9418cd07bf03ed0b52296fdc6b278cd269332"}
+      ],
+      "effect": "Four imports, their settings-parameter type and three renderer expression names are unresolved; all exact compiler diagnostics are retained."
+    },
+    {
+      "kind": "INHERITED_SYNTHETIC_API",
+      "exactError": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC is not abstract and does not override abstract method RRHOIIORCCIIIOHRICCCOIRCCORIII() in RRHICHRIRRRCORIIIOICHIOIROCCRO",
+      "candidateLine": 12,
+      "bytecodeEvidence": "dependency-base-javap.txt:3056-3063 shows the existing superclass method RRHOIIORCCIIIOHRICCCOIRCCORIII()Lcom/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI; flagged ACC_PUBLIC, ACC_SYNTHETIC (0x1001), delegating at PC1 to HRCHIIOIOHCCICORIOHHCRROCCOHIH and returning at PC4.",
+      "scopeBoundary": "Shared superclass metadata was inspected only; no duplicate override, base-class copy or dependency modification was made."
+    },
+    {
+      "kind": "SECONDARY_SIGNATURE_DIAGNOSTIC",
+      "exactError": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO) in CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cannot implement <T>CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<? extends T>) in ROHRORIOICHORHHHCRCIIRRHCCCOIR; return type void is not compatible with T",
+      "candidateLine": 27,
+      "interpretation": "Recorded as emitted; not claimed independent of unresolved import/type collisions."
+    }
+  ],
+  "verification": {
+    "tool": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+    "toolSha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+    "toolModified": false,
+    "run": false,
+    "reason": "Compilation failed and emitted no classes. Reproducer invokes the unchanged verifier automatically only after successful compilation.",
+    "selectedOriginalClasses": 1,
+    "compiledClasses": 0,
+    "verifiedMatches": 0,
+    "matchClaim": false
+  },
+  "proofDirectory": "fabric-mod/build/deobfuscation/roundtrip-agent-fps/",
+  "limits": [
+    "Compilation failure is not a source, structural or behavioral match.",
+    "No class comparison or target execution occurred; all selected class differences remain unmeasured.",
+    "Original method offsets are JVM Code PCs, not whole-class byte offsets.",
+    "Dependency namespace/synthetic-API repairs are outside this source batch; no modified dependency was used.",
+    "The original CFR lambda does not yet preserve the original named synthetic callback method.",
+    "The full original_only class list is intentionally omitted from durable evidence."
+  ],
+  "proofHashes": {
+    "original-javap.txt": "77afcfdc83d836d7c4612ac9658712add4a482e306b06543bc0abde8ebae862c",
+    "dependency-javap.txt": "f1918c07b36a7e4f570731b6717aa2c0f4a35ec4ed4020eaeb760c4a4f2ea54b",
+    "dependency-base-javap.txt": "d2e200724a50e665782c1969c9ac700b9ff70f1c979f41d04acc217825dedfa8",
+    "compile-command.json": "5c89d34fa75c27af8ff98fff3a5bddcfe7ba261a7f34b18984af9d635958f94e",
+    "result.json": "0c0efc61f2e04e5f22eef531b74bfe008a9a5c50079080eb66435d1b34099846"
+  },
+  "scope": "Only FPS candidate, FPS manifest, FPS report and designated FPS proof directory written. Original/shared/Fabric source and runtime, shared tools and original JAR unchanged; no Git, Gradle, nested agents or target-class execution."
+}

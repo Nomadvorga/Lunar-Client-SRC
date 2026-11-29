@@ -1,0 +1,48 @@
+{
+  "schema": "roundtrip-agent-strict-comparison-v1",
+  "id": "fps",
+  "status": "NOT_RUN_COMPILE_BLOCKED",
+  "originalJar": "lunar-original.jar",
+  "originalJarSha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "originalJarEntryCount": 18610,
+  "originalClassCount": 17432,
+  "selectedOriginalClassCount": 1,
+  "emittedClassCount": 0,
+  "comparedClassCount": 0,
+  "matchedClassCount": 0,
+  "selected": [
+    {
+      "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "originalSha256": "592ae2bb2c161e73eb61b13353e02e08ee980d104a3ab1ae13b774adcc3cdb61",
+      "selectedSourceSha256": "fa8c901316cfa9c98159ad7b456fd0647cef51631d1ab74cff01790dc1c77a7c",
+      "candidateSourceSha256": "6920bd0e2dd7a2a10b1903961f1b8a6526943bbb72c75a0ccaaa1cb3074c0d53",
+      "recompiledSha256": null,
+      "status": "NOT_COMPILED",
+      "differences": null,
+      "reason": "javac exited 1 with 11 errors and emitted zero classes; class-level differences have not been measured.",
+      "sourceDifference": "Only one redundant final LF removed from raw CFR source."
+    }
+  ],
+  "blockers": [
+    {"kind": "ORIGINAL_CLASS_PACKAGE_COLLISION", "diagnostics": [0, 1, 2, 3, 4, 5, 8, 9, 10], "bytecodeReference": "evidence.json blockers[0]; original constructor PCs 30,45,54 and settings method PC12 confirm the unresolved dependency identities."},
+    {"kind": "INHERITED_SYNTHETIC_API", "diagnostics": [6], "bytecodeReference": "evidence.json blockers[1]; shared superclass RRHOIIORCCIIIOHRICCCOIRCCORIII() has ACC_PUBLIC|ACC_SYNTHETIC and original delegating PCs 0,1,4."},
+    {"kind": "SECONDARY_SIGNATURE_DIAGNOSTIC", "diagnostics": [7], "limit": "Not established independent of unresolved types."}
+  ],
+  "diagnosticIndexing": "Zero-based indices into compile-result.json diagnostics.",
+  "verifier": {
+    "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+    "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+    "policy": "resolved-class-structure-v1",
+    "modified": false,
+    "executed": false,
+    "reason": "No compiled class output."
+  },
+  "limits": [
+    "This is a compact compile-blocker record, not a verifier-issued MATCH or MISMATCH result.",
+    "Null differences means not compared; it does not mean no differences.",
+    "Original-only class names are intentionally omitted; the full original JAR remains the source of the recorded class count.",
+    "No target class was loaded or executed.",
+    "CFR callback inlining still leaves the named original synthetic method identity unverified."
+  ],
+  "fullArtifacts": "fabric-mod/build/deobfuscation/roundtrip-agent-fps/"
+}

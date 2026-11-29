@@ -1,0 +1,299 @@
+{
+  "schema": "lifecycle-roundtrip-evidence-v1",
+  "batchManifest": "fabric-mod/tools/deobfuscation/roundtrip-batches/lifecycle.json",
+  "manifestSha256": "23ec7f5c63e1a19bf2a7987aafe99655eaeb1e9b3877ffdd1404be663c211b64",
+  "symbolMap": "fabric-mod/docs/deobfuscation/core-system-symbols.csv",
+  "symbolMapSha256": "01ea986bce4b872a5d74f8767d60a5308eb61da4e5be29bbea002961c8720c50",
+  "originalJar": "lunar-original.jar",
+  "originalJarSha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "release": 17,
+  "commands": {
+    "manifest": "fabric-mod/tools/deobfuscation/roundtrip-batches/lifecycle.json",
+    "compileCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe\" -J-Xmx768m --release 17 -encoding UTF-8 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/empty-sourcepath -classpath lunar-original.jar -d fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/classes decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.java",
+    "compileExitCode": 0,
+    "verifierCompileCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe\" -J-Xmx768m --release 17 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/empty-sourcepath -d fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/verifier-tool fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+    "verifierCompileExitCode": 0,
+    "verifierCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe\" -Xmx768m -classpath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/verifier-tool RecoveredClassVerifier --original lunar-original.jar --recompiled fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/classes --output fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/selected-equivalence.json",
+    "verifierExitCode": 0
+  },
+  "verifierTool": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+  "verifierToolSha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+  "verifierPolicy": "resolved-class-structure-v1",
+  "verification": {
+    "selected": 1,
+    "matched": 1,
+    "mismatched": 0,
+    "unresolved": 0,
+    "originalOnly": 17431,
+    "originalClassEntries": 17432,
+    "targetClassesLoadedOrExecuted": false,
+    "wholeOriginalJarProven": false,
+    "results": [
+      {
+        "reason": "",
+        "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.class",
+        "original_sha256": "cffde648c13ec1a874544c7fbcdfee212fad56992fbc12db82965cfefeb64cac",
+        "recompiled_sha256": "9cf1abe7dbf36e5eb87dfcfdc52dcd65818dcf635fc6083ec4f320d2b33c2e50",
+        "differences": [],
+        "status": "MATCH"
+      }
+    ],
+    "ignored": [
+      "SourceFile",
+      "SourceDebugExtension",
+      "LineNumberTable",
+      "LocalVariableTable",
+      "LocalVariableTypeTable",
+      "unused constant-pool entries",
+      "constant-pool numbering",
+      "member declaration order",
+      "ldc versus ldc_w encoding",
+      "switch padding"
+    ],
+    "limits": [
+      "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+      "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+      "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+      "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+    ],
+    "fullReport": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/selected-equivalence.json"
+  },
+  "files": [
+    {
+      "alias": "ModuleLifecycleStage",
+      "selectedInSuccessfulBatch": true,
+      "originalSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.java",
+      "originalSourceSha256": "d9eb8e87f522ae01c4e2598393d0c390eb2a73fbdbd40f1a911ffa2bf6dfd2a9",
+      "candidateSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.java",
+      "candidateSourceSha256": "d9eb8e87f522ae01c4e2598393d0c390eb2a73fbdbd40f1a911ffa2bf6dfd2a9",
+      "originalClassEntry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.class",
+      "originalClassSha256": "cffde648c13ec1a874544c7fbcdfee212fad56992fbc12db82965cfefeb64cac",
+      "originalClassMajorVersion": 61,
+      "initialCompilation": {
+        "alias": "ModuleLifecycleStage",
+        "originalSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.java",
+        "originalSourceSha256": "d9eb8e87f522ae01c4e2598393d0c390eb2a73fbdbd40f1a911ffa2bf6dfd2a9",
+        "candidateSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.java",
+        "candidateSourceSha256": "d9eb8e87f522ae01c4e2598393d0c390eb2a73fbdbd40f1a911ffa2bf6dfd2a9",
+        "compiledSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.java",
+        "compiledSourceSha256": "d9eb8e87f522ae01c4e2598393d0c390eb2a73fbdbd40f1a911ffa2bf6dfd2a9",
+        "command": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe\" -J-Xmx768m --release 17 -encoding UTF-8 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/empty-sourcepath -classpath lunar-original.jar -d fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/probe-ModuleLifecycleStage -Xmaxerrs 100 decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.java",
+        "exitCode": 0,
+        "diagnostics": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/compile-ModuleLifecycleStage.log",
+        "generatedClassEntries": [
+          "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.class"
+        ],
+        "originalJavapCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe\" -J-Xmx768m -classpath lunar-original.jar -p -c -s com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR",
+        "originalJavapExitCode": 0,
+        "originalJavap": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/original-ModuleLifecycleStage.javap.txt"
+      },
+      "currentCompilation": {
+        "manifest": "fabric-mod/tools/deobfuscation/roundtrip-batches/lifecycle.json",
+        "compileCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe\" -J-Xmx768m --release 17 -encoding UTF-8 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/empty-sourcepath -classpath lunar-original.jar -d fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/classes decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.java",
+        "compileExitCode": 0,
+        "verifierCompileCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe\" -J-Xmx768m --release 17 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/empty-sourcepath -d fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/verifier-tool fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+        "verifierCompileExitCode": 0,
+        "verifierCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe\" -Xmx768m -classpath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/verifier-tool RecoveredClassVerifier --original lunar-original.jar --recompiled fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/classes --output fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/selected-equivalence.json",
+        "verifierExitCode": 0
+      },
+      "status": "COMPILED_STRUCTURAL_MATCH",
+      "repairs": [],
+      "limitations": [
+        "Strict existing verifier structural match only; raw class bytes may differ in ignored debug/constant-pool metadata."
+      ]
+    },
+    {
+      "alias": "NativeModuleContract",
+      "selectedInSuccessfulBatch": false,
+      "originalSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "originalSourceSha256": "bbf226e6dcd4d2edf5bc9744029e33b26d1f34deca3bca5aceef90afca560278",
+      "candidateSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "candidateSourceSha256": "bbf226e6dcd4d2edf5bc9744029e33b26d1f34deca3bca5aceef90afca560278",
+      "originalClassEntry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+      "originalClassSha256": "40d0c30bf9e0855f9774066b020ec94471117136098377b7e9e52eb9cafb4720",
+      "originalClassMajorVersion": 61,
+      "initialCompilation": {
+        "alias": "NativeModuleContract",
+        "originalSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "originalSourceSha256": "bbf226e6dcd4d2edf5bc9744029e33b26d1f34deca3bca5aceef90afca560278",
+        "candidateSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "candidateSourceSha256": "bbf226e6dcd4d2edf5bc9744029e33b26d1f34deca3bca5aceef90afca560278",
+        "compiledSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "compiledSourceSha256": "bbf226e6dcd4d2edf5bc9744029e33b26d1f34deca3bca5aceef90afca560278",
+        "command": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe\" -J-Xmx768m --release 17 -encoding UTF-8 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/empty-sourcepath -classpath lunar-original.jar -d fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/probe-NativeModuleContract -Xmaxerrs 100 decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "exitCode": 1,
+        "diagnostics": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/compile-NativeModuleContract.log",
+        "generatedClassEntries": [],
+        "originalJavapCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe\" -J-Xmx768m -classpath lunar-original.jar -p -c -s com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+        "originalJavapExitCode": 0,
+        "originalJavap": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/original-NativeModuleContract.javap.txt"
+      },
+      "currentCompilation": {
+        "alias": "NativeModuleContract",
+        "originalSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "originalSourceSha256": "bbf226e6dcd4d2edf5bc9744029e33b26d1f34deca3bca5aceef90afca560278",
+        "candidateSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "candidateSourceSha256": "bbf226e6dcd4d2edf5bc9744029e33b26d1f34deca3bca5aceef90afca560278",
+        "compiledSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "compiledSourceSha256": "bbf226e6dcd4d2edf5bc9744029e33b26d1f34deca3bca5aceef90afca560278",
+        "command": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe\" -J-Xmx768m --release 17 -encoding UTF-8 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/empty-sourcepath -classpath lunar-original.jar -d fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/probe-NativeModuleContract -Xmaxerrs 100 decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "exitCode": 1,
+        "diagnostics": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/compile-NativeModuleContract.log",
+        "generatedClassEntries": [],
+        "originalJavapCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe\" -J-Xmx768m -classpath lunar-original.jar -p -c -s com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+        "originalJavapExitCode": 0,
+        "originalJavap": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/original-NativeModuleContract.javap.txt"
+      },
+      "status": "UNMODIFIED_COMPILATION_BLOCKED",
+      "repairs": [],
+      "limitations": [
+        "Original parameter class is below a package prefix that also names a top-level class; javac resolves the prefix as a class and rejects the unchanged original-name import."
+      ]
+    },
+    {
+      "alias": "ModuleSubscriptionScope",
+      "selectedInSuccessfulBatch": false,
+      "originalSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+      "originalSourceSha256": "48c3f01e4bf7f8419c7c5982d2a2beb2ff2104f0fdd5f8998afbc4ebe400c7f9",
+      "candidateSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+      "candidateSourceSha256": "9afb8f1bdca6c853f99024818e5e47ea1c67dd51f16f4179e50c58f17318c1ab",
+      "originalClassEntry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.class",
+      "originalClassSha256": "22c2cdf8e5d4d832ad845d0ff1c8aff61fe0353c1e5f5faa4d9ecaf72bc87b49",
+      "originalClassMajorVersion": 61,
+      "initialCompilation": {
+        "alias": "ModuleSubscriptionScope",
+        "originalSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+        "originalSourceSha256": "48c3f01e4bf7f8419c7c5982d2a2beb2ff2104f0fdd5f8998afbc4ebe400c7f9",
+        "candidateSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+        "candidateSourceSha256": "9afb8f1bdca6c853f99024818e5e47ea1c67dd51f16f4179e50c58f17318c1ab",
+        "compiledSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+        "compiledSourceSha256": "48c3f01e4bf7f8419c7c5982d2a2beb2ff2104f0fdd5f8998afbc4ebe400c7f9",
+        "command": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe\" -J-Xmx768m --release 17 -encoding UTF-8 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/empty-sourcepath -classpath lunar-original.jar -d fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/probe-ModuleSubscriptionScope -Xmaxerrs 100 decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+        "exitCode": 1,
+        "diagnostics": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/compile-ModuleSubscriptionScope.log",
+        "generatedClassEntries": [],
+        "originalJavapCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe\" -J-Xmx768m -classpath lunar-original.jar -p -c -s com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OHICCRROROHOORIOHHOIHIHHIRCOHC",
+        "originalJavapExitCode": 0,
+        "originalJavap": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/original-ModuleSubscriptionScope.javap.txt"
+      },
+      "currentCompilation": {
+        "command": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe\" -J-Xmx768m --release 17 -encoding UTF-8 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/empty-sourcepath -classpath lunar-original.jar -d fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/probe-ModuleSubscriptionScope-repaired -Xmaxerrs 100 decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+        "exitCode": 1,
+        "source": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+        "sha256": "9afb8f1bdca6c853f99024818e5e47ea1c67dd51f16f4179e50c58f17318c1ab",
+        "generatedClasses": [],
+        "diagnostics": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/compile-ModuleSubscriptionScope-repaired.log"
+      },
+      "status": "REPAIRED_BUT_COMPILATION_BLOCKED",
+      "repairs": [
+        {
+          "description": "Split the decompiler-merged Object local into block-scoped String object and RRHICHRIRRRCORIIIOICHIOIROCCRO object, retaining local and original member names and all control flow.",
+          "evidence": [
+            "Original CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(NativeModuleContract, boolean, boolean), descriptor (Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;ZZ)V.",
+            "Offsets 16/21 load enabled/disabled string, 23 stores slot 4; offset 36 string concat consumes (String,String).",
+            "Offset 58 checkcast RRHICHRIRRRCORIIIOICHIOIROCCRO, offset 61 stores slot 4, offset 71 invokes its CROHIIIHCIROOIIIRHORHOIIHOICHO(boolean) method.",
+            "Initial javac emitted 16 errors including Object.CROHIIIHCIROOIIIRHORHOIIHOICHO; after this repair javac emitted 15 errors, with that diagnostic absent."
+          ],
+          "limitations": [
+            "Whole-class compilation is still blocked; this repair has no compiled-class equivalence certificate."
+          ]
+        }
+      ],
+      "limitations": [
+        "Package CRRRHIIOROHIIOHRHHHRHOHIHCROHC clashes with the original class of the same name.",
+        "Original-JAR-only probes also diagnose missing lombok.Generated and fastutil.Pair; the final dependency-backed batch resolves those types but retains unresolved event-class imports, invariant map generic put errors and decompiler lambda local-name collisions."
+      ]
+    },
+    {
+      "alias": "NativeModuleBase",
+      "selectedInSuccessfulBatch": false,
+      "originalSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "originalSourceSha256": "1c837afade6d03c4fb36d360593b705dca696bf2394a42a1d84c1669b028f177",
+      "candidateSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "candidateSourceSha256": "1c837afade6d03c4fb36d360593b705dca696bf2394a42a1d84c1669b028f177",
+      "originalClassEntry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "originalClassSha256": "63d8d597c90723e02ad1814426594d9b66bc2efaa0faf6e04ed7ac6f6dc4f973",
+      "originalClassMajorVersion": 61,
+      "initialCompilation": {
+        "alias": "NativeModuleBase",
+        "originalSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "originalSourceSha256": "1c837afade6d03c4fb36d360593b705dca696bf2394a42a1d84c1669b028f177",
+        "candidateSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "candidateSourceSha256": "1c837afade6d03c4fb36d360593b705dca696bf2394a42a1d84c1669b028f177",
+        "compiledSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "compiledSourceSha256": "1c837afade6d03c4fb36d360593b705dca696bf2394a42a1d84c1669b028f177",
+        "command": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe\" -J-Xmx768m --release 17 -encoding UTF-8 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/empty-sourcepath -classpath lunar-original.jar -d fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/probe-NativeModuleBase -Xmaxerrs 100 decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "exitCode": 1,
+        "diagnostics": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/compile-NativeModuleBase.log",
+        "generatedClassEntries": [],
+        "originalJavapCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe\" -J-Xmx768m -classpath lunar-original.jar -p -c -s com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "originalJavapExitCode": 0,
+        "originalJavap": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/original-NativeModuleBase.javap.txt"
+      },
+      "currentCompilation": {
+        "alias": "NativeModuleBase",
+        "originalSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "originalSourceSha256": "1c837afade6d03c4fb36d360593b705dca696bf2394a42a1d84c1669b028f177",
+        "candidateSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "candidateSourceSha256": "1c837afade6d03c4fb36d360593b705dca696bf2394a42a1d84c1669b028f177",
+        "compiledSource": "decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "compiledSourceSha256": "1c837afade6d03c4fb36d360593b705dca696bf2394a42a1d84c1669b028f177",
+        "command": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe\" -J-Xmx768m --release 17 -encoding UTF-8 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/empty-sourcepath -classpath lunar-original.jar -d fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/probe-NativeModuleBase -Xmaxerrs 100 decompiled/roundtrip-candidates/lifecycle/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "exitCode": 1,
+        "diagnostics": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/compile-NativeModuleBase.log",
+        "generatedClassEntries": [],
+        "originalJavapCommand": "& \"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe\" -J-Xmx768m -classpath lunar-original.jar -p -c -s com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "originalJavapExitCode": 0,
+        "originalJavap": "fabric-mod/build/deobfuscation/roundtrip-agent-lifecycle/original-NativeModuleBase.javap.txt"
+      },
+      "status": "UNMODIFIED_COMPILATION_BLOCKED",
+      "repairs": [],
+      "limitations": [
+        "Original-JAR-only probes diagnose missing Guava and lombok classes; the final dependency-backed batch resolves those types but retains numerous original package/class collisions, unresolved generic T lambda annotations, lambda local-name collisions and Object-typed calls."
+      ]
+    }
+  ],
+  "dependencyJarScan": "decompiled/roundtrip-candidates/lifecycle/evidence/dependency-jar-scan.json",
+  "dependencyBackedBlockedBatchResult": "decompiled/roundtrip-candidates/lifecycle/evidence/blocked-batch-result.json",
+  "originalDependencyClasses": [
+    {
+      "entry": "com/google/gson/JsonElement.class",
+      "presentInOriginal": true
+    },
+    {
+      "entry": "com/google/common/cache/Cache.class",
+      "presentInOriginal": false
+    },
+    {
+      "entry": "lombok/Generated.class",
+      "presentInOriginal": false
+    },
+    {
+      "entry": "org/jetbrains/annotations/Nullable.class",
+      "presentInOriginal": true
+    },
+    {
+      "entry": "it/unimi/dsi/fastutil/Pair.class",
+      "presentInOriginal": false
+    }
+  ],
+  "originalNamespaceCollisions": [
+    {
+      "prefixClassEntry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+      "prefixClassExists": true,
+      "packageMemberEntry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.class",
+      "packageMemberExists": true
+    },
+    {
+      "prefixClassEntry": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "prefixClassExists": true,
+      "packageMemberEntry": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "packageMemberExists": true
+    }
+  ],
+  "limitations": [
+    "Only the lifecycle-stage enum is selected by lifecycle.json; the three larger candidates are explicitly excluded and retained as failing probes.",
+    "Original JAR and decompiler raw/readable trees were not modified; no source-name remapping, dependency stubs, verifier relaxation or runtime changes were applied.",
+    "No claim of whole-client parity, Java source identity or JVM execution equivalence."
+  ]
+}

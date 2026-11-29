@@ -1,0 +1,170 @@
+{
+  "schema": "apollo-public-excluded-exploratory-evidence-v1",
+  "batchId": "apollo-public",
+  "excludedFromManifest": true,
+  "includedInPassingScope": false,
+  "manifest": "fabric-mod/tools/deobfuscation/roundtrip-batches/apollo-public.json",
+  "manifestSha256": "494c13de88bc8a59d1d7d793f745375fec9b179450ff4301d58ebafa49d63eb2",
+  "source": {
+    "source": "com/lunarclient/apollo/client/version/MinecraftVersion.java",
+    "originalSource": "decompiled/render-complete/raw/com/lunarclient/apollo/client/version/MinecraftVersion.java",
+    "candidateSource": "decompiled/roundtrip-candidates/apollo-public/sources/com/lunarclient/apollo/client/version/MinecraftVersion.java",
+    "originalSha256": "27ce86055a008a17840cba36c30c0d6fed9f68e02d12fbeefd2d2de0dab3bc4d",
+    "candidateSha256": "27ce86055a008a17840cba36c30c0d6fed9f68e02d12fbeefd2d2de0dab3bc4d",
+    "byteIdenticalToRaw": true,
+    "repairs": []
+  },
+  "exclusionReason": "Four Code/StackMapTable encoding differences in the unchanged MinecraftVersion candidate; no source or classfile repair attempted.",
+  "originalJar": "lunar-original.jar",
+  "originalJarSha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "policy": "resolved-class-structure-v1",
+  "verifierTool": "RecoveredClassVerifier",
+  "verifierSource": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+  "verifierSourceSha256Before": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+  "verifierSourceSha256After": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+  "originalTrialScope": {
+    "selected": 14,
+    "matched": 13,
+    "mismatched": 1,
+    "original_missing": 0,
+    "unresolved": 0,
+    "original_only_count": 17418,
+    "original_class_entries": 17432,
+    "selected_scope_matches": false,
+    "whole_original_jar_proven": false,
+    "errors": []
+  },
+  "result": {
+    "original_sha256": "1626db22c2deab3a82f7eccda6bdaa5f934d51affa4df97fed97c0cb65f827fb",
+    "entry": "com/lunarclient/apollo/client/version/MinecraftVersion.class",
+    "reason": "canonical class structure differs (first 40 differing facts retained)",
+    "status": "MISMATCH",
+    "differences": [
+      {
+        "fact": "method/[\"isAfter\",\"(Lcom/lunarclient/apollo/client/version/MinecraftVersion;)Z\"]/Code/StackMapTable",
+        "recompiled": "[[0,7,[],[]],[1,8,[],[[1]]]]",
+        "original": "[[249,7,[],[]],[1,8,[],[[1]]]]"
+      },
+      {
+        "fact": "method/[\"isAfterInclusive\",\"(Lcom/lunarclient/apollo/client/version/MinecraftVersion;)Z\"]/Code/StackMapTable",
+        "recompiled": "[[0,7,[],[]],[1,8,[],[[1]]]]",
+        "original": "[[249,7,[],[]],[1,8,[],[[1]]]]"
+      },
+      {
+        "fact": "method/[\"isBefore\",\"(Lcom/lunarclient/apollo/client/version/MinecraftVersion;)Z\"]/Code/StackMapTable",
+        "recompiled": "[[0,7,[],[]],[1,8,[],[[1]]]]",
+        "original": "[[249,7,[],[]],[1,8,[],[[1]]]]"
+      },
+      {
+        "fact": "method/[\"isBeforeInclusive\",\"(Lcom/lunarclient/apollo/client/version/MinecraftVersion;)Z\"]/Code/StackMapTable",
+        "recompiled": "[[0,7,[],[]],[1,8,[],[[1]]]]",
+        "original": "[[249,7,[],[]],[1,8,[],[[1]]]]"
+      }
+    ],
+    "recompiled_sha256": "4856ee24965233db3280c12e27db235b8f9bd5b42e5e185a3dd07b1b2d5fa346"
+  },
+  "compiler": {
+    "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\bin\\javac.exe",
+    "version": [
+      "javac 1.8.0_492"
+    ],
+    "sha256": "37bd5f9042329bf7f4e8988f44c8b24dc1902d4f3799b9cd7638691fc7773a30"
+  },
+  "compile": {
+    "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\bin\\javac.exe",
+    "arguments": [
+      "-J-Xmx768m",
+      "-source",
+      "8",
+      "-target",
+      "8",
+      "-proc:none",
+      "-implicit:none",
+      "-sourcepath",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-apollo-public\\empty-sourcepath",
+      "-classpath",
+      "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+      "-d",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-apollo-public\\classes",
+      "@D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-apollo-public\\sources.args"
+    ],
+    "exitCode": 0,
+    "output": []
+  },
+  "verification": {
+    "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.4.7-hotspot\\bin\\java.exe",
+    "arguments": [
+      "-Xmx768m",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\RecoveredClassVerifier.java",
+      "--original",
+      "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+      "--recompiled",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-apollo-public\\classes",
+      "--output",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-apollo-public\\strict-verifier.json"
+    ],
+    "source": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+    "sourceSha256Before": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+    "sourceSha256After": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+    "exitCode": 1,
+    "output": [
+      "selected=14 matched=13 mismatched=1 original_missing=0 unresolved=0 original_only=17418 errors=0 selected_scope=FAIL"
+    ],
+    "report": "fabric-mod/build/deobfuscation/roundtrip-agent-apollo-public/strict-verifier.json",
+    "policy": "resolved-class-structure-v1"
+  },
+  "originalBytecode": {
+    "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\bin\\javap.exe",
+    "arguments": [
+      "-J-Xmx768m",
+      "-p",
+      "-c",
+      "-s",
+      "-verbose",
+      "-classpath",
+      "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+      "com.lunarclient.apollo.api.ApiRequestType",
+      "com.lunarclient.apollo.module.title.TitleType",
+      "com.lunarclient.apollo.client.mod.LunarClientModType",
+      "com.lunarclient.apollo.module.tebex.TebexEmbeddedCheckoutSupport",
+      "com.lunarclient.apollo.module.paynow.PayNowEmbeddedCheckoutSupport",
+      "com.lunarclient.apollo.module.staffmod.StaffMod",
+      "com.lunarclient.apollo.module.limb.BodyPart",
+      "com.lunarclient.apollo.module.limb.ArmorPiece",
+      "com.lunarclient.apollo.module.packetenrichment.raytrace.Direction",
+      "com.lunarclient.apollo.client.version.MinecraftVersion",
+      "com.lunarclient.apollo.api.ApiResponse",
+      "com.lunarclient.apollo.async.Handler",
+      "com.lunarclient.apollo.event.Event",
+      "com.lunarclient.apollo.event.EventCancellable"
+    ],
+    "exitCode": 0,
+    "artifact": "fabric-mod/build/deobfuscation/roundtrip-agent-apollo-public/original-javap.txt"
+  },
+  "ignored": [
+    "SourceFile",
+    "SourceDebugExtension",
+    "LineNumberTable",
+    "LocalVariableTable",
+    "LocalVariableTypeTable",
+    "unused constant-pool entries",
+    "constant-pool numbering",
+    "member declaration order",
+    "ldc versus ldc_w encoding",
+    "switch padding"
+  ],
+  "limits": [
+    "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+    "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+    "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+    "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+  ],
+  "retainedBuildArtifacts": {
+    "fullTrialReport": "fabric-mod/build/deobfuscation/roundtrip-agent-apollo-public/strict-verifier.json",
+    "fullTrialReportSha256": "e152a9fc8e12e173ae79dc8f425d818dc6c98aeefec1c23142eb5a1fcd6da02a",
+    "trialProvenance": "fabric-mod/build/deobfuscation/roundtrip-agent-apollo-public/trial-evidence.json",
+    "trialProvenanceSha256": "3b84531fbe4673873569e5e6950e7994663d0cdfb44f80ddac36c236a2054779"
+  },
+  "durableAcceptedComparison": "strict-accepted.compact.json",
+  "persistence": "Copied/extracted from existing measurement files without rerunning compilation or verification. This explicitly excluded candidate is not one of the 13 manifest selections."
+}
