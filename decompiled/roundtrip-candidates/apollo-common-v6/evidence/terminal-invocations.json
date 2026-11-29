@@ -1,0 +1,49 @@
+[
+  {
+    "command": "Get-Command python | Select-Object -ExpandProperty Source",
+    "exit": 0
+  },
+  {
+    "command": "python --version",
+    "exit": 1
+  },
+  {
+    "command": "Get-Command node, javac -ErrorAction SilentlyContinue | Select-Object Name,Source",
+    "exit": 0
+  },
+  {
+    "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs prepare",
+    "exit": 0,
+    "note": "Completed once."
+  },
+  {
+    "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs search",
+    "exit": 0,
+    "note": "Completed once."
+  },
+  {
+    "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs measure",
+    "exit": 0,
+    "note": "Evidence collector exit 0; actual runner and target javac both exit 1."
+  },
+  {
+    "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs analyze",
+    "exit": 0,
+    "note": "Completed once."
+  },
+  {
+    "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs recover-search",
+    "exit": 0,
+    "note": "Completed once."
+  },
+  {
+    "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs analyze-final",
+    "exit": 0,
+    "note": "Completed once."
+  },
+  {
+    "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs seal",
+    "exit_on_success": 0,
+    "note": "Sealer checks all inputs and archive/source readback, commits terminal inventory last, prints its hash and terminates normally. Caller tool result confirms exit."
+  }
+]
