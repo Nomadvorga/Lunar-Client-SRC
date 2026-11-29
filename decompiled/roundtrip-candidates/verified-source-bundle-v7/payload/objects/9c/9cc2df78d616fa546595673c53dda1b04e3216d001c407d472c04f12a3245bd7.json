@@ -1,0 +1,71 @@
+{
+  "schema": "coordinates-v6-hypothesis-gate-v1",
+  "newSourceChanges": [],
+  "newCandidateSources": [],
+  "compilerInputs": [],
+  "dependencyInputs": [],
+  "newHypothesisQualifiedForCompilation": false,
+  "maximumTargetCompilations": 3,
+  "actualTargetCompilations": 0,
+  "maximumAdditionalFinalPassingCompleteSubset": 1,
+  "actualFinalSubsetCompilations": 0,
+  "checks": [
+    {
+      "hypothesis": "Remove explicit Object forwarder and let javac infer the bridge",
+      "decision": "REJECT_PRIOR_UNVALIDATED",
+      "evidence": "original-byte-audit.json",
+      "reason": "Different method names; original forwarder lacks ACC_BRIDGE. No source override of the real abstract method follows."
+    },
+    {
+      "hypothesis": "Rename String source method to superclass abstract method",
+      "decision": "REJECT_UNSUPPORTED_INVERSE",
+      "reason": "Would change the nonsynthetic String method name and compiler bridge flags. Existing method-name tool requires exact synthetic access; namespace tool changes no method names."
+    },
+    {
+      "hypothesis": "Use raw superclass or Object specialization and explicit Object forwarder",
+      "decision": "REJECT_NONCLOSING_REPRESENTATION",
+      "reason": "Changes original String generic Signature and method access flags; no permitted existing inverse establishes the original complete unit."
+    },
+    {
+      "hypothesis": "Repair package-prefix exclusions and lexical owner references alone",
+      "decision": "INSUFFICIENT_FOR_NEW_COMPLETE_GENERIC_TRIAL",
+      "reason": "Known v5 lookup failures are genuine but fixing them does not establish the renderer generic/forwarder representation. No namespace or compile replay."
+    },
+    {
+      "hypothesis": "Recompile metadata-blocked Coordinates owner or generic renderer alone",
+      "decision": "REJECT_METADATA_ONLY_RETRY",
+      "reason": "Original RuntimeInvisibleTypeAnnotations remain unsupported by the unchanged strict oracle."
+    }
+  ],
+  "toolConstraints": [
+    {
+      "tool": {
+        "path": "fabric-mod/tools/deobfuscation/CompilationNamespaceView.java",
+        "sha256": "ae4d90d535e32b2c04692029a92a0fb256f3d70f2495408e9b1bf2ebff4e64a8",
+        "bytes": 40541
+      },
+      "sourceLines": [
+        "23-28",
+        "98-139",
+        "223",
+        "254-275"
+      ],
+      "constraint": "Type aliases and bounded original dependency synthetic-visibility view only; candidate restoration changes no method names or access flags."
+    },
+    {
+      "tool": {
+        "path": "fabric-mod/tools/deobfuscation/RestoreSyntheticMethodNames.java",
+        "sha256": "8bcea0fb3a6e982c4dde21fa4e8377d45aac8af96b4a2843560c020085fbc922",
+        "bytes": 12823
+      },
+      "sourceLines": [
+        "10-16",
+        "98",
+        "132-141"
+      ],
+      "constraint": "Every mapped source must already be synthetic and access must equal the rule exactly; no access or bridge-bit edits."
+    }
+  ],
+  "noUniversalImpossibilityClaim": true,
+  "futureRequirement": "A genuinely new original-bytecode-backed compiler/source representation within the permitted tool invariants, plus supported strict metadata handling for a complete renderer/owner proof."
+}

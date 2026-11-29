@@ -1,0 +1,171 @@
+{
+  "target_compiler_invocations": [
+    {
+      "invocation": 1,
+      "trial": "raw-configurate",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\bin\\javac.exe",
+        "-J-Xmx768m",
+        "@D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v6-raw-configurate\\compiler.args"
+      ],
+      "arguments_file": "decompiled/roundtrip-candidates/apollo-common-v6/evidence/trials/raw-configurate/compiler.args",
+      "exit": 1
+    }
+  ],
+  "final_compiler_invocations": [],
+  "strict_oracle_invocations": [],
+  "target_execution_or_loading": [],
+  "transformation_invocations": [],
+  "tool_invocations": [
+    {
+      "label": "jdk8-javac-version",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javac.exe",
+      "args": [
+        "-version"
+      ],
+      "cwd": "${WORKSPACE}",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "label": "jdk21-java-version",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "args": [
+        "-version"
+      ],
+      "cwd": "${WORKSPACE}",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "label": "node-version",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "--version"
+      ],
+      "cwd": "${WORKSPACE}",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "label": "original-jdk8-verbose",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javap.exe",
+      "args": [
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "-p",
+        "-c",
+        "-s",
+        "-verbose",
+        "com.lunarclient.apollo.option.config.CommonSerializers$1",
+        "com.lunarclient.apollo.option.config.CommonSerializers$ColorSerializer",
+        "com.lunarclient.apollo.option.config.CommonSerializers",
+        "com.lunarclient.apollo.option.config.Serializer",
+        "com.lunarclient.apollo.option.config.Serializers",
+        "com.lunarclient.apollo.option.ConfigOptions"
+      ],
+      "cwd": "${WORKSPACE}",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "label": "trial-raw-configurate-runner",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "args": [
+        "-Xmx768m",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\OriginalRoundtrip.java",
+        "--workspace-root",
+        "D:\\projects\\Lunar-client-crack",
+        "--manifest",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-common-v6\\evidence\\trials\\raw-configurate\\manifest.json",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v6-raw-configurate",
+        "--javac",
+        "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javac.exe",
+        "--timeout-seconds",
+        "120"
+      ],
+      "cwd": "${WORKSPACE}",
+      "exit": 1,
+      "signal": null,
+      "error": null
+    },
+    {
+      "label": "archive-independent-readback",
+      "executable": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Add-Type -AssemblyName System.IO.Compression.FileSystem\n$z = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path 'decompiled/roundtrip-candidates/apollo-common-v6/evidence/trials/raw-configurate/all-emitted-classes.zip'))\ntry { $z.Entries.Count } finally { $z.Dispose() }"
+      ],
+      "cwd": "${WORKSPACE}",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    }
+  ],
+  "shell_wrapper_invocations": [
+    {
+      "command": "Get-Command python | Select-Object -ExpandProperty Source",
+      "exit": 0
+    },
+    {
+      "command": "python --version",
+      "exit": 1
+    },
+    {
+      "command": "Get-Command node, javac -ErrorAction SilentlyContinue | Select-Object Name,Source",
+      "exit": 0
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs prepare",
+      "exit": 0,
+      "note": "Completed once."
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs search",
+      "exit": 0,
+      "note": "Completed once."
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs measure",
+      "exit": 0,
+      "note": "Evidence collector exit 0; actual runner and target javac both exit 1."
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs analyze",
+      "exit": 0,
+      "note": "Completed once."
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs recover-search",
+      "exit": 0,
+      "note": "Completed once."
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs analyze-final",
+      "exit": 0,
+      "note": "Completed once."
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-common-v6/workflow.mjs seal",
+      "exit_on_success": 0,
+      "note": "Sealer checks all inputs and archive/source readback, commits terminal inventory last, prints its hash and terminates normally. Caller tool result confirms exit."
+    }
+  ],
+  "bootstrap_failure": "decompiled/roundtrip-candidates/apollo-common-v6/evidence/bootstrap-commands.json",
+  "file_tools_used": [
+    "functions.read",
+    "functions.glob",
+    "functions.grep",
+    "functions.patch"
+  ],
+  "network_calls": 0,
+  "git_commands": 0,
+  "delegations": 0,
+  "additional_tool_read_limit": "Orientation-only file tool reads are described in RESULT.md and protected-hashes.json; all durable computation inputs are pinned."
+}

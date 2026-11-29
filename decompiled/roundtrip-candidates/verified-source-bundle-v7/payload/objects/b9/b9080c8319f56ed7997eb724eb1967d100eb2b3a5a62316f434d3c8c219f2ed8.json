@@ -1,0 +1,63 @@
+{
+  "schema": "verified-source-bundle-v6-invocations",
+  "actual_new_wrapper_commands": [
+    "py -3 -B decompiled/roundtrip-candidates/verified-source-bundle-v6/bundle.py prepare",
+    "py -3 -B decompiled/roundtrip-candidates/verified-source-bundle-v6/bundle.py freeze",
+    "py -3 -B decompiled/roundtrip-candidates/verified-source-bundle-v6/bundle.py audit",
+    "py -3 -B decompiled/roundtrip-candidates/verified-source-bundle-v6/complete_bindings.py",
+    "py -3 -B decompiled/roundtrip-candidates/verified-source-bundle-v6/bundle.py seal"
+  ],
+  "actual_wrapper_attempts_before_final_verification": [
+    {
+      "command": "bundle.py prepare",
+      "attempts": 1,
+      "exit_codes": [
+        0
+      ]
+    },
+    {
+      "command": "bundle.py freeze",
+      "attempts": 1,
+      "exit_codes": [
+        0
+      ]
+    },
+    {
+      "command": "bundle.py audit",
+      "attempts": 1,
+      "exit_codes": [
+        0
+      ]
+    },
+    {
+      "command": "complete_bindings.py",
+      "attempts": 2,
+      "exit_codes": [
+        1,
+        0
+      ],
+      "preserved_failure": "evidence/operation-binding-completion-failure-001.json",
+      "cause": "New addendum initially recognized only a gzip flag; authentic HUD records instead identify compressed files by path and uncompressed hashes. Wrapper corrected; no historical evidence changed."
+    },
+    {
+      "command": "bundle.py seal",
+      "attempts": 1,
+      "exit_codes": [
+        0
+      ]
+    }
+  ],
+  "historical_commands": "Preserved unchanged as proof bytes in payload; not executed.",
+  "compiler": 0,
+  "javac": 0,
+  "historical_transforms": 0,
+  "oracle": 0,
+  "target_interpreter": 0,
+  "target_loading": 0,
+  "downloads": 0,
+  "Git": 0,
+  "delegation": 0,
+  "new_class_MATCH_counts": 0,
+  "metadata_control_count": 10,
+  "operation_receipts": "evidence/operation-*.json; failed wrapper preparation/audits are preserved there."
+}

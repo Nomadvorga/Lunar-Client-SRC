@@ -1,0 +1,9 @@
+{
+  "changes": [
+    "Remove six redundant Object casts and Object[] cast at ImmutableSet.of to satisfy Set<String> inference."
+  ],
+  "raw_sha256": "32f9da56677bc993505e481347686fdd0dbe8ac79e2ccd5db10184f4c8482a5b",
+  "bytecode_justification": "Original javap CP97/PC485 invokes six Object plus Object[] ImmutableSet.of; String inference erases to precisely that descriptor; original generic field Signature is Set<String>.",
+  "repaired_sha256": "efe3fd2a328b38acedf6aafce85adfbad966d5d000100ccd9021c12b86a39318",
+  "source": "decompiled/roundtrip-candidates/resource-render-v6/sources/com/moonsworth/lunar/client/util/COCCOICCHCIOHCHHOHOCIHOHOICIIH.java"
+}

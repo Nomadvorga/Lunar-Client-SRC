@@ -1,0 +1,92 @@
+[
+  {
+    "label": "jdk8-javac-version",
+    "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javac.exe",
+    "args": [
+      "-version"
+    ],
+    "cwd": "${WORKSPACE}",
+    "exit": 0,
+    "signal": null,
+    "error": null
+  },
+  {
+    "label": "jdk21-java-version",
+    "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+    "args": [
+      "-version"
+    ],
+    "cwd": "${WORKSPACE}",
+    "exit": 0,
+    "signal": null,
+    "error": null
+  },
+  {
+    "label": "node-version",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "args": [
+      "--version"
+    ],
+    "cwd": "${WORKSPACE}",
+    "exit": 0,
+    "signal": null,
+    "error": null
+  },
+  {
+    "label": "original-jdk8-verbose",
+    "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javap.exe",
+    "args": [
+      "-classpath",
+      "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+      "-p",
+      "-c",
+      "-s",
+      "-verbose",
+      "com.lunarclient.apollo.option.config.CommonSerializers$1",
+      "com.lunarclient.apollo.option.config.CommonSerializers$ColorSerializer",
+      "com.lunarclient.apollo.option.config.CommonSerializers",
+      "com.lunarclient.apollo.option.config.Serializer",
+      "com.lunarclient.apollo.option.config.Serializers",
+      "com.lunarclient.apollo.option.ConfigOptions"
+    ],
+    "cwd": "${WORKSPACE}",
+    "exit": 0,
+    "signal": null,
+    "error": null
+  },
+  {
+    "label": "trial-raw-configurate-runner",
+    "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+    "args": [
+      "-Xmx768m",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\OriginalRoundtrip.java",
+      "--workspace-root",
+      "D:\\projects\\Lunar-client-crack",
+      "--manifest",
+      "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-common-v6\\evidence\\trials\\raw-configurate\\manifest.json",
+      "--output",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v6-raw-configurate",
+      "--javac",
+      "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javac.exe",
+      "--timeout-seconds",
+      "120"
+    ],
+    "cwd": "${WORKSPACE}",
+    "exit": 1,
+    "signal": null,
+    "error": null
+  },
+  {
+    "label": "archive-independent-readback",
+    "executable": "pwsh",
+    "args": [
+      "-NoProfile",
+      "-Command",
+      "Add-Type -AssemblyName System.IO.Compression.FileSystem\n$z = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path 'decompiled/roundtrip-candidates/apollo-common-v6/evidence/trials/raw-configurate/all-emitted-classes.zip'))\ntry { $z.Entries.Count } finally { $z.Dispose() }"
+    ],
+    "cwd": "${WORKSPACE}",
+    "exit": 0,
+    "signal": null,
+    "error": null
+  }
+]

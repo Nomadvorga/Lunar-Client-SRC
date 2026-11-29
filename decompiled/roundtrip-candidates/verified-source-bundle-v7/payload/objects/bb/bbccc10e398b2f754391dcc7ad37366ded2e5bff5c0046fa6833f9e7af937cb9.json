@@ -1,0 +1,464 @@
+{
+  "schema": "apollo-contracts-v6-invocations-v1",
+  "targetCompilerBudget": {
+    "exploratoryUsed": 2,
+    "exploratoryMaximum": 3,
+    "finalPassingSubsetCompilerUsed": 0,
+    "finalPassingSubsetCompilerMaximum": 1
+  },
+  "counts": {
+    "uniform_pruning": 1,
+    "new_strict_comparison": 4,
+    "disassembly_only": 3,
+    "synthetic_controls": 1,
+    "helper_compile": 2,
+    "null_refinement": 1,
+    "target_compile": 2,
+    "version_query": 2
+  },
+  "processReceipts": 16,
+  "commands": [
+    {
+      "category": "uniform_pruning",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/adapted/prune.command.json",
+      "receiptSha256": "ec81a1570e2064bc475c73ec24bbd7b5c86abcf739c55fac1b36ae2ac63f5b88",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "args": [
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\unchanged-precompiled-tools.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-analysis-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-tree-9.8.jar",
+        "PruneDeadFrameLocals",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\adapted\\raw-classes",
+        "--expect-input",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\evidence\\adapted\\expected-input.tsv",
+        "--source",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\source\\PruneDeadFrameLocals.java",
+        "--encoding",
+        "compact",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\adapted\\pruned-classes",
+        "--report",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\adapted\\pruning.json"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:38:33.532Z",
+      "end": "2026-11-29T18:38:34.682Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "new_strict_comparison",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/adapted/strict.command.json",
+      "receiptSha256": "34645a199d28452941c91e8eb42b287b2bb8eb9729cc2b72223f430366ab85ad",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "args": [
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\unchanged-precompiled-tools.jar",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\adapted\\pruned-classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\adapted\\strict.full.json"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:38:35.618Z",
+      "end": "2026-11-29T18:38:36.133Z",
+      "exit": 1,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "disassembly_only",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/inspection/original-javap.command.json",
+      "receiptSha256": "d471d7e436250d66f9403b0083c5e7db376be55eb8e528b78beef18edc4e2e4b",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javap.exe",
+      "args": [
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "-p",
+        "-c",
+        "-s",
+        "-verbose",
+        "com.lunarclient.apollo.player.AbstractApolloPlayer",
+        "com.lunarclient.apollo.stats.ApolloStatsManager",
+        "com.lunarclient.apollo.stats.ApolloStatsThread",
+        "com.lunarclient.apollo.module.ApolloModule"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:34:30.523Z",
+      "end": "2026-11-29T18:34:30.969Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "synthetic_controls",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/null-refinement-2/fixtures.command.json",
+      "receiptSha256": "babb41cd08c4a767ba4b6e53d216b36447e89eb09805d2ce40d904c8ba908b84",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "args": [
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\null-refinement-2-helper.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\unchanged-precompiled-tools.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-analysis-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-tree-9.8.jar",
+        "RefineDefinitelyNullLocals",
+        "--self-test",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\null-refinement-2\\fixtures",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\null-refinement-2\\fixtures.json"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:43:36.986Z",
+      "end": "2026-11-29T18:43:37.173Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "helper_compile",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/null-refinement-2/helper-compiler.command.json",
+      "receiptSha256": "c911ee622ebd50d412b87a901b99c6eb08441d879e26c746d1427464d07ff13d",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\javac.exe",
+      "args": [
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-encoding",
+        "UTF-8",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\null-refinement-2\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\unchanged-precompiled-tools.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-analysis-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-tree-9.8.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\null-refinement-2\\helper-classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\source\\RefineDefinitelyNullLocals.java"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:43:36.199Z",
+      "end": "2026-11-29T18:43:36.963Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "null_refinement",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/null-refinement-2/refine.command.json",
+      "receiptSha256": "c2550d589f51a077656ab8d1d08fa12eb37f6734d0f3993251ec78fb8495e345",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "args": [
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\null-refinement-2-helper.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\unchanged-precompiled-tools.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-analysis-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-tree-9.8.jar",
+        "RefineDefinitelyNullLocals",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\null-refinement-2\\input",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\evidence\\null-refinement-2\\expected-input.tsv",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\null-refinement-2\\output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\null-refinement-2\\null-refinement.json",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\source\\RefineDefinitelyNullLocals.java"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:43:37.227Z",
+      "end": "2026-11-29T18:43:37.422Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "new_strict_comparison",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/null-refinement-2/strict-final.command.json",
+      "receiptSha256": "faab396cb8c07ff8448e0ac99eec953362f4c5784414ac4f974d97440c7027e8",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "args": [
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\unchanged-precompiled-tools.jar",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\null-refinement-2\\final-classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\null-refinement-2\\strict-final.full.json"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:43:37.427Z",
+      "end": "2026-11-29T18:43:37.901Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "helper_compile",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/null-refinement/helper-compiler.command.json",
+      "receiptSha256": "f6af5056e846a9d4aec2b78cff9f2f2c583714b2ac3848723e0184662d9049b2",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\javac.exe",
+      "args": [
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-encoding",
+        "UTF-8",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\null-refinement\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\unchanged-precompiled-tools.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-analysis-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\dependencies\\asm-tree-9.8.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\null-refinement\\helper-classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\source\\RefineDefinitelyNullLocals.java"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:41:50.659Z",
+      "end": "2026-11-29T18:41:51.670Z",
+      "exit": 1,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "disassembly_only",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/trials/experiment-1/candidate-javap.command.json",
+      "receiptSha256": "a2976d57a43897a8c6c9c0da6a8b02c15ce805db08a8d5541ae6a0a996130cde",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javap.exe",
+      "args": [
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-1\\classes",
+        "-p",
+        "-c",
+        "-s",
+        "-verbose",
+        "com.lunarclient.apollo.module.ApolloModule",
+        "com.lunarclient.apollo.player.AbstractApolloPlayer",
+        "com.lunarclient.apollo.stats.ApolloStatsManager",
+        "com.lunarclient.apollo.stats.ApolloStatsThread"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:36:04.917Z",
+      "end": "2026-11-29T18:36:05.444Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "target_compile",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/trials/experiment-1/compiler.command.json",
+      "receiptSha256": "bdc192400a4ba43714d5dd5b792808fd9a6d0fc7935973325472209db894e69b",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javac.exe",
+      "args": [
+        "-J-Xmx768m",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-proc:none",
+        "-implicit:none",
+        "-encoding",
+        "UTF-8",
+        "-g:none",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-1\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events\\dependencies\\lombok-1.18.30.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-1\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\sources\\com\\lunarclient\\apollo\\player\\AbstractApolloPlayer.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\sources\\com\\lunarclient\\apollo\\stats\\ApolloStatsManager.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\sources\\com\\lunarclient\\apollo\\stats\\ApolloStatsThread.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\sources\\com\\lunarclient\\apollo\\module\\ApolloModule.java"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:36:03.103Z",
+      "end": "2026-11-29T18:36:04.078Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "new_strict_comparison",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/trials/experiment-1/strict.command.json",
+      "receiptSha256": "7fe17f09877a4ca54b593ab3a5cf742534da9f35fa9d3c8e6f07643ab3e5c4db",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "args": [
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\unchanged-precompiled-tools.jar",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-1\\classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-1\\strict.full.json"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:36:04.103Z",
+      "end": "2026-11-29T18:36:04.896Z",
+      "exit": 1,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "disassembly_only",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/trials/experiment-2/candidate-javap.command.json",
+      "receiptSha256": "bfcbdf28f8cda2ce5a4315fc50e11ba066a9bf3846bda85995515f84cd555511",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javap.exe",
+      "args": [
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-2\\classes",
+        "-p",
+        "-c",
+        "-s",
+        "-verbose",
+        "com.lunarclient.apollo.stats.ApolloStatsManager"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:37:02.959Z",
+      "end": "2026-11-29T18:37:03.340Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "target_compile",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/trials/experiment-2/compiler.command.json",
+      "receiptSha256": "4f8dc5f5e9601870a122d66e37af347da4241c74043c9130abf4f5892f51fd7d",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javac.exe",
+      "args": [
+        "-J-Xmx768m",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-proc:none",
+        "-implicit:none",
+        "-encoding",
+        "UTF-8",
+        "-g:none",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-2\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events\\dependencies\\lombok-1.18.30.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-2\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\sources\\com\\lunarclient\\apollo\\stats\\ApolloStatsManager.java"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:37:01.515Z",
+      "end": "2026-11-29T18:37:02.241Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "new_strict_comparison",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/trials/experiment-2/strict.command.json",
+      "receiptSha256": "839d067bbd0cdf361ae116feaec1cdb583a12a6c7489e3344f2f3c8dd21e11ca",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "args": [
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\unchanged-precompiled-tools.jar",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-2\\classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-2\\strict.full.json"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:37:02.248Z",
+      "end": "2026-11-29T18:37:02.935Z",
+      "exit": 1,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "version_query",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/versions/java-version.command.json",
+      "receiptSha256": "396005e75a1b61935f0bba90c50dcfbead1430cf3526deb03275ce0dc4d6a997",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "args": [
+        "-version"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:34:31.106Z",
+      "end": "2026-11-29T18:34:31.187Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "category": "version_query",
+      "receipt": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/versions/javac-version.command.json",
+      "receiptSha256": "ac0e168c0f53e729660f701c8eceed05caa08f18a6be96824947f335684b7766",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javac.exe",
+      "args": [
+        "-version"
+      ],
+      "cwd": "D:\\projects\\Lunar-client-crack",
+      "start": "2026-11-29T18:34:30.970Z",
+      "end": "2026-11-29T18:34:31.105Z",
+      "exit": 0,
+      "signal": null,
+      "error": null
+    }
+  ],
+  "oldCompilerReplays": 0,
+  "oldOracleReplays": 0,
+  "toolSourceLaunchers": 0,
+  "helperCompileFailures": 1,
+  "syntheticControls": 6,
+  "externalPruningStages": 1,
+  "externalNullRefinementStages": 1,
+  "internalIdempotenceChecks": "Each candidate transform checks its own output internally; no separate snapshot/pruning/helper replay.",
+  "manualCommands": true,
+  "coordinatorReportsFabricated": false,
+  "workflowScriptExecutions": [
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-contracts-v6/prepare.cjs",
+      "exit": 0
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-contracts-v6/select.cjs",
+      "exit": 0
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-contracts-v6/repair-initial.cjs",
+      "exit": 0
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-contracts-v6/trial.cjs experiment-1",
+      "exit": 0,
+      "measurementStrictExit": 1
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-contracts-v6/repair-stats-order.cjs",
+      "exit": 0
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-contracts-v6/trial.cjs experiment-2",
+      "exit": 0,
+      "measurementStrictExit": 1
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-contracts-v6/adapt.cjs",
+      "exit": 0,
+      "measurementStrictExit": 1
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-contracts-v6/null-stage.cjs",
+      "exit": 1,
+      "reason": "Helper constant-name collision; no fixture or target refinement ran."
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-contracts-v6/null-stage.cjs null-refinement-2",
+      "exit": 0
+    },
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-contracts-v6/verify-evidence.cjs",
+      "exit": 0
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "provenance": "Actual shell call outputs visible in this session; recorded after the calls, not fabricated subprocess receipts. Child command receipts are authoritative for compiler/tools/oracle.",
+  "working_directory": ".",
+  "commands": [
+    {
+      "command": [
+        "py",
+        "-3",
+        "-B",
+        "decompiled/roundtrip-candidates/lifecycle-settings-v6/work.py",
+        "setup"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "py",
+        "-3",
+        "-B",
+        "decompiled/roundtrip-candidates/lifecycle-settings-v6/work.py",
+        "prepare"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "py",
+        "-3",
+        "-B",
+        "decompiled/roundtrip-candidates/lifecycle-settings-v6/work.py",
+        "trial01"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "py",
+        "-3",
+        "-B",
+        "decompiled/roundtrip-candidates/lifecycle-settings-v6/work.py",
+        "adapt01"
+      ],
+      "exit_code": 1
+    },
+    {
+      "command": [
+        "py",
+        "-3",
+        "-B",
+        "decompiled/roundtrip-candidates/lifecycle-settings-v6/work.py",
+        "prune01"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "py",
+        "-3",
+        "-B",
+        "decompiled/roundtrip-candidates/lifecycle-settings-v6/work.py",
+        "archive"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "py",
+        "-3",
+        "-B",
+        "decompiled/roundtrip-candidates/lifecycle-settings-v6/finalize.py",
+        "collect"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "notes": [
+    "The adapt01 driver exited 1 following its preserved snapshot subprocess exit 2; completed earlier stages were not repeated.",
+    "The finalize seal command writes terminal evidence and reports its result to the caller; it cannot include its own completed receipt without a post-terminal write.",
+    "Exploratory read-only Python stdin queries performed path/metadata inspection; they did not compile or execute target classes.",
+    "The first interpreter/launcher identification query exited 1 on the WindowsApps alias and wrote no artifacts; this corrected metadata capture records that unavailable alias hash explicitly."
+  ]
+}

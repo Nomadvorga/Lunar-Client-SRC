@@ -1,0 +1,58 @@
+{
+  "schema": "hud-v6-reporting-failure-v1",
+  "kind": "post-observation-tool-result-transcription",
+  "entryCommand": "node decompiled/roundtrip-candidates/hud-editor-v6/tools/seal.cjs",
+  "shellToolReportedExitCode": 1,
+  "error": "Error: Invalid artifact record",
+  "location": "tools/seal.cjs:20:212 (initial source snapshot)",
+  "sourceSnapshot": {
+    "path": "decompiled/roundtrip-candidates/hud-editor-v6/evidence/seal-attempt-01/seal.cjs",
+    "sha256": "f690e9f2ea4be40be4acc49d566af31b3e13c75fd1ef68fadbfc44f52fa8d9d5",
+    "bytes": 17160
+  },
+  "librarySnapshot": {
+    "path": "decompiled/roundtrip-candidates/hud-editor-v6/evidence/seal-attempt-01/proof-lib.cjs",
+    "sha256": "37cd5999d7c91f30c0ef94d57a2eae2cfcafbe1ccd55902b4f401df04c526d56",
+    "bytes": 3359
+  },
+  "terminalArtifactsPresentAfterFailure": false,
+  "targetCompilerTransformationOracleInvocationsAdded": 0,
+  "reason": "preserve.cjs spread a gzip artifact record, then overwrote its preserved object with boolean true for two namespace audits. Actual gzip bytes were already saved and independently recoverable.",
+  "repair": "Correct only those two receipt fields to the existing gzip artifact identities after verifying full uncompressed SHA/length. Keep the complete old receipt.",
+  "beforeReceipt": {
+    "path": "decompiled/roundtrip-candidates/hud-editor-v6/evidence/seal-attempt-01/preservation-before.json",
+    "sha256": "900782726aef748ada26d9b6da81a4bffcd5095e5e2a1e1bb02f7b4f27c80d2f",
+    "bytes": 17228
+  },
+  "afterReceipt": {
+    "path": "decompiled/roundtrip-candidates/hud-editor-v6/evidence/preservation.json",
+    "sha256": "df343ae35ffdfdba7823acb3f4ef5c30bf63801bfd566a8165cf99571cfcbdcb",
+    "bytes": 17685
+  },
+  "fixed": [
+    {
+      "source": {
+        "path": "fabric-mod/build/hud-editor-v6-proof/namespace-view-02/audit.jsonl",
+        "sha256": "d0bf695c7c7aaa2a9691d5940cb1d9c59eb2c27141d8ec678e3aaab2d3db4513",
+        "bytes": 12638353
+      },
+      "preserved": {
+        "path": "decompiled/roundtrip-candidates/hud-editor-v6/evidence/stages/namespace-view-02/audit.jsonl.gz",
+        "sha256": "a9e46d5961764e9ba3c346ecc779465ea6b847d537023a98ddf1e584db81ff5a",
+        "bytes": 1928380
+      }
+    },
+    {
+      "source": {
+        "path": "fabric-mod/build/hud-editor-v6-proof/namespace-view/audit.jsonl",
+        "sha256": "899d59ef9cc5eb72be35dc59b92dd570484a8e9da5ac16fa778597db6aef0b94",
+        "bytes": 12639087
+      },
+      "preserved": {
+        "path": "decompiled/roundtrip-candidates/hud-editor-v6/evidence/stages/namespace-view/audit.jsonl.gz",
+        "sha256": "7692c935d3ef5ea0822445e117638aa9f055b841797c7c5582090ecefc21d2f4",
+        "bytes": 1921217
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "tool": "RecoveredClassVerifier",
+  "policy": "resolved-class-structure-v1",
+  "scope": "exact relative .class entries present in recompiled directory; no multi-release overlay",
+  "target_classes_loaded_or_executed": false,
+  "selected_scope_matches": false,
+  "whole_original_jar_proven": false,
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "original_class_entries": 17432,
+  "selected": 4,
+  "matched": 0,
+  "mismatched": 1,
+  "original_missing": 0,
+  "unresolved": 3,
+  "original_only_count": 17428,
+  "errors": [],
+  "results": [
+    {
+      "status": "UNRESOLVED",
+      "reason": "unsupported class attribute Record",
+      "entry": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "original_sha256": "d7294b5e2ea897f7e7aa620b0f238acf7957faf2ffe3f2bc384869636c3c2c25",
+      "recompiled_sha256": "e5a52c5202c2afea8a0c6598255213c4a93b5f7b117dd49c0adf1aab4c1b33ed",
+      "differences": []
+    },
+    {
+      "status": "MISMATCH",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "entry": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "original_sha256": "f251a6a9188262efc266192a6187f5d455e4e2c5617b0d8b51cb323baaeff940",
+      "recompiled_sha256": "95883825f8da18d3efeba1f3eeaedbcac69a82d9a74617c03289e000dd3a0e4e",
+      "differences": [
+        {
+          "recompiled": "[[0,11,[],[]],[0,20,[],[]],[1,25,[],[[7,[7,[1,\"it/unimi/dsi/fastutil/Pair\"]]]]]]",
+          "fact": "method/[\"wrapEvents\",\"(Ljava/util/function/Supplier;Ljava/util/function/Supplier;)Lit/unimi/dsi/fastutil/Pair;\"]/Code/StackMapTable",
+          "original": "[[0,11,[],[]],[255,20,[[0],[0],[7,[7,[1,\"java/util/function/Supplier\"]]]],[]],[255,25,[],[[7,[7,[1,\"it/unimi/dsi/fastutil/Pair\"]]]]]]"
+        }
+      ]
+    },
+    {
+      "status": "UNRESOLVED",
+      "reason": "unsupported method attribute RuntimeInvisibleTypeAnnotations",
+      "entry": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+      "original_sha256": "8725b157e84d1c77d50fa97f7627b580998be1291dbfeeb058a7809426cd747b",
+      "recompiled_sha256": "5efa05f237a25dc9556fba44efef1f65dfb36d756adf9807d1f8fb9ae105bcab",
+      "differences": []
+    },
+    {
+      "status": "UNRESOLVED",
+      "reason": "unsupported class attribute Record",
+      "entry": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+      "original_sha256": "77f603cb0bb1f133bb69c14966fca16d1eceeff1ad5b3853c785253b728b7ed6",
+      "recompiled_sha256": "cf928ce5736056f6bfbed1dd21b03f138391b40e299f399e1082c8c6f773c3f0",
+      "differences": []
+    }
+  ],
+  "ignored": [
+    "SourceFile",
+    "SourceDebugExtension",
+    "LineNumberTable",
+    "LocalVariableTable",
+    "LocalVariableTypeTable",
+    "unused constant-pool entries",
+    "constant-pool numbering",
+    "member declaration order",
+    "ldc versus ldc_w encoding",
+    "switch padding"
+  ],
+  "limits": [
+    "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+    "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+    "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+    "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+  ],
+  "every_emitted_class_reported": true
+}

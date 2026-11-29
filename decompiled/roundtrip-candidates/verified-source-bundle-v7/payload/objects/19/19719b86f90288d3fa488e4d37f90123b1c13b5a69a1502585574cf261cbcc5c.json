@@ -1,0 +1,51 @@
+{
+  "workingDirectory": "D:/projects/Lunar-client-crack",
+  "shellExecutable": "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+  "shellExecutableSha256": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5",
+  "observations": [
+    {
+      "order": 1,
+      "kind": "read-only environment/ownership probe",
+      "command": "$ErrorActionPreference='Stop'\n$scope='decompiled/roundtrip-candidates/render-composite-v6'\n$doc='fabric-mod/docs/deobfuscation/roundtrip/render-composite-v6.md'\n[ordered]@{scopeExists=(Test-Path -LiteralPath $scope);docExists=(Test-Path -LiteralPath $doc);pwsh=(Get-Process -Id $PID).Path;cwd=(Get-Location).Path;oldManifestPaths=@(Get-ChildItem -LiteralPath 'decompiled/roundtrip-candidates/render-input-v5/evidence' -File | Select-Object -ExpandProperty Name);sourcePaths=@(Get-ChildItem -LiteralPath 'decompiled/roundtrip-candidates/render-input-v5/sources' -Recurse -File | Select-Object -ExpandProperty FullName)} | ConvertTo-Json -Depth 5",
+      "exitCode": 0,
+      "targetExperiments": 0
+    },
+    {
+      "order": 2,
+      "command": "& 'decompiled/roundtrip-candidates/render-composite-v6/inspect.ps1' -Mode Initialize",
+      "exitCode": 0,
+      "targetExperiments": 0,
+      "result": "326 original before pins; zero unavailable historical inputs; zero drift"
+    },
+    {
+      "order": 3,
+      "command": "& 'decompiled/roundtrip-candidates/render-composite-v6/inspect.ps1' -Mode Analyze",
+      "exitCode": 0,
+      "targetExperiments": 0,
+      "result": "14 full residuals, 10 installed compiler source entries, 7 historical composite output archive entries"
+    },
+    {
+      "order": 4,
+      "command": "& 'decompiled/roundtrip-candidates/render-composite-v6/trial-01.ps1'",
+      "exitCode": 0,
+      "targetExperiments": 1,
+      "result": "Seven exact child receipts; strict child exit 1 retained"
+    },
+    {
+      "order": 5,
+      "command": "& 'decompiled/roundtrip-candidates/render-composite-v6/assess.ps1'",
+      "exitCode": 0,
+      "targetExperiments": 0,
+      "result": "Single local-type refinement validated; fourteen facts remain; all new outputs archived"
+    },
+    {
+      "order": 6,
+      "command": "& 'decompiled/roundtrip-candidates/render-composite-v6/seal.ps1'",
+      "exitCode": 0,
+      "targetExperiments": 0,
+      "result": "All seal validations succeeded before terminal inventory write"
+    }
+  ],
+  "notTargetExperiments": "Native file read/grep/patch calls and metadata helper invocations are not compiler/oracle experiments.",
+  "postSeal": "Only read-only inventory verification is allowed; it launches no target/compiler/tool JVM."
+}

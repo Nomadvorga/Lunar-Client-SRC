@@ -1,0 +1,48 @@
+[
+  {
+    "source": "com/lunarclient/apollo/module/ApolloModule.java",
+    "rawSha256": "b52a537696581e2254a10beb740e91fa92b64addba9995dc98658a5c8d7ec8d9",
+    "candidateSha256": "e7aa7dfe4713617d5cdef27620895e996420ca4b5badf5bd7f2716abdc797613",
+    "replacements": [
+      {
+        "from": "        this.id = this.definition().id();\n        return this.id;",
+        "to": "        return this.id = this.definition().id();"
+      },
+      {
+        "from": "        this.name = this.definition().name();\n        return this.name;",
+        "to": "        return this.name = this.definition().name();"
+      },
+      {
+        "from": "        this.configTarget = this.definition().configTarget();\n        return this.configTarget;",
+        "to": "        return this.configTarget = this.definition().configTarget();"
+      }
+    ],
+    "basis": "Original getId/getName/getConfigTarget each has dup_x1 then putfield/areturn. Source assignment-expression returns preserve exactly that evaluation and stack shape. New hypothesis addresses all fifteen instruction/max facts from v4, leaving definition StackMapTable measured separately.",
+    "outputClassTransformation": false
+  },
+  {
+    "source": "com/lunarclient/apollo/stats/ApolloStatsThread.java",
+    "rawSha256": "2dd1810298a627c4b6b7a450d73bee1427621b8c8e56cff5b25cb46e167baaf2",
+    "candidateSha256": "ac1d1ff4ef7478988d97946cfeefffc2dc1df1094acda8a0f64a22e26eff13ff",
+    "replacements": [
+      {
+        "from": "                Object object;\n",
+        "to": ""
+      },
+      {
+        "from": "                    object = ApolloManager.getMetadataManager();\n                    serverHeartbeatRequestBuilder.metadata(object.extract());\n                    object.clear();",
+        "to": "                    com.lunarclient.apollo.stats.metadata.ApolloMetadataManager metadataManager = ApolloManager.getMetadataManager();\n                    serverHeartbeatRequestBuilder.metadata(metadataManager.extract());\n                    metadataManager.clear();"
+      },
+      {
+        "from": "                serverHeartbeatRequest = serverHeartbeatRequestBuilder.build();\n                object = serverHeartbeatRequest;\n                ApolloManager.getHttpManager().request(serverHeartbeatRequest).onFailure(arg_0 -> ApolloStatsThread.lambda$run$0((ServerHeartbeatRequest)object, arg_0));",
+        "to": "                final ServerHeartbeatRequest capturedRequest = serverHeartbeatRequest = serverHeartbeatRequestBuilder.build();\n                ApolloManager.getHttpManager().request(serverHeartbeatRequest).onFailure(throwable -> ApolloHttpManager.handleError(\"Failed to send heartbeat!\", throwable, capturedRequest));"
+      },
+      {
+        "from": "    private static /* synthetic */ void lambda$run$0(ServerHeartbeatRequest serverHeartbeatRequest, Throwable throwable) {\n        ApolloHttpManager.handleError(\"Failed to send heartbeat!\", throwable, serverHeartbeatRequest);\n    }\n\n",
+        "to": ""
+      }
+    ],
+    "basis": "Original run uses metadata manager in slot10 only in its branch, then stores the built request with dup/astore_1/astore10 and captures it in lambda$run$0. Restore typed branch-local and final assignment-expression capture; express the existing synthetic lambda body as Java lambda so javac, rather than a hand-declared pseudo-synthetic method, emits ACC_SYNTHETIC. No output member-name patch or transformed dependency view.",
+    "outputClassTransformation": false
+  }
+]

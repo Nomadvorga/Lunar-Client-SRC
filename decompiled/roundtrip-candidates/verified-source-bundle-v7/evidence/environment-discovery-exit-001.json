@@ -1,0 +1,7 @@
+{
+  "phase": "read-only environment and owned-scope discovery",
+  "command": "Get-Command py,python3,node -ErrorAction SilentlyContinue | Select-Object Name,Source; Get-Item 'D:/projects/Lunar-client-crack/decompiled/roundtrip-candidates/verified-source-bundle-v7','D:/projects/Lunar-client-crack/fabric-mod/docs/deobfuscation/roundtrip/verified-source-bundle-v7.md' -ErrorAction SilentlyContinue | Select-Object FullName",
+  "exit_code": 1,
+  "stdout": "py.exe and python3.exe point to WindowsApps aliases; node.exe is C:/Program Files/nodejs/node.exe. No existing assigned v7 subtree/document items were returned.",
+  "explanation": "The new owned paths did not yet exist. Get-Item used SilentlyContinue; this discovery made no changes. No old compiler or other historical entrypoint was run."
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "verified-source-execution-notes-v5",
+  "status": "FREEZE_AND_INDEPENDENT_AUDIT_COMPLETE",
+  "targetCompilerInvocations": 0,
+  "oracleInvocations": 0,
+  "targetClassLoadingOrExecution": false,
+  "historicalExperimentsOrFixturesReplayed": false,
+  "gitCommands": 0,
+  "subagents": 0,
+  "preparation": {
+    "command": "Prepare-VerifiedSelectionV5.ps1 -RepoRoot .",
+    "exitCode": 0,
+    "ordinaryClasses": 155,
+    "adaptedClasses": 23,
+    "sourceUnits": 128,
+    "initialSelectionSha256": "e4c71f63399e0f3e524a26a802cdfdc14a20575fd5e60a5130251c1c32cd8ce5",
+    "note": "The asynchronous preparation pinned an intermediate owned-helper revision. Preflight refresh receipts preserve the subsequent helper-only corrections without changing any historical input or class/source selection."
+  },
+  "readOnlyIndependentPreflight": {
+    "exitCode": 0,
+    "selectedClasses": 178,
+    "uniqueExternalGeneratedClassFilesHashChecked": 224,
+    "transformProofProjectionsChecked": 92,
+    "classesAbsentFromRecordedCompilerEmissionLists": 0,
+    "errors": [],
+    "method": "Node.js local file SHA256 and authentic JSON/JSONL projection comparison; no class loading, compilation, historical command execution, or oracle."
+  },
+  "validationAttempts": [
+    {
+      "command": "Test-VerifiedBundleV5.ps1 -RepoRoot .",
+      "exitCode": 0,
+      "controls": 25,
+      "result": "PASS",
+      "receiptSha256": "9e61d19c237e910c998dce0a8c77c3efe945bb8963189ce22a1890a97dd83cc3",
+      "completedSuiteReplayed": false
+    },
+    {
+      "command": "Test-SupplementalV5.ps1 -RepoRoot .",
+      "exitCode": 0,
+      "controls": 1,
+      "result": "PASS",
+      "materiallyDistinctControl": "Remove an actually byte-identical intermediate stage; confirm required sequence rejection before output.",
+      "completedSuiteReplayed": false
+    }
+  ],
+  "supportCaptureAttempts": [
+    {
+      "command": "Capture-HistoricalDetailsV5.ps1 -RepoRoot .",
+      "exitCode": 1,
+      "phase": "Before any output creation",
+      "reason": "Dot-sourcing the unchanged library leaves a typed Selection variable; the new capture script initially reused that variable name for parsed data. Renamed the local variable."
+    },
+    {
+      "command": "Capture-HistoricalDetailsV5.ps1 -RepoRoot .",
+      "exitCode": 0,
+      "result": "CAPTURED",
+      "strictReportFiles": 44,
+      "failureObservationRows": 63,
+      "eventArgumentOptions": 18,
+      "historicalCommandsExecuted": false
+    }
+  ],
+  "freezeAttempts": [
+    {
+      "command": "Freeze-VerifiedBundleV5.ps1 -RepoRoot .",
+      "exitCode": 0,
+      "result": "FROZEN",
+      "realFreezes": 1,
+      "ordinaryClasses": 155,
+      "adaptedClasses": 23,
+      "sourceUnits": 128,
+      "selectionSha256": "3f27d761c90a7eee950d123ce9f85456714b46338942f600a19283207de5f32c",
+      "payloadInventorySha256": "46298a37e76c1aa3884f8b347b75763cdbf5c3a0a0dfe15b07a1dd17e5201f07",
+      "payloadReceiptSha256": "82df4ee5d26529dccadb5a22859a498d82371daebc319df590ce86b668c1ea34"
+    }
+  ],
+  "auditAttempts": [
+    {
+      "command": "Audit-VerifiedBundleV5.ps1 -RepoRoot .",
+      "exitCode": 0,
+      "result": "PASS",
+      "payloadFilesVerified": 826,
+      "adaptedClassStages": 46,
+      "externalClassHashChecksIncludingRepeatedEndpoints": 448,
+      "finalSelectedProofReports": 20,
+      "finalSelectedScopeFailureObservations": 12,
+      "unprovenTopLevelOwnerDeclarations": 2,
+      "dependencyArchives": 25,
+      "dependencyClassStreamsScanned": 31261,
+      "distinctOriginalClassStreamHashes": 17432,
+      "copiedOriginalClassBytes": 0,
+      "copiedGeneratedTargetClassFiles": 0
+    }
+  ],
+  "terminalSeal": {
+    "command": "Seal-VerifiedBundleV5.ps1 -RepoRoot .",
+    "completionEvidence": "Terminal inventory.json and the shell-returned SEALED result are written after this record. The inventory covers this record; its own SHA256 is returned outside the inventoried artifacts to avoid circular hashing."
+  }
+}

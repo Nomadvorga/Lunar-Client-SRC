@@ -1,0 +1,24 @@
+{
+  "measurementReplays": 0,
+  "targetExecutionIncidents": 0,
+  "notes": [
+    {
+      "kind": "unavailable-path",
+      "action": "glob tools/**/*.jar",
+      "result": "tools directory does not exist; located existing dependency by sealed evidence path; no compiler/oracle invocation"
+    },
+    {
+      "kind": "preflight-command",
+      "exit": 1,
+      "command": "Get-ChildItem decompiled/render-complete/raw/com/moonsworth/lunar/client/util -File -Filter *.java | Where-Object Length -lt 6500 | Sort-Object Length | ForEach-Object { ... source imports ... }",
+      "result": "No output; discovery moved to owned Node script; no target compilation or oracle invocation"
+    },
+    {
+      "kind": "preflight-command",
+      "exit": 1,
+      "command": "py --version; Get-ChildItem ...; Get-Content ...",
+      "result": "No output; Python launcher unavailable for useful work; subsequent discovery used installed Node, no downloads. This was tool discovery, not a compiler scope."
+    }
+  ],
+  "inputTiming": "Coordination/FIFTH and orientation files were initially read before guard creation; their fingerprints and every raw source/dependency/oracle/JDK pin were captured before first target compiler/oracle use. Additional read-only sealed pointer records were pinned before subsequent measurement; no protected input was written."
+}

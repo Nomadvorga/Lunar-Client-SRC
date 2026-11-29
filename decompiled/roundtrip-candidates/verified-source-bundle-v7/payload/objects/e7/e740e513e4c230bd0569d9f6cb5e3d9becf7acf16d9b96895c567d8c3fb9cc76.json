@@ -1,0 +1,27 @@
+{
+  "source": {
+    "path": "decompiled/roundtrip-candidates/hud-editor-v5/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java",
+    "sha256": "cae0692eba663f3a41af2dc9003d5474c6e7b55c5f6b3af1646dfe962dca2441",
+    "bytes": 18628
+  },
+  "baselineReport": {
+    "path": "decompiled/roundtrip-candidates/hud-editor-v5/evidence/trial-01.facts.json",
+    "sha256": "bde3806cfe787daec8c26129b2037d8c78d3b072b6dfb93ee951eabe6630dc7d",
+    "bytes": 136909
+  },
+  "repairs": [
+    {
+      "change": "Replace decompiler continue forms by positive guarded bodies in size accumulation, maximum selection, spacer counting and distribution",
+      "evidence": "Original javap: getWidth/getHeight PCs 72 ifne 97 and 175 ifle 181; horizontal/vertical draw spacer count PC62 ifeq 68 and terminal distribution ifeq fallthrough. Extra goto instructions in trial-01 are absent in originals."
+    },
+    {
+      "change": "Declare nested spacer, enum, alignment wrapper in that order",
+      "evidence": "Original NestMembers order is $1, wrapper, enum, spacer; javac emits reverse named declaration order; trial-01 has $1, spacer, wrapper, enum."
+    }
+  ],
+  "acceptedPreviouslyEmittedSourcesNotRecompiled": [
+    "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+    "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+  ],
+  "knownResidual": "Generated static synthetic switch field identity has no applicable existing generic transformer; captured-field restorer explicitly accepts only instance captures. Do not weaken it."
+}

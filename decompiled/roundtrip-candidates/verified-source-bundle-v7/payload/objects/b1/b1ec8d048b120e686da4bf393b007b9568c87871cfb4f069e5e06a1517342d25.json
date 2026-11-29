@@ -1,0 +1,12 @@
+{
+  "bytecode_justification": [
+    "Original alpha-check instructions 33..37: if_icmpge loop-tail; iconst_1; ireturn; iinc slot4 -1; goto loop-head.",
+    "Original alpha-fill instructions 23..31: aload_3; iload slot4; dup2; iaload; ldc ff000000; ior; iastore; iinc slot4 -1; goto. Original limits [8,5]."
+  ],
+  "source_scope": [
+    "com/moonsworth/lunar/client/util/COCCOICCHCIOHCHHOHOCIHOHOICIIH"
+  ],
+  "hypothesis": "Positive alpha<200 guard removes decompiler continue/goto; indexed compound OR inside descending for-loop reproduces original dup2/iaload/iastore and original five local slots. Compile only the failing texture source, preserving accepted render-buffer trial01 bytes.",
+  "source_sha256": "c9ed66a09d08f99b550c553f5150c49d35e6a39a326e764863f3b770a6c9b12e",
+  "target_compiler_invocation": 2
+}

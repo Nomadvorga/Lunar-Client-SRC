@@ -1,0 +1,21 @@
+[
+  {
+    "command": "Get-Command python | Select-Object -ExpandProperty Source",
+    "exit": 0,
+    "result": "WindowsApps python execution alias"
+  },
+  {
+    "command": "python --version",
+    "exit": 1,
+    "stderr": "Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases."
+  },
+  {
+    "command": "Get-Command node, javac -ErrorAction SilentlyContinue | Select-Object Name,Source",
+    "exit": 0,
+    "result": {
+      "node": "C:/Program Files/nodejs/node.exe",
+      "javac": "C:/Program Files/Eclipse Adoptium/jdk-25.0.4.7-hotspot/bin/javac.exe"
+    },
+    "note": "PATH compiler discovery only; not used to compile candidates."
+  }
+]

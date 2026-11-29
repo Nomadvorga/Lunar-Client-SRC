@@ -1,0 +1,1192 @@
+{
+  "sourceArchive": {
+    "path": "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/lib/src.zip",
+    "sha256": "25ec3c49d851fda19da74aacef8cf33a67918026b9ac49d55e3b03af1baf4d4f",
+    "bytes": 50891593
+  },
+  "entry": "jdk.compiler/com/sun/tools/javac/jvm/Code.java",
+  "entrySha256": "b71e45dd12ac2dbd7e0d9a74be5f6f3ab09ab3384b2f6a3396a164442b63c755",
+  "selection": "Exact local installed source excerpts; no compiler invocation.",
+  "lines": [
+    {
+      "line": 505,
+      "text": "     */"
+    },
+    {
+      "line": 506,
+      "text": "    public void emitop0(int op) {"
+    },
+    {
+      "line": 507,
+      "text": "        emitop(op);"
+    },
+    {
+      "line": 508,
+      "text": "        if (!alive) return;"
+    },
+    {
+      "line": 509,
+      "text": "        switch (op) {"
+    },
+    {
+      "line": 510,
+      "text": "        case aaload: {"
+    },
+    {
+      "line": 511,
+      "text": "            state.pop(1);// index"
+    },
+    {
+      "line": 512,
+      "text": "            Type a = state.stack[state.stacksize-1];"
+    },
+    {
+      "line": 513,
+      "text": "            Assert.check(!a.hasTag(BOT)); // null type as is cannot be indexed."
+    },
+    {
+      "line": 514,
+      "text": "            state.pop(1);"
+    },
+    {
+      "line": 515,
+      "text": "            state.push(types.erasure(types.elemtype(a))); }"
+    },
+    {
+      "line": 516,
+      "text": "            break;"
+    },
+    {
+      "line": 517,
+      "text": "        case goto_:"
+    },
+    {
+      "line": 518,
+      "text": "            markDead();"
+    },
+    {
+      "line": 519,
+      "text": "            break;"
+    },
+    {
+      "line": 520,
+      "text": "        case nop:"
+    },
+    {
+      "line": 521,
+      "text": "        case ineg:"
+    },
+    {
+      "line": 522,
+      "text": "        case lneg:"
+    },
+    {
+      "line": 523,
+      "text": "        case fneg:"
+    },
+    {
+      "line": 524,
+      "text": "        case dneg:"
+    },
+    {
+      "line": 525,
+      "text": "            break;"
+    },
+    {
+      "line": 526,
+      "text": "        case aconst_null:"
+    },
+    {
+      "line": 527,
+      "text": "            state.push(syms.botType);"
+    },
+    {
+      "line": 528,
+      "text": "            break;"
+    },
+    {
+      "line": 529,
+      "text": "        case iconst_m1:"
+    },
+    {
+      "line": 1052,
+      "text": "        case putfield:"
+    },
+    {
+      "line": 1053,
+      "text": "            state.pop(((Symbol)data).erasure(types));"
+    },
+    {
+      "line": 1054,
+      "text": "            state.pop(1); // object ref"
+    },
+    {
+      "line": 1055,
+      "text": "            break;"
+    },
+    {
+      "line": 1056,
+      "text": "        case getfield:"
+    },
+    {
+      "line": 1057,
+      "text": "            state.pop(1); // object ref"
+    },
+    {
+      "line": 1058,
+      "text": "            state.push(((Symbol)data).erasure(types));"
+    },
+    {
+      "line": 1059,
+      "text": "            break;"
+    },
+    {
+      "line": 1060,
+      "text": "        case checkcast: {"
+    },
+    {
+      "line": 1061,
+      "text": "            state.pop(1); // object ref"
+    },
+    {
+      "line": 1062,
+      "text": "            Type t = types.erasure((Type)data);"
+    },
+    {
+      "line": 1063,
+      "text": "            state.push(t);"
+    },
+    {
+      "line": 1064,
+      "text": "            break; }"
+    },
+    {
+      "line": 1065,
+      "text": "        case ldc2w:"
+    },
+    {
+      "line": 1066,
+      "text": "            state.push(types.constantType((LoadableConstant)data));"
+    },
+    {
+      "line": 1067,
+      "text": "            break;"
+    },
+    {
+      "line": 1068,
+      "text": "        case instanceof_:"
+    },
+    {
+      "line": 1069,
+      "text": "            state.pop(1);"
+    },
+    {
+      "line": 1070,
+      "text": "            state.push(syms.intType);"
+    },
+    {
+      "line": 1071,
+      "text": "            break;"
+    },
+    {
+      "line": 1072,
+      "text": "        case ldc2:"
+    },
+    {
+      "line": 1073,
+      "text": "            state.push(types.constantType((LoadableConstant)data));"
+    },
+    {
+      "line": 1074,
+      "text": "            break;"
+    },
+    {
+      "line": 1075,
+      "text": "        case jsr:"
+    },
+    {
+      "line": 1076,
+      "text": "            break;"
+    },
+    {
+      "line": 1238,
+      "text": "    /** The last PC at which we generated a stack map. */"
+    },
+    {
+      "line": 1239,
+      "text": "    int lastStackMapPC = -1;"
+    },
+    {
+      "line": 1240,
+      "text": ""
+    },
+    {
+      "line": 1241,
+      "text": "    /** The last stack map frame in StackMapTable. */"
+    },
+    {
+      "line": 1242,
+      "text": "    StackMapFrame lastFrame = null;"
+    },
+    {
+      "line": 1243,
+      "text": ""
+    },
+    {
+      "line": 1244,
+      "text": "    /** The stack map frame before the last one. */"
+    },
+    {
+      "line": 1245,
+      "text": "    StackMapFrame frameBeforeLast = null;"
+    },
+    {
+      "line": 1246,
+      "text": ""
+    },
+    {
+      "line": 1247,
+      "text": "    /** Emit a stack map entry.  */"
+    },
+    {
+      "line": 1248,
+      "text": "    public void emitStackMap() {"
+    },
+    {
+      "line": 1249,
+      "text": "        int pc = curCP();"
+    },
+    {
+      "line": 1250,
+      "text": "        if (!needStackMap) return;"
+    },
+    {
+      "line": 1251,
+      "text": ""
+    },
+    {
+      "line": 1252,
+      "text": ""
+    },
+    {
+      "line": 1253,
+      "text": ""
+    },
+    {
+      "line": 1254,
+      "text": "        switch (stackMap) {"
+    },
+    {
+      "line": 1255,
+      "text": "            case CLDC:"
+    },
+    {
+      "line": 1256,
+      "text": "                emitCLDCStackMap(pc, getLocalsSize());"
+    },
+    {
+      "line": 1257,
+      "text": "                break;"
+    },
+    {
+      "line": 1258,
+      "text": "            case JSR202:"
+    },
+    {
+      "line": 1259,
+      "text": "                emitStackMapFrame(pc, getLocalsSize());"
+    },
+    {
+      "line": 1260,
+      "text": "                break;"
+    },
+    {
+      "line": 1261,
+      "text": "            default:"
+    },
+    {
+      "line": 1262,
+      "text": "                throw new AssertionError(\"Should have chosen a stackmap format\");"
+    },
+    {
+      "line": 1270,
+      "text": "        for (int i=max_locals-1; i>=0; i--) {"
+    },
+    {
+      "line": 1271,
+      "text": "            if (state.defined.isMember(i) && lvar[i] != null) {"
+    },
+    {
+      "line": 1272,
+      "text": "                nextLocal = i + width(lvar[i].sym.erasure(types));"
+    },
+    {
+      "line": 1273,
+      "text": "                break;"
+    },
+    {
+      "line": 1274,
+      "text": "            }"
+    },
+    {
+      "line": 1275,
+      "text": "        }"
+    },
+    {
+      "line": 1276,
+      "text": "        return nextLocal;"
+    },
+    {
+      "line": 1277,
+      "text": "    }"
+    },
+    {
+      "line": 1278,
+      "text": ""
+    },
+    {
+      "line": 1279,
+      "text": "    /** Emit a CLDC stack map frame. */"
+    },
+    {
+      "line": 1280,
+      "text": "    void emitCLDCStackMap(int pc, int localsSize) {"
+    },
+    {
+      "line": 1281,
+      "text": "        if (lastStackMapPC == pc) {"
+    },
+    {
+      "line": 1282,
+      "text": "            // drop existing stackmap at this offset"
+    },
+    {
+      "line": 1283,
+      "text": "            stackMapBuffer[--stackMapBufferSize] = null;"
+    },
+    {
+      "line": 1284,
+      "text": "        }"
+    },
+    {
+      "line": 1285,
+      "text": "        lastStackMapPC = pc;"
+    },
+    {
+      "line": 1286,
+      "text": ""
+    },
+    {
+      "line": 1287,
+      "text": "        if (stackMapBuffer == null) {"
+    },
+    {
+      "line": 1288,
+      "text": "            stackMapBuffer = new StackMapFrame[20];"
+    },
+    {
+      "line": 1289,
+      "text": "        } else {"
+    },
+    {
+      "line": 1290,
+      "text": "            stackMapBuffer = ArrayUtils.ensureCapacity(stackMapBuffer, stackMapBufferSize);"
+    },
+    {
+      "line": 1291,
+      "text": "        }"
+    },
+    {
+      "line": 1292,
+      "text": "        StackMapFrame frame ="
+    },
+    {
+      "line": 1293,
+      "text": "            stackMapBuffer[stackMapBufferSize++] = new StackMapFrame();"
+    },
+    {
+      "line": 1294,
+      "text": "        frame.pc = pc;"
+    },
+    {
+      "line": 1295,
+      "text": ""
+    },
+    {
+      "line": 1296,
+      "text": "        frame.locals = new Type[localsSize];"
+    },
+    {
+      "line": 1297,
+      "text": "        for (int i=0; i<localsSize; i++) {"
+    },
+    {
+      "line": 1298,
+      "text": "            if (state.defined.isMember(i) && lvar[i] != null) {"
+    },
+    {
+      "line": 1299,
+      "text": "                Type vtype = lvar[i].sym.type;"
+    },
+    {
+      "line": 1300,
+      "text": "                if (!(vtype instanceof UninitializedType))"
+    },
+    {
+      "line": 1301,
+      "text": "                    vtype = types.erasure(vtype);"
+    },
+    {
+      "line": 1302,
+      "text": "                frame.locals[i] = vtype;"
+    },
+    {
+      "line": 1303,
+      "text": "            }"
+    },
+    {
+      "line": 1304,
+      "text": "        }"
+    },
+    {
+      "line": 1305,
+      "text": "        frame.stack = new Type[state.stacksize];"
+    },
+    {
+      "line": 1306,
+      "text": "        for (int i=0; i<state.stacksize; i++)"
+    },
+    {
+      "line": 1307,
+      "text": "            frame.stack[i] = state.stack[i];"
+    },
+    {
+      "line": 1308,
+      "text": "    }"
+    },
+    {
+      "line": 1309,
+      "text": ""
+    },
+    {
+      "line": 1310,
+      "text": "    void emitStackMapFrame(int pc, int localsSize) {"
+    },
+    {
+      "line": 1311,
+      "text": "        if (lastFrame == null) {"
+    },
+    {
+      "line": 1312,
+      "text": "            // first frame"
+    },
+    {
+      "line": 1313,
+      "text": "            lastFrame = getInitialFrame();"
+    },
+    {
+      "line": 1314,
+      "text": "        } else if (lastFrame.pc == pc) {"
+    },
+    {
+      "line": 1315,
+      "text": "            // drop existing stackmap at this offset"
+    },
+    {
+      "line": 1316,
+      "text": "            stackMapTableBuffer[--stackMapBufferSize] = null;"
+    },
+    {
+      "line": 1317,
+      "text": "            lastFrame = frameBeforeLast;"
+    },
+    {
+      "line": 1318,
+      "text": "            frameBeforeLast = null;"
+    },
+    {
+      "line": 1319,
+      "text": "        }"
+    },
+    {
+      "line": 1320,
+      "text": ""
+    },
+    {
+      "line": 1321,
+      "text": "        StackMapFrame frame = new StackMapFrame();"
+    },
+    {
+      "line": 1322,
+      "text": "        frame.pc = pc;"
+    },
+    {
+      "line": 1323,
+      "text": ""
+    },
+    {
+      "line": 1324,
+      "text": "        int localCount = 0;"
+    },
+    {
+      "line": 1325,
+      "text": "        Type[] locals = new Type[localsSize];"
+    },
+    {
+      "line": 1326,
+      "text": "        for (int i=0; i<localsSize; i++, localCount++) {"
+    },
+    {
+      "line": 1327,
+      "text": "            if (state.defined.isMember(i) && lvar[i] != null) {"
+    },
+    {
+      "line": 1328,
+      "text": "                Type vtype = lvar[i].sym.type;"
+    },
+    {
+      "line": 1329,
+      "text": "                if (!(vtype instanceof UninitializedType))"
+    },
+    {
+      "line": 1330,
+      "text": "                    vtype = types.erasure(vtype);"
+    },
+    {
+      "line": 1331,
+      "text": "                locals[i] = vtype;"
+    },
+    {
+      "line": 1332,
+      "text": "                if (width(vtype) > 1) i++;"
+    },
+    {
+      "line": 1333,
+      "text": "            }"
+    },
+    {
+      "line": 1334,
+      "text": "        }"
+    },
+    {
+      "line": 1335,
+      "text": "        frame.locals = new Type[localCount];"
+    },
+    {
+      "line": 1336,
+      "text": "        for (int i=0, j=0; i<localsSize; i++, j++) {"
+    },
+    {
+      "line": 1337,
+      "text": "            Assert.check(j < localCount);"
+    },
+    {
+      "line": 1338,
+      "text": "            frame.locals[j] = locals[i];"
+    },
+    {
+      "line": 1339,
+      "text": "            if (width(locals[i]) > 1) i++;"
+    },
+    {
+      "line": 1340,
+      "text": "        }"
+    },
+    {
+      "line": 1341,
+      "text": ""
+    },
+    {
+      "line": 1342,
+      "text": "        int stackCount = 0;"
+    },
+    {
+      "line": 1343,
+      "text": "        for (int i=0; i<state.stacksize; i++) {"
+    },
+    {
+      "line": 1344,
+      "text": "            if (state.stack[i] != null) {"
+    },
+    {
+      "line": 1345,
+      "text": "                stackCount++;"
+    },
+    {
+      "line": 1346,
+      "text": "            }"
+    },
+    {
+      "line": 1347,
+      "text": "        }"
+    },
+    {
+      "line": 1348,
+      "text": "        frame.stack = new Type[stackCount];"
+    },
+    {
+      "line": 1349,
+      "text": "        stackCount = 0;"
+    },
+    {
+      "line": 1350,
+      "text": "        for (int i=0; i<state.stacksize; i++) {"
+    },
+    {
+      "line": 1351,
+      "text": "            if (state.stack[i] != null) {"
+    },
+    {
+      "line": 1352,
+      "text": "                frame.stack[stackCount++] = types.erasure(state.stack[i]);"
+    },
+    {
+      "line": 1353,
+      "text": "            }"
+    },
+    {
+      "line": 1354,
+      "text": "        }"
+    },
+    {
+      "line": 1355,
+      "text": ""
+    },
+    {
+      "line": 1356,
+      "text": "        if (stackMapTableBuffer == null) {"
+    },
+    {
+      "line": 1357,
+      "text": "            stackMapTableBuffer = new StackMapTableFrame[20];"
+    },
+    {
+      "line": 1358,
+      "text": "        } else {"
+    },
+    {
+      "line": 1359,
+      "text": "            stackMapTableBuffer = ArrayUtils.ensureCapacity("
+    },
+    {
+      "line": 1360,
+      "text": "                                    stackMapTableBuffer,"
+    },
+    {
+      "line": 1361,
+      "text": "                                    stackMapBufferSize);"
+    },
+    {
+      "line": 1362,
+      "text": "        }"
+    },
+    {
+      "line": 1363,
+      "text": "        stackMapTableBuffer[stackMapBufferSize++] ="
+    },
+    {
+      "line": 1364,
+      "text": "                StackMapTableFrame.getInstance(frame, lastFrame.pc, lastFrame.locals, types);"
+    },
+    {
+      "line": 1365,
+      "text": ""
+    },
+    {
+      "line": 1366,
+      "text": "        frameBeforeLast = lastFrame;"
+    },
+    {
+      "line": 1371,
+      "text": "        StackMapFrame frame = new StackMapFrame();"
+    },
+    {
+      "line": 1372,
+      "text": "        List<Type> arg_types = ((MethodType)meth.externalType(types)).argtypes;"
+    },
+    {
+      "line": 1373,
+      "text": "        int len = arg_types.length();"
+    },
+    {
+      "line": 1374,
+      "text": "        int count = 0;"
+    },
+    {
+      "line": 1375,
+      "text": "        if (!meth.isStatic()) {"
+    },
+    {
+      "line": 1376,
+      "text": "            Type thisType = meth.owner.type;"
+    },
+    {
+      "line": 1377,
+      "text": "            frame.locals = new Type[len+1];"
+    },
+    {
+      "line": 1378,
+      "text": "            if (meth.isConstructor() && thisType != syms.objectType) {"
+    },
+    {
+      "line": 1379,
+      "text": "                frame.locals[count++] = UninitializedType.uninitializedThis(thisType);"
+    },
+    {
+      "line": 1380,
+      "text": "            } else {"
+    },
+    {
+      "line": 1381,
+      "text": "                frame.locals[count++] = types.erasure(thisType);"
+    },
+    {
+      "line": 1382,
+      "text": "            }"
+    },
+    {
+      "line": 1383,
+      "text": "        } else {"
+    },
+    {
+      "line": 1384,
+      "text": "            frame.locals = new Type[len];"
+    },
+    {
+      "line": 1385,
+      "text": "        }"
+    },
+    {
+      "line": 1386,
+      "text": "        for (Type arg_type : arg_types) {"
+    },
+    {
+      "line": 1387,
+      "text": "            frame.locals[count++] = types.erasure(arg_type);"
+    },
+    {
+      "line": 1388,
+      "text": "        }"
+    },
+    {
+      "line": 1389,
+      "text": "        frame.pc = -1;"
+    },
+    {
+      "line": 1390,
+      "text": "        frame.stack = null;"
+    },
+    {
+      "line": 1391,
+      "text": "        return frame;"
+    },
+    {
+      "line": 1392,
+      "text": "    }"
+    },
+    {
+      "line": 1393,
+      "text": ""
+    },
+    {
+      "line": 1394,
+      "text": ""
+    },
+    {
+      "line": 1395,
+      "text": "/**************************************************************************"
+    },
+    {
+      "line": 1396,
+      "text": " * Operations having to do with jumps"
+    },
+    {
+      "line": 1397,
+      "text": " *************************************************************************/"
+    },
+    {
+      "line": 1398,
+      "text": ""
+    },
+    {
+      "line": 1399,
+      "text": "    /** A chain represents a list of unresolved jumps. Jump locations"
+    },
+    {
+      "line": 1400,
+      "text": "     *  are sorted in decreasing order."
+    },
+    {
+      "line": 1401,
+      "text": "     */"
+    },
+    {
+      "line": 1766,
+      "text": ""
+    },
+    {
+      "line": 1767,
+      "text": "        /** Force the top of the stack to be treated as this supertype"
+    },
+    {
+      "line": 1768,
+      "text": "         *  of its current type. */"
+    },
+    {
+      "line": 1769,
+      "text": "        void forceStackTop(Type t) {"
+    },
+    {
+      "line": 1770,
+      "text": "            if (!alive) return;"
+    },
+    {
+      "line": 1771,
+      "text": "            switch (t.getTag()) {"
+    },
+    {
+      "line": 1772,
+      "text": "            case CLASS:"
+    },
+    {
+      "line": 1773,
+      "text": "            case ARRAY:"
+    },
+    {
+      "line": 1774,
+      "text": "                int width = width(t);"
+    },
+    {
+      "line": 1775,
+      "text": "                Type old = stack[stacksize-width];"
+    },
+    {
+      "line": 1776,
+      "text": "                Assert.check(types.isSubtype(types.erasure(old),"
+    },
+    {
+      "line": 1777,
+      "text": "                                       types.erasure(t)));"
+    },
+    {
+      "line": 1778,
+      "text": "                stack[stacksize-width] = t;"
+    },
+    {
+      "line": 1779,
+      "text": "                break;"
+    },
+    {
+      "line": 1780,
+      "text": "            default:"
+    },
+    {
+      "line": 1781,
+      "text": "            }"
+    },
+    {
+      "line": 1782,
+      "text": "        }"
+    },
+    {
+      "line": 1783,
+      "text": ""
+    },
+    {
+      "line": 1784,
+      "text": "        void markInitialized(UninitializedType old) {"
+    },
+    {
+      "line": 1785,
+      "text": "            Type newtype = old.initializedType();"
+    },
+    {
+      "line": 1786,
+      "text": "            for (int i=0; i<stacksize; i++) {"
+    },
+    {
+      "line": 1787,
+      "text": "                if (stack[i] == old) stack[i] = newtype;"
+    },
+    {
+      "line": 1788,
+      "text": "            }"
+    },
+    {
+      "line": 1789,
+      "text": "            for (int i=0; i<lvar.length; i++) {"
+    },
+    {
+      "line": 1790,
+      "text": "                LocalVar lv = lvar[i];"
+    },
+    {
+      "line": 1791,
+      "text": "                if (lv != null && lv.sym.type == old) {"
+    },
+    {
+      "line": 1820,
+      "text": ""
+    },
+    {
+      "line": 1821,
+      "text": "        Type error() {"
+    },
+    {
+      "line": 1822,
+      "text": "            throw new AssertionError(\"inconsistent stack types at join point\");"
+    },
+    {
+      "line": 1823,
+      "text": "        }"
+    },
+    {
+      "line": 1824,
+      "text": ""
+    },
+    {
+      "line": 1825,
+      "text": "        void dump() {"
+    },
+    {
+      "line": 1826,
+      "text": "            dump(-1);"
+    },
+    {
+      "line": 1827,
+      "text": "        }"
+    },
+    {
+      "line": 1828,
+      "text": ""
+    },
+    {
+      "line": 1829,
+      "text": "        void dump(int pc) {"
+    },
+    {
+      "line": 1830,
+      "text": "            System.err.print(\"stackMap for \" + meth.owner + \".\" + meth);"
+    },
+    {
+      "line": 1831,
+      "text": "            if (pc == -1)"
+    },
+    {
+      "line": 1832,
+      "text": "                System.out.println();"
+    },
+    {
+      "line": 1833,
+      "text": "            else"
+    },
+    {
+      "line": 1834,
+      "text": "                System.out.println(\" at \" + pc);"
+    },
+    {
+      "line": 1835,
+      "text": "            System.err.println(\" stack (from bottom):\");"
+    },
+    {
+      "line": 1836,
+      "text": "            for (int i=0; i<stacksize; i++)"
+    },
+    {
+      "line": 1837,
+      "text": "                System.err.println(\"  \" + i + \": \" + stack[i]);"
+    },
+    {
+      "line": 1838,
+      "text": ""
+    },
+    {
+      "line": 1839,
+      "text": "            int lastLocal = 0;"
+    },
+    {
+      "line": 1840,
+      "text": "            for (int i=max_locals-1; i>=0; i--) {"
+    },
+    {
+      "line": 1841,
+      "text": "                if (defined.isMember(i)) {"
+    },
+    {
+      "line": 1842,
+      "text": "                    lastLocal = i;"
+    },
+    {
+      "line": 1843,
+      "text": "                    break;"
+    },
+    {
+      "line": 1844,
+      "text": "                }"
+    },
+    {
+      "line": 1845,
+      "text": "            }"
+    },
+    {
+      "line": 1846,
+      "text": "            if (lastLocal >= 0)"
+    },
+    {
+      "line": 1847,
+      "text": "                System.err.println(\" locals:\");"
+    },
+    {
+      "line": 1848,
+      "text": "            for (int i=0; i<=lastLocal; i++) {"
+    },
+    {
+      "line": 1849,
+      "text": "                System.err.print(\"  \" + i + \": \");"
+    },
+    {
+      "line": 1850,
+      "text": "                if (defined.isMember(i)) {"
+    },
+    {
+      "line": 1851,
+      "text": "                    LocalVar var = lvar[i];"
+    },
+    {
+      "line": 1852,
+      "text": "                    if (var == null) {"
+    },
+    {
+      "line": 1853,
+      "text": "                        System.err.println(\"(none)\");"
+    },
+    {
+      "line": 1854,
+      "text": "                    } else if (var.sym == null)"
+    },
+    {
+      "line": 1855,
+      "text": "                        System.err.println(\"UNKNOWN!\");"
+    },
+    {
+      "line": 1856,
+      "text": "                    else"
+    },
+    {
+      "line": 1857,
+      "text": "                        System.err.println(\"\" + var.sym + \" of type \" +"
+    },
+    {
+      "line": 1858,
+      "text": "                                           var.sym.erasure(types));"
+    },
+    {
+      "line": 1859,
+      "text": "                } else {"
+    },
+    {
+      "line": 1860,
+      "text": "                    System.err.println(\"undefined\");"
+    },
+    {
+      "line": 1861,
+      "text": "                }"
+    },
+    {
+      "line": 1862,
+      "text": "            }"
+    },
+    {
+      "line": 1863,
+      "text": "            if (nlocks != 0) {"
+    },
+    {
+      "line": 1864,
+      "text": "                System.err.print(\" locks:\");"
+    },
+    {
+      "line": 1865,
+      "text": "                for (int i=0; i<nlocks; i++) {"
+    },
+    {
+      "line": 1866,
+      "text": "                    System.err.print(\" \" + locks[i]);"
+    },
+    {
+      "line": 1867,
+      "text": "                }"
+    },
+    {
+      "line": 1868,
+      "text": "                System.err.println();"
+    },
+    {
+      "line": 1869,
+      "text": "            }"
+    },
+    {
+      "line": 1870,
+      "text": "        }"
+    },
+    {
+      "line": 1871,
+      "text": "    }"
+    },
+    {
+      "line": 1872,
+      "text": ""
+    },
+    {
+      "line": 1873,
+      "text": "    static final Type jsrReturnValue = new JCPrimitiveType(INT, null);"
+    },
+    {
+      "line": 1874,
+      "text": ""
+    },
+    {
+      "line": 1875,
+      "text": ""
+    },
+    {
+      "line": 1876,
+      "text": "/* **************************************************************************"
+    },
+    {
+      "line": 1877,
+      "text": " * Local variables"
+    },
+    {
+      "line": 1878,
+      "text": " ****************************************************************************/"
+    },
+    {
+      "line": 1879,
+      "text": ""
+    },
+    {
+      "line": 1880,
+      "text": "    /** A live range of a local variable. */"
+    },
+    {
+      "line": 1881,
+      "text": "    static class LocalVar {"
+    },
+    {
+      "line": 1882,
+      "text": "        final VarSymbol sym;"
+    },
+    {
+      "line": 1883,
+      "text": "        final char reg;"
+    },
+    {
+      "line": 1884,
+      "text": ""
+    },
+    {
+      "line": 1885,
+      "text": "        class Range {"
+    }
+  ]
+}

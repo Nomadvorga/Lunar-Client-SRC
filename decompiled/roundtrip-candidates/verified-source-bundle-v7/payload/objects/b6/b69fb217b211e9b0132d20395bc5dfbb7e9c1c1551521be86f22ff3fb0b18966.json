@@ -1,0 +1,60 @@
+{
+  "schema": "events-payload-v6-workflow-recoveries",
+  "events": [
+    {
+      "command": "& 'decompiled/roundtrip-candidates/events-payload-v6/adapt.ps1' -Prefix '03'",
+      "exitCode": 1,
+      "failedInvocation": "03-frame-snapshot",
+      "toolExitCode": 2,
+      "diagnostic": "PruneDeadFrameLocals: NoSuchFileException: D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\events-payload-v6-proof-01\\fabric-mod\\build",
+      "initialScriptSha256": "5c5f8f679403cc0f583b88f7e785fe41c66d5a07da5f00d6d58a62a775f8bad6",
+      "preservedInitialScript": "decompiled/roundtrip-candidates/events-payload-v6/evidence/adapt-before-root-fix.ps1",
+      "cause": "Existing frame tool requires workspace-root working directory and all fresh destinations under fabric-mod/build; initial wrapper used the owned build working directory and a candidate-subtree report destination.",
+      "fix": "Run only pending snapshot/transformation from workspace root, use fresh owned build destinations and copy reports/snapshots durably afterward. Shared tool and its guards unchanged.",
+      "resumeCommand": "& 'decompiled/roundtrip-candidates/events-payload-v6/adapt.ps1' -Prefix '03' -ResumeFrames",
+      "completedToolOrCompilerReplayed": false,
+      "targetCompilerInvocations": 0,
+      "resumeBoundary": "Inverse namespace and its strict/bytecode exports had completed and are skipped; snapshot wrote no output and no frame transformation ran."
+    },
+    {
+      "command": "& 'decompiled/roundtrip-candidates/events-payload-v6/adapt.ps1' -Prefix '03'",
+      "exitCode": 1,
+      "failedInvocation": "build-frame-tool",
+      "diagnostic": "15 javac errors: missing org.objectweb.asm.tree.analysis dependency; complete compiler diagnostics preserved",
+      "initialScriptSha256": "8572af63e7d294630c6286de3a144252787831d2f7ccb4f585d7940fafba4f63",
+      "preservedInitialScript": "decompiled/roundtrip-candidates/events-payload-v6/evidence/adapt-initial.ps1",
+      "fix": "Add genuine already-protected local ASM analysis 9.8 archive; distinct build-frame-tool-complete invocation. Shared source unchanged.",
+      "completedToolOrCompilerReplayed": false,
+      "targetCompilerInvocations": 0,
+      "resumeBoundary": "No inverse namespace, frame snapshot or frame transformation had executed."
+    },
+    {
+      "command": "python --version",
+      "outcome": "WindowsApps alias reports Python was not found; no Python program, installer or download invoked",
+      "targetCompilerInvocations": 0
+    },
+    {
+      "command": "& 'decompiled/roundtrip-candidates/events-payload-v6/prepare-namespace.ps1'",
+      "exitCode": 1,
+      "diagnostic": "Duplicate original ZIP entry at prepare-namespace.ps1:19",
+      "initialScriptSha256": "b9be1c11f5b00dca4270d8d40c1ca64fd4fd266cd8c4c15dbcb915dfbed05679",
+      "preservedInitialScript": "decompiled/roundtrip-candidates/events-payload-v6/evidence/prepare-namespace-initial.ps1",
+      "cause": "Preparation used PowerShell's case-insensitive hashtable for exact ZIP names; distinct resource spellings were treated as duplicates. Original scan's Java exact ZIP check had passed.",
+      "fix": "Use ordinal case-sensitive Dictionary for preparation; existing shared namespace tool keeps all of its own exact-entry, case-folded class, owner, hash and canonical identity guards unchanged.",
+      "completedToolOrCompilerReplayed": false,
+      "targetCompilerInvocations": 0,
+      "resumeBoundary": "Before any namespace tool compilation, namespace transformation or target compilation; only deterministic owned preparation receipts were written."
+    },
+    {
+      "command": "& 'decompiled/roundtrip-candidates/events-payload-v6/source-reorder-receipt.ps1'",
+      "exitCode": 1,
+      "diagnostic": "Unexpected source change beyond two equivalent nested declaration blocks at source-reorder-receipt.ps1:13",
+      "initialScriptSha256": "e00d7cb6c09baa1033c04add407338cd017d03bd0dc33f0fec6dfea130a5c608",
+      "preservedInitialScript": "decompiled/roundtrip-candidates/events-payload-v6/evidence/source-reorder-receipt-initial.ps1",
+      "cause": "Patch removed one trailing empty line in each of the two owned candidate sources, in addition to the intended nested declaration order and LF line endings.",
+      "fix": "Receipt checks body equality after newline normalization and trailing newline trimming, explicitly discloses formatting changes and pins exact before/after bytes.",
+      "completedToolOrCompilerReplayed": false,
+      "targetCompilerInvocations": 0
+    }
+  ]
+}

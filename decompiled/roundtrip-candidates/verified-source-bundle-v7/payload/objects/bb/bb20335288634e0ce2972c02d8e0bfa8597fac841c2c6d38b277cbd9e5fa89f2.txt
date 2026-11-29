@@ -1,0 +1,2588 @@
+Classfile jar:file:/D:/projects/Lunar-client-crack/lunar-original.jar!/com/lunarclient/apollo/player/AbstractApolloPlayer.class
+  Last modified 01.01.1980; size 4138 bytes
+  MD5 checksum 83a4b38350eaa57a4aaad3e6017162e5
+public abstract class com.lunarclient.apollo.player.AbstractApolloPlayer implements com.lunarclient.apollo.player.ApolloPlayer
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+Constant pool:
+    #1 = Class              #76           // com/google/protobuf/Any
+    #2 = Class              #77           // com/lunarclient/apollo/ApolloManager
+    #3 = Class              #78           // com/lunarclient/apollo/async/future/UncertainFuture
+    #4 = Class              #79           // com/lunarclient/apollo/network/ApolloNetworkManager
+    #5 = Class              #80           // com/lunarclient/apollo/player/AbstractApolloPlayer
+    #6 = Class              #81           // com/lunarclient/apollo/player/ApolloPlayer
+    #7 = Class              #82           // com/lunarclient/apollo/roundtrip/ApolloRoundtripManager
+    #8 = Class              #94           // java/lang/Object
+    #9 = Class              #95           // java/util/Optional
+   #10 = Fieldref           #5.#28        // com/lunarclient/apollo/player/AbstractApolloPlayer.installedMods:Ljava/util/List;
+   #11 = Fieldref           #5.#29        // com/lunarclient/apollo/player/AbstractApolloPlayer.lunarClientVersion:Lcom/lunarclient/apollo/client/version/LunarClientVersion;
+   #12 = Fieldref           #5.#30        // com/lunarclient/apollo/player/AbstractApolloPlayer.minecraftVersion:Lcom/lunarclient/apollo/client/version/MinecraftVersion;
+   #13 = Fieldref           #5.#32        // com/lunarclient/apollo/player/AbstractApolloPlayer.payNowEmbeddedCheckoutSupport:Lcom/lunarclient/apollo/module/paynow/PayNowEmbeddedCheckoutSupport;
+   #14 = Fieldref           #5.#36        // com/lunarclient/apollo/player/AbstractApolloPlayer.tebexEmbeddedCheckoutSupport:Lcom/lunarclient/apollo/module/tebex/TebexEmbeddedCheckoutSupport;
+   #15 = Methodref          #1.#31        // com/google/protobuf/Any.pack:(Lcom/google/protobuf/Message;)Lcom/google/protobuf/Any;
+   #16 = Methodref          #2.#26        // com/lunarclient/apollo/ApolloManager.getNetworkManager:()Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+   #17 = Methodref          #2.#27        // com/lunarclient/apollo/ApolloManager.getRoundtripManager:()Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+   #18 = Methodref          #3.#24        // com/lunarclient/apollo/async/future/UncertainFuture."<init>":()V
+   #19 = Methodref          #4.#35        // com/lunarclient/apollo/network/ApolloNetworkManager.sendPacket:(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+   #20 = Methodref          #5.#34        // com/lunarclient/apollo/player/AbstractApolloPlayer.sendPacket:(Lcom/google/protobuf/Message;)V
+   #21 = Methodref          #7.#33        // com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.registerListener:(Lcom/lunarclient/apollo/roundtrip/ApolloRequest;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+   #22 = Methodref          #8.#24        // java/lang/Object."<init>":()V
+   #23 = Methodref          #9.#25        // java/util/Optional.empty:()Ljava/util/Optional;
+   #24 = NameAndType        #62:#48       // "<init>":()V
+   #25 = NameAndType        #83:#45       // empty:()Ljava/util/Optional;
+   #26 = NameAndType        #88:#41       // getNetworkManager:()Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+   #27 = NameAndType        #90:#42       // getRoundtripManager:()Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+   #28 = NameAndType        #93:#70       // installedMods:Ljava/util/List;
+   #29 = NameAndType        #96:#64       // lunarClientVersion:Lcom/lunarclient/apollo/client/version/LunarClientVersion;
+   #30 = NameAndType        #97:#65       // minecraftVersion:Lcom/lunarclient/apollo/client/version/MinecraftVersion;
+   #31 = NameAndType        #98:#49       // pack:(Lcom/google/protobuf/Message;)Lcom/google/protobuf/Any;
+   #32 = NameAndType        #99:#66       // payNowEmbeddedCheckoutSupport:Lcom/lunarclient/apollo/module/paynow/PayNowEmbeddedCheckoutSupport;
+   #33 = NameAndType        #100:#57      // registerListener:(Lcom/lunarclient/apollo/roundtrip/ApolloRequest;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+   #34 = NameAndType        #101:#50      // sendPacket:(Lcom/google/protobuf/Message;)V
+   #35 = NameAndType        #101:#55      // sendPacket:(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+   #36 = NameAndType        #108:#67      // tebexEmbeddedCheckoutSupport:Lcom/lunarclient/apollo/module/tebex/TebexEmbeddedCheckoutSupport;
+   #37 = Utf8               ()Lcom/lunarclient/apollo/client/version/LunarClientVersion;
+   #38 = Utf8               ()Lcom/lunarclient/apollo/client/version/MinecraftVersion;
+   #39 = Utf8               ()Lcom/lunarclient/apollo/module/paynow/PayNowEmbeddedCheckoutSupport;
+   #40 = Utf8               ()Lcom/lunarclient/apollo/module/tebex/TebexEmbeddedCheckoutSupport;
+   #41 = Utf8               ()Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+   #42 = Utf8               ()Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+   #43 = Utf8               ()Ljava/util/List;
+   #44 = Utf8               ()Ljava/util/List<Lcom/lunarclient/apollo/client/mod/LunarClientMod;>;
+   #45 = Utf8               ()Ljava/util/Optional;
+   #46 = Utf8               ()Ljava/util/Optional<Lcom/lunarclient/apollo/common/location/ApolloLocation;>;
+   #47 = Utf8               ()Ljava/util/Optional<Lcom/lunarclient/apollo/world/ApolloWorld;>;
+   #48 = Utf8               ()V
+   #49 = Utf8               (Lcom/google/protobuf/Message;)Lcom/google/protobuf/Any;
+   #50 = Utf8               (Lcom/google/protobuf/Message;)V
+   #51 = Utf8               (Lcom/lunarclient/apollo/client/version/LunarClientVersion;)V
+   #52 = Utf8               (Lcom/lunarclient/apollo/client/version/MinecraftVersion;)V
+   #53 = Utf8               (Lcom/lunarclient/apollo/module/paynow/PayNowEmbeddedCheckoutSupport;)V
+   #54 = Utf8               (Lcom/lunarclient/apollo/module/tebex/TebexEmbeddedCheckoutSupport;)V
+   #55 = Utf8               (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+   #56 = Utf8               (Lcom/lunarclient/apollo/roundtrip/ApolloRequest;Lcom/google/protobuf/Message;)Lcom/lunarclient/apollo/async/Future;
+   #57 = Utf8               (Lcom/lunarclient/apollo/roundtrip/ApolloRequest;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+   #58 = Utf8               (Ljava/util/List;)V
+   #59 = Utf8               (Ljava/util/List<Lcom/lunarclient/apollo/client/mod/LunarClientMod;>;)V
+   #60 = Utf8               ([B)V
+   #61 = Utf8               <T:Lcom/lunarclient/apollo/roundtrip/ApolloResponse;>(Lcom/lunarclient/apollo/roundtrip/ApolloRequest<TT;>;Lcom/google/protobuf/Message;)Lcom/lunarclient/apollo/async/Future<TT;>;
+   #62 = Utf8               <init>
+   #63 = Utf8               Code
+   #64 = Utf8               Lcom/lunarclient/apollo/client/version/LunarClientVersion;
+   #65 = Utf8               Lcom/lunarclient/apollo/client/version/MinecraftVersion;
+   #66 = Utf8               Lcom/lunarclient/apollo/module/paynow/PayNowEmbeddedCheckoutSupport;
+   #67 = Utf8               Lcom/lunarclient/apollo/module/tebex/TebexEmbeddedCheckoutSupport;
+   #68 = Utf8               LineNumberTable
+   #69 = Utf8               Ljava/lang/Deprecated;
+   #70 = Utf8               Ljava/util/List;
+   #71 = Utf8               Ljava/util/List<Lcom/lunarclient/apollo/client/mod/LunarClientMod;>;
+   #72 = Utf8               Llombok/Generated;
+   #73 = Utf8               RuntimeInvisibleAnnotations
+   #74 = Utf8               RuntimeVisibleAnnotations
+   #75 = Utf8               Signature
+   #76 = Utf8               com/google/protobuf/Any
+   #77 = Utf8               com/lunarclient/apollo/ApolloManager
+   #78 = Utf8               com/lunarclient/apollo/async/future/UncertainFuture
+   #79 = Utf8               com/lunarclient/apollo/network/ApolloNetworkManager
+   #80 = Utf8               com/lunarclient/apollo/player/AbstractApolloPlayer
+   #81 = Utf8               com/lunarclient/apollo/player/ApolloPlayer
+   #82 = Utf8               com/lunarclient/apollo/roundtrip/ApolloRoundtripManager
+   #83 = Utf8               empty
+   #84 = Utf8               getInstalledMods
+   #85 = Utf8               getLocation
+   #86 = Utf8               getLunarClientVersion
+   #87 = Utf8               getMinecraftVersion
+   #88 = Utf8               getNetworkManager
+   #89 = Utf8               getPayNowEmbeddedCheckoutSupport
+   #90 = Utf8               getRoundtripManager
+   #91 = Utf8               getTebexEmbeddedCheckoutSupport
+   #92 = Utf8               getWorld
+   #93 = Utf8               installedMods
+   #94 = Utf8               java/lang/Object
+   #95 = Utf8               java/util/Optional
+   #96 = Utf8               lunarClientVersion
+   #97 = Utf8               minecraftVersion
+   #98 = Utf8               pack
+   #99 = Utf8               payNowEmbeddedCheckoutSupport
+  #100 = Utf8               registerListener
+  #101 = Utf8               sendPacket
+  #102 = Utf8               sendRoundTripPacket
+  #103 = Utf8               setInstalledMods
+  #104 = Utf8               setLunarClientVersion
+  #105 = Utf8               setMinecraftVersion
+  #106 = Utf8               setPayNowEmbeddedCheckoutSupport
+  #107 = Utf8               setTebexEmbeddedCheckoutSupport
+  #108 = Utf8               tebexEmbeddedCheckoutSupport
+{
+  private com.lunarclient.apollo.client.version.MinecraftVersion minecraftVersion;
+    descriptor: Lcom/lunarclient/apollo/client/version/MinecraftVersion;
+    flags: ACC_PRIVATE
+
+  private com.lunarclient.apollo.client.version.LunarClientVersion lunarClientVersion;
+    descriptor: Lcom/lunarclient/apollo/client/version/LunarClientVersion;
+    flags: ACC_PRIVATE
+
+  private java.util.List<com.lunarclient.apollo.client.mod.LunarClientMod> installedMods;
+    descriptor: Ljava/util/List;
+    flags: ACC_PRIVATE
+    Signature: #71                          // Ljava/util/List<Lcom/lunarclient/apollo/client/mod/LunarClientMod;>;
+    RuntimeVisibleAnnotations:
+      0: #69()
+
+  private com.lunarclient.apollo.module.tebex.TebexEmbeddedCheckoutSupport tebexEmbeddedCheckoutSupport;
+    descriptor: Lcom/lunarclient/apollo/module/tebex/TebexEmbeddedCheckoutSupport;
+    flags: ACC_PRIVATE
+
+  private com.lunarclient.apollo.module.paynow.PayNowEmbeddedCheckoutSupport payNowEmbeddedCheckoutSupport;
+    descriptor: Lcom/lunarclient/apollo/module/paynow/PayNowEmbeddedCheckoutSupport;
+    flags: ACC_PRIVATE
+
+  public com.lunarclient.apollo.player.AbstractApolloPlayer();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 51: 0
+
+  public java.util.Optional<com.lunarclient.apollo.world.ApolloWorld> getWorld();
+    descriptor: ()Ljava/util/Optional;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: invokestatic  #23                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+         3: areturn
+      LineNumberTable:
+        line 61: 0
+    Signature: #47                          // ()Ljava/util/Optional<Lcom/lunarclient/apollo/world/ApolloWorld;>;
+
+  public java.util.Optional<com.lunarclient.apollo.common.location.ApolloLocation> getLocation();
+    descriptor: ()Ljava/util/Optional;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: invokestatic  #23                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+         3: areturn
+      LineNumberTable:
+        line 66: 0
+    Signature: #46                          // ()Ljava/util/Optional<Lcom/lunarclient/apollo/common/location/ApolloLocation;>;
+
+  public <T extends com.lunarclient.apollo.roundtrip.ApolloResponse> com.lunarclient.apollo.async.Future<T> sendRoundTripPacket(com.lunarclient.apollo.roundtrip.ApolloRequest<T>, com.google.protobuf.Message);
+    descriptor: (Lcom/lunarclient/apollo/roundtrip/ApolloRequest;Lcom/google/protobuf/Message;)Lcom/lunarclient/apollo/async/Future;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=4, args_size=3
+         0: aload_0
+         1: aload_2
+         2: invokevirtual #20                 // Method sendPacket:(Lcom/google/protobuf/Message;)V
+         5: new           #3                  // class com/lunarclient/apollo/async/future/UncertainFuture
+         8: dup
+         9: invokespecial #18                 // Method com/lunarclient/apollo/async/future/UncertainFuture."<init>":()V
+        12: astore_3
+        13: invokestatic  #17                 // Method com/lunarclient/apollo/ApolloManager.getRoundtripManager:()Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+        16: aload_1
+        17: aload_3
+        18: invokevirtual #21                 // Method com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.registerListener:(Lcom/lunarclient/apollo/roundtrip/ApolloRequest;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+        21: aload_3
+        22: areturn
+      LineNumberTable:
+        line 80: 0
+        line 82: 5
+        line 83: 13
+        line 85: 21
+    Signature: #61                          // <T:Lcom/lunarclient/apollo/roundtrip/ApolloResponse;>(Lcom/lunarclient/apollo/roundtrip/ApolloRequest<TT;>;Lcom/google/protobuf/Message;)Lcom/lunarclient/apollo/async/Future<TT;>;
+
+  public void sendPacket(com.google.protobuf.Message);
+    descriptor: (Lcom/google/protobuf/Message;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: invokestatic  #16                 // Method com/lunarclient/apollo/ApolloManager.getNetworkManager:()Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+         3: aload_0
+         4: aload_1
+         5: invokestatic  #15                 // Method com/google/protobuf/Any.pack:(Lcom/google/protobuf/Message;)Lcom/google/protobuf/Any;
+         8: invokevirtual #19                 // Method com/lunarclient/apollo/network/ApolloNetworkManager.sendPacket:(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+        11: return
+      LineNumberTable:
+        line 95: 0
+        line 96: 11
+
+  public abstract void sendPacket(byte[]);
+    descriptor: ([B)V
+    flags: ACC_PUBLIC, ACC_ABSTRACT
+
+  public com.lunarclient.apollo.client.version.MinecraftVersion getMinecraftVersion();
+    descriptor: ()Lcom/lunarclient/apollo/client/version/MinecraftVersion;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #12                 // Field minecraftVersion:Lcom/lunarclient/apollo/client/version/MinecraftVersion;
+         4: areturn
+      LineNumberTable:
+        line 53: 0
+    RuntimeInvisibleAnnotations:
+      0: #72()
+
+  public com.lunarclient.apollo.client.version.LunarClientVersion getLunarClientVersion();
+    descriptor: ()Lcom/lunarclient/apollo/client/version/LunarClientVersion;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #11                 // Field lunarClientVersion:Lcom/lunarclient/apollo/client/version/LunarClientVersion;
+         4: areturn
+      LineNumberTable:
+        line 54: 0
+    RuntimeInvisibleAnnotations:
+      0: #72()
+
+  public java.util.List<com.lunarclient.apollo.client.mod.LunarClientMod> getInstalledMods();
+    descriptor: ()Ljava/util/List;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #10                 // Field installedMods:Ljava/util/List;
+         4: areturn
+      LineNumberTable:
+        line 55: 0
+    Signature: #44                          // ()Ljava/util/List<Lcom/lunarclient/apollo/client/mod/LunarClientMod;>;
+    RuntimeVisibleAnnotations:
+      0: #69()
+    RuntimeInvisibleAnnotations:
+      0: #72()
+
+  public com.lunarclient.apollo.module.tebex.TebexEmbeddedCheckoutSupport getTebexEmbeddedCheckoutSupport();
+    descriptor: ()Lcom/lunarclient/apollo/module/tebex/TebexEmbeddedCheckoutSupport;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #14                 // Field tebexEmbeddedCheckoutSupport:Lcom/lunarclient/apollo/module/tebex/TebexEmbeddedCheckoutSupport;
+         4: areturn
+      LineNumberTable:
+        line 56: 0
+    RuntimeInvisibleAnnotations:
+      0: #72()
+
+  public com.lunarclient.apollo.module.paynow.PayNowEmbeddedCheckoutSupport getPayNowEmbeddedCheckoutSupport();
+    descriptor: ()Lcom/lunarclient/apollo/module/paynow/PayNowEmbeddedCheckoutSupport;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #13                 // Field payNowEmbeddedCheckoutSupport:Lcom/lunarclient/apollo/module/paynow/PayNowEmbeddedCheckoutSupport;
+         4: areturn
+      LineNumberTable:
+        line 57: 0
+    RuntimeInvisibleAnnotations:
+      0: #72()
+
+  public void setMinecraftVersion(com.lunarclient.apollo.client.version.MinecraftVersion);
+    descriptor: (Lcom/lunarclient/apollo/client/version/MinecraftVersion;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #12                 // Field minecraftVersion:Lcom/lunarclient/apollo/client/version/MinecraftVersion;
+         5: return
+      LineNumberTable:
+        line 50: 0
+    RuntimeInvisibleAnnotations:
+      0: #72()
+
+  public void setLunarClientVersion(com.lunarclient.apollo.client.version.LunarClientVersion);
+    descriptor: (Lcom/lunarclient/apollo/client/version/LunarClientVersion;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #11                 // Field lunarClientVersion:Lcom/lunarclient/apollo/client/version/LunarClientVersion;
+         5: return
+      LineNumberTable:
+        line 50: 0
+    RuntimeInvisibleAnnotations:
+      0: #72()
+
+  public void setInstalledMods(java.util.List<com.lunarclient.apollo.client.mod.LunarClientMod>);
+    descriptor: (Ljava/util/List;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #10                 // Field installedMods:Ljava/util/List;
+         5: return
+      LineNumberTable:
+        line 50: 0
+    Signature: #59                          // (Ljava/util/List<Lcom/lunarclient/apollo/client/mod/LunarClientMod;>;)V
+    RuntimeVisibleAnnotations:
+      0: #69()
+    RuntimeInvisibleAnnotations:
+      0: #72()
+
+  public void setTebexEmbeddedCheckoutSupport(com.lunarclient.apollo.module.tebex.TebexEmbeddedCheckoutSupport);
+    descriptor: (Lcom/lunarclient/apollo/module/tebex/TebexEmbeddedCheckoutSupport;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #14                 // Field tebexEmbeddedCheckoutSupport:Lcom/lunarclient/apollo/module/tebex/TebexEmbeddedCheckoutSupport;
+         5: return
+      LineNumberTable:
+        line 50: 0
+    RuntimeInvisibleAnnotations:
+      0: #72()
+
+  public void setPayNowEmbeddedCheckoutSupport(com.lunarclient.apollo.module.paynow.PayNowEmbeddedCheckoutSupport);
+    descriptor: (Lcom/lunarclient/apollo/module/paynow/PayNowEmbeddedCheckoutSupport;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #13                 // Field payNowEmbeddedCheckoutSupport:Lcom/lunarclient/apollo/module/paynow/PayNowEmbeddedCheckoutSupport;
+         5: return
+      LineNumberTable:
+        line 50: 0
+    RuntimeInvisibleAnnotations:
+      0: #72()
+}
+Classfile jar:file:/D:/projects/Lunar-client-crack/lunar-original.jar!/com/lunarclient/apollo/stats/ApolloStatsManager.class
+  Last modified 01.01.1980; size 8941 bytes
+  MD5 checksum 26eeace7e3d1814b22bbbd16cadf864e
+public final class com.lunarclient.apollo.stats.ApolloStatsManager
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+    #1 = String             #265          // Failed to create server start request!
+    #2 = String             #266          // Failed to send server start request!
+    #3 = String             #285          // Set to 'true' to send players user metadata to MCStats, otherwise 'false'.
+    #4 = String             #286          // Set to 'true' to send statistics to MCStats, otherwise 'false'.
+    #5 = String             #287          // Set to 'true' to send your minecraft server statistics to MCStats, otherwise 'false'.
+    #6 = String             #288          // Set to 'true' to send your server cpu and ram usage to MCStats, otherwise 'false'.
+    #7 = String             #289          // Set to 'true' to send your server hardware information to MCStats, otherwise 'false'.
+    #8 = String             #290          // Set to 'true' to send your server player count to MCStats, otherwise 'false'.
+    #9 = String             #291          // Set to 'true' to send your server software information to MCStats, otherwise 'false'.
+   #10 = String             #295          // Your server's installation id used for stats.
+   #11 = String             #321          // counts
+   #12 = String             #345          // hardware-information
+   #13 = String             #346          // installation-id
+   #14 = String             #350          // java.version
+   #15 = String             #368          // mcstats
+   #16 = String             #377          // os.arch
+   #17 = String             #378          // os.name
+   #18 = String             #379          // os.version
+   #19 = String             #380          // performance
+   #20 = String             #388          // send-stats
+   #21 = String             #389          // server-statistics
+   #22 = String             #392          // software-information
+   #23 = String             #398          // user-metadata
+   #24 = Class              #303          // com/lunarclient/apollo/Apollo
+   #25 = Class              #304          // com/lunarclient/apollo/ApolloManager
+   #26 = Class              #305          // com/lunarclient/apollo/ApolloPlatform
+   #27 = Class              #306          // com/lunarclient/apollo/ApolloPlatform$Kind
+   #28 = Class              #307          // com/lunarclient/apollo/api/ApolloHttpManager
+   #29 = Class              #308          // com/lunarclient/apollo/api/request/ServerStartRequest
+   #30 = Class              #309          // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder
+   #31 = Class              #310          // com/lunarclient/apollo/async/Future
+   #32 = Class              #311          // com/lunarclient/apollo/module/ApolloModule
+   #33 = Class              #312          // com/lunarclient/apollo/module/ApolloModuleManager
+   #34 = Class              #313          // com/lunarclient/apollo/option/Option
+   #35 = Class              #314          // com/lunarclient/apollo/option/Options
+   #36 = Class              #315          // com/lunarclient/apollo/option/SimpleOption
+   #37 = Class              #316          // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+   #38 = Class              #317          // com/lunarclient/apollo/stats/ApolloStats
+   #39 = Class              #318          // com/lunarclient/apollo/stats/ApolloStatsManager
+   #40 = Class              #319          // com/lunarclient/apollo/stats/ApolloStatsThread
+   #41 = Class              #347          // io/leangen/geantyref/TypeToken
+   #42 = Class              #351          // java/lang/Boolean
+   #43 = Class              #352          // java/lang/Object
+   #44 = Class              #353          // java/lang/Runtime
+   #45 = Class              #354          // java/lang/String
+   #46 = Class              #355          // java/lang/System
+   #47 = Class              #356          // java/lang/Throwable
+   #48 = Class              #357          // java/lang/invoke/LambdaMetafactory
+   #49 = Class              #358          // java/lang/invoke/MethodHandles
+   #50 = Class              #359          // java/lang/invoke/MethodHandles$Lookup
+   #51 = Class              #360          // java/util/Collection
+   #52 = Class              #361          // java/util/List
+   #53 = Class              #362          // java/util/UUID
+   #54 = Class              #363          // java/util/stream/Collectors
+   #55 = Class              #364          // java/util/stream/Stream
+   #56 = Fieldref           #39.#133      // com/lunarclient/apollo/stats/ApolloStatsManager.HARDWARE_INFORMATION:Lcom/lunarclient/apollo/option/SimpleOption;
+   #57 = Fieldref           #39.#134      // com/lunarclient/apollo/stats/ApolloStatsManager.HEARTBEAT_COUNTS:Lcom/lunarclient/apollo/option/SimpleOption;
+   #58 = Fieldref           #39.#135      // com/lunarclient/apollo/stats/ApolloStatsManager.HEARTBEAT_PERFORMANCE:Lcom/lunarclient/apollo/option/SimpleOption;
+   #59 = Fieldref           #39.#136      // com/lunarclient/apollo/stats/ApolloStatsManager.HEARTBEAT_USER_METADATA:Lcom/lunarclient/apollo/option/SimpleOption;
+   #60 = Fieldref           #39.#137      // com/lunarclient/apollo/stats/ApolloStatsManager.INSTALLATION_ID:Lcom/lunarclient/apollo/option/SimpleOption;
+   #61 = Fieldref           #39.#138      // com/lunarclient/apollo/stats/ApolloStatsManager.SEND_STATS:Lcom/lunarclient/apollo/option/SimpleOption;
+   #62 = Fieldref           #39.#139      // com/lunarclient/apollo/stats/ApolloStatsManager.SERVER_STATISTICS:Lcom/lunarclient/apollo/option/SimpleOption;
+   #63 = Fieldref           #39.#140      // com/lunarclient/apollo/stats/ApolloStatsManager.SESSION_ID:Ljava/lang/String;
+   #64 = Fieldref           #39.#141      // com/lunarclient/apollo/stats/ApolloStatsManager.SOFTWARE_INFORMATION:Lcom/lunarclient/apollo/option/SimpleOption;
+   #65 = Methodref          #24.#162      // com/lunarclient/apollo/Apollo.getModuleManager:()Lcom/lunarclient/apollo/module/ApolloModuleManager;
+   #66 = Methodref          #24.#165      // com/lunarclient/apollo/Apollo.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+   #67 = Methodref          #25.#159      // com/lunarclient/apollo/ApolloManager.getHttpManager:()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+   #68 = Methodref          #25.#193      // com/lunarclient/apollo/ApolloManager.registerOptions:([Lcom/lunarclient/apollo/option/Option;)V
+   #69 = Methodref          #27.#182      // com/lunarclient/apollo/ApolloPlatform$Kind.name:()Ljava/lang/String;
+   #70 = Methodref          #28.#173      // com/lunarclient/apollo/api/ApolloHttpManager.handleError:(Ljava/lang/String;Ljava/lang/Throwable;Lcom/lunarclient/apollo/api/ApiRequest;)V
+   #71 = Methodref          #28.#194      // com/lunarclient/apollo/api/ApolloHttpManager.request:(Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+   #72 = Methodref          #29.#148      // com/lunarclient/apollo/api/request/ServerStartRequest.builder:()Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #73 = Methodref          #30.#142      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.apolloVersion:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #74 = Methodref          #30.#146      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.build:()Lcom/lunarclient/apollo/api/request/ServerStartRequest;
+   #75 = Methodref          #30.#152      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.cpuArch:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #76 = Methodref          #30.#153      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.cpuCoreCount:(I)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #77 = Methodref          #30.#177      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.javaVersion:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #78 = Methodref          #30.#181      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.modules:(Ljava/util/List;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #79 = Methodref          #30.#185      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.onlineMode:(Z)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #80 = Methodref          #30.#186      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.operatingSystem:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #81 = Methodref          #30.#187      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.operatingSystemRelease:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #82 = Methodref          #30.#188      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.platformSubtype:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #83 = Methodref          #30.#189      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.platformType:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #84 = Methodref          #30.#190      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.platformVersion:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #85 = Methodref          #30.#191      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.plugins:(Ljava/util/List;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #86 = Methodref          #30.#195      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.serverInstallationId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #87 = Methodref          #30.#196      // com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.serverSessionId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+   #88 = Methodref          #32.#160      // com/lunarclient/apollo/module/ApolloModule.getId:()Ljava/lang/String;
+   #89 = Methodref          #32.#175      // com/lunarclient/apollo/module/ApolloModule.isEnabled:()Z
+   #90 = Methodref          #34.#149      // com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+   #91 = Methodref          #37.#147      // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+   #92 = Methodref          #37.#151      // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #93 = Methodref          #37.#154      // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #94 = Methodref          #37.#183      // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #95 = Methodref          #37.#201      // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #96 = Methodref          #39.#174      // com/lunarclient/apollo/stats/ApolloStatsManager.handleServerStartStats:()V
+   #97 = Methodref          #39.#178      // com/lunarclient/apollo/stats/ApolloStatsManager.lambda$handleServerStartStats$0:(Lcom/lunarclient/apollo/api/request/ServerStartRequest;Ljava/lang/Throwable;)V
+   #98 = Methodref          #40.#132      // com/lunarclient/apollo/stats/ApolloStatsThread."<init>":()V
+   #99 = Methodref          #41.#157      // io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+  #100 = Methodref          #42.#145      // java/lang/Boolean.booleanValue:()Z
+  #101 = Methodref          #42.#202      // java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+  #102 = Methodref          #43.#132      // java/lang/Object."<init>":()V
+  #103 = Methodref          #44.#144      // java/lang/Runtime.availableProcessors:()I
+  #104 = Methodref          #44.#170      // java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+  #105 = Methodref          #46.#169      // java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+  #106 = Methodref          #48.#180      // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #107 = Methodref          #53.#192      // java/util/UUID.randomUUID:()Ljava/util/UUID;
+  #108 = Methodref          #53.#200      // java/util/UUID.toString:()Ljava/lang/String;
+  #109 = Methodref          #54.#199      // java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+  #110 = InterfaceMethodref #26.#158      // com/lunarclient/apollo/ApolloPlatform.getApolloVersion:()Ljava/lang/String;
+  #111 = InterfaceMethodref #26.#161      // com/lunarclient/apollo/ApolloPlatform.getKind:()Lcom/lunarclient/apollo/ApolloPlatform$Kind;
+  #112 = InterfaceMethodref #26.#164      // com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+  #113 = InterfaceMethodref #26.#171      // com/lunarclient/apollo/ApolloPlatform.getStats:()Lcom/lunarclient/apollo/stats/ApolloStats;
+  #114 = InterfaceMethodref #31.#184      // com/lunarclient/apollo/async/Future.onFailure:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+  #115 = InterfaceMethodref #33.#163      // com/lunarclient/apollo/module/ApolloModuleManager.getModules:()Ljava/util/Collection;
+  #116 = InterfaceMethodref #35.#156      // com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+  #117 = InterfaceMethodref #38.#166      // com/lunarclient/apollo/stats/ApolloStats.getPlatformSubtype:()Ljava/lang/String;
+  #118 = InterfaceMethodref #38.#167      // com/lunarclient/apollo/stats/ApolloStats.getPlatformVersion:()Ljava/lang/String;
+  #119 = InterfaceMethodref #38.#168      // com/lunarclient/apollo/stats/ApolloStats.getPlugins:()Ljava/util/List;
+  #120 = InterfaceMethodref #38.#176      // com/lunarclient/apollo/stats/ApolloStats.isOnlineMode:()Z
+  #121 = InterfaceMethodref #51.#197      // java/util/Collection.stream:()Ljava/util/stream/Stream;
+  #122 = InterfaceMethodref #55.#150      // java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+  #123 = InterfaceMethodref #55.#155      // java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+  #124 = InterfaceMethodref #55.#179      // java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  #125 = InvokeDynamic      #0:#198       // #0:test:()Ljava/util/function/Predicate;
+  #126 = InvokeDynamic      #1:#143       // #1:apply:()Ljava/util/function/Function;
+  #127 = InvokeDynamic      #2:#172       // #2:handle:(Lcom/lunarclient/apollo/api/request/ServerStartRequest;)Lcom/lunarclient/apollo/async/Handler;
+  #128 = MethodHandle       #5:#88        // invokevirtual com/lunarclient/apollo/module/ApolloModule.getId:()Ljava/lang/String;
+  #129 = MethodHandle       #5:#89        // invokevirtual com/lunarclient/apollo/module/ApolloModule.isEnabled:()Z
+  #130 = MethodHandle       #6:#97        // invokestatic com/lunarclient/apollo/stats/ApolloStatsManager.lambda$handleServerStartStats$0:(Lcom/lunarclient/apollo/api/request/ServerStartRequest;Ljava/lang/Throwable;)V
+  #131 = MethodHandle       #6:#106       // invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #132 = NameAndType        #260:#229     // "<init>":()V
+  #133 = NameAndType        #267:#274     // HARDWARE_INFORMATION:Lcom/lunarclient/apollo/option/SimpleOption;
+  #134 = NameAndType        #268:#274     // HEARTBEAT_COUNTS:Lcom/lunarclient/apollo/option/SimpleOption;
+  #135 = NameAndType        #269:#274     // HEARTBEAT_PERFORMANCE:Lcom/lunarclient/apollo/option/SimpleOption;
+  #136 = NameAndType        #270:#274     // HEARTBEAT_USER_METADATA:Lcom/lunarclient/apollo/option/SimpleOption;
+  #137 = NameAndType        #271:#274     // INSTALLATION_ID:Lcom/lunarclient/apollo/option/SimpleOption;
+  #138 = NameAndType        #280:#274     // SEND_STATS:Lcom/lunarclient/apollo/option/SimpleOption;
+  #139 = NameAndType        #281:#274     // SERVER_STATISTICS:Lcom/lunarclient/apollo/option/SimpleOption;
+  #140 = NameAndType        #282:#278     // SESSION_ID:Ljava/lang/String;
+  #141 = NameAndType        #283:#274     // SOFTWARE_INFORMATION:Lcom/lunarclient/apollo/option/SimpleOption;
+  #142 = NameAndType        #296:#245     // apolloVersion:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #143 = NameAndType        #297:#225     // apply:()Ljava/util/function/Function;
+  #144 = NameAndType        #298:#209     // availableProcessors:()I
+  #145 = NameAndType        #299:#230     // booleanValue:()Z
+  #146 = NameAndType        #300:#214     // build:()Lcom/lunarclient/apollo/api/request/ServerStartRequest;
+  #147 = NameAndType        #300:#218     // build:()Lcom/lunarclient/apollo/option/SimpleOption;
+  #148 = NameAndType        #301:#213     // builder:()Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #149 = NameAndType        #301:#217     // builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+  #150 = NameAndType        #302:#254     // collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+  #151 = NameAndType        #320:#246     // comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #152 = NameAndType        #322:#245     // cpuArch:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #153 = NameAndType        #323:#231     // cpuCoreCount:(I)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #154 = NameAndType        #324:#241     // defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #155 = NameAndType        #326:#253     // filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+  #156 = NameAndType        #327:#238     // get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+  #157 = NameAndType        #327:#240     // get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+  #158 = NameAndType        #328:#221     // getApolloVersion:()Ljava/lang/String;
+  #159 = NameAndType        #329:#212     // getHttpManager:()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+  #160 = NameAndType        #330:#221     // getId:()Ljava/lang/String;
+  #161 = NameAndType        #331:#210     // getKind:()Lcom/lunarclient/apollo/ApolloPlatform$Kind;
+  #162 = NameAndType        #332:#215     // getModuleManager:()Lcom/lunarclient/apollo/module/ApolloModuleManager;
+  #163 = NameAndType        #333:#222     // getModules:()Ljava/util/Collection;
+  #164 = NameAndType        #334:#216     // getOptions:()Lcom/lunarclient/apollo/option/Options;
+  #165 = NameAndType        #335:#211     // getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+  #166 = NameAndType        #336:#221     // getPlatformSubtype:()Ljava/lang/String;
+  #167 = NameAndType        #337:#221     // getPlatformVersion:()Ljava/lang/String;
+  #168 = NameAndType        #338:#223     // getPlugins:()Ljava/util/List;
+  #169 = NameAndType        #339:#247     // getProperty:(Ljava/lang/String;)Ljava/lang/String;
+  #170 = NameAndType        #340:#220     // getRuntime:()Ljava/lang/Runtime;
+  #171 = NameAndType        #341:#219     // getStats:()Lcom/lunarclient/apollo/stats/ApolloStats;
+  #172 = NameAndType        #342:#233     // handle:(Lcom/lunarclient/apollo/api/request/ServerStartRequest;)Lcom/lunarclient/apollo/async/Handler;
+  #173 = NameAndType        #343:#248     // handleError:(Ljava/lang/String;Ljava/lang/Throwable;Lcom/lunarclient/apollo/api/ApiRequest;)V
+  #174 = NameAndType        #344:#229     // handleServerStartStats:()V
+  #175 = NameAndType        #348:#230     // isEnabled:()Z
+  #176 = NameAndType        #349:#230     // isOnlineMode:()Z
+  #177 = NameAndType        #365:#245     // javaVersion:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #178 = NameAndType        #366:#234     // lambda$handleServerStartStats$0:(Lcom/lunarclient/apollo/api/request/ServerStartRequest;Ljava/lang/Throwable;)V
+  #179 = NameAndType        #367:#252     // map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  #180 = NameAndType        #369:#250     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #181 = NameAndType        #370:#251     // modules:(Ljava/util/List;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #182 = NameAndType        #371:#221     // name:()Ljava/lang/String;
+  #183 = NameAndType        #372:#258     // node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #184 = NameAndType        #373:#235     // onFailure:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+  #185 = NameAndType        #374:#255     // onlineMode:(Z)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #186 = NameAndType        #375:#245     // operatingSystem:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #187 = NameAndType        #376:#245     // operatingSystemRelease:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #188 = NameAndType        #381:#245     // platformSubtype:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #189 = NameAndType        #382:#245     // platformType:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #190 = NameAndType        #383:#245     // platformVersion:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #191 = NameAndType        #384:#251     // plugins:(Ljava/util/List;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #192 = NameAndType        #385:#224     // randomUUID:()Ljava/util/UUID;
+  #193 = NameAndType        #386:#257     // registerOptions:([Lcom/lunarclient/apollo/option/Option;)V
+  #194 = NameAndType        #387:#232     // request:(Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+  #195 = NameAndType        #390:#245     // serverInstallationId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #196 = NameAndType        #391:#245     // serverSessionId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #197 = NameAndType        #393:#228     // stream:()Ljava/util/stream/Stream;
+  #198 = NameAndType        #394:#226     // test:()Ljava/util/function/Predicate;
+  #199 = NameAndType        #395:#227     // toList:()Ljava/util/stream/Collector;
+  #200 = NameAndType        #396:#221     // toString:()Ljava/lang/String;
+  #201 = NameAndType        #397:#239     // type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #202 = NameAndType        #399:#256     // valueOf:(Z)Ljava/lang/Boolean;
+  #203 = MethodType         #236          //  (Lcom/lunarclient/apollo/module/ApolloModule;)Ljava/lang/String;
+  #204 = MethodType         #237          //  (Lcom/lunarclient/apollo/module/ApolloModule;)Z
+  #205 = MethodType         #242          //  (Ljava/lang/Object;)Ljava/lang/Object;
+  #206 = MethodType         #243          //  (Ljava/lang/Object;)V
+  #207 = MethodType         #244          //  (Ljava/lang/Object;)Z
+  #208 = MethodType         #249          //  (Ljava/lang/Throwable;)V
+  #209 = Utf8               ()I
+  #210 = Utf8               ()Lcom/lunarclient/apollo/ApolloPlatform$Kind;
+  #211 = Utf8               ()Lcom/lunarclient/apollo/ApolloPlatform;
+  #212 = Utf8               ()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+  #213 = Utf8               ()Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #214 = Utf8               ()Lcom/lunarclient/apollo/api/request/ServerStartRequest;
+  #215 = Utf8               ()Lcom/lunarclient/apollo/module/ApolloModuleManager;
+  #216 = Utf8               ()Lcom/lunarclient/apollo/option/Options;
+  #217 = Utf8               ()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+  #218 = Utf8               ()Lcom/lunarclient/apollo/option/SimpleOption;
+  #219 = Utf8               ()Lcom/lunarclient/apollo/stats/ApolloStats;
+  #220 = Utf8               ()Ljava/lang/Runtime;
+  #221 = Utf8               ()Ljava/lang/String;
+  #222 = Utf8               ()Ljava/util/Collection;
+  #223 = Utf8               ()Ljava/util/List;
+  #224 = Utf8               ()Ljava/util/UUID;
+  #225 = Utf8               ()Ljava/util/function/Function;
+  #226 = Utf8               ()Ljava/util/function/Predicate;
+  #227 = Utf8               ()Ljava/util/stream/Collector;
+  #228 = Utf8               ()Ljava/util/stream/Stream;
+  #229 = Utf8               ()V
+  #230 = Utf8               ()Z
+  #231 = Utf8               (I)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #232 = Utf8               (Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+  #233 = Utf8               (Lcom/lunarclient/apollo/api/request/ServerStartRequest;)Lcom/lunarclient/apollo/async/Handler;
+  #234 = Utf8               (Lcom/lunarclient/apollo/api/request/ServerStartRequest;Ljava/lang/Throwable;)V
+  #235 = Utf8               (Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+  #236 = Utf8               (Lcom/lunarclient/apollo/module/ApolloModule;)Ljava/lang/String;
+  #237 = Utf8               (Lcom/lunarclient/apollo/module/ApolloModule;)Z
+  #238 = Utf8               (Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+  #239 = Utf8               (Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #240 = Utf8               (Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+  #241 = Utf8               (Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #242 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #243 = Utf8               (Ljava/lang/Object;)V
+  #244 = Utf8               (Ljava/lang/Object;)Z
+  #245 = Utf8               (Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #246 = Utf8               (Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #247 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #248 = Utf8               (Ljava/lang/String;Ljava/lang/Throwable;Lcom/lunarclient/apollo/api/ApiRequest;)V
+  #249 = Utf8               (Ljava/lang/Throwable;)V
+  #250 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #251 = Utf8               (Ljava/util/List;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #252 = Utf8               (Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  #253 = Utf8               (Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+  #254 = Utf8               (Ljava/util/stream/Collector;)Ljava/lang/Object;
+  #255 = Utf8               (Z)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+  #256 = Utf8               (Z)Ljava/lang/Boolean;
+  #257 = Utf8               ([Lcom/lunarclient/apollo/option/Option;)V
+  #258 = Utf8               ([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #259 = Utf8               <clinit>
+  #260 = Utf8               <init>
+  #261 = Utf8               BootstrapMethods
+  #262 = Utf8               CONFIG_PREFIX
+  #263 = Utf8               Code
+  #264 = Utf8               ConstantValue
+  #265 = Utf8               Failed to create server start request!
+  #266 = Utf8               Failed to send server start request!
+  #267 = Utf8               HARDWARE_INFORMATION
+  #268 = Utf8               HEARTBEAT_COUNTS
+  #269 = Utf8               HEARTBEAT_PERFORMANCE
+  #270 = Utf8               HEARTBEAT_USER_METADATA
+  #271 = Utf8               INSTALLATION_ID
+  #272 = Utf8               InnerClasses
+  #273 = Utf8               Kind
+  #274 = Utf8               Lcom/lunarclient/apollo/option/SimpleOption;
+  #275 = Utf8               Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+  #276 = Utf8               Lcom/lunarclient/apollo/option/SimpleOption<Ljava/util/UUID;>;
+  #277 = Utf8               LineNumberTable
+  #278 = Utf8               Ljava/lang/String;
+  #279 = Utf8               Lookup
+  #280 = Utf8               SEND_STATS
+  #281 = Utf8               SERVER_STATISTICS
+  #282 = Utf8               SESSION_ID
+  #283 = Utf8               SOFTWARE_INFORMATION
+  #284 = Utf8               ServerStartRequestBuilder
+  #285 = Utf8               Set to 'true' to send players user metadata to MCStats, otherwise 'false'.
+  #286 = Utf8               Set to 'true' to send statistics to MCStats, otherwise 'false'.
+  #287 = Utf8               Set to 'true' to send your minecraft server statistics to MCStats, otherwise 'false'.
+  #288 = Utf8               Set to 'true' to send your server cpu and ram usage to MCStats, otherwise 'false'.
+  #289 = Utf8               Set to 'true' to send your server hardware information to MCStats, otherwise 'false'.
+  #290 = Utf8               Set to 'true' to send your server player count to MCStats, otherwise 'false'.
+  #291 = Utf8               Set to 'true' to send your server software information to MCStats, otherwise 'false'.
+  #292 = Utf8               Signature
+  #293 = Utf8               SimpleOptionBuilder
+  #294 = Utf8               StackMapTable
+  #295 = Utf8               Your server's installation id used for stats.
+  #296 = Utf8               apolloVersion
+  #297 = Utf8               apply
+  #298 = Utf8               availableProcessors
+  #299 = Utf8               booleanValue
+  #300 = Utf8               build
+  #301 = Utf8               builder
+  #302 = Utf8               collect
+  #303 = Utf8               com/lunarclient/apollo/Apollo
+  #304 = Utf8               com/lunarclient/apollo/ApolloManager
+  #305 = Utf8               com/lunarclient/apollo/ApolloPlatform
+  #306 = Utf8               com/lunarclient/apollo/ApolloPlatform$Kind
+  #307 = Utf8               com/lunarclient/apollo/api/ApolloHttpManager
+  #308 = Utf8               com/lunarclient/apollo/api/request/ServerStartRequest
+  #309 = Utf8               com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder
+  #310 = Utf8               com/lunarclient/apollo/async/Future
+  #311 = Utf8               com/lunarclient/apollo/module/ApolloModule
+  #312 = Utf8               com/lunarclient/apollo/module/ApolloModuleManager
+  #313 = Utf8               com/lunarclient/apollo/option/Option
+  #314 = Utf8               com/lunarclient/apollo/option/Options
+  #315 = Utf8               com/lunarclient/apollo/option/SimpleOption
+  #316 = Utf8               com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+  #317 = Utf8               com/lunarclient/apollo/stats/ApolloStats
+  #318 = Utf8               com/lunarclient/apollo/stats/ApolloStatsManager
+  #319 = Utf8               com/lunarclient/apollo/stats/ApolloStatsThread
+  #320 = Utf8               comment
+  #321 = Utf8               counts
+  #322 = Utf8               cpuArch
+  #323 = Utf8               cpuCoreCount
+  #324 = Utf8               defaultValue
+  #325 = Utf8               enable
+  #326 = Utf8               filter
+  #327 = Utf8               get
+  #328 = Utf8               getApolloVersion
+  #329 = Utf8               getHttpManager
+  #330 = Utf8               getId
+  #331 = Utf8               getKind
+  #332 = Utf8               getModuleManager
+  #333 = Utf8               getModules
+  #334 = Utf8               getOptions
+  #335 = Utf8               getPlatform
+  #336 = Utf8               getPlatformSubtype
+  #337 = Utf8               getPlatformVersion
+  #338 = Utf8               getPlugins
+  #339 = Utf8               getProperty
+  #340 = Utf8               getRuntime
+  #341 = Utf8               getStats
+  #342 = Utf8               handle
+  #343 = Utf8               handleError
+  #344 = Utf8               handleServerStartStats
+  #345 = Utf8               hardware-information
+  #346 = Utf8               installation-id
+  #347 = Utf8               io/leangen/geantyref/TypeToken
+  #348 = Utf8               isEnabled
+  #349 = Utf8               isOnlineMode
+  #350 = Utf8               java.version
+  #351 = Utf8               java/lang/Boolean
+  #352 = Utf8               java/lang/Object
+  #353 = Utf8               java/lang/Runtime
+  #354 = Utf8               java/lang/String
+  #355 = Utf8               java/lang/System
+  #356 = Utf8               java/lang/Throwable
+  #357 = Utf8               java/lang/invoke/LambdaMetafactory
+  #358 = Utf8               java/lang/invoke/MethodHandles
+  #359 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #360 = Utf8               java/util/Collection
+  #361 = Utf8               java/util/List
+  #362 = Utf8               java/util/UUID
+  #363 = Utf8               java/util/stream/Collectors
+  #364 = Utf8               java/util/stream/Stream
+  #365 = Utf8               javaVersion
+  #366 = Utf8               lambda$handleServerStartStats$0
+  #367 = Utf8               map
+  #368 = Utf8               mcstats
+  #369 = Utf8               metafactory
+  #370 = Utf8               modules
+  #371 = Utf8               name
+  #372 = Utf8               node
+  #373 = Utf8               onFailure
+  #374 = Utf8               onlineMode
+  #375 = Utf8               operatingSystem
+  #376 = Utf8               operatingSystemRelease
+  #377 = Utf8               os.arch
+  #378 = Utf8               os.name
+  #379 = Utf8               os.version
+  #380 = Utf8               performance
+  #381 = Utf8               platformSubtype
+  #382 = Utf8               platformType
+  #383 = Utf8               platformVersion
+  #384 = Utf8               plugins
+  #385 = Utf8               randomUUID
+  #386 = Utf8               registerOptions
+  #387 = Utf8               request
+  #388 = Utf8               send-stats
+  #389 = Utf8               server-statistics
+  #390 = Utf8               serverInstallationId
+  #391 = Utf8               serverSessionId
+  #392 = Utf8               software-information
+  #393 = Utf8               stream
+  #394 = Utf8               test
+  #395 = Utf8               toList
+  #396 = Utf8               toString
+  #397 = Utf8               type
+  #398 = Utf8               user-metadata
+  #399 = Utf8               valueOf
+{
+  public static final java.lang.String SESSION_ID;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  private static final java.lang.String CONFIG_PREFIX;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: String mcstats
+
+  public static final com.lunarclient.apollo.option.SimpleOption<java.lang.Boolean> SEND_STATS;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Signature: #275                         // Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+
+  public static final com.lunarclient.apollo.option.SimpleOption<java.util.UUID> INSTALLATION_ID;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Signature: #276                         // Lcom/lunarclient/apollo/option/SimpleOption<Ljava/util/UUID;>;
+
+  public static final com.lunarclient.apollo.option.SimpleOption<java.lang.Boolean> SERVER_STATISTICS;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Signature: #275                         // Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+
+  public static final com.lunarclient.apollo.option.SimpleOption<java.lang.Boolean> SOFTWARE_INFORMATION;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Signature: #275                         // Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+
+  public static final com.lunarclient.apollo.option.SimpleOption<java.lang.Boolean> HARDWARE_INFORMATION;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Signature: #275                         // Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+
+  public static final com.lunarclient.apollo.option.SimpleOption<java.lang.Boolean> HEARTBEAT_PERFORMANCE;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Signature: #275                         // Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+
+  public static final com.lunarclient.apollo.option.SimpleOption<java.lang.Boolean> HEARTBEAT_COUNTS;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Signature: #275                         // Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+
+  public static final com.lunarclient.apollo.option.SimpleOption<java.lang.Boolean> HEARTBEAT_USER_METADATA;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Signature: #275                         // Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+
+  public com.lunarclient.apollo.stats.ApolloStatsManager();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=4, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #102                // Method java/lang/Object."<init>":()V
+         4: bipush        8
+         6: anewarray     #34                 // class com/lunarclient/apollo/option/Option
+         9: dup
+        10: iconst_0
+        11: getstatic     #61                 // Field SEND_STATS:Lcom/lunarclient/apollo/option/SimpleOption;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #60                 // Field INSTALLATION_ID:Lcom/lunarclient/apollo/option/SimpleOption;
+        20: aastore
+        21: dup
+        22: iconst_2
+        23: getstatic     #62                 // Field SERVER_STATISTICS:Lcom/lunarclient/apollo/option/SimpleOption;
+        26: aastore
+        27: dup
+        28: iconst_3
+        29: getstatic     #56                 // Field HARDWARE_INFORMATION:Lcom/lunarclient/apollo/option/SimpleOption;
+        32: aastore
+        33: dup
+        34: iconst_4
+        35: getstatic     #64                 // Field SOFTWARE_INFORMATION:Lcom/lunarclient/apollo/option/SimpleOption;
+        38: aastore
+        39: dup
+        40: iconst_5
+        41: getstatic     #58                 // Field HEARTBEAT_PERFORMANCE:Lcom/lunarclient/apollo/option/SimpleOption;
+        44: aastore
+        45: dup
+        46: bipush        6
+        48: getstatic     #57                 // Field HEARTBEAT_COUNTS:Lcom/lunarclient/apollo/option/SimpleOption;
+        51: aastore
+        52: dup
+        53: bipush        7
+        55: getstatic     #59                 // Field HEARTBEAT_USER_METADATA:Lcom/lunarclient/apollo/option/SimpleOption;
+        58: aastore
+        59: invokestatic  #68                 // Method com/lunarclient/apollo/ApolloManager.registerOptions:([Lcom/lunarclient/apollo/option/Option;)V
+        62: return
+      LineNumberTable:
+        line 95: 0
+        line 96: 4
+        line 106: 62
+
+  public void enable();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #96                 // Method handleServerStartStats:()V
+         4: new           #40                 // class com/lunarclient/apollo/stats/ApolloStatsThread
+         7: dup
+         8: invokespecial #98                 // Method com/lunarclient/apollo/stats/ApolloStatsThread."<init>":()V
+        11: pop
+        12: return
+      LineNumberTable:
+        line 114: 0
+        line 116: 4
+        line 117: 12
+
+  private void handleServerStartStats();
+    descriptor: ()V
+    flags: ACC_PRIVATE
+    Code:
+      stack=3, locals=12, args_size=1
+         0: aconst_null
+         1: astore_1
+         2: invokestatic  #66                 // Method com/lunarclient/apollo/Apollo.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+         5: astore_2
+         6: aload_2
+         7: invokeinterface #112,  1          // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+        12: astore_3
+        13: aload_3
+        14: getstatic     #61                 // Field SEND_STATS:Lcom/lunarclient/apollo/option/SimpleOption;
+        17: invokeinterface #116,  2          // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        22: checkcast     #42                 // class java/lang/Boolean
+        25: invokevirtual #100                // Method java/lang/Boolean.booleanValue:()Z
+        28: ifne          32
+        31: return
+        32: aload_3
+        33: getstatic     #62                 // Field SERVER_STATISTICS:Lcom/lunarclient/apollo/option/SimpleOption;
+        36: invokeinterface #116,  2          // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        41: checkcast     #42                 // class java/lang/Boolean
+        44: invokevirtual #100                // Method java/lang/Boolean.booleanValue:()Z
+        47: istore        4
+        49: aload_3
+        50: getstatic     #64                 // Field SOFTWARE_INFORMATION:Lcom/lunarclient/apollo/option/SimpleOption;
+        53: invokeinterface #116,  2          // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        58: checkcast     #42                 // class java/lang/Boolean
+        61: invokevirtual #100                // Method java/lang/Boolean.booleanValue:()Z
+        64: istore        5
+        66: aload_3
+        67: getstatic     #56                 // Field HARDWARE_INFORMATION:Lcom/lunarclient/apollo/option/SimpleOption;
+        70: invokeinterface #116,  2          // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        75: checkcast     #42                 // class java/lang/Boolean
+        78: invokevirtual #100                // Method java/lang/Boolean.booleanValue:()Z
+        81: istore        6
+        83: iload         4
+        85: ifne          99
+        88: iload         5
+        90: ifne          99
+        93: iload         6
+        95: ifne          99
+        98: return
+        99: aload_2
+       100: invokeinterface #113,  1          // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getStats:()Lcom/lunarclient/apollo/stats/ApolloStats;
+       105: astore        7
+       107: invokestatic  #104                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+       110: astore        8
+       112: invokestatic  #65                 // Method com/lunarclient/apollo/Apollo.getModuleManager:()Lcom/lunarclient/apollo/module/ApolloModuleManager;
+       115: invokeinterface #115,  1          // InterfaceMethod com/lunarclient/apollo/module/ApolloModuleManager.getModules:()Ljava/util/Collection;
+       120: invokeinterface #121,  1          // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+       125: invokedynamic #125,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+       130: invokeinterface #123,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       135: invokedynamic #126,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+       140: invokeinterface #124,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       145: invokestatic  #109                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+       148: invokeinterface #122,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       153: checkcast     #52                 // class java/util/List
+       156: astore        9
+       158: invokestatic  #72                 // Method com/lunarclient/apollo/api/request/ServerStartRequest.builder:()Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       161: aload_3
+       162: getstatic     #60                 // Field INSTALLATION_ID:Lcom/lunarclient/apollo/option/SimpleOption;
+       165: invokeinterface #116,  2          // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+       170: checkcast     #53                 // class java/util/UUID
+       173: invokevirtual #108                // Method java/util/UUID.toString:()Ljava/lang/String;
+       176: invokevirtual #86                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.serverInstallationId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       179: getstatic     #63                 // Field SESSION_ID:Ljava/lang/String;
+       182: invokevirtual #87                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.serverSessionId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       185: astore        10
+       187: iload         4
+       189: ifeq          261
+       192: aload         10
+       194: aload         7
+       196: invokeinterface #119,  1          // InterfaceMethod com/lunarclient/apollo/stats/ApolloStats.getPlugins:()Ljava/util/List;
+       201: invokevirtual #85                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.plugins:(Ljava/util/List;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       204: aload         7
+       206: invokeinterface #120,  1          // InterfaceMethod com/lunarclient/apollo/stats/ApolloStats.isOnlineMode:()Z
+       211: invokevirtual #79                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.onlineMode:(Z)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       214: aload_2
+       215: invokeinterface #111,  1          // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getKind:()Lcom/lunarclient/apollo/ApolloPlatform$Kind;
+       220: invokevirtual #69                 // Method com/lunarclient/apollo/ApolloPlatform$Kind.name:()Ljava/lang/String;
+       223: invokevirtual #83                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.platformType:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       226: aload         7
+       228: invokeinterface #117,  1          // InterfaceMethod com/lunarclient/apollo/stats/ApolloStats.getPlatformSubtype:()Ljava/lang/String;
+       233: invokevirtual #82                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.platformSubtype:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       236: aload         7
+       238: invokeinterface #118,  1          // InterfaceMethod com/lunarclient/apollo/stats/ApolloStats.getPlatformVersion:()Ljava/lang/String;
+       243: invokevirtual #84                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.platformVersion:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       246: aload         9
+       248: invokevirtual #78                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.modules:(Ljava/util/List;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       251: aload_2
+       252: invokeinterface #110,  1          // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getApolloVersion:()Ljava/lang/String;
+       257: invokevirtual #73                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.apolloVersion:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       260: pop
+       261: iload         5
+       263: ifeq          293
+       266: aload         10
+       268: ldc           #14                 // String java.version
+       270: invokestatic  #105                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+       273: invokevirtual #77                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.javaVersion:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       276: ldc           #17                 // String os.name
+       278: invokestatic  #105                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+       281: invokevirtual #80                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.operatingSystem:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       284: ldc           #18                 // String os.version
+       286: invokestatic  #105                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+       289: invokevirtual #81                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.operatingSystemRelease:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       292: pop
+       293: iload         6
+       295: ifeq          317
+       298: aload         10
+       300: ldc           #16                 // String os.arch
+       302: invokestatic  #105                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+       305: invokevirtual #75                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.cpuArch:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       308: aload         8
+       310: invokevirtual #103                // Method java/lang/Runtime.availableProcessors:()I
+       313: invokevirtual #76                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.cpuCoreCount:(I)Lcom/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder;
+       316: pop
+       317: aload         10
+       319: invokevirtual #74                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.build:()Lcom/lunarclient/apollo/api/request/ServerStartRequest;
+       322: dup
+       323: astore_1
+       324: astore        11
+       326: invokestatic  #67                 // Method com/lunarclient/apollo/ApolloManager.getHttpManager:()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+       329: aload         10
+       331: invokevirtual #74                 // Method com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder.build:()Lcom/lunarclient/apollo/api/request/ServerStartRequest;
+       334: invokevirtual #71                 // Method com/lunarclient/apollo/api/ApolloHttpManager.request:(Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+       337: aload         11
+       339: invokedynamic #127,  0            // InvokeDynamic #2:handle:(Lcom/lunarclient/apollo/api/request/ServerStartRequest;)Lcom/lunarclient/apollo/async/Handler;
+       344: invokeinterface #114,  2          // InterfaceMethod com/lunarclient/apollo/async/Future.onFailure:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+       349: pop
+       350: goto          361
+       353: astore_2
+       354: ldc           #1                  // String Failed to create server start request!
+       356: aload_2
+       357: aload_1
+       358: invokestatic  #70                 // Method com/lunarclient/apollo/api/ApolloHttpManager.handleError:(Ljava/lang/String;Ljava/lang/Throwable;Lcom/lunarclient/apollo/api/ApiRequest;)V
+       361: return
+      Exception table:
+         from    to  target type
+             2    31   353   Class java/lang/Throwable
+            32    98   353   Class java/lang/Throwable
+            99   350   353   Class java/lang/Throwable
+      LineNumberTable:
+        line 120: 0
+        line 122: 2
+        line 123: 6
+        line 125: 13
+        line 126: 31
+        line 129: 32
+        line 130: 49
+        line 131: 66
+        line 133: 83
+        line 134: 98
+        line 137: 99
+        line 138: 107
+        line 140: 112
+        line 141: 130
+        line 142: 140
+        line 143: 145
+        line 145: 158
+        line 146: 165
+        line 147: 182
+        line 149: 187
+        line 150: 192
+        line 151: 196
+        line 152: 206
+        line 153: 215
+        line 154: 228
+        line 155: 238
+        line 156: 248
+        line 157: 252
+        line 160: 261
+        line 161: 266
+        line 162: 270
+        line 163: 278
+        line 164: 286
+        line 167: 293
+        line 168: 298
+        line 169: 302
+        line 170: 310
+        line 173: 317
+        line 175: 326
+        line 176: 344
+        line 179: 350
+        line 177: 353
+        line 178: 354
+        line 180: 361
+      StackMapTable: number_of_entries = 7
+        frame_type = 255 /* full_frame */
+          offset_delta = 32
+          locals = [ top, null, class com/lunarclient/apollo/ApolloPlatform, class com/lunarclient/apollo/option/Options ]
+          stack = []
+        frame_type = 254 /* append */
+          offset_delta = 66
+          locals = [ int, int, int ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 161
+          locals = [ top, null, top, top, top, int, int, top, class java/lang/Runtime, top, class com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 31
+          locals = [ top, null, top, top, top, top, int, top, class java/lang/Runtime, top, class com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 23
+          locals = [ top, null, top, top, top, top, top, top, top, top, class com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 35
+          locals = [ top, class com/lunarclient/apollo/api/request/ServerStartRequest ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 249 /* chop */
+          offset_delta = 7
+
+  private static void lambda$handleServerStartStats$0(com.lunarclient.apollo.api.request.ServerStartRequest, java.lang.Throwable);
+    descriptor: (Lcom/lunarclient/apollo/api/request/ServerStartRequest;Ljava/lang/Throwable;)V
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: ldc           #2                  // String Failed to send server start request!
+         2: aload_1
+         3: aload_0
+         4: invokestatic  #70                 // Method com/lunarclient/apollo/api/ApolloHttpManager.handleError:(Ljava/lang/String;Ljava/lang/Throwable;Lcom/lunarclient/apollo/api/ApiRequest;)V
+         7: return
+      LineNumberTable:
+        line 176: 0
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=5, locals=0, args_size=0
+         0: invokestatic  #107                // Method java/util/UUID.randomUUID:()Ljava/util/UUID;
+         3: invokevirtual #108                // Method java/util/UUID.toString:()Ljava/lang/String;
+         6: putstatic     #63                 // Field SESSION_ID:Ljava/lang/String;
+         9: invokestatic  #90                 // Method com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+        12: ldc           #4                  // String Set to 'true' to send statistics to MCStats, otherwise 'false'.
+        14: invokevirtual #92                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        17: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        20: iconst_2
+        21: anewarray     #45                 // class java/lang/String
+        24: dup
+        25: iconst_0
+        26: ldc           #15                 // String mcstats
+        28: aastore
+        29: dup
+        30: iconst_1
+        31: ldc           #20                 // String send-stats
+        33: aastore
+        34: invokevirtual #94                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        37: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        40: ldc           #42                 // class java/lang/Boolean
+        42: invokestatic  #99                 // Method io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+        45: invokevirtual #95                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        48: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        51: iconst_1
+        52: invokestatic  #101                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        55: invokevirtual #93                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        58: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        61: invokevirtual #91                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+        64: putstatic     #61                 // Field SEND_STATS:Lcom/lunarclient/apollo/option/SimpleOption;
+        67: invokestatic  #90                 // Method com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+        70: ldc           #10                 // String Your server's installation id used for stats.
+        72: invokevirtual #92                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        75: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        78: iconst_2
+        79: anewarray     #45                 // class java/lang/String
+        82: dup
+        83: iconst_0
+        84: ldc           #15                 // String mcstats
+        86: aastore
+        87: dup
+        88: iconst_1
+        89: ldc           #13                 // String installation-id
+        91: aastore
+        92: invokevirtual #94                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        95: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        98: ldc           #53                 // class java/util/UUID
+       100: invokestatic  #99                 // Method io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+       103: invokevirtual #95                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       106: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       109: invokestatic  #107                // Method java/util/UUID.randomUUID:()Ljava/util/UUID;
+       112: invokevirtual #93                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       115: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       118: invokevirtual #91                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+       121: putstatic     #60                 // Field INSTALLATION_ID:Lcom/lunarclient/apollo/option/SimpleOption;
+       124: invokestatic  #90                 // Method com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+       127: ldc           #5                  // String Set to 'true' to send your minecraft server statistics to MCStats, otherwise 'false'.
+       129: invokevirtual #92                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       132: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       135: iconst_2
+       136: anewarray     #45                 // class java/lang/String
+       139: dup
+       140: iconst_0
+       141: ldc           #15                 // String mcstats
+       143: aastore
+       144: dup
+       145: iconst_1
+       146: ldc           #21                 // String server-statistics
+       148: aastore
+       149: invokevirtual #94                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       152: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       155: ldc           #42                 // class java/lang/Boolean
+       157: invokestatic  #99                 // Method io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+       160: invokevirtual #95                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       163: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       166: iconst_1
+       167: invokestatic  #101                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       170: invokevirtual #93                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       173: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       176: invokevirtual #91                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+       179: putstatic     #62                 // Field SERVER_STATISTICS:Lcom/lunarclient/apollo/option/SimpleOption;
+       182: invokestatic  #90                 // Method com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+       185: ldc           #9                  // String Set to 'true' to send your server software information to MCStats, otherwise 'false'.
+       187: invokevirtual #92                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       190: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       193: iconst_2
+       194: anewarray     #45                 // class java/lang/String
+       197: dup
+       198: iconst_0
+       199: ldc           #15                 // String mcstats
+       201: aastore
+       202: dup
+       203: iconst_1
+       204: ldc           #22                 // String software-information
+       206: aastore
+       207: invokevirtual #94                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       210: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       213: ldc           #42                 // class java/lang/Boolean
+       215: invokestatic  #99                 // Method io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+       218: invokevirtual #95                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       221: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       224: iconst_1
+       225: invokestatic  #101                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       228: invokevirtual #93                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       231: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       234: invokevirtual #91                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+       237: putstatic     #64                 // Field SOFTWARE_INFORMATION:Lcom/lunarclient/apollo/option/SimpleOption;
+       240: invokestatic  #90                 // Method com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+       243: ldc           #7                  // String Set to 'true' to send your server hardware information to MCStats, otherwise 'false'.
+       245: invokevirtual #92                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       248: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       251: iconst_2
+       252: anewarray     #45                 // class java/lang/String
+       255: dup
+       256: iconst_0
+       257: ldc           #15                 // String mcstats
+       259: aastore
+       260: dup
+       261: iconst_1
+       262: ldc           #12                 // String hardware-information
+       264: aastore
+       265: invokevirtual #94                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       268: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       271: ldc           #42                 // class java/lang/Boolean
+       273: invokestatic  #99                 // Method io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+       276: invokevirtual #95                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       279: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       282: iconst_1
+       283: invokestatic  #101                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       286: invokevirtual #93                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       289: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       292: invokevirtual #91                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+       295: putstatic     #56                 // Field HARDWARE_INFORMATION:Lcom/lunarclient/apollo/option/SimpleOption;
+       298: invokestatic  #90                 // Method com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+       301: ldc           #6                  // String Set to 'true' to send your server cpu and ram usage to MCStats, otherwise 'false'.
+       303: invokevirtual #92                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       306: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       309: iconst_2
+       310: anewarray     #45                 // class java/lang/String
+       313: dup
+       314: iconst_0
+       315: ldc           #15                 // String mcstats
+       317: aastore
+       318: dup
+       319: iconst_1
+       320: ldc           #19                 // String performance
+       322: aastore
+       323: invokevirtual #94                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       326: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       329: ldc           #42                 // class java/lang/Boolean
+       331: invokestatic  #99                 // Method io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+       334: invokevirtual #95                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       337: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       340: iconst_1
+       341: invokestatic  #101                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       344: invokevirtual #93                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       347: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       350: invokevirtual #91                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+       353: putstatic     #58                 // Field HEARTBEAT_PERFORMANCE:Lcom/lunarclient/apollo/option/SimpleOption;
+       356: invokestatic  #90                 // Method com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+       359: ldc           #8                  // String Set to 'true' to send your server player count to MCStats, otherwise 'false'.
+       361: invokevirtual #92                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       364: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       367: iconst_2
+       368: anewarray     #45                 // class java/lang/String
+       371: dup
+       372: iconst_0
+       373: ldc           #15                 // String mcstats
+       375: aastore
+       376: dup
+       377: iconst_1
+       378: ldc           #11                 // String counts
+       380: aastore
+       381: invokevirtual #94                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       384: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       387: ldc           #42                 // class java/lang/Boolean
+       389: invokestatic  #99                 // Method io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+       392: invokevirtual #95                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       395: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       398: iconst_1
+       399: invokestatic  #101                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       402: invokevirtual #93                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       405: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       408: invokevirtual #91                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+       411: putstatic     #57                 // Field HEARTBEAT_COUNTS:Lcom/lunarclient/apollo/option/SimpleOption;
+       414: invokestatic  #90                 // Method com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+       417: ldc           #3                  // String Set to 'true' to send players user metadata to MCStats, otherwise 'false'.
+       419: invokevirtual #92                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       422: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       425: iconst_2
+       426: anewarray     #45                 // class java/lang/String
+       429: dup
+       430: iconst_0
+       431: ldc           #15                 // String mcstats
+       433: aastore
+       434: dup
+       435: iconst_1
+       436: ldc           #23                 // String user-metadata
+       438: aastore
+       439: invokevirtual #94                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       442: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       445: ldc           #42                 // class java/lang/Boolean
+       447: invokestatic  #99                 // Method io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+       450: invokevirtual #95                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       453: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       456: iconst_1
+       457: invokestatic  #101                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       460: invokevirtual #93                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+       463: checkcast     #37                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+       466: invokevirtual #91                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+       469: putstatic     #59                 // Field HEARTBEAT_USER_METADATA:Lcom/lunarclient/apollo/option/SimpleOption;
+       472: return
+      LineNumberTable:
+        line 47: 0
+        line 50: 9
+        line 51: 14
+        line 52: 34
+        line 53: 52
+        line 55: 67
+        line 56: 72
+        line 57: 92
+        line 58: 109
+        line 60: 124
+        line 61: 129
+        line 62: 149
+        line 63: 167
+        line 65: 182
+        line 66: 187
+        line 67: 207
+        line 68: 225
+        line 70: 240
+        line 71: 245
+        line 72: 265
+        line 73: 283
+        line 75: 298
+        line 76: 303
+        line 77: 323
+        line 78: 341
+        line 80: 356
+        line 81: 361
+        line 82: 381
+        line 83: 399
+        line 85: 414
+        line 86: 419
+        line 87: 439
+        line 88: 457
+        line 85: 472
+}
+InnerClasses:
+     public static #284= #30 of #29; //ServerStartRequestBuilder=class com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder of class com/lunarclient/apollo/api/request/ServerStartRequest
+     public static #293= #37 of #36; //SimpleOptionBuilder=class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder of class com/lunarclient/apollo/option/SimpleOption
+     public static final #273= #27 of #26; //Kind=class com/lunarclient/apollo/ApolloPlatform$Kind of class com/lunarclient/apollo/ApolloPlatform
+     public static final #279= #50 of #49; //Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+BootstrapMethods:
+  0: #131 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #207 (Ljava/lang/Object;)Z
+      #129 invokevirtual com/lunarclient/apollo/module/ApolloModule.isEnabled:()Z
+      #204 (Lcom/lunarclient/apollo/module/ApolloModule;)Z
+  1: #131 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #205 (Ljava/lang/Object;)Ljava/lang/Object;
+      #128 invokevirtual com/lunarclient/apollo/module/ApolloModule.getId:()Ljava/lang/String;
+      #203 (Lcom/lunarclient/apollo/module/ApolloModule;)Ljava/lang/String;
+  2: #131 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #206 (Ljava/lang/Object;)V
+      #130 invokestatic com/lunarclient/apollo/stats/ApolloStatsManager.lambda$handleServerStartStats$0:(Lcom/lunarclient/apollo/api/request/ServerStartRequest;Ljava/lang/Throwable;)V
+      #208 (Ljava/lang/Throwable;)V
+Classfile jar:file:/D:/projects/Lunar-client-crack/lunar-original.jar!/com/lunarclient/apollo/stats/ApolloStatsThread.class
+  Last modified 01.01.1980; size 5472 bytes
+  MD5 checksum a1b144c740551042be6b80341f1cc8a0
+public final class com.lunarclient.apollo.stats.ApolloStatsThread extends java.lang.Thread
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+    #1 = String             #164          // Apollo Stats Thread
+    #2 = String             #168          // Failed to create heartbeat!
+    #3 = String             #169          // Failed to send heartbeat!
+    #4 = String             #170          // Failed to sleep stats thread!
+    #5 = Class              #195          // com/lunarclient/apollo/Apollo
+    #6 = Class              #196          // com/lunarclient/apollo/ApolloManager
+    #7 = Class              #197          // com/lunarclient/apollo/ApolloPlatform
+    #8 = Class              #198          // com/lunarclient/apollo/api/ApolloHttpManager
+    #9 = Class              #199          // com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest
+   #10 = Class              #200          // com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder
+   #11 = Class              #201          // com/lunarclient/apollo/async/Future
+   #12 = Class              #202          // com/lunarclient/apollo/option/Options
+   #13 = Class              #203          // com/lunarclient/apollo/stats/ApolloStats
+   #14 = Class              #204          // com/lunarclient/apollo/stats/ApolloStatsManager
+   #15 = Class              #205          // com/lunarclient/apollo/stats/ApolloStatsThread
+   #16 = Class              #206          // com/lunarclient/apollo/stats/metadata/ApolloMetadataManager
+   #17 = Class              #222          // java/lang/Boolean
+   #18 = Class              #223          // java/lang/InterruptedException
+   #19 = Class              #224          // java/lang/Runtime
+   #20 = Class              #225          // java/lang/Thread
+   #21 = Class              #226          // java/lang/Throwable
+   #22 = Class              #227          // java/lang/invoke/LambdaMetafactory
+   #23 = Class              #228          // java/lang/invoke/MethodHandles
+   #24 = Class              #229          // java/lang/invoke/MethodHandles$Lookup
+   #25 = Class              #230          // java/lang/management/ManagementFactory
+   #26 = Class              #231          // java/lang/management/OperatingSystemMXBean
+   #27 = Class              #232          // java/util/UUID
+   #28 = Class              #233          // java/util/concurrent/TimeUnit
+   #29 = Long               15l
+   #31 = Long               1048576l
+   #33 = Fieldref           #14.#82       // com/lunarclient/apollo/stats/ApolloStatsManager.HEARTBEAT_COUNTS:Lcom/lunarclient/apollo/option/SimpleOption;
+   #34 = Fieldref           #14.#84       // com/lunarclient/apollo/stats/ApolloStatsManager.HEARTBEAT_PERFORMANCE:Lcom/lunarclient/apollo/option/SimpleOption;
+   #35 = Fieldref           #14.#85       // com/lunarclient/apollo/stats/ApolloStatsManager.HEARTBEAT_USER_METADATA:Lcom/lunarclient/apollo/option/SimpleOption;
+   #36 = Fieldref           #14.#86       // com/lunarclient/apollo/stats/ApolloStatsManager.INSTALLATION_ID:Lcom/lunarclient/apollo/option/SimpleOption;
+   #37 = Fieldref           #14.#89       // com/lunarclient/apollo/stats/ApolloStatsManager.SEND_STATS:Lcom/lunarclient/apollo/option/SimpleOption;
+   #38 = Fieldref           #14.#90       // com/lunarclient/apollo/stats/ApolloStatsManager.SESSION_ID:Ljava/lang/String;
+   #39 = Fieldref           #15.#83       // com/lunarclient/apollo/stats/ApolloStatsThread.HEARTBEAT_INTERVAL:J
+   #40 = Fieldref           #15.#88       // com/lunarclient/apollo/stats/ApolloStatsThread.MX_BEAN:Ljava/lang/management/OperatingSystemMXBean;
+   #41 = Fieldref           #28.#87       // java/util/concurrent/TimeUnit.MINUTES:Ljava/util/concurrent/TimeUnit;
+   #42 = Methodref          #5.#102       // com/lunarclient/apollo/Apollo.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+   #43 = Methodref          #6.#99        // com/lunarclient/apollo/ApolloManager.getHttpManager:()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+   #44 = Methodref          #6.#100       // com/lunarclient/apollo/ApolloManager.getMetadataManager:()Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+   #45 = Methodref          #8.#109       // com/lunarclient/apollo/api/ApolloHttpManager.handleError:(Ljava/lang/String;Ljava/lang/Throwable;Lcom/lunarclient/apollo/api/ApiRequest;)V
+   #46 = Methodref          #8.#117       // com/lunarclient/apollo/api/ApolloHttpManager.request:(Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+   #47 = Methodref          #9.#93        // com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest.builder:()Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+   #48 = Methodref          #10.#92       // com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.build:()Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;
+   #49 = Methodref          #10.#95       // com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.cpuUsage:(D)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+   #50 = Methodref          #10.#112      // com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.metadata:(Lcom/lunarclient/apollo/stats/metadata/PlatformMetadata;)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+   #51 = Methodref          #10.#115      // com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.ramMax:(I)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+   #52 = Methodref          #10.#116      // com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.ramUsed:(I)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+   #53 = Methodref          #10.#118      // com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.serverInstallationId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+   #54 = Methodref          #10.#119      // com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.serverSessionId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+   #55 = Methodref          #10.#126      // com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.totalPlayers:(I)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+   #56 = Methodref          #15.#110      // com/lunarclient/apollo/stats/ApolloStatsThread.lambda$run$0:(Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;Ljava/lang/Throwable;)V
+   #57 = Methodref          #15.#120      // com/lunarclient/apollo/stats/ApolloStatsThread.setDaemon:(Z)V
+   #58 = Methodref          #15.#121      // com/lunarclient/apollo/stats/ApolloStatsThread.setName:(Ljava/lang/String;)V
+   #59 = Methodref          #15.#123      // com/lunarclient/apollo/stats/ApolloStatsThread.start:()V
+   #60 = Methodref          #17.#91       // java/lang/Boolean.booleanValue:()Z
+   #61 = Methodref          #19.#97       // java/lang/Runtime.freeMemory:()J
+   #62 = Methodref          #19.#104      // java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+   #63 = Methodref          #19.#111      // java/lang/Runtime.maxMemory:()J
+   #64 = Methodref          #20.#81       // java/lang/Thread."<init>":()V
+   #65 = Methodref          #20.#122      // java/lang/Thread.sleep:(J)V
+   #66 = Methodref          #22.#113      // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #67 = Methodref          #25.#103      // java/lang/management/ManagementFactory.getPlatformMXBean:(Ljava/lang/Class;)Ljava/lang/management/PlatformManagedObject;
+   #68 = Methodref          #27.#125      // java/util/UUID.toString:()Ljava/lang/String;
+   #69 = Methodref          #28.#124      // java/util/concurrent/TimeUnit.toMillis:(J)J
+   #70 = InterfaceMethodref #7.#101       // com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+   #71 = InterfaceMethodref #7.#105       // com/lunarclient/apollo/ApolloPlatform.getStats:()Lcom/lunarclient/apollo/stats/ApolloStats;
+   #72 = InterfaceMethodref #11.#114      // com/lunarclient/apollo/async/Future.onFailure:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+   #73 = InterfaceMethodref #12.#98       // com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+   #74 = InterfaceMethodref #13.#107      // com/lunarclient/apollo/stats/ApolloStats.getTotalPlayers:()I
+   #75 = InterfaceMethodref #16.#94       // com/lunarclient/apollo/stats/metadata/ApolloMetadataManager.clear:()V
+   #76 = InterfaceMethodref #16.#96       // com/lunarclient/apollo/stats/metadata/ApolloMetadataManager.extract:()Lcom/lunarclient/apollo/stats/metadata/PlatformMetadata;
+   #77 = InterfaceMethodref #26.#106      // java/lang/management/OperatingSystemMXBean.getSystemLoadAverage:()D
+   #78 = InvokeDynamic      #0:#108       // #0:handle:(Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;)Lcom/lunarclient/apollo/async/Handler;
+   #79 = MethodHandle       #6:#56        // invokestatic com/lunarclient/apollo/stats/ApolloStatsThread.lambda$run$0:(Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;Ljava/lang/Throwable;)V
+   #80 = MethodHandle       #6:#66        // invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #81 = NameAndType        #163:#142     // "<init>":()V
+   #82 = NameAndType        #171:#178     // HEARTBEAT_COUNTS:Lcom/lunarclient/apollo/option/SimpleOption;
+   #83 = NameAndType        #172:#177     // HEARTBEAT_INTERVAL:J
+   #84 = NameAndType        #173:#178     // HEARTBEAT_PERFORMANCE:Lcom/lunarclient/apollo/option/SimpleOption;
+   #85 = NameAndType        #174:#178     // HEARTBEAT_USER_METADATA:Lcom/lunarclient/apollo/option/SimpleOption;
+   #86 = NameAndType        #175:#178     // INSTALLATION_ID:Lcom/lunarclient/apollo/option/SimpleOption;
+   #87 = NameAndType        #185:#182     // MINUTES:Ljava/util/concurrent/TimeUnit;
+   #88 = NameAndType        #186:#181     // MX_BEAN:Ljava/lang/management/OperatingSystemMXBean;
+   #89 = NameAndType        #187:#178     // SEND_STATS:Lcom/lunarclient/apollo/option/SimpleOption;
+   #90 = NameAndType        #188:#180     // SESSION_ID:Ljava/lang/String;
+   #91 = NameAndType        #191:#143     // booleanValue:()Z
+   #92 = NameAndType        #192:#135     // build:()Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;
+   #93 = NameAndType        #193:#134     // builder:()Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+   #94 = NameAndType        #194:#142     // clear:()V
+   #95 = NameAndType        #207:#144     // cpuUsage:(D)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+   #96 = NameAndType        #208:#139     // extract:()Lcom/lunarclient/apollo/stats/metadata/PlatformMetadata;
+   #97 = NameAndType        #209:#131     // freeMemory:()J
+   #98 = NameAndType        #210:#152     // get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+   #99 = NameAndType        #211:#133     // getHttpManager:()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+  #100 = NameAndType        #212:#138     // getMetadataManager:()Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+  #101 = NameAndType        #213:#136     // getOptions:()Lcom/lunarclient/apollo/option/Options;
+  #102 = NameAndType        #214:#132     // getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+  #103 = NameAndType        #215:#154     // getPlatformMXBean:(Ljava/lang/Class;)Ljava/lang/management/PlatformManagedObject;
+  #104 = NameAndType        #216:#140     // getRuntime:()Ljava/lang/Runtime;
+  #105 = NameAndType        #217:#137     // getStats:()Lcom/lunarclient/apollo/stats/ApolloStats;
+  #106 = NameAndType        #218:#129     // getSystemLoadAverage:()D
+  #107 = NameAndType        #219:#130     // getTotalPlayers:()I
+  #108 = NameAndType        #220:#149     // handle:(Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;)Lcom/lunarclient/apollo/async/Handler;
+  #109 = NameAndType        #221:#158     // handleError:(Ljava/lang/String;Ljava/lang/Throwable;Lcom/lunarclient/apollo/api/ApiRequest;)V
+  #110 = NameAndType        #234:#150     // lambda$run$0:(Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;Ljava/lang/Throwable;)V
+  #111 = NameAndType        #235:#131     // maxMemory:()J
+  #112 = NameAndType        #236:#153     // metadata:(Lcom/lunarclient/apollo/stats/metadata/PlatformMetadata;)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+  #113 = NameAndType        #237:#160     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #114 = NameAndType        #238:#151     // onFailure:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+  #115 = NameAndType        #239:#145     // ramMax:(I)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+  #116 = NameAndType        #240:#145     // ramUsed:(I)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+  #117 = NameAndType        #241:#148     // request:(Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+  #118 = NameAndType        #243:#156     // serverInstallationId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+  #119 = NameAndType        #244:#156     // serverSessionId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+  #120 = NameAndType        #245:#161     // setDaemon:(Z)V
+  #121 = NameAndType        #246:#157     // setName:(Ljava/lang/String;)V
+  #122 = NameAndType        #247:#147     // sleep:(J)V
+  #123 = NameAndType        #248:#142     // start:()V
+  #124 = NameAndType        #249:#146     // toMillis:(J)J
+  #125 = NameAndType        #250:#141     // toString:()Ljava/lang/String;
+  #126 = NameAndType        #251:#145     // totalPlayers:(I)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+  #127 = MethodType         #155          //  (Ljava/lang/Object;)V
+  #128 = MethodType         #159          //  (Ljava/lang/Throwable;)V
+  #129 = Utf8               ()D
+  #130 = Utf8               ()I
+  #131 = Utf8               ()J
+  #132 = Utf8               ()Lcom/lunarclient/apollo/ApolloPlatform;
+  #133 = Utf8               ()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+  #134 = Utf8               ()Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+  #135 = Utf8               ()Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;
+  #136 = Utf8               ()Lcom/lunarclient/apollo/option/Options;
+  #137 = Utf8               ()Lcom/lunarclient/apollo/stats/ApolloStats;
+  #138 = Utf8               ()Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+  #139 = Utf8               ()Lcom/lunarclient/apollo/stats/metadata/PlatformMetadata;
+  #140 = Utf8               ()Ljava/lang/Runtime;
+  #141 = Utf8               ()Ljava/lang/String;
+  #142 = Utf8               ()V
+  #143 = Utf8               ()Z
+  #144 = Utf8               (D)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+  #145 = Utf8               (I)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+  #146 = Utf8               (J)J
+  #147 = Utf8               (J)V
+  #148 = Utf8               (Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+  #149 = Utf8               (Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;)Lcom/lunarclient/apollo/async/Handler;
+  #150 = Utf8               (Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;Ljava/lang/Throwable;)V
+  #151 = Utf8               (Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+  #152 = Utf8               (Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+  #153 = Utf8               (Lcom/lunarclient/apollo/stats/metadata/PlatformMetadata;)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+  #154 = Utf8               (Ljava/lang/Class;)Ljava/lang/management/PlatformManagedObject;
+  #155 = Utf8               (Ljava/lang/Object;)V
+  #156 = Utf8               (Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+  #157 = Utf8               (Ljava/lang/String;)V
+  #158 = Utf8               (Ljava/lang/String;Ljava/lang/Throwable;Lcom/lunarclient/apollo/api/ApiRequest;)V
+  #159 = Utf8               (Ljava/lang/Throwable;)V
+  #160 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #161 = Utf8               (Z)V
+  #162 = Utf8               <clinit>
+  #163 = Utf8               <init>
+  #164 = Utf8               Apollo Stats Thread
+  #165 = Utf8               BootstrapMethods
+  #166 = Utf8               Code
+  #167 = Utf8               ConstantValue
+  #168 = Utf8               Failed to create heartbeat!
+  #169 = Utf8               Failed to send heartbeat!
+  #170 = Utf8               Failed to sleep stats thread!
+  #171 = Utf8               HEARTBEAT_COUNTS
+  #172 = Utf8               HEARTBEAT_INTERVAL
+  #173 = Utf8               HEARTBEAT_PERFORMANCE
+  #174 = Utf8               HEARTBEAT_USER_METADATA
+  #175 = Utf8               INSTALLATION_ID
+  #176 = Utf8               InnerClasses
+  #177 = Utf8               J
+  #178 = Utf8               Lcom/lunarclient/apollo/option/SimpleOption;
+  #179 = Utf8               LineNumberTable
+  #180 = Utf8               Ljava/lang/String;
+  #181 = Utf8               Ljava/lang/management/OperatingSystemMXBean;
+  #182 = Utf8               Ljava/util/concurrent/TimeUnit;
+  #183 = Utf8               Lookup
+  #184 = Utf8               MB_BYTES
+  #185 = Utf8               MINUTES
+  #186 = Utf8               MX_BEAN
+  #187 = Utf8               SEND_STATS
+  #188 = Utf8               SESSION_ID
+  #189 = Utf8               ServerHeartbeatRequestBuilder
+  #190 = Utf8               StackMapTable
+  #191 = Utf8               booleanValue
+  #192 = Utf8               build
+  #193 = Utf8               builder
+  #194 = Utf8               clear
+  #195 = Utf8               com/lunarclient/apollo/Apollo
+  #196 = Utf8               com/lunarclient/apollo/ApolloManager
+  #197 = Utf8               com/lunarclient/apollo/ApolloPlatform
+  #198 = Utf8               com/lunarclient/apollo/api/ApolloHttpManager
+  #199 = Utf8               com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest
+  #200 = Utf8               com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder
+  #201 = Utf8               com/lunarclient/apollo/async/Future
+  #202 = Utf8               com/lunarclient/apollo/option/Options
+  #203 = Utf8               com/lunarclient/apollo/stats/ApolloStats
+  #204 = Utf8               com/lunarclient/apollo/stats/ApolloStatsManager
+  #205 = Utf8               com/lunarclient/apollo/stats/ApolloStatsThread
+  #206 = Utf8               com/lunarclient/apollo/stats/metadata/ApolloMetadataManager
+  #207 = Utf8               cpuUsage
+  #208 = Utf8               extract
+  #209 = Utf8               freeMemory
+  #210 = Utf8               get
+  #211 = Utf8               getHttpManager
+  #212 = Utf8               getMetadataManager
+  #213 = Utf8               getOptions
+  #214 = Utf8               getPlatform
+  #215 = Utf8               getPlatformMXBean
+  #216 = Utf8               getRuntime
+  #217 = Utf8               getStats
+  #218 = Utf8               getSystemLoadAverage
+  #219 = Utf8               getTotalPlayers
+  #220 = Utf8               handle
+  #221 = Utf8               handleError
+  #222 = Utf8               java/lang/Boolean
+  #223 = Utf8               java/lang/InterruptedException
+  #224 = Utf8               java/lang/Runtime
+  #225 = Utf8               java/lang/Thread
+  #226 = Utf8               java/lang/Throwable
+  #227 = Utf8               java/lang/invoke/LambdaMetafactory
+  #228 = Utf8               java/lang/invoke/MethodHandles
+  #229 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #230 = Utf8               java/lang/management/ManagementFactory
+  #231 = Utf8               java/lang/management/OperatingSystemMXBean
+  #232 = Utf8               java/util/UUID
+  #233 = Utf8               java/util/concurrent/TimeUnit
+  #234 = Utf8               lambda$run$0
+  #235 = Utf8               maxMemory
+  #236 = Utf8               metadata
+  #237 = Utf8               metafactory
+  #238 = Utf8               onFailure
+  #239 = Utf8               ramMax
+  #240 = Utf8               ramUsed
+  #241 = Utf8               request
+  #242 = Utf8               run
+  #243 = Utf8               serverInstallationId
+  #244 = Utf8               serverSessionId
+  #245 = Utf8               setDaemon
+  #246 = Utf8               setName
+  #247 = Utf8               sleep
+  #248 = Utf8               start
+  #249 = Utf8               toMillis
+  #250 = Utf8               toString
+  #251 = Utf8               totalPlayers
+{
+  private static final long MB_BYTES;
+    descriptor: J
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: long 1048576l
+
+  private static final java.lang.management.OperatingSystemMXBean MX_BEAN;
+    descriptor: Ljava/lang/management/OperatingSystemMXBean;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final long HEARTBEAT_INTERVAL;
+    descriptor: J
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  public com.lunarclient.apollo.stats.ApolloStatsThread();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #64                 // Method java/lang/Thread."<init>":()V
+         4: aload_0
+         5: ldc           #1                  // String Apollo Stats Thread
+         7: invokevirtual #58                 // Method setName:(Ljava/lang/String;)V
+        10: aload_0
+        11: iconst_1
+        12: invokevirtual #57                 // Method setDaemon:(Z)V
+        15: aload_0
+        16: invokevirtual #59                 // Method start:()V
+        19: return
+      LineNumberTable:
+        line 53: 0
+        line 54: 4
+        line 55: 10
+        line 56: 15
+        line 57: 19
+
+  public void run();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=5, locals=11, args_size=1
+         0: aconst_null
+         1: astore_1
+         2: invokestatic  #42                 // Method com/lunarclient/apollo/Apollo.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+         5: astore_2
+         6: aload_2
+         7: invokeinterface #70,  1           // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+        12: astore_3
+        13: aload_2
+        14: invokeinterface #71,  1           // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getStats:()Lcom/lunarclient/apollo/stats/ApolloStats;
+        19: astore        4
+        21: invokestatic  #62                 // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+        24: astore        5
+        26: aload_3
+        27: getstatic     #37                 // Field com/lunarclient/apollo/stats/ApolloStatsManager.SEND_STATS:Lcom/lunarclient/apollo/option/SimpleOption;
+        30: invokeinterface #73,  2           // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        35: checkcast     #17                 // class java/lang/Boolean
+        38: invokevirtual #60                 // Method java/lang/Boolean.booleanValue:()Z
+        41: ifne          47
+        44: goto          304
+        47: aload_3
+        48: getstatic     #34                 // Field com/lunarclient/apollo/stats/ApolloStatsManager.HEARTBEAT_PERFORMANCE:Lcom/lunarclient/apollo/option/SimpleOption;
+        51: invokeinterface #73,  2           // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        56: checkcast     #17                 // class java/lang/Boolean
+        59: invokevirtual #60                 // Method java/lang/Boolean.booleanValue:()Z
+        62: istore        6
+        64: aload_3
+        65: getstatic     #33                 // Field com/lunarclient/apollo/stats/ApolloStatsManager.HEARTBEAT_COUNTS:Lcom/lunarclient/apollo/option/SimpleOption;
+        68: invokeinterface #73,  2           // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        73: checkcast     #17                 // class java/lang/Boolean
+        76: invokevirtual #60                 // Method java/lang/Boolean.booleanValue:()Z
+        79: istore        7
+        81: aload_3
+        82: getstatic     #35                 // Field com/lunarclient/apollo/stats/ApolloStatsManager.HEARTBEAT_USER_METADATA:Lcom/lunarclient/apollo/option/SimpleOption;
+        85: invokeinterface #73,  2           // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        90: checkcast     #17                 // class java/lang/Boolean
+        93: invokevirtual #60                 // Method java/lang/Boolean.booleanValue:()Z
+        96: istore        8
+        98: iload         6
+       100: ifne          116
+       103: iload         7
+       105: ifne          116
+       108: iload         8
+       110: ifne          116
+       113: goto          304
+       116: invokestatic  #47                 // Method com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest.builder:()Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+       119: aload_3
+       120: getstatic     #36                 // Field com/lunarclient/apollo/stats/ApolloStatsManager.INSTALLATION_ID:Lcom/lunarclient/apollo/option/SimpleOption;
+       123: invokeinterface #73,  2           // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+       128: checkcast     #27                 // class java/util/UUID
+       131: invokevirtual #68                 // Method java/util/UUID.toString:()Ljava/lang/String;
+       134: invokevirtual #53                 // Method com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.serverInstallationId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+       137: getstatic     #38                 // Field com/lunarclient/apollo/stats/ApolloStatsManager.SESSION_ID:Ljava/lang/String;
+       140: invokevirtual #54                 // Method com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.serverSessionId:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+       143: astore        9
+       145: iload         6
+       147: ifeq          196
+       150: aload         9
+       152: getstatic     #40                 // Field MX_BEAN:Ljava/lang/management/OperatingSystemMXBean;
+       155: invokeinterface #77,  1           // InterfaceMethod java/lang/management/OperatingSystemMXBean.getSystemLoadAverage:()D
+       160: invokevirtual #49                 // Method com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.cpuUsage:(D)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+       163: aload         5
+       165: invokevirtual #63                 // Method java/lang/Runtime.maxMemory:()J
+       168: ldc2_w        #31                 // long 1048576l
+       171: ldiv
+       172: l2i
+       173: invokevirtual #51                 // Method com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.ramMax:(I)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+       176: aload         5
+       178: invokevirtual #63                 // Method java/lang/Runtime.maxMemory:()J
+       181: aload         5
+       183: invokevirtual #61                 // Method java/lang/Runtime.freeMemory:()J
+       186: lsub
+       187: ldc2_w        #31                 // long 1048576l
+       190: ldiv
+       191: l2i
+       192: invokevirtual #52                 // Method com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.ramUsed:(I)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+       195: pop
+       196: iload         7
+       198: ifeq          214
+       201: aload         9
+       203: aload         4
+       205: invokeinterface #74,  1           // InterfaceMethod com/lunarclient/apollo/stats/ApolloStats.getTotalPlayers:()I
+       210: invokevirtual #55                 // Method com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.totalPlayers:(I)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+       213: pop
+       214: iload         8
+       216: ifeq          244
+       219: invokestatic  #44                 // Method com/lunarclient/apollo/ApolloManager.getMetadataManager:()Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+       222: astore        10
+       224: aload         9
+       226: aload         10
+       228: invokeinterface #76,  1           // InterfaceMethod com/lunarclient/apollo/stats/metadata/ApolloMetadataManager.extract:()Lcom/lunarclient/apollo/stats/metadata/PlatformMetadata;
+       233: invokevirtual #50                 // Method com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.metadata:(Lcom/lunarclient/apollo/stats/metadata/PlatformMetadata;)Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder;
+       236: pop
+       237: aload         10
+       239: invokeinterface #75,  1           // InterfaceMethod com/lunarclient/apollo/stats/metadata/ApolloMetadataManager.clear:()V
+       244: aload         9
+       246: invokevirtual #48                 // Method com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder.build:()Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;
+       249: dup
+       250: astore_1
+       251: astore        10
+       253: invokestatic  #43                 // Method com/lunarclient/apollo/ApolloManager.getHttpManager:()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+       256: aload_1
+       257: invokevirtual #46                 // Method com/lunarclient/apollo/api/ApolloHttpManager.request:(Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+       260: aload         10
+       262: invokedynamic #78,  0             // InvokeDynamic #0:handle:(Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;)Lcom/lunarclient/apollo/async/Handler;
+       267: invokeinterface #72,  2           // InterfaceMethod com/lunarclient/apollo/async/Future.onFailure:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+       272: pop
+       273: goto          284
+       276: astore_2
+       277: ldc           #2                  // String Failed to create heartbeat!
+       279: aload_2
+       280: aload_1
+       281: invokestatic  #45                 // Method com/lunarclient/apollo/api/ApolloHttpManager.handleError:(Ljava/lang/String;Ljava/lang/Throwable;Lcom/lunarclient/apollo/api/ApiRequest;)V
+       284: getstatic     #39                 // Field HEARTBEAT_INTERVAL:J
+       287: invokestatic  #65                 // Method java/lang/Thread.sleep:(J)V
+       290: goto          301
+       293: astore_2
+       294: ldc           #4                  // String Failed to sleep stats thread!
+       296: aload_2
+       297: aconst_null
+       298: invokestatic  #45                 // Method com/lunarclient/apollo/api/ApolloHttpManager.handleError:(Ljava/lang/String;Ljava/lang/Throwable;Lcom/lunarclient/apollo/api/ApiRequest;)V
+       301: goto          0
+       304: return
+      Exception table:
+         from    to  target type
+             2    44   276   Class java/lang/Throwable
+            47   113   276   Class java/lang/Throwable
+           116   273   276   Class java/lang/Throwable
+           284   290   293   Class java/lang/InterruptedException
+      LineNumberTable:
+        line 62: 0
+        line 64: 2
+        line 65: 6
+        line 66: 13
+        line 67: 21
+        line 69: 26
+        line 70: 44
+        line 73: 47
+        line 74: 64
+        line 75: 81
+        line 77: 98
+        line 78: 113
+        line 81: 116
+        line 82: 123
+        line 83: 140
+        line 85: 145
+        line 86: 150
+        line 87: 155
+        line 88: 165
+        line 89: 178
+        line 92: 196
+        line 93: 201
+        line 94: 205
+        line 97: 214
+        line 98: 219
+        line 100: 224
+        line 101: 228
+        line 103: 237
+        line 106: 244
+        line 108: 253
+        line 109: 267
+        line 112: 273
+        line 110: 276
+        line 111: 277
+        line 115: 284
+        line 118: 290
+        line 116: 293
+        line 117: 294
+        line 119: 301
+        line 120: 304
+      StackMapTable: number_of_entries = 11
+        frame_type = 250 /* chop */
+          offset_delta = 0
+        frame_type = 255 /* full_frame */
+          offset_delta = 46
+          locals = [ top, null, top, class com/lunarclient/apollo/option/Options, class com/lunarclient/apollo/stats/ApolloStats, class java/lang/Runtime ]
+          stack = []
+        frame_type = 254 /* append */
+          offset_delta = 68
+          locals = [ int, int, int ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 79
+          locals = [ top, null, top, top, class com/lunarclient/apollo/stats/ApolloStats, top, top, int, int, class com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 17
+          locals = [ top, null, top, top, top, top, top, top, int, class com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 29
+          locals = [ top, null, top, top, top, top, top, top, top, class com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 31
+          locals = [ top, class com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 249 /* chop */
+          offset_delta = 7
+        frame_type = 72 /* same_locals_1_stack_item */
+          stack = [ class java/lang/InterruptedException ]
+        frame_type = 7 /* same */
+        frame_type = 2 /* same */
+
+  private static void lambda$run$0(com.lunarclient.apollo.api.request.heartbeat.ServerHeartbeatRequest, java.lang.Throwable);
+    descriptor: (Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;Ljava/lang/Throwable;)V
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: ldc           #3                  // String Failed to send heartbeat!
+         2: aload_1
+         3: aload_0
+         4: invokestatic  #45                 // Method com/lunarclient/apollo/api/ApolloHttpManager.handleError:(Ljava/lang/String;Ljava/lang/Throwable;Lcom/lunarclient/apollo/api/ApiRequest;)V
+         7: return
+      LineNumberTable:
+        line 109: 0
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=3, locals=0, args_size=0
+         0: ldc           #26                 // class java/lang/management/OperatingSystemMXBean
+         2: invokestatic  #67                 // Method java/lang/management/ManagementFactory.getPlatformMXBean:(Ljava/lang/Class;)Ljava/lang/management/PlatformManagedObject;
+         5: checkcast     #26                 // class java/lang/management/OperatingSystemMXBean
+         8: putstatic     #40                 // Field MX_BEAN:Ljava/lang/management/OperatingSystemMXBean;
+        11: getstatic     #41                 // Field java/util/concurrent/TimeUnit.MINUTES:Ljava/util/concurrent/TimeUnit;
+        14: ldc2_w        #29                 // long 15l
+        17: invokevirtual #69                 // Method java/util/concurrent/TimeUnit.toMillis:(J)J
+        20: putstatic     #39                 // Field HEARTBEAT_INTERVAL:J
+        23: return
+      LineNumberTable:
+        line 45: 0
+        line 46: 11
+}
+InnerClasses:
+     public static #189= #10 of #9; //ServerHeartbeatRequestBuilder=class com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest$ServerHeartbeatRequestBuilder of class com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest
+     public static final #183= #24 of #23; //Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+BootstrapMethods:
+  0: #80 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #127 (Ljava/lang/Object;)V
+      #79 invokestatic com/lunarclient/apollo/stats/ApolloStatsThread.lambda$run$0:(Lcom/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest;Ljava/lang/Throwable;)V
+      #128 (Ljava/lang/Throwable;)V
+Classfile jar:file:/D:/projects/Lunar-client-crack/lunar-original.jar!/com/lunarclient/apollo/module/ApolloModule.class
+  Last modified 01.01.1980; size 5493 bytes
+  MD5 checksum 025a634caa7fb7dd14bc191e6f954436
+public abstract class com.lunarclient.apollo.module.ApolloModule implements com.lunarclient.apollo.event.ApolloListener
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+Constant pool:
+    #1 = String             #105          //  must be decorated with a ModuleDefinition annotation
+    #2 = String             #138          // Apollo module class
+    #3 = String             #161          // Set to 'true' to enable this module, otherwise set 'false'.
+    #4 = String             #186          // enable
+    #5 = Class              #171          // com/lunarclient/apollo/ApolloPlatform
+    #6 = Class              #172          // com/lunarclient/apollo/ApolloPlatform$Kind
+    #7 = Class              #173          // com/lunarclient/apollo/event/ApolloListener
+    #8 = Class              #174          // com/lunarclient/apollo/module/ApolloModule
+    #9 = Class              #175          // com/lunarclient/apollo/module/ModuleDefinition
+   #10 = Class              #176          // com/lunarclient/apollo/option/Option
+   #11 = Class              #177          // com/lunarclient/apollo/option/Options
+   #12 = Class              #178          // com/lunarclient/apollo/option/SimpleOption
+   #13 = Class              #179          // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+   #14 = Class              #200          // io/leangen/geantyref/TypeToken
+   #15 = Class              #203          // java/lang/Boolean
+   #16 = Class              #204          // java/lang/Class
+   #17 = Class              #205          // java/lang/Object
+   #18 = Class              #206          // java/lang/RuntimeException
+   #19 = Class              #207          // java/lang/String
+   #20 = Class              #208          // java/lang/StringBuilder
+   #21 = Class              #209          // java/util/Arrays
+   #22 = Class              #210          // java/util/Collections
+   #23 = Class              #211          // java/util/LinkedList
+   #24 = Class              #212          // java/util/List
+   #25 = Class              #219          // org/jetbrains/annotations/ApiStatus
+   #26 = Class              #220          // org/jetbrains/annotations/ApiStatus$NonExtendable
+   #27 = Fieldref           #6.#72        // com/lunarclient/apollo/ApolloPlatform$Kind.SERVER:Lcom/lunarclient/apollo/ApolloPlatform$Kind;
+   #28 = Fieldref           #8.#69        // com/lunarclient/apollo/module/ApolloModule.ENABLE_OPTION_BUILDER:Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+   #29 = Fieldref           #8.#70        // com/lunarclient/apollo/module/ApolloModule.ENABLE_OPTION_OFF:Lcom/lunarclient/apollo/option/SimpleOption;
+   #30 = Fieldref           #8.#71        // com/lunarclient/apollo/module/ApolloModule.ENABLE_OPTION_ON:Lcom/lunarclient/apollo/option/SimpleOption;
+   #31 = Fieldref           #8.#80        // com/lunarclient/apollo/module/ApolloModule.configTarget:Lcom/lunarclient/apollo/util/ConfigTarget;
+   #32 = Fieldref           #8.#84        // com/lunarclient/apollo/module/ApolloModule.enabled:Z
+   #33 = Fieldref           #8.#91        // com/lunarclient/apollo/module/ApolloModule.id:Ljava/lang/String;
+   #34 = Fieldref           #8.#93        // com/lunarclient/apollo/module/ApolloModule.name:Ljava/lang/String;
+   #35 = Fieldref           #8.#97        // com/lunarclient/apollo/module/ApolloModule.optionKeys:Ljava/util/List;
+   #36 = Fieldref           #8.#98        // com/lunarclient/apollo/module/ApolloModule.options:Lcom/lunarclient/apollo/option/Options;
+   #37 = Methodref          #8.#82        // com/lunarclient/apollo/module/ApolloModule.definition:()Lcom/lunarclient/apollo/module/ModuleDefinition;
+   #38 = Methodref          #8.#95        // com/lunarclient/apollo/module/ApolloModule.onDisable:()V
+   #39 = Methodref          #8.#96        // com/lunarclient/apollo/module/ApolloModule.onEnable:()V
+   #40 = Methodref          #8.#99        // com/lunarclient/apollo/module/ApolloModule.registerOptions:(Ljava/util/Collection;)V
+   #41 = Methodref          #8.#100       // com/lunarclient/apollo/module/ApolloModule.registerOptions:([Lcom/lunarclient/apollo/option/Option;)V
+   #42 = Methodref          #10.#77       // com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+   #43 = Methodref          #13.#76       // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+   #44 = Methodref          #13.#78       // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #45 = Methodref          #13.#81       // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #46 = Methodref          #13.#94       // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #47 = Methodref          #13.#103      // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #48 = Methodref          #14.#85       // io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+   #49 = Methodref          #15.#104      // java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+   #50 = Methodref          #16.#86       // java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+   #51 = Methodref          #16.#88       // java/lang/Class.getSimpleName:()Ljava/lang/String;
+   #52 = Methodref          #16.#89       // java/lang/Class.getSuperclass:()Ljava/lang/Class;
+   #53 = Methodref          #17.#67       // java/lang/Object."<init>":()V
+   #54 = Methodref          #17.#87       // java/lang/Object.getClass:()Ljava/lang/Class;
+   #55 = Methodref          #18.#68       // java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+   #56 = Methodref          #20.#67       // java/lang/StringBuilder."<init>":()V
+   #57 = Methodref          #20.#74       // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #58 = Methodref          #20.#102      // java/lang/StringBuilder.toString:()Ljava/lang/String;
+   #59 = Methodref          #21.#75       // java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+   #60 = Methodref          #22.#101      // java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+   #61 = Methodref          #23.#67       // java/util/LinkedList."<init>":()V
+   #62 = InterfaceMethodref #9.#79        // com/lunarclient/apollo/module/ModuleDefinition.configTarget:()Lcom/lunarclient/apollo/util/ConfigTarget;
+   #63 = InterfaceMethodref #9.#90        // com/lunarclient/apollo/module/ModuleDefinition.id:()Ljava/lang/String;
+   #64 = InterfaceMethodref #9.#92        // com/lunarclient/apollo/module/ModuleDefinition.name:()Ljava/lang/String;
+   #65 = InterfaceMethodref #11.#83       // com/lunarclient/apollo/option/Options.empty:()Lcom/lunarclient/apollo/option/Options;
+   #66 = InterfaceMethodref #24.#73       // java/util/List.addAll:(Ljava/util/Collection;)Z
+   #67 = NameAndType        #137:#117     // "<init>":()V
+   #68 = NameAndType        #137:#127     // "<init>":(Ljava/lang/String;)V
+   #69 = NameAndType        #140:#147     // ENABLE_OPTION_BUILDER:Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+   #70 = NameAndType        #141:#149     // ENABLE_OPTION_OFF:Lcom/lunarclient/apollo/option/SimpleOption;
+   #71 = NameAndType        #142:#149     // ENABLE_OPTION_ON:Lcom/lunarclient/apollo/option/SimpleOption;
+   #72 = NameAndType        #160:#145     // SERVER:Lcom/lunarclient/apollo/ApolloPlatform$Kind;
+   #73 = NameAndType        #166:#129     // addAll:(Ljava/util/Collection;)Z
+   #74 = NameAndType        #167:#126     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #75 = NameAndType        #168:#134     // asList:([Ljava/lang/Object;)Ljava/util/List;
+   #76 = NameAndType        #169:#109     // build:()Lcom/lunarclient/apollo/option/SimpleOption;
+   #77 = NameAndType        #170:#108     // builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+   #78 = NameAndType        #180:#125     // comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #79 = NameAndType        #181:#110     // configTarget:()Lcom/lunarclient/apollo/util/ConfigTarget;
+   #80 = NameAndType        #181:#151     // configTarget:Lcom/lunarclient/apollo/util/ConfigTarget;
+   #81 = NameAndType        #182:#123     // defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #82 = NameAndType        #183:#106     // definition:()Lcom/lunarclient/apollo/module/ModuleDefinition;
+   #83 = NameAndType        #185:#107     // empty:()Lcom/lunarclient/apollo/option/Options;
+   #84 = NameAndType        #187:#165     // enabled:Z
+   #85 = NameAndType        #188:#121     // get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+   #86 = NameAndType        #189:#122     // getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+   #87 = NameAndType        #190:#111     // getClass:()Ljava/lang/Class;
+   #88 = NameAndType        #196:#112     // getSimpleName:()Ljava/lang/String;
+   #89 = NameAndType        #197:#111     // getSuperclass:()Ljava/lang/Class;
+   #90 = NameAndType        #199:#112     // id:()Ljava/lang/String;
+   #91 = NameAndType        #199:#153     // id:Ljava/lang/String;
+   #92 = NameAndType        #213:#112     // name:()Ljava/lang/String;
+   #93 = NameAndType        #213:#153     // name:Ljava/lang/String;
+   #94 = NameAndType        #214:#135     // node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #95 = NameAndType        #215:#117     // onDisable:()V
+   #96 = NameAndType        #216:#117     // onEnable:()V
+   #97 = NameAndType        #217:#154     // optionKeys:Ljava/util/List;
+   #98 = NameAndType        #218:#146     // options:Lcom/lunarclient/apollo/option/Options;
+   #99 = NameAndType        #221:#128     // registerOptions:(Ljava/util/Collection;)V
+  #100 = NameAndType        #221:#132     // registerOptions:([Lcom/lunarclient/apollo/option/Option;)V
+  #101 = NameAndType        #223:#124     // singletonList:(Ljava/lang/Object;)Ljava/util/List;
+  #102 = NameAndType        #224:#112     // toString:()Ljava/lang/String;
+  #103 = NameAndType        #225:#120     // type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #104 = NameAndType        #226:#131     // valueOf:(Z)Ljava/lang/Boolean;
+  #105 = Utf8                must be decorated with a ModuleDefinition annotation
+  #106 = Utf8               ()Lcom/lunarclient/apollo/module/ModuleDefinition;
+  #107 = Utf8               ()Lcom/lunarclient/apollo/option/Options;
+  #108 = Utf8               ()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+  #109 = Utf8               ()Lcom/lunarclient/apollo/option/SimpleOption;
+  #110 = Utf8               ()Lcom/lunarclient/apollo/util/ConfigTarget;
+  #111 = Utf8               ()Ljava/lang/Class;
+  #112 = Utf8               ()Ljava/lang/String;
+  #113 = Utf8               ()Ljava/util/Collection;
+  #114 = Utf8               ()Ljava/util/Collection<Lcom/lunarclient/apollo/ApolloPlatform$Kind;>;
+  #115 = Utf8               ()Ljava/util/List;
+  #116 = Utf8               ()Ljava/util/List<Lcom/lunarclient/apollo/option/Option<***>;>;
+  #117 = Utf8               ()V
+  #118 = Utf8               ()Z
+  #119 = Utf8               (Lcom/lunarclient/apollo/option/Options;)V
+  #120 = Utf8               (Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #121 = Utf8               (Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+  #122 = Utf8               (Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+  #123 = Utf8               (Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #124 = Utf8               (Ljava/lang/Object;)Ljava/util/List;
+  #125 = Utf8               (Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #126 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #127 = Utf8               (Ljava/lang/String;)V
+  #128 = Utf8               (Ljava/util/Collection;)V
+  #129 = Utf8               (Ljava/util/Collection;)Z
+  #130 = Utf8               (Ljava/util/Collection<Lcom/lunarclient/apollo/option/Option<***>;>;)V
+  #131 = Utf8               (Z)Ljava/lang/Boolean;
+  #132 = Utf8               ([Lcom/lunarclient/apollo/option/Option;)V
+  #133 = Utf8               ([Lcom/lunarclient/apollo/option/Option<***>;)V
+  #134 = Utf8               ([Ljava/lang/Object;)Ljava/util/List;
+  #135 = Utf8               ([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #136 = Utf8               <clinit>
+  #137 = Utf8               <init>
+  #138 = Utf8               Apollo module class
+  #139 = Utf8               Code
+  #140 = Utf8               ENABLE_OPTION_BUILDER
+  #141 = Utf8               ENABLE_OPTION_OFF
+  #142 = Utf8               ENABLE_OPTION_ON
+  #143 = Utf8               InnerClasses
+  #144 = Utf8               Kind
+  #145 = Utf8               Lcom/lunarclient/apollo/ApolloPlatform$Kind;
+  #146 = Utf8               Lcom/lunarclient/apollo/option/Options;
+  #147 = Utf8               Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+  #148 = Utf8               Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder<Ljava/lang/Boolean;>;
+  #149 = Utf8               Lcom/lunarclient/apollo/option/SimpleOption;
+  #150 = Utf8               Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+  #151 = Utf8               Lcom/lunarclient/apollo/util/ConfigTarget;
+  #152 = Utf8               LineNumberTable
+  #153 = Utf8               Ljava/lang/String;
+  #154 = Utf8               Ljava/util/List;
+  #155 = Utf8               Ljava/util/List<Lcom/lunarclient/apollo/option/Option<***>;>;
+  #156 = Utf8               Llombok/Generated;
+  #157 = Utf8               Lorg/jetbrains/annotations/ApiStatus$NonExtendable;
+  #158 = Utf8               NonExtendable
+  #159 = Utf8               RuntimeInvisibleAnnotations
+  #160 = Utf8               SERVER
+  #161 = Utf8               Set to 'true' to enable this module, otherwise set 'false'.
+  #162 = Utf8               Signature
+  #163 = Utf8               SimpleOptionBuilder
+  #164 = Utf8               StackMapTable
+  #165 = Utf8               Z
+  #166 = Utf8               addAll
+  #167 = Utf8               append
+  #168 = Utf8               asList
+  #169 = Utf8               build
+  #170 = Utf8               builder
+  #171 = Utf8               com/lunarclient/apollo/ApolloPlatform
+  #172 = Utf8               com/lunarclient/apollo/ApolloPlatform$Kind
+  #173 = Utf8               com/lunarclient/apollo/event/ApolloListener
+  #174 = Utf8               com/lunarclient/apollo/module/ApolloModule
+  #175 = Utf8               com/lunarclient/apollo/module/ModuleDefinition
+  #176 = Utf8               com/lunarclient/apollo/option/Option
+  #177 = Utf8               com/lunarclient/apollo/option/Options
+  #178 = Utf8               com/lunarclient/apollo/option/SimpleOption
+  #179 = Utf8               com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+  #180 = Utf8               comment
+  #181 = Utf8               configTarget
+  #182 = Utf8               defaultValue
+  #183 = Utf8               definition
+  #184 = Utf8               disable
+  #185 = Utf8               empty
+  #186 = Utf8               enable
+  #187 = Utf8               enabled
+  #188 = Utf8               get
+  #189 = Utf8               getAnnotation
+  #190 = Utf8               getClass
+  #191 = Utf8               getConfigTarget
+  #192 = Utf8               getId
+  #193 = Utf8               getName
+  #194 = Utf8               getOptionKeys
+  #195 = Utf8               getOptions
+  #196 = Utf8               getSimpleName
+  #197 = Utf8               getSuperclass
+  #198 = Utf8               getSupportedPlatforms
+  #199 = Utf8               id
+  #200 = Utf8               io/leangen/geantyref/TypeToken
+  #201 = Utf8               isClientNotify
+  #202 = Utf8               isEnabled
+  #203 = Utf8               java/lang/Boolean
+  #204 = Utf8               java/lang/Class
+  #205 = Utf8               java/lang/Object
+  #206 = Utf8               java/lang/RuntimeException
+  #207 = Utf8               java/lang/String
+  #208 = Utf8               java/lang/StringBuilder
+  #209 = Utf8               java/util/Arrays
+  #210 = Utf8               java/util/Collections
+  #211 = Utf8               java/util/LinkedList
+  #212 = Utf8               java/util/List
+  #213 = Utf8               name
+  #214 = Utf8               node
+  #215 = Utf8               onDisable
+  #216 = Utf8               onEnable
+  #217 = Utf8               optionKeys
+  #218 = Utf8               options
+  #219 = Utf8               org/jetbrains/annotations/ApiStatus
+  #220 = Utf8               org/jetbrains/annotations/ApiStatus$NonExtendable
+  #221 = Utf8               registerOptions
+  #222 = Utf8               setOptions
+  #223 = Utf8               singletonList
+  #224 = Utf8               toString
+  #225 = Utf8               type
+  #226 = Utf8               valueOf
+{
+  private static final com.lunarclient.apollo.option.SimpleOption$SimpleOptionBuilder<java.lang.Boolean> ENABLE_OPTION_BUILDER;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Signature: #148                         // Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder<Ljava/lang/Boolean;>;
+
+  public static final com.lunarclient.apollo.option.SimpleOption<java.lang.Boolean> ENABLE_OPTION_OFF;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Signature: #150                         // Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+
+  public static final com.lunarclient.apollo.option.SimpleOption<java.lang.Boolean> ENABLE_OPTION_ON;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Signature: #150                         // Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+
+  private final java.util.List<com.lunarclient.apollo.option.Option<?, ?, ?>> optionKeys;
+    descriptor: Ljava/util/List;
+    flags: ACC_PRIVATE, ACC_FINAL
+    Signature: #155                         // Ljava/util/List<Lcom/lunarclient/apollo/option/Option<***>;>;
+
+  private boolean enabled;
+    descriptor: Z
+    flags: ACC_PRIVATE
+
+  private com.lunarclient.apollo.option.Options options;
+    descriptor: Lcom/lunarclient/apollo/option/Options;
+    flags: ACC_PRIVATE
+
+  private java.lang.String id;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PRIVATE
+
+  private java.lang.String name;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PRIVATE
+
+  private com.lunarclient.apollo.util.ConfigTarget configTarget;
+    descriptor: Lcom/lunarclient/apollo/util/ConfigTarget;
+    flags: ACC_PRIVATE
+
+  protected com.lunarclient.apollo.module.ApolloModule();
+    descriptor: ()V
+    flags: ACC_PROTECTED
+    Code:
+      stack=5, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #53                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #23                 // class java/util/LinkedList
+         8: dup
+         9: invokespecial #61                 // Method java/util/LinkedList."<init>":()V
+        12: putfield      #35                 // Field optionKeys:Ljava/util/List;
+        15: aload_0
+        16: invokestatic  #65                 // InterfaceMethod com/lunarclient/apollo/option/Options.empty:()Lcom/lunarclient/apollo/option/Options;
+        19: putfield      #36                 // Field options:Lcom/lunarclient/apollo/option/Options;
+        22: aload_0
+        23: iconst_1
+        24: anewarray     #10                 // class com/lunarclient/apollo/option/Option
+        27: dup
+        28: iconst_0
+        29: getstatic     #30                 // Field ENABLE_OPTION_ON:Lcom/lunarclient/apollo/option/SimpleOption;
+        32: aastore
+        33: invokevirtual #41                 // Method registerOptions:([Lcom/lunarclient/apollo/option/Option;)V
+        36: return
+      LineNumberTable:
+        line 112: 0
+        line 80: 4
+        line 99: 15
+        line 101: 16
+        line 113: 22
+        line 114: 36
+
+  protected void registerOptions(com.lunarclient.apollo.option.Option<?, ?, ?>...);
+    descriptor: ([Lcom/lunarclient/apollo/option/Option;)V
+    flags: ACC_PROTECTED, ACC_VARARGS
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #59                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+         5: invokevirtual #40                 // Method registerOptions:(Ljava/util/Collection;)V
+         8: return
+      LineNumberTable:
+        line 123: 0
+        line 124: 8
+    Signature: #133                         // ([Lcom/lunarclient/apollo/option/Option<***>;)V
+
+  protected void registerOptions(java.util.Collection<com.lunarclient.apollo.option.Option<?, ?, ?>>);
+    descriptor: (Ljava/util/Collection;)V
+    flags: ACC_PROTECTED
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #35                 // Field optionKeys:Ljava/util/List;
+         4: aload_1
+         5: invokeinterface #66,  2           // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+        10: pop
+        11: return
+      LineNumberTable:
+        line 133: 0
+        line 134: 11
+    Signature: #130                         // (Ljava/util/Collection<Lcom/lunarclient/apollo/option/Option<***>;>;)V
+
+  public java.lang.String getId();
+    descriptor: ()Ljava/lang/String;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #33                 // Field id:Ljava/lang/String;
+         4: ifnull        12
+         7: aload_0
+         8: getfield      #33                 // Field id:Ljava/lang/String;
+        11: areturn
+        12: aload_0
+        13: aload_0
+        14: invokespecial #37                 // Method definition:()Lcom/lunarclient/apollo/module/ModuleDefinition;
+        17: invokeinterface #63,  1           // InterfaceMethod com/lunarclient/apollo/module/ModuleDefinition.id:()Ljava/lang/String;
+        22: dup_x1
+        23: putfield      #33                 // Field id:Ljava/lang/String;
+        26: areturn
+      LineNumberTable:
+        line 143: 0
+        line 144: 7
+        line 147: 12
+      StackMapTable: number_of_entries = 1
+        frame_type = 12 /* same */
+
+  public java.lang.String getName();
+    descriptor: ()Ljava/lang/String;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #34                 // Field name:Ljava/lang/String;
+         4: ifnull        12
+         7: aload_0
+         8: getfield      #34                 // Field name:Ljava/lang/String;
+        11: areturn
+        12: aload_0
+        13: aload_0
+        14: invokespecial #37                 // Method definition:()Lcom/lunarclient/apollo/module/ModuleDefinition;
+        17: invokeinterface #64,  1           // InterfaceMethod com/lunarclient/apollo/module/ModuleDefinition.name:()Ljava/lang/String;
+        22: dup_x1
+        23: putfield      #34                 // Field name:Ljava/lang/String;
+        26: areturn
+      LineNumberTable:
+        line 157: 0
+        line 158: 7
+        line 161: 12
+      StackMapTable: number_of_entries = 1
+        frame_type = 12 /* same */
+
+  public com.lunarclient.apollo.util.ConfigTarget getConfigTarget();
+    descriptor: ()Lcom/lunarclient/apollo/util/ConfigTarget;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #31                 // Field configTarget:Lcom/lunarclient/apollo/util/ConfigTarget;
+         4: ifnull        12
+         7: aload_0
+         8: getfield      #31                 // Field configTarget:Lcom/lunarclient/apollo/util/ConfigTarget;
+        11: areturn
+        12: aload_0
+        13: aload_0
+        14: invokespecial #37                 // Method definition:()Lcom/lunarclient/apollo/module/ModuleDefinition;
+        17: invokeinterface #62,  1           // InterfaceMethod com/lunarclient/apollo/module/ModuleDefinition.configTarget:()Lcom/lunarclient/apollo/util/ConfigTarget;
+        22: dup_x1
+        23: putfield      #31                 // Field configTarget:Lcom/lunarclient/apollo/util/ConfigTarget;
+        26: areturn
+      LineNumberTable:
+        line 171: 0
+        line 172: 7
+        line 175: 12
+      StackMapTable: number_of_entries = 1
+        frame_type = 12 /* same */
+
+  public java.util.Collection<com.lunarclient.apollo.ApolloPlatform$Kind> getSupportedPlatforms();
+    descriptor: ()Ljava/util/Collection;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: getstatic     #27                 // Field com/lunarclient/apollo/ApolloPlatform$Kind.SERVER:Lcom/lunarclient/apollo/ApolloPlatform$Kind;
+         3: invokestatic  #60                 // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+         6: areturn
+      LineNumberTable:
+        line 185: 0
+    Signature: #114                         // ()Ljava/util/Collection<Lcom/lunarclient/apollo/ApolloPlatform$Kind;>;
+
+  public boolean isClientNotify();
+    descriptor: ()Z
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: iconst_0
+         1: ireturn
+      LineNumberTable:
+        line 199: 0
+
+  public void enable();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #32                 // Field enabled:Z
+         4: ifeq          8
+         7: return
+         8: aload_0
+         9: iconst_1
+        10: putfield      #32                 // Field enabled:Z
+        13: aload_0
+        14: invokevirtual #39                 // Method onEnable:()V
+        17: return
+      LineNumberTable:
+        line 208: 0
+        line 209: 7
+        line 212: 8
+        line 213: 13
+        line 214: 17
+      StackMapTable: number_of_entries = 1
+        frame_type = 8 /* same */
+
+  public void disable();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #32                 // Field enabled:Z
+         4: ifne          8
+         7: return
+         8: aload_0
+         9: iconst_0
+        10: putfield      #32                 // Field enabled:Z
+        13: aload_0
+        14: invokespecial #38                 // Method onDisable:()V
+        17: return
+      LineNumberTable:
+        line 222: 0
+        line 223: 7
+        line 226: 8
+        line 227: 13
+        line 228: 17
+      StackMapTable: number_of_entries = 1
+        frame_type = 8 /* same */
+
+  protected void onEnable();
+    descriptor: ()V
+    flags: ACC_PROTECTED
+    Code:
+      stack=0, locals=1, args_size=1
+         0: return
+      LineNumberTable:
+        line 236: 0
+
+  private void onDisable();
+    descriptor: ()V
+    flags: ACC_PRIVATE
+    Code:
+      stack=0, locals=1, args_size=1
+         0: return
+      LineNumberTable:
+        line 244: 0
+
+  private com.lunarclient.apollo.module.ModuleDefinition definition();
+    descriptor: ()Lcom/lunarclient/apollo/module/ModuleDefinition;
+    flags: ACC_PRIVATE
+    Code:
+      stack=4, locals=3, args_size=1
+         0: aload_0
+         1: invokevirtual #54                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+         4: astore_1
+         5: aload_1
+         6: ldc           #9                  // class com/lunarclient/apollo/module/ModuleDefinition
+         8: invokevirtual #50                 // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+        11: checkcast     #9                  // class com/lunarclient/apollo/module/ModuleDefinition
+        14: astore_2
+        15: aload_2
+        16: ifnonnull     34
+        19: aload_1
+        20: invokevirtual #52                 // Method java/lang/Class.getSuperclass:()Ljava/lang/Class;
+        23: astore_1
+        24: aload_1
+        25: ldc           #9                  // class com/lunarclient/apollo/module/ModuleDefinition
+        27: invokevirtual #50                 // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+        30: checkcast     #9                  // class com/lunarclient/apollo/module/ModuleDefinition
+        33: astore_2
+        34: aload_2
+        35: ifnonnull     73
+        38: new           #18                 // class java/lang/RuntimeException
+        41: dup
+        42: new           #20                 // class java/lang/StringBuilder
+        45: dup
+        46: invokespecial #56                 // Method java/lang/StringBuilder."<init>":()V
+        49: ldc           #2                  // String Apollo module class
+        51: invokevirtual #57                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        54: aload_1
+        55: invokevirtual #51                 // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+        58: invokevirtual #57                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        61: ldc           #1                  // String  must be decorated with a ModuleDefinition annotation
+        63: invokevirtual #57                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        66: invokevirtual #58                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        69: invokespecial #55                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+        72: athrow
+        73: aload_2
+        74: areturn
+      LineNumberTable:
+        line 247: 0
+        line 248: 5
+        line 250: 15
+        line 251: 19
+        line 252: 24
+        line 255: 34
+        line 256: 38
+        line 259: 73
+      StackMapTable: number_of_entries = 2
+        frame_type = 255 /* full_frame */
+          offset_delta = 34
+          locals = [ top, class java/lang/Class, class com/lunarclient/apollo/module/ModuleDefinition ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 38
+          locals = [ top, top, class com/lunarclient/apollo/module/ModuleDefinition ]
+          stack = []
+
+  java.util.List<com.lunarclient.apollo.option.Option<?, ?, ?>> getOptionKeys();
+    descriptor: ()Ljava/util/List;
+    flags:
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #35                 // Field optionKeys:Ljava/util/List;
+         4: areturn
+      LineNumberTable:
+        line 80: 0
+    Signature: #116                         // ()Ljava/util/List<Lcom/lunarclient/apollo/option/Option<***>;>;
+    RuntimeInvisibleAnnotations:
+      0: #156()
+
+  public boolean isEnabled();
+    descriptor: ()Z
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #32                 // Field enabled:Z
+         4: ireturn
+      LineNumberTable:
+        line 90: 0
+    RuntimeInvisibleAnnotations:
+      0: #156()
+
+  public com.lunarclient.apollo.option.Options getOptions();
+    descriptor: ()Lcom/lunarclient/apollo/option/Options;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #36                 // Field options:Lcom/lunarclient/apollo/option/Options;
+         4: areturn
+      LineNumberTable:
+        line 99: 0
+    RuntimeInvisibleAnnotations:
+      0: #156()
+
+  void setOptions(com.lunarclient.apollo.option.Options);
+    descriptor: (Lcom/lunarclient/apollo/option/Options;)V
+    flags:
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #36                 // Field options:Lcom/lunarclient/apollo/option/Options;
+         5: return
+      LineNumberTable:
+        line 100: 0
+    RuntimeInvisibleAnnotations:
+      0: #156()
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=5, locals=0, args_size=0
+         0: invokestatic  #42                 // Method com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+         3: ldc           #3                  // String Set to 'true' to enable this module, otherwise set 'false'.
+         5: invokevirtual #44                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+         8: checkcast     #13                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        11: iconst_1
+        12: anewarray     #19                 // class java/lang/String
+        15: dup
+        16: iconst_0
+        17: ldc           #4                  // String enable
+        19: aastore
+        20: invokevirtual #46                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        23: checkcast     #13                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        26: ldc           #15                 // class java/lang/Boolean
+        28: invokestatic  #48                 // Method io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+        31: invokevirtual #47                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        34: checkcast     #13                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        37: putstatic     #28                 // Field ENABLE_OPTION_BUILDER:Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+        40: getstatic     #28                 // Field ENABLE_OPTION_BUILDER:Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+        43: iconst_0
+        44: invokestatic  #49                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        47: invokevirtual #45                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        50: checkcast     #13                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        53: invokevirtual #43                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+        56: putstatic     #29                 // Field ENABLE_OPTION_OFF:Lcom/lunarclient/apollo/option/SimpleOption;
+        59: getstatic     #28                 // Field ENABLE_OPTION_BUILDER:Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+        62: iconst_1
+        63: invokestatic  #49                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        66: invokevirtual #45                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        69: checkcast     #13                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        72: invokevirtual #43                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+        75: putstatic     #30                 // Field ENABLE_OPTION_ON:Lcom/lunarclient/apollo/option/SimpleOption;
+        78: return
+      LineNumberTable:
+        line 56: 0
+        line 57: 5
+        line 58: 20
+        line 65: 40
+        line 72: 59
+}
+RuntimeInvisibleAnnotations:
+  0: #157()
+InnerClasses:
+     public static #163= #13 of #12; //SimpleOptionBuilder=class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder of class com/lunarclient/apollo/option/SimpleOption
+     public static final #144= #6 of #5; //Kind=class com/lunarclient/apollo/ApolloPlatform$Kind of class com/lunarclient/apollo/ApolloPlatform
+     public static #158= #26 of #25; //NonExtendable=class org/jetbrains/annotations/ApiStatus$NonExtendable of class org/jetbrains/annotations/ApiStatus
