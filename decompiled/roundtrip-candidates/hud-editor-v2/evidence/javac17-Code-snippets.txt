@@ -1,0 +1,177 @@
+Local installed JDK17 source: C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/lib/src.zip!/jdk.compiler/com/sun/tools/javac/jvm/Code.java
+Source lines are 1-based.
+1647: 
+1648: /* **************************************************************************
+1649:  * Simulated VM machine state
+1650:  ****************************************************************************/
+1651: 
+1652:     class State implements Cloneable {
+1653:         /** The set of registers containing values. */
+1654:         Bits defined;
+1655: 
+1656:         /** The (types of the) contents of the machine stack. */
+1657:         Type[] stack;
+1658: 
+1659:         /** The first stack position currently unused. */
+1660:         int stacksize;
+1661: 
+1662:         /** The numbers of registers containing locked monitors. */
+1663:         int[] locks;
+1664:         int nlocks;
+1665: 
+1666:         State() {
+2000: 
+2001:     /** Add a new local variable. */
+2002:     private void addLocalVar(VarSymbol v) {
+2003:         int adr = v.adr;
+2004:         lvar = ArrayUtils.ensureCapacity(lvar, adr+1);
+2005:         Assert.checkNull(lvar[adr]);
+2006:         if (pendingJumps != null) {
+2007:             resolvePending();
+2008:         }
+2009:         lvar[adr] = new LocalVar(v);
+2010:         state.defined.excl(adr);
+2011:     }
+2012: 
+2013:     void adjustAliveRanges(int oldCP, int delta) {
+2014:         for (LocalVar localVar: lvar) {
+2015:             if (localVar != null) {
+2016:                 for (LocalVar.Range range: localVar.aliveRanges) {
+2017:                     if (range.closed() && range.start_pc + range.length >= oldCP) {
+2018:                         range.length += delta;
+2019:                     }
+2020:                 }
+2021:             }
+2022:         }
+2023:     }
+2033:         }
+2034:         return result;
+2035:     }
+2036: 
+2037:     /** Set the current variable defined state. */
+2038:     public void setDefined(Bits newDefined) {
+2039:         if (alive && newDefined != state.defined) {
+2040:             Bits diff = new Bits(state.defined).xorSet(newDefined);
+2041:             for (int adr = diff.nextBit(0);
+2042:                  adr >= 0;
+2043:                  adr = diff.nextBit(adr+1)) {
+2044:                 if (adr >= nextreg)
+2045:                     state.defined.excl(adr);
+2046:                 else if (state.defined.isMember(adr))
+2047:                     setUndefined(adr);
+2048:                 else
+2049:                     setDefined(adr);
+2050:             }
+2051:         }
+2052:     }
+2053: 
+2054:     /** Mark a register as being (possibly) defined. */
+2055:     public void setDefined(int adr) {
+2056:         LocalVar v = lvar[adr];
+2057:         if (v == null) {
+2058:             state.defined.excl(adr);
+2059:         } else {
+2060:             state.defined.incl(adr);
+2061:             if (cp < Character.MAX_VALUE) {
+2062:                 v.openRange((char)cp);
+2063:             }
+2064:         }
+2065:     }
+2066: 
+2067:     /** Mark a register as being undefined. */
+2068:     public void setUndefined(int adr) {
+2069:         state.defined.excl(adr);
+2070:         if (adr < lvar.length &&
+2071:             lvar[adr] != null &&
+2072:             lvar[adr].isLastRangeInitialized()) {
+2073:             LocalVar v = lvar[adr];
+2074:             char length = (char)(curCP() - v.lastRange().start_pc);
+2075:             if (length < Character.MAX_VALUE) {
+2076:                 lvar[adr] = v.dup();
+2077:                 v.closeRange(length);
+2078:                 putVar(v);
+2079:                 fillLocalVarPosition(v);
+2080:             } else {
+2081:                 v.removeLastRange();
+2082:             }
+2083:         }
+2084:     }
+2085: 
+2086:     /** End the scope of a variable. */
+2087:     private void endScope(int adr) {
+2088:         LocalVar v = lvar[adr];
+2089:         if (v != null) {
+2090:             if (v.isLastRangeInitialized()) {
+2091:                 char length = (char)(curCP() - v.lastRange().start_pc);
+2092:                 if (length < Character.MAX_VALUE) {
+2093:                     v.closeRange(length);
+2094:                     putVar(v);
+2095:                     fillLocalVarPosition(v);
+2096:                 }
+2097:             }
+2098:             /** the call to curCP() can implicitly adjust the current cp, if so
+2099:              * the alive range of local variables may be modified. Thus we need
+2100:              * all of them. For this reason assigning null to the given address
+2101:              * should be the last action to do.
+2102:              */
+2103:             lvar[adr] = null;
+2104:         }
+2105:         state.defined.excl(adr);
+2106:     }
+2107: 
+2108:     private void fillLocalVarPosition(LocalVar lv) {
+2109:         if (lv == null || lv.sym == null || lv.sym.isExceptionParameter()|| !lv.sym.hasTypeAnnotations())
+2110:             return;
+2111:         LocalVar.Range[] validRanges = lv.aliveRanges.stream().filter(r -> r.closed() && r.length > 0).toArray(s -> new LocalVar.Range[s]);
+2112:         if (validRanges.length == 0)
+2113:             return ;
+2114:         int[] lvarOffset = Arrays.stream(validRanges).mapToInt(r -> r.start_pc).toArray();
+2115:         int[] lvarLength = Arrays.stream(validRanges).mapToInt(r -> r.length).toArray();
+2116:         int[] lvarIndex = Arrays.stream(validRanges).mapToInt(r -> lv.reg).toArray();
+2117:         for (Attribute.TypeCompound ta : lv.sym.getRawTypeAttributes()) {
+2200:     LocalVar[] varBuffer;
+2201:     int varBufferSize;
+2202: 
+2203:     /** Create a new local variable address and return it.
+2204:      */
+2205:     private int newLocal(int typecode) {
+2206:         int reg = nextreg;
+2207:         int w = width(typecode);
+2208:         nextreg = reg + w;
+2209:         if (nextreg > max_locals) max_locals = nextreg;
+2210:         return reg;
+2211:     }
+2212: 
+2213:     private int newLocal(Type type) {
+2214:         return newLocal(typecode(type));
+2215:     }
+2216: 
+2217:     public int newLocal(VarSymbol v) {
+2218:         int reg = v.adr = newLocal(v.erasure(types));
+2219:         addLocalVar(v);
+2220:         return reg;
+2221:     }
+2222: 
+2223:     /** Start a set of fresh registers.
+2224:      */
+2225:     public void newRegSegment() {
+2226:         nextreg = max_locals;
+2227:     }
+2228: 
+2229:     /** End scopes of all variables with registers &ge; first.
+2230:      */
+2231:     public void endScopes(int first) {
+2232:         int prevNextReg = nextreg;
+2233:         nextreg = first;
+2234:         for (int i = nextreg; i < prevNextReg; i++) endScope(i);
+2235:     }
+2236: 
+2237: /**************************************************************************
+2238:  * static tables
+2239:  *************************************************************************/
+2240: 
+2241:     public static String mnem(int opcode) {
+2242:         return Mneumonics.mnem[opcode];
+2243:     }
+2244: 
+2245:     private static class Mneumonics {

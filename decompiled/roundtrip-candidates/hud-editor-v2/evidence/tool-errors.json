@@ -1,0 +1,26 @@
+{
+  "compile_errors": [],
+  "verifier_errors": [],
+  "nonzero_strict_runs": [
+    {"run": "scoped-loop", "exit": 1, "reason": "3 MATCH / 2 MISMATCH; full differences retained"},
+    {"run": "final", "exit": 1, "reason": "3 MATCH / 2 MISMATCH; full differences retained"}
+  ],
+  "environment_probe": {
+    "command": "python --version",
+    "exit": 1,
+    "output": "Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.",
+    "resolution": "No Python dependency was used. Evidence tooling uses the installed PowerShell, Node and JDKs."
+  },
+  "artifact_patch_interrupted": {
+    "error": "Tool execution interrupted: patch",
+    "context": "Server restart during the final evidence-only patch. The Collect-Evidence.mjs input-recheck change applied; the inventory script and documentation change had not applied.",
+    "resolution": "Read the affected files before editing again; add only the missing inventory script/documentation and retain completed strict runs. No compile or verifier call was replayed."
+  },
+  "initial_evidence_guard": {
+    "command": "node decompiled/roundtrip-candidates/hud-editor-v2/tools/Collect-Evidence.mjs",
+    "exit": 1,
+    "output": "Error: Protected input changed\n    at file:///D:/projects/Lunar-client-crack/decompiled/roundtrip-candidates/hud-editor-v2/tools/Collect-Evidence.mjs:190:47\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\nNode.js v22.22.3",
+    "actual_cause": "The broad initial snapshot included four unused shared-tool files that changed concurrently outside this agent's write set: New-OriginalRoundtripLedger.ps1, Run-OriginalRoundtrip.ps1, Save-OriginalRoundtripEvidence.ps1 and SyntheticApiCompiler.java.",
+    "resolution": "Retain before/after hashes and observed drift; do not revert outside work. Guard remains fatal for actual proof inputs, used coordinator/compiler/verifier, prior candidates, manifests, documentation and original JAR."
+  }
+}

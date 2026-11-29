@@ -1,0 +1,271 @@
+Local installed JDK17 source: C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/lib/src.zip!/jdk.compiler/com/sun/tools/javac/jvm/Gen.java
+Source lines are 1-based.
+644:             code.statBegin(tree.pos);
+645:             genDef(tree, env);
+646:         } else if (env.info.isSwitch && tree.hasTag(VARDEF)) {
+647:             // variables whose declarations are in a switch
+648:             // can be used even if the decl is unreachable.
+649:             code.newLocal(((JCVariableDecl) tree).sym);
+650:         }
+651:     }
+652: 
+653:     /** Derived visitor method: check whether CharacterRangeTable
+654:      *  should be emitted, if so, put a new entry into CRTable
+655:      *  and call method to generate bytecode.
+656:      *  If not, just call method to generate bytecode.
+657:      *  @see    #genStats(List, Env)
+658:      *
+659:      *  @param  trees    The list of trees to be visited.
+660:      *  @param  env      The environment to use.
+661:      *  @param  crtFlags The CharacterRangeTable flags
+662:      *                   indicating type of the entry.
+663:      */
+767:             }
+768:         } else if (inner_tree.hasTag(LETEXPR) && ((LetExpr) inner_tree).needsCond) {
+769:             code.resolvePending();
+770: 
+771:             LetExpr tree = (LetExpr) inner_tree;
+772:             int limit = code.nextreg;
+773:             int prevLetExprStart = code.setLetExprStackPos(code.state.stacksize);
+774:             try {
+775:                 genStats(tree.defs, env);
+776:             } finally {
+777:                 code.setLetExprStackPos(prevLetExprStart);
+778:             }
+779:             CondItem result = genCond(tree.expr, markBranches);
+780:             code.endScopes(limit);
+781:             return result;
+782:         } else {
+783:             CondItem result = genExpr(_tree, syms.booleanType).mkCond();
+784:             if (markBranches) result.tree = _tree;
+785:             return result;
+786:         }
+1047:             // for `this'.
+1048:             if ((tree.mods.flags & STATIC) == 0) {
+1049:                 Type selfType = meth.owner.type;
+1050:                 if (meth.isConstructor() && selfType != syms.objectType)
+1051:                     selfType = UninitializedType.uninitializedThis(selfType);
+1052:                 code.setDefined(
+1053:                         code.newLocal(
+1054:                             new VarSymbol(FINAL, names._this, selfType, meth.owner)));
+1055:             }
+1056: 
+1057:             // Mark all parameters as defined from the beginning of
+1058:             // the method.
+1059:             for (List<JCVariableDecl> l = tree.params; l.nonEmpty(); l = l.tail) {
+1060:                 checkDimension(l.head.pos(), l.head.sym.type);
+1061:                 code.setDefined(code.newLocal(l.head.sym));
+1062:             }
+1063: 
+1064:             // Get ready to generate code for method body.
+1065:             int startpcCrt = genCrt ? code.curCP() : 0;
+1066:             code.entryPoint();
+1067: 
+1068:             // Suppress initial stackmap
+1069:             code.pendingStackMap = false;
+1070: 
+1071:             return startpcCrt;
+1072:         }
+1073: 
+1074:     public void visitVarDef(JCVariableDecl tree) {
+1075:         VarSymbol v = tree.sym;
+1090: 
+1091:     public void visitSkip(JCSkip tree) {
+1092:     }
+1093: 
+1094:     public void visitBlock(JCBlock tree) {
+1095:         int limit = code.nextreg;
+1096:         Env<GenContext> localEnv = env.dup(tree, new GenContext());
+1097:         genStats(tree.stats, localEnv);
+1098:         // End the scope of all block-local variables in variable info.
+1099:         if (!env.tree.hasTag(METHODDEF)) {
+1100:             code.statBegin(tree.endpos);
+1101:             code.endScopes(limit);
+1102:             code.pendingStatPos = Position.NOPOS;
+1103:         }
+1104:     }
+1105: 
+1106:     public void visitDoLoop(JCDoWhileLoop tree) {
+1107:         genLoop(tree, tree.body, tree.cond, List.nil(), false);
+1108:     }
+1109: 
+1110:     public void visitWhileLoop(JCWhileLoop tree) {
+1111:         genLoop(tree, tree.body, tree.cond, List.nil(), true);
+1112:     }
+1113: 
+1114:     public void visitForLoop(JCForLoop tree) {
+1115:         int limit = code.nextreg;
+1116:         genStats(tree.init, env);
+1117:         genLoop(tree, tree.body, tree.cond, tree.step, true);
+1118:         code.endScopes(limit);
+1119:     }
+1120:     //where
+1121:         /** Generate code for a loop.
+1122:          *  @param loop       The tree representing the loop.
+1123:          *  @param body       The loop's body.
+1124:          *  @param cond       The loop's controlling condition.
+1125:          *  @param step       "Step" statements to be inserted at end of
+1126:          *                    each iteration.
+1127:          *  @param testFirst  True if the loop test belongs before the body.
+1128:          */
+1129:         private void genLoop(JCStatement loop,
+1207:     }
+1208: 
+1209:     private void doHandleSwitchExpression(JCSwitchExpression tree) {
+1210:         List<LocalItem> prevStackBeforeSwitchExpression = stackBeforeSwitchExpression;
+1211:         LocalItem prevSwitchResult = switchResult;
+1212:         int limit = code.nextreg;
+1213:         try {
+1214:             stackBeforeSwitchExpression = List.nil();
+1215:             switchResult = null;
+1216:             if (hasTry(tree)) {
+1217:                 //if the switch expression contains try-catch, the catch handlers need to have
+1218:                 //an empty stack. So stash whole stack to local variables, and restore it before
+1219:                 //breaks:
+1220:                 while (code.state.stacksize > 0) {
+1221:                     Type type = code.state.peek();
+1222:                     Name varName = names.fromString(target.syntheticNameChar() +
+1223:                                                     "stack" +
+1224:                                                     target.syntheticNameChar() +
+1225:                                                     tree.pos +
+1226:                                                     target.syntheticNameChar() +
+1265:             return hasTry[0];
+1266:         }
+1267: 
+1268:     private void handleSwitch(JCTree swtch, JCExpression selector, List<JCCase> cases,
+1269:                               boolean patternSwitch) {
+1270:         int limit = code.nextreg;
+1271:         Assert.check(!selector.type.hasTag(CLASS));
+1272:         int switchStart = patternSwitch ? code.entryPoint() : -1;
+1273:         int startpcCrt = genCrt ? code.curCP() : 0;
+1274:         Assert.check(code.isStatementStart());
+1275:         Item sel = genExpr(selector, syms.intType);
+1276:         if (cases.isEmpty()) {
+1277:             // We are seeing:  switch <sel> {}
+1278:             sel.load().drop();
+1279:             if (genCrt)
+1280:                 code.crt.put(TreeInfo.skipParens(selector),
+1281:                              CRT_FLOW_CONTROLLER, startpcCrt, code.curCP());
+1282:         } else {
+1283:             // We are seeing a nonempty switch.
+1284:             sel.load();
+1440:             if (lo < j) qsort2(keys, values, lo, j);
+1441:             if (i < hi) qsort2(keys, values, i, hi);
+1442:         }
+1443: 
+1444:     public void visitSynchronized(JCSynchronized tree) {
+1445:         int limit = code.nextreg;
+1446:         // Generate code to evaluate lock and save in temporary variable.
+1447:         final LocalItem lockVar = makeTemp(syms.objectType);
+1448:         Assert.check(code.isStatementStart());
+1449:         genExpr(tree.lock, tree.lock.type).load().duplicate();
+1450:         lockVar.store();
+1451: 
+1452:         // Generate code to enter monitor.
+1453:         code.emitop0(monitorenter);
+1454:         code.state.lock(lockVar.reg);
+1455: 
+1456:         // Generate code for a try statement with given body, no catch clauses
+1457:         // in a new environment with the "exit-monitor" operation as finalizer.
+1458:         final Env<GenContext> syncEnv = env.dup(tree, new GenContext());
+1459:         syncEnv.info.finalize = new GenFinalizer() {
+1512:          *  @param body      The body of the try or synchronized statement.
+1513:          *  @param catchers  The list of catch clauses.
+1514:          *  @param env       The current environment of the body.
+1515:          */
+1516:         void genTry(JCTree body, List<JCCatch> catchers, Env<GenContext> env) {
+1517:             int limit = code.nextreg;
+1518:             int startpc = code.curCP();
+1519:             Code.State stateTry = code.state.dup();
+1520:             genStat(body, env, CRT_BLOCK);
+1521:             int endpc = code.curCP();
+1522:             List<Integer> gaps = env.info.gaps.toList();
+1523:             code.statBegin(TreeInfo.endPos(body));
+1524:             genFinalizer(env);
+1525:             code.statBegin(TreeInfo.endPos(env.tree));
+1526:             Chain exitChain;
+1527:             boolean actualTry = env.tree.hasTag(TRY);
+1528:             if (startpc == endpc && actualTry) {
+1529:                 exitChain = code.branch(dontgoto);
+1530:             } else {
+1531:                 exitChain = code.branch(goto_);
+1655:                     }
+1656:                 }
+1657:                 VarSymbol exparam = tree.param.sym;
+1658:                 code.statBegin(tree.pos);
+1659:                 code.markStatBegin();
+1660:                 int limit = code.nextreg;
+1661:                 code.newLocal(exparam);
+1662:                 items.makeLocalItem(exparam).store();
+1663:                 code.statBegin(TreeInfo.firstStatPos(tree.body));
+1664:                 genStat(tree.body, env, CRT_BLOCK);
+1665:                 code.endScopes(limit);
+1666:                 code.statBegin(TreeInfo.endPos(tree.body));
+1667:             }
+1668:         }
+1669:         // where
+1670:         List<Pair<List<Attribute.TypeCompound>, JCExpression>> catchTypesWithAnnotations(JCCatch tree) {
+1671:             return TreeInfo.isMultiCatch(tree) ?
+1672:                     catchTypesWithAnnotationsFromMulticatch((JCTypeUnion)tree.param.vartype, tree.param.sym.getRawTypeAttributes()) :
+1673:                     List.of(new Pair<>(tree.param.sym.getRawTypeAttributes(), tree.param.vartype));
+1674:         }
+1708:                 nerrs++;
+1709:             }
+1710:         }
+1711: 
+1712:     public void visitIf(JCIf tree) {
+1713:         int limit = code.nextreg;
+1714:         Chain thenExit = null;
+1715:         Assert.check(code.isStatementStart());
+1716:         CondItem c = genCond(TreeInfo.skipParens(tree.cond),
+1717:                              CRT_FLOW_CONTROLLER);
+1718:         Chain elseChain = c.jumpFalse();
+1719:         Assert.check(code.isStatementStart());
+1720:         if (!c.isFalse()) {
+1721:             code.resolve(c.trueJumps);
+1722:             genStat(tree.thenpart, env, CRT_STATEMENT | CRT_FLOW_TARGET);
+1723:             thenExit = code.branch(goto_);
+1724:         }
+1725:         if (elseChain != null) {
+1726:             code.resolve(elseChain);
+1727:             if (tree.elsepart != null) {
+1829:         targetEnv.info.addCont(code.branch(goto_));
+1830:         endFinalizerGaps(env, targetEnv);
+1831:     }
+1832: 
+1833:     public void visitReturn(JCReturn tree) {
+1834:         int limit = code.nextreg;
+1835:         final Env<GenContext> targetEnv;
+1836: 
+1837:         /* Save and then restore the location of the return in case a finally
+1838:          * is expanded (with unwind()) in the middle of our bytecodes.
+1839:          */
+1840:         int tmpPos = code.pendingStatPos;
+1841:         if (tree.expr != null) {
+1842:             Assert.check(code.isStatementStart());
+1843:             Item r = genExpr(tree.expr, pt).load();
+1844:             if (hasFinally(env.enclMethod, env)) {
+1845:                 r = makeTemp(pt);
+1846:                 r.store();
+1847:             }
+1848:             targetEnv = unwind(env.enclMethod, env);
+2369:     }
+2370: 
+2371:     public void visitLetExpr(LetExpr tree) {
+2372:         code.resolvePending();
+2373: 
+2374:         int limit = code.nextreg;
+2375:         int prevLetExprStart = code.setLetExprStackPos(code.state.stacksize);
+2376:         try {
+2377:             genStats(tree.defs, env);
+2378:         } finally {
+2379:             code.setLetExprStackPos(prevLetExprStart);
+2380:         }
+2381:         result = genExpr(tree.expr, tree.expr.type).load();
+2382:         code.endScopes(limit);
+2383:     }
+2384: 
+2385:     private void generateReferencesToPrunedTree(ClassSymbol classSymbol) {
+2386:         List<JCTree> prunedInfo = lower.prunedTree.get(classSymbol);
+2387:         if (prunedInfo != null) {
+2388:             for (JCTree prunedTree: prunedInfo) {
