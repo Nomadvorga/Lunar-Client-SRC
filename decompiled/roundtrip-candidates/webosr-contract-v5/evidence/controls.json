@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "layer": "Direct contract predicates, parser, and saved strict receipt; semantic controls deliberately bypass outer identity checks",
+  "positive": 3,
+  "negative": 12,
+  "fixture_policy": "In-memory byte/model mutation only, never write or execute target classes",
+  "controls": [
+    {
+      "id": "positive_original_bytes_and_exact_source_payloads",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "passed": true
+    },
+    {
+      "id": "positive_equivalent_javap_CRLF",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "passed": true
+    },
+    {
+      "id": "positive_saved_strict_scope_retains_two_failures",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "passed": true
+    },
+    {
+      "id": "negative_async_branch_inverted_actual_class_bytes",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "OP_CONTRACT:javascript/FunctionBus.invoke@133",
+      "passed": true
+    },
+    {
+      "id": "negative_handle_cleared_before_native_return",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "OP_CONTRACT:wrappers/PromiseJS._resolve@21",
+      "passed": true
+    },
+    {
+      "id": "negative_completion_catch_finally_assumption",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "COMPLETION_HANDLER_OR_FLAGS",
+      "passed": true
+    },
+    {
+      "id": "negative_queue_offer_instead_of_add",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "OP_CONTRACT:javascript/FunctionBus.invoke@186",
+      "passed": true
+    },
+    {
+      "id": "negative_unknown_routine_no_longer_returns",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "OP_CONTRACT:javascript/FunctionBus.invoke@98",
+      "passed": true
+    },
+    {
+      "id": "negative_owner_guard_inverted",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "OP_CONTRACT:wrappers/WebEngine.invokeIteration@10",
+      "passed": true
+    },
+    {
+      "id": "negative_manual_promise_auto_completes",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "OP_CONTRACT:javascript/FunctionBus.completePromiseIfNeeded@7",
+      "passed": true
+    },
+    {
+      "id": "negative_promise_volatile_removed_actual_class_bytes",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "PROMISE_VOLATILE_FLAG",
+      "passed": true
+    },
+    {
+      "id": "negative_source_payload_substitution",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "SOURCE_HASH_DRIFT:com/moonsworth/webosr/BridgeValueCodec.java",
+      "passed": true
+    },
+    {
+      "id": "negative_native_callback_descriptor_drift",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "METHOD_ABSENT_OR_AMBIGUOUS:handler/FunctionJS.invoke(Lcom/moonsworth/webosr/wrappers/PromiseJS;Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;[Ljava/lang/String;)V",
+      "passed": true
+    },
+    {
+      "id": "negative_unsupported_record_promoted",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "STRICT_RECORD_RETENTION",
+      "passed": true
+    },
+    {
+      "id": "negative_archive_truncation",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "ZIP_EOCD",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "commands": [
+    {
+      "id": "capture-01",
+      "command": "node decompiled/roundtrip-candidates/webosr-contract-v5/audit.mjs capture",
+      "exit_code": 1,
+      "result": "FAIL_CLOSED",
+      "error": "UNSEALED_HISTORICAL_INPUT:decompiled/roundtrip-candidates/webosr-v3/evidence/original/class-inventory.json",
+      "writes": [],
+      "diagnosis": "Cycle-3 seal uses candidate-root relative paths; normalize its explicit relative_to value before matching. No target/compiler/oracle operation occurred."
+    },
+    {
+      "id": "capture-02",
+      "command": "node decompiled/roundtrip-candidates/webosr-contract-v5/audit.mjs capture",
+      "exit_code": 1,
+      "result": "FAIL_CLOSED",
+      "error": "NATIVE_INPUT_HASH_COUNT",
+      "writes": [],
+      "diagnosis": "The ten preserved native inputs are in runtime/natives, not the runtime root. Corrected the read-only path before capture."
+    },
+    {
+      "id": "capture-03",
+      "command": "node decompiled/roundtrip-candidates/webosr-contract-v5/audit.mjs capture",
+      "exit_code": 0,
+      "result": { "captured": true, "protected_files": 35, "sources": 8 }
+    },
+    {
+      "id": "audit-01",
+      "command": "node decompiled/roundtrip-candidates/webosr-contract-v5/audit.mjs audit",
+      "exit_code": 0,
+      "result": { "status": "PASS", "checks": 15, "controls": 15, "methods": 42, "calls": 153 },
+      "detailed_receipt": "evidence/audit-result.json",
+      "compiler_invocations": 0,
+      "oracle_invocations": 0,
+      "target_loading_or_execution": false
+    },
+    {
+      "id": "preserve-excerpts-01",
+      "command": "node decompiled/roundtrip-candidates/webosr-contract-v5/preserve-excerpts.mjs",
+      "exit_code": 0,
+      "result": { "preserved_static_excerpts": 4 }
+    }
+  ]
+}
