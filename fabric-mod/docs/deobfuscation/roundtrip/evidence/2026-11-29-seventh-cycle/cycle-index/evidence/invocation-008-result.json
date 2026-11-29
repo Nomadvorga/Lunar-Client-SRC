@@ -1,0 +1,7 @@
+{
+  "phase": "scan",
+  "exit_code": 1,
+  "finished_at": "2026-11-29T20:35:03.237248+00:00",
+  "message": "case-colliding ZIP paths",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\cycle-index-v7\\index.py\", line 304, in main\n    {'prepare':prepare,'inspect':inspect,'discover':discover,'scan':scan}[phase]()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\cycle-index-v7\\index.py\", line 285, in scan\n    original=zip_members(read('lunar-original.jar'));original_rows=[]\n  File \"D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\cycle-index-v7\\index.py\", line 83, in zip_members\n    prior=folded.setdefault(i.filename.casefold(),i.filename);require(prior==i.filename,'case-colliding ZIP paths')\n                                                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\cycle-index-v7\\index.py\", line 21, in require\n    if not ok: raise ValueError(message)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: case-colliding ZIP paths\n"
+}

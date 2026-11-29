@@ -1,0 +1,131 @@
+[
+  {
+    "case": "mismatch",
+    "arguments": [
+      "-Xmx512m",
+      "-cp",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/checker-classes",
+      "OriginalEnumParityChecks",
+      "--original",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-enum-parity\\self-test-paths-5753568816891992565/original.jar",
+      "--recompiled",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-enum-parity\\self-test-paths-5753568816891992565/classes-reordered",
+      "--output",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/cli-mismatch.json"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "pass": true,
+    "output": "enum-parity=mismatch exit=1 report=D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-enum-parity\\cli-mismatch.json"
+  },
+  {
+    "case": "unsafe-recompiled",
+    "arguments": [
+      "-Xmx512m",
+      "-cp",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/checker-classes",
+      "OriginalEnumParityChecks",
+      "--original",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-enum-parity\\self-test-paths-5753568816891992565/original.jar",
+      "--recompiled",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-enum-parity\\self-test-paths-5753568816891992565/classes-unsafe",
+      "--output",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/cli-unsafe-recompiled.json"
+    ],
+    "expected_exit": 3,
+    "actual_exit": 3,
+    "pass": true,
+    "output": "enum-parity=blocked_unsafe_or_unreviewed exit=3 report=D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-enum-parity\\cli-unsafe-recompiled.json"
+  },
+  {
+    "case": "unsafe-original",
+    "arguments": [
+      "-Xmx512m",
+      "-cp",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/checker-classes",
+      "OriginalEnumParityChecks",
+      "--original",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-enum-parity\\self-test-paths-5753568816891992565/unsafe-original.jar",
+      "--recompiled",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-enum-parity\\self-test-paths-5753568816891992565/classes",
+      "--output",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/cli-unsafe-original.json"
+    ],
+    "expected_exit": 3,
+    "actual_exit": 3,
+    "pass": true,
+    "output": "enum-parity=blocked_unsafe_or_unreviewed exit=3 report=D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-enum-parity\\cli-unsafe-original.json"
+  },
+  {
+    "case": "report-reader-overlap",
+    "arguments": [
+      "-Xmx512m",
+      "-cp",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/checker-classes",
+      "OriginalEnumParityChecks",
+      "--original",
+      "lunar-original.jar",
+      "--recompiled",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/raw-classes",
+      "--output",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/raw-classes/blocked-report.json"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "pass": true,
+    "output": "Report overlaps an input reader path\r\nUsage: OriginalEnumParityChecks --original <jar> --recompiled <classes> --output <new.json> | --self-test [--output <new.json>]"
+  },
+  {
+    "case": "existing-original-output",
+    "arguments": [
+      "-Xmx512m",
+      "-cp",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/checker-classes",
+      "OriginalEnumParityChecks",
+      "--original",
+      "lunar-original.jar",
+      "--recompiled",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/raw-classes",
+      "--output",
+      "lunar-original.jar"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "pass": true,
+    "output": "Output must not already exist (nothing is overwritten): D:\\projects\\Lunar-client-crack\\lunar-original.jar\r\nUsage: OriginalEnumParityChecks --original <jar> --recompiled <classes> --output <new.json> | --self-test [--output <new.json>]"
+  },
+  {
+    "case": "input-reader-overlap",
+    "arguments": [
+      "-Xmx512m",
+      "-cp",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/checker-classes",
+      "OriginalEnumParityChecks",
+      "--original",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-enum-parity\\self-test-paths-5753568816891992565/classes/com/lunarclient/apollo/api/ApiRequestType.class",
+      "--recompiled",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-enum-parity\\self-test-paths-5753568816891992565/classes",
+      "--output",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/blocked-input-overlap.json"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "pass": true,
+    "output": "Original JAR overlaps the rebuilt reader tree\r\nUsage: OriginalEnumParityChecks --original <jar> --recompiled <classes> --output <new.json> | --self-test [--output <new.json>]"
+  },
+  {
+    "case": "missing-options",
+    "arguments": [
+      "-Xmx512m",
+      "-cp",
+      "fabric-mod/build/deobfuscation/roundtrip-agent-enum-parity/checker-classes",
+      "OriginalEnumParityChecks",
+      "--original",
+      "lunar-original.jar"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "pass": true,
+    "output": "All three input/output options are required\r\nUsage: OriginalEnumParityChecks --original <jar> --recompiled <classes> --output <new.json> | --self-test [--output <new.json>]"
+  }
+]
