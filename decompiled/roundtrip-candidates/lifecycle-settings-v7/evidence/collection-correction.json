@@ -1,0 +1,12 @@
+{
+  "phase": "Before terminal seal; evidence-only collection readback",
+  "affected": "evidence/summary.json and corresponding collector string",
+  "pre_correction_summary_sha256": "b89b5d20c154ea0f9f67fe5b84ffb0c29f1cfb1806fe0a98b3637c9c188696f6",
+  "incorrect_prose": "inverse type stage is byte-identical",
+  "readback_finding": "The existing exact stage bindings show both inverse-stage class byte hashes change. The tool summary reports inverseTypeMapVisits=0, byteChangedClasses=2, deterministic ASM reserialization and allInverseForwardCanonicalIdentity=true.",
+  "correction": "State canonical identity with deterministic reserialization, not raw byte identity. Actual stage classes, hashes, reports and receipts were always retained unchanged.",
+  "measurements_replayed": false,
+  "compilers_replayed": false,
+  "transforms_replayed": false,
+  "oracle_replayed": false
+}
