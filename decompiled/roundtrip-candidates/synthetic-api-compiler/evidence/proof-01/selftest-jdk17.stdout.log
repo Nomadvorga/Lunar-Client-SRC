@@ -1,0 +1,64 @@
+PASS fixture dependency compilation
+PASS one exact synthetic method selected
+PASS only synthetic high-byte delta
+PASS exactly one byte changed
+PASS unrequested synthetic method unchanged
+PASS reject negative hash: original SHA-256 mismatch: dep/Base
+PASS reject absent method: requested method absent: dep/Base#missing#()Ljava/lang/Object;
+PASS reject non-synthetic method: requested method is not ACC_SYNTHETIC: api#()Ljava/lang/Object;
+PASS reject wrong actual owner: class owner mismatch: dep/Base != dep/Wrong
+PASS reject wrong request owner: request owner mismatch
+PASS reject duplicate transform request: duplicate requested method
+PASS reject not requested transform: no explicit requests for transformation
+PASS reject malformed truncation: malformed class: truncated/oversized at 228
+PASS reject malformed trailing bytes: malformed class: trailing or unconsumed bytes at 229
+PASS reject malformed magic: malformed class: bad magic
+PASS reject malformed pool tag: malformed class: unknown constant-pool tag 2
+PASS reject malformed this_class index: malformed class: bad constant-pool index
+PASS reject malformed Code length: malformed class: code length
+PASS reject duplicate physical methods: malformed class: duplicate member name/descriptor
+PASS reject duplicate spec: duplicate requested method: dep/Base#api#()Ljava/lang/Object;
+PASS reject escaping owner: invalid binary owner / escaping path: ../Base
+PASS reject backslash owner: invalid binary owner / escaping path: dep\Base
+PASS reject absolute owner: invalid binary owner / escaping path: C:/Base
+PASS reject slash-form binary owner: invalid binary owner / escaping path: dep/Base
+PASS reject descriptor separator guess: request must have exactly four # separated fields
+PASS reject descriptor dots: invalid descriptor: object owner / escaping path
+PASS reject descriptor void parameter: invalid descriptor: type
+PASS reject descriptor trailing: invalid descriptor: trailing characters
+PASS reject descriptor escape: invalid descriptor: object owner / escaping path
+PASS reject empty record: empty record (trailing NUL is forbidden)
+PASS reject upper-case hash: expected SHA-256 must be 64 lowercase hex digits
+PASS reject conflicting owner hashes: conflicting hashes for owner: dep/Base
+PASS dotted binary owner and slash descriptor accepted
+PASS reject processing guard: annotation processing and implicit compilation must be disabled
+PASS reject processor injection: unsupported compiler option: -processor
+PASS reject unsupported option: unsupported compiler option: -Xplugin:Bad
+PASS reject duplicate hide: duplicate excluded binary name: dep.Base
+PASS reject escaping hide: invalid excluded binary name: dep/../Base
+PASS javac ignores concrete synthetic implementation
+PASS plain concrete implementation control compiles
+synthetic_api_view={"owner":"dep.Base","originalSha256":"cba8e2f5518b2445cb9817b68a3e685ce48348f405fa4e647f989e1284a2c2e7","viewSha256":"83decb66dcf0ed27ea2663094d860f1d413757489bf9048fb385432e0f090d65","classLength":229,"methods":[{"name":"api","descriptor":"()Ljava/lang/Object;","accessFlagsOffset":171,"changedByteOffset":171,"oldFlags":4097,"newFlags":1}]}
+visible_synthetic_method_observed=dep.Base#api#()Ljava/lang/Object;#cba8e2f5518b2445cb9817b68a3e685ce48348f405fa4e647f989e1284a2c2e7
+PASS compiler-only synthetic-bit view compiles
+PASS generated Child byte-identical to control
+PASS no generated extra implementation member
+PASS original fixture dependency not written back
+PASS reject bridge limitation explicit: ACC_BRIDGE visibility unsupported: clearing only ACC_SYNTHETIC cannot promise javac visibility; no other flags changed
+bridge_probe_compiles=true
+PASS bridge probe output identity if compiler accepts
+synthetic_api_view={"owner":"dep.Base","originalSha256":"cba8e2f5518b2445cb9817b68a3e685ce48348f405fa4e647f989e1284a2c2e7","viewSha256":"83decb66dcf0ed27ea2663094d860f1d413757489bf9048fb385432e0f090d65","classLength":229,"methods":[{"name":"api","descriptor":"()Ljava/lang/Object;","accessFlagsOffset":171,"changedByteOffset":171,"oldFlags":4097,"newFlags":1}]}
+PASS exact class lookup wrapped
+PASS wrapper binary name preserved
+PASS exact class hide
+PASS exact file hide
+PASS exact file lookup wrapped
+PASS package lookup wrapped and hidden
+PASS package lookup exact hide only
+PASS not-requested bytes identical
+PASS not-requested dependency not wrapped
+PASS reject missing requested owner preflight: requested dependency owner missing: dep/Missing
+self_tests_passed=56
+fixture_generated_class_sha256=751bc636a3a2663f111aa1942ed1d162433bb48875d50304d92b17e41208b9d6
+fixture_generated_methods=[<init>#()V]
+target_classes_loaded_or_executed=false
