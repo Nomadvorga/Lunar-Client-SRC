@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "tool": "RecoveredClassVerifier",
+  "policy": "resolved-class-structure-v1",
+  "scope": "exact relative .class entries present in recompiled directory; no multi-release overlay",
+  "target_classes_loaded_or_executed": false,
+  "selected_scope_matches": false,
+  "whole_original_jar_proven": false,
+  "original_jar_sha256": "366c709a9731df615fcb9fe01d24eed55f5fd9835d534cc78cd535b4c7adc5ec",
+  "original_class_entries": 1,
+  "selected": 1,
+  "matched": 0,
+  "mismatched": 1,
+  "original_missing": 0,
+  "unresolved": 0,
+  "original_only_count": 0,
+  "errors": [],
+  "results": [
+    {
+      "status": "MISMATCH",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "entry": "fixture/Code.class",
+      "original_sha256": "f2acf13fc8826a5e786deeb44a0bdd26faca72c9bb127c88dba27e5727eb2bf7",
+      "recompiled_sha256": "0fb9fdd5bea61b789a6ffab028233b8fd7305c4f45fc416ed2cf50dfba7f6ead",
+      "differences": [
+        {
+          "recompiled": "[[0,4,[],[]]]",
+          "fact": "method/[\"compressed\",\"(ZLjava/lang/Object;)Ljava/lang/Object;\"]/Code/StackMapTable",
+          "original": "[[255,4,[[1],[7,[7,[1,\"java/lang/Object\"]]]],[]]]"
+        },
+        {
+          "recompiled": "[[0,4,[],[]]]",
+          "fact": "method/[\"dead\",\"(ZLjava/lang/Object;)Ljava/lang/Object;\"]/Code/StackMapTable",
+          "original": "[[255,4,[],[]]]"
+        }
+      ]
+    }
+  ],
+  "ignored": [
+    "SourceFile",
+    "SourceDebugExtension",
+    "LineNumberTable",
+    "LocalVariableTable",
+    "LocalVariableTypeTable",
+    "unused constant-pool entries",
+    "constant-pool numbering",
+    "member declaration order",
+    "ldc versus ldc_w encoding",
+    "switch padding"
+  ],
+  "limits": [
+    "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+    "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+    "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+    "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+  ]
+}

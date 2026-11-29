@@ -1,0 +1,180 @@
+LOCAL INSTALLED JDK17 src.zip: jdk.compiler/com/sun/tools/javac/jvm/Gen.java L1026-1104
+L1026:         private int initCode(JCMethodDecl tree, Env<GenContext> env, boolean fatcode) {
+L1027:             MethodSymbol meth = tree.sym;
+L1028: 
+L1029:             // Create a new code structure.
+L1030:             meth.code = code = new Code(meth,
+L1031:                                         fatcode,
+L1032:                                         lineDebugInfo ? toplevel.lineMap : null,
+L1033:                                         varDebugInfo,
+L1034:                                         stackMap,
+L1035:                                         debugCode,
+L1036:                                         genCrt ? new CRTable(tree, env.toplevel.endPositions)
+L1037:                                                : null,
+L1038:                                         syms,
+L1039:                                         types,
+L1040:                                         poolWriter);
+L1041:             items = new Items(poolWriter, code, syms, types);
+L1042:             if (code.debugCode) {
+L1043:                 System.err.println(meth + " for body " + tree);
+L1044:             }
+L1045: 
+L1046:             // If method is not static, create a new local variable address
+L1047:             // for `this'.
+L1048:             if ((tree.mods.flags & STATIC) == 0) {
+L1049:                 Type selfType = meth.owner.type;
+L1050:                 if (meth.isConstructor() && selfType != syms.objectType)
+L1051:                     selfType = UninitializedType.uninitializedThis(selfType);
+L1052:                 code.setDefined(
+L1053:                         code.newLocal(
+L1054:                             new VarSymbol(FINAL, names._this, selfType, meth.owner)));
+L1055:             }
+L1056: 
+L1057:             // Mark all parameters as defined from the beginning of
+L1058:             // the method.
+L1059:             for (List<JCVariableDecl> l = tree.params; l.nonEmpty(); l = l.tail) {
+L1060:                 checkDimension(l.head.pos(), l.head.sym.type);
+L1061:                 code.setDefined(code.newLocal(l.head.sym));
+L1062:             }
+L1063: 
+L1064:             // Get ready to generate code for method body.
+L1065:             int startpcCrt = genCrt ? code.curCP() : 0;
+L1066:             code.entryPoint();
+L1067: 
+L1068:             // Suppress initial stackmap
+L1069:             code.pendingStackMap = false;
+L1070: 
+L1071:             return startpcCrt;
+L1072:         }
+L1073: 
+L1074:     public void visitVarDef(JCVariableDecl tree) {
+L1075:         VarSymbol v = tree.sym;
+L1076:         if (tree.init != null) {
+L1077:             checkStringConstant(tree.init.pos(), v.getConstValue());
+L1078:             if (v.getConstValue() == null || varDebugInfo) {
+L1079:                 Assert.check(code.isStatementStart());
+L1080:                 code.newLocal(v);
+L1081:                 genExpr(tree.init, v.erasure(types)).load();
+L1082:                 items.makeLocalItem(v).store();
+L1083:                 Assert.check(code.isStatementStart());
+L1084:             }
+L1085:         } else {
+L1086:             code.newLocal(v);
+L1087:         }
+L1088:         checkDimension(tree.pos(), v.type);
+L1089:     }
+L1090: 
+L1091:     public void visitSkip(JCSkip tree) {
+L1092:     }
+L1093: 
+L1094:     public void visitBlock(JCBlock tree) {
+L1095:         int limit = code.nextreg;
+L1096:         Env<GenContext> localEnv = env.dup(tree, new GenContext());
+L1097:         genStats(tree.stats, localEnv);
+L1098:         // End the scope of all block-local variables in variable info.
+L1099:         if (!env.tree.hasTag(METHODDEF)) {
+L1100:             code.statBegin(tree.endpos);
+L1101:             code.endScopes(limit);
+L1102:             code.pendingStatPos = Position.NOPOS;
+L1103:         }
+L1104:     }
+
+LOCAL INSTALLED JDK17 src.zip: jdk.compiler/com/sun/tools/javac/jvm/Code.java L1247-1277
+L1247:     /** Emit a stack map entry.  */
+L1248:     public void emitStackMap() {
+L1249:         int pc = curCP();
+L1250:         if (!needStackMap) return;
+L1251: 
+L1252: 
+L1253: 
+L1254:         switch (stackMap) {
+L1255:             case CLDC:
+L1256:                 emitCLDCStackMap(pc, getLocalsSize());
+L1257:                 break;
+L1258:             case JSR202:
+L1259:                 emitStackMapFrame(pc, getLocalsSize());
+L1260:                 break;
+L1261:             default:
+L1262:                 throw new AssertionError("Should have chosen a stackmap format");
+L1263:         }
+L1264:         // DEBUG code follows
+L1265:         if (debugCode) state.dump(pc);
+L1266:     }
+L1267: 
+L1268:     private int getLocalsSize() {
+L1269:         int nextLocal = 0;
+L1270:         for (int i=max_locals-1; i>=0; i--) {
+L1271:             if (state.defined.isMember(i) && lvar[i] != null) {
+L1272:                 nextLocal = i + width(lvar[i].sym.erasure(types));
+L1273:                 break;
+L1274:             }
+L1275:         }
+L1276:         return nextLocal;
+L1277:     }
+
+LOCAL INSTALLED JDK17 src.zip: jdk.compiler/com/sun/tools/javac/jvm/Code.java L1310-1340
+L1310:     void emitStackMapFrame(int pc, int localsSize) {
+L1311:         if (lastFrame == null) {
+L1312:             // first frame
+L1313:             lastFrame = getInitialFrame();
+L1314:         } else if (lastFrame.pc == pc) {
+L1315:             // drop existing stackmap at this offset
+L1316:             stackMapTableBuffer[--stackMapBufferSize] = null;
+L1317:             lastFrame = frameBeforeLast;
+L1318:             frameBeforeLast = null;
+L1319:         }
+L1320: 
+L1321:         StackMapFrame frame = new StackMapFrame();
+L1322:         frame.pc = pc;
+L1323: 
+L1324:         int localCount = 0;
+L1325:         Type[] locals = new Type[localsSize];
+L1326:         for (int i=0; i<localsSize; i++, localCount++) {
+L1327:             if (state.defined.isMember(i) && lvar[i] != null) {
+L1328:                 Type vtype = lvar[i].sym.type;
+L1329:                 if (!(vtype instanceof UninitializedType))
+L1330:                     vtype = types.erasure(vtype);
+L1331:                 locals[i] = vtype;
+L1332:                 if (width(vtype) > 1) i++;
+L1333:             }
+L1334:         }
+L1335:         frame.locals = new Type[localCount];
+L1336:         for (int i=0, j=0; i<localsSize; i++, j++) {
+L1337:             Assert.check(j < localCount);
+L1338:             frame.locals[j] = locals[i];
+L1339:             if (width(locals[i]) > 1) i++;
+L1340:         }
+
+LOCAL INSTALLED JDK17 src.zip: jdk.compiler/com/sun/tools/javac/jvm/Code.java L2085-2106
+L2085: 
+L2086:     /** End the scope of a variable. */
+L2087:     private void endScope(int adr) {
+L2088:         LocalVar v = lvar[adr];
+L2089:         if (v != null) {
+L2090:             if (v.isLastRangeInitialized()) {
+L2091:                 char length = (char)(curCP() - v.lastRange().start_pc);
+L2092:                 if (length < Character.MAX_VALUE) {
+L2093:                     v.closeRange(length);
+L2094:                     putVar(v);
+L2095:                     fillLocalVarPosition(v);
+L2096:                 }
+L2097:             }
+L2098:             /** the call to curCP() can implicitly adjust the current cp, if so
+L2099:              * the alive range of local variables may be modified. Thus we need
+L2100:              * all of them. For this reason assigning null to the given address
+L2101:              * should be the last action to do.
+L2102:              */
+L2103:             lvar[adr] = null;
+L2104:         }
+L2105:         state.defined.excl(adr);
+L2106:     }
+
+LOCAL INSTALLED JDK17 src.zip: jdk.compiler/com/sun/tools/javac/jvm/Code.java L2229-2235
+L2229:     /** End scopes of all variables with registers &ge; first.
+L2230:      */
+L2231:     public void endScopes(int first) {
+L2232:         int prevNextReg = nextreg;
+L2233:         nextreg = first;
+L2234:         for (int i = nextreg; i < prevNextReg; i++) endScope(i);
+L2235:     }
+
