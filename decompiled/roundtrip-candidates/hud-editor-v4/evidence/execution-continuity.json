@@ -1,0 +1,38 @@
+{
+  "schema": "hud-editor-v4-execution-continuity-v1",
+  "record_type": "agent_observations_of_persisted_state",
+  "interruptions": [
+    {
+      "phase": "initial runner patch",
+      "tool_result": "Tool execution interrupted: patch",
+      "observed_after_restart": "Both hud-editor-v4 owned directory and allotted build directory absent.",
+      "action": "Authored runner after confirming no persisted write.",
+      "measurement_replayed": false
+    },
+    {
+      "phase": "before first runner execution",
+      "observed_after_restart": "Runner present and syntactically valid; build and evidence directories absent.",
+      "action": "Started first authorized execution; no existing compiler, transform or strict result to replay.",
+      "measurement_replayed": false
+    },
+    {
+      "phase": "initial runner directory creation",
+      "tool_result": "Tool execution interrupted: shell",
+      "observed_after_restart": "Allotted build directory exists with zero entries; owned evidence directory absent. No command receipts exist.",
+      "action": "Allowed the verified empty build directory without deleting it, then executed the runner in the background. Runner rejects existing evidence or any nonempty build directory.",
+      "measurement_replayed": false
+    }
+  ],
+  "completed_background_shell_id": "sh_22815322b001EJB9PgQrsmXKXe",
+  "completed_background_output": "SELECTED_POSTBUILD_ADAPTED_PIPELINE_MATCH; new adapted matches: 5; experiments: 2; protected: True",
+  "candidate_source_compilations": 0,
+  "old_strict_proofs_repeated": 0,
+  "new_transform_invocations": 2,
+  "new_original_strict_comparisons": 2,
+  "new_raw_to_pruned_strict_gates": 2,
+  "new_independent_frame_audits": 4,
+  "new_policies_tested": 1,
+  "new_experiments": 2,
+  "measurements_complete": true,
+  "remaining_work": "Only durable documentation, read-only final checks, SHA inventory and final seal."
+}
