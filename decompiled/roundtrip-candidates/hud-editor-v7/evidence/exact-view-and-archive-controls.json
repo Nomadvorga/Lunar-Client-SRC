@@ -1,0 +1,91 @@
+{
+  "controls": [
+    {
+      "label": "positive archive full readback",
+      "passed": true,
+      "artifact": {
+        "path": "decompiled/roundtrip-candidates/hud-editor-v7/evidence/controls/valid-two-entry.zip",
+        "sha256": "22040e76e61925e19cf75f3a4f0b906868c9c28b37c7057ab345cff181df0026",
+        "bytes": 205
+      }
+    },
+    {
+      "label": "duplicate input ZIP entry rejected",
+      "passed": true,
+      "artifact": {
+        "path": "decompiled/roundtrip-candidates/hud-editor-v7/evidence/controls/duplicate-central-entry.zip",
+        "sha256": "989ad147169ad8565dd58c73dec8012d93935b875ccedf33c4e739a43f49bc01",
+        "bytes": 205
+      },
+      "diagnostic": "Error: duplicate archive entry a.txt"
+    },
+    {
+      "label": "corrupt entry CRC rejected",
+      "passed": true,
+      "artifact": {
+        "path": "decompiled/roundtrip-candidates/hud-editor-v7/evidence/controls/corrupt-crc.zip",
+        "sha256": "af3368088067e321632b16f1188fbc67ce513cd0871911b0b5b4efd23cbba36e",
+        "bytes": 205
+      },
+      "diagnostic": "Error: size/CRC a.txt"
+    }
+  ],
+  "priorSelectionControls": [
+    {
+      "label": "selected owner with versioned alternative",
+      "rejected": true,
+      "error": "Error: multi-release ambiguity io/netty/buffer/ByteBuf.class"
+    },
+    {
+      "label": "existing owner conflict",
+      "rejected": true,
+      "error": "Error: existing owner conflict io/netty/buffer/ByteBuf.class"
+    },
+    {
+      "label": "missing exact seed",
+      "rejected": true,
+      "error": "Error: missing exact owner io/netty/buffer/NoSuchHudEditorV7Owner.class"
+    },
+    {
+      "label": "entry declared-owner mismatch",
+      "rejected": true,
+      "error": "Error: unexpected declared owner io/netty/buffer/ByteBuf.class"
+    },
+    {
+      "label": "duplicate ZIP output entry",
+      "rejected": true,
+      "error": "Error: duplicate output a.txt"
+    },
+    {
+      "label": "ZIP path traversal",
+      "rejected": true,
+      "error": "Error: unsafe entry ../a.txt"
+    }
+  ],
+  "actualDependencyEntries": 71,
+  "everyDependencyReadBackAgainstGenuineDonor": true,
+  "wholeDonorClasspath": false,
+  "donorSelectedCounts": [
+    {
+      "path": "fabric-mod/tools/production-smoke/libraries/io/netty/netty-buffer/4.1.115.Final/netty-buffer-4.1.115.Final.jar",
+      "classes": 155,
+      "selected": 9
+    },
+    {
+      "path": "fabric-mod/tools/production-smoke/libraries/io/netty/netty-common/4.1.115.Final/netty-common-4.1.115.Final.jar",
+      "classes": 536,
+      "selected": 13
+    },
+    {
+      "path": "fabric-mod/tools/production-smoke/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar",
+      "classes": 138,
+      "selected": 48
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/hud-editor-v5/dependencies/lombok-1.18.30.jar",
+      "classes": 171,
+      "selected": 1
+    }
+  ],
+  "helpersNeverDefineClasses": true
+}
