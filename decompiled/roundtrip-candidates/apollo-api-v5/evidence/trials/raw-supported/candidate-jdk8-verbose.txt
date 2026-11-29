@@ -1,0 +1,2202 @@
+Classfile /D:/projects/Lunar-client-crack/fabric-mod/build/apollo-api-v5-measurements/raw-supported/classes/com/lunarclient/apollo/command/type/LunarClientCommand.class
+  Last modified 29.11.2026; size 427 bytes
+  MD5 checksum 38e9f11f7d895e8f209bce84fe7bac3f
+public class com.lunarclient.apollo.command.type.LunarClientCommand<T extends java.lang.Object> extends com.lunarclient.apollo.command.AbstractApolloCommand<T>
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+   #1 = Methodref          #3.#10         // com/lunarclient/apollo/command/AbstractApolloCommand."<init>":(Ljava/util/function/BiConsumer;)V
+   #2 = Class              #11            // com/lunarclient/apollo/command/type/LunarClientCommand
+   #3 = Class              #12            // com/lunarclient/apollo/command/AbstractApolloCommand
+   #4 = Utf8               <init>
+   #5 = Utf8               (Ljava/util/function/BiConsumer;)V
+   #6 = Utf8               Code
+   #7 = Utf8               Signature
+   #8 = Utf8               (Ljava/util/function/BiConsumer<TT;Lnet/kyori/adventure/text/Component;>;)V
+   #9 = Utf8               <T:Ljava/lang/Object;>Lcom/lunarclient/apollo/command/AbstractApolloCommand<TT;>;
+  #10 = NameAndType        #4:#5          // "<init>":(Ljava/util/function/BiConsumer;)V
+  #11 = Utf8               com/lunarclient/apollo/command/type/LunarClientCommand
+  #12 = Utf8               com/lunarclient/apollo/command/AbstractApolloCommand
+{
+  protected com.lunarclient.apollo.command.type.LunarClientCommand(java.util.function.BiConsumer<T, net.kyori.adventure.text.Component>);
+    descriptor: (Ljava/util/function/BiConsumer;)V
+    flags: ACC_PROTECTED
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method com/lunarclient/apollo/command/AbstractApolloCommand."<init>":(Ljava/util/function/BiConsumer;)V
+         5: return
+    Signature: #8                           // (Ljava/util/function/BiConsumer<TT;Lnet/kyori/adventure/text/Component;>;)V
+}
+Signature: #9                           // <T:Ljava/lang/Object;>Lcom/lunarclient/apollo/command/AbstractApolloCommand<TT;>;
+Classfile /D:/projects/Lunar-client-crack/fabric-mod/build/apollo-api-v5-measurements/raw-supported/classes/com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.class
+  Last modified 29.11.2026; size 6889 bytes
+  MD5 checksum be472fbd58b43d25a1acd3fa98452549
+public final class com.lunarclient.apollo.module.packetenrichment.PacketEnrichmentImpl extends com.lunarclient.apollo.module.packetenrichment.PacketEnrichmentModule
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+    #1 = Methodref          #64.#89       // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule."<init>":()V
+    #2 = Class              #90           // com/lunarclient/apollo/event/ApolloReceivePacketEvent
+    #3 = InvokeDynamic      #0:#96        // #0:accept:(Lcom/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl;)Ljava/util/function/Consumer;
+    #4 = Methodref          #63.#97       // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.handle:(Ljava/lang/Class;Ljava/util/function/Consumer;)V
+    #5 = Methodref          #63.#98       // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.getOptions:()Lcom/lunarclient/apollo/option/Options;
+    #6 = Fieldref           #64.#99       // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule.PLAYER_ATTACK_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+    #7 = InterfaceMethodref #100.#101     // com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+    #8 = Class              #102          // java/lang/Boolean
+    #9 = Methodref          #8.#103       // java/lang/Boolean.booleanValue:()Z
+   #10 = Class              #104          // com/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage
+   #11 = Methodref          #2.#105       // com/lunarclient/apollo/event/ApolloReceivePacketEvent.unpack:(Ljava/lang/Class;)Ljava/util/Optional;
+   #12 = InvokeDynamic      #1:#108       // #1:accept:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+   #13 = Methodref          #109.#110     // java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+   #14 = Fieldref           #64.#111      // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule.PLAYER_CHAT_OPEN_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+   #15 = Class              #112          // com/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage
+   #16 = InvokeDynamic      #2:#108       // #2:accept:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+   #17 = Fieldref           #64.#115      // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule.PLAYER_CHAT_CLOSE_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+   #18 = Class              #116          // com/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage
+   #19 = InvokeDynamic      #3:#108       // #3:accept:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+   #20 = Fieldref           #64.#119      // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule.PLAYER_USE_ITEM_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+   #21 = Class              #120          // com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage
+   #22 = InvokeDynamic      #4:#108       // #4:accept:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+   #23 = Fieldref           #64.#123      // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule.PLAYER_USE_ITEM_BUCKET_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+   #24 = Class              #124          // com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage
+   #25 = InvokeDynamic      #5:#108       // #5:accept:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+   #26 = Class              #127          // com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemBucketEvent
+   #27 = Methodref          #2.#128       // com/lunarclient/apollo/event/ApolloReceivePacketEvent.getPlayer:()Lcom/lunarclient/apollo/player/ApolloPlayer;
+   #28 = Methodref          #24.#129      // com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage.getPacketInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+   #29 = Methodref          #130.#131     // com/lunarclient/apollo/packetenrichment/v1/PacketInfo.getInstantiationTime:()Lcom/google/protobuf/Timestamp;
+   #30 = Methodref          #132.#133     // com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/google/protobuf/Timestamp;)J
+   #31 = Methodref          #24.#134      // com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage.getPlayerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+   #32 = Methodref          #132.#135     // com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;)Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;
+   #33 = Methodref          #24.#136      // com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage.getRayTraceResult:()Lcom/lunarclient/apollo/packetenrichment/v1/RayTraceResult;
+   #34 = Methodref          #132.#137     // com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/lunarclient/apollo/packetenrichment/v1/RayTraceResult;)Lcom/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult;
+   #35 = Methodref          #26.#138      // com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemBucketEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Lcom/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult;)V
+   #36 = Methodref          #139.#140     // com/lunarclient/apollo/event/EventBus.getBus:()Lcom/lunarclient/apollo/event/EventBus;
+   #37 = Methodref          #139.#141     // com/lunarclient/apollo/event/EventBus.post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+   #38 = Methodref          #142.#143     // com/lunarclient/apollo/event/EventBus$EventResult.getThrowing:()Ljava/util/List;
+   #39 = InterfaceMethodref #144.#145     // java/util/List.iterator:()Ljava/util/Iterator;
+   #40 = InterfaceMethodref #146.#147     // java/util/Iterator.hasNext:()Z
+   #41 = InterfaceMethodref #146.#148     // java/util/Iterator.next:()Ljava/lang/Object;
+   #42 = Class              #149          // java/lang/Throwable
+   #43 = Methodref          #42.#150      // java/lang/Throwable.printStackTrace:()V
+   #44 = Class              #151          // com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemEvent
+   #45 = Methodref          #21.#129      // com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage.getPacketInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+   #46 = Methodref          #21.#134      // com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage.getPlayerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+   #47 = Methodref          #21.#152      // com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage.getMainHand:()Z
+   #48 = Methodref          #44.#153      // com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Z)V
+   #49 = Class              #154          // com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatCloseEvent
+   #50 = Methodref          #18.#129      // com/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage.getPacketInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+   #51 = Methodref          #18.#134      // com/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage.getPlayerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+   #52 = Methodref          #49.#155      // com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatCloseEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;)V
+   #53 = Class              #156          // com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatOpenEvent
+   #54 = Methodref          #15.#129      // com/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage.getPacketInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+   #55 = Methodref          #15.#134      // com/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage.getPlayerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+   #56 = Methodref          #53.#155      // com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatOpenEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;)V
+   #57 = Class              #157          // com/lunarclient/apollo/event/packetenrichment/melee/ApolloPlayerAttackEvent
+   #58 = Methodref          #10.#129      // com/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage.getPacketInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+   #59 = Methodref          #10.#158      // com/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage.getTargetInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+   #60 = Methodref          #10.#159      // com/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage.getAttackerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+   #61 = Methodref          #10.#160      // com/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage.getDistance:()D
+   #62 = Methodref          #57.#161      // com/lunarclient/apollo/event/packetenrichment/melee/ApolloPlayerAttackEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;D)V
+   #63 = Class              #162          // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl
+   #64 = Class              #163          // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule
+   #65 = Utf8               <init>
+   #66 = Utf8               ()V
+   #67 = Utf8               Code
+   #68 = Utf8               onReceivePacket
+   #69 = Utf8               (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)V
+   #70 = Utf8               StackMapTable
+   #71 = Class              #164          // com/lunarclient/apollo/option/Options
+   #72 = Utf8               lambda$onReceivePacket$4
+   #73 = Utf8               (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage;)V
+   #74 = Class              #127          // com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemBucketEvent
+   #75 = Class              #167          // com/lunarclient/apollo/event/EventBus$EventResult
+   #76 = Class              #168          // java/util/Iterator
+   #77 = Utf8               lambda$onReceivePacket$3
+   #78 = Utf8               (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage;)V
+   #79 = Class              #151          // com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemEvent
+   #80 = Utf8               lambda$onReceivePacket$2
+   #81 = Utf8               (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage;)V
+   #82 = Class              #154          // com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatCloseEvent
+   #83 = Utf8               lambda$onReceivePacket$1
+   #84 = Utf8               (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage;)V
+   #85 = Class              #156          // com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatOpenEvent
+   #86 = Utf8               lambda$onReceivePacket$0
+   #87 = Utf8               (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage;)V
+   #88 = Class              #157          // com/lunarclient/apollo/event/packetenrichment/melee/ApolloPlayerAttackEvent
+   #89 = NameAndType        #65:#66       // "<init>":()V
+   #90 = Utf8               com/lunarclient/apollo/event/ApolloReceivePacketEvent
+   #91 = Utf8               BootstrapMethods
+   #92 = MethodHandle       #6:#169       // invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #93 = MethodType         #170          //  (Ljava/lang/Object;)V
+   #94 = MethodHandle       #7:#171       // invokespecial com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.onReceivePacket:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)V
+   #95 = MethodType         #69           //  (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)V
+   #96 = NameAndType        #172:#173     // accept:(Lcom/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl;)Ljava/util/function/Consumer;
+   #97 = NameAndType        #174:#175     // handle:(Ljava/lang/Class;Ljava/util/function/Consumer;)V
+   #98 = NameAndType        #176:#177     // getOptions:()Lcom/lunarclient/apollo/option/Options;
+   #99 = NameAndType        #178:#179     // PLAYER_ATTACK_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+  #100 = Class              #164          // com/lunarclient/apollo/option/Options
+  #101 = NameAndType        #180:#181     // get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+  #102 = Utf8               java/lang/Boolean
+  #103 = NameAndType        #182:#183     // booleanValue:()Z
+  #104 = Utf8               com/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage
+  #105 = NameAndType        #184:#185     // unpack:(Ljava/lang/Class;)Ljava/util/Optional;
+  #106 = MethodHandle       #6:#186       // invokestatic com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$0:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage;)V
+  #107 = MethodType         #187          //  (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage;)V
+  #108 = NameAndType        #172:#188     // accept:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+  #109 = Class              #189          // java/util/Optional
+  #110 = NameAndType        #190:#191     // ifPresent:(Ljava/util/function/Consumer;)V
+  #111 = NameAndType        #192:#179     // PLAYER_CHAT_OPEN_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+  #112 = Utf8               com/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage
+  #113 = MethodHandle       #6:#193       // invokestatic com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$1:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage;)V
+  #114 = MethodType         #194          //  (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage;)V
+  #115 = NameAndType        #195:#179     // PLAYER_CHAT_CLOSE_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+  #116 = Utf8               com/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage
+  #117 = MethodHandle       #6:#196       // invokestatic com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$2:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage;)V
+  #118 = MethodType         #197          //  (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage;)V
+  #119 = NameAndType        #198:#179     // PLAYER_USE_ITEM_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+  #120 = Utf8               com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage
+  #121 = MethodHandle       #6:#199       // invokestatic com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$3:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage;)V
+  #122 = MethodType         #200          //  (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage;)V
+  #123 = NameAndType        #201:#179     // PLAYER_USE_ITEM_BUCKET_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+  #124 = Utf8               com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage
+  #125 = MethodHandle       #6:#202       // invokestatic com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$4:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage;)V
+  #126 = MethodType         #203          //  (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage;)V
+  #127 = Utf8               com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemBucketEvent
+  #128 = NameAndType        #204:#205     // getPlayer:()Lcom/lunarclient/apollo/player/ApolloPlayer;
+  #129 = NameAndType        #206:#207     // getPacketInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+  #130 = Class              #208          // com/lunarclient/apollo/packetenrichment/v1/PacketInfo
+  #131 = NameAndType        #209:#210     // getInstantiationTime:()Lcom/google/protobuf/Timestamp;
+  #132 = Class              #211          // com/lunarclient/apollo/network/NetworkTypes
+  #133 = NameAndType        #212:#213     // fromProtobuf:(Lcom/google/protobuf/Timestamp;)J
+  #134 = NameAndType        #214:#215     // getPlayerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+  #135 = NameAndType        #212:#216     // fromProtobuf:(Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;)Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;
+  #136 = NameAndType        #217:#218     // getRayTraceResult:()Lcom/lunarclient/apollo/packetenrichment/v1/RayTraceResult;
+  #137 = NameAndType        #212:#219     // fromProtobuf:(Lcom/lunarclient/apollo/packetenrichment/v1/RayTraceResult;)Lcom/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult;
+  #138 = NameAndType        #65:#220      // "<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Lcom/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult;)V
+  #139 = Class              #221          // com/lunarclient/apollo/event/EventBus
+  #140 = NameAndType        #222:#223     // getBus:()Lcom/lunarclient/apollo/event/EventBus;
+  #141 = NameAndType        #224:#225     // post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+  #142 = Class              #167          // com/lunarclient/apollo/event/EventBus$EventResult
+  #143 = NameAndType        #226:#227     // getThrowing:()Ljava/util/List;
+  #144 = Class              #228          // java/util/List
+  #145 = NameAndType        #229:#230     // iterator:()Ljava/util/Iterator;
+  #146 = Class              #168          // java/util/Iterator
+  #147 = NameAndType        #231:#183     // hasNext:()Z
+  #148 = NameAndType        #232:#233     // next:()Ljava/lang/Object;
+  #149 = Utf8               java/lang/Throwable
+  #150 = NameAndType        #234:#66      // printStackTrace:()V
+  #151 = Utf8               com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemEvent
+  #152 = NameAndType        #235:#183     // getMainHand:()Z
+  #153 = NameAndType        #65:#236      // "<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Z)V
+  #154 = Utf8               com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatCloseEvent
+  #155 = NameAndType        #65:#237      // "<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;)V
+  #156 = Utf8               com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatOpenEvent
+  #157 = Utf8               com/lunarclient/apollo/event/packetenrichment/melee/ApolloPlayerAttackEvent
+  #158 = NameAndType        #238:#215     // getTargetInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+  #159 = NameAndType        #239:#215     // getAttackerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+  #160 = NameAndType        #240:#241     // getDistance:()D
+  #161 = NameAndType        #65:#242      // "<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;D)V
+  #162 = Utf8               com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl
+  #163 = Utf8               com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule
+  #164 = Utf8               com/lunarclient/apollo/option/Options
+  #165 = Utf8               EventResult
+  #166 = Utf8               InnerClasses
+  #167 = Utf8               com/lunarclient/apollo/event/EventBus$EventResult
+  #168 = Utf8               java/util/Iterator
+  #169 = Methodref          #243.#244     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #170 = Utf8               (Ljava/lang/Object;)V
+  #171 = Methodref          #63.#245      // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.onReceivePacket:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)V
+  #172 = Utf8               accept
+  #173 = Utf8               (Lcom/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl;)Ljava/util/function/Consumer;
+  #174 = Utf8               handle
+  #175 = Utf8               (Ljava/lang/Class;Ljava/util/function/Consumer;)V
+  #176 = Utf8               getOptions
+  #177 = Utf8               ()Lcom/lunarclient/apollo/option/Options;
+  #178 = Utf8               PLAYER_ATTACK_EVENT
+  #179 = Utf8               Lcom/lunarclient/apollo/option/SimpleOption;
+  #180 = Utf8               get
+  #181 = Utf8               (Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+  #182 = Utf8               booleanValue
+  #183 = Utf8               ()Z
+  #184 = Utf8               unpack
+  #185 = Utf8               (Ljava/lang/Class;)Ljava/util/Optional;
+  #186 = Methodref          #63.#246      // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$0:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage;)V
+  #187 = Utf8               (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage;)V
+  #188 = Utf8               (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+  #189 = Utf8               java/util/Optional
+  #190 = Utf8               ifPresent
+  #191 = Utf8               (Ljava/util/function/Consumer;)V
+  #192 = Utf8               PLAYER_CHAT_OPEN_EVENT
+  #193 = Methodref          #63.#247      // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$1:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage;)V
+  #194 = Utf8               (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage;)V
+  #195 = Utf8               PLAYER_CHAT_CLOSE_EVENT
+  #196 = Methodref          #63.#248      // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$2:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage;)V
+  #197 = Utf8               (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage;)V
+  #198 = Utf8               PLAYER_USE_ITEM_EVENT
+  #199 = Methodref          #63.#249      // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$3:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage;)V
+  #200 = Utf8               (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage;)V
+  #201 = Utf8               PLAYER_USE_ITEM_BUCKET_EVENT
+  #202 = Methodref          #63.#250      // com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$4:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage;)V
+  #203 = Utf8               (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage;)V
+  #204 = Utf8               getPlayer
+  #205 = Utf8               ()Lcom/lunarclient/apollo/player/ApolloPlayer;
+  #206 = Utf8               getPacketInfo
+  #207 = Utf8               ()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+  #208 = Utf8               com/lunarclient/apollo/packetenrichment/v1/PacketInfo
+  #209 = Utf8               getInstantiationTime
+  #210 = Utf8               ()Lcom/google/protobuf/Timestamp;
+  #211 = Utf8               com/lunarclient/apollo/network/NetworkTypes
+  #212 = Utf8               fromProtobuf
+  #213 = Utf8               (Lcom/google/protobuf/Timestamp;)J
+  #214 = Utf8               getPlayerInfo
+  #215 = Utf8               ()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+  #216 = Utf8               (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;)Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;
+  #217 = Utf8               getRayTraceResult
+  #218 = Utf8               ()Lcom/lunarclient/apollo/packetenrichment/v1/RayTraceResult;
+  #219 = Utf8               (Lcom/lunarclient/apollo/packetenrichment/v1/RayTraceResult;)Lcom/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult;
+  #220 = Utf8               (Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Lcom/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult;)V
+  #221 = Utf8               com/lunarclient/apollo/event/EventBus
+  #222 = Utf8               getBus
+  #223 = Utf8               ()Lcom/lunarclient/apollo/event/EventBus;
+  #224 = Utf8               post
+  #225 = Utf8               (Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+  #226 = Utf8               getThrowing
+  #227 = Utf8               ()Ljava/util/List;
+  #228 = Utf8               java/util/List
+  #229 = Utf8               iterator
+  #230 = Utf8               ()Ljava/util/Iterator;
+  #231 = Utf8               hasNext
+  #232 = Utf8               next
+  #233 = Utf8               ()Ljava/lang/Object;
+  #234 = Utf8               printStackTrace
+  #235 = Utf8               getMainHand
+  #236 = Utf8               (Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Z)V
+  #237 = Utf8               (Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;)V
+  #238 = Utf8               getTargetInfo
+  #239 = Utf8               getAttackerInfo
+  #240 = Utf8               getDistance
+  #241 = Utf8               ()D
+  #242 = Utf8               (Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;D)V
+  #243 = Class              #251          // java/lang/invoke/LambdaMetafactory
+  #244 = NameAndType        #252:#255     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #245 = NameAndType        #68:#69       // onReceivePacket:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)V
+  #246 = NameAndType        #86:#87       // lambda$onReceivePacket$0:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage;)V
+  #247 = NameAndType        #83:#84       // lambda$onReceivePacket$1:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage;)V
+  #248 = NameAndType        #80:#81       // lambda$onReceivePacket$2:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage;)V
+  #249 = NameAndType        #77:#78       // lambda$onReceivePacket$3:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage;)V
+  #250 = NameAndType        #72:#73       // lambda$onReceivePacket$4:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage;)V
+  #251 = Utf8               java/lang/invoke/LambdaMetafactory
+  #252 = Utf8               metafactory
+  #253 = Class              #257          // java/lang/invoke/MethodHandles$Lookup
+  #254 = Utf8               Lookup
+  #255 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #256 = Class              #258          // java/lang/invoke/MethodHandles
+  #257 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #258 = Utf8               java/lang/invoke/MethodHandles
+{
+  public com.lunarclient.apollo.module.packetenrichment.PacketEnrichmentImpl();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule."<init>":()V
+         4: aload_0
+         5: ldc           #2                  // class com/lunarclient/apollo/event/ApolloReceivePacketEvent
+         7: aload_0
+         8: invokedynamic #3,  0              // InvokeDynamic #0:accept:(Lcom/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl;)Ljava/util/function/Consumer;
+        13: invokevirtual #4                  // Method handle:(Ljava/lang/Class;Ljava/util/function/Consumer;)V
+        16: return
+
+  private void onReceivePacket(com.lunarclient.apollo.event.ApolloReceivePacketEvent);
+    descriptor: (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)V
+    flags: ACC_PRIVATE
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: invokevirtual #5                  // Method getOptions:()Lcom/lunarclient/apollo/option/Options;
+         4: astore_2
+         5: aload_2
+         6: getstatic     #6                  // Field com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule.PLAYER_ATTACK_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+         9: invokeinterface #7,  2            // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        14: checkcast     #8                  // class java/lang/Boolean
+        17: invokevirtual #9                  // Method java/lang/Boolean.booleanValue:()Z
+        20: ifeq          38
+        23: aload_1
+        24: ldc           #10                 // class com/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage
+        26: invokevirtual #11                 // Method com/lunarclient/apollo/event/ApolloReceivePacketEvent.unpack:(Ljava/lang/Class;)Ljava/util/Optional;
+        29: aload_1
+        30: invokedynamic #12,  0             // InvokeDynamic #1:accept:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+        35: invokevirtual #13                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        38: aload_2
+        39: getstatic     #14                 // Field com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule.PLAYER_CHAT_OPEN_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+        42: invokeinterface #7,  2            // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        47: checkcast     #8                  // class java/lang/Boolean
+        50: invokevirtual #9                  // Method java/lang/Boolean.booleanValue:()Z
+        53: ifeq          71
+        56: aload_1
+        57: ldc           #15                 // class com/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage
+        59: invokevirtual #11                 // Method com/lunarclient/apollo/event/ApolloReceivePacketEvent.unpack:(Ljava/lang/Class;)Ljava/util/Optional;
+        62: aload_1
+        63: invokedynamic #16,  0             // InvokeDynamic #2:accept:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+        68: invokevirtual #13                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        71: aload_2
+        72: getstatic     #17                 // Field com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule.PLAYER_CHAT_CLOSE_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+        75: invokeinterface #7,  2            // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        80: checkcast     #8                  // class java/lang/Boolean
+        83: invokevirtual #9                  // Method java/lang/Boolean.booleanValue:()Z
+        86: ifeq          104
+        89: aload_1
+        90: ldc           #18                 // class com/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage
+        92: invokevirtual #11                 // Method com/lunarclient/apollo/event/ApolloReceivePacketEvent.unpack:(Ljava/lang/Class;)Ljava/util/Optional;
+        95: aload_1
+        96: invokedynamic #19,  0             // InvokeDynamic #3:accept:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+       101: invokevirtual #13                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+       104: aload_2
+       105: getstatic     #20                 // Field com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule.PLAYER_USE_ITEM_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+       108: invokeinterface #7,  2            // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+       113: checkcast     #8                  // class java/lang/Boolean
+       116: invokevirtual #9                  // Method java/lang/Boolean.booleanValue:()Z
+       119: ifeq          137
+       122: aload_1
+       123: ldc           #21                 // class com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage
+       125: invokevirtual #11                 // Method com/lunarclient/apollo/event/ApolloReceivePacketEvent.unpack:(Ljava/lang/Class;)Ljava/util/Optional;
+       128: aload_1
+       129: invokedynamic #22,  0             // InvokeDynamic #4:accept:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+       134: invokevirtual #13                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+       137: aload_2
+       138: getstatic     #23                 // Field com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentModule.PLAYER_USE_ITEM_BUCKET_EVENT:Lcom/lunarclient/apollo/option/SimpleOption;
+       141: invokeinterface #7,  2            // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+       146: checkcast     #8                  // class java/lang/Boolean
+       149: invokevirtual #9                  // Method java/lang/Boolean.booleanValue:()Z
+       152: ifeq          170
+       155: aload_1
+       156: ldc           #24                 // class com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage
+       158: invokevirtual #11                 // Method com/lunarclient/apollo/event/ApolloReceivePacketEvent.unpack:(Ljava/lang/Class;)Ljava/util/Optional;
+       161: aload_1
+       162: invokedynamic #25,  0             // InvokeDynamic #5:accept:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)Ljava/util/function/Consumer;
+       167: invokevirtual #13                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+       170: return
+      StackMapTable: number_of_entries = 5
+        frame_type = 252 /* append */
+          offset_delta = 38
+          locals = [ class com/lunarclient/apollo/option/Options ]
+        frame_type = 32 /* same */
+        frame_type = 32 /* same */
+        frame_type = 32 /* same */
+        frame_type = 32 /* same */
+
+  private static void lambda$onReceivePacket$4(com.lunarclient.apollo.event.ApolloReceivePacketEvent, com.lunarclient.apollo.packetenrichment.v1.PlayerUseItemBucketMessage);
+    descriptor: (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage;)V
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=7, locals=6, args_size=2
+         0: new           #26                 // class com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemBucketEvent
+         3: dup
+         4: aload_0
+         5: invokevirtual #27                 // Method com/lunarclient/apollo/event/ApolloReceivePacketEvent.getPlayer:()Lcom/lunarclient/apollo/player/ApolloPlayer;
+         8: aload_1
+         9: invokevirtual #28                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage.getPacketInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+        12: invokevirtual #29                 // Method com/lunarclient/apollo/packetenrichment/v1/PacketInfo.getInstantiationTime:()Lcom/google/protobuf/Timestamp;
+        15: invokestatic  #30                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/google/protobuf/Timestamp;)J
+        18: aload_1
+        19: invokevirtual #31                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage.getPlayerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+        22: invokestatic  #32                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;)Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;
+        25: aload_1
+        26: invokevirtual #33                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage.getRayTraceResult:()Lcom/lunarclient/apollo/packetenrichment/v1/RayTraceResult;
+        29: invokestatic  #34                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/lunarclient/apollo/packetenrichment/v1/RayTraceResult;)Lcom/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult;
+        32: invokespecial #35                 // Method com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemBucketEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Lcom/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult;)V
+        35: astore_2
+        36: invokestatic  #36                 // Method com/lunarclient/apollo/event/EventBus.getBus:()Lcom/lunarclient/apollo/event/EventBus;
+        39: aload_2
+        40: invokevirtual #37                 // Method com/lunarclient/apollo/event/EventBus.post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+        43: astore_3
+        44: aload_3
+        45: invokevirtual #38                 // Method com/lunarclient/apollo/event/EventBus$EventResult.getThrowing:()Ljava/util/List;
+        48: invokeinterface #39,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        53: astore        4
+        55: aload         4
+        57: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        62: ifeq          85
+        65: aload         4
+        67: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        72: checkcast     #42                 // class java/lang/Throwable
+        75: astore        5
+        77: aload         5
+        79: invokevirtual #43                 // Method java/lang/Throwable.printStackTrace:()V
+        82: goto          55
+        85: return
+      StackMapTable: number_of_entries = 2
+        frame_type = 254 /* append */
+          offset_delta = 55
+          locals = [ class com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemBucketEvent, class com/lunarclient/apollo/event/EventBus$EventResult, class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 29
+
+  private static void lambda$onReceivePacket$3(com.lunarclient.apollo.event.ApolloReceivePacketEvent, com.lunarclient.apollo.packetenrichment.v1.PlayerUseItemMessage);
+    descriptor: (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage;)V
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=7, locals=6, args_size=2
+         0: new           #44                 // class com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemEvent
+         3: dup
+         4: aload_0
+         5: invokevirtual #27                 // Method com/lunarclient/apollo/event/ApolloReceivePacketEvent.getPlayer:()Lcom/lunarclient/apollo/player/ApolloPlayer;
+         8: aload_1
+         9: invokevirtual #45                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage.getPacketInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+        12: invokevirtual #29                 // Method com/lunarclient/apollo/packetenrichment/v1/PacketInfo.getInstantiationTime:()Lcom/google/protobuf/Timestamp;
+        15: invokestatic  #30                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/google/protobuf/Timestamp;)J
+        18: aload_1
+        19: invokevirtual #46                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage.getPlayerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+        22: invokestatic  #32                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;)Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;
+        25: aload_1
+        26: invokevirtual #47                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage.getMainHand:()Z
+        29: invokespecial #48                 // Method com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Z)V
+        32: astore_2
+        33: invokestatic  #36                 // Method com/lunarclient/apollo/event/EventBus.getBus:()Lcom/lunarclient/apollo/event/EventBus;
+        36: aload_2
+        37: invokevirtual #37                 // Method com/lunarclient/apollo/event/EventBus.post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+        40: astore_3
+        41: aload_3
+        42: invokevirtual #38                 // Method com/lunarclient/apollo/event/EventBus$EventResult.getThrowing:()Ljava/util/List;
+        45: invokeinterface #39,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        50: astore        4
+        52: aload         4
+        54: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        59: ifeq          82
+        62: aload         4
+        64: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        69: checkcast     #42                 // class java/lang/Throwable
+        72: astore        5
+        74: aload         5
+        76: invokevirtual #43                 // Method java/lang/Throwable.printStackTrace:()V
+        79: goto          52
+        82: return
+      StackMapTable: number_of_entries = 2
+        frame_type = 254 /* append */
+          offset_delta = 52
+          locals = [ class com/lunarclient/apollo/event/packetenrichment/world/ApolloPlayerUseItemEvent, class com/lunarclient/apollo/event/EventBus$EventResult, class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 29
+
+  private static void lambda$onReceivePacket$2(com.lunarclient.apollo.event.ApolloReceivePacketEvent, com.lunarclient.apollo.packetenrichment.v1.PlayerChatCloseMessage);
+    descriptor: (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage;)V
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=6, locals=6, args_size=2
+         0: new           #49                 // class com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatCloseEvent
+         3: dup
+         4: aload_0
+         5: invokevirtual #27                 // Method com/lunarclient/apollo/event/ApolloReceivePacketEvent.getPlayer:()Lcom/lunarclient/apollo/player/ApolloPlayer;
+         8: aload_1
+         9: invokevirtual #50                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage.getPacketInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+        12: invokevirtual #29                 // Method com/lunarclient/apollo/packetenrichment/v1/PacketInfo.getInstantiationTime:()Lcom/google/protobuf/Timestamp;
+        15: invokestatic  #30                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/google/protobuf/Timestamp;)J
+        18: aload_1
+        19: invokevirtual #51                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage.getPlayerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+        22: invokestatic  #32                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;)Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;
+        25: invokespecial #52                 // Method com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatCloseEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;)V
+        28: astore_2
+        29: invokestatic  #36                 // Method com/lunarclient/apollo/event/EventBus.getBus:()Lcom/lunarclient/apollo/event/EventBus;
+        32: aload_2
+        33: invokevirtual #37                 // Method com/lunarclient/apollo/event/EventBus.post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+        36: astore_3
+        37: aload_3
+        38: invokevirtual #38                 // Method com/lunarclient/apollo/event/EventBus$EventResult.getThrowing:()Ljava/util/List;
+        41: invokeinterface #39,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        46: astore        4
+        48: aload         4
+        50: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        55: ifeq          78
+        58: aload         4
+        60: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        65: checkcast     #42                 // class java/lang/Throwable
+        68: astore        5
+        70: aload         5
+        72: invokevirtual #43                 // Method java/lang/Throwable.printStackTrace:()V
+        75: goto          48
+        78: return
+      StackMapTable: number_of_entries = 2
+        frame_type = 254 /* append */
+          offset_delta = 48
+          locals = [ class com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatCloseEvent, class com/lunarclient/apollo/event/EventBus$EventResult, class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 29
+
+  private static void lambda$onReceivePacket$1(com.lunarclient.apollo.event.ApolloReceivePacketEvent, com.lunarclient.apollo.packetenrichment.v1.PlayerChatOpenMessage);
+    descriptor: (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage;)V
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=6, locals=6, args_size=2
+         0: new           #53                 // class com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatOpenEvent
+         3: dup
+         4: aload_0
+         5: invokevirtual #27                 // Method com/lunarclient/apollo/event/ApolloReceivePacketEvent.getPlayer:()Lcom/lunarclient/apollo/player/ApolloPlayer;
+         8: aload_1
+         9: invokevirtual #54                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage.getPacketInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+        12: invokevirtual #29                 // Method com/lunarclient/apollo/packetenrichment/v1/PacketInfo.getInstantiationTime:()Lcom/google/protobuf/Timestamp;
+        15: invokestatic  #30                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/google/protobuf/Timestamp;)J
+        18: aload_1
+        19: invokevirtual #55                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage.getPlayerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+        22: invokestatic  #32                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;)Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;
+        25: invokespecial #56                 // Method com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatOpenEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;)V
+        28: astore_2
+        29: invokestatic  #36                 // Method com/lunarclient/apollo/event/EventBus.getBus:()Lcom/lunarclient/apollo/event/EventBus;
+        32: aload_2
+        33: invokevirtual #37                 // Method com/lunarclient/apollo/event/EventBus.post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+        36: astore_3
+        37: aload_3
+        38: invokevirtual #38                 // Method com/lunarclient/apollo/event/EventBus$EventResult.getThrowing:()Ljava/util/List;
+        41: invokeinterface #39,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        46: astore        4
+        48: aload         4
+        50: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        55: ifeq          78
+        58: aload         4
+        60: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        65: checkcast     #42                 // class java/lang/Throwable
+        68: astore        5
+        70: aload         5
+        72: invokevirtual #43                 // Method java/lang/Throwable.printStackTrace:()V
+        75: goto          48
+        78: return
+      StackMapTable: number_of_entries = 2
+        frame_type = 254 /* append */
+          offset_delta = 48
+          locals = [ class com/lunarclient/apollo/event/packetenrichment/chat/ApolloPlayerChatOpenEvent, class com/lunarclient/apollo/event/EventBus$EventResult, class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 29
+
+  private static void lambda$onReceivePacket$0(com.lunarclient.apollo.event.ApolloReceivePacketEvent, com.lunarclient.apollo.packetenrichment.v1.PlayerAttackMessage);
+    descriptor: (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage;)V
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=9, locals=6, args_size=2
+         0: new           #57                 // class com/lunarclient/apollo/event/packetenrichment/melee/ApolloPlayerAttackEvent
+         3: dup
+         4: aload_0
+         5: invokevirtual #27                 // Method com/lunarclient/apollo/event/ApolloReceivePacketEvent.getPlayer:()Lcom/lunarclient/apollo/player/ApolloPlayer;
+         8: aload_1
+         9: invokevirtual #58                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage.getPacketInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PacketInfo;
+        12: invokevirtual #29                 // Method com/lunarclient/apollo/packetenrichment/v1/PacketInfo.getInstantiationTime:()Lcom/google/protobuf/Timestamp;
+        15: invokestatic  #30                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/google/protobuf/Timestamp;)J
+        18: aload_1
+        19: invokevirtual #59                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage.getTargetInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+        22: invokestatic  #32                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;)Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;
+        25: aload_1
+        26: invokevirtual #60                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage.getAttackerInfo:()Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;
+        29: invokestatic  #32                 // Method com/lunarclient/apollo/network/NetworkTypes.fromProtobuf:(Lcom/lunarclient/apollo/packetenrichment/v1/PlayerInfo;)Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;
+        32: aload_1
+        33: invokevirtual #61                 // Method com/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage.getDistance:()D
+        36: invokespecial #62                 // Method com/lunarclient/apollo/event/packetenrichment/melee/ApolloPlayerAttackEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;JLcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;Lcom/lunarclient/apollo/module/packetenrichment/PlayerInfo;D)V
+        39: astore_2
+        40: invokestatic  #36                 // Method com/lunarclient/apollo/event/EventBus.getBus:()Lcom/lunarclient/apollo/event/EventBus;
+        43: aload_2
+        44: invokevirtual #37                 // Method com/lunarclient/apollo/event/EventBus.post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+        47: astore_3
+        48: aload_3
+        49: invokevirtual #38                 // Method com/lunarclient/apollo/event/EventBus$EventResult.getThrowing:()Ljava/util/List;
+        52: invokeinterface #39,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        57: astore        4
+        59: aload         4
+        61: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        66: ifeq          89
+        69: aload         4
+        71: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        76: checkcast     #42                 // class java/lang/Throwable
+        79: astore        5
+        81: aload         5
+        83: invokevirtual #43                 // Method java/lang/Throwable.printStackTrace:()V
+        86: goto          59
+        89: return
+      StackMapTable: number_of_entries = 2
+        frame_type = 254 /* append */
+          offset_delta = 59
+          locals = [ class com/lunarclient/apollo/event/packetenrichment/melee/ApolloPlayerAttackEvent, class com/lunarclient/apollo/event/EventBus$EventResult, class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 29
+}
+InnerClasses:
+     public static final #165= #142 of #139; //EventResult=class com/lunarclient/apollo/event/EventBus$EventResult of class com/lunarclient/apollo/event/EventBus
+     public static final #254= #253 of #256; //Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+BootstrapMethods:
+  0: #92 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #93 (Ljava/lang/Object;)V
+      #94 invokespecial com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.onReceivePacket:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)V
+      #95 (Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;)V
+  1: #92 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #93 (Ljava/lang/Object;)V
+      #106 invokestatic com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$0:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage;)V
+      #107 (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerAttackMessage;)V
+  2: #92 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #93 (Ljava/lang/Object;)V
+      #113 invokestatic com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$1:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage;)V
+      #114 (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatOpenMessage;)V
+  3: #92 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #93 (Ljava/lang/Object;)V
+      #117 invokestatic com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$2:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage;)V
+      #118 (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerChatCloseMessage;)V
+  4: #92 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #93 (Ljava/lang/Object;)V
+      #121 invokestatic com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$3:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage;)V
+      #122 (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemMessage;)V
+  5: #92 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #93 (Ljava/lang/Object;)V
+      #125 invokestatic com/lunarclient/apollo/module/packetenrichment/PacketEnrichmentImpl.lambda$onReceivePacket$4:(Lcom/lunarclient/apollo/event/ApolloReceivePacketEvent;Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage;)V
+      #126 (Lcom/lunarclient/apollo/packetenrichment/v1/PlayerUseItemBucketMessage;)V
+Classfile /D:/projects/Lunar-client-crack/fabric-mod/build/apollo-api-v5-measurements/raw-supported/classes/com/lunarclient/apollo/module/packetenrichment/raytrace/MissResult.class
+  Last modified 29.11.2026; size 235 bytes
+  MD5 checksum 8cebef91ada8f7009471bc87890be290
+public class com.lunarclient.apollo.module.packetenrichment.raytrace.MissResult extends com.lunarclient.apollo.module.packetenrichment.raytrace.RayTraceResult
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+   #1 = Methodref          #3.#7          // com/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult."<init>":()V
+   #2 = Class              #8             // com/lunarclient/apollo/module/packetenrichment/raytrace/MissResult
+   #3 = Class              #9             // com/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult
+   #4 = Utf8               <init>
+   #5 = Utf8               ()V
+   #6 = Utf8               Code
+   #7 = NameAndType        #4:#5          // "<init>":()V
+   #8 = Utf8               com/lunarclient/apollo/module/packetenrichment/raytrace/MissResult
+   #9 = Utf8               com/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult
+{
+  public com.lunarclient.apollo.module.packetenrichment.raytrace.MissResult();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method com/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult."<init>":()V
+         4: return
+}
+Classfile /D:/projects/Lunar-client-crack/fabric-mod/build/apollo-api-v5-measurements/raw-supported/classes/com/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult.class
+  Last modified 29.11.2026; size 185 bytes
+  MD5 checksum 3be91c8c95d00515ff12ba1edc4e4a4b
+public abstract class com.lunarclient.apollo.module.packetenrichment.raytrace.RayTraceResult
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+Constant pool:
+   #1 = Methodref          #3.#7          // java/lang/Object."<init>":()V
+   #2 = Class              #8             // com/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult
+   #3 = Class              #9             // java/lang/Object
+   #4 = Utf8               <init>
+   #5 = Utf8               ()V
+   #6 = Utf8               Code
+   #7 = NameAndType        #4:#5          // "<init>":()V
+   #8 = Utf8               com/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult
+   #9 = Utf8               java/lang/Object
+{
+  public com.lunarclient.apollo.module.packetenrichment.raytrace.RayTraceResult();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+}
+Classfile /D:/projects/Lunar-client-crack/fabric-mod/build/apollo-api-v5-measurements/raw-supported/classes/com/lunarclient/apollo/network/ApolloNetworkManager.class
+  Last modified 29.11.2026; size 2869 bytes
+  MD5 checksum d0198ee516d4a159db2d24d0c776c8ec
+public final class com.lunarclient.apollo.network.ApolloNetworkManager
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+    #1 = Methodref          #45.#46       // com/lunarclient/apollo/event/EventBus.getBus:()Lcom/lunarclient/apollo/event/EventBus;
+    #2 = Class              #47           // com/lunarclient/apollo/event/ApolloSendPacketEvent
+    #3 = Methodref          #2.#48        // com/lunarclient/apollo/event/ApolloSendPacketEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+    #4 = Methodref          #45.#49       // com/lunarclient/apollo/event/EventBus.post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+    #5 = Methodref          #50.#51       // com/lunarclient/apollo/event/EventBus$EventResult.getEvent:()Lcom/lunarclient/apollo/event/Event;
+    #6 = Methodref          #2.#52        // com/lunarclient/apollo/event/ApolloSendPacketEvent.isCancelled:()Z
+    #7 = Class              #53           // com/lunarclient/apollo/player/AbstractApolloPlayer
+    #8 = Methodref          #54.#55       // com/google/protobuf/Any.toByteArray:()[B
+    #9 = Methodref          #7.#56        // com/lunarclient/apollo/player/AbstractApolloPlayer.sendPacket:([B)V
+   #10 = Methodref          #50.#57       // com/lunarclient/apollo/event/EventBus$EventResult.getThrowing:()Ljava/util/List;
+   #11 = InterfaceMethodref #58.#59       // java/util/List.iterator:()Ljava/util/Iterator;
+   #12 = InterfaceMethodref #60.#61       // java/util/Iterator.hasNext:()Z
+   #13 = InterfaceMethodref #60.#62       // java/util/Iterator.next:()Ljava/lang/Object;
+   #14 = Class              #63           // java/lang/Throwable
+   #15 = Methodref          #14.#64       // java/lang/Throwable.printStackTrace:()V
+   #16 = Class              #65           // com/lunarclient/apollo/event/ApolloReceivePacketEvent
+   #17 = Methodref          #16.#48       // com/lunarclient/apollo/event/ApolloReceivePacketEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+   #18 = Methodref          #66.#67       // com/lunarclient/apollo/Apollo.getPlayerManager:()Lcom/lunarclient/apollo/player/ApolloPlayerManager;
+   #19 = InterfaceMethodref #68.#69       // com/lunarclient/apollo/player/ApolloPlayerManager.getPlayer:(Ljava/util/UUID;)Ljava/util/Optional;
+   #20 = InvokeDynamic      #0:#75        // #0:accept:([B)Ljava/util/function/Consumer;
+   #21 = Methodref          #76.#77       // java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+   #22 = Methodref          #29.#78       // java/lang/Object."<init>":()V
+   #23 = Methodref          #79.#80       // com/lunarclient/apollo/ApolloManager.getNetworkManager:()Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+   #24 = Methodref          #54.#81       // com/google/protobuf/Any.parseFrom:([B)Lcom/google/protobuf/Any;
+   #25 = Methodref          #28.#82       // com/lunarclient/apollo/network/ApolloNetworkManager.receivePacket:(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+   #26 = Class              #83           // java/lang/RuntimeException
+   #27 = Methodref          #26.#84       // java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+   #28 = Class              #85           // com/lunarclient/apollo/network/ApolloNetworkManager
+   #29 = Class              #86           // java/lang/Object
+   #30 = Utf8               sendPacket
+   #31 = Utf8               (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+   #32 = Utf8               Code
+   #33 = Utf8               StackMapTable
+   #34 = Class              #89           // com/lunarclient/apollo/event/EventBus$EventResult
+   #35 = Class              #90           // java/util/Iterator
+   #36 = Utf8               receivePacket
+   #37 = Utf8               (Ljava/util/UUID;[B)V
+   #38 = Utf8               <init>
+   #39 = Utf8               ()V
+   #40 = Utf8               RuntimeInvisibleAnnotations
+   #41 = Utf8               Llombok/Generated;
+   #42 = Utf8               lambda$receivePacket$0
+   #43 = Utf8               ([BLcom/lunarclient/apollo/player/ApolloPlayer;)V
+   #44 = Class              #63           // java/lang/Throwable
+   #45 = Class              #91           // com/lunarclient/apollo/event/EventBus
+   #46 = NameAndType        #92:#93       // getBus:()Lcom/lunarclient/apollo/event/EventBus;
+   #47 = Utf8               com/lunarclient/apollo/event/ApolloSendPacketEvent
+   #48 = NameAndType        #38:#31       // "<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+   #49 = NameAndType        #94:#95       // post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+   #50 = Class              #89           // com/lunarclient/apollo/event/EventBus$EventResult
+   #51 = NameAndType        #96:#97       // getEvent:()Lcom/lunarclient/apollo/event/Event;
+   #52 = NameAndType        #98:#99       // isCancelled:()Z
+   #53 = Utf8               com/lunarclient/apollo/player/AbstractApolloPlayer
+   #54 = Class              #100          // com/google/protobuf/Any
+   #55 = NameAndType        #101:#102     // toByteArray:()[B
+   #56 = NameAndType        #30:#103      // sendPacket:([B)V
+   #57 = NameAndType        #104:#105     // getThrowing:()Ljava/util/List;
+   #58 = Class              #106          // java/util/List
+   #59 = NameAndType        #107:#108     // iterator:()Ljava/util/Iterator;
+   #60 = Class              #90           // java/util/Iterator
+   #61 = NameAndType        #109:#99      // hasNext:()Z
+   #62 = NameAndType        #110:#111     // next:()Ljava/lang/Object;
+   #63 = Utf8               java/lang/Throwable
+   #64 = NameAndType        #112:#39      // printStackTrace:()V
+   #65 = Utf8               com/lunarclient/apollo/event/ApolloReceivePacketEvent
+   #66 = Class              #113          // com/lunarclient/apollo/Apollo
+   #67 = NameAndType        #114:#115     // getPlayerManager:()Lcom/lunarclient/apollo/player/ApolloPlayerManager;
+   #68 = Class              #116          // com/lunarclient/apollo/player/ApolloPlayerManager
+   #69 = NameAndType        #117:#118     // getPlayer:(Ljava/util/UUID;)Ljava/util/Optional;
+   #70 = Utf8               BootstrapMethods
+   #71 = MethodHandle       #6:#119       // invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #72 = MethodType         #120          //  (Ljava/lang/Object;)V
+   #73 = MethodHandle       #6:#121       // invokestatic com/lunarclient/apollo/network/ApolloNetworkManager.lambda$receivePacket$0:([BLcom/lunarclient/apollo/player/ApolloPlayer;)V
+   #74 = MethodType         #122          //  (Lcom/lunarclient/apollo/player/ApolloPlayer;)V
+   #75 = NameAndType        #123:#124     // accept:([B)Ljava/util/function/Consumer;
+   #76 = Class              #125          // java/util/Optional
+   #77 = NameAndType        #126:#127     // ifPresent:(Ljava/util/function/Consumer;)V
+   #78 = NameAndType        #38:#39       // "<init>":()V
+   #79 = Class              #128          // com/lunarclient/apollo/ApolloManager
+   #80 = NameAndType        #129:#130     // getNetworkManager:()Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+   #81 = NameAndType        #131:#132     // parseFrom:([B)Lcom/google/protobuf/Any;
+   #82 = NameAndType        #36:#31       // receivePacket:(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+   #83 = Utf8               java/lang/RuntimeException
+   #84 = NameAndType        #38:#133      // "<init>":(Ljava/lang/Throwable;)V
+   #85 = Utf8               com/lunarclient/apollo/network/ApolloNetworkManager
+   #86 = Utf8               java/lang/Object
+   #87 = Utf8               EventResult
+   #88 = Utf8               InnerClasses
+   #89 = Utf8               com/lunarclient/apollo/event/EventBus$EventResult
+   #90 = Utf8               java/util/Iterator
+   #91 = Utf8               com/lunarclient/apollo/event/EventBus
+   #92 = Utf8               getBus
+   #93 = Utf8               ()Lcom/lunarclient/apollo/event/EventBus;
+   #94 = Utf8               post
+   #95 = Utf8               (Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+   #96 = Utf8               getEvent
+   #97 = Utf8               ()Lcom/lunarclient/apollo/event/Event;
+   #98 = Utf8               isCancelled
+   #99 = Utf8               ()Z
+  #100 = Utf8               com/google/protobuf/Any
+  #101 = Utf8               toByteArray
+  #102 = Utf8               ()[B
+  #103 = Utf8               ([B)V
+  #104 = Utf8               getThrowing
+  #105 = Utf8               ()Ljava/util/List;
+  #106 = Utf8               java/util/List
+  #107 = Utf8               iterator
+  #108 = Utf8               ()Ljava/util/Iterator;
+  #109 = Utf8               hasNext
+  #110 = Utf8               next
+  #111 = Utf8               ()Ljava/lang/Object;
+  #112 = Utf8               printStackTrace
+  #113 = Utf8               com/lunarclient/apollo/Apollo
+  #114 = Utf8               getPlayerManager
+  #115 = Utf8               ()Lcom/lunarclient/apollo/player/ApolloPlayerManager;
+  #116 = Utf8               com/lunarclient/apollo/player/ApolloPlayerManager
+  #117 = Utf8               getPlayer
+  #118 = Utf8               (Ljava/util/UUID;)Ljava/util/Optional;
+  #119 = Methodref          #134.#135     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #120 = Utf8               (Ljava/lang/Object;)V
+  #121 = Methodref          #28.#136      // com/lunarclient/apollo/network/ApolloNetworkManager.lambda$receivePacket$0:([BLcom/lunarclient/apollo/player/ApolloPlayer;)V
+  #122 = Utf8               (Lcom/lunarclient/apollo/player/ApolloPlayer;)V
+  #123 = Utf8               accept
+  #124 = Utf8               ([B)Ljava/util/function/Consumer;
+  #125 = Utf8               java/util/Optional
+  #126 = Utf8               ifPresent
+  #127 = Utf8               (Ljava/util/function/Consumer;)V
+  #128 = Utf8               com/lunarclient/apollo/ApolloManager
+  #129 = Utf8               getNetworkManager
+  #130 = Utf8               ()Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+  #131 = Utf8               parseFrom
+  #132 = Utf8               ([B)Lcom/google/protobuf/Any;
+  #133 = Utf8               (Ljava/lang/Throwable;)V
+  #134 = Class              #137          // java/lang/invoke/LambdaMetafactory
+  #135 = NameAndType        #138:#141     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #136 = NameAndType        #42:#43       // lambda$receivePacket$0:([BLcom/lunarclient/apollo/player/ApolloPlayer;)V
+  #137 = Utf8               java/lang/invoke/LambdaMetafactory
+  #138 = Utf8               metafactory
+  #139 = Class              #143          // java/lang/invoke/MethodHandles$Lookup
+  #140 = Utf8               Lookup
+  #141 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #142 = Class              #144          // java/lang/invoke/MethodHandles
+  #143 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #144 = Utf8               java/lang/invoke/MethodHandles
+{
+  public void sendPacket(com.lunarclient.apollo.player.ApolloPlayer, com.google.protobuf.Any);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=5, locals=6, args_size=3
+         0: invokestatic  #1                  // Method com/lunarclient/apollo/event/EventBus.getBus:()Lcom/lunarclient/apollo/event/EventBus;
+         3: new           #2                  // class com/lunarclient/apollo/event/ApolloSendPacketEvent
+         6: dup
+         7: aload_1
+         8: aload_2
+         9: invokespecial #3                  // Method com/lunarclient/apollo/event/ApolloSendPacketEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+        12: invokevirtual #4                  // Method com/lunarclient/apollo/event/EventBus.post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+        15: astore_3
+        16: aload_3
+        17: invokevirtual #5                  // Method com/lunarclient/apollo/event/EventBus$EventResult.getEvent:()Lcom/lunarclient/apollo/event/Event;
+        20: checkcast     #2                  // class com/lunarclient/apollo/event/ApolloSendPacketEvent
+        23: invokevirtual #6                  // Method com/lunarclient/apollo/event/ApolloSendPacketEvent.isCancelled:()Z
+        26: ifne          40
+        29: aload_1
+        30: checkcast     #7                  // class com/lunarclient/apollo/player/AbstractApolloPlayer
+        33: aload_2
+        34: invokevirtual #8                  // Method com/google/protobuf/Any.toByteArray:()[B
+        37: invokevirtual #9                  // Method com/lunarclient/apollo/player/AbstractApolloPlayer.sendPacket:([B)V
+        40: aload_3
+        41: invokevirtual #10                 // Method com/lunarclient/apollo/event/EventBus$EventResult.getThrowing:()Ljava/util/List;
+        44: invokeinterface #11,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        49: astore        4
+        51: aload         4
+        53: invokeinterface #12,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        58: ifeq          81
+        61: aload         4
+        63: invokeinterface #13,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        68: checkcast     #14                 // class java/lang/Throwable
+        71: astore        5
+        73: aload         5
+        75: invokevirtual #15                 // Method java/lang/Throwable.printStackTrace:()V
+        78: goto          51
+        81: return
+      StackMapTable: number_of_entries = 3
+        frame_type = 252 /* append */
+          offset_delta = 40
+          locals = [ class com/lunarclient/apollo/event/EventBus$EventResult ]
+        frame_type = 252 /* append */
+          offset_delta = 10
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 29
+
+  public void receivePacket(com.lunarclient.apollo.player.ApolloPlayer, com.google.protobuf.Any);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=5, locals=6, args_size=3
+         0: invokestatic  #1                  // Method com/lunarclient/apollo/event/EventBus.getBus:()Lcom/lunarclient/apollo/event/EventBus;
+         3: new           #16                 // class com/lunarclient/apollo/event/ApolloReceivePacketEvent
+         6: dup
+         7: aload_1
+         8: aload_2
+         9: invokespecial #17                 // Method com/lunarclient/apollo/event/ApolloReceivePacketEvent."<init>":(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+        12: invokevirtual #4                  // Method com/lunarclient/apollo/event/EventBus.post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+        15: astore_3
+        16: aload_3
+        17: invokevirtual #10                 // Method com/lunarclient/apollo/event/EventBus$EventResult.getThrowing:()Ljava/util/List;
+        20: invokeinterface #11,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        25: astore        4
+        27: aload         4
+        29: invokeinterface #12,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        34: ifeq          57
+        37: aload         4
+        39: invokeinterface #13,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        44: checkcast     #14                 // class java/lang/Throwable
+        47: astore        5
+        49: aload         5
+        51: invokevirtual #15                 // Method java/lang/Throwable.printStackTrace:()V
+        54: goto          27
+        57: return
+      StackMapTable: number_of_entries = 2
+        frame_type = 253 /* append */
+          offset_delta = 27
+          locals = [ class com/lunarclient/apollo/event/EventBus$EventResult, class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 29
+
+  public void receivePacket(java.util.UUID, byte[]);
+    descriptor: (Ljava/util/UUID;[B)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=3
+         0: invokestatic  #18                 // Method com/lunarclient/apollo/Apollo.getPlayerManager:()Lcom/lunarclient/apollo/player/ApolloPlayerManager;
+         3: aload_1
+         4: invokeinterface #19,  2           // InterfaceMethod com/lunarclient/apollo/player/ApolloPlayerManager.getPlayer:(Ljava/util/UUID;)Ljava/util/Optional;
+         9: aload_2
+        10: invokedynamic #20,  0             // InvokeDynamic #0:accept:([B)Ljava/util/function/Consumer;
+        15: invokevirtual #21                 // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        18: return
+
+  public com.lunarclient.apollo.network.ApolloNetworkManager();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+         4: return
+    RuntimeInvisibleAnnotations:
+      0: #41()
+
+  private static void lambda$receivePacket$0(byte[], com.lunarclient.apollo.player.ApolloPlayer);
+    descriptor: ([BLcom/lunarclient/apollo/player/ApolloPlayer;)V
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=3, locals=3, args_size=2
+         0: invokestatic  #23                 // Method com/lunarclient/apollo/ApolloManager.getNetworkManager:()Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+         3: aload_1
+         4: aload_0
+         5: invokestatic  #24                 // Method com/google/protobuf/Any.parseFrom:([B)Lcom/google/protobuf/Any;
+         8: invokevirtual #25                 // Method receivePacket:(Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/google/protobuf/Any;)V
+        11: goto          24
+        14: astore_2
+        15: new           #26                 // class java/lang/RuntimeException
+        18: dup
+        19: aload_2
+        20: invokespecial #27                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+        23: athrow
+        24: return
+      Exception table:
+         from    to  target type
+             0    11    14   Class java/lang/Throwable
+      StackMapTable: number_of_entries = 2
+        frame_type = 78 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Throwable ]
+        frame_type = 9 /* same */
+}
+InnerClasses:
+     public static final #87= #50 of #45; //EventResult=class com/lunarclient/apollo/event/EventBus$EventResult of class com/lunarclient/apollo/event/EventBus
+     public static final #140= #139 of #142; //Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+BootstrapMethods:
+  0: #71 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #72 (Ljava/lang/Object;)V
+      #73 invokestatic com/lunarclient/apollo/network/ApolloNetworkManager.lambda$receivePacket$0:([BLcom/lunarclient/apollo/player/ApolloPlayer;)V
+      #74 (Lcom/lunarclient/apollo/player/ApolloPlayer;)V
+Classfile /D:/projects/Lunar-client-crack/fabric-mod/build/apollo-api-v5-measurements/raw-supported/classes/com/lunarclient/apollo/stats/metadata/PlatformMetadata.class
+  Last modified 29.11.2026; size 169 bytes
+  MD5 checksum 17780baf1a64ab09c9da55c25b2d2947
+public abstract class com.lunarclient.apollo.stats.metadata.PlatformMetadata
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+Constant pool:
+   #1 = Methodref          #3.#7          // java/lang/Object."<init>":()V
+   #2 = Class              #8             // com/lunarclient/apollo/stats/metadata/PlatformMetadata
+   #3 = Class              #9             // java/lang/Object
+   #4 = Utf8               <init>
+   #5 = Utf8               ()V
+   #6 = Utf8               Code
+   #7 = NameAndType        #4:#5          // "<init>":()V
+   #8 = Utf8               com/lunarclient/apollo/stats/metadata/PlatformMetadata
+   #9 = Utf8               java/lang/Object
+{
+  public com.lunarclient.apollo.stats.metadata.PlatformMetadata();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+}
+Classfile /D:/projects/Lunar-client-crack/fabric-mod/build/apollo-api-v5-measurements/raw-supported/classes/com/lunarclient/apollo/version/ApolloVersion.class
+  Last modified 29.11.2026; size 1232 bytes
+  MD5 checksum 581fc8f69f438de0c46b042945eb460a
+public class com.lunarclient.apollo.version.ApolloVersion
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+   #1 = Methodref          #19.#40        // java/lang/Object."<init>":()V
+   #2 = String             #41            // [^0-9.]
+   #3 = String             #42            //
+   #4 = Methodref          #43.#44        // java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   #5 = String             #45            // \.
+   #6 = Methodref          #43.#46        // java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+   #7 = Class              #47            // java/lang/RuntimeException
+   #8 = String             #48            // Failed to parse Apollo version.
+   #9 = Methodref          #7.#49         // java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+  #10 = Methodref          #50.#51        // java/lang/Integer.parseInt:(Ljava/lang/String;)I
+  #11 = Fieldref           #18.#52        // com/lunarclient/apollo/version/ApolloVersion.major:I
+  #12 = Fieldref           #18.#53        // com/lunarclient/apollo/version/ApolloVersion.minor:I
+  #13 = Fieldref           #18.#54        // com/lunarclient/apollo/version/ApolloVersion.patch:I
+  #14 = Class              #55            // java/lang/NumberFormatException
+  #15 = Methodref          #18.#56        // com/lunarclient/apollo/version/ApolloVersion.getMajor:()I
+  #16 = Methodref          #18.#57        // com/lunarclient/apollo/version/ApolloVersion.getMinor:()I
+  #17 = Methodref          #18.#58        // com/lunarclient/apollo/version/ApolloVersion.getPatch:()I
+  #18 = Class              #59            // com/lunarclient/apollo/version/ApolloVersion
+  #19 = Class              #60            // java/lang/Object
+  #20 = Utf8               major
+  #21 = Utf8               I
+  #22 = Utf8               minor
+  #23 = Utf8               patch
+  #24 = Utf8               <init>
+  #25 = Utf8               (Ljava/lang/String;)V
+  #26 = Utf8               Code
+  #27 = Utf8               StackMapTable
+  #28 = Class              #59            // com/lunarclient/apollo/version/ApolloVersion
+  #29 = Class              #61            // java/lang/String
+  #30 = Class              #62            // "[Ljava/lang/String;"
+  #31 = Class              #55            // java/lang/NumberFormatException
+  #32 = Utf8               isUpdateAvailable
+  #33 = Utf8               (Lcom/lunarclient/apollo/version/ApolloVersion;)Z
+  #34 = Utf8               getMajor
+  #35 = Utf8               ()I
+  #36 = Utf8               RuntimeInvisibleAnnotations
+  #37 = Utf8               Llombok/Generated;
+  #38 = Utf8               getMinor
+  #39 = Utf8               getPatch
+  #40 = NameAndType        #24:#63        // "<init>":()V
+  #41 = Utf8               [^0-9.]
+  #42 = Utf8
+  #43 = Class              #61            // java/lang/String
+  #44 = NameAndType        #64:#65        // replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #45 = Utf8               \.
+  #46 = NameAndType        #66:#67        // split:(Ljava/lang/String;)[Ljava/lang/String;
+  #47 = Utf8               java/lang/RuntimeException
+  #48 = Utf8               Failed to parse Apollo version.
+  #49 = NameAndType        #24:#25        // "<init>":(Ljava/lang/String;)V
+  #50 = Class              #68            // java/lang/Integer
+  #51 = NameAndType        #69:#70        // parseInt:(Ljava/lang/String;)I
+  #52 = NameAndType        #20:#21        // major:I
+  #53 = NameAndType        #22:#21        // minor:I
+  #54 = NameAndType        #23:#21        // patch:I
+  #55 = Utf8               java/lang/NumberFormatException
+  #56 = NameAndType        #34:#35        // getMajor:()I
+  #57 = NameAndType        #38:#35        // getMinor:()I
+  #58 = NameAndType        #39:#35        // getPatch:()I
+  #59 = Utf8               com/lunarclient/apollo/version/ApolloVersion
+  #60 = Utf8               java/lang/Object
+  #61 = Utf8               java/lang/String
+  #62 = Utf8               [Ljava/lang/String;
+  #63 = Utf8               ()V
+  #64 = Utf8               replaceAll
+  #65 = Utf8               (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #66 = Utf8               split
+  #67 = Utf8               (Ljava/lang/String;)[Ljava/lang/String;
+  #68 = Utf8               java/lang/Integer
+  #69 = Utf8               parseInt
+  #70 = Utf8               (Ljava/lang/String;)I
+{
+  private final int major;
+    descriptor: I
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  private final int minor;
+    descriptor: I
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  private final int patch;
+    descriptor: I
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  public com.lunarclient.apollo.version.ApolloVersion(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=4, args_size=2
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_1
+         5: ldc           #2                  // String [^0-9.]
+         7: ldc           #3                  // String
+         9: invokevirtual #4                  // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        12: ldc           #5                  // String \.
+        14: invokevirtual #6                  // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        17: astore_2
+        18: aload_2
+        19: arraylength
+        20: iconst_3
+        21: if_icmpeq     34
+        24: new           #7                  // class java/lang/RuntimeException
+        27: dup
+        28: ldc           #8                  // String Failed to parse Apollo version.
+        30: invokespecial #9                  // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+        33: athrow
+        34: aload_0
+        35: aload_2
+        36: iconst_0
+        37: aaload
+        38: invokestatic  #10                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        41: putfield      #11                 // Field major:I
+        44: aload_0
+        45: aload_2
+        46: iconst_1
+        47: aaload
+        48: invokestatic  #10                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        51: putfield      #12                 // Field minor:I
+        54: aload_0
+        55: aload_2
+        56: iconst_2
+        57: aaload
+        58: invokestatic  #10                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        61: putfield      #13                 // Field patch:I
+        64: goto          78
+        67: astore_3
+        68: new           #7                  // class java/lang/RuntimeException
+        71: dup
+        72: ldc           #8                  // String Failed to parse Apollo version.
+        74: invokespecial #9                  // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+        77: athrow
+        78: return
+      Exception table:
+         from    to  target type
+            34    64    67   Class java/lang/NumberFormatException
+      StackMapTable: number_of_entries = 3
+        frame_type = 255 /* full_frame */
+          offset_delta = 34
+          locals = [ class com/lunarclient/apollo/version/ApolloVersion, class java/lang/String, class "[Ljava/lang/String;" ]
+          stack = []
+        frame_type = 96 /* same_locals_1_stack_item */
+          stack = [ class java/lang/NumberFormatException ]
+        frame_type = 10 /* same */
+
+  public boolean isUpdateAvailable(com.lunarclient.apollo.version.ApolloVersion);
+    descriptor: (Lcom/lunarclient/apollo/version/ApolloVersion;)Z
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: invokevirtual #15                 // Method getMajor:()I
+         4: aload_0
+         5: getfield      #11                 // Field major:I
+         8: if_icmple     13
+        11: iconst_1
+        12: ireturn
+        13: aload_1
+        14: invokevirtual #15                 // Method getMajor:()I
+        17: aload_0
+        18: getfield      #11                 // Field major:I
+        21: if_icmpge     26
+        24: iconst_0
+        25: ireturn
+        26: aload_1
+        27: invokevirtual #16                 // Method getMinor:()I
+        30: aload_0
+        31: getfield      #12                 // Field minor:I
+        34: if_icmple     39
+        37: iconst_1
+        38: ireturn
+        39: aload_1
+        40: invokevirtual #16                 // Method getMinor:()I
+        43: aload_0
+        44: getfield      #12                 // Field minor:I
+        47: if_icmpge     52
+        50: iconst_0
+        51: ireturn
+        52: aload_1
+        53: invokevirtual #17                 // Method getPatch:()I
+        56: aload_0
+        57: getfield      #13                 // Field patch:I
+        60: if_icmple     67
+        63: iconst_1
+        64: goto          68
+        67: iconst_0
+        68: ireturn
+      StackMapTable: number_of_entries = 6
+        frame_type = 13 /* same */
+        frame_type = 12 /* same */
+        frame_type = 12 /* same */
+        frame_type = 12 /* same */
+        frame_type = 14 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+
+  public int getMajor();
+    descriptor: ()I
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #11                 // Field major:I
+         4: ireturn
+    RuntimeInvisibleAnnotations:
+      0: #37()
+
+  public int getMinor();
+    descriptor: ()I
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #12                 // Field minor:I
+         4: ireturn
+    RuntimeInvisibleAnnotations:
+      0: #37()
+
+  public int getPatch();
+    descriptor: ()I
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #13                 // Field patch:I
+         4: ireturn
+    RuntimeInvisibleAnnotations:
+      0: #37()
+}
+Classfile /D:/projects/Lunar-client-crack/fabric-mod/build/apollo-api-v5-measurements/raw-supported/classes/com/lunarclient/apollo/version/ApolloVersionManager.class
+  Last modified 29.11.2026; size 9317 bytes
+  MD5 checksum 65be777d7f7133177204d6a7e0db58bd
+public final class com.lunarclient.apollo.version.ApolloVersionManager
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+    #1 = Methodref          #76.#138      // java/lang/Object."<init>":()V
+    #2 = Class              #139          // java/util/concurrent/atomic/AtomicBoolean
+    #3 = Methodref          #2.#140       // java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+    #4 = Fieldref           #93.#141      // com/lunarclient/apollo/version/ApolloVersionManager.updated:Ljava/util/concurrent/atomic/AtomicBoolean;
+    #5 = Class              #142          // com/lunarclient/apollo/option/Option
+    #6 = Fieldref           #93.#143      // com/lunarclient/apollo/version/ApolloVersionManager.SEND_UPDATE_MESSAGE:Lcom/lunarclient/apollo/option/SimpleOption;
+    #7 = Methodref          #144.#145     // com/lunarclient/apollo/ApolloManager.registerOptions:([Lcom/lunarclient/apollo/option/Option;)V
+    #8 = Methodref          #146.#147     // com/lunarclient/apollo/Apollo.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+    #9 = InterfaceMethodref #148.#149     // com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+   #10 = InterfaceMethodref #150.#151     // com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+   #11 = Class              #152          // java/lang/Boolean
+   #12 = Methodref          #11.#153      // java/lang/Boolean.booleanValue:()Z
+   #13 = Methodref          #144.#154     // com/lunarclient/apollo/ApolloManager.getHttpManager:()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+   #14 = Methodref          #155.#156     // com/lunarclient/apollo/api/request/VersionRequest.builder:()Lcom/lunarclient/apollo/api/request/VersionRequest$VersionRequestBuilder;
+   #15 = Methodref          #157.#158     // com/lunarclient/apollo/api/request/VersionRequest$VersionRequestBuilder.build:()Lcom/lunarclient/apollo/api/request/VersionRequest;
+   #16 = Methodref          #159.#160     // com/lunarclient/apollo/api/ApolloHttpManager.request:(Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+   #17 = InvokeDynamic      #0:#166       // #0:handle:(Lcom/lunarclient/apollo/version/ApolloVersionManager;Lcom/lunarclient/apollo/ApolloPlatform;)Lcom/lunarclient/apollo/async/Handler;
+   #18 = InterfaceMethodref #167.#168     // com/lunarclient/apollo/async/Future.onSuccess:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+   #19 = InvokeDynamic      #1:#171       // #1:handle:()Lcom/lunarclient/apollo/async/Handler;
+   #20 = InterfaceMethodref #167.#172     // com/lunarclient/apollo/async/Future.onFailure:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+   #21 = Methodref          #2.#173       // java/util/concurrent/atomic/AtomicBoolean.get:()Z
+   #22 = String             #174          // Apollo is already updated, please restart your server!
+   #23 = Fieldref           #175.#176     // net/kyori/adventure/text/format/NamedTextColor.RED:Lnet/kyori/adventure/text/format/NamedTextColor;
+   #24 = InterfaceMethodref #177.#178     // net/kyori/adventure/text/Component.text:(Ljava/lang/String;Lnet/kyori/adventure/text/format/TextColor;)Lnet/kyori/adventure/text/TextComponent;
+   #25 = InterfaceMethodref #179.#180     // java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+   #26 = Fieldref           #93.#181      // com/lunarclient/apollo/version/ApolloVersionManager.updateAssets:Lcom/lunarclient/apollo/api/response/VersionResponse;
+   #27 = String             #182          // This server is already running the latest version of Apollo.
+   #28 = Methodref          #93.#183      // com/lunarclient/apollo/version/ApolloVersionManager.getPlatformUrl:(Lcom/lunarclient/apollo/ApolloPlatform$Platform;)Ljava/lang/String;
+   #29 = String             #184          // Unable to find assets to update from.
+   #30 = InterfaceMethodref #148.#185     // com/lunarclient/apollo/ApolloPlatform.getPlugin:()Ljava/lang/Object;
+   #31 = Methodref          #76.#186      // java/lang/Object.getClass:()Ljava/lang/Class;
+   #32 = Methodref          #187.#188     // java/lang/Class.getProtectionDomain:()Ljava/security/ProtectionDomain;
+   #33 = Methodref          #189.#190     // java/security/ProtectionDomain.getCodeSource:()Ljava/security/CodeSource;
+   #34 = Methodref          #191.#192     // java/security/CodeSource.getLocation:()Ljava/net/URL;
+   #35 = Class              #193          // java/io/File
+   #36 = Methodref          #194.#195     // java/net/URL.toURI:()Ljava/net/URI;
+   #37 = Methodref          #35.#196      // java/io/File."<init>":(Ljava/net/URI;)V
+   #38 = Class              #197          // java/net/URISyntaxException
+   #39 = Methodref          #38.#198      // java/net/URISyntaxException.printStackTrace:()V
+   #40 = String             #199          // /
+   #41 = Methodref          #48.#200      // java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+   #42 = Class              #201          // java/lang/StringBuilder
+   #43 = Methodref          #42.#138      // java/lang/StringBuilder."<init>":()V
+   #44 = Methodref          #35.#202      // java/io/File.getParent:()Ljava/lang/String;
+   #45 = Methodref          #42.#203      // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #46 = Fieldref           #35.#204      // java/io/File.separator:Ljava/lang/String;
+   #47 = Methodref          #42.#205      // java/lang/StringBuilder.toString:()Ljava/lang/String;
+   #48 = Class              #206          // java/lang/String
+   #49 = Methodref          #207.#208     // java/nio/file/Paths.get:(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;
+   #50 = Methodref          #209.#210     // com/lunarclient/apollo/api/request/DownloadFileRequest.builder:()Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+   #51 = Methodref          #211.#212     // com/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder.url:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+   #52 = Methodref          #211.#213     // com/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder.target:(Ljava/nio/file/Path;)Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+   #53 = Methodref          #211.#214     // com/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder.build:()Lcom/lunarclient/apollo/api/request/DownloadFileRequest;
+   #54 = Methodref          #159.#215     // com/lunarclient/apollo/api/ApolloHttpManager.download:(Lcom/lunarclient/apollo/api/request/DownloadFileRequest;)Lcom/lunarclient/apollo/async/Future;
+   #55 = InvokeDynamic      #2:#218       // #2:handle:(Lcom/lunarclient/apollo/version/ApolloVersionManager;Ljava/util/function/Consumer;Ljava/io/File;)Lcom/lunarclient/apollo/async/Handler;
+   #56 = InvokeDynamic      #3:#220       // #3:handle:(Ljava/util/function/Consumer;)Lcom/lunarclient/apollo/async/Handler;
+   #57 = Methodref          #221.#222     // com/lunarclient/apollo/api/response/VersionResponse.getAssets:()Lcom/lunarclient/apollo/api/response/VersionResponse$Assets;
+   #58 = Fieldref           #94.#223      // com/lunarclient/apollo/version/ApolloVersionManager$1.$SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform:[I
+   #59 = Methodref          #111.#224     // com/lunarclient/apollo/ApolloPlatform$Platform.ordinal:()I
+   #60 = Methodref          #225.#226     // com/lunarclient/apollo/api/response/VersionResponse$Assets.getBukkit:()Ljava/lang/String;
+   #61 = Methodref          #225.#227     // com/lunarclient/apollo/api/response/VersionResponse$Assets.getBungee:()Ljava/lang/String;
+   #62 = Methodref          #225.#228     // com/lunarclient/apollo/api/response/VersionResponse$Assets.getVelocity:()Ljava/lang/String;
+   #63 = Methodref          #225.#229     // com/lunarclient/apollo/api/response/VersionResponse$Assets.getFolia:()Ljava/lang/String;
+   #64 = String             #230          // Failed to update Apollo, please check your console for more information!
+   #65 = Methodref          #231.#198     // java/lang/Throwable.printStackTrace:()V
+   #66 = String             #232          // Successfully updated Apollo, please restart your server!
+   #67 = Methodref          #35.#233      // java/io/File.deleteOnExit:()V
+   #68 = Methodref          #2.#234       // java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+   #69 = Methodref          #221.#235     // com/lunarclient/apollo/api/response/VersionResponse.getVersion:()Ljava/lang/String;
+   #70 = Class              #236          // com/lunarclient/apollo/version/ApolloVersion
+   #71 = InterfaceMethodref #148.#237     // com/lunarclient/apollo/ApolloPlatform.getApolloVersion:()Ljava/lang/String;
+   #72 = Methodref          #70.#238      // com/lunarclient/apollo/version/ApolloVersion."<init>":(Ljava/lang/String;)V
+   #73 = Methodref          #70.#239      // com/lunarclient/apollo/version/ApolloVersion.isUpdateAvailable:(Lcom/lunarclient/apollo/version/ApolloVersion;)Z
+   #74 = InterfaceMethodref #148.#240     // com/lunarclient/apollo/ApolloPlatform.getPlatformLogger:()Ljava/util/logging/Logger;
+   #75 = String             #241          // A new version of Apollo is available! Latest release: %s
+   #76 = Class              #242          // java/lang/Object
+   #77 = Methodref          #48.#243      // java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+   #78 = Methodref          #244.#245     // java/util/logging/Logger.warning:(Ljava/lang/String;)V
+   #79 = InterfaceMethodref #148.#246     // com/lunarclient/apollo/ApolloPlatform.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+   #80 = Fieldref           #111.#247     // com/lunarclient/apollo/ApolloPlatform$Platform.MINESTOM:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+   #81 = String             #248          // Please update by running \"/apollo update\" or by downloading the latest build from https://lunarclient.dev/apollo/downloads
+   #82 = Methodref          #5.#249       // com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+   #83 = String             #250          // Set to 'true' to send opped players available update message, otherwise 'false'.
+   #84 = Methodref          #85.#251      // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #85 = Class              #253          // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+   #86 = String             #255          // send-updater-message
+   #87 = Methodref          #85.#256      // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #88 = Methodref          #257.#258     // io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+   #89 = Methodref          #85.#259      // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #90 = Methodref          #11.#260      // java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+   #91 = Methodref          #85.#261      // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+   #92 = Methodref          #85.#262      // com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+   #93 = Class              #263          // com/lunarclient/apollo/version/ApolloVersionManager
+   #94 = Class              #264          // com/lunarclient/apollo/version/ApolloVersionManager$1
+   #95 = Utf8               InnerClasses
+   #96 = Utf8               SEND_UPDATE_MESSAGE
+   #97 = Utf8               Lcom/lunarclient/apollo/option/SimpleOption;
+   #98 = Utf8               Signature
+   #99 = Utf8               Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+  #100 = Utf8               updateAssets
+  #101 = Utf8               Lcom/lunarclient/apollo/api/response/VersionResponse;
+  #102 = Utf8               updated
+  #103 = Utf8               Ljava/util/concurrent/atomic/AtomicBoolean;
+  #104 = Utf8               <init>
+  #105 = Utf8               ()V
+  #106 = Utf8               Code
+  #107 = Utf8               checkForUpdates
+  #108 = Utf8               StackMapTable
+  #109 = Class              #265          // com/lunarclient/apollo/ApolloPlatform
+  #110 = Utf8               forceUpdate
+  #111 = Class              #266          // com/lunarclient/apollo/ApolloPlatform$Platform
+  #112 = Utf8               Platform
+  #113 = Utf8               (Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V
+  #114 = Class              #206          // java/lang/String
+  #115 = Class              #263          // com/lunarclient/apollo/version/ApolloVersionManager
+  #116 = Class              #266          // com/lunarclient/apollo/ApolloPlatform$Platform
+  #117 = Class              #267          // java/util/function/Consumer
+  #118 = Class              #268          // java/net/URL
+  #119 = Class              #197          // java/net/URISyntaxException
+  #120 = Class              #193          // java/io/File
+  #121 = Utf8               (Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer<Lnet/kyori/adventure/text/Component;>;)V
+  #122 = Utf8               getPlatformUrl
+  #123 = Utf8               (Lcom/lunarclient/apollo/ApolloPlatform$Platform;)Ljava/lang/String;
+  #124 = Class              #270          // com/lunarclient/apollo/api/response/VersionResponse$Assets
+  #125 = Utf8               getUpdateAssets
+  #126 = Utf8               ()Lcom/lunarclient/apollo/api/response/VersionResponse;
+  #127 = Utf8               RuntimeInvisibleAnnotations
+  #128 = Utf8               Llombok/Generated;
+  #129 = Utf8               lambda$forceUpdate$2
+  #130 = Utf8               (Ljava/util/function/Consumer;Ljava/lang/Throwable;)V
+  #131 = Utf8               lambda$forceUpdate$1
+  #132 = Utf8               (Ljava/util/function/Consumer;Ljava/io/File;Lcom/lunarclient/apollo/api/response/DownloadFileResponse;)V
+  #133 = Utf8               lambda$checkForUpdates$0
+  #134 = Utf8               (Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V
+  #135 = Class              #236          // com/lunarclient/apollo/version/ApolloVersion
+  #136 = Class              #271          // java/util/logging/Logger
+  #137 = Utf8               <clinit>
+  #138 = NameAndType        #104:#105     // "<init>":()V
+  #139 = Utf8               java/util/concurrent/atomic/AtomicBoolean
+  #140 = NameAndType        #104:#272     // "<init>":(Z)V
+  #141 = NameAndType        #102:#103     // updated:Ljava/util/concurrent/atomic/AtomicBoolean;
+  #142 = Utf8               com/lunarclient/apollo/option/Option
+  #143 = NameAndType        #96:#97       // SEND_UPDATE_MESSAGE:Lcom/lunarclient/apollo/option/SimpleOption;
+  #144 = Class              #273          // com/lunarclient/apollo/ApolloManager
+  #145 = NameAndType        #274:#275     // registerOptions:([Lcom/lunarclient/apollo/option/Option;)V
+  #146 = Class              #276          // com/lunarclient/apollo/Apollo
+  #147 = NameAndType        #277:#278     // getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+  #148 = Class              #265          // com/lunarclient/apollo/ApolloPlatform
+  #149 = NameAndType        #279:#280     // getOptions:()Lcom/lunarclient/apollo/option/Options;
+  #150 = Class              #281          // com/lunarclient/apollo/option/Options
+  #151 = NameAndType        #282:#283     // get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+  #152 = Utf8               java/lang/Boolean
+  #153 = NameAndType        #284:#285     // booleanValue:()Z
+  #154 = NameAndType        #286:#287     // getHttpManager:()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+  #155 = Class              #288          // com/lunarclient/apollo/api/request/VersionRequest
+  #156 = NameAndType        #289:#291     // builder:()Lcom/lunarclient/apollo/api/request/VersionRequest$VersionRequestBuilder;
+  #157 = Class              #292          // com/lunarclient/apollo/api/request/VersionRequest$VersionRequestBuilder
+  #158 = NameAndType        #293:#294     // build:()Lcom/lunarclient/apollo/api/request/VersionRequest;
+  #159 = Class              #295          // com/lunarclient/apollo/api/ApolloHttpManager
+  #160 = NameAndType        #296:#297     // request:(Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+  #161 = Utf8               BootstrapMethods
+  #162 = MethodHandle       #6:#298       // invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #163 = MethodType         #299          //  (Ljava/lang/Object;)V
+  #164 = MethodHandle       #7:#300       // invokespecial com/lunarclient/apollo/version/ApolloVersionManager.lambda$checkForUpdates$0:(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V
+  #165 = MethodType         #301          //  (Lcom/lunarclient/apollo/api/response/VersionResponse;)V
+  #166 = NameAndType        #302:#303     // handle:(Lcom/lunarclient/apollo/version/ApolloVersionManager;Lcom/lunarclient/apollo/ApolloPlatform;)Lcom/lunarclient/apollo/async/Handler;
+  #167 = Class              #304          // com/lunarclient/apollo/async/Future
+  #168 = NameAndType        #305:#306     // onSuccess:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+  #169 = MethodHandle       #5:#65        // invokevirtual java/lang/Throwable.printStackTrace:()V
+  #170 = MethodType         #307          //  (Ljava/lang/Throwable;)V
+  #171 = NameAndType        #302:#308     // handle:()Lcom/lunarclient/apollo/async/Handler;
+  #172 = NameAndType        #309:#306     // onFailure:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+  #173 = NameAndType        #282:#285     // get:()Z
+  #174 = Utf8               Apollo is already updated, please restart your server!
+  #175 = Class              #310          // net/kyori/adventure/text/format/NamedTextColor
+  #176 = NameAndType        #311:#312     // RED:Lnet/kyori/adventure/text/format/NamedTextColor;
+  #177 = Class              #313          // net/kyori/adventure/text/Component
+  #178 = NameAndType        #314:#315     // text:(Ljava/lang/String;Lnet/kyori/adventure/text/format/TextColor;)Lnet/kyori/adventure/text/TextComponent;
+  #179 = Class              #267          // java/util/function/Consumer
+  #180 = NameAndType        #316:#299     // accept:(Ljava/lang/Object;)V
+  #181 = NameAndType        #100:#101     // updateAssets:Lcom/lunarclient/apollo/api/response/VersionResponse;
+  #182 = Utf8               This server is already running the latest version of Apollo.
+  #183 = NameAndType        #122:#123     // getPlatformUrl:(Lcom/lunarclient/apollo/ApolloPlatform$Platform;)Ljava/lang/String;
+  #184 = Utf8               Unable to find assets to update from.
+  #185 = NameAndType        #317:#318     // getPlugin:()Ljava/lang/Object;
+  #186 = NameAndType        #319:#320     // getClass:()Ljava/lang/Class;
+  #187 = Class              #321          // java/lang/Class
+  #188 = NameAndType        #322:#323     // getProtectionDomain:()Ljava/security/ProtectionDomain;
+  #189 = Class              #324          // java/security/ProtectionDomain
+  #190 = NameAndType        #325:#326     // getCodeSource:()Ljava/security/CodeSource;
+  #191 = Class              #327          // java/security/CodeSource
+  #192 = NameAndType        #328:#329     // getLocation:()Ljava/net/URL;
+  #193 = Utf8               java/io/File
+  #194 = Class              #268          // java/net/URL
+  #195 = NameAndType        #330:#331     // toURI:()Ljava/net/URI;
+  #196 = NameAndType        #104:#332     // "<init>":(Ljava/net/URI;)V
+  #197 = Utf8               java/net/URISyntaxException
+  #198 = NameAndType        #333:#105     // printStackTrace:()V
+  #199 = Utf8               /
+  #200 = NameAndType        #334:#335     // split:(Ljava/lang/String;)[Ljava/lang/String;
+  #201 = Utf8               java/lang/StringBuilder
+  #202 = NameAndType        #336:#337     // getParent:()Ljava/lang/String;
+  #203 = NameAndType        #338:#339     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #204 = NameAndType        #340:#341     // separator:Ljava/lang/String;
+  #205 = NameAndType        #342:#337     // toString:()Ljava/lang/String;
+  #206 = Utf8               java/lang/String
+  #207 = Class              #343          // java/nio/file/Paths
+  #208 = NameAndType        #282:#344     // get:(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;
+  #209 = Class              #345          // com/lunarclient/apollo/api/request/DownloadFileRequest
+  #210 = NameAndType        #289:#347     // builder:()Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+  #211 = Class              #348          // com/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder
+  #212 = NameAndType        #349:#350     // url:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+  #213 = NameAndType        #351:#352     // target:(Ljava/nio/file/Path;)Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+  #214 = NameAndType        #293:#353     // build:()Lcom/lunarclient/apollo/api/request/DownloadFileRequest;
+  #215 = NameAndType        #354:#355     // download:(Lcom/lunarclient/apollo/api/request/DownloadFileRequest;)Lcom/lunarclient/apollo/async/Future;
+  #216 = MethodHandle       #7:#356       // invokespecial com/lunarclient/apollo/version/ApolloVersionManager.lambda$forceUpdate$1:(Ljava/util/function/Consumer;Ljava/io/File;Lcom/lunarclient/apollo/api/response/DownloadFileResponse;)V
+  #217 = MethodType         #357          //  (Lcom/lunarclient/apollo/api/response/DownloadFileResponse;)V
+  #218 = NameAndType        #302:#358     // handle:(Lcom/lunarclient/apollo/version/ApolloVersionManager;Ljava/util/function/Consumer;Ljava/io/File;)Lcom/lunarclient/apollo/async/Handler;
+  #219 = MethodHandle       #6:#359       // invokestatic com/lunarclient/apollo/version/ApolloVersionManager.lambda$forceUpdate$2:(Ljava/util/function/Consumer;Ljava/lang/Throwable;)V
+  #220 = NameAndType        #302:#360     // handle:(Ljava/util/function/Consumer;)Lcom/lunarclient/apollo/async/Handler;
+  #221 = Class              #361          // com/lunarclient/apollo/api/response/VersionResponse
+  #222 = NameAndType        #362:#363     // getAssets:()Lcom/lunarclient/apollo/api/response/VersionResponse$Assets;
+  #223 = NameAndType        #364:#365     // $SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform:[I
+  #224 = NameAndType        #366:#367     // ordinal:()I
+  #225 = Class              #270          // com/lunarclient/apollo/api/response/VersionResponse$Assets
+  #226 = NameAndType        #368:#337     // getBukkit:()Ljava/lang/String;
+  #227 = NameAndType        #369:#337     // getBungee:()Ljava/lang/String;
+  #228 = NameAndType        #370:#337     // getVelocity:()Ljava/lang/String;
+  #229 = NameAndType        #371:#337     // getFolia:()Ljava/lang/String;
+  #230 = Utf8               Failed to update Apollo, please check your console for more information!
+  #231 = Class              #372          // java/lang/Throwable
+  #232 = Utf8               Successfully updated Apollo, please restart your server!
+  #233 = NameAndType        #373:#105     // deleteOnExit:()V
+  #234 = NameAndType        #374:#272     // set:(Z)V
+  #235 = NameAndType        #375:#337     // getVersion:()Ljava/lang/String;
+  #236 = Utf8               com/lunarclient/apollo/version/ApolloVersion
+  #237 = NameAndType        #376:#337     // getApolloVersion:()Ljava/lang/String;
+  #238 = NameAndType        #104:#377     // "<init>":(Ljava/lang/String;)V
+  #239 = NameAndType        #378:#379     // isUpdateAvailable:(Lcom/lunarclient/apollo/version/ApolloVersion;)Z
+  #240 = NameAndType        #380:#381     // getPlatformLogger:()Ljava/util/logging/Logger;
+  #241 = Utf8               A new version of Apollo is available! Latest release: %s
+  #242 = Utf8               java/lang/Object
+  #243 = NameAndType        #382:#383     // format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+  #244 = Class              #271          // java/util/logging/Logger
+  #245 = NameAndType        #384:#377     // warning:(Ljava/lang/String;)V
+  #246 = NameAndType        #277:#385     // getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+  #247 = NameAndType        #386:#387     // MINESTOM:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+  #248 = Utf8               Please update by running \"/apollo update\" or by downloading the latest build from https://lunarclient.dev/apollo/downloads
+  #249 = NameAndType        #289:#388     // builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+  #250 = Utf8               Set to 'true' to send opped players available update message, otherwise 'false'.
+  #251 = NameAndType        #389:#390     // comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #252 = Class              #391          // com/lunarclient/apollo/option/SimpleOption
+  #253 = Utf8               com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+  #254 = Utf8               SimpleOptionBuilder
+  #255 = Utf8               send-updater-message
+  #256 = NameAndType        #392:#393     // node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #257 = Class              #394          // io/leangen/geantyref/TypeToken
+  #258 = NameAndType        #282:#395     // get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+  #259 = NameAndType        #396:#397     // type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #260 = NameAndType        #398:#399     // valueOf:(Z)Ljava/lang/Boolean;
+  #261 = NameAndType        #400:#401     // defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #262 = NameAndType        #293:#402     // build:()Lcom/lunarclient/apollo/option/SimpleOption;
+  #263 = Utf8               com/lunarclient/apollo/version/ApolloVersionManager
+  #264 = Utf8               com/lunarclient/apollo/version/ApolloVersionManager$1
+  #265 = Utf8               com/lunarclient/apollo/ApolloPlatform
+  #266 = Utf8               com/lunarclient/apollo/ApolloPlatform$Platform
+  #267 = Utf8               java/util/function/Consumer
+  #268 = Utf8               java/net/URL
+  #269 = Utf8               Assets
+  #270 = Utf8               com/lunarclient/apollo/api/response/VersionResponse$Assets
+  #271 = Utf8               java/util/logging/Logger
+  #272 = Utf8               (Z)V
+  #273 = Utf8               com/lunarclient/apollo/ApolloManager
+  #274 = Utf8               registerOptions
+  #275 = Utf8               ([Lcom/lunarclient/apollo/option/Option;)V
+  #276 = Utf8               com/lunarclient/apollo/Apollo
+  #277 = Utf8               getPlatform
+  #278 = Utf8               ()Lcom/lunarclient/apollo/ApolloPlatform;
+  #279 = Utf8               getOptions
+  #280 = Utf8               ()Lcom/lunarclient/apollo/option/Options;
+  #281 = Utf8               com/lunarclient/apollo/option/Options
+  #282 = Utf8               get
+  #283 = Utf8               (Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+  #284 = Utf8               booleanValue
+  #285 = Utf8               ()Z
+  #286 = Utf8               getHttpManager
+  #287 = Utf8               ()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+  #288 = Utf8               com/lunarclient/apollo/api/request/VersionRequest
+  #289 = Utf8               builder
+  #290 = Utf8               VersionRequestBuilder
+  #291 = Utf8               ()Lcom/lunarclient/apollo/api/request/VersionRequest$VersionRequestBuilder;
+  #292 = Utf8               com/lunarclient/apollo/api/request/VersionRequest$VersionRequestBuilder
+  #293 = Utf8               build
+  #294 = Utf8               ()Lcom/lunarclient/apollo/api/request/VersionRequest;
+  #295 = Utf8               com/lunarclient/apollo/api/ApolloHttpManager
+  #296 = Utf8               request
+  #297 = Utf8               (Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+  #298 = Methodref          #403.#404     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #299 = Utf8               (Ljava/lang/Object;)V
+  #300 = Methodref          #93.#405      // com/lunarclient/apollo/version/ApolloVersionManager.lambda$checkForUpdates$0:(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V
+  #301 = Utf8               (Lcom/lunarclient/apollo/api/response/VersionResponse;)V
+  #302 = Utf8               handle
+  #303 = Utf8               (Lcom/lunarclient/apollo/version/ApolloVersionManager;Lcom/lunarclient/apollo/ApolloPlatform;)Lcom/lunarclient/apollo/async/Handler;
+  #304 = Utf8               com/lunarclient/apollo/async/Future
+  #305 = Utf8               onSuccess
+  #306 = Utf8               (Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+  #307 = Utf8               (Ljava/lang/Throwable;)V
+  #308 = Utf8               ()Lcom/lunarclient/apollo/async/Handler;
+  #309 = Utf8               onFailure
+  #310 = Utf8               net/kyori/adventure/text/format/NamedTextColor
+  #311 = Utf8               RED
+  #312 = Utf8               Lnet/kyori/adventure/text/format/NamedTextColor;
+  #313 = Utf8               net/kyori/adventure/text/Component
+  #314 = Utf8               text
+  #315 = Utf8               (Ljava/lang/String;Lnet/kyori/adventure/text/format/TextColor;)Lnet/kyori/adventure/text/TextComponent;
+  #316 = Utf8               accept
+  #317 = Utf8               getPlugin
+  #318 = Utf8               ()Ljava/lang/Object;
+  #319 = Utf8               getClass
+  #320 = Utf8               ()Ljava/lang/Class;
+  #321 = Utf8               java/lang/Class
+  #322 = Utf8               getProtectionDomain
+  #323 = Utf8               ()Ljava/security/ProtectionDomain;
+  #324 = Utf8               java/security/ProtectionDomain
+  #325 = Utf8               getCodeSource
+  #326 = Utf8               ()Ljava/security/CodeSource;
+  #327 = Utf8               java/security/CodeSource
+  #328 = Utf8               getLocation
+  #329 = Utf8               ()Ljava/net/URL;
+  #330 = Utf8               toURI
+  #331 = Utf8               ()Ljava/net/URI;
+  #332 = Utf8               (Ljava/net/URI;)V
+  #333 = Utf8               printStackTrace
+  #334 = Utf8               split
+  #335 = Utf8               (Ljava/lang/String;)[Ljava/lang/String;
+  #336 = Utf8               getParent
+  #337 = Utf8               ()Ljava/lang/String;
+  #338 = Utf8               append
+  #339 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #340 = Utf8               separator
+  #341 = Utf8               Ljava/lang/String;
+  #342 = Utf8               toString
+  #343 = Utf8               java/nio/file/Paths
+  #344 = Utf8               (Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;
+  #345 = Utf8               com/lunarclient/apollo/api/request/DownloadFileRequest
+  #346 = Utf8               DownloadFileRequestBuilder
+  #347 = Utf8               ()Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+  #348 = Utf8               com/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder
+  #349 = Utf8               url
+  #350 = Utf8               (Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+  #351 = Utf8               target
+  #352 = Utf8               (Ljava/nio/file/Path;)Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+  #353 = Utf8               ()Lcom/lunarclient/apollo/api/request/DownloadFileRequest;
+  #354 = Utf8               download
+  #355 = Utf8               (Lcom/lunarclient/apollo/api/request/DownloadFileRequest;)Lcom/lunarclient/apollo/async/Future;
+  #356 = Methodref          #93.#406      // com/lunarclient/apollo/version/ApolloVersionManager.lambda$forceUpdate$1:(Ljava/util/function/Consumer;Ljava/io/File;Lcom/lunarclient/apollo/api/response/DownloadFileResponse;)V
+  #357 = Utf8               (Lcom/lunarclient/apollo/api/response/DownloadFileResponse;)V
+  #358 = Utf8               (Lcom/lunarclient/apollo/version/ApolloVersionManager;Ljava/util/function/Consumer;Ljava/io/File;)Lcom/lunarclient/apollo/async/Handler;
+  #359 = Methodref          #93.#407      // com/lunarclient/apollo/version/ApolloVersionManager.lambda$forceUpdate$2:(Ljava/util/function/Consumer;Ljava/lang/Throwable;)V
+  #360 = Utf8               (Ljava/util/function/Consumer;)Lcom/lunarclient/apollo/async/Handler;
+  #361 = Utf8               com/lunarclient/apollo/api/response/VersionResponse
+  #362 = Utf8               getAssets
+  #363 = Utf8               ()Lcom/lunarclient/apollo/api/response/VersionResponse$Assets;
+  #364 = Utf8               $SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform
+  #365 = Utf8               [I
+  #366 = Utf8               ordinal
+  #367 = Utf8               ()I
+  #368 = Utf8               getBukkit
+  #369 = Utf8               getBungee
+  #370 = Utf8               getVelocity
+  #371 = Utf8               getFolia
+  #372 = Utf8               java/lang/Throwable
+  #373 = Utf8               deleteOnExit
+  #374 = Utf8               set
+  #375 = Utf8               getVersion
+  #376 = Utf8               getApolloVersion
+  #377 = Utf8               (Ljava/lang/String;)V
+  #378 = Utf8               isUpdateAvailable
+  #379 = Utf8               (Lcom/lunarclient/apollo/version/ApolloVersion;)Z
+  #380 = Utf8               getPlatformLogger
+  #381 = Utf8               ()Ljava/util/logging/Logger;
+  #382 = Utf8               format
+  #383 = Utf8               (Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+  #384 = Utf8               warning
+  #385 = Utf8               ()Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+  #386 = Utf8               MINESTOM
+  #387 = Utf8               Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+  #388 = Utf8               ()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+  #389 = Utf8               comment
+  #390 = Utf8               (Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #391 = Utf8               com/lunarclient/apollo/option/SimpleOption
+  #392 = Utf8               node
+  #393 = Utf8               ([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #394 = Utf8               io/leangen/geantyref/TypeToken
+  #395 = Utf8               (Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+  #396 = Utf8               type
+  #397 = Utf8               (Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #398 = Utf8               valueOf
+  #399 = Utf8               (Z)Ljava/lang/Boolean;
+  #400 = Utf8               defaultValue
+  #401 = Utf8               (Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+  #402 = Utf8               ()Lcom/lunarclient/apollo/option/SimpleOption;
+  #403 = Class              #408          // java/lang/invoke/LambdaMetafactory
+  #404 = NameAndType        #409:#412     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #405 = NameAndType        #133:#134     // lambda$checkForUpdates$0:(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V
+  #406 = NameAndType        #131:#132     // lambda$forceUpdate$1:(Ljava/util/function/Consumer;Ljava/io/File;Lcom/lunarclient/apollo/api/response/DownloadFileResponse;)V
+  #407 = NameAndType        #129:#130     // lambda$forceUpdate$2:(Ljava/util/function/Consumer;Ljava/lang/Throwable;)V
+  #408 = Utf8               java/lang/invoke/LambdaMetafactory
+  #409 = Utf8               metafactory
+  #410 = Class              #414          // java/lang/invoke/MethodHandles$Lookup
+  #411 = Utf8               Lookup
+  #412 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #413 = Class              #415          // java/lang/invoke/MethodHandles
+  #414 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #415 = Utf8               java/lang/invoke/MethodHandles
+{
+  public static final com.lunarclient.apollo.option.SimpleOption<java.lang.Boolean> SEND_UPDATE_MESSAGE;
+    descriptor: Lcom/lunarclient/apollo/option/SimpleOption;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Signature: #99                          // Lcom/lunarclient/apollo/option/SimpleOption<Ljava/lang/Boolean;>;
+
+  private com.lunarclient.apollo.api.response.VersionResponse updateAssets;
+    descriptor: Lcom/lunarclient/apollo/api/response/VersionResponse;
+    flags: ACC_PRIVATE
+
+  private final java.util.concurrent.atomic.AtomicBoolean updated;
+    descriptor: Ljava/util/concurrent/atomic/AtomicBoolean;
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  public com.lunarclient.apollo.version.ApolloVersionManager();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=4, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #2                  // class java/util/concurrent/atomic/AtomicBoolean
+         8: dup
+         9: iconst_0
+        10: invokespecial #3                  // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+        13: putfield      #4                  // Field updated:Ljava/util/concurrent/atomic/AtomicBoolean;
+        16: iconst_1
+        17: anewarray     #5                  // class com/lunarclient/apollo/option/Option
+        20: dup
+        21: iconst_0
+        22: getstatic     #6                  // Field SEND_UPDATE_MESSAGE:Lcom/lunarclient/apollo/option/SimpleOption;
+        25: aastore
+        26: invokestatic  #7                  // Method com/lunarclient/apollo/ApolloManager.registerOptions:([Lcom/lunarclient/apollo/option/Option;)V
+        29: return
+
+  public void checkForUpdates();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=1
+         0: invokestatic  #8                  // Method com/lunarclient/apollo/Apollo.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+         3: astore_1
+         4: aload_1
+         5: invokeinterface #9,  1            // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+        10: getstatic     #6                  // Field SEND_UPDATE_MESSAGE:Lcom/lunarclient/apollo/option/SimpleOption;
+        13: invokeinterface #10,  2           // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        18: checkcast     #11                 // class java/lang/Boolean
+        21: invokevirtual #12                 // Method java/lang/Boolean.booleanValue:()Z
+        24: ifne          28
+        27: return
+        28: invokestatic  #13                 // Method com/lunarclient/apollo/ApolloManager.getHttpManager:()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+        31: invokestatic  #14                 // Method com/lunarclient/apollo/api/request/VersionRequest.builder:()Lcom/lunarclient/apollo/api/request/VersionRequest$VersionRequestBuilder;
+        34: invokevirtual #15                 // Method com/lunarclient/apollo/api/request/VersionRequest$VersionRequestBuilder.build:()Lcom/lunarclient/apollo/api/request/VersionRequest;
+        37: invokevirtual #16                 // Method com/lunarclient/apollo/api/ApolloHttpManager.request:(Lcom/lunarclient/apollo/api/ApiRequest;)Lcom/lunarclient/apollo/async/Future;
+        40: aload_0
+        41: aload_1
+        42: invokedynamic #17,  0             // InvokeDynamic #0:handle:(Lcom/lunarclient/apollo/version/ApolloVersionManager;Lcom/lunarclient/apollo/ApolloPlatform;)Lcom/lunarclient/apollo/async/Handler;
+        47: invokeinterface #18,  2           // InterfaceMethod com/lunarclient/apollo/async/Future.onSuccess:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+        52: invokedynamic #19,  0             // InvokeDynamic #1:handle:()Lcom/lunarclient/apollo/async/Handler;
+        57: invokeinterface #20,  2           // InterfaceMethod com/lunarclient/apollo/async/Future.onFailure:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+        62: pop
+        63: return
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 28
+          locals = [ class com/lunarclient/apollo/ApolloPlatform ]
+
+  public void forceUpdate(com.lunarclient.apollo.ApolloPlatform$Platform, java.util.function.Consumer<net.kyori.adventure.text.Component>);
+    descriptor: (Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=4, locals=10, args_size=3
+         0: aload_0
+         1: getfield      #4                  // Field updated:Ljava/util/concurrent/atomic/AtomicBoolean;
+         4: invokevirtual #21                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+         7: ifeq          25
+        10: aload_2
+        11: ldc           #22                 // String Apollo is already updated, please restart your server!
+        13: getstatic     #23                 // Field net/kyori/adventure/text/format/NamedTextColor.RED:Lnet/kyori/adventure/text/format/NamedTextColor;
+        16: invokestatic  #24                 // InterfaceMethod net/kyori/adventure/text/Component.text:(Ljava/lang/String;Lnet/kyori/adventure/text/format/TextColor;)Lnet/kyori/adventure/text/TextComponent;
+        19: invokeinterface #25,  2           // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        24: return
+        25: aload_0
+        26: getfield      #26                 // Field updateAssets:Lcom/lunarclient/apollo/api/response/VersionResponse;
+        29: ifnonnull     47
+        32: aload_2
+        33: ldc           #27                 // String This server is already running the latest version of Apollo.
+        35: getstatic     #23                 // Field net/kyori/adventure/text/format/NamedTextColor.RED:Lnet/kyori/adventure/text/format/NamedTextColor;
+        38: invokestatic  #24                 // InterfaceMethod net/kyori/adventure/text/Component.text:(Ljava/lang/String;Lnet/kyori/adventure/text/format/TextColor;)Lnet/kyori/adventure/text/TextComponent;
+        41: invokeinterface #25,  2           // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        46: return
+        47: aload_0
+        48: aload_1
+        49: invokespecial #28                 // Method getPlatformUrl:(Lcom/lunarclient/apollo/ApolloPlatform$Platform;)Ljava/lang/String;
+        52: astore        4
+        54: aload         4
+        56: ifnonnull     74
+        59: aload_2
+        60: ldc           #29                 // String Unable to find assets to update from.
+        62: getstatic     #23                 // Field net/kyori/adventure/text/format/NamedTextColor.RED:Lnet/kyori/adventure/text/format/NamedTextColor;
+        65: invokestatic  #24                 // InterfaceMethod net/kyori/adventure/text/Component.text:(Ljava/lang/String;Lnet/kyori/adventure/text/format/TextColor;)Lnet/kyori/adventure/text/TextComponent;
+        68: invokeinterface #25,  2           // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        73: return
+        74: invokestatic  #8                  // Method com/lunarclient/apollo/Apollo.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+        77: invokeinterface #30,  1           // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getPlugin:()Ljava/lang/Object;
+        82: invokevirtual #31                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        85: invokevirtual #32                 // Method java/lang/Class.getProtectionDomain:()Ljava/security/ProtectionDomain;
+        88: invokevirtual #33                 // Method java/security/ProtectionDomain.getCodeSource:()Ljava/security/CodeSource;
+        91: invokevirtual #34                 // Method java/security/CodeSource.getLocation:()Ljava/net/URL;
+        94: astore        5
+        96: new           #35                 // class java/io/File
+        99: dup
+       100: aload         5
+       102: invokevirtual #36                 // Method java/net/URL.toURI:()Ljava/net/URI;
+       105: invokespecial #37                 // Method java/io/File."<init>":(Ljava/net/URI;)V
+       108: astore_3
+       109: goto          120
+       112: astore        6
+       114: aload         6
+       116: invokevirtual #39                 // Method java/net/URISyntaxException.printStackTrace:()V
+       119: return
+       120: aload         4
+       122: ldc           #40                 // String /
+       124: invokevirtual #41                 // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+       127: astore        6
+       129: aload         6
+       131: aload         6
+       133: arraylength
+       134: iconst_1
+       135: isub
+       136: aaload
+       137: astore        7
+       139: new           #42                 // class java/lang/StringBuilder
+       142: dup
+       143: invokespecial #43                 // Method java/lang/StringBuilder."<init>":()V
+       146: aload_3
+       147: invokevirtual #44                 // Method java/io/File.getParent:()Ljava/lang/String;
+       150: invokevirtual #45                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       153: getstatic     #46                 // Field java/io/File.separator:Ljava/lang/String;
+       156: invokevirtual #45                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       159: aload         7
+       161: invokevirtual #45                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       164: invokevirtual #47                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       167: iconst_0
+       168: anewarray     #48                 // class java/lang/String
+       171: invokestatic  #49                 // Method java/nio/file/Paths.get:(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;
+       174: astore        8
+       176: invokestatic  #50                 // Method com/lunarclient/apollo/api/request/DownloadFileRequest.builder:()Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+       179: aload         4
+       181: invokevirtual #51                 // Method com/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder.url:(Ljava/lang/String;)Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+       184: aload         8
+       186: invokevirtual #52                 // Method com/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder.target:(Ljava/nio/file/Path;)Lcom/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder;
+       189: invokevirtual #53                 // Method com/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder.build:()Lcom/lunarclient/apollo/api/request/DownloadFileRequest;
+       192: astore        9
+       194: invokestatic  #13                 // Method com/lunarclient/apollo/ApolloManager.getHttpManager:()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+       197: aload         9
+       199: invokevirtual #54                 // Method com/lunarclient/apollo/api/ApolloHttpManager.download:(Lcom/lunarclient/apollo/api/request/DownloadFileRequest;)Lcom/lunarclient/apollo/async/Future;
+       202: aload_0
+       203: aload_2
+       204: aload_3
+       205: invokedynamic #55,  0             // InvokeDynamic #2:handle:(Lcom/lunarclient/apollo/version/ApolloVersionManager;Ljava/util/function/Consumer;Ljava/io/File;)Lcom/lunarclient/apollo/async/Handler;
+       210: invokeinterface #18,  2           // InterfaceMethod com/lunarclient/apollo/async/Future.onSuccess:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+       215: aload_2
+       216: invokedynamic #56,  0             // InvokeDynamic #3:handle:(Ljava/util/function/Consumer;)Lcom/lunarclient/apollo/async/Handler;
+       221: invokeinterface #20,  2           // InterfaceMethod com/lunarclient/apollo/async/Future.onFailure:(Lcom/lunarclient/apollo/async/Handler;)Lcom/lunarclient/apollo/async/Future;
+       226: pop
+       227: return
+      Exception table:
+         from    to  target type
+            96   109   112   Class java/net/URISyntaxException
+      StackMapTable: number_of_entries = 5
+        frame_type = 25 /* same */
+        frame_type = 21 /* same */
+        frame_type = 253 /* append */
+          offset_delta = 26
+          locals = [ top, class java/lang/String ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 37
+          locals = [ class com/lunarclient/apollo/version/ApolloVersionManager, class com/lunarclient/apollo/ApolloPlatform$Platform, class java/util/function/Consumer, top, class java/lang/String, class java/net/URL ]
+          stack = [ class java/net/URISyntaxException ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 7
+          locals = [ class com/lunarclient/apollo/version/ApolloVersionManager, class com/lunarclient/apollo/ApolloPlatform$Platform, class java/util/function/Consumer, class java/io/File, class java/lang/String, class java/net/URL ]
+          stack = []
+    Signature: #121                         // (Lcom/lunarclient/apollo/ApolloPlatform$Platform;Ljava/util/function/Consumer<Lnet/kyori/adventure/text/Component;>;)V
+
+  private java.lang.String getPlatformUrl(com.lunarclient.apollo.ApolloPlatform$Platform);
+    descriptor: (Lcom/lunarclient/apollo/ApolloPlatform$Platform;)Ljava/lang/String;
+    flags: ACC_PRIVATE
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: getfield      #26                 // Field updateAssets:Lcom/lunarclient/apollo/api/response/VersionResponse;
+         4: invokevirtual #57                 // Method com/lunarclient/apollo/api/response/VersionResponse.getAssets:()Lcom/lunarclient/apollo/api/response/VersionResponse$Assets;
+         7: astore_2
+         8: getstatic     #58                 // Field com/lunarclient/apollo/version/ApolloVersionManager$1.$SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform:[I
+        11: aload_1
+        12: invokevirtual #59                 // Method com/lunarclient/apollo/ApolloPlatform$Platform.ordinal:()I
+        15: iaload
+        16: tableswitch   { // 1 to 4
+
+                       1: 48
+
+                       2: 53
+
+                       3: 58
+
+                       4: 63
+                 default: 68
+            }
+        48: aload_2
+        49: invokevirtual #60                 // Method com/lunarclient/apollo/api/response/VersionResponse$Assets.getBukkit:()Ljava/lang/String;
+        52: areturn
+        53: aload_2
+        54: invokevirtual #61                 // Method com/lunarclient/apollo/api/response/VersionResponse$Assets.getBungee:()Ljava/lang/String;
+        57: areturn
+        58: aload_2
+        59: invokevirtual #62                 // Method com/lunarclient/apollo/api/response/VersionResponse$Assets.getVelocity:()Ljava/lang/String;
+        62: areturn
+        63: aload_2
+        64: invokevirtual #63                 // Method com/lunarclient/apollo/api/response/VersionResponse$Assets.getFolia:()Ljava/lang/String;
+        67: areturn
+        68: aconst_null
+        69: areturn
+      StackMapTable: number_of_entries = 5
+        frame_type = 252 /* append */
+          offset_delta = 48
+          locals = [ class com/lunarclient/apollo/api/response/VersionResponse$Assets ]
+        frame_type = 4 /* same */
+        frame_type = 4 /* same */
+        frame_type = 4 /* same */
+        frame_type = 4 /* same */
+
+  public com.lunarclient.apollo.api.response.VersionResponse getUpdateAssets();
+    descriptor: ()Lcom/lunarclient/apollo/api/response/VersionResponse;
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #26                 // Field updateAssets:Lcom/lunarclient/apollo/api/response/VersionResponse;
+         4: areturn
+    RuntimeInvisibleAnnotations:
+      0: #128()
+
+  private static void lambda$forceUpdate$2(java.util.function.Consumer, java.lang.Throwable);
+    descriptor: (Ljava/util/function/Consumer;Ljava/lang/Throwable;)V
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ldc           #64                 // String Failed to update Apollo, please check your console for more information!
+         3: getstatic     #23                 // Field net/kyori/adventure/text/format/NamedTextColor.RED:Lnet/kyori/adventure/text/format/NamedTextColor;
+         6: invokestatic  #24                 // InterfaceMethod net/kyori/adventure/text/Component.text:(Ljava/lang/String;Lnet/kyori/adventure/text/format/TextColor;)Lnet/kyori/adventure/text/TextComponent;
+         9: invokeinterface #25,  2           // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        14: aload_1
+        15: invokevirtual #65                 // Method java/lang/Throwable.printStackTrace:()V
+        18: return
+
+  private void lambda$forceUpdate$1(java.util.function.Consumer, java.io.File, com.lunarclient.apollo.api.response.DownloadFileResponse);
+    descriptor: (Ljava/util/function/Consumer;Ljava/io/File;Lcom/lunarclient/apollo/api/response/DownloadFileResponse;)V
+    flags: ACC_PRIVATE, ACC_SYNTHETIC
+    Code:
+      stack=3, locals=4, args_size=4
+         0: aload_1
+         1: ldc           #66                 // String Successfully updated Apollo, please restart your server!
+         3: getstatic     #23                 // Field net/kyori/adventure/text/format/NamedTextColor.RED:Lnet/kyori/adventure/text/format/NamedTextColor;
+         6: invokestatic  #24                 // InterfaceMethod net/kyori/adventure/text/Component.text:(Ljava/lang/String;Lnet/kyori/adventure/text/format/TextColor;)Lnet/kyori/adventure/text/TextComponent;
+         9: invokeinterface #25,  2           // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        14: aload_2
+        15: invokevirtual #67                 // Method java/io/File.deleteOnExit:()V
+        18: aload_0
+        19: getfield      #4                  // Field updated:Ljava/util/concurrent/atomic/AtomicBoolean;
+        22: iconst_1
+        23: invokevirtual #68                 // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+        26: return
+
+  private void lambda$checkForUpdates$0(com.lunarclient.apollo.ApolloPlatform, com.lunarclient.apollo.api.response.VersionResponse);
+    descriptor: (Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V
+    flags: ACC_PRIVATE, ACC_SYNTHETIC
+    Code:
+      stack=6, locals=7, args_size=3
+         0: aload_2
+         1: invokevirtual #69                 // Method com/lunarclient/apollo/api/response/VersionResponse.getVersion:()Ljava/lang/String;
+         4: astore        4
+         6: new           #70                 // class com/lunarclient/apollo/version/ApolloVersion
+         9: dup
+        10: aload_1
+        11: invokeinterface #71,  1           // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getApolloVersion:()Ljava/lang/String;
+        16: invokespecial #72                 // Method com/lunarclient/apollo/version/ApolloVersion."<init>":(Ljava/lang/String;)V
+        19: astore        5
+        21: aload         5
+        23: new           #70                 // class com/lunarclient/apollo/version/ApolloVersion
+        26: dup
+        27: aload         4
+        29: invokespecial #72                 // Method com/lunarclient/apollo/version/ApolloVersion."<init>":(Ljava/lang/String;)V
+        32: dup
+        33: astore_3
+        34: invokevirtual #73                 // Method com/lunarclient/apollo/version/ApolloVersion.isUpdateAvailable:(Lcom/lunarclient/apollo/version/ApolloVersion;)Z
+        37: ifne          41
+        40: return
+        41: aload_0
+        42: aload_2
+        43: putfield      #26                 // Field updateAssets:Lcom/lunarclient/apollo/api/response/VersionResponse;
+        46: aload_1
+        47: invokeinterface #74,  1           // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getPlatformLogger:()Ljava/util/logging/Logger;
+        52: astore        6
+        54: aload         6
+        56: ldc           #75                 // String A new version of Apollo is available! Latest release: %s
+        58: iconst_1
+        59: anewarray     #76                 // class java/lang/Object
+        62: dup
+        63: iconst_0
+        64: aload         4
+        66: aastore
+        67: invokestatic  #77                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+        70: invokevirtual #78                 // Method java/util/logging/Logger.warning:(Ljava/lang/String;)V
+        73: aload_1
+        74: invokeinterface #79,  1           // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+        79: getstatic     #80                 // Field com/lunarclient/apollo/ApolloPlatform$Platform.MINESTOM:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+        82: if_acmpeq     92
+        85: aload         6
+        87: ldc           #81                 // String Please update by running \"/apollo update\" or by downloading the latest build from https://lunarclient.dev/apollo/downloads
+        89: invokevirtual #78                 // Method java/util/logging/Logger.warning:(Ljava/lang/String;)V
+        92: return
+      StackMapTable: number_of_entries = 2
+        frame_type = 254 /* append */
+          offset_delta = 41
+          locals = [ class com/lunarclient/apollo/version/ApolloVersion, class java/lang/String, class com/lunarclient/apollo/version/ApolloVersion ]
+        frame_type = 252 /* append */
+          offset_delta = 50
+          locals = [ class java/util/logging/Logger ]
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=5, locals=0, args_size=0
+         0: invokestatic  #82                 // Method com/lunarclient/apollo/option/Option.builder:()Lcom/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder;
+         3: ldc           #83                 // String Set to 'true' to send opped players available update message, otherwise 'false'.
+         5: invokevirtual #84                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.comment:(Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+         8: checkcast     #85                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        11: iconst_1
+        12: anewarray     #48                 // class java/lang/String
+        15: dup
+        16: iconst_0
+        17: ldc           #86                 // String send-updater-message
+        19: aastore
+        20: invokevirtual #87                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.node:([Ljava/lang/String;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        23: checkcast     #85                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        26: ldc           #11                 // class java/lang/Boolean
+        28: invokestatic  #88                 // Method io/leangen/geantyref/TypeToken.get:(Ljava/lang/Class;)Lio/leangen/geantyref/TypeToken;
+        31: invokevirtual #89                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.type:(Lio/leangen/geantyref/TypeToken;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        34: checkcast     #85                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        37: iconst_1
+        38: invokestatic  #90                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        41: invokevirtual #91                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.defaultValue:(Ljava/lang/Object;)Lcom/lunarclient/apollo/option/OptionBuilder;
+        44: checkcast     #85                 // class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder
+        47: invokevirtual #92                 // Method com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder.build:()Lcom/lunarclient/apollo/option/SimpleOption;
+        50: putstatic     #6                  // Field SEND_UPDATE_MESSAGE:Lcom/lunarclient/apollo/option/SimpleOption;
+        53: return
+}
+InnerClasses:
+     static #94; //class com/lunarclient/apollo/version/ApolloVersionManager$1
+     public static final #112= #111 of #148; //Platform=class com/lunarclient/apollo/ApolloPlatform$Platform of class com/lunarclient/apollo/ApolloPlatform
+     public static #254= #85 of #252; //SimpleOptionBuilder=class com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder of class com/lunarclient/apollo/option/SimpleOption
+     public static final #269= #225 of #221; //Assets=class com/lunarclient/apollo/api/response/VersionResponse$Assets of class com/lunarclient/apollo/api/response/VersionResponse
+     public static #290= #157 of #155; //VersionRequestBuilder=class com/lunarclient/apollo/api/request/VersionRequest$VersionRequestBuilder of class com/lunarclient/apollo/api/request/VersionRequest
+     public static #346= #211 of #209; //DownloadFileRequestBuilder=class com/lunarclient/apollo/api/request/DownloadFileRequest$DownloadFileRequestBuilder of class com/lunarclient/apollo/api/request/DownloadFileRequest
+     public static final #411= #410 of #413; //Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+BootstrapMethods:
+  0: #162 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #163 (Ljava/lang/Object;)V
+      #164 invokespecial com/lunarclient/apollo/version/ApolloVersionManager.lambda$checkForUpdates$0:(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/api/response/VersionResponse;)V
+      #165 (Lcom/lunarclient/apollo/api/response/VersionResponse;)V
+  1: #162 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #163 (Ljava/lang/Object;)V
+      #169 invokevirtual java/lang/Throwable.printStackTrace:()V
+      #170 (Ljava/lang/Throwable;)V
+  2: #162 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #163 (Ljava/lang/Object;)V
+      #216 invokespecial com/lunarclient/apollo/version/ApolloVersionManager.lambda$forceUpdate$1:(Ljava/util/function/Consumer;Ljava/io/File;Lcom/lunarclient/apollo/api/response/DownloadFileResponse;)V
+      #217 (Lcom/lunarclient/apollo/api/response/DownloadFileResponse;)V
+  3: #162 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #163 (Ljava/lang/Object;)V
+      #219 invokestatic com/lunarclient/apollo/version/ApolloVersionManager.lambda$forceUpdate$2:(Ljava/util/function/Consumer;Ljava/lang/Throwable;)V
+      #170 (Ljava/lang/Throwable;)V
+Classfile /D:/projects/Lunar-client-crack/fabric-mod/build/apollo-api-v5-measurements/raw-supported/classes/com/lunarclient/apollo/version/ApolloVersionManager$1.class
+  Last modified 29.11.2026; size 876 bytes
+  MD5 checksum 61040be8d53be7045fc76361d8b16bc1
+class com.lunarclient.apollo.version.ApolloVersionManager$1
+  minor version: 0
+  major version: 52
+  flags: ACC_SUPER, ACC_SYNTHETIC
+Constant pool:
+   #1 = Methodref          #20.#21        // com/lunarclient/apollo/ApolloPlatform$Platform.values:()[Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+   #2 = Fieldref           #9.#22         // com/lunarclient/apollo/version/ApolloVersionManager$1.$SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform:[I
+   #3 = Fieldref           #20.#23        // com/lunarclient/apollo/ApolloPlatform$Platform.BUKKIT:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+   #4 = Methodref          #20.#24        // com/lunarclient/apollo/ApolloPlatform$Platform.ordinal:()I
+   #5 = Class              #25            // java/lang/NoSuchFieldError
+   #6 = Fieldref           #20.#26        // com/lunarclient/apollo/ApolloPlatform$Platform.BUNGEE:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+   #7 = Fieldref           #20.#27        // com/lunarclient/apollo/ApolloPlatform$Platform.VELOCITY:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+   #8 = Fieldref           #20.#28        // com/lunarclient/apollo/ApolloPlatform$Platform.FOLIA:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+   #9 = Class              #29            // com/lunarclient/apollo/version/ApolloVersionManager$1
+  #10 = Class              #31            // java/lang/Object
+  #11 = Utf8               $SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform
+  #12 = Utf8               [I
+  #13 = Utf8               <clinit>
+  #14 = Utf8               ()V
+  #15 = Utf8               Code
+  #16 = Utf8               StackMapTable
+  #17 = Class              #25            // java/lang/NoSuchFieldError
+  #18 = Utf8               EnclosingMethod
+  #19 = Class              #32            // com/lunarclient/apollo/version/ApolloVersionManager
+  #20 = Class              #34            // com/lunarclient/apollo/ApolloPlatform$Platform
+  #21 = NameAndType        #36:#37        // values:()[Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+  #22 = NameAndType        #11:#12        // $SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform:[I
+  #23 = NameAndType        #38:#39        // BUKKIT:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+  #24 = NameAndType        #40:#41        // ordinal:()I
+  #25 = Utf8               java/lang/NoSuchFieldError
+  #26 = NameAndType        #42:#39        // BUNGEE:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+  #27 = NameAndType        #43:#39        // VELOCITY:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+  #28 = NameAndType        #44:#39        // FOLIA:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+  #29 = Utf8               com/lunarclient/apollo/version/ApolloVersionManager$1
+  #30 = Utf8               InnerClasses
+  #31 = Utf8               java/lang/Object
+  #32 = Utf8               com/lunarclient/apollo/version/ApolloVersionManager
+  #33 = Class              #45            // com/lunarclient/apollo/ApolloPlatform
+  #34 = Utf8               com/lunarclient/apollo/ApolloPlatform$Platform
+  #35 = Utf8               Platform
+  #36 = Utf8               values
+  #37 = Utf8               ()[Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+  #38 = Utf8               BUKKIT
+  #39 = Utf8               Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+  #40 = Utf8               ordinal
+  #41 = Utf8               ()I
+  #42 = Utf8               BUNGEE
+  #43 = Utf8               VELOCITY
+  #44 = Utf8               FOLIA
+  #45 = Utf8               com/lunarclient/apollo/ApolloPlatform
+{
+  static final int[] $SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform;
+    descriptor: [I
+    flags: ACC_STATIC, ACC_FINAL, ACC_SYNTHETIC
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=0
+         0: invokestatic  #1                  // Method com/lunarclient/apollo/ApolloPlatform$Platform.values:()[Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+         3: arraylength
+         4: newarray       int
+         6: putstatic     #2                  // Field $SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform:[I
+         9: getstatic     #2                  // Field $SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform:[I
+        12: getstatic     #3                  // Field com/lunarclient/apollo/ApolloPlatform$Platform.BUKKIT:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+        15: invokevirtual #4                  // Method com/lunarclient/apollo/ApolloPlatform$Platform.ordinal:()I
+        18: iconst_1
+        19: iastore
+        20: goto          24
+        23: astore_0
+        24: getstatic     #2                  // Field $SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform:[I
+        27: getstatic     #6                  // Field com/lunarclient/apollo/ApolloPlatform$Platform.BUNGEE:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+        30: invokevirtual #4                  // Method com/lunarclient/apollo/ApolloPlatform$Platform.ordinal:()I
+        33: iconst_2
+        34: iastore
+        35: goto          39
+        38: astore_0
+        39: getstatic     #2                  // Field $SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform:[I
+        42: getstatic     #7                  // Field com/lunarclient/apollo/ApolloPlatform$Platform.VELOCITY:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+        45: invokevirtual #4                  // Method com/lunarclient/apollo/ApolloPlatform$Platform.ordinal:()I
+        48: iconst_3
+        49: iastore
+        50: goto          54
+        53: astore_0
+        54: getstatic     #2                  // Field $SwitchMap$com$lunarclient$apollo$ApolloPlatform$Platform:[I
+        57: getstatic     #8                  // Field com/lunarclient/apollo/ApolloPlatform$Platform.FOLIA:Lcom/lunarclient/apollo/ApolloPlatform$Platform;
+        60: invokevirtual #4                  // Method com/lunarclient/apollo/ApolloPlatform$Platform.ordinal:()I
+        63: iconst_4
+        64: iastore
+        65: goto          69
+        68: astore_0
+        69: return
+      Exception table:
+         from    to  target type
+             9    20    23   Class java/lang/NoSuchFieldError
+            24    35    38   Class java/lang/NoSuchFieldError
+            39    50    53   Class java/lang/NoSuchFieldError
+            54    65    68   Class java/lang/NoSuchFieldError
+      StackMapTable: number_of_entries = 8
+        frame_type = 87 /* same_locals_1_stack_item */
+          stack = [ class java/lang/NoSuchFieldError ]
+        frame_type = 0 /* same */
+        frame_type = 77 /* same_locals_1_stack_item */
+          stack = [ class java/lang/NoSuchFieldError ]
+        frame_type = 0 /* same */
+        frame_type = 77 /* same_locals_1_stack_item */
+          stack = [ class java/lang/NoSuchFieldError ]
+        frame_type = 0 /* same */
+        frame_type = 77 /* same_locals_1_stack_item */
+          stack = [ class java/lang/NoSuchFieldError ]
+        frame_type = 0 /* same */
+}
+EnclosingMethod: #19.#0                 // com.lunarclient.apollo.version.ApolloVersionManager
+InnerClasses:
+     static #9; //class com/lunarclient/apollo/version/ApolloVersionManager$1
+     public static final #35= #20 of #33; //Platform=class com/lunarclient/apollo/ApolloPlatform$Platform of class com/lunarclient/apollo/ApolloPlatform
