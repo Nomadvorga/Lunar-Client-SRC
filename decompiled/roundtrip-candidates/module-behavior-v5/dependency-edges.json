@@ -1,0 +1,1089 @@
+{
+  "schema": "module-behavior-v5-typed-edges-1",
+  "contractSha256": "7dd9da96f22f3217a4eb1bce75c94653b3337f005a1aa56fd615134d5e4aa676",
+  "aliasPolicy": "Convenience aliases only; exact owners/methods/descriptors/PCs are authoritative. No name guess is promoted to a fact.",
+  "dependencies": [
+    {
+      "id": "registry-fps",
+      "kind": "constructs",
+      "from": "Registry",
+      "to": "FPS",
+      "statement": "Registry construction call site, not startup proof.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "Registry.m01"
+      ],
+      "sites": [
+        {
+          "witnessId": "Registry.m01",
+          "pc": 42,
+          "instruction": {
+            "pc": 42,
+            "op": "invokespecial",
+            "bytes": "b70149",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "name": "<init>",
+              "descriptor": "()V"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/FPS.java.txt",
+          "startLine": 17,
+          "endLine": 17,
+          "textSha256": "b680237567eda7f8563a845cecd22e8beddf085540eadeb8668358deed3aa0ea"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "registry-coordinates",
+      "kind": "constructs",
+      "from": "Registry",
+      "to": "Coordinates",
+      "statement": "Registry construction call site, not startup proof.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "Registry.m01"
+      ],
+      "sites": [
+        {
+          "witnessId": "Registry.m01",
+          "pc": 174,
+          "instruction": {
+            "pc": 174,
+            "op": "invokespecial",
+            "bytes": "b70148",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+              "name": "<init>",
+              "descriptor": "()V"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Coordinates.java.txt",
+          "startLine": 53,
+          "endLine": 53,
+          "textSha256": "ae04bd81b16fc1a9dbee514a3367821ae928c6701f827540edbdc2c7fab250d6"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "fps-base",
+      "kind": "inherits",
+      "from": "FPS",
+      "to": "NativeBase",
+      "statement": "Selected constructor invokes native superclass initializer.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "FPS.m00"
+      ],
+      "sites": [
+        {
+          "witnessId": "FPS.m00",
+          "pc": 2,
+          "instruction": {
+            "pc": 2,
+            "op": "invokespecial",
+            "bytes": "b70023",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "name": "<init>",
+              "descriptor": "(Z)V"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/FPS.java.txt",
+          "startLine": 17,
+          "endLine": 17,
+          "textSha256": "b680237567eda7f8563a845cecd22e8beddf085540eadeb8668358deed3aa0ea"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "fps-hud",
+      "kind": "attaches",
+      "from": "FPS",
+      "to": "TypedHud",
+      "statement": "Module installs the HUD component under its component key.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "FPS.m00"
+      ],
+      "sites": [
+        {
+          "witnessId": "FPS.m00",
+          "pc": 23,
+          "instruction": {
+            "pc": 23,
+            "op": "getstatic",
+            "bytes": "b2001b",
+            "operand": {
+              "kind": "field",
+              "owner": "com/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/CRHICOOOCRHRIIHHOHHCRHICHIHROC",
+              "name": "OIRHRHHCOOIOCRHOOCIHOOOROCHOIO",
+              "descriptor": "Lcom/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/RHRIIIOICIOOICOHOIHHIIRORHORIR;"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/FPS.java.txt",
+          "startLine": 18,
+          "endLine": 18,
+          "textSha256": "3710ffff23281045f8da0525964f6c561ff024f68b1595e16f1d3db1b1fdec69"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "coordinates-base",
+      "kind": "inherits",
+      "from": "Coordinates",
+      "to": "NativeBase",
+      "statement": "Selected constructor invokes native superclass initializer.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "Coordinates.m00"
+      ],
+      "sites": [
+        {
+          "witnessId": "Coordinates.m00",
+          "pc": 2,
+          "instruction": {
+            "pc": 2,
+            "op": "invokespecial",
+            "bytes": "b700a1",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "name": "<init>",
+              "descriptor": "(Z)V"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Coordinates.java.txt",
+          "startLine": 53,
+          "endLine": 53,
+          "textSha256": "ae04bd81b16fc1a9dbee514a3367821ae928c6701f827540edbdc2c7fab250d6"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "coordinates-hud",
+      "kind": "attaches",
+      "from": "Coordinates",
+      "to": "Combined",
+      "statement": "Module installs the HUD component under its component key.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "Coordinates.m00"
+      ],
+      "sites": [
+        {
+          "witnessId": "Coordinates.m00",
+          "pc": 315,
+          "instruction": {
+            "pc": 315,
+            "op": "getstatic",
+            "bytes": "b20079",
+            "operand": {
+              "kind": "field",
+              "owner": "com/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/CRHICOOOCRHRIIHHOHHCRHICHIHROC",
+              "name": "OIRHRHHCOOIOCRHOOCIHOOOROCHOIO",
+              "descriptor": "Lcom/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/RHRIIIOICIOOICOHOIHHIIRORHORIR;"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Coordinates.java.txt",
+          "startLine": 54,
+          "endLine": 54,
+          "textSha256": "7ab55e35186bc90d5832fae9558db14a1cfccedd3bd00525a6a9bd657ef3e9a9"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "coordinate-child-creation",
+      "kind": "constructs",
+      "from": "Coordinates",
+      "to": "CoordinateChild/BiomeChild/DirectionChild",
+      "statement": "Six child factories and separate declared order.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "Coordinates.m00"
+      ],
+      "sites": [
+        {
+          "witnessId": "Coordinates.m00",
+          "pc": 220,
+          "instruction": {
+            "pc": 220,
+            "op": "ldc",
+            "bytes": "1218",
+            "operand": {
+              "string": "X"
+            }
+          }
+        },
+        {
+          "witnessId": "Coordinates.m00",
+          "pc": 292,
+          "instruction": {
+            "pc": 292,
+            "op": "ldc",
+            "bytes": "120a",
+            "operand": {
+              "string": "Biome"
+            }
+          }
+        },
+        {
+          "witnessId": "Coordinates.m00",
+          "pc": 304,
+          "instruction": {
+            "pc": 304,
+            "op": "ldc",
+            "bytes": "120e",
+            "operand": {
+              "string": "Direction"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Coordinates.java.txt",
+          "startLine": 41,
+          "endLine": 50,
+          "textSha256": "28631d69de1277dbd790484b499bcd5b2cb24f5118c7a554c529016d4e96111e"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "biome-resource",
+      "kind": "declaresResource",
+      "from": "Coordinates",
+      "to": "BiomeResource",
+      "statement": "Resource acquisition is recorded; provider initialization is not proven.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "Coordinates.m00",
+        "NativeBase.m22"
+      ],
+      "sites": [
+        {
+          "witnessId": "Coordinates.m00",
+          "pc": 7,
+          "instruction": {
+            "pc": 7,
+            "op": "ldc",
+            "bytes": "122e",
+            "operand": {
+              "class": "com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI"
+            }
+          }
+        },
+        {
+          "witnessId": "NativeBase.m22",
+          "pc": 1,
+          "instruction": {
+            "pc": 1,
+            "op": "invokestatic",
+            "bytes": "b800a2",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+              "name": "OCOIRIOIHHHOOIRICRIOCRORIIOROI",
+              "descriptor": "(Ljava/lang/Class;)Lcom/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Coordinates.java.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "textSha256": "1a46d9f0605b0cd16722fcec93d2b069b08f90fab17b0804d6a6f1e454acee36"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "hud-render-subscriptions",
+      "kind": "registersCallback",
+      "from": "HudRenderer",
+      "to": "EventBus",
+      "statement": "Two static Class/lambda render bindings.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "HudRenderer.m33"
+      ],
+      "sites": [
+        {
+          "witnessId": "HudRenderer.m33",
+          "pc": 5,
+          "instruction": {
+            "pc": 5,
+            "op": "invokedynamic",
+            "bytes": "ba00ad0000",
+            "operand": {
+              "kind": "invokeDynamic",
+              "bootstrap": 2,
+              "name": "accept",
+              "descriptor": "()Ljava/util/function/Consumer;"
+            }
+          }
+        },
+        {
+          "witnessId": "HudRenderer.m33",
+          "pc": 10,
+          "instruction": {
+            "pc": 10,
+            "op": "invokevirtual",
+            "bytes": "b6008d",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+              "name": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+              "descriptor": "(Ljava/lang/Class;Ljava/util/function/Consumer;)V"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/HudRenderer.java.txt",
+          "startLine": 331,
+          "endLine": 334,
+          "textSha256": "d5b60b7be559a9ae80320a87086a9d688d1babb1fce3a88d53919ca29880ccc9"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "scope-subscriptions",
+      "kind": "registersCallback",
+      "from": "Scope",
+      "to": "EventBus",
+      "statement": "Scope activation adds its stored event consumers; deactivation unregisters.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "Scope.m07",
+        "Scope.m08"
+      ],
+      "sites": [
+        {
+          "witnessId": "Scope.m07",
+          "pc": 83,
+          "instruction": {
+            "pc": 83,
+            "op": "invokevirtual",
+            "bytes": "b60052",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+              "name": "priority",
+              "descriptor": "()I"
+            }
+          }
+        },
+        {
+          "witnessId": "Scope.m08",
+          "pc": 67,
+          "instruction": {
+            "pc": 67,
+            "op": "invokevirtual",
+            "bytes": "b60051",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+              "name": "CCOHOHHOORIICIHOICHORCHOHORHOR",
+              "descriptor": "()Ljava/util/function/Consumer;"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Scope.java.txt",
+          "startLine": 119,
+          "endLine": 138,
+          "textSha256": "e1c874637c807f0ebe83a5e0cafb6c469554a076d90c51f65d41277c92fa29c1"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "effective-state",
+      "kind": "guards",
+      "from": "NativeBase",
+      "to": "FPS/Coordinates/children",
+      "statement": "Parent/context/override/configured precedence.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "NativeBase.m05"
+      ],
+      "sites": [
+        {
+          "witnessId": "NativeBase.m05",
+          "pc": 21,
+          "instruction": {
+            "pc": 21,
+            "op": "invokeinterface",
+            "bytes": "b901180100",
+            "operand": {
+              "kind": "interfaceMethod",
+              "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+              "name": "isEnabled",
+              "descriptor": "()Z"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/NativeBase.java.txt",
+          "startLine": 114,
+          "endLine": 137,
+          "textSha256": "dac3b40e2399e863e9f8966d71468d7917614c11f4ddd2e7642be1d3920eae2f"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "scope-lifecycle",
+      "kind": "transitions",
+      "from": "EnabledContract",
+      "to": "Scope",
+      "statement": "Configured enabled transition updates module and scope.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "EnabledContract.m06"
+      ],
+      "sites": [
+        {
+          "witnessId": "EnabledContract.m06",
+          "pc": 378,
+          "instruction": {
+            "pc": 378,
+            "op": "invokeinterface",
+            "bytes": "b9003e0100",
+            "operand": {
+              "kind": "interfaceMethod",
+              "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+              "name": "updateEnabled",
+              "descriptor": "()V"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Manager.java.txt",
+          "startLine": 77,
+          "endLine": 89,
+          "textSha256": "43af304a943384908864b4834789facc80d446833bd9ed6804627570df3af3b0"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "combined-mode-gate",
+      "kind": "guards",
+      "from": "Combined",
+      "to": "Coordinates combined paint",
+      "statement": "Individual/chat/any-child predicate.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "Combined.m03"
+      ],
+      "sites": [
+        {
+          "witnessId": "Combined.m03",
+          "pc": 13,
+          "instruction": {
+            "pc": 13,
+            "op": "ifeq",
+            "bytes": "990005",
+            "target": 18
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Coordinates.java.txt",
+          "startLine": 166,
+          "endLine": 178,
+          "textSha256": "61d6fd167ccff965cd90e6a95e8447583cd3e51846d4cb312127b03f07a62d66"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "child-mode-gate",
+      "kind": "guards",
+      "from": "ChildPaint",
+      "to": "Coordinates individual paint",
+      "statement": "Opposite mode predicate and chat guard.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "ChildPaint.m01"
+      ],
+      "sites": [
+        {
+          "witnessId": "ChildPaint.m01",
+          "pc": 32,
+          "instruction": {
+            "pc": 32,
+            "op": "ifne",
+            "bytes": "9a0005",
+            "target": 37
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/CoordinateChild.java.txt",
+          "startLine": 122,
+          "endLine": 131,
+          "textSha256": "4e5eb90cae3f185a2a8072de26649d50db792b2e1e7be41dcd5bfcedef5b222e"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "render-providers",
+      "kind": "readsProvider",
+      "from": "FPS/Combined/DirectionChild",
+      "to": "Minecraft bridges",
+      "statement": "Debug FPS, bounding-box Y and yaw/count call boundaries.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "FPS.m03",
+        "Combined.m01",
+        "DirectionChild.m11"
+      ],
+      "sites": [
+        {
+          "witnessId": "FPS.m03",
+          "pc": 34,
+          "instruction": {
+            "pc": 34,
+            "op": "invokeinterface",
+            "bytes": "b9002a0100",
+            "operand": {
+              "kind": "interfaceMethod",
+              "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+              "name": "bridge$getDebugFPS",
+              "descriptor": "()I"
+            }
+          }
+        },
+        {
+          "witnessId": "Combined.m01",
+          "pc": 64,
+          "instruction": {
+            "pc": 64,
+            "op": "invokeinterface",
+            "bytes": "b900990100",
+            "operand": {
+              "kind": "interfaceMethod",
+              "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "name": "bridge$getMinY",
+              "descriptor": "()D"
+            }
+          }
+        },
+        {
+          "witnessId": "DirectionChild.m11",
+          "pc": 3,
+          "instruction": {
+            "pc": 3,
+            "op": "invokeinterface",
+            "bytes": "b9003b0100",
+            "operand": {
+              "kind": "interfaceMethod",
+              "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+              "name": "bridge$getRotationYaw",
+              "descriptor": "()D"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Coordinates.java.txt",
+          "startLine": 155,
+          "endLine": 155,
+          "textSha256": "f3c53565419812019f3572f2eeee0873ab0134d4ec9d345484d36f4c43ba7822"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/FPS.java.txt",
+          "startLine": 18,
+          "endLine": 18,
+          "textSha256": "3710ffff23281045f8da0525964f6c561ff024f68b1595e16f1d3db1b1fdec69"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "copy-input-gate",
+      "kind": "guards",
+      "from": "Keybind/Coordinates",
+      "to": "clipboard callback",
+      "statement": "Selected input helpers and callback body; full dispatcher is outside scope.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "Coordinates.m11",
+        "Keybind.m18"
+      ],
+      "sites": [
+        {
+          "witnessId": "Coordinates.m11",
+          "pc": 12,
+          "instruction": {
+            "pc": 12,
+            "op": "ifeq",
+            "bytes": "990004",
+            "target": 16
+          }
+        },
+        {
+          "witnessId": "Keybind.m18",
+          "pc": 1,
+          "instruction": {
+            "pc": 1,
+            "op": "invokevirtual",
+            "bytes": "b60041",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/ROHRORIOICHORHHHCRCIIRRHCCCOIR",
+              "name": "get",
+              "descriptor": "()Ljava/lang/Object;"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Coordinates.java.txt",
+          "startLine": 76,
+          "endLine": 85,
+          "textSha256": "5974208e44191057c7296fffc85d3b1e59de2849bc6691fa01d4dbd56eab8dca"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "config-resources",
+      "kind": "persists",
+      "from": "NativeBase",
+      "to": "priority-ordered configurable resources",
+      "statement": "Module serialization/load delegates to resources.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "NativeBase.m28",
+        "NativeBase.m29"
+      ],
+      "sites": [
+        {
+          "witnessId": "NativeBase.m28",
+          "pc": 2,
+          "instruction": {
+            "pc": 2,
+            "op": "invokevirtual",
+            "bytes": "b600d1",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "name": "HRHHIHCRCCIORIOOIIHROOIIRHIOHH",
+              "descriptor": "(Ljava/util/List;)Ljava/util/List;"
+            }
+          }
+        },
+        {
+          "witnessId": "NativeBase.m29",
+          "pc": 9,
+          "instruction": {
+            "pc": 9,
+            "op": "invokevirtual",
+            "bytes": "b600b9",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "descriptor": "(Lcom/google/gson/JsonObject;Ljava/util/List;)V"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/NativeBase.java.txt",
+          "startLine": 321,
+          "endLine": 324,
+          "textSha256": "6eb1c7e45dc392d97b3a483d9ae195c21d5a551e050271f9dc8489f76e8706c5"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "recording-snapshots",
+      "kind": "persists",
+      "from": "NativeBase",
+      "to": "recording map/action recorder",
+      "statement": "Guarded recording snapshots and input records, separate from disk and SERVER overrides.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "NativeBase.m09",
+        "NativeBase.m10"
+      ],
+      "sites": [
+        {
+          "witnessId": "NativeBase.m09",
+          "pc": 26,
+          "instruction": {
+            "pc": 26,
+            "op": "invokevirtual",
+            "bytes": "b600b1",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "name": "isRecording",
+              "descriptor": "()Z"
+            }
+          }
+        },
+        {
+          "witnessId": "NativeBase.m10",
+          "pc": 21,
+          "instruction": {
+            "pc": 21,
+            "op": "invokevirtual",
+            "bytes": "b600b1",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "name": "isRecording",
+              "descriptor": "()Z"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/NativeBase.java.txt",
+          "startLine": 179,
+          "endLine": 194,
+          "textSha256": "1a3f5f4879b3394b961f5a174a8ff66ebb21296909acbb5937514de856ea85ff"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "config-store",
+      "kind": "persists",
+      "from": "Manager",
+      "to": "Store",
+      "statement": "Manager calls file loader and save-on-close.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "Manager.m07",
+        "Manager.m12"
+      ],
+      "sites": [
+        {
+          "witnessId": "Manager.m07",
+          "pc": 46,
+          "instruction": {
+            "pc": 46,
+            "op": "invokespecial",
+            "bytes": "b7004c",
+            "operand": {
+              "kind": "interfaceMethod",
+              "owner": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO",
+              "name": "IOHICCCIICRHRCRRRHROIHCOCIOICI",
+              "descriptor": "()Z"
+            }
+          }
+        },
+        {
+          "witnessId": "Manager.m12",
+          "pc": 1,
+          "instruction": {
+            "pc": 1,
+            "op": "invokevirtual",
+            "bytes": "b60037",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "name": "HHRCIRORROORRCRIICRRHCROCOHOOH",
+              "descriptor": "()V"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Manager.java.txt",
+          "startLine": 140,
+          "endLine": 142,
+          "textSha256": "69943d4579ccd4d2513e4225084815dcced4115b4a9ce86214bede6af9f31cbc"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "config-migration",
+      "kind": "migrates",
+      "from": "Manager/Migration",
+      "to": "BracketMigration",
+      "statement": "Migration-before-load and selected bracket-color transformation; full chain is unresolved.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "Manager.m10",
+        "BracketMigration.m01"
+      ],
+      "sites": [
+        {
+          "witnessId": "Manager.m10",
+          "pc": 2,
+          "instruction": {
+            "pc": 2,
+            "op": "invokestatic",
+            "bytes": "b80030",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+              "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "descriptor": "(Ljava/lang/Object;Lcom/google/gson/JsonObject;)Z"
+            }
+          }
+        },
+        {
+          "witnessId": "BracketMigration.m01",
+          "pc": 49,
+          "instruction": {
+            "pc": 49,
+            "op": "ldc",
+            "bytes": "1201",
+            "operand": {
+              "string": "bracketColor"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/Manager.java.txt",
+          "startLine": 98,
+          "endLine": 101,
+          "textSha256": "5971dc1b1fa10437c56897ed0fc0582c2e1ad0d1bc5fecb5484ffe0d755d1d24"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/BracketMigration.java.txt",
+          "startLine": 23,
+          "endLine": 30,
+          "textSha256": "28786660a229864c7395818adf6949fd02c53330bcda40d7886897120e1f439f"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "hud-config",
+      "kind": "persists",
+      "from": "HudRenderer",
+      "to": "JSON HUD layout",
+      "statement": "Raw disk coordinates and separate doubled metadata export.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "HudRenderer.m20",
+        "HudRenderer.m21"
+      ],
+      "sites": [
+        {
+          "witnessId": "HudRenderer.m20",
+          "pc": 16,
+          "instruction": {
+            "pc": 16,
+            "op": "fmul",
+            "bytes": "6a"
+          }
+        },
+        {
+          "witnessId": "HudRenderer.m21",
+          "pc": 10,
+          "instruction": {
+            "pc": 10,
+            "op": "ldc",
+            "bytes": "1207",
+            "operand": {
+              "string": "x"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/HudRenderer.java.txt",
+          "startLine": 220,
+          "endLine": 224,
+          "textSha256": "0afe435442dba5e188196c77c59d62370735642ae06dac305696d2a102e8ab46"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "server-setting-override",
+      "kind": "overrides",
+      "from": "ApolloAdapter",
+      "to": "setting/child SERVER overrides",
+      "statement": "Null-clear or parse-and-apply.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "ApolloAdapter.m14"
+      ],
+      "sites": [
+        {
+          "witnessId": "ApolloAdapter.m14",
+          "pc": 11,
+          "instruction": {
+            "pc": 11,
+            "op": "getstatic",
+            "bytes": "b20059",
+            "operand": {
+              "kind": "field",
+              "owner": "com/moonsworth/lunar/client/COOCOOOHIOOOOCHRIRIRORHOHIOCHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "name": "SERVER",
+              "descriptor": "Lcom/moonsworth/lunar/client/COOCOOOHIOOOOCHRIRIRORHOHIOCHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/ApolloAdapter.java.txt",
+          "startLine": 207,
+          "endLine": 215,
+          "textSha256": "89b8539f30d044c34a4dfc67203872e45e6d5df5f46defa92ba26b99eb20e8c0"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "server-enabled-override",
+      "kind": "overrides",
+      "from": "ApolloAdapter",
+      "to": "EnabledOverride",
+      "statement": "Enabled override can temporarily mutate configured enabled and restore prior value.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "ApolloAdapter.m12",
+        "EnabledOverride.m01"
+      ],
+      "sites": [
+        {
+          "witnessId": "ApolloAdapter.m12",
+          "pc": 19,
+          "instruction": {
+            "pc": 19,
+            "op": "getstatic",
+            "bytes": "b20059",
+            "operand": {
+              "kind": "field",
+              "owner": "com/moonsworth/lunar/client/COOCOOOHIOOOOCHRIRIRORHOHIOCHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+              "name": "SERVER",
+              "descriptor": "Lcom/moonsworth/lunar/client/COOCOOOHIOOOOCHRIRIRORHOHIOCHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;"
+            }
+          }
+        },
+        {
+          "witnessId": "EnabledOverride.m01",
+          "pc": 314,
+          "instruction": {
+            "pc": 314,
+            "op": "invokeinterface",
+            "bytes": "b900630200",
+            "operand": {
+              "kind": "interfaceMethod",
+              "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OHICCRROROHOORIOHHOIHIHHIRCOHC",
+              "name": "setEnabled",
+              "descriptor": "(Z)V"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/EnabledOverride.java.txt",
+          "startLine": 85,
+          "endLine": 94,
+          "textSha256": "7cda5c8b5c576b97358f610ea8c2d55e66decf72876800ddb84c4aa2c56a03e6"
+        }
+      ],
+      "runtimeProven": false
+    },
+    {
+      "id": "status-broadcast",
+      "kind": "broadcasts",
+      "from": "ApolloBroadcast",
+      "to": "ConfigurableSettings sendPacket boundary",
+      "statement": "Guarded local send call; no transport delivery claim.",
+      "evidence": "STATIC",
+      "witnessIds": [
+        "ApolloBroadcast.m03"
+      ],
+      "sites": [
+        {
+          "witnessId": "ApolloBroadcast.m03",
+          "pc": 200,
+          "instruction": {
+            "pc": 200,
+            "op": "invokevirtual",
+            "bytes": "b6004b",
+            "operand": {
+              "kind": "method",
+              "owner": "com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+              "name": "sendPacket",
+              "descriptor": "(Lcom/google/protobuf/Message;)V"
+            }
+          }
+        }
+      ],
+      "sourceRefs": [
+        {
+          "path": "decompiled/roundtrip-candidates/module-behavior-v5/evidence/source/ApolloBroadcast.java.txt",
+          "startLine": 84,
+          "endLine": 85,
+          "textSha256": "bd0799afb4c48177fc7f4a3422a03a0d9910464b1ab12edb66913e2696dbe866"
+        }
+      ],
+      "runtimeProven": false
+    }
+  ]
+}
