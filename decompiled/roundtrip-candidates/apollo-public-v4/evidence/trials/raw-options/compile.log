@@ -1,0 +1,103 @@
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\apollo-public-v4\sources\com\lunarclient\apollo\option\OptionsImpl.java:52: error: incompatible types: Option<CAP#1,CAP#2,CAP#3> cannot be converted to C
+        Object object2 = this.options.get(((Option)(object = this.registry.get(((Option)object).getKey()))).getKey());
+                                                                              ^
+  where C,T are type-variables:
+    C extends Option<T,?,?> declared in method <T,C>get(C)
+    T extends Object declared in method <T,C>get(C)
+  where CAP#1,CAP#2,CAP#3 are fresh type-variables:
+    CAP#1 extends Object from capture of ?
+    CAP#2 extends OptionBuilder<CAP#1,CAP#2,CAP#3> from capture of ?
+    CAP#3 extends Option<CAP#1,CAP#2,CAP#3> from capture of ?
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\apollo-public-v4\sources\com\lunarclient\apollo\option\OptionsImpl.java:65: error: incompatible types: Option<CAP#1,CAP#2,CAP#3> cannot be converted to C
+        object = this.registry.get(((Option)object).getKey());
+                                  ^
+  where C,T are type-variables:
+    C extends Option<T,?,?> declared in method <T,C>get(@lombok.NonNull ApolloPlayer,C)
+    T extends Object declared in method <T,C>get(@lombok.NonNull ApolloPlayer,C)
+  where CAP#1,CAP#2,CAP#3 are fresh type-variables:
+    CAP#1 extends Object from capture of ?
+    CAP#2 extends OptionBuilder<CAP#1,CAP#2,CAP#3> from capture of ?
+    CAP#3 extends Option<CAP#1,CAP#2,CAP#3> from capture of ?
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\apollo-public-v4\sources\com\lunarclient\apollo\option\OptionsImpl.java:75: error: incompatible types: Option<CAP#1,CAP#2,CAP#3> cannot be converted to C
+        Object object2 = this.options.get(((Option)(object = this.registry.get(((Option)object).getKey()))).getKey());
+                                                                              ^
+  where C,T are type-variables:
+    C extends Option<T,?,?> declared in method <T,C>getDirect(C)
+    T extends Object declared in method <T,C>getDirect(C)
+  where CAP#1,CAP#2,CAP#3 are fresh type-variables:
+    CAP#1 extends Object from capture of ?
+    CAP#2 extends OptionBuilder<CAP#1,CAP#2,CAP#3> from capture of ?
+    CAP#3 extends Option<CAP#1,CAP#2,CAP#3> from capture of ?
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\apollo-public-v4\sources\com\lunarclient\apollo\option\OptionsImpl.java:76: error: incompatible types: bad type in conditional expression
+        return object2 == null ? Optional.empty() : Optional.of(object2);
+                                                               ^
+    inference variable T#1 has incompatible bounds
+      equality constraints: T#2
+      lower bounds: Object
+  where T#1,T#2,C are type-variables:
+    T#1 extends Object declared in method <T#1>of(T#1)
+    T#2 extends Object declared in method <T#2,C>getDirect(C)
+    C extends Option<T#2,?,?> declared in method <T#2,C>getDirect(C)
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\apollo-public-v4\sources\com\lunarclient\apollo\option\OptionsImpl.java:87: error: incompatible types: Option<CAP#1,CAP#2,CAP#3> cannot be converted to C
+        object = this.registry.get(((Option)object).getKey());
+                                  ^
+  where C,T are type-variables:
+    C extends Option<T,?,?> declared in method <T,C>getDirect(@lombok.NonNull ApolloPlayer,C)
+    T extends Object declared in method <T,C>getDirect(@lombok.NonNull ApolloPlayer,C)
+  where CAP#1,CAP#2,CAP#3 are fresh type-variables:
+    CAP#1 extends Object from capture of ?
+    CAP#2 extends OptionBuilder<CAP#1,CAP#2,CAP#3> from capture of ?
+    CAP#3 extends Option<CAP#1,CAP#2,CAP#3> from capture of ?
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\apollo-public-v4\sources\com\lunarclient\apollo\option\OptionsImpl.java:89: error: incompatible types: bad type in conditional expression
+        return v == null ? this.getDirect(object) : Optional.of(v);
+                                                               ^
+    inference variable T#1 has incompatible bounds
+      equality constraints: T#2
+      lower bounds: Object
+  where T#1,T#2,C are type-variables:
+    T#1 extends Object declared in method <T#1>of(T#1)
+    T#2 extends Object declared in method <T#2,C>getDirect(@lombok.NonNull ApolloPlayer,C)
+    C extends Option<T#2,?,?> declared in method <T#2,C>getDirect(@lombok.NonNull ApolloPlayer,C)
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\apollo-public-v4\sources\com\lunarclient\apollo\option\OptionsImpl.java:119: error: incompatible types: inference variable T#1 has incompatible bounds
+        T t4 = this.get(option);
+                       ^
+    equality constraints: CAP#1
+    upper bounds: T#2,Object
+  where T#1,C,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1,C>get(C)
+    C extends Option<T#1,?,?> declared in method <T#1,C>get(C)
+    T#2 extends Object declared in method <T#2>set(@lombok.NonNull ApolloPlayer,@lombok.NonNull Option<?,?,?>,T#2)
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object from capture of ?
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\apollo-public-v4\sources\com\lunarclient\apollo\option\OptionsImpl.java:161: error: incompatible types: Object cannot be converted to T
+        T t3 = this.playerOptions.computeIfAbsent(apolloPlayer.getUniqueId(), uUID -> Collections.synchronizedMap(new HashMap())).put(option.getKey(), t2);
+                                                                                                                                     ^
+  where T is a type-variable:
+    T extends Object declared in method <T>add(@lombok.NonNull ApolloPlayer,@lombok.NonNull Option<?,?,?>,T)
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\apollo-public-v4\sources\com\lunarclient\apollo\option\OptionsImpl.java:206: error: incompatible types: Object cannot be converted to T
+            Object object2 = biFunction.apply(option2, object);
+                                                       ^
+  where T is a type-variable:
+    T extends Object declared in method <T>replace(@lombok.NonNull Option<?,?,?>,@lombok.NonNull BiFunction<Option<?,?,?>,T,T>)
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\apollo-public-v4\sources\com\lunarclient\apollo\option\OptionsImpl.java:233: error: incompatible types: Object cannot be converted to T
+            Object object2 = biFunction.apply(option2, object);
+                                                       ^
+  where T is a type-variable:
+    T extends Object declared in method <T>replace(@lombok.NonNull ApolloPlayer,@lombok.NonNull Option<?,?,?>,@lombok.NonNull BiFunction<Option<?,?,?>,T,T>)
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\apollo-public-v4\sources\com\lunarclient\apollo\network\NetworkOptions.java:102: error: method valueOf in class Enum<E> cannot be applied to given types;
+            return Enum.valueOf(clazz, value.getStringValue());
+                       ^
+  required: Class<T>,String
+  found: Class<CAP#1>,String
+  reason: inference variable T has incompatible bounds
+    equality constraints: CAP#1
+    upper bounds: Enum<T>
+  where T,E are type-variables:
+    T extends Enum<T> declared in method <T>valueOf(Class<T>,String)
+    E extends Enum<E> declared in class Enum
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object from capture of ?
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+11 errors

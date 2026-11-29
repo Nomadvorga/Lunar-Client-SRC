@@ -1,0 +1,76 @@
+{
+  "schema": "apollo-public-v4-source-repairs-v1",
+  "repairs": [
+    {
+      "source": "com/lunarclient/apollo/option/OptionsImpl.java",
+      "rawPath": "decompiled/render-complete/raw/com/lunarclient/apollo/option/OptionsImpl.java",
+      "rawSha256": "9e2ab53f1807d8958c0068f6f51ba3fbb13003aea17d2afb6609e0425f8ead1f",
+      "candidatePath": "decompiled/roundtrip-candidates/apollo-public-v4/sources/com/lunarclient/apollo/option/OptionsImpl.java",
+      "candidateSha256": "246253e9b3283229a31bffab132989e0c1c94aaa20a609e460eccbfa2d5cf61e",
+      "basis": "Original method Signature attributes retain C extends Option<T,?,?>, T return and Optional<T>/BiFunction<Option<?,?,?>,T,T> types; erased code uses Option/Object. Explicit unchecked casts repair only lost source typing; they do not establish parity.",
+      "replacements": [
+        {
+          "old": "object = this.registry.get(((Option)object).getKey())",
+          "new": "object = (C)this.registry.get(((Option)object).getKey())",
+          "count": 4
+        },
+        {
+          "old": "Optional.of(object2)",
+          "new": "Optional.of((T)object2)",
+          "count": 1
+        },
+        {
+          "old": "Optional.of(v)",
+          "new": "Optional.of((T)v)",
+          "count": 1
+        },
+        {
+          "old": "T t4 = this.get(option);",
+          "new": "T t4 = (T)this.get(option);",
+          "count": 1
+        },
+        {
+          "old": "T t3 = this.playerOptions.computeIfAbsent",
+          "new": "T t3 = (T)this.playerOptions.computeIfAbsent",
+          "count": 1
+        },
+        {
+          "old": "biFunction.apply(option2, object)",
+          "new": "biFunction.apply(option2, (T)object)",
+          "count": 2
+        }
+      ],
+      "exactReplacementTextEqual": false,
+      "newlineNormalizationOnlyBeyondReplacements": true,
+      "rawCrlfCount": 0,
+      "candidateCrlfCount": 0,
+      "failedRawSnapshot": "decompiled/roundtrip-candidates/apollo-public-v4/evidence/trials/raw-options/sources/com/lunarclient/apollo/option/OptionsImpl.java",
+      "compilerFailureLog": "decompiled/roundtrip-candidates/apollo-public-v4/evidence/trials/raw-options/compile.log"
+    },
+    {
+      "source": "com/lunarclient/apollo/network/NetworkOptions.java",
+      "rawPath": "decompiled/render-complete/raw/com/lunarclient/apollo/network/NetworkOptions.java",
+      "rawSha256": "42d90331f7efcb49220369632078478d682b0cec06a7f7924d197802ebf3d90e",
+      "candidatePath": "decompiled/roundtrip-candidates/apollo-public-v4/sources/com/lunarclient/apollo/network/NetworkOptions.java",
+      "candidateSha256": "ecb86a8d07a6baeb3a67a7f063fe1f1db27a766f096a596ce2d234eb5c2a5b56",
+      "basis": "Class<?> cannot satisfy Enum.valueOf generic bound even after clazz.isEnum(); original invocation descriptor is (Class,String)Enum. A raw Class cast retains that erased invocation. No branch or annotation removed.",
+      "replacements": [
+        {
+          "old": "Enum.valueOf(clazz, value.getStringValue())",
+          "new": "Enum.valueOf((Class)clazz, value.getStringValue())",
+          "count": 1
+        }
+      ],
+      "exactReplacementTextEqual": false,
+      "newlineNormalizationOnlyBeyondReplacements": true,
+      "rawCrlfCount": 0,
+      "candidateCrlfCount": 0,
+      "failedRawSnapshot": "decompiled/roundtrip-candidates/apollo-public-v4/evidence/trials/raw-options/sources/com/lunarclient/apollo/network/NetworkOptions.java",
+      "compilerFailureLog": "decompiled/roundtrip-candidates/apollo-public-v4/evidence/trials/raw-options/compile.log"
+    }
+  ],
+  "unchangedAnnotations": true,
+  "classfileRepairs": false,
+  "originalBasis": "evidence/original-jdk8-verbose.txt",
+  "note": "Source typing repairs only, not claims of structural match. Final dispositions retain every strict UNRESOLVED/MISMATCH."
+}
