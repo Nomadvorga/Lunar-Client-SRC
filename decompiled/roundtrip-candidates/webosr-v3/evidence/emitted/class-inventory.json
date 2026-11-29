@@ -1,0 +1,6642 @@
+{
+  "scope": "preserved webosr.jar only; excluded from 17,432 Lunar-class metric",
+  "targetClassesLoadedOrExecuted": false,
+  "classCount": 37,
+  "nativeMethodCount": 56,
+  "externalDependencies": [
+    "java/lang/AutoCloseable",
+    "java/lang/Boolean",
+    "java/lang/Byte",
+    "java/lang/Character",
+    "java/lang/Class",
+    "java/lang/Double",
+    "java/lang/Enum",
+    "java/lang/Float",
+    "java/lang/FunctionalInterface",
+    "java/lang/IllegalAccessException",
+    "java/lang/IllegalArgumentException",
+    "java/lang/IllegalStateException",
+    "java/lang/Integer",
+    "java/lang/InterruptedException",
+    "java/lang/Long",
+    "java/lang/Number",
+    "java/lang/Object",
+    "java/lang/Record",
+    "java/lang/Runnable",
+    "java/lang/RuntimeException",
+    "java/lang/Short",
+    "java/lang/String",
+    "java/lang/System",
+    "java/lang/Thread",
+    "java/lang/Throwable",
+    "java/lang/UnsupportedOperationException",
+    "java/lang/Void",
+    "java/lang/annotation/Annotation",
+    "java/lang/annotation/ElementType",
+    "java/lang/annotation/Retention",
+    "java/lang/annotation/RetentionPolicy",
+    "java/lang/annotation/Target",
+    "java/lang/invoke/CallSite",
+    "java/lang/invoke/LambdaMetafactory",
+    "java/lang/invoke/MethodHandle",
+    "java/lang/invoke/MethodHandles",
+    "java/lang/invoke/MethodHandles$Lookup",
+    "java/lang/invoke/MethodType",
+    "java/lang/invoke/StringConcatFactory",
+    "java/lang/invoke/TypeDescriptor",
+    "java/lang/reflect/Method",
+    "java/lang/reflect/Modifier",
+    "java/lang/reflect/Parameter",
+    "java/lang/reflect/Type",
+    "java/lang/runtime/ObjectMethods",
+    "java/nio/ByteBuffer",
+    "java/nio/ByteOrder",
+    "java/util/Arrays",
+    "java/util/HashMap",
+    "java/util/Map",
+    "java/util/UUID",
+    "java/util/concurrent/ArrayBlockingQueue",
+    "java/util/concurrent/ConcurrentHashMap",
+    "java/util/concurrent/ExecutionException",
+    "java/util/concurrent/Future",
+    "java/util/concurrent/TimeUnit",
+    "java/util/concurrent/TimeoutException",
+    "java/util/function/BiConsumer"
+  ],
+  "classes": [
+    {
+      "entry": "com/moonsworth/webosr/BridgeValueCodec.class",
+      "name": "com/moonsworth/webosr/BridgeValueCodec",
+      "sha256": "53a8da6c818f0800f170bad920db4cd37c0e8d315e8c7bf2a8f38da36fcc49a5",
+      "bytes": 328,
+      "minor": 0,
+      "major": 60,
+      "flags": 1537,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "objectToString",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/String;",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Signature"
+          ]
+        }
+      ],
+      "attributes": [
+        "RuntimeVisibleAnnotations"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/BridgeValueCodec",
+        "java/lang/Class",
+        "java/lang/FunctionalInterface",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/NativeHandle.class",
+      "name": "com/moonsworth/webosr/NativeHandle",
+      "sha256": "038acf55dbd0f55e2b6656d6ea5f56f3fbad987383eeaab9c4be7c1bc7dad695",
+      "bytes": 329,
+      "minor": 0,
+      "major": 60,
+      "flags": 1057,
+      "superclass": "java/lang/Object",
+      "interfaces": [
+        "java/lang/AutoCloseable"
+      ],
+      "fields": [
+        {
+          "name": "handle",
+          "descriptor": "J",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(J)V",
+          "flags": 4,
+          "flagsHex": "0x0004",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "close",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "destroy",
+          "descriptor": "()V",
+          "flags": 1028,
+          "flagsHex": "0x0404",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/NativeHandle",
+        "java/lang/AutoCloseable",
+        "java/lang/Object"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/TextureHandler.class",
+      "name": "com/moonsworth/webosr/TextureHandler",
+      "sha256": "57aaec42bb4a83685cf3fa1a8f6d1538941364bbb84e318f5961b24ff81d1c46",
+      "bytes": 296,
+      "minor": 0,
+      "major": 60,
+      "flags": 1537,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "createTexture",
+          "descriptor": "(III)I",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "resizeTexture",
+          "descriptor": "(IIII)V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "uploadTexture",
+          "descriptor": "(ILjava/nio/ByteBuffer;IIIII)V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "readTexture",
+          "descriptor": "(ILjava/nio/ByteBuffer;III)V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "deleteTexture",
+          "descriptor": "(I)V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/TextureHandler",
+        "java/lang/Object",
+        "java/nio/ByteBuffer"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/config/BrowserConfig.class",
+      "name": "com/moonsworth/webosr/config/BrowserConfig",
+      "sha256": "4bb8b8d6d9b7d6922f2631a05a47255c138d3f8f6e75e1658e8385d87ddbd36a",
+      "bytes": 1208,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "width",
+          "descriptor": "I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "height",
+          "descriptor": "I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "initialScale",
+          "descriptor": "D",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "session",
+          "descriptor": "Lcom/moonsworth/webosr/wrappers/Session;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "eventHandler",
+          "descriptor": "Lcom/moonsworth/webosr/wrappers/Browser$Listener;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "initialFocus",
+          "descriptor": "Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "accelerated",
+          "descriptor": "Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "transparent",
+          "descriptor": "Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "images",
+          "descriptor": "Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "javascript",
+          "descriptor": "Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "compositing",
+          "descriptor": "Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "userAgent",
+          "descriptor": "Ljava/lang/String;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "fontFamilyStandard",
+          "descriptor": "Ljava/lang/String;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "fontFamilyFixed",
+          "descriptor": "Ljava/lang/String;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "fontFamilySerif",
+          "descriptor": "Ljava/lang/String;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "fontFamilySansSerif",
+          "descriptor": "Ljava/lang/String;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/config/BrowserConfig",
+        "com/moonsworth/webosr/wrappers/Browser",
+        "com/moonsworth/webosr/wrappers/Browser$Listener",
+        "com/moonsworth/webosr/wrappers/Session",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/config/EngineConfig.class",
+      "name": "com/moonsworth/webosr/config/EngineConfig",
+      "sha256": "268f4c903d961d09eabb15d68bcd2580bd2dc6346f5e34baba95a185cee2c0ed",
+      "bytes": 463,
+      "minor": 0,
+      "major": 60,
+      "flags": 1057,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "fileSystem",
+          "descriptor": "Lcom/moonsworth/webosr/handler/FileSystem;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "remoteDebugPort",
+          "descriptor": "Ljava/lang/Integer;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "clipboard",
+          "descriptor": "Lcom/moonsworth/webosr/handler/Clipboard;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "textureHandler",
+          "descriptor": "Lcom/moonsworth/webosr/TextureHandler;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "system",
+          "descriptor": "Lcom/moonsworth/webosr/config/SystemConfig;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/TextureHandler",
+        "com/moonsworth/webosr/config/EngineConfig",
+        "com/moonsworth/webosr/config/SystemConfig",
+        "com/moonsworth/webosr/handler/Clipboard",
+        "com/moonsworth/webosr/handler/FileSystem",
+        "java/lang/Integer",
+        "java/lang/Object"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/config/SystemConfig.class",
+      "name": "com/moonsworth/webosr/config/SystemConfig",
+      "sha256": "0f4b6be1331b3905f5b15a6808a7692c3a5288f57898576ddeb353de0c0e16e0",
+      "bytes": 225,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "display",
+          "descriptor": "J",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "window",
+          "descriptor": "J",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/config/SystemConfig",
+        "java/lang/Object"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/config/ThreadConfig.class",
+      "name": "com/moonsworth/webosr/config/ThreadConfig",
+      "sha256": "251090a8cea71d7678560cae56fcb8016af574e1ff82ed40c60d78b76946edf2",
+      "bytes": 269,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "idleTimer",
+          "descriptor": "D",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "renderTimer",
+          "descriptor": "D",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "updateTimer",
+          "descriptor": "D",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/config/ThreadConfig",
+        "java/lang/Object"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/config/UltralightConfig$EffectQuality.class",
+      "name": "com/moonsworth/webosr/config/UltralightConfig$EffectQuality",
+      "sha256": "48be84ec511c60df39c1742aa0e8f8952413b3c63cdc6277dd2a921e5c5e3eb6",
+      "bytes": 1365,
+      "minor": 0,
+      "major": 60,
+      "flags": 16433,
+      "superclass": "java/lang/Enum",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "LOW",
+          "descriptor": "Lcom/moonsworth/webosr/config/UltralightConfig$EffectQuality;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "MEDIUM",
+          "descriptor": "Lcom/moonsworth/webosr/config/UltralightConfig$EffectQuality;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "HIGH",
+          "descriptor": "Lcom/moonsworth/webosr/config/UltralightConfig$EffectQuality;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "$VALUES",
+          "descriptor": "[Lcom/moonsworth/webosr/config/UltralightConfig$EffectQuality;",
+          "flags": 4122,
+          "flagsHex": "0x101a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "values",
+          "descriptor": "()[Lcom/moonsworth/webosr/config/UltralightConfig$EffectQuality;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "valueOf",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/config/UltralightConfig$EffectQuality;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "fromValue",
+          "descriptor": "(I)Lcom/moonsworth/webosr/config/UltralightConfig$EffectQuality;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "toValue",
+          "descriptor": "()I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "$values",
+          "descriptor": "()[Lcom/moonsworth/webosr/config/UltralightConfig$EffectQuality;",
+          "flags": 4106,
+          "flagsHex": "0x100a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "flags": 8,
+          "flagsHex": "0x0008",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "Signature",
+        "NestHost",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "[Lcom/moonsworth/webosr/config/UltralightConfig$EffectQuality;",
+        "com/moonsworth/webosr/config/UltralightConfig",
+        "com/moonsworth/webosr/config/UltralightConfig$EffectQuality",
+        "java/lang/Class",
+        "java/lang/Enum",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/config/UltralightConfig$FontHinting.class",
+      "name": "com/moonsworth/webosr/config/UltralightConfig$FontHinting",
+      "sha256": "dcc5fa1712ca676b07950f6f60f7557eb612a5494e7ea975ce4a2d37aa5faaf9",
+      "bytes": 1405,
+      "minor": 0,
+      "major": 60,
+      "flags": 16433,
+      "superclass": "java/lang/Enum",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "SMOOTH",
+          "descriptor": "Lcom/moonsworth/webosr/config/UltralightConfig$FontHinting;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NORMAL",
+          "descriptor": "Lcom/moonsworth/webosr/config/UltralightConfig$FontHinting;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "MONOCHROME",
+          "descriptor": "Lcom/moonsworth/webosr/config/UltralightConfig$FontHinting;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NONE",
+          "descriptor": "Lcom/moonsworth/webosr/config/UltralightConfig$FontHinting;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "$VALUES",
+          "descriptor": "[Lcom/moonsworth/webosr/config/UltralightConfig$FontHinting;",
+          "flags": 4122,
+          "flagsHex": "0x101a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "values",
+          "descriptor": "()[Lcom/moonsworth/webosr/config/UltralightConfig$FontHinting;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "valueOf",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/config/UltralightConfig$FontHinting;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "fromValue",
+          "descriptor": "(I)Lcom/moonsworth/webosr/config/UltralightConfig$FontHinting;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "toValue",
+          "descriptor": "()I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "$values",
+          "descriptor": "()[Lcom/moonsworth/webosr/config/UltralightConfig$FontHinting;",
+          "flags": 4106,
+          "flagsHex": "0x100a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "flags": 8,
+          "flagsHex": "0x0008",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "Signature",
+        "NestHost",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "[Lcom/moonsworth/webosr/config/UltralightConfig$FontHinting;",
+        "com/moonsworth/webosr/config/UltralightConfig",
+        "com/moonsworth/webosr/config/UltralightConfig$FontHinting",
+        "java/lang/Class",
+        "java/lang/Enum",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/config/UltralightConfig.class",
+      "name": "com/moonsworth/webosr/config/UltralightConfig",
+      "sha256": "fb1f643315fbb20c75da53001c43e0541b570f98c2dcc6384ae0803688549b88",
+      "bytes": 1046,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "com/moonsworth/webosr/config/EngineConfig",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "resourcePath",
+          "descriptor": "Ljava/lang/String;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "effectQuality",
+          "descriptor": "Lcom/moonsworth/webosr/config/UltralightConfig$EffectQuality;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "fontHinting",
+          "descriptor": "Lcom/moonsworth/webosr/config/UltralightConfig$FontHinting;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "fontGamma",
+          "descriptor": "D",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "sampleSizeGPU",
+          "descriptor": "I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "overrideMemorySize",
+          "descriptor": "I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "bitmapAlignment",
+          "descriptor": "I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "animationTimer",
+          "descriptor": "D",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "scrollTimer",
+          "descriptor": "D",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "recycleTimer",
+          "descriptor": "D",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "NestMembers",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/config/EngineConfig",
+        "com/moonsworth/webosr/config/UltralightConfig",
+        "com/moonsworth/webosr/config/UltralightConfig$EffectQuality",
+        "com/moonsworth/webosr/config/UltralightConfig$FontHinting",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/handler/Clipboard.class",
+      "name": "com/moonsworth/webosr/handler/Clipboard",
+      "sha256": "10b4cc993545e9e0c2031ea35ca812f5daf57af76b13a1623cf304cd3b3ecf9a",
+      "bytes": 191,
+      "minor": 0,
+      "major": 60,
+      "flags": 1537,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "read",
+          "descriptor": "()Ljava/lang/String;",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "write",
+          "descriptor": "(Ljava/lang/String;)V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "clear",
+          "descriptor": "()V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/handler/Clipboard",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/handler/FileSystem$Payload.class",
+      "name": "com/moonsworth/webosr/handler/FileSystem$Payload",
+      "sha256": "546dcf08df38075dba8e3885aebe93c78a523a427152a51308bb6b3d69987795",
+      "bytes": 1587,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "java/lang/Record",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "buffer",
+          "descriptor": "Ljava/nio/ByteBuffer;",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "length",
+          "descriptor": "I",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "mimeType",
+          "descriptor": "Ljava/lang/String;",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "statusCode",
+          "descriptor": "I",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/nio/ByteBuffer;ILjava/lang/String;I)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "MethodParameters"
+          ]
+        },
+        {
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "flags": 17,
+          "flagsHex": "0x0011",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "hashCode",
+          "descriptor": "()I",
+          "flags": 17,
+          "flagsHex": "0x0011",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "flags": 17,
+          "flagsHex": "0x0011",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "buffer",
+          "descriptor": "()Ljava/nio/ByteBuffer;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "length",
+          "descriptor": "()I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "mimeType",
+          "descriptor": "()Ljava/lang/String;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "statusCode",
+          "descriptor": "()I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "NestHost",
+        "Record",
+        "BootstrapMethods",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/handler/FileSystem",
+        "com/moonsworth/webosr/handler/FileSystem$Payload",
+        "java/lang/Class",
+        "java/lang/Object",
+        "java/lang/Record",
+        "java/lang/String",
+        "java/lang/invoke/MethodHandle",
+        "java/lang/invoke/MethodHandles",
+        "java/lang/invoke/MethodHandles$Lookup",
+        "java/lang/invoke/TypeDescriptor",
+        "java/lang/runtime/ObjectMethods",
+        "java/nio/ByteBuffer"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/handler/FileSystem.class",
+      "name": "com/moonsworth/webosr/handler/FileSystem",
+      "sha256": "3cbadb1500a12893c3bbe419df1b156ee5cc8a03d8c0c7ceb65b8dced9f23b00",
+      "bytes": 356,
+      "minor": 0,
+      "major": 60,
+      "flags": 1537,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "onRequest",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/handler/FileSystem$Payload;",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "doesResourceExist",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [
+        "NestMembers",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/handler/FileSystem",
+        "com/moonsworth/webosr/handler/FileSystem$Payload",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/handler/FunctionJS.class",
+      "name": "com/moonsworth/webosr/handler/FunctionJS",
+      "sha256": "ce0af3a30915560639acd0fd2ed2ababda84bec64db0ed7515e67680abc9de7e",
+      "bytes": 456,
+      "minor": 0,
+      "major": 60,
+      "flags": 1537,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "invoke",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/PromiseJS;Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;[Ljava/lang/String;)V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Signature"
+          ]
+        }
+      ],
+      "attributes": [
+        "RuntimeVisibleAnnotations"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/handler/FunctionJS",
+        "com/moonsworth/webosr/wrappers/Browser",
+        "com/moonsworth/webosr/wrappers/PromiseJS",
+        "java/lang/FunctionalInterface",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/handler/Logger$Level.class",
+      "name": "com/moonsworth/webosr/handler/Logger$Level",
+      "sha256": "3901f5ee05bf43d78a87025c0a6261838dfa52676a9e5a4a0844b2ff22f295f2",
+      "bytes": 1281,
+      "minor": 0,
+      "major": 60,
+      "flags": 16433,
+      "superclass": "java/lang/Enum",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "DEBUG",
+          "descriptor": "Lcom/moonsworth/webosr/handler/Logger$Level;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "INFO",
+          "descriptor": "Lcom/moonsworth/webosr/handler/Logger$Level;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "WARNING",
+          "descriptor": "Lcom/moonsworth/webosr/handler/Logger$Level;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "ERROR",
+          "descriptor": "Lcom/moonsworth/webosr/handler/Logger$Level;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "$VALUES",
+          "descriptor": "[Lcom/moonsworth/webosr/handler/Logger$Level;",
+          "flags": 4122,
+          "flagsHex": "0x101a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "values",
+          "descriptor": "()[Lcom/moonsworth/webosr/handler/Logger$Level;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "valueOf",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/handler/Logger$Level;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "fromValue",
+          "descriptor": "(I)Lcom/moonsworth/webosr/handler/Logger$Level;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "getValue",
+          "descriptor": "()I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "$values",
+          "descriptor": "()[Lcom/moonsworth/webosr/handler/Logger$Level;",
+          "flags": 4106,
+          "flagsHex": "0x100a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "flags": 8,
+          "flagsHex": "0x0008",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "Signature",
+        "NestHost",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "[Lcom/moonsworth/webosr/handler/Logger$Level;",
+        "com/moonsworth/webosr/handler/Logger",
+        "com/moonsworth/webosr/handler/Logger$Level",
+        "java/lang/Class",
+        "java/lang/Enum",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/handler/Logger.class",
+      "name": "com/moonsworth/webosr/handler/Logger",
+      "sha256": "8d443b1a0416906bc8afe6323a0ca80257da4b73dfb1c6cd14509867e83fdf36",
+      "bytes": 469,
+      "minor": 0,
+      "major": 60,
+      "flags": 1537,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "onBrowserMessage",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Lcom/moonsworth/webosr/handler/Logger$Level;Ljava/lang/String;Ljava/lang/String;I)V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "onStandardOut",
+          "descriptor": "(Lcom/moonsworth/webosr/handler/Logger$Level;Ljava/lang/String;)V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "onStandardErr",
+          "descriptor": "(Lcom/moonsworth/webosr/handler/Logger$Level;Ljava/lang/String;)V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [
+        "NestMembers",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/handler/Logger",
+        "com/moonsworth/webosr/handler/Logger$Level",
+        "com/moonsworth/webosr/wrappers/Browser",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/input/Keyboard$Action.class",
+      "name": "com/moonsworth/webosr/input/Keyboard$Action",
+      "sha256": "99558422ee83ef6f803a515c7cdbf61951fc6952d1a3b04d58c5548d56de1684",
+      "bytes": 1286,
+      "minor": 0,
+      "major": 60,
+      "flags": 16433,
+      "superclass": "java/lang/Enum",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "DOWN",
+          "descriptor": "Lcom/moonsworth/webosr/input/Keyboard$Action;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "UP",
+          "descriptor": "Lcom/moonsworth/webosr/input/Keyboard$Action;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "CHAR",
+          "descriptor": "Lcom/moonsworth/webosr/input/Keyboard$Action;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "RAW_DOWN",
+          "descriptor": "Lcom/moonsworth/webosr/input/Keyboard$Action;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "$VALUES",
+          "descriptor": "[Lcom/moonsworth/webosr/input/Keyboard$Action;",
+          "flags": 4122,
+          "flagsHex": "0x101a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "values",
+          "descriptor": "()[Lcom/moonsworth/webosr/input/Keyboard$Action;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "valueOf",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/input/Keyboard$Action;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "getValue",
+          "descriptor": "()I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "fromValue",
+          "descriptor": "(I)Lcom/moonsworth/webosr/input/Keyboard$Action;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "$values",
+          "descriptor": "()[Lcom/moonsworth/webosr/input/Keyboard$Action;",
+          "flags": 4106,
+          "flagsHex": "0x100a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "flags": 8,
+          "flagsHex": "0x0008",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "Signature",
+        "NestHost",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "[Lcom/moonsworth/webosr/input/Keyboard$Action;",
+        "com/moonsworth/webosr/input/Keyboard",
+        "com/moonsworth/webosr/input/Keyboard$Action",
+        "java/lang/Class",
+        "java/lang/Enum",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/input/Keyboard.class",
+      "name": "com/moonsworth/webosr/input/Keyboard",
+      "sha256": "c5a30d4343feca34f5b2476de9ec839d4f51216feaa37cdebccad9226823dea9",
+      "bytes": 264,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "NestMembers",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/input/Keyboard",
+        "com/moonsworth/webosr/input/Keyboard$Action",
+        "java/lang/Object"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/input/Modifiers.class",
+      "name": "com/moonsworth/webosr/input/Modifiers",
+      "sha256": "8c18cec9c571876093eccf8b2d99a992d3471e49dc657b9d4313815108deeef8",
+      "bytes": 1851,
+      "minor": 0,
+      "major": 60,
+      "flags": 16433,
+      "superclass": "java/lang/Enum",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "CAPS_LOCK",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "SHIFT",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "CONTROL",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "ALT",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "SUPER",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "LEFT_MOUSE_BUTTON",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "RIGHT_MOUSE_BUTTON",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "MIDDLE_MOUSE_BUTTON",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NUM_LOCK",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "KEY_PAD",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "LEFT",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "RIGHT",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "REPEAT",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "SYSTEM_KEY",
+          "descriptor": "Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "mask",
+          "descriptor": "I",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "$VALUES",
+          "descriptor": "[Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 4122,
+          "flagsHex": "0x101a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "values",
+          "descriptor": "()[Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "valueOf",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;II)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "toMask",
+          "descriptor": "([Lcom/moonsworth/webosr/input/Modifiers;)I",
+          "flags": 137,
+          "flagsHex": "0x0089",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "getMask",
+          "descriptor": "()I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "$values",
+          "descriptor": "()[Lcom/moonsworth/webosr/input/Modifiers;",
+          "flags": 4106,
+          "flagsHex": "0x100a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "flags": 8,
+          "flagsHex": "0x0008",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "Signature"
+      ],
+      "dependencies": [
+        "[Lcom/moonsworth/webosr/input/Modifiers;",
+        "com/moonsworth/webosr/input/Modifiers",
+        "java/lang/Class",
+        "java/lang/Enum",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/input/Mouse$Action.class",
+      "name": "com/moonsworth/webosr/input/Mouse$Action",
+      "sha256": "7fa79117d00534e1b37f941f17c2241f085b9f088bd70f9a5a7dba7a0ed065d6",
+      "bytes": 1212,
+      "minor": 0,
+      "major": 60,
+      "flags": 16433,
+      "superclass": "java/lang/Enum",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "DOWN",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Action;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "UP",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Action;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "MOVED",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Action;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "$VALUES",
+          "descriptor": "[Lcom/moonsworth/webosr/input/Mouse$Action;",
+          "flags": 4122,
+          "flagsHex": "0x101a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "values",
+          "descriptor": "()[Lcom/moonsworth/webosr/input/Mouse$Action;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "valueOf",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/input/Mouse$Action;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "fromValue",
+          "descriptor": "(I)Lcom/moonsworth/webosr/input/Mouse$Action;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "getValue",
+          "descriptor": "()I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "$values",
+          "descriptor": "()[Lcom/moonsworth/webosr/input/Mouse$Action;",
+          "flags": 4106,
+          "flagsHex": "0x100a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "flags": 8,
+          "flagsHex": "0x0008",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "Signature",
+        "NestHost",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "[Lcom/moonsworth/webosr/input/Mouse$Action;",
+        "com/moonsworth/webosr/input/Mouse",
+        "com/moonsworth/webosr/input/Mouse$Action",
+        "java/lang/Class",
+        "java/lang/Enum",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/input/Mouse$Button.class",
+      "name": "com/moonsworth/webosr/input/Mouse$Button",
+      "sha256": "fb99860a4b1815094e73e9a1ad7dfb349c914c8b87c7160062a5ec0404fbacad",
+      "bytes": 1263,
+      "minor": 0,
+      "major": 60,
+      "flags": 16433,
+      "superclass": "java/lang/Enum",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "LEFT",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Button;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "MIDDLE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Button;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "RIGHT",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Button;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NONE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Button;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "$VALUES",
+          "descriptor": "[Lcom/moonsworth/webosr/input/Mouse$Button;",
+          "flags": 4122,
+          "flagsHex": "0x101a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "values",
+          "descriptor": "()[Lcom/moonsworth/webosr/input/Mouse$Button;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "valueOf",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/input/Mouse$Button;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "fromValue",
+          "descriptor": "(I)Lcom/moonsworth/webosr/input/Mouse$Button;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "getValue",
+          "descriptor": "()I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "$values",
+          "descriptor": "()[Lcom/moonsworth/webosr/input/Mouse$Button;",
+          "flags": 4106,
+          "flagsHex": "0x100a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "flags": 8,
+          "flagsHex": "0x0008",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "Signature",
+        "NestHost",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "[Lcom/moonsworth/webosr/input/Mouse$Button;",
+        "com/moonsworth/webosr/input/Mouse",
+        "com/moonsworth/webosr/input/Mouse$Button",
+        "java/lang/Class",
+        "java/lang/Enum",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/input/Mouse$Cursor.class",
+      "name": "com/moonsworth/webosr/input/Mouse$Cursor",
+      "sha256": "04366a08f1165551742802d3e29511f8d18a2f4463395dada82a18374edf4349",
+      "bytes": 3596,
+      "minor": 0,
+      "major": 60,
+      "flags": 16433,
+      "superclass": "java/lang/Enum",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "POINTER",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "CROSS",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "HAND",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "I_BEAM",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "WAIT",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "HELP",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "EAST_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NORTH_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NORTH_EAST_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NORTH_WEST_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "SOUTH_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "SOUTH_EAST_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "SOUTH_WEST_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "WEST_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NORTH_SOUTH_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "EAST_WEST_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NORTH_EAST_SOUTH_WEST_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NORTH_WEST_SOUTH_EAST_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "COLUMN_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "ROW_RESIZE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "MIDDLE_PANNING",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "EAST_PANNING",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NORTH_PANNING",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NORTH_EAST_PANNING",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NORTH_WEST_PANNING",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "SOUTH_PANNING",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "SOUTH_EAST_PANNING",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "SOUTH_WEST_PANNING",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "WEST_PANNING",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "MOVE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "VERTICAL_TEXT",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "CELL",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "CONTEXT_MENU",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "ALIAS",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "PROGRESS",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NO_DROP",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "COPY",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NONE",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "NOT_ALLOWED",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "ZOOM_IN",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "ZOOM_OUT",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "GRAB",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "GRABBING",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "CUSTOM",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "PASS_THROUGH",
+          "descriptor": "Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 16409,
+          "flagsHex": "0x4019",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "$VALUES",
+          "descriptor": "[Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 4122,
+          "flagsHex": "0x101a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "values",
+          "descriptor": "()[Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "valueOf",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "fromValue",
+          "descriptor": "(I)Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "getValue",
+          "descriptor": "()I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "$values",
+          "descriptor": "()[Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+          "flags": 4106,
+          "flagsHex": "0x100a",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "flags": 8,
+          "flagsHex": "0x0008",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "Signature",
+        "NestHost",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "[Lcom/moonsworth/webosr/input/Mouse$Cursor;",
+        "com/moonsworth/webosr/input/Mouse",
+        "com/moonsworth/webosr/input/Mouse$Cursor",
+        "java/lang/Class",
+        "java/lang/Enum",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/input/Mouse.class",
+      "name": "com/moonsworth/webosr/input/Mouse",
+      "sha256": "42eb02fd0c3eab5763b2ffec6cb6594dc0ab472bf8213cca9d39ac08623ec442",
+      "bytes": 388,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "NestMembers",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/input/Mouse",
+        "com/moonsworth/webosr/input/Mouse$Action",
+        "com/moonsworth/webosr/input/Mouse$Button",
+        "com/moonsworth/webosr/input/Mouse$Cursor",
+        "java/lang/Object"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/javascript/CallbackJS.class",
+      "name": "com/moonsworth/webosr/javascript/CallbackJS",
+      "sha256": "19cf8d246aabe26415a246b72272242b65b1d58799368b97a1d18b5ae539ebc4",
+      "bytes": 454,
+      "minor": 0,
+      "major": 60,
+      "flags": 9729,
+      "superclass": "java/lang/Object",
+      "interfaces": [
+        "java/lang/annotation/Annotation"
+      ],
+      "fields": [],
+      "methods": [
+        {
+          "name": "value",
+          "descriptor": "()Ljava/lang/String;",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "async",
+          "descriptor": "()Z",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "AnnotationDefault"
+          ]
+        }
+      ],
+      "attributes": [
+        "RuntimeVisibleAnnotations"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/javascript/CallbackJS",
+        "java/lang/Object",
+        "java/lang/String",
+        "java/lang/annotation/Annotation",
+        "java/lang/annotation/ElementType",
+        "java/lang/annotation/Retention",
+        "java/lang/annotation/RetentionPolicy",
+        "java/lang/annotation/Target"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair.class",
+      "name": "com/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair",
+      "sha256": "1ada1da4a9d6b94eaf5ee211048d744cf9452854afc00c36704225021bc2eff5",
+      "bytes": 2849,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "java/lang/Record",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "instance",
+          "descriptor": "Ljava/lang/Object;",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "method",
+          "descriptor": "Ljava/lang/invoke/MethodHandle;",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "async",
+          "descriptor": "Z",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "passInstance",
+          "descriptor": "Z",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "params",
+          "descriptor": "[Ljava/lang/reflect/Parameter;",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "returnType",
+          "descriptor": "Ljava/lang/Class;",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Signature"
+          ]
+        },
+        {
+          "name": "hasBrowser",
+          "descriptor": "Z",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "hasPromiseJS",
+          "descriptor": "Z",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "promiseValueType",
+          "descriptor": "Ljava/lang/Class;",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Signature"
+          ]
+        },
+        {
+          "name": "hasStringArray",
+          "descriptor": "Z",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "requiredJsArgCount",
+          "descriptor": "I",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/invoke/MethodHandle;ZZ[Ljava/lang/reflect/Parameter;Ljava/lang/Class;ZZLjava/lang/Class;ZI)V",
+          "flags": 4,
+          "flagsHex": "0x0004",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "MethodParameters",
+            "Signature"
+          ]
+        },
+        {
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "flags": 17,
+          "flagsHex": "0x0011",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "hashCode",
+          "descriptor": "()I",
+          "flags": 17,
+          "flagsHex": "0x0011",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "flags": 17,
+          "flagsHex": "0x0011",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "instance",
+          "descriptor": "()Ljava/lang/Object;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "method",
+          "descriptor": "()Ljava/lang/invoke/MethodHandle;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "async",
+          "descriptor": "()Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "passInstance",
+          "descriptor": "()Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "params",
+          "descriptor": "()[Ljava/lang/reflect/Parameter;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "returnType",
+          "descriptor": "()Ljava/lang/Class;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "hasBrowser",
+          "descriptor": "()Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "hasPromiseJS",
+          "descriptor": "()Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "promiseValueType",
+          "descriptor": "()Ljava/lang/Class;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "hasStringArray",
+          "descriptor": "()Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "requiredJsArgCount",
+          "descriptor": "()I",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "NestHost",
+        "Record",
+        "BootstrapMethods",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/javascript/FunctionBus",
+        "com/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair",
+        "java/lang/Class",
+        "java/lang/Object",
+        "java/lang/Record",
+        "java/lang/String",
+        "java/lang/invoke/MethodHandle",
+        "java/lang/invoke/MethodHandles",
+        "java/lang/invoke/MethodHandles$Lookup",
+        "java/lang/invoke/TypeDescriptor",
+        "java/lang/reflect/Parameter",
+        "java/lang/runtime/ObjectMethods"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/javascript/FunctionBus.class",
+      "name": "com/moonsworth/webosr/javascript/FunctionBus",
+      "sha256": "8351dcd6086e2051a055d9e27da79eb1809eacde5ce2b1f9721b74c88faec9f4",
+      "bytes": 11378,
+      "minor": 0,
+      "major": 60,
+      "flags": 33,
+      "superclass": "java/lang/Object",
+      "interfaces": [
+        "com/moonsworth/webosr/handler/FunctionJS"
+      ],
+      "fields": [
+        {
+          "name": "MAIN_ACTOR_QUEUE",
+          "descriptor": "Ljava/util/concurrent/ArrayBlockingQueue;",
+          "flags": 28,
+          "flagsHex": "0x001c",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Signature"
+          ]
+        },
+        {
+          "name": "children",
+          "descriptor": "Ljava/util/Map;",
+          "flags": 20,
+          "flagsHex": "0x0014",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Signature"
+          ]
+        },
+        {
+          "name": "routines",
+          "descriptor": "Ljava/util/Map;",
+          "flags": 20,
+          "flagsHex": "0x0014",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Signature"
+          ]
+        },
+        {
+          "name": "cache",
+          "descriptor": "Ljava/util/Map;",
+          "flags": 20,
+          "flagsHex": "0x0014",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Signature"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "consumeMainActorQueue",
+          "descriptor": "()V",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "registerChild",
+          "descriptor": "(Ljava/lang/String;Lcom/moonsworth/webosr/javascript/FunctionBus;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "unregisterChild",
+          "descriptor": "(Ljava/lang/String;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "subscribe",
+          "descriptor": "(Ljava/lang/Object;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "invoke",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/PromiseJS;Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;[Ljava/lang/String;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "buildInvocationParameters",
+          "descriptor": "(Lcom/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair;Lcom/moonsworth/webosr/wrappers/PromiseJS;Lcom/moonsworth/webosr/wrappers/Browser;[Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/Object;",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "asBridgeCodec",
+          "descriptor": "()Lcom/moonsworth/webosr/BridgeValueCodec;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "isExplicitTarget",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "completePromiseIfNeeded",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/PromiseJS;Lcom/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair;Ljava/lang/Object;)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "stringToObject",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
+          "flags": 4,
+          "flagsHex": "0x0004",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "objectToString",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/String;",
+          "flags": 4,
+          "flagsHex": "0x0004",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "lambda$invoke$0",
+          "descriptor": "(Lcom/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair;[Ljava/lang/Object;Lcom/moonsworth/webosr/wrappers/PromiseJS;)V",
+          "flags": 4098,
+          "flagsHex": "0x1002",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "flags": 8,
+          "flagsHex": "0x0008",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "NestMembers",
+        "BootstrapMethods",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "[Ljava/lang/Object;",
+        "[Ljava/lang/String;",
+        "[Ljava/lang/reflect/Method;",
+        "[Ljava/lang/reflect/Parameter;",
+        "com/moonsworth/webosr/BridgeValueCodec",
+        "com/moonsworth/webosr/handler/FunctionJS",
+        "com/moonsworth/webosr/javascript/CallbackJS",
+        "com/moonsworth/webosr/javascript/FunctionBus",
+        "com/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair",
+        "com/moonsworth/webosr/wrappers/Browser",
+        "com/moonsworth/webosr/wrappers/PromiseJS",
+        "java/lang/Boolean",
+        "java/lang/Byte",
+        "java/lang/Character",
+        "java/lang/Class",
+        "java/lang/Double",
+        "java/lang/Enum",
+        "java/lang/Float",
+        "java/lang/IllegalAccessException",
+        "java/lang/IllegalArgumentException",
+        "java/lang/Integer",
+        "java/lang/Long",
+        "java/lang/Number",
+        "java/lang/Object",
+        "java/lang/Runnable",
+        "java/lang/RuntimeException",
+        "java/lang/Short",
+        "java/lang/String",
+        "java/lang/Throwable",
+        "java/lang/Void",
+        "java/lang/annotation/Annotation",
+        "java/lang/invoke/CallSite",
+        "java/lang/invoke/LambdaMetafactory",
+        "java/lang/invoke/MethodHandle",
+        "java/lang/invoke/MethodHandles",
+        "java/lang/invoke/MethodHandles$Lookup",
+        "java/lang/invoke/MethodType",
+        "java/lang/invoke/StringConcatFactory",
+        "java/lang/reflect/Method",
+        "java/lang/reflect/Modifier",
+        "java/lang/reflect/Parameter",
+        "java/lang/reflect/Type",
+        "java/util/Arrays",
+        "java/util/HashMap",
+        "java/util/Map",
+        "java/util/UUID",
+        "java/util/concurrent/ArrayBlockingQueue",
+        "java/util/concurrent/ConcurrentHashMap"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/wrappers/Browser$Listener.class",
+      "name": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "sha256": "5fb3bf545f14b7db5d64bb525532d23b28fd6d07f2d4b2a0091271e0692d8fee",
+      "bytes": 1918,
+      "minor": 0,
+      "major": 60,
+      "flags": 1537,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "onBeginLoad",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;JZLjava/lang/String;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onFinishLoad",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;JZLjava/lang/String;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onFailLoading",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;JZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onWindowObjectReady",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;JZLjava/lang/String;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onDocumentReady",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;JZLjava/lang/String;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onUpdateHistory",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onNetworkRequest",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onEnforcePublicKey",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onChangeTitle",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onChangeURL",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onChangeTooltip",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onRequestClose",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onCursorChange",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Lcom/moonsworth/webosr/input/Mouse$Cursor;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onCursorChange",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;I)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "onCreateChild",
+          "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;Ljava/lang/String;ZIIII)Lcom/moonsworth/webosr/wrappers/Browser;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [
+        "NestHost",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/input/Mouse",
+        "com/moonsworth/webosr/input/Mouse$Cursor",
+        "com/moonsworth/webosr/wrappers/Browser",
+        "com/moonsworth/webosr/wrappers/Browser$Listener",
+        "java/lang/Object",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/wrappers/Browser.class",
+      "name": "com/moonsworth/webosr/wrappers/Browser",
+      "sha256": "77015043c20b59fd58147bd8edebebaf7688c04ee7ce5b00364c83a40bca5f1e",
+      "bytes": 1650,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "com/moonsworth/webosr/NativeHandle",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(J)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "loadURL",
+          "descriptor": "(Ljava/lang/String;)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "getURL",
+          "descriptor": "()Ljava/lang/String;",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "next",
+          "descriptor": "()V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "previous",
+          "descriptor": "()V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "reload",
+          "descriptor": "()V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "stopLoad",
+          "descriptor": "()V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "hasFocus",
+          "descriptor": "()Z",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "setFocus",
+          "descriptor": "(Z)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "hasInputFocus",
+          "descriptor": "()Z",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "triggerResize",
+          "descriptor": "(II)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "triggerKeyEvent",
+          "descriptor": "(Ljava/lang/String;ILjava/lang/String;ILcom/moonsworth/webosr/input/Keyboard$Action;I)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "triggerMouseEvent",
+          "descriptor": "(Lcom/moonsworth/webosr/input/Mouse$Button;Lcom/moonsworth/webosr/input/Mouse$Action;III)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "triggerMouseEvent",
+          "descriptor": "(IIIII)V",
+          "flags": 258,
+          "flagsHex": "0x0102",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "triggerKeyEvent",
+          "descriptor": "(Ljava/lang/String;ILjava/lang/String;III)V",
+          "flags": 258,
+          "flagsHex": "0x0102",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "triggerScrollEvent",
+          "descriptor": "(IIIII)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "getTexture",
+          "descriptor": "()I",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "setDeviceScaleFactor",
+          "descriptor": "(D)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "getWidth",
+          "descriptor": "()I",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "getHeight",
+          "descriptor": "()I",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "eval",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/wrappers/NativeFuture;",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "evalNoResult",
+          "descriptor": "(Ljava/lang/String;)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "bindFunction",
+          "descriptor": "(Ljava/lang/String;Lcom/moonsworth/webosr/handler/FunctionJS;)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "unbindFunction",
+          "descriptor": "(Ljava/lang/String;)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "createInspector",
+          "descriptor": "()V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "destroy",
+          "descriptor": "()V",
+          "flags": 260,
+          "flagsHex": "0x0104",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [
+        "NestMembers",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/NativeHandle",
+        "com/moonsworth/webosr/handler/FunctionJS",
+        "com/moonsworth/webosr/input/Keyboard",
+        "com/moonsworth/webosr/input/Keyboard$Action",
+        "com/moonsworth/webosr/input/Mouse",
+        "com/moonsworth/webosr/input/Mouse$Action",
+        "com/moonsworth/webosr/input/Mouse$Button",
+        "com/moonsworth/webosr/wrappers/Browser",
+        "com/moonsworth/webosr/wrappers/Browser$Listener",
+        "com/moonsworth/webosr/wrappers/NativeFuture",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/wrappers/NativeFuture.class",
+      "name": "com/moonsworth/webosr/wrappers/NativeFuture",
+      "sha256": "ce6cf9fb2eb0e8ed128027232a4913d9337c84d54c7f0d53677d1c0e88968e59",
+      "bytes": 1131,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "com/moonsworth/webosr/NativeHandle",
+      "interfaces": [
+        "java/util/concurrent/Future"
+      ],
+      "fields": [],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(J)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "isUndefined",
+          "descriptor": "()Z",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "get",
+          "descriptor": "(JLjava/util/concurrent/TimeUnit;)Ljava/lang/String;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "get",
+          "descriptor": "()Ljava/lang/String;",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "isDone",
+          "descriptor": "()Z",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "isCancelled",
+          "descriptor": "()Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "cancel",
+          "descriptor": "(Z)Z",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "destroy",
+          "descriptor": "()V",
+          "flags": 260,
+          "flagsHex": "0x0104",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "get0",
+          "descriptor": "(J)Ljava/lang/String;",
+          "flags": 258,
+          "flagsHex": "0x0102",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "get",
+          "descriptor": "(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;",
+          "flags": 4161,
+          "flagsHex": "0x1041",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": true,
+          "attributes": [
+            "Code",
+            "Exceptions"
+          ]
+        },
+        {
+          "name": "get",
+          "descriptor": "()Ljava/lang/Object;",
+          "flags": 4161,
+          "flagsHex": "0x1041",
+          "native": false,
+          "abstract": false,
+          "synthetic": true,
+          "bridge": true,
+          "attributes": [
+            "Code",
+            "Exceptions"
+          ]
+        }
+      ],
+      "attributes": [
+        "Signature"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/NativeHandle",
+        "com/moonsworth/webosr/wrappers/NativeFuture",
+        "java/lang/InterruptedException",
+        "java/lang/Object",
+        "java/lang/String",
+        "java/lang/UnsupportedOperationException",
+        "java/util/concurrent/ExecutionException",
+        "java/util/concurrent/Future",
+        "java/util/concurrent/TimeUnit",
+        "java/util/concurrent/TimeoutException"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/wrappers/PlatformInterface.class",
+      "name": "com/moonsworth/webosr/wrappers/PlatformInterface",
+      "sha256": "c77fedbc4ed129cd0e3521ee8416a15abe3a9401f45ae5f81df56f38cbb05114",
+      "bytes": 652,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "com/moonsworth/webosr/NativeHandle",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(J)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "setScrollCallback",
+          "descriptor": "(Ljava/util/function/BiConsumer;)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Signature"
+          ]
+        },
+        {
+          "name": "setCursor",
+          "descriptor": "(Lcom/moonsworth/webosr/input/Mouse$Cursor;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "destroy",
+          "descriptor": "()V",
+          "flags": 260,
+          "flagsHex": "0x0104",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "setCursor0",
+          "descriptor": "(I)V",
+          "flags": 258,
+          "flagsHex": "0x0102",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/NativeHandle",
+        "com/moonsworth/webosr/input/Mouse",
+        "com/moonsworth/webosr/input/Mouse$Cursor",
+        "com/moonsworth/webosr/wrappers/PlatformInterface",
+        "java/lang/Double",
+        "java/util/function/BiConsumer"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/wrappers/PromiseJS.class",
+      "name": "com/moonsworth/webosr/wrappers/PromiseJS",
+      "sha256": "c6e44658c7355d0fe26f9fa175c0efe47a335ce8a20602ef089980053fe91118",
+      "bytes": 2134,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "handle",
+          "descriptor": "J",
+          "flags": 66,
+          "flagsHex": "0x0042",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": true,
+          "attributes": []
+        },
+        {
+          "name": "bridgeCodec",
+          "descriptor": "Lcom/moonsworth/webosr/BridgeValueCodec;",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "bridgeValueType",
+          "descriptor": "Ljava/lang/Class;",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Signature"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(J)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "resolve",
+          "descriptor": "(Ljava/lang/Object;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "_resolve",
+          "descriptor": "(Ljava/lang/String;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "resolve",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "reject",
+          "descriptor": "(Ljava/lang/String;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "reject",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "bindBridgeCodec",
+          "descriptor": "(Lcom/moonsworth/webosr/BridgeValueCodec;Ljava/lang/Class;)V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code",
+            "Signature"
+          ]
+        },
+        {
+          "name": "clearBridgeCodec",
+          "descriptor": "()V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "resolve0",
+          "descriptor": "(Ljava/lang/String;)V",
+          "flags": 258,
+          "flagsHex": "0x0102",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "resolve1",
+          "descriptor": "()V",
+          "flags": 258,
+          "flagsHex": "0x0102",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "reject0",
+          "descriptor": "(Ljava/lang/String;)V",
+          "flags": 258,
+          "flagsHex": "0x0102",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "reject1",
+          "descriptor": "()V",
+          "flags": 258,
+          "flagsHex": "0x0102",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [
+        "Signature",
+        "BootstrapMethods",
+        "InnerClasses"
+      ],
+      "dependencies": [
+        "com/moonsworth/webosr/BridgeValueCodec",
+        "com/moonsworth/webosr/wrappers/PromiseJS",
+        "java/lang/Class",
+        "java/lang/IllegalStateException",
+        "java/lang/Object",
+        "java/lang/String",
+        "java/lang/invoke/CallSite",
+        "java/lang/invoke/MethodHandles",
+        "java/lang/invoke/MethodHandles$Lookup",
+        "java/lang/invoke/MethodType",
+        "java/lang/invoke/StringConcatFactory"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/wrappers/Session.class",
+      "name": "com/moonsworth/webosr/wrappers/Session",
+      "sha256": "456c211a8a8a271f031fa50aa796c461df7fe543c549d48365c9a2fddb38d55c",
+      "bytes": 264,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "com/moonsworth/webosr/NativeHandle",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(J)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "isPersistent",
+          "descriptor": "()Z",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "name",
+          "descriptor": "()Ljava/lang/String;",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "destroy",
+          "descriptor": "()V",
+          "flags": 260,
+          "flagsHex": "0x0104",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/NativeHandle",
+        "com/moonsworth/webosr/wrappers/Session",
+        "java/lang/String"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/wrappers/WebEngine.class",
+      "name": "com/moonsworth/webosr/wrappers/WebEngine",
+      "sha256": "b026062f7875b09fb2dc8371e68a57aaed9c8be1cc958a0f0eaedc6a533e7d93",
+      "bytes": 1028,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "com/moonsworth/webosr/NativeHandle",
+      "interfaces": [],
+      "fields": [
+        {
+          "name": "owner",
+          "descriptor": "Ljava/lang/Thread;",
+          "flags": 18,
+          "flagsHex": "0x0012",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(J)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "invokeIteration",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "createImageSourceTextured",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/wrappers/image/TexturedImageSource;",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "createSession",
+          "descriptor": "(Ljava/lang/String;Z)Lcom/moonsworth/webosr/wrappers/Session;",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "createBrowser",
+          "descriptor": "(Lcom/moonsworth/webosr/config/BrowserConfig;)Lcom/moonsworth/webosr/wrappers/Browser;",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "getPlatformInterface",
+          "descriptor": "()Lcom/moonsworth/webosr/wrappers/PlatformInterface;",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "setFPS",
+          "descriptor": "(I)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "destroy",
+          "descriptor": "()V",
+          "flags": 260,
+          "flagsHex": "0x0104",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "invokeIteration0",
+          "descriptor": "()V",
+          "flags": 258,
+          "flagsHex": "0x0102",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/NativeHandle",
+        "com/moonsworth/webosr/config/BrowserConfig",
+        "com/moonsworth/webosr/javascript/FunctionBus",
+        "com/moonsworth/webosr/wrappers/Browser",
+        "com/moonsworth/webosr/wrappers/PlatformInterface",
+        "com/moonsworth/webosr/wrappers/Session",
+        "com/moonsworth/webosr/wrappers/WebEngine",
+        "com/moonsworth/webosr/wrappers/image/TexturedImageSource",
+        "java/lang/Object",
+        "java/lang/String",
+        "java/lang/Thread"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/wrappers/WebOSR.class",
+      "name": "com/moonsworth/webosr/wrappers/WebOSR",
+      "sha256": "962ee2afb5f6955868bc1d79181b833b93f69a45c1a3b532c147f864936338c5",
+      "bytes": 826,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "flags": 1,
+          "flagsHex": "0x0001",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "loadLibraries",
+          "descriptor": "()V",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "createEngine",
+          "descriptor": "(Lcom/moonsworth/webosr/handler/Logger;Lcom/moonsworth/webosr/config/UltralightConfig;Lcom/moonsworth/webosr/config/ThreadConfig;)Lcom/moonsworth/webosr/wrappers/WebEngine;",
+          "flags": 265,
+          "flagsHex": "0x0109",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "allocateByteBuffer",
+          "descriptor": "(I)Ljava/nio/ByteBuffer;",
+          "flags": 9,
+          "flagsHex": "0x0009",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/config/ThreadConfig",
+        "com/moonsworth/webosr/config/UltralightConfig",
+        "com/moonsworth/webosr/handler/Logger",
+        "com/moonsworth/webosr/wrappers/WebEngine",
+        "com/moonsworth/webosr/wrappers/WebOSR",
+        "java/lang/Object",
+        "java/lang/String",
+        "java/lang/System",
+        "java/nio/ByteBuffer",
+        "java/nio/ByteOrder"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/wrappers/image/ChildImageSource.class",
+      "name": "com/moonsworth/webosr/wrappers/image/ChildImageSource",
+      "sha256": "2dfa34599998be0c467daf6643ecf6f4bd93b13c1e7ad2baf3ddf7c8101e42ad",
+      "bytes": 323,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "com/moonsworth/webosr/NativeHandle",
+      "interfaces": [
+        "com/moonsworth/webosr/wrappers/image/ImageSource"
+      ],
+      "fields": [],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(J)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "bind",
+          "descriptor": "()V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "unbind",
+          "descriptor": "()V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "uv",
+          "descriptor": "(IIII)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "destroy",
+          "descriptor": "()V",
+          "flags": 260,
+          "flagsHex": "0x0104",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/NativeHandle",
+        "com/moonsworth/webosr/wrappers/image/ChildImageSource",
+        "com/moonsworth/webosr/wrappers/image/ImageSource"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/wrappers/image/ImageSource.class",
+      "name": "com/moonsworth/webosr/wrappers/image/ImageSource",
+      "sha256": "f48e894f7c426800baccfd51e8eaab0c9a2dc310954ff4976e397556053ceae1",
+      "bytes": 161,
+      "minor": 0,
+      "major": 60,
+      "flags": 1537,
+      "superclass": "java/lang/Object",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "name": "bind",
+          "descriptor": "()V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "unbind",
+          "descriptor": "()V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "uv",
+          "descriptor": "(IIII)V",
+          "flags": 1025,
+          "flagsHex": "0x0401",
+          "native": false,
+          "abstract": true,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/wrappers/image/ImageSource",
+        "java/lang/Object"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/webosr/wrappers/image/TexturedImageSource.class",
+      "name": "com/moonsworth/webosr/wrappers/image/TexturedImageSource",
+      "sha256": "7c11f78d1a67751cfb355f3c712594532cf385d8d86e3657e503de9c88e44918",
+      "bytes": 491,
+      "minor": 0,
+      "major": 60,
+      "flags": 49,
+      "superclass": "com/moonsworth/webosr/NativeHandle",
+      "interfaces": [
+        "com/moonsworth/webosr/wrappers/image/ImageSource"
+      ],
+      "fields": [],
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(J)V",
+          "flags": 2,
+          "flagsHex": "0x0002",
+          "native": false,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": [
+            "Code"
+          ]
+        },
+        {
+          "name": "update",
+          "descriptor": "(Ljava/nio/ByteBuffer;)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "size",
+          "descriptor": "(II)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "makeChild",
+          "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/wrappers/image/ChildImageSource;",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "uv",
+          "descriptor": "(IIII)V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "bind",
+          "descriptor": "()V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "unbind",
+          "descriptor": "()V",
+          "flags": 257,
+          "flagsHex": "0x0101",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        },
+        {
+          "name": "destroy",
+          "descriptor": "()V",
+          "flags": 260,
+          "flagsHex": "0x0104",
+          "native": true,
+          "abstract": false,
+          "synthetic": false,
+          "bridge": false,
+          "attributes": []
+        }
+      ],
+      "attributes": [],
+      "dependencies": [
+        "com/moonsworth/webosr/NativeHandle",
+        "com/moonsworth/webosr/wrappers/image/ChildImageSource",
+        "com/moonsworth/webosr/wrappers/image/ImageSource",
+        "com/moonsworth/webosr/wrappers/image/TexturedImageSource",
+        "java/lang/String",
+        "java/nio/ByteBuffer"
+      ]
+    }
+  ],
+  "nativeMethods": [
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "loadURL",
+      "descriptor": "(Ljava/lang/String;)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "getURL",
+      "descriptor": "()Ljava/lang/String;",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "next",
+      "descriptor": "()V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "previous",
+      "descriptor": "()V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "reload",
+      "descriptor": "()V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "stopLoad",
+      "descriptor": "()V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "hasFocus",
+      "descriptor": "()Z",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "setFocus",
+      "descriptor": "(Z)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "hasInputFocus",
+      "descriptor": "()Z",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "triggerResize",
+      "descriptor": "(II)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "triggerMouseEvent",
+      "descriptor": "(IIIII)V",
+      "flags": 258,
+      "flagsHex": "0x0102",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "triggerKeyEvent",
+      "descriptor": "(Ljava/lang/String;ILjava/lang/String;III)V",
+      "flags": 258,
+      "flagsHex": "0x0102",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "triggerScrollEvent",
+      "descriptor": "(IIIII)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "getTexture",
+      "descriptor": "()I",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "setDeviceScaleFactor",
+      "descriptor": "(D)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "getWidth",
+      "descriptor": "()I",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "getHeight",
+      "descriptor": "()I",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "eval",
+      "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/wrappers/NativeFuture;",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "evalNoResult",
+      "descriptor": "(Ljava/lang/String;)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "bindFunction",
+      "descriptor": "(Ljava/lang/String;Lcom/moonsworth/webosr/handler/FunctionJS;)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "unbindFunction",
+      "descriptor": "(Ljava/lang/String;)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "createInspector",
+      "descriptor": "()V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser",
+      "name": "destroy",
+      "descriptor": "()V",
+      "flags": 260,
+      "flagsHex": "0x0104",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/NativeFuture",
+      "name": "isUndefined",
+      "descriptor": "()Z",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/NativeFuture",
+      "name": "isDone",
+      "descriptor": "()Z",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/NativeFuture",
+      "name": "destroy",
+      "descriptor": "()V",
+      "flags": 260,
+      "flagsHex": "0x0104",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/NativeFuture",
+      "name": "get0",
+      "descriptor": "(J)Ljava/lang/String;",
+      "flags": 258,
+      "flagsHex": "0x0102",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/PlatformInterface",
+      "name": "setScrollCallback",
+      "descriptor": "(Ljava/util/function/BiConsumer;)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Signature"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/PlatformInterface",
+      "name": "destroy",
+      "descriptor": "()V",
+      "flags": 260,
+      "flagsHex": "0x0104",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/PlatformInterface",
+      "name": "setCursor0",
+      "descriptor": "(I)V",
+      "flags": 258,
+      "flagsHex": "0x0102",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/PromiseJS",
+      "name": "resolve0",
+      "descriptor": "(Ljava/lang/String;)V",
+      "flags": 258,
+      "flagsHex": "0x0102",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/PromiseJS",
+      "name": "resolve1",
+      "descriptor": "()V",
+      "flags": 258,
+      "flagsHex": "0x0102",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/PromiseJS",
+      "name": "reject0",
+      "descriptor": "(Ljava/lang/String;)V",
+      "flags": 258,
+      "flagsHex": "0x0102",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/PromiseJS",
+      "name": "reject1",
+      "descriptor": "()V",
+      "flags": 258,
+      "flagsHex": "0x0102",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Session",
+      "name": "isPersistent",
+      "descriptor": "()Z",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Session",
+      "name": "name",
+      "descriptor": "()Ljava/lang/String;",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Session",
+      "name": "destroy",
+      "descriptor": "()V",
+      "flags": 260,
+      "flagsHex": "0x0104",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/WebEngine",
+      "name": "createImageSourceTextured",
+      "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/wrappers/image/TexturedImageSource;",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/WebEngine",
+      "name": "createSession",
+      "descriptor": "(Ljava/lang/String;Z)Lcom/moonsworth/webosr/wrappers/Session;",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/WebEngine",
+      "name": "createBrowser",
+      "descriptor": "(Lcom/moonsworth/webosr/config/BrowserConfig;)Lcom/moonsworth/webosr/wrappers/Browser;",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/WebEngine",
+      "name": "getPlatformInterface",
+      "descriptor": "()Lcom/moonsworth/webosr/wrappers/PlatformInterface;",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/WebEngine",
+      "name": "setFPS",
+      "descriptor": "(I)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/WebEngine",
+      "name": "destroy",
+      "descriptor": "()V",
+      "flags": 260,
+      "flagsHex": "0x0104",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/WebEngine",
+      "name": "invokeIteration0",
+      "descriptor": "()V",
+      "flags": 258,
+      "flagsHex": "0x0102",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/WebOSR",
+      "name": "createEngine",
+      "descriptor": "(Lcom/moonsworth/webosr/handler/Logger;Lcom/moonsworth/webosr/config/UltralightConfig;Lcom/moonsworth/webosr/config/ThreadConfig;)Lcom/moonsworth/webosr/wrappers/WebEngine;",
+      "flags": 265,
+      "flagsHex": "0x0109",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/ChildImageSource",
+      "name": "bind",
+      "descriptor": "()V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/ChildImageSource",
+      "name": "unbind",
+      "descriptor": "()V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/ChildImageSource",
+      "name": "uv",
+      "descriptor": "(IIII)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/ChildImageSource",
+      "name": "destroy",
+      "descriptor": "()V",
+      "flags": 260,
+      "flagsHex": "0x0104",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/TexturedImageSource",
+      "name": "update",
+      "descriptor": "(Ljava/nio/ByteBuffer;)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/TexturedImageSource",
+      "name": "size",
+      "descriptor": "(II)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/TexturedImageSource",
+      "name": "makeChild",
+      "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/wrappers/image/ChildImageSource;",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/TexturedImageSource",
+      "name": "uv",
+      "descriptor": "(IIII)V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/TexturedImageSource",
+      "name": "bind",
+      "descriptor": "()V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/TexturedImageSource",
+      "name": "unbind",
+      "descriptor": "()V",
+      "flags": 257,
+      "flagsHex": "0x0101",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/TexturedImageSource",
+      "name": "destroy",
+      "descriptor": "()V",
+      "flags": 260,
+      "flagsHex": "0x0104",
+      "native": true,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    }
+  ],
+  "interfaceCallbacks": [
+    {
+      "owner": "com/moonsworth/webosr/BridgeValueCodec",
+      "name": "objectToString",
+      "descriptor": "(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/String;",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Signature"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/TextureHandler",
+      "name": "createTexture",
+      "descriptor": "(III)I",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/TextureHandler",
+      "name": "resizeTexture",
+      "descriptor": "(IIII)V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/TextureHandler",
+      "name": "uploadTexture",
+      "descriptor": "(ILjava/nio/ByteBuffer;IIIII)V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/TextureHandler",
+      "name": "readTexture",
+      "descriptor": "(ILjava/nio/ByteBuffer;III)V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/TextureHandler",
+      "name": "deleteTexture",
+      "descriptor": "(I)V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/handler/Clipboard",
+      "name": "read",
+      "descriptor": "()Ljava/lang/String;",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/handler/Clipboard",
+      "name": "write",
+      "descriptor": "(Ljava/lang/String;)V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/handler/Clipboard",
+      "name": "clear",
+      "descriptor": "()V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/handler/FileSystem",
+      "name": "onRequest",
+      "descriptor": "(Ljava/lang/String;)Lcom/moonsworth/webosr/handler/FileSystem$Payload;",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/handler/FileSystem",
+      "name": "doesResourceExist",
+      "descriptor": "(Ljava/lang/String;)Z",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/handler/FunctionJS",
+      "name": "invoke",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/PromiseJS;Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;[Ljava/lang/String;)V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Signature"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/handler/Logger",
+      "name": "onBrowserMessage",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Lcom/moonsworth/webosr/handler/Logger$Level;Ljava/lang/String;Ljava/lang/String;I)V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/handler/Logger",
+      "name": "onStandardOut",
+      "descriptor": "(Lcom/moonsworth/webosr/handler/Logger$Level;Ljava/lang/String;)V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/handler/Logger",
+      "name": "onStandardErr",
+      "descriptor": "(Lcom/moonsworth/webosr/handler/Logger$Level;Ljava/lang/String;)V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/javascript/CallbackJS",
+      "name": "value",
+      "descriptor": "()Ljava/lang/String;",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/javascript/CallbackJS",
+      "name": "async",
+      "descriptor": "()Z",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "AnnotationDefault"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onBeginLoad",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;JZLjava/lang/String;)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onFinishLoad",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;JZLjava/lang/String;)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onFailLoading",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;JZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onWindowObjectReady",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;JZLjava/lang/String;)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onDocumentReady",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;JZLjava/lang/String;)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onUpdateHistory",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onNetworkRequest",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onEnforcePublicKey",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onChangeTitle",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onChangeURL",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onChangeTooltip",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onRequestClose",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onCursorChange",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Lcom/moonsworth/webosr/input/Mouse$Cursor;)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onCursorChange",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;I)V",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/Browser$Listener",
+      "name": "onCreateChild",
+      "descriptor": "(Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;Ljava/lang/String;ZIIII)Lcom/moonsworth/webosr/wrappers/Browser;",
+      "flags": 1,
+      "flagsHex": "0x0001",
+      "native": false,
+      "abstract": false,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": [
+        "Code"
+      ]
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/ImageSource",
+      "name": "bind",
+      "descriptor": "()V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/ImageSource",
+      "name": "unbind",
+      "descriptor": "()V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    },
+    {
+      "owner": "com/moonsworth/webosr/wrappers/image/ImageSource",
+      "name": "uv",
+      "descriptor": "(IIII)V",
+      "flags": 1025,
+      "flagsHex": "0x0401",
+      "native": false,
+      "abstract": true,
+      "synthetic": false,
+      "bridge": false,
+      "attributes": []
+    }
+  ]
+}

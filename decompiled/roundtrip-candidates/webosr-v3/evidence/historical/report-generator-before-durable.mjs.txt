@@ -1,0 +1,100 @@
+// Historical pre-durable report generator; preserved as text, not an active entrypoint.
+// This does not implement a replacement class equivalence policy.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+const base=path.dirname(fileURLToPath(import.meta.url));
+const repo=path.resolve(base,'../../..'), evidence=path.join(base,'evidence');
+fs.mkdirSync(evidence,{recursive:true});
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
+const write=(p,x)=>fs.writeFileSync(p,JSON.stringify(x,null,2)+'\n');
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const relative=p=>path.relative(base,p).replaceAll('\\','/');
+const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(p,e.name)):[path.join(p,e.name)]);
+const original=read(path.join(base,'build/inventory/class-inventory.json'));
+const emitted=read(path.join(base,'build/emitted-inventory/class-inventory.json'));
+const byEmitted=new Map(emitted.classes.map(c=>[c.name,c]));
+const trials=fs.readdirSync(path.join(base,'build')).filter(n=>/^trial-0[1-4]-/.test(n)).sort().map(n=>{
+  const dir=path.join(base,'build',n),verification=read(path.join(dir,'verification.json')),result=read(path.join(dir,'result.json'));
+  const actual=walk(path.join(dir,'all-classes')).filter(p=>p.endsWith('.class')).map(p=>path.relative(path.join(dir,'all-classes'),p).replaceAll('\\','/')).sort();
+  const selected=verification.results.map(r=>r.entry).sort();
+  if(JSON.stringify(actual)!==JSON.stringify(selected))throw Error('An emitted class was not verified');
+  return {name:n,...result,selected:verification.selected,matched:verification.matched,mismatched:verification.mismatched,unresolved:verification.unresolved,original_missing:verification.original_missing,original_only:verification.original_only_count,errors:verification.errors,all_emitted_classes_verified:true,verification:`build/${n}/verification.json`};
+});
+if(trials.length>4)throw Error('Compile trial ceiling exceeded');
+const currentDir='build/trial-02-overlay',current=read(path.join(base,currentDir,'verification.json'));
+const canonicalMembers=members=>members.map(({name,descriptor,flags})=>({name,descriptor,flags})).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+const declarations=original.classes.map(c=>{
+  const r=byEmitted.get(c.name);
+  const originalFacts={major:c.major,minor:c.minor,flags:c.flags,superclass:c.superclass,interfaces:c.interfaces,fields:canonicalMembers(c.fields),methods:canonicalMembers(c.methods)};
+  const recompiledFacts=r&&{major:r.major,minor:r.minor,flags:r.flags,superclass:r.superclass,interfaces:r.interfaces,fields:canonicalMembers(r.fields),methods:canonicalMembers(r.methods)};
+  return {entry:c.entry,declarations_equal:JSON.stringify(originalFacts)===JSON.stringify(recompiledFacts),originalFacts,recompiledFacts:r?recompiledFacts:null};
+});
+write(path.join(evidence,'declaration-comparison.json'),{scope:'Descriptors, flags, fields, hierarchy, and version only; excludes code, attributes, annotations, exceptions, and record components. Not verifier matches or behavioral proof.',classes:declarations});
+const javap=fs.readFileSync(path.join(base,'build/inventory/original-javap.txt'),'utf8').split(/\r?\n/);
+const sourceCache=new Map();
+function sourceFor(owner){
+  const rel=`raw/cfr/${owner.split('$')[0]}.java`;
+  if(!sourceCache.has(rel))sourceCache.set(rel,fs.readFileSync(path.join(base,rel),'utf8').split(/\r?\n/));
+  return {rel,lines:sourceCache.get(rel)};
+}
+function sourceAnchors(owner,method){
+  const {rel,lines}=sourceFor(owner), escaped=method.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp(`\\b${escaped}\\s*\\(`);
+  return lines.flatMap((s,i)=>re.test(s)&&/^\s*(?:public|private|protected|default)\b/.test(s)&&(!method.native||/\bnative\b/.test(s))?[{source:rel,line:i+1,text:s.trim()}]:[]);
+}
+const ownerRanges=new Map();
+for(let i=0;i<javap.length;i++){
+  const m=javap[i].match(/^Classfile .*\/([^ ]+\.class)$/);
+  if(!m)continue;
+  // javap Classfile is a jar:file URI; identify by exact class entry suffix.
+  const c=original.classes.find(c=>javap[i].replaceAll('\\','/').endsWith(c.entry));
+  if(c)ownerRanges.set(c.name,{start:i,end:javap.length});
+}
+const ranges=[...ownerRanges.entries()].sort((a,b)=>a[1].start-b[1].start);
+for(let i=0;i<ranges.length-1;i++)ranges[i][1].end=ranges[i+1][1].start;
+function descriptorEvidence(owner,m){
+  const range=ownerRanges.get(owner);if(!range)throw Error(`Missing javap owner ${owner}`);
+  for(let i=range.start;i<range.end;i++)if(javap[i].trim()===`descriptor: ${m.descriptor}`){
+    const prior=javap[i-1];
+    const name=m.name==='<init>'?owner.split('/').at(-1).replaceAll('$','.'):m.name;
+    if(prior.includes(name+'('))return {file:'build/inventory/original-javap.txt',declarationLine:i,descriptorLine:i+1,flagsLine:i+2};
+  }
+  return {file:'build/inventory/class-inventory.json',owner,method:m.name,descriptor:m.descriptor};
+}
+const headers=walk(path.join(base,currentDir,'jni-headers')).filter(p=>p.endsWith('.h'));
+function headerEvidence(owner,m){
+  const file=headers.find(p=>path.basename(p)===owner.replaceAll('/','_').replaceAll('$','_')+'.h');
+  if(!file)throw Error(`Missing JNI header ${owner}`);
+  const lines=fs.readFileSync(file,'utf8').split(/\r?\n/);
+  const index=lines.findIndex((s,i)=>s.includes(`Method:    ${m.name}`)&&lines[i+1]?.includes(`Signature: ${m.descriptor}`));
+  if(index<0)throw Error(`Missing JNI header method ${owner}.${m.name}`);
+  return {file:relative(file),line:index+1,signatureLine:index+2,jniExportLine:index+4,jniExport:lines[index+3].trim(),cParameters:lines[index+4].trim()};
+}
+const nativeMethods=original.nativeMethods.map(m=>{
+  const sources=sourceAnchors(m.owner,m);if(sources.length!==1)throw Error(`Ambiguous native source ${m.owner}.${m.name}`);
+  const r=byEmitted.get(m.owner)?.methods.find(r=>r.name===m.name&&r.descriptor===m.descriptor);
+  return {...m,source:sources[0],originalEvidence:descriptorEvidence(m.owner,m),generatedHeader:headerEvidence(m.owner,m),emittedDeclarationMatches:!!r&&r.flags===m.flags};
+});
+const callbacks=original.interfaceCallbacks.map(m=>({...m,sourceCandidates:sourceAnchors(m.owner,m),originalEvidence:descriptorEvidence(m.owner,m)}));
+if(!nativeMethods.every(m=>m.emittedDeclarationMatches))throw Error('Native declaration drift');
+const boundary={scope:'All original 56 native declarations and every interface method. Interface members are available callback contracts; actual DLL callback registration/export binding is unproven.',nativeMethods,interfaceMethods:callbacks,fieldsAndConstructors:original.classes.map(c=>({owner:c.name,fields:c.fields,constructors:c.methods.filter(m=>m.name==='<init>'),source:sourceFor(c.name).rel})),nativeSymbolsAreGeneratedConventionsOnly:true,dllExportsInspected:false,dllCodeDisassembled:false,nativeImplementationRecovered:false};
+write(path.join(evidence,'jni-boundary.json'),boundary);
+const md=['# WebOSR Java/native boundary','', 'This is a static wrapper-JAR contract, not DLL implementation recovery. Generated JNI export names are javac conventions; dynamic registration and actual exports were not inspected. Original names/descriptors/flags come from class-file bytes and javap. All 56 native declarations also exist with the same flags and descriptors in emitted classes.','', '## Native declarations',''];
+for(const m of nativeMethods)md.push(`- \`${m.owner}.${m.name}${m.descriptor}\` (${m.flagsHex}). Source: \`${m.source.source}:${m.source.line}\`: \`${m.source.text}\`. Original javap descriptor line ${m.originalEvidence.descriptorLine}. JNI header: \`${m.generatedHeader.file}:${m.generatedHeader.signatureLine}\`.`);
+md.push('','## Interface and callback contracts','','The complete descriptor and source candidates are listed, including both onCursorChange overloads. For overloaded source candidates, the exact descriptor and original javap location disambiguate the contract. Annotation methods are included for completeness; interface presence does not establish which methods the DLL calls.','');
+for(const m of callbacks)md.push(`- \`${m.owner}.${m.name}${m.descriptor}\` (${m.flagsHex}); ${m.sourceCandidates.map(s=>`\`${s.source}:${s.line}\` — \`${s.text}\``).join('; ')}. Original javap descriptor line ${m.originalEvidence.descriptorLine}.`);
+md.push('','## Fields, handle constructors, records, and dependencies','','All 37 classes, every field (including private/volatile handles), every method and constructor, class major/minor, superclass/interface relationship, original SHA-256, and constant-pool/descriptor dependencies are retained in `build/inventory/class-inventory.json`. `jni-boundary.json` repeats every field and constructor with its source file. Records generate members from their source declarations; those two classes remain verifier-unresolved.','');
+fs.writeFileSync(path.join(evidence,'jni-boundary.md'),md.join('\n'));
+const inputs=read(path.join(base,'build/inventory/input-hashes.json'));
+for(const i of inputs)if(hash(i.path)!==i.sha256)throw Error(`Input changed: ${i.path}`);
+const sourceIndex=walk(path.join(base,'raw/cfr')).filter(p=>p.endsWith('.java')).map(p=>{const rel=path.relative(path.join(base,'raw/cfr'),p),overlay=path.join(base,'source-overlay',rel);return {raw:relative(p),raw_sha256:hash(p),overlay:fs.existsSync(overlay)?relative(overlay):null,overlay_sha256:fs.existsSync(overlay)?hash(overlay):null,selected:fs.existsSync(overlay)?relative(overlay):relative(p)};});
+write(path.join(evidence,'source-index.json'),sourceIndex);
+const report={scope:'Only fabric-mod/tools/web-runtime/runtime/webosr.jar, not lunar-original.jar; never counted toward 17,432 Lunar classes.',original_jar_sha256:current.original_jar_sha256,original_class_count:original.classCount,major_versions:[...new Set(original.classes.map(c=>c.major))],raw_java_source_files:sourceIndex.length,overlay_java_source_files:sourceIndex.filter(s=>s.overlay).length,current_trial:currentDir,trials,compiled_class_count:emitted.classCount,matched:current.matched,mismatched:current.mismatched,unresolved:current.unresolved,byte_identical:current.results.filter(r=>r.original_sha256===r.recompiled_sha256).length,original_only_count:current.original_only_count,all_class_declarations_equal:declarations.every(c=>c.declarations_equal),native_method_count:nativeMethods.length,native_declarations_equal:nativeMethods.every(m=>m.emittedDeclarationMatches),interface_method_count:callbacks.length,wrapper_sources_decompiled:true,wrapper_compilation_complete:true,sourceComplete:false,runtimeComplete:false,fullClientComplete:false,original_source_identity_proven:false,whole_original_jar_proven:false,target_classes_loaded_or_executed:false,natives_executed:false,native_implementation_recovered:false,shared_manifest_modified:false,inputs_and_verifier_unchanged:true,external_dependencies:original.externalDependencies,dependency_modules:['java.base'],stubs_used:false,compile_classpath_contains_original_wrapper_jar:false,nonmatches:current.results.filter(r=>r.status!=='MATCH')};
+write(path.join(evidence,'report.json'),report);
+const files=walk(base).filter(p=>relative(p)!=='evidence/artifacts.json').sort().map(p=>({path:relative(p),bytes:fs.statSync(p).size,sha256:hash(p)}));
+const doc=path.join(repo,'fabric-mod/docs/deobfuscation/roundtrip/webosr-v3.md');
+if(fs.existsSync(doc))files.push({path:path.relative(repo,doc).replaceAll('\\','/'),bytes:fs.statSync(doc).size,sha256:hash(doc),relative_to:'repository root'});
+write(path.join(evidence,'artifacts.json'),{scope:'Owned files and assigned documentation only; inventory excludes itself to avoid a self-hash cycle.',files});
+console.log(JSON.stringify({trials:trials.length,compiled:report.compiled_class_count,matched:report.matched,mismatched:report.mismatched,unresolved:report.unresolved,byte_identical:report.byte_identical,native_methods:nativeMethods.length,native_declarations_equal:report.native_declarations_equal,all_class_declarations_equal:report.all_class_declarations_equal,interface_methods:callbacks.length,artifacts:files.length},null,2));

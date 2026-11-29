@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "proof": "evidence/trials/trial-02-overlay/verification.json",
+  "mismatched": 5,
+  "unresolved": 2,
+  "retention": "Complete seven result objects, including every reason and differing fact retained by the unchanged verifier. Its first-40-differing-facts-per-class limit and clipping remain unchanged; no new equivalence analysis performed.",
+  "results": [
+    {
+      "original_sha256": "b302788654c36a679de2c16f7c470063c7526d755c612779fe5de20fd9a1c68d",
+      "entry": "com/moonsworth/webosr/NativeHandle.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "fact": "method/[\"close\",\"()V\"]/Code/StackMapTable",
+          "recompiled": "[[0,10,[],[]]]",
+          "original": "[[250,10,[],[]]]"
+        }
+      ],
+      "recompiled_sha256": "038acf55dbd0f55e2b6656d6ea5f56f3fbad987383eeaab9c4be7c1bc7dad695"
+    },
+    {
+      "original_sha256": "aafad285e050677cd3a22ef27cf3184f877f78d8bc128cee6cb6f4a8d16aecd4",
+      "entry": "com/moonsworth/webosr/handler/FileSystem$Payload.class",
+      "reason": "unsupported class attribute Record",
+      "status": "UNRESOLVED",
+      "differences": [],
+      "recompiled_sha256": "546dcf08df38075dba8e3885aebe93c78a523a427152a51308bb6b3d69987795"
+    },
+    {
+      "original_sha256": "22be24ce926ca034b78a4fbf7f0bf1b873d7613a2791188157bdaa900d0429d5",
+      "entry": "com/moonsworth/webosr/input/Modifiers.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "fact": "method/[\"toMask\",\"([Lcom/moonsworth/webosr/input/Modifiers;)I\"]/Code/StackMapTable",
+          "recompiled": "[[255,9,[[7,[7,[1,\"[Lcom/moonsworth/webosr/input/Modifiers;\"]]],[1],[7,[7,[1,\"[Lcom/moonsworth/webosr/input/Modifiers;\"]]],[1],[1]],[]],[248,23,[],[]]]",
+          "original": "[[255,9,[[0],[1],[7,[7,[1,\"[Lcom/moonsworth/webosr/input/Modifiers;\"]]],[1],[1]],[]],[248,23,[],[]]]"
+        }
+      ],
+      "recompiled_sha256": "8c18cec9c571876093eccf8b2d99a992d3471e49dc657b9d4313815108deeef8"
+    },
+    {
+      "original_sha256": "c472ba205b9f023ac760081ca95bc4203794946307e6f75e9de8bd15fe49cfa3",
+      "entry": "com/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair.class",
+      "reason": "unsupported class attribute Record",
+      "status": "UNRESOLVED",
+      "differences": [],
+      "recompiled_sha256": "1ada1da4a9d6b94eaf5ee211048d744cf9452854afc00c36704225021bc2eff5"
+    },
+    {
+      "original_sha256": "96cc8b5ebd72e5eec1baeaa439e73ec275e233e192823a3fb978f6c86035d635",
+      "entry": "com/moonsworth/webosr/javascript/FunctionBus.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "fact": "method/[\"buildInvocationParameters\",\"(Lcom/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair;Lcom/moonsworth/webosr/wrappers/PromiseJS;Lcom/moonsworth/webosr/wrappers/Browser;[Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/Object;\"]/Code/StackMapTable",
+          "recompiled": "[[0,15,[],[]],[0,33,[],[]],[0,38,[],[]],[1,39,[],[[1]]],[254,58,[[1],[7,[7,[1,\"[Ljava/lang/Object;\"]]],[1]],[]],[255,68,[[7,[7,[1,\"com/moonsworth/webosr/javascript/FunctionBus\"]]],[7,[7,[1,\"com/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair\"]]],[7,[7,[1,\"com/moonsworth/webosr/wrappers/P... [truncated]",
+          "original": "[[0,15,[],[]],[250,33,[],[]],[0,38,[],[]],[1,39,[],[[1]]],[255,58,[[7,[7,[1,\"com/moonsworth/webosr/javascript/FunctionBus\"]]],[7,[7,[1,\"com/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair\"]]],[7,[7,[1,\"com/moonsworth/webosr/wrappers/PromiseJS\"]]],[7,[7,[1,\"com/moonsworth/webosr/wrappers/... [truncated]"
+        },
+        {
+          "fact": "method/[\"completePromiseIfNeeded\",\"(Lcom/moonsworth/webosr/wrappers/PromiseJS;Lcom/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair;Ljava/lang/Object;)V\"]/Code/StackMapTable",
+          "recompiled": "[[0,4,[],[]],[0,15,[],[]],[0,23,[],[]],[0,25,[],[]]]",
+          "original": "[[0,4,[],[]],[0,15,[],[]],[255,23,[[0],[7,[7,[1,\"com/moonsworth/webosr/wrappers/PromiseJS\"]]]],[]],[249,25,[],[]]]"
+        },
+        {
+          "fact": "method/[\"consumeMainActorQueue\",\"()V\"]/Code/StackMapTable",
+          "recompiled": "[[0,0,[],[]],[252,9,[[7,[7,[1,\"java/lang/Runnable\"]]]],[]]]",
+          "original": "[[0,0,[],[]],[0,9,[],[]]]"
+        },
+        {
+          "fact": "method/[\"invoke\",\"(Lcom/moonsworth/webosr/wrappers/PromiseJS;Lcom/moonsworth/webosr/wrappers/Browser;Ljava/lang/String;[Ljava/lang/String;)V\"]/Code/StackMapTable",
+          "recompiled": "[[253,24,[[7,[7,[1,\"java/lang/String\"]]],[7,[7,[1,\"[Ljava/lang/String;\"]]]],[]],[252,39,[[7,[7,[1,\"com/moonsworth/webosr/javascript/FunctionBus\"]]]],[]],[252,48,[[7,[7,[1,\"com/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair\"]]]],[]],[1,57,[],[[7,[7,[1,\"java/lang/IllegalArgumentException\"... [truncated]",
+          "original": "[[255,24,[[7,[7,[1,\"com/moonsworth/webosr/javascript/FunctionBus\"]]],[7,[7,[1,\"com/moonsworth/webosr/wrappers/PromiseJS\"]]],[7,[7,[1,\"com/moonsworth/webosr/wrappers/Browser\"]]],[0],[0],[7,[7,[1,\"java/lang/String\"]]],[7,[7,[1,\"[Ljava/lang/String;\"]]]],[]],[0,39,[],[]],[253,48,[[0],[7,[7,[1,\"com/moons... [truncated]"
+        },
+        {
+          "fact": "method/[\"isExplicitTarget\",\"(Ljava/lang/String;)Z\"]/Code/StackMapTable",
+          "recompiled": "[[0,10,[],[]],[0,12,[],[]],[1,13,[],[[1]]]]",
+          "original": "[[249,10,[],[]],[0,12,[],[]],[1,13,[],[[1]]]]"
+        },
+        {
+          "fact": "method/[\"lambda$invoke$0\",\"(Lcom/moonsworth/webosr/javascript/FunctionBus$MethodInstancePair;[Ljava/lang/Object;Lcom/moonsworth/webosr/wrappers/PromiseJS;)V\"]/Code/StackMapTable",
+          "recompiled": "[[1,11,[],[[7,[7,[1,\"java/lang/Throwable\"]]]]],[0,17,[],[]]]",
+          "original": "[[255,11,[],[[7,[7,[1,\"java/lang/Throwable\"]]]]],[0,17,[],[]]]"
+        },
+        {
+          "fact": "method/[\"objectToString\",\"(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/String;\"]/Code/StackMapTable",
+          "recompiled": "[[0,6,[],[]],[0,12,[],[]],[0,17,[],[]],[0,23,[],[]],[0,28,[],[]],[0,34,[],[]],[0,39,[],[]],[0,45,[],[]],[0,50,[],[]],[0,56,[],[]],[0,61,[],[]],[0,67,[],[]],[0,72,[],[]],[0,78,[],[]],[0,83,[],[]],[0,89,[],[]],[0,94,[],[]],[0,101,[],[]],[0,108,[],[]]]",
+          "original": "[[255,6,[[0],[7,[7,[1,\"java/lang/Object\"]]],[7,[7,[1,\"java/lang/Class\"]]]],[]],[250,12,[],[]],[252,17,[[7,[7,[1,\"java/lang/Class\"]]]],[]],[250,23,[],[]],[252,28,[[7,[7,[1,\"java/lang/Class\"]]]],[]],[250,34,[],[]],[252,39,[[7,[7,[1,\"java/lang/Class\"]]]],[]],[250,45,[],[]],[252,50,[[7,[7,[1,\"java/lang/... [truncated]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/StackMapTable",
+          "recompiled": "[[0,5,[],[]],[0,11,[],[]],[0,15,[],[]],[0,21,[],[]],[0,25,[],[]],[0,31,[],[]],[0,35,[],[]],[0,41,[],[]],[0,45,[],[]],[0,51,[],[]],[0,55,[],[]],[0,61,[],[]],[0,65,[],[]],[0,71,[],[]],[0,75,[],[]],[0,81,[],[]],[0,91,[],[]],[0,96,[],[]],[254,107,[[7,[7,[1,\"[Ljava/lang/Object;\"]]],[1],[1]],[]],[252,120,... [truncated]",
+          "original": "[[255,5,[[0],[7,[7,[1,\"java/lang/String\"]]],[7,[7,[1,\"java/lang/Class\"]]]],[]],[250,11,[],[]],[252,15,[[7,[7,[1,\"java/lang/Class\"]]]],[]],[250,21,[],[]],[252,25,[[7,[7,[1,\"java/lang/Class\"]]]],[]],[250,31,[],[]],[252,35,[[7,[7,[1,\"java/lang/Class\"]]]],[]],[250,41,[],[]],[252,45,[[7,[7,[1,\"java/lang/... [truncated]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00098",
+          "recompiled": "[153,[[\"target\",130]]]",
+          "original": "[153,[[\"target\",129]]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00109",
+          "recompiled": "[162,[[\"target\",124]]]",
+          "original": "[162,[[\"target\",123]]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00118",
+          "recompiled": "[154,[[\"target\",120]]]",
+          "original": "[153,[[\"target\",121]]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00119",
+          "recompiled": "[167,[[\"target\",122]]]",
+          "original": "[25,[6]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00120",
+          "recompiled": "[25,[6]]",
+          "original": "[176,[]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00121",
+          "recompiled": "[176,[]]",
+          "original": "[132,[5,1]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00122",
+          "recompiled": "[132,[5,1]]",
+          "original": "[167,[[\"target\",107]]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00123",
+          "recompiled": "[167,[[\"target\",107]]]",
+          "original": "[187,[[7,[1,\"java/lang/IllegalArgumentException\"]]]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00124",
+          "recompiled": "[187,[[7,[1,\"java/lang/IllegalArgumentException\"]]]]",
+          "original": "[89,[]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00125",
+          "recompiled": "[89,[]]",
+          "original": "[43,[]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00126",
+          "recompiled": "[43,[]]",
+          "original": "[186,[[18,[[15,6,[10,[7,[1,\"java/lang/invoke/StringConcatFactory\"]],[12,[1,\"makeConcatWithConstants\"],[1,\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;\"]]]],[[8,[1,\"Argument's value of JsFuncti... [truncated]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00127",
+          "recompiled": "[186,[[18,[[15,6,[10,[7,[1,\"java/lang/invoke/StringConcatFactory\"]],[12,[1,\"makeConcatWithConstants\"],[1,\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;\"]]]],[[8,[1,\"Argument's value of JsFuncti... [truncated]",
+          "original": "[183,[[10,[7,[1,\"java/lang/IllegalArgumentException\"]],[12,[1,\"<init>\"],[1,\"(Ljava/lang/String;)V\"]]]]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00128",
+          "recompiled": "[183,[[10,[7,[1,\"java/lang/IllegalArgumentException\"]],[12,[1,\"<init>\"],[1,\"(Ljava/lang/String;)V\"]]]]]",
+          "original": "[191,[]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00129",
+          "recompiled": "[191,[]]",
+          "original": "[44,[]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00130",
+          "recompiled": "[44,[]]",
+          "original": "[18,[[7,[1,\"java/util/UUID\"]]]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00131",
+          "recompiled": "[18,[[7,[1,\"java/util/UUID\"]]]]",
+          "original": "[166,[[\"target\",135]]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00132",
+          "recompiled": "[166,[[\"target\",136]]]",
+          "original": "[43,[]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00133",
+          "recompiled": "[43,[]]",
+          "original": "[184,[[10,[7,[1,\"java/util/UUID\"]],[12,[1,\"fromString\"],[1,\"(Ljava/lang/String;)Ljava/util/UUID;\"]]]]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00134",
+          "recompiled": "[184,[[10,[7,[1,\"java/util/UUID\"]],[12,[1,\"fromString\"],[1,\"(Ljava/lang/String;)Ljava/util/UUID;\"]]]]]",
+          "original": "[176,[]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00135",
+          "recompiled": "[176,[]]",
+          "original": "[187,[[7,[1,\"java/lang/IllegalArgumentException\"]]]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00136",
+          "recompiled": "[187,[[7,[1,\"java/lang/IllegalArgumentException\"]]]]",
+          "original": "[89,[]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00137",
+          "recompiled": "[89,[]]",
+          "original": "[43,[]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00138",
+          "recompiled": "[43,[]]",
+          "original": "[186,[[18,[[15,6,[10,[7,[1,\"java/lang/invoke/StringConcatFactory\"]],[12,[1,\"makeConcatWithConstants\"],[1,\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;\"]]]],[[8,[1,\"Argument's value of JsFuncti... [truncated]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00139",
+          "recompiled": "[186,[[18,[[15,6,[10,[7,[1,\"java/lang/invoke/StringConcatFactory\"]],[12,[1,\"makeConcatWithConstants\"],[1,\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;\"]]]],[[8,[1,\"Argument's value of JsFuncti... [truncated]",
+          "original": "[183,[[10,[7,[1,\"java/lang/IllegalArgumentException\"]],[12,[1,\"<init>\"],[1,\"(Ljava/lang/String;)V\"]]]]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00140",
+          "recompiled": "[183,[[10,[7,[1,\"java/lang/IllegalArgumentException\"]],[12,[1,\"<init>\"],[1,\"(Ljava/lang/String;)V\"]]]]]",
+          "original": "[191,[]]"
+        },
+        {
+          "fact": "method/[\"stringToObject\",\"(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\"]/Code/instruction/00141",
+          "recompiled": "[191,[]]",
+          "original": "<absent>"
+        },
+        {
+          "fact": "method/[\"subscribe\",\"(Ljava/lang/Object;)V\"]/Code/StackMapTable",
+          "recompiled": "[[0,9,[],[]],[253,12,[[0],[7,[7,[1,\"java/lang/Class\"]]]],[]],[0,26,[],[]],[255,38,[[7,[7,[1,\"com/moonsworth/webosr/javascript/FunctionBus\"]]],[7,[7,[1,\"java/lang/Object\"]]],[7,[7,[1,\"java/util/Map\"]]],[7,[7,[1,\"java/lang/Class\"]]]],[]],[255,56,[[7,[7,[1,\"com/moonsworth/webosr/javascript/FunctionBus\"... [truncated]",
+          "original": "[[0,9,[],[]],[252,12,[[7,[7,[1,\"java/lang/Class\"]]]],[]],[0,26,[],[]],[0,38,[],[]],[255,56,[[7,[7,[1,\"com/moonsworth/webosr/javascript/FunctionBus\"]]],[7,[7,[1,\"java/lang/Object\"]]],[7,[7,[1,\"java/lang/Class\"]]],[0],[7,[7,[1,\"java/lang/invoke/MethodHandles$Lookup\"]]],[7,[7,[1,\"java/util/HashMap\"]]],... [truncated]"
+        },
+        {
+          "fact": "method/[\"subscribe\",\"(Ljava/lang/Object;)V\"]/Code/exception-table",
+          "recompiled": "[[86,90,91,\"java/lang/IllegalAccessException\"]]",
+          "original": "[[84,88,89,\"java/lang/IllegalAccessException\"]]"
+        },
+        {
+          "fact": "method/[\"subscribe\",\"(Ljava/lang/Object;)V\"]/Code/instruction/00005",
+          "recompiled": "[78,[]]",
+          "original": "[77,[]]"
+        },
+        {
+          "fact": "method/[\"subscribe\",\"(Ljava/lang/Object;)V\"]/Code/instruction/00011",
+          "recompiled": "[78,[]]",
+          "original": "[77,[]]"
+        },
+        {
+          "fact": "method/[\"subscribe\",\"(Ljava/lang/Object;)V\"]/Code/instruction/00019",
+          "recompiled": "[89,[]]",
+          "original": "[78,[]]"
+        },
+        {
+          "fact": "method/[\"subscribe\",\"(Ljava/lang/Object;)V\"]/Code/instruction/00020",
+          "recompiled": "[77,[]]",
+          "original": "[45,[]]"
+        }
+      ],
+      "recompiled_sha256": "8351dcd6086e2051a055d9e27da79eb1809eacde5ce2b1f9721b74c88faec9f4"
+    },
+    {
+      "original_sha256": "06875a921036527921b9ca7689928fd2879aca7f2159669d3c92c6f0effb1f6b",
+      "entry": "com/moonsworth/webosr/wrappers/NativeFuture.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "fact": "method/[\"get\",\"()Ljava/lang/Object;\"]/Exceptions",
+          "recompiled": "[\"java/lang/InterruptedException\",\"java/util/concurrent/ExecutionException\"]",
+          "original": "<absent>"
+        },
+        {
+          "fact": "method/[\"get\",\"(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;\"]/Exceptions",
+          "recompiled": "[\"java/lang/InterruptedException\",\"java/util/concurrent/ExecutionException\",\"java/util/concurrent/TimeoutException\"]",
+          "original": "<absent>"
+        }
+      ],
+      "recompiled_sha256": "ce6cf9fb2eb0e8ed128027232a4913d9337c84d54c7f0d53677d1c0e88968e59"
+    },
+    {
+      "original_sha256": "3f10de139b3f31f3913d2b138c120ef2347f2d042a8e69dae82df098212566f2",
+      "entry": "com/moonsworth/webosr/wrappers/PromiseJS.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "fact": "method/[\"resolve\",\"(Ljava/lang/Object;)V\"]/Code/StackMapTable",
+          "recompiled": "[[0,10,[],[]],[0,17,[],[]],[0,32,[],[]],[0,40,[],[]]]",
+          "original": "[[0,10,[],[]],[0,17,[],[]],[0,32,[],[]],[255,40,[[0],[7,[7,[1,\"java/lang/Object\"]]]],[]]]"
+        }
+      ],
+      "recompiled_sha256": "c6e44658c7355d0fe26f9fa175c0efe47a335ce8a20602ef089980053fe91118"
+    }
+  ]
+}
