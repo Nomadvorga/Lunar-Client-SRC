@@ -1,0 +1,176 @@
+{
+  "schema": "apollo-public-v3-source-repairs-v1",
+  "repairedSources": 7,
+  "records": [
+    {
+      "source": "com/lunarclient/apollo/option/SimpleOption.java",
+      "rawSha256": "8bd3e39ea247d87e87a037bc7aa37a392027ae4674770b5c393212e2a7d65b3a",
+      "candidateSha256": "0b8cf1d9a74d4e490997f16b300c8e0bbe9076dcf1a255d30d0d266f8f867c79",
+      "replacements": [
+        {
+          "old": "extends Option<T, SimpleOptionBuilder<T>, SimpleOption<T>> {",
+          "new": "extends Option<T, SimpleOption.SimpleOptionBuilder<T>, SimpleOption<T>> {"
+        }
+      ],
+      "exactAfterAllowedReplacements": false,
+      "originalTerminalNewlineCharacters": 2,
+      "candidateTerminalNewlineCharacters": 1,
+      "onlyAllowedTextChangesAndTerminalNewlines": true,
+      "basis": "evidence/source-repairs.md and complete original-jdk8-verbose.txt",
+      "rawTrialSnapshot": "evidence/trials/raw-helpers/sources/com/lunarclient/apollo/option/SimpleOption.java",
+      "repairedTrialSnapshot": "evidence/trials/typed-helpers/sources/com/lunarclient/apollo/option/SimpleOption.java"
+    },
+    {
+      "source": "com/lunarclient/apollo/option/EnumOption.java",
+      "rawSha256": "9099280581d591e58399156718da3a1201df0f40508afd3c97b63cc06fe2179d",
+      "candidateSha256": "03a743ab6905261c7626cc2138695f32af8e9acd4f879ad14bc219aa7c7cfdb7",
+      "replacements": [
+        {
+          "old": "extends Option<T, EnumOptionBuilder<T>, EnumOption<T>> {",
+          "new": "extends Option<T, EnumOption.EnumOptionBuilder<T>, EnumOption<T>> {"
+        }
+      ],
+      "exactAfterAllowedReplacements": false,
+      "originalTerminalNewlineCharacters": 2,
+      "candidateTerminalNewlineCharacters": 1,
+      "onlyAllowedTextChangesAndTerminalNewlines": true,
+      "basis": "evidence/source-repairs.md and complete original-jdk8-verbose.txt",
+      "rawTrialSnapshot": "evidence/trials/raw-helpers/sources/com/lunarclient/apollo/option/EnumOption.java",
+      "repairedTrialSnapshot": "evidence/trials/typed-helpers/sources/com/lunarclient/apollo/option/EnumOption.java"
+    },
+    {
+      "source": "com/lunarclient/apollo/option/ListOption.java",
+      "rawSha256": "028bac0e0feee2ce8e3492117e6538517705ad4e1002d77fd35ac940d3c636f4",
+      "candidateSha256": "4f77a835d9bbac1ec7de0f1576b77c9263cf007f0bddc59e633353ead1b29b0b",
+      "replacements": [
+        {
+          "old": "extends Option<List<T>, ListOptionBuilder<T>, ListOption<T>> {",
+          "new": "extends Option<List<T>, ListOption.ListOptionBuilder<T>, ListOption<T>> {"
+        }
+      ],
+      "exactAfterAllowedReplacements": false,
+      "originalTerminalNewlineCharacters": 2,
+      "candidateTerminalNewlineCharacters": 1,
+      "onlyAllowedTextChangesAndTerminalNewlines": true,
+      "basis": "evidence/source-repairs.md and complete original-jdk8-verbose.txt",
+      "rawTrialSnapshot": "evidence/trials/raw-helpers/sources/com/lunarclient/apollo/option/ListOption.java",
+      "repairedTrialSnapshot": "evidence/trials/typed-helpers/sources/com/lunarclient/apollo/option/ListOption.java"
+    },
+    {
+      "source": "com/lunarclient/apollo/option/NumberOption.java",
+      "rawSha256": "a82968557dec1c8febacdad40c586be564722af6b243bd6e115847c4de39b412",
+      "candidateSha256": "89e0e86ca3e5f1ec9fdc1ab6e2551cc28118a336687382916dc36d0e3ef2bf47",
+      "replacements": [
+        {
+          "old": "NumberOption<T extends Number>",
+          "new": "NumberOption<T extends Number & Comparable<T>>"
+        },
+        {
+          "old": "extends Option<T, NumberOptionBuilder<T>, NumberOption<T>> {",
+          "new": "extends Option<T, NumberOption.NumberOptionBuilder<T>, NumberOption<T>> {"
+        },
+        {
+          "old": "((NumberOptionBuilder)numberOptionBuilder).min",
+          "new": "numberOptionBuilder.min"
+        },
+        {
+          "old": "((NumberOptionBuilder)numberOptionBuilder).max",
+          "new": "numberOptionBuilder.max"
+        },
+        {
+          "old": "NumberOptionBuilder<T extends Number>",
+          "new": "NumberOptionBuilder<T extends Number & Comparable<T>>"
+        }
+      ],
+      "exactAfterAllowedReplacements": false,
+      "originalTerminalNewlineCharacters": 2,
+      "candidateTerminalNewlineCharacters": 1,
+      "onlyAllowedTextChangesAndTerminalNewlines": true,
+      "basis": "evidence/source-repairs.md and complete original-jdk8-verbose.txt",
+      "rawTrialSnapshot": "evidence/trials/raw-helpers/sources/com/lunarclient/apollo/option/NumberOption.java",
+      "repairedTrialSnapshot": "evidence/trials/typed-helpers/sources/com/lunarclient/apollo/option/NumberOption.java"
+    },
+    {
+      "source": "com/lunarclient/apollo/option/Option.java",
+      "rawSha256": "70b39d46ebb3f46cb229f10de6cfbcf2e053e3f07fd94cf7e9edf4d23f317f4c",
+      "candidateSha256": "fdbd0a0336fe0c7de6b95949e994c917b0fed02646ac8faa3ea918dbe3394229",
+      "replacements": [
+        {
+          "old": "<V extends Number> NumberOption.NumberOptionBuilder<V> number()",
+          "new": "<V extends Number & Comparable<V>> NumberOption.NumberOptionBuilder<V> number()"
+        },
+        {
+          "old": "this.defaultValue = ((OptionBuilder)m4).defaultValue;",
+          "new": "this.defaultValue = (V)((OptionBuilder)m4).defaultValue;"
+        },
+        {
+          "old": "V v2 = option.getDefaultValue();",
+          "new": "V v2 = (V)option.getDefaultValue();"
+        }
+      ],
+      "exactAfterAllowedReplacements": false,
+      "originalTerminalNewlineCharacters": 2,
+      "candidateTerminalNewlineCharacters": 1,
+      "onlyAllowedTextChangesAndTerminalNewlines": true,
+      "basis": "evidence/source-repairs.md and complete original-jdk8-verbose.txt",
+      "rawTrialSnapshot": "evidence/trials/raw-helpers/sources/com/lunarclient/apollo/option/Option.java",
+      "repairedTrialSnapshot": "evidence/trials/typed-helpers/sources/com/lunarclient/apollo/option/Option.java"
+    },
+    {
+      "source": "com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.java",
+      "rawSha256": "4d32bfaec94149a35d0ad4bb5f31caee3536ff53084a5680d871f0b9d6c29559",
+      "candidateSha256": "76176124b8977de28df69046d023032b8575f640cb72cd09c30b444fdc1ce28c",
+      "replacements": [
+        {
+          "old": "this.listeners.put(uUID, uncertainFuture);",
+          "new": "this.listeners.put(uUID, (UncertainFuture)uncertainFuture);"
+        }
+      ],
+      "exactAfterAllowedReplacements": false,
+      "originalTerminalNewlineCharacters": 2,
+      "candidateTerminalNewlineCharacters": 1,
+      "onlyAllowedTextChangesAndTerminalNewlines": true,
+      "basis": "evidence/source-repairs.md and complete original-jdk8-verbose.txt",
+      "rawTrialSnapshot": "evidence/trials/raw-helpers/sources/com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.java",
+      "repairedTrialSnapshot": "evidence/trials/typed-helpers/sources/com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.java"
+    },
+    {
+      "source": "com/lunarclient/apollo/network/NetworkTypes.java",
+      "rawSha256": "fe817e500f0b7ff4cb0a512a25ae0ff6fa108dcd7992fe4dad0e0fe66bada296",
+      "candidateSha256": "1f6ab83ef3b14867729e5cecdf079a0b1fdd132f04881349a679b9d70181caf5",
+      "replacements": [
+        {
+          "old": "import com.lunarclient.apollo.common.icon.ItemStackIcon;\n",
+          "new": ""
+        },
+        {
+          "old": "import com.lunarclient.apollo.common.v1.Profile;\n",
+          "new": ""
+        },
+        {
+          "old": "import com.lunarclient.apollo.packetenrichment.v1.RayTraceResult;\n",
+          "new": ""
+        },
+        {
+          "old": "RayTraceResult.Builder builder = com.lunarclient.apollo.packetenrichment.v1.RayTraceResult.newBuilder();",
+          "new": "com.lunarclient.apollo.packetenrichment.v1.RayTraceResult.Builder builder = com.lunarclient.apollo.packetenrichment.v1.RayTraceResult.newBuilder();"
+        },
+        {
+          "old": "ItemStackIcon.ItemStackIconBuilder itemStackIconBuilder =",
+          "new": "com.lunarclient.apollo.common.icon.ItemStackIcon.ItemStackIconBuilder itemStackIconBuilder ="
+        },
+        {
+          "old": "Profile.Builder builder = com.lunarclient.apollo.common.v1.Profile.newBuilder()",
+          "new": "com.lunarclient.apollo.common.v1.Profile.Builder builder = com.lunarclient.apollo.common.v1.Profile.newBuilder()"
+        }
+      ],
+      "exactAfterAllowedReplacements": false,
+      "originalTerminalNewlineCharacters": 2,
+      "candidateTerminalNewlineCharacters": 1,
+      "onlyAllowedTextChangesAndTerminalNewlines": true,
+      "basis": "evidence/source-repairs.md and complete original-jdk8-verbose.txt",
+      "rawTrialSnapshot": "evidence/trials/raw-helpers/sources/com/lunarclient/apollo/network/NetworkTypes.java",
+      "repairedTrialSnapshot": "evidence/trials/typed-helpers/sources/com/lunarclient/apollo/network/NetworkTypes.java"
+    }
+  ]
+}
