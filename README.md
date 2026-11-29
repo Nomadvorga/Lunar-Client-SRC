@@ -77,10 +77,13 @@ JAR. See `fabric-mod/docs/deobfuscation/ORIGINAL-ROUNDTRIP.md` for commands,
 compiler lookup exclusions and the distinction between a scoped structural match
 and whole-client parity. UI byte checks are documented in
 `ui-recovery/docs/FIDELITY-CHECK.md`.
-The latest ten-workstream checkpoint and deduplicated progress ledger are indexed
-in `fabric-mod/docs/deobfuscation/roundtrip/THIRD-CYCLE.md`. Ordinary compilation,
-the seven matching postbuild candidates and the separate WebOSR archive retain
-distinct evidence. Earlier checkpoints remain in that directory.
+The latest fifteen-workstream checkpoint and deduplicated progress ledger are
+indexed in `fabric-mod/docs/deobfuscation/roundtrip/FOURTH-CYCLE.md`. Ordinary
+compilation, adapted class proofs and the separate WebOSR archive retain distinct
+evidence. A preserved, audited source selection is available under
+`decompiled/verified-source-bundles/fourth-cycle-baseline/`; its historical
+139 ordinary plus seven adapted identities are explicit. Earlier checkpoints
+remain in the checkpoint directory.
 
 To rebuild the outputs, follow the commands in `RENDER-RECOVERY.md` and pass
 the path to a local CFR JAR with `-CfrJar`. No global dependencies or secrets
