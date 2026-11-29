@@ -1,0 +1,10 @@
+{
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "argv": [
+    "-e",
+    "const fs=require('fs'); const p='decompiled/roundtrip-candidates/apollo-api-v8/evidence/screening.json'; const r=JSON.parse(fs.readFileSync(p,'utf8')); console.log(JSON.stringify(r.sources.filter(s=>s.disposition!=='FROZEN_BASELINE_EXCLUDED'&&s.disposition!=='NEIGHBOR_RUNTIME_EXCLUDED').map(s=>({source:s.source,disposition:s.disposition,prior:s.priorSources.map(p=>p.scope),unsupported:s.classes.filter(c=>c.unsupported.length).map(c=>({entry:c.entry,unsupported:c.unsupported}))})),null,2)); const pins=JSON.parse(fs.readFileSync('decompiled/roundtrip-candidates/apollo-api-v8/evidence/initial-input-pins.json','utf8')); console.log('v8 pinned paths:',pins.rows.filter(r=>/v8/.test(r.path)).map(r=>r.path));"
+  ],
+  "cwd": "D:\\projects\\Lunar-client-crack",
+  "numericExit": 0,
+  "timing": "Start/end timestamps were not supplied by the shell tool; execution order is retained without invented times."
+}

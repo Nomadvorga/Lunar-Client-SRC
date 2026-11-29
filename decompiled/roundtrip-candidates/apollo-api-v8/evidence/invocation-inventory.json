@@ -1,0 +1,122 @@
+{
+  "schema": "apollo-api-v8-actual-invocations",
+  "cwd": "D:\\projects\\Lunar-client-crack",
+  "commands": [
+    {
+      "order": 1,
+      "command": "python decompiled/roundtrip-candidates/apollo-api-v8/pin_inputs.py",
+      "numericExit": 1,
+      "kind": "failed setup interpreter alias; Python code never started",
+      "output": "evidence/setup-python-path-failure.txt"
+    },
+    {
+      "order": 2,
+      "command": "Get-Command py,python,python3,javac,java -ErrorAction SilentlyContinue | Select-Object Name,Source; Get-ChildItem 'C:\\Program Files\\Java','C:\\Program Files\\Eclipse Adoptium','C:\\Users\\PC\\AppData\\Local\\Programs\\Python' -ErrorAction SilentlyContinue | Select-Object FullName",
+      "numericExit": 1,
+      "kind": "environment discovery; missing optional paths",
+      "outputQualification": "Raw PowerShell formatting remains in the external tool transcript; normalized discovered fields and suppressed-error qualification are recorded below. No compiler/JVM invoked."
+    },
+    {
+      "order": 3,
+      "command": "Get-ChildItem 'C:\\Program Files\\Eclipse Adoptium' -Directory | ForEach-Object FullName; Get-ChildItem 'C:\\Users\\PC\\AppData\\Local\\Programs\\Python' -Directory -ErrorAction SilentlyContinue | ForEach-Object FullName; Get-ChildItem 'D:\\' -Directory -ErrorAction SilentlyContinue | ForEach-Object FullName; where.exe py",
+      "numericExit": 0,
+      "kind": "read-only environment/path discovery"
+    },
+    {
+      "order": 4,
+      "command": "& ./decompiled/roundtrip-candidates/apollo-api-v8/pin-inputs.ps1",
+      "numericExit": 0,
+      "kind": "initial hash capture",
+      "receipt": "evidence/initial-input-pins.json"
+    },
+    {
+      "order": 5,
+      "command": "Get-Command node -ErrorAction Stop | Select-Object -ExpandProperty Source; Get-ChildItem 'decompiled/render-complete/raw/com/lunarclient/apollo' -Directory | Select-Object -ExpandProperty Name; Get-ChildItem 'decompiled/roundtrip-candidates/events/dependencies' -File | Select-Object -ExpandProperty Name",
+      "numericExit": 0,
+      "kind": "read-only path/dependency-name discovery"
+    },
+    {
+      "order": 6,
+      "command": "& ./decompiled/roundtrip-candidates/apollo-api-v8/supplement-pins.ps1",
+      "numericExit": 0,
+      "kind": "before-source/JDK/Node/dependency hash capture",
+      "receipt": "evidence/supplemental-before-pins.json"
+    },
+    {
+      "order": 7,
+      "command": "node ./decompiled/roundtrip-candidates/apollo-api-v8/screen.cjs",
+      "numericExit": 0,
+      "kind": "offline metadata/source archive inspection",
+      "stdout": "evidence/screen.stdout.log",
+      "stderr": "evidence/screen.stderr.log",
+      "receipt": "evidence/screen-command.json",
+      "redirections": "PowerShell redirected stdout/stderr to these exact owned log paths; then printed both logs and returned the captured LASTEXITCODE."
+    },
+    {
+      "order": 8,
+      "command": "PowerShell Get-FileHash of cycle-v8-coordination/launch-receipt.json and JSON output to evidence/coordination-before.json, before first content read",
+      "numericExit": 0,
+      "kind": "coordination before-observation",
+      "receipt": "evidence/coordination-before.json"
+    },
+    {
+      "order": 9,
+      "command": "node -e (ad hoc read-only projection of screening.json and initial-input-pins.json)",
+      "numericExit": 0,
+      "kind": "read-only owned evidence review",
+      "expandedArgvArtifact": "evidence/inspection-node-argv.json",
+      "outputQualification": "Full source/unsupported projection is preserved in screening.json; raw console rendering remains in the external tool transcript. Three active hash observations discovered here are separately retained without reopening their paths."
+    },
+    {
+      "order": 10,
+      "command": "node ./decompiled/roundtrip-candidates/apollo-api-v8/review.cjs",
+      "numericExit": 0,
+      "kind": "saved metadata classification/source archive readback",
+      "stdout": "evidence/review.stdout.log",
+      "stderr": "evidence/review.stderr.log",
+      "redirections": "PowerShell redirected stdout/stderr to these exact owned log paths; then printed both logs and returned the captured LASTEXITCODE."
+    },
+    {
+      "order": 11,
+      "command": "PowerShell prospective seal.cjs hash to evidence/terminal-helper-before.json; node ./decompiled/roundtrip-candidates/apollo-api-v8/seal.cjs",
+      "numericExit": null,
+      "kind": "this terminal evidence-only invocation",
+      "resultQualification": "The terminal helper writes its receipt before inventory creation; actual process success, inventory readback and SHA are returned in the tool result, with no post-seal log write."
+    }
+  ],
+  "counts": {
+    "shellToolCallsIncludingTerminal": 11,
+    "nodeProcessesIncludingTerminal": 4,
+    "powerShellPinningScripts": 2,
+    "attemptedUnavailablePythonAlias": 1,
+    "successfulPythonInterpreterStarts": 0,
+    "targetCompiles": 0,
+    "helperCompiles": 0,
+    "javaOrJvmInvocations": 0,
+    "oracleInvocations": 0,
+    "transformations": 0,
+    "registeredCompiles": 0,
+    "historicalTrialsReplayed": 0,
+    "backgroundJobsStarted": 0
+  },
+  "normalizedEnvironmentDiscovery": {
+    "pythonAliases": [
+      "C:\\Users\\PC\\AppData\\Local\\Microsoft\\WindowsApps\\py.exe",
+      "C:\\Users\\PC\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe",
+      "C:\\Users\\PC\\AppData\\Local\\Microsoft\\WindowsApps\\python3.exe"
+    ],
+    "pathJavac": "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.4.7-hotspot\\bin\\javac.exe",
+    "pathJava": "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.4.7-hotspot\\bin\\java.exe",
+    "installedJdkDirectories": [
+      "jdk-17.0.19.10-hotspot",
+      "jdk-21.0.11.10-hotspot",
+      "jdk-25.0.4.7-hotspot",
+      "jdk-8.0.492.9-hotspot"
+    ],
+    "versionsExecuted": false,
+    "firstDiscoveryFailure": "Get-ChildItem of optional installation paths was run with -ErrorAction SilentlyContinue; PowerShell returned 1, without an emitted diagnostic. The stdout table was partially blank because heterogeneous objects were formatted together. Do not reinterpret that as a compiler or Java failure."
+  },
+  "retainedFailureCount": 2,
+  "failedTargetScopes": [],
+  "backgroundMutationsRemaining": false
+}
