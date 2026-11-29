@@ -70,6 +70,17 @@ diagnostics and a SHA-256 source manifest. Syntax and provenance checks do not
 certify compilation or behavioral equivalence. See
 `fabric-mod/tools/deobfuscation/SOURCE-RECOVERY.md` for schema and safety checks.
 
+Original-name recompilation candidates are kept separately in
+`decompiled/roundtrip-candidates/`. The bounded batch runner compiles them with an
+explicit JDK and compares every emitted class against the unchanged original
+JAR. See `fabric-mod/docs/deobfuscation/ORIGINAL-ROUNDTRIP.md` for commands,
+compiler lookup exclusions and the distinction between a scoped structural match
+and whole-client parity. UI byte checks are documented in
+`ui-recovery/docs/FIDELITY-CHECK.md`.
+The second ten-workstream checkpoint and deduplicated progress ledger are indexed
+in `fabric-mod/docs/deobfuscation/roundtrip/SECOND-CYCLE.md`; the earlier checkpoint
+is retained in that directory's `README.md`.
+
 To rebuild the outputs, follow the commands in `RENDER-RECOVERY.md` and pass
 the path to a local CFR JAR with `-CfrJar`. No global dependencies or secrets
 are required.
