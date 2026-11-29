@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {own,ev,hash,json,write} from './io.mjs';
+const label=process.argv[2],script=process.argv[3],args=process.argv.slice(4),dir=ev+'/commands';
+if(!label||!script?.startsWith(own+'/'))throw Error('Owned script and unique label required');
+if(fs.existsSync(dir+'/'+label+'.result.json'))throw Error('No completed command replay');
+const code=[script,own+'/io.mjs',own+'/run.mjs'];
+for(const p of [...new Set(code)])write(ev+'/driver-snapshots/'+label+'/'+p.slice(own.length+1),fs.readFileSync(p));
+json(dir+'/'+label+'.command.json',{executable:process.execPath,arguments:[script,...args],cwd:process.cwd(),started:new Date().toISOString(),sourcePins:code.map(p=>({path:p,sha256:hash(p)}))});
+const r=spawnSync(process.execPath,[script,...args],{encoding:'utf8',timeout:180000,maxBuffer:96*1024*1024});
+write(dir+'/'+label+'.stdout.log',r.stdout||'');write(dir+'/'+label+'.stderr.log',r.stderr||'');
+json(dir+'/'+label+'.result.json',{exit:r.status,signal:r.signal,error:r.error?.message??null,finished:new Date().toISOString()});
+console.log(r.stdout||'');if(r.stderr)console.error(r.stderr);process.exitCode=r.status??1;

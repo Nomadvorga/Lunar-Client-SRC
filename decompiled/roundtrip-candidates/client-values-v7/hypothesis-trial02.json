@@ -1,0 +1,11 @@
+{
+  "targetCompilerHypothesis": 2,
+  "reason": "Recover source scopes from original javap rather than replacing bytecode: positive conditional character append, Java17 array instanceof pattern bindings, direct mismatch return and conditional delimiter append, formatter loop-local lifetimes and nested codepoint tests, and one source lock variable with javac's own monitor temporary.",
+  "bytecodeBasis": {
+    "COCIOCRRHIIRIROIHICIROOIIHCHIR": "Original branch skips append directly; raw continue introduced an extra goto.",
+    "CORCRIRHROCICICHRHCIRCIHRHCIIO": "Original count slot1, first for-loop index/end slots2/3 and point/format slots4/5; output array reuses slot2, second index/end/output slots3/4/5 and point/format slots6/7. Original branch stores format without dup, with separate nested if scopes.",
+    "IIOCHICCOCIOOHOOIRIROHRHHIOIHH": "Original get uses source lock slot1, compiler monitor slot2 and throwable slot3; raw CFR explicit second lock object introduced a redundant slot and two instructions.",
+    "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO": "Original second array checkcast/store precedes false return and joins; original first patterns have distinct flow scopes and locals3/4, second bindings local5. Original array loop branches around direct false return; delimiter branch skips append directly."
+  },
+  "unchanged": "Other four source units retained raw byte-for-byte. No code/frames/metadata graft, synthetic name adaptation yet, Record/type annotation trial, or constant-pool bypass."
+}

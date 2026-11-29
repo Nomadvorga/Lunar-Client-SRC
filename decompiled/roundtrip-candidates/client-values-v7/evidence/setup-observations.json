@@ -1,0 +1,21 @@
+{
+  "preparationCommand": "node decompiled/roundtrip-candidates/client-values-v7/workflow.mjs prepare",
+  "observedShellProbes": [
+    {
+      "command": "python --version",
+      "exit": 1,
+      "diagnostic": "Windows Store alias, Python not installed; not used"
+    },
+    {
+      "command": "node --version",
+      "exit": 0,
+      "stdout": "v22.22.3"
+    },
+    {
+      "command": "rg -l ...",
+      "exit": 1,
+      "diagnostic": "rg unavailable in PowerShell; used native Node file iteration"
+    }
+  ],
+  "newSourceOwnershipCollision": 0
+}

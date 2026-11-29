@@ -1,0 +1,263 @@
+Classfile jar:file:///D:/projects/Lunar-client-crack/lunar-original.jar!/com/moonsworth/lunar/client/util/CORCRIRHROCICICHRHCIRCIHRHCIIO.class
+  Last modified 1 ���. 1970 �.; size 898 bytes
+  SHA-256 checksum 52b1aef52c94c62e81a669e5576619f27192768127fd1d702cdc542db4246a17
+public class com.moonsworth.lunar.client.util.CORCRIRHROCICICHRHCIRCIHRHCIIO
+  minor version: 0
+  major version: 61
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #2                          // com/moonsworth/lunar/client/util/CORCRIRHROCICICHRHCIRCIHRHCIIO
+  super_class: #3                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 2, attributes: 0
+Constant pool:
+   #1 = Class              #22            // "[I"
+   #2 = Class              #24            // com/moonsworth/lunar/client/util/CORCRIRHROCICICHRHCIRCIHRHCIIO
+   #3 = Class              #26            // java/lang/Object
+   #4 = Class              #27            // java/lang/String
+   #5 = Methodref          #3.#9          // java/lang/Object."<init>":()V
+   #6 = Methodref          #4.#10         // java/lang/String."<init>":([III)V
+   #7 = Methodref          #4.#11         // java/lang/String.codePointAt:(I)I
+   #8 = Methodref          #4.#12         // java/lang/String.length:()I
+   #9 = NameAndType        #18:#14        // "<init>":()V
+  #10 = NameAndType        #18:#17        // "<init>":([III)V
+  #11 = NameAndType        #23:#15        // codePointAt:(I)I
+  #12 = NameAndType        #28:#13        // length:()I
+  #13 = Utf8               ()I
+  #14 = Utf8               ()V
+  #15 = Utf8               (I)I
+  #16 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #17 = Utf8               ([III)V
+  #18 = Utf8               <init>
+  #19 = Utf8               Code
+  #20 = Utf8               LineNumberTable
+  #21 = Utf8               StackMapTable
+  #22 = Utf8               [I
+  #23 = Utf8               codePointAt
+  #24 = Utf8               com/moonsworth/lunar/client/util/CORCRIRHROCICICHRHCIRCIHRHCIIO
+  #25 = Utf8               getTextWithoutFormattingCodes
+  #26 = Utf8               java/lang/Object
+  #27 = Utf8               java/lang/String
+  #28 = Utf8               length
+{
+  public com.moonsworth.lunar.client.util.CORCRIRHROCICICHRHCIRCIHRHCIIO();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #5                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 3: 0
+
+  public static java.lang.String getTextWithoutFormattingCodes(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=5, locals=8, args_size=1
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: iconst_0
+         7: istore_1
+         8: iconst_0
+         9: istore_2
+        10: aload_0
+        11: invokevirtual #8                  // Method java/lang/String.length:()I
+        14: iconst_1
+        15: isub
+        16: istore_3
+        17: iload_2
+        18: iload_3
+        19: if_icmpge     128
+        22: aload_0
+        23: iload_2
+        24: invokevirtual #7                  // Method java/lang/String.codePointAt:(I)I
+        27: istore        4
+        29: iload         4
+        31: sipush        167
+        34: if_icmpne     122
+        37: aload_0
+        38: iload_2
+        39: iconst_1
+        40: iadd
+        41: invokevirtual #7                  // Method java/lang/String.codePointAt:(I)I
+        44: istore        5
+        46: iload         5
+        48: bipush        48
+        50: if_icmplt     60
+        53: iload         5
+        55: bipush        57
+        57: if_icmple     116
+        60: iload         5
+        62: bipush        65
+        64: if_icmplt     74
+        67: iload         5
+        69: bipush        70
+        71: if_icmple     116
+        74: iload         5
+        76: bipush        97
+        78: if_icmplt     88
+        81: iload         5
+        83: bipush        102
+        85: if_icmple     116
+        88: iload         5
+        90: bipush        79
+        92: if_icmpeq     116
+        95: iload         5
+        97: bipush        111
+        99: if_icmpeq     116
+       102: iload         5
+       104: bipush        82
+       106: if_icmpeq     116
+       109: iload         5
+       111: bipush        114
+       113: if_icmpne     122
+       116: iinc          1, 1
+       119: iinc          2, 1
+       122: iinc          2, 1
+       125: goto          17
+       128: iload_1
+       129: ifne          134
+       132: aload_0
+       133: areturn
+       134: aload_0
+       135: invokevirtual #8                  // Method java/lang/String.length:()I
+       138: iload_1
+       139: iconst_2
+       140: imul
+       141: isub
+       142: newarray       int
+       144: astore_2
+       145: iconst_0
+       146: istore_3
+       147: aload_0
+       148: invokevirtual #8                  // Method java/lang/String.length:()I
+       151: istore        4
+       153: iconst_0
+       154: istore        5
+       156: iload_3
+       157: iload         4
+       159: if_icmpge     277
+       162: aload_0
+       163: iload_3
+       164: invokevirtual #7                  // Method java/lang/String.codePointAt:(I)I
+       167: istore        6
+       169: iload         6
+       171: sipush        167
+       174: if_icmpne     262
+       177: aload_0
+       178: iload_3
+       179: iconst_1
+       180: iadd
+       181: invokevirtual #7                  // Method java/lang/String.codePointAt:(I)I
+       184: istore        7
+       186: iload         7
+       188: bipush        48
+       190: if_icmplt     200
+       193: iload         7
+       195: bipush        57
+       197: if_icmple     256
+       200: iload         7
+       202: bipush        65
+       204: if_icmplt     214
+       207: iload         7
+       209: bipush        70
+       211: if_icmple     256
+       214: iload         7
+       216: bipush        97
+       218: if_icmplt     228
+       221: iload         7
+       223: bipush        102
+       225: if_icmple     256
+       228: iload         7
+       230: bipush        79
+       232: if_icmpeq     256
+       235: iload         7
+       237: bipush        111
+       239: if_icmpeq     256
+       242: iload         7
+       244: bipush        82
+       246: if_icmpeq     256
+       249: iload         7
+       251: bipush        114
+       253: if_icmpne     262
+       256: iinc          3, 1
+       259: goto          271
+       262: aload_2
+       263: iload         5
+       265: iinc          5, 1
+       268: iload         6
+       270: iastore
+       271: iinc          3, 1
+       274: goto          156
+       277: new           #4                  // class java/lang/String
+       280: dup
+       281: aload_2
+       282: iconst_0
+       283: aload_2
+       284: arraylength
+       285: invokespecial #6                  // Method java/lang/String."<init>":([III)V
+       288: areturn
+      LineNumberTable:
+        line 5: 0
+        line 6: 4
+        line 9: 6
+        line 11: 8
+        line 13: 22
+        line 14: 29
+        line 15: 37
+        line 16: 46
+        line 18: 116
+        line 19: 119
+        line 11: 122
+        line 24: 128
+        line 25: 132
+        line 27: 134
+        line 29: 145
+        line 30: 162
+        line 31: 169
+        line 32: 177
+        line 33: 186
+        line 35: 256
+        line 36: 259
+        line 40: 262
+        line 29: 271
+        line 43: 277
+      StackMapTable: number_of_entries = 17
+        frame_type = 6 /* same */
+        frame_type = 254 /* append */
+          offset_delta = 10
+          locals = [ int, int, int ]
+        frame_type = 253 /* append */
+          offset_delta = 42
+          locals = [ top, int ]
+        frame_type = 13 /* same */
+        frame_type = 13 /* same */
+        frame_type = 249 /* chop */
+          offset_delta = 27
+        frame_type = 5 /* same */
+        frame_type = 249 /* chop */
+          offset_delta = 5
+        frame_type = 5 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 21
+          locals = [ class java/lang/String, top, class "[I", int, int, int ]
+          stack = []
+        frame_type = 253 /* append */
+          offset_delta = 43
+          locals = [ int, int ]
+        frame_type = 13 /* same */
+        frame_type = 13 /* same */
+        frame_type = 249 /* chop */
+          offset_delta = 27
+        frame_type = 252 /* append */
+          offset_delta = 5
+          locals = [ int ]
+        frame_type = 250 /* chop */
+          offset_delta = 8
+        frame_type = 255 /* full_frame */
+          offset_delta = 5
+          locals = [ top, top, class "[I" ]
+          stack = []
+}

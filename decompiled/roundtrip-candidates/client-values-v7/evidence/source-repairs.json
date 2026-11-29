@@ -1,0 +1,189 @@
+{
+  "format": "Complete before/after source texts with SHA pins and all exact trial snapshots, not a synthetic Git patch",
+  "repairs": [
+    {
+      "source": "decompiled/roundtrip-candidates/client-values-v7/src/com/moonsworth/lunar/client/util/COCIOCRRHIIRIROIHICIROOIIHCHIR.java",
+      "rawSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/COCIOCRRHIIRIROIHICIROOIIHCHIR.java",
+      "rawSha256": "942bdc6b70720d77e96a9ef35313f7e34afb3b9a469206ac027df02cda2aad36",
+      "finalSha256": "c40a24fb70a5d6a5bbec9a9fb0f24bfc83d4278ad8cf70254d052f53a2d046f8",
+      "changed": true,
+      "rawText": "/*\n * Decompiled with CFR 0.152.\n */\npackage com.moonsworth.lunar.client.util;\n\npublic class COCIOCRRHIIRIROIHICIROOIIHCHIR {\n    public static final char[] OCOCICIRORHHRHOHOOHIIOIORHCOIC = new char[]{'/', '\\n', '\\r', '\\t', '\\u0000', '\\f', '`', '?', '*', '\\\\', '<', '>', '|', '\\\"', ':'};\n\n    public COCIOCRRHIIRIROIHICIROOIIHCHIR() {\n        super();\n    }\n\n    public static boolean CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(char c) {\n        return c != '\\u00a7' && c >= ' ' && c != '\\u007f';\n    }\n\n    public static String CCCIRHHCRIIRRORHCICOIOOIICCCCI(String string) {\n        StringBuilder stringBuilder = new StringBuilder();\n        for (char c : string.toCharArray()) {\n            if (!COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(c)) continue;\n            stringBuilder.append(c);\n        }\n        return stringBuilder.toString();\n    }\n\n    static {\n    }\n}\n\n",
+      "finalText": "/*\n * Decompiled with CFR 0.152.\n */\npackage com.moonsworth.lunar.client.util;\n\npublic class COCIOCRRHIIRIROIHICIROOIIHCHIR {\n    public static final char[] OCOCICIRORHHRHOHOOHIIOIORHCOIC = new char[]{'/', '\\n', '\\r', '\\t', '\\u0000', '\\f', '`', '?', '*', '\\\\', '<', '>', '|', '\\\"', ':'};\n\n    public COCIOCRRHIIRIROIHICIROOIIHCHIR() {\n        super();\n    }\n\n    public static boolean CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(char c) {\n        return c != '\\u00a7' && c >= ' ' && c != '\\u007f';\n    }\n\n    public static String CCCIRHHCRIIRRORHCICOIOOIICCCCI(String string) {\n        StringBuilder stringBuilder = new StringBuilder();\n        for (char c : string.toCharArray()) {\n            if (COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(c)) {\n                stringBuilder.append(c);\n            }\n        }\n        return stringBuilder.toString();\n    }\n\n    static {\n    }\n}\n",
+      "trialSnapshots": [
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial01/sources/com/moonsworth/lunar/client/util/COCIOCRRHIIRIROIHICIROOIIHCHIR.java",
+          "sha256": "942bdc6b70720d77e96a9ef35313f7e34afb3b9a469206ac027df02cda2aad36"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial02/sources/com/moonsworth/lunar/client/util/COCIOCRRHIIRIROIHICIROOIIHCHIR.java",
+          "sha256": "c40a24fb70a5d6a5bbec9a9fb0f24bfc83d4278ad8cf70254d052f53a2d046f8"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial03/sources/com/moonsworth/lunar/client/util/COCIOCRRHIIRIROIHICIROOIIHCHIR.java",
+          "sha256": "c40a24fb70a5d6a5bbec9a9fb0f24bfc83d4278ad8cf70254d052f53a2d046f8"
+        }
+      ]
+    },
+    {
+      "source": "decompiled/roundtrip-candidates/client-values-v7/src/com/moonsworth/lunar/client/util/CORCRIRHROCICICHRHCIRCIHRHCIIO.java",
+      "rawSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/CORCRIRHROCICICHRHCIRCIHRHCIIO.java",
+      "rawSha256": "bafaddf623691dfed32721e79ff90fa9214621dab19b97570170adda3b31f924",
+      "finalSha256": "be57c7872229eb8f46a630c68bb2a0999dc5492f9ae9caff588ca994174ac60b",
+      "changed": true,
+      "rawText": "/*\n * Decompiled with CFR 0.152.\n */\npackage com.moonsworth.lunar.client.util;\n\npublic class CORCRIRHROCICICHRHCIRCIHRHCIIO {\n    public CORCRIRHROCICICHRHCIRCIHRHCIIO() {\n        super();\n    }\n\n    public static String getTextWithoutFormattingCodes(String string) {\n        int n;\n        int n2;\n        if (string == null) {\n            return null;\n        }\n        int n3 = 0;\n        int n4 = string.length() - 1;\n        for (int i = 0; i < n4; ++i) {\n            n2 = string.codePointAt(i);\n            if (n2 != 167 || !((n = string.codePointAt(i + 1)) >= 48 && n <= 57 || n >= 65 && n <= 70 || n >= 97 && n <= 102 || n == 79 || n == 111 || n == 82) && n != 114) continue;\n            ++n3;\n            ++i;\n        }\n        if (n3 == 0) {\n            return string;\n        }\n        int[] nArray = new int[string.length() - n3 * 2];\n        n2 = string.length();\n        n = 0;\n        for (n4 = 0; n4 < n2; ++n4) {\n            int n5;\n            int n6 = string.codePointAt(n4);\n            if (n6 == 167 && ((n5 = string.codePointAt(n4 + 1)) >= 48 && n5 <= 57 || n5 >= 65 && n5 <= 70 || n5 >= 97 && n5 <= 102 || n5 == 79 || n5 == 111 || n5 == 82 || n5 == 114)) {\n                ++n4;\n                continue;\n            }\n            nArray[n++] = n6;\n        }\n        return new String(nArray, 0, nArray.length);\n    }\n}\n\n",
+      "finalText": "/*\n * Decompiled with CFR 0.152.\n */\npackage com.moonsworth.lunar.client.util;\n\npublic class CORCRIRHROCICICHRHCIRCIHRHCIIO {\n    public CORCRIRHROCICICHRHCIRCIHRHCIIO() {\n        super();\n    }\n\n    public static String getTextWithoutFormattingCodes(String string) {\n        if (string == null) {\n            return null;\n        }\n        int count = 0;\n        for (int i = 0, end = string.length() - 1; i < end; ++i) {\n            int point = string.codePointAt(i);\n            if (point == 167) {\n                int format = string.codePointAt(i + 1);\n                if (format >= 48 && format <= 57 || format >= 65 && format <= 70 || format >= 97 && format <= 102 || format == 79 || format == 111 || format == 82 || format == 114) {\n                    ++count;\n                    ++i;\n                }\n            }\n        }\n        if (count == 0) {\n            return string;\n        }\n        int[] points = new int[string.length() - count * 2];\n        for (int i = 0, end = string.length(), output = 0; i < end; ++i) {\n            int point = string.codePointAt(i);\n            if (point == 167) {\n                int format = string.codePointAt(i + 1);\n                if (format >= 48 && format <= 57 || format >= 65 && format <= 70 || format >= 97 && format <= 102 || format == 79 || format == 111 || format == 82 || format == 114) {\n                    ++i;\n                    continue;\n                }\n            }\n            points[output++] = point;\n        }\n        return new String(points, 0, points.length);\n    }\n}\n",
+      "trialSnapshots": [
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial01/sources/com/moonsworth/lunar/client/util/CORCRIRHROCICICHRHCIRCIHRHCIIO.java",
+          "sha256": "bafaddf623691dfed32721e79ff90fa9214621dab19b97570170adda3b31f924"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial02/sources/com/moonsworth/lunar/client/util/CORCRIRHROCICICHRHCIRCIHRHCIIO.java",
+          "sha256": "be57c7872229eb8f46a630c68bb2a0999dc5492f9ae9caff588ca994174ac60b"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial03/sources/com/moonsworth/lunar/client/util/CORCRIRHROCICICHRHCIRCIHRHCIIO.java",
+          "sha256": "be57c7872229eb8f46a630c68bb2a0999dc5492f9ae9caff588ca994174ac60b"
+        }
+      ]
+    },
+    {
+      "source": "decompiled/roundtrip-candidates/client-values-v7/src/com/moonsworth/lunar/client/util/HRCICCIHHCRCROOIHHCIIHRHOIHOOI.java",
+      "rawSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/HRCICCIHHCRCROOIHHCIIHRHOIHOOI.java",
+      "rawSha256": "2e0d4d0c9f3d2aa1d8052c1f71989c1e60b3399d7e51fd460368af83ca0689a1",
+      "finalSha256": "2e0d4d0c9f3d2aa1d8052c1f71989c1e60b3399d7e51fd460368af83ca0689a1",
+      "changed": false,
+      "rawText": "/*\n * Decompiled with CFR 0.152.\n */\npackage com.moonsworth.lunar.client.util;\n\nimport java.util.Iterator;\n\npublic class HRCICCIHHCRCROOIHHCIIHRHOIHOOI<T>\nimplements Iterator<T> {\n    public HRCICCIHHCRCROOIHHCIIHRHOIHOOI() {\n        super();\n    }\n\n    @Override\n    public boolean hasNext() {\n        return false;\n    }\n\n    @Override\n    public T next() {\n        return null;\n    }\n}\n\n",
+      "finalText": "/*\n * Decompiled with CFR 0.152.\n */\npackage com.moonsworth.lunar.client.util;\n\nimport java.util.Iterator;\n\npublic class HRCICCIHHCRCROOIHHCIIHRHOIHOOI<T>\nimplements Iterator<T> {\n    public HRCICCIHHCRCROOIHHCIIHRHOIHOOI() {\n        super();\n    }\n\n    @Override\n    public boolean hasNext() {\n        return false;\n    }\n\n    @Override\n    public T next() {\n        return null;\n    }\n}\n\n",
+      "trialSnapshots": [
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial01/sources/com/moonsworth/lunar/client/util/HRCICCIHHCRCROOIHHCIIHRHOIHOOI.java",
+          "sha256": "2e0d4d0c9f3d2aa1d8052c1f71989c1e60b3399d7e51fd460368af83ca0689a1"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial02/sources/com/moonsworth/lunar/client/util/HRCICCIHHCRCROOIHHCIIHRHOIHOOI.java",
+          "sha256": "2e0d4d0c9f3d2aa1d8052c1f71989c1e60b3399d7e51fd460368af83ca0689a1"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial03/sources/com/moonsworth/lunar/client/util/HRCICCIHHCRCROOIHHCIIHRHOIHOOI.java",
+          "sha256": "2e0d4d0c9f3d2aa1d8052c1f71989c1e60b3399d7e51fd460368af83ca0689a1"
+        }
+      ]
+    },
+    {
+      "source": "decompiled/roundtrip-candidates/client-values-v7/src/com/moonsworth/lunar/client/util/OIICCOCCCHHRCRHHHOHIRROICCOHCH.java",
+      "rawSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/OIICCOCCCHHRCRHHHOHIRROICCOHCH.java",
+      "rawSha256": "b27794c34c1e0e99abd6ea5dc0780e70d8f841e3e85444ff6e60c6613952d733",
+      "finalSha256": "b27794c34c1e0e99abd6ea5dc0780e70d8f841e3e85444ff6e60c6613952d733",
+      "changed": false,
+      "rawText": "/*\n * Decompiled with CFR 0.152.\n * \n * Could not load the following classes:\n *  lombok.Generated\n */\npackage com.moonsworth.lunar.client.util;\n\nimport java.util.function.Consumer;\nimport java.util.function.Function;\nimport java.util.function.Supplier;\nimport lombok.Generated;\n\npublic final class OIICCOCCCHHRCRHHHOHIRROICCOHCH {\n    public static Runnable CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {\n        return () -> {\n            try {\n                cRRRHIIOROHIIOHRHHHRHOHIHCROHC.run();\n            }\n            catch (Throwable throwable) {\n                throw new RuntimeException(throwable);\n            }\n        };\n    }\n\n    public static <T> Supplier<T> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC<T> cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC) {\n        return () -> {\n            try {\n                return cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.get();\n            }\n            catch (Throwable throwable) {\n                throw new RuntimeException(throwable);\n            }\n        };\n    }\n\n    public static <T> Consumer<T> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T> cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {\n        return object -> {\n            try {\n                cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RCOICIHIROCHHIHOICCIIOOIRHOHII(object);\n            }\n            catch (Throwable throwable) {\n                throw new RuntimeException(throwable);\n            }\n        };\n    }\n\n    public static <T, U> Function<T, U> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<T, U> oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\n        return object -> {\n            try {\n                return oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.apply(object);\n            }\n            catch (Throwable throwable) {\n                throw new RuntimeException(throwable);\n            }\n        };\n    }\n\n    @Generated\n    private OIICCOCCCHHRCRHHHOHIRROICCOHCH() {\n        super();\n        throw new UnsupportedOperationException(\"This is a utility class and cannot be instantiated\");\n    }\n\n    public static interface CRRRHIIOROHIIOHRHHHRHOHIHCROHC {\n        public void run();\n    }\n\n    public static interface CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC<T> {\n        public T get();\n    }\n\n    public static interface CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T> {\n        public void RCOICIHIROCHHIHOICCIIOOIRHOHII(T var1);\n    }\n\n    public static interface OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<T, U> {\n        public U apply(T var1);\n    }\n}\n\n",
+      "finalText": "/*\n * Decompiled with CFR 0.152.\n * \n * Could not load the following classes:\n *  lombok.Generated\n */\npackage com.moonsworth.lunar.client.util;\n\nimport java.util.function.Consumer;\nimport java.util.function.Function;\nimport java.util.function.Supplier;\nimport lombok.Generated;\n\npublic final class OIICCOCCCHHRCRHHHOHIRROICCOHCH {\n    public static Runnable CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {\n        return () -> {\n            try {\n                cRRRHIIOROHIIOHRHHHRHOHIHCROHC.run();\n            }\n            catch (Throwable throwable) {\n                throw new RuntimeException(throwable);\n            }\n        };\n    }\n\n    public static <T> Supplier<T> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC<T> cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC) {\n        return () -> {\n            try {\n                return cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.get();\n            }\n            catch (Throwable throwable) {\n                throw new RuntimeException(throwable);\n            }\n        };\n    }\n\n    public static <T> Consumer<T> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T> cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {\n        return object -> {\n            try {\n                cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RCOICIHIROCHHIHOICCIIOOIRHOHII(object);\n            }\n            catch (Throwable throwable) {\n                throw new RuntimeException(throwable);\n            }\n        };\n    }\n\n    public static <T, U> Function<T, U> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<T, U> oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {\n        return object -> {\n            try {\n                return oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.apply(object);\n            }\n            catch (Throwable throwable) {\n                throw new RuntimeException(throwable);\n            }\n        };\n    }\n\n    @Generated\n    private OIICCOCCCHHRCRHHHOHIRROICCOHCH() {\n        super();\n        throw new UnsupportedOperationException(\"This is a utility class and cannot be instantiated\");\n    }\n\n    public static interface CRRRHIIOROHIIOHRHHHRHOHIHCROHC {\n        public void run();\n    }\n\n    public static interface CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC<T> {\n        public T get();\n    }\n\n    public static interface CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T> {\n        public void RCOICIHIROCHHIHOICCIIOOIRHOHII(T var1);\n    }\n\n    public static interface OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<T, U> {\n        public U apply(T var1);\n    }\n}\n\n",
+      "trialSnapshots": [
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial01/sources/com/moonsworth/lunar/client/util/OIICCOCCCHHRCRHHHOHIRROICCOHCH.java",
+          "sha256": "b27794c34c1e0e99abd6ea5dc0780e70d8f841e3e85444ff6e60c6613952d733"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial02/sources/com/moonsworth/lunar/client/util/OIICCOCCCHHRCRHHHOHIRROICCOHCH.java",
+          "sha256": "b27794c34c1e0e99abd6ea5dc0780e70d8f841e3e85444ff6e60c6613952d733"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial03/sources/com/moonsworth/lunar/client/util/OIICCOCCCHHRCRHHHOHIRROICCOHCH.java",
+          "sha256": "b27794c34c1e0e99abd6ea5dc0780e70d8f841e3e85444ff6e60c6613952d733"
+        }
+      ]
+    },
+    {
+      "source": "decompiled/roundtrip-candidates/client-values-v7/src/com/moonsworth/lunar/client/util/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "rawSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "rawSha256": "91aa68c18f27126a262274fb161cb9aac6088ed216e4a3b06ab4c78eb8feac08",
+      "finalSha256": "d5fb741244516da69c0a4f8c1a6d54e999c6465eeec8e5fbb1f08e5a2a1468ca",
+      "changed": true,
+      "rawText": "/*\n * Decompiled with CFR 0.152.\n * \n * Could not load the following classes:\n *  lombok.Generated\n */\npackage com.moonsworth.lunar.client.util;\n\nimport java.lang.reflect.Array;\nimport java.util.Arrays;\nimport java.util.Objects;\nimport lombok.Generated;\n\npublic final class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {\n    public static boolean OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Object object, Object object2) {\n        int n = Array.getLength(object);\n        if (n != Array.getLength(object2)) {\n            return false;\n        }\n        if (object instanceof boolean[]) {\n            boolean[] blArray = (boolean[])object;\n            if (!(object2 instanceof boolean[])) {\n                return false;\n            }\n            boolean[] blArray2 = (boolean[])object2;\n            return Arrays.equals(blArray, blArray2);\n        }\n        if (object instanceof char[]) {\n            char[] cArray = (char[])object;\n            if (!(object2 instanceof char[])) {\n                return false;\n            }\n            char[] cArray2 = (char[])object2;\n            return Arrays.equals(cArray, cArray2);\n        }\n        if (n == 0) {\n            return object.equals(object2);\n        }\n        for (int i = 0; i < n; ++i) {\n            if (Objects.equals(Array.get(object, i), Array.get(object2, i))) continue;\n            return false;\n        }\n        return true;\n    }\n\n    public static String RHOOCIRCIOICHIOOOCHOIHRRROIIOC(Object object) {\n        StringBuilder stringBuilder = new StringBuilder(\"[\");\n        int n = Array.getLength(object);\n        for (int i = 0; i < n; ++i) {\n            stringBuilder.append(Array.get(object, i).toString());\n            if (i == n - 1) continue;\n            stringBuilder.append(\", \");\n        }\n        return stringBuilder.append(\"]\").toString();\n    }\n\n    @Generated\n    private OOCOIOIHCHOOHHROIHHRIRHIOCCOHO() {\n        super();\n        throw new UnsupportedOperationException(\"This is a utility class and cannot be instantiated\");\n    }\n}\n\n",
+      "finalText": "/*\n * Decompiled with CFR 0.152.\n * \n * Could not load the following classes:\n *  lombok.Generated\n */\npackage com.moonsworth.lunar.client.util;\n\nimport java.lang.reflect.Array;\nimport java.util.Arrays;\nimport java.util.Objects;\nimport lombok.Generated;\n\npublic final class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {\n    public static boolean OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Object object, Object object2) {\n        int n = Array.getLength(object);\n        if (n != Array.getLength(object2)) {\n            return false;\n        }\n        if (object instanceof boolean[] blArray) {\n            if (!(object2 instanceof boolean[] blArray2)) {\n                return false;\n            }\n            return Arrays.equals(blArray, blArray2);\n        } else if (object instanceof char[] cArray) {\n            if (!(object2 instanceof char[] cArray2)) {\n                return false;\n            }\n            return Arrays.equals(cArray, cArray2);\n        }\n        if (n == 0) {\n            return object.equals(object2);\n        }\n        for (int i = 0; i < n; ++i) {\n            if (!Objects.equals(Array.get(object, i), Array.get(object2, i))) {\n                return false;\n            }\n        }\n        return true;\n    }\n\n    public static String RHOOCIRCIOICHIOOOCHOIHRRROIIOC(Object object) {\n        StringBuilder stringBuilder = new StringBuilder(\"[\");\n        int n = Array.getLength(object);\n        for (int i = 0; i < n; ++i) {\n            stringBuilder.append(Array.get(object, i).toString());\n            if (i != n - 1) {\n                stringBuilder.append(\", \");\n            }\n        }\n        return stringBuilder.append(\"]\").toString();\n    }\n\n    @Generated\n    private OOCOIOIHCHOOHHROIHHRIRHIOCCOHO() {\n        super();\n        throw new UnsupportedOperationException(\"This is a utility class and cannot be instantiated\");\n    }\n}\n",
+      "trialSnapshots": [
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial01/sources/com/moonsworth/lunar/client/util/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+          "sha256": "91aa68c18f27126a262274fb161cb9aac6088ed216e4a3b06ab4c78eb8feac08"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial02/sources/com/moonsworth/lunar/client/util/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+          "sha256": "14be708294101282ff16f149a7831b83527e21b50c13f6dc9d7bd9cadf7de0cf"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial03/sources/com/moonsworth/lunar/client/util/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+          "sha256": "d5fb741244516da69c0a4f8c1a6d54e999c6465eeec8e5fbb1f08e5a2a1468ca"
+        }
+      ]
+    },
+    {
+      "source": "decompiled/roundtrip-candidates/client-values-v7/src/com/moonsworth/lunar/client/util/RIHCHRHCOIHIIOIRIHOROCOCCCROHH.java",
+      "rawSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/RIHCHRHCOIHIIOIRIHOROCOCCCROHH.java",
+      "rawSha256": "dbdfcb6476c41db5f6c49fbc1a7d2f10bf608e00c0fcee2abe8b1c162c6c1dd4",
+      "finalSha256": "dbdfcb6476c41db5f6c49fbc1a7d2f10bf608e00c0fcee2abe8b1c162c6c1dd4",
+      "changed": false,
+      "rawText": "/*\n * Decompiled with CFR 0.152.\n * \n * Could not load the following classes:\n *  lombok.Generated\n */\npackage com.moonsworth.lunar.client.util;\n\nimport java.util.Map;\nimport java.util.function.Predicate;\nimport lombok.Generated;\n\npublic final class RIHCHRHCOIHIIOIRIHOROCOCCCROHH {\n    public static <K, V> void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Map<K, V> map, Predicate<K> predicate) {\n        map.entrySet().removeIf(entry -> predicate.test(entry.getKey()));\n    }\n\n    public static <K, V> void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(Map<K, V> map, Predicate<V> predicate) {\n        map.entrySet().removeIf(entry -> predicate.test(entry.getValue()));\n    }\n\n    public static <K, V> void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(Map<K, V> map, Predicate<K> predicate) {\n        map.entrySet().removeIf(entry -> !predicate.test(entry.getKey()));\n    }\n\n    public static <K, V> void ICOIIRIRRICCHHCCHRIHCHIROCOOHO(Map<K, V> map, Predicate<V> predicate) {\n        map.entrySet().removeIf(entry -> !predicate.test(entry.getValue()));\n    }\n\n    @Generated\n    private RIHCHRHCOIHIIOIRIHOROCOCCCROHH() {\n        super();\n        throw new UnsupportedOperationException(\"This is a utility class and cannot be instantiated\");\n    }\n}\n\n",
+      "finalText": "/*\n * Decompiled with CFR 0.152.\n * \n * Could not load the following classes:\n *  lombok.Generated\n */\npackage com.moonsworth.lunar.client.util;\n\nimport java.util.Map;\nimport java.util.function.Predicate;\nimport lombok.Generated;\n\npublic final class RIHCHRHCOIHIIOIRIHOROCOCCCROHH {\n    public static <K, V> void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Map<K, V> map, Predicate<K> predicate) {\n        map.entrySet().removeIf(entry -> predicate.test(entry.getKey()));\n    }\n\n    public static <K, V> void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(Map<K, V> map, Predicate<V> predicate) {\n        map.entrySet().removeIf(entry -> predicate.test(entry.getValue()));\n    }\n\n    public static <K, V> void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(Map<K, V> map, Predicate<K> predicate) {\n        map.entrySet().removeIf(entry -> !predicate.test(entry.getKey()));\n    }\n\n    public static <K, V> void ICOIIRIRRICCHHCCHRIHCHIROCOOHO(Map<K, V> map, Predicate<V> predicate) {\n        map.entrySet().removeIf(entry -> !predicate.test(entry.getValue()));\n    }\n\n    @Generated\n    private RIHCHRHCOIHIIOIRIHOROCOCCCROHH() {\n        super();\n        throw new UnsupportedOperationException(\"This is a utility class and cannot be instantiated\");\n    }\n}\n\n",
+      "trialSnapshots": [
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial01/sources/com/moonsworth/lunar/client/util/RIHCHRHCOIHIIOIRIHOROCOCCCROHH.java",
+          "sha256": "dbdfcb6476c41db5f6c49fbc1a7d2f10bf608e00c0fcee2abe8b1c162c6c1dd4"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial02/sources/com/moonsworth/lunar/client/util/RIHCHRHCOIHIIOIRIHOROCOCCCROHH.java",
+          "sha256": "dbdfcb6476c41db5f6c49fbc1a7d2f10bf608e00c0fcee2abe8b1c162c6c1dd4"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial03/sources/com/moonsworth/lunar/client/util/RIHCHRHCOIHIIOIRIHOROCOCCCROHH.java",
+          "sha256": "dbdfcb6476c41db5f6c49fbc1a7d2f10bf608e00c0fcee2abe8b1c162c6c1dd4"
+        }
+      ]
+    },
+    {
+      "source": "decompiled/roundtrip-candidates/client-values-v7/src/com/moonsworth/lunar/client/util/IIOCHICCOCIOOHOOIRIROHRHHIOIHH.java",
+      "rawSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/IIOCHICCOCIOOHOOIRIROHRHHIOIHH.java",
+      "rawSha256": "3f29e232f096462a688e875e8f6965906d3fddacdbe3ec12a9a480ceddff45ba",
+      "finalSha256": "9a7883480900bf6d33e2fbdaa343ee8a0d30e2bcbbaf4315f67503e1a4bc4af4",
+      "changed": true,
+      "rawText": "/*\n * Decompiled with CFR 0.152.\n */\npackage com.moonsworth.lunar.client.util;\n\nimport java.util.function.Supplier;\nimport javax.annotation.Nonnull;\nimport javax.annotation.Nullable;\n\npublic interface IIOCHICCOCIOOHOOIRIROHRHHIOIHH<T>\nextends Supplier<T> {\n    public static <T> IIOCHICCOCIOOHOOIRIROHRHHIOIHH<T> RIHCHRHCOIHIIOIRIHOROCOCCCROHH(@Nonnull Supplier<T> supplier) {\n        return new OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<T>(supplier);\n    }\n\n    public static <T> IIOCHICCOCIOOHOOIRIROHRHHIOIHH<T> COCOIIIHIRCIHIRRROHHRIRIHHOOCR(@Nonnull Supplier<T> supplier) {\n        return new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T>(supplier);\n    }\n\n    public boolean initialized();\n\n    public static final class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<T>\n    implements IIOCHICCOCIOOHOOIRIROHRHHIOIHH<T> {\n        private Supplier<T> supplier;\n        private T instance;\n\n        private OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Supplier<T> supplier) {\n            super();\n            this.supplier = supplier;\n        }\n\n        @Override\n        @Nullable\n        public final T get() {\n            if (this.supplier != null) {\n                this.instance = this.supplier.get();\n                this.supplier = null;\n            }\n            return this.instance;\n        }\n\n        @Override\n        public boolean initialized() {\n            return this.supplier == null;\n        }\n    }\n\n    public static final class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T>\n    implements IIOCHICCOCIOOHOOIRIROHRHHIOIHH<T> {\n        private volatile Object lock = new Object();\n        private volatile Supplier<T> supplier;\n        private volatile T instance;\n\n        private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Supplier<T> supplier) {\n            super();\n            this.supplier = supplier;\n        }\n\n        /*\n         * WARNING - Removed try catching itself - possible behaviour change.\n         */\n        @Override\n        @Nullable\n        public final T get() {\n            Object object = this.lock;\n            if (this.supplier != null) {\n                Object object2 = object;\n                synchronized (object2) {\n                    if (this.supplier != null) {\n                        this.instance = this.supplier.get();\n                        this.supplier = null;\n                        this.lock = null;\n                    }\n                }\n            }\n            return this.instance;\n        }\n\n        @Override\n        public boolean initialized() {\n            return this.supplier == null;\n        }\n    }\n}\n\n",
+      "finalText": "/*\n * Decompiled with CFR 0.152.\n */\npackage com.moonsworth.lunar.client.util;\n\nimport java.util.function.Supplier;\nimport javax.annotation.Nonnull;\nimport javax.annotation.Nullable;\n\npublic interface IIOCHICCOCIOOHOOIRIROHRHHIOIHH<T>\nextends Supplier<T> {\n    public static <T> IIOCHICCOCIOOHOOIRIROHRHHIOIHH<T> RIHCHRHCOIHIIOIRIHOROCOCCCROHH(@Nonnull Supplier<T> supplier) {\n        return new OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<T>(supplier);\n    }\n\n    public static <T> IIOCHICCOCIOOHOOIRIROHRHHIOIHH<T> COCOIIIHIRCIHIRRROHHRIRIHHOOCR(@Nonnull Supplier<T> supplier) {\n        return new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T>(supplier);\n    }\n\n    public boolean initialized();\n\n    public static final class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<T>\n    implements IIOCHICCOCIOOHOOIRIROHRHHIOIHH<T> {\n        private Supplier<T> supplier;\n        private T instance;\n\n        private OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Supplier<T> supplier) {\n            super();\n            this.supplier = supplier;\n        }\n\n        @Override\n        @Nullable\n        public final T get() {\n            if (this.supplier != null) {\n                this.instance = this.supplier.get();\n                this.supplier = null;\n            }\n            return this.instance;\n        }\n\n        @Override\n        public boolean initialized() {\n            return this.supplier == null;\n        }\n    }\n\n    public static final class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T>\n    implements IIOCHICCOCIOOHOOIRIROHRHHIOIHH<T> {\n        private volatile Object lock = new Object();\n        private volatile Supplier<T> supplier;\n        private volatile T instance;\n\n        private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Supplier<T> supplier) {\n            super();\n            this.supplier = supplier;\n        }\n\n        /*\n         * WARNING - Removed try catching itself - possible behaviour change.\n         */\n        @Override\n        @Nullable\n        public final T get() {\n            Object object = this.lock;\n            if (this.supplier != null) {\n                synchronized (object) {\n                    if (this.supplier != null) {\n                        this.instance = this.supplier.get();\n                        this.supplier = null;\n                        this.lock = null;\n                    }\n                }\n            }\n            return this.instance;\n        }\n\n        @Override\n        public boolean initialized() {\n            return this.supplier == null;\n        }\n    }\n}\n",
+      "trialSnapshots": [
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial01/sources/com/moonsworth/lunar/client/util/IIOCHICCOCIOOHOOIRIROHRHHIOIHH.java",
+          "sha256": "3f29e232f096462a688e875e8f6965906d3fddacdbe3ec12a9a480ceddff45ba"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial02/sources/com/moonsworth/lunar/client/util/IIOCHICCOCIOOHOOIRIROHRHHIOIHH.java",
+          "sha256": "9a7883480900bf6d33e2fbdaa343ee8a0d30e2bcbbaf4315f67503e1a4bc4af4"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial03/sources/com/moonsworth/lunar/client/util/IIOCHICCOCIOOHOOIRIROHRHHIOIHH.java",
+          "sha256": "9a7883480900bf6d33e2fbdaa343ee8a0d30e2bcbbaf4315f67503e1a4bc4af4"
+        }
+      ]
+    },
+    {
+      "source": "decompiled/roundtrip-candidates/client-values-v7/src/com/moonsworth/lunar/client/util/RHRCHOOIIHCRHHHOIOHIHRIIIOOCHI.java",
+      "rawSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/RHRCHOOIIHCRHHHOIOHIHRIIIOOCHI.java",
+      "rawSha256": "14e391d95dc970bb52c9a701b09e2ddac4cbe103a6264d10f837d2e507c1d2ea",
+      "finalSha256": "14e391d95dc970bb52c9a701b09e2ddac4cbe103a6264d10f837d2e507c1d2ea",
+      "changed": false,
+      "rawText": "/*\n * Decompiled with CFR 0.152.\n */\npackage com.moonsworth.lunar.client.util;\n\npublic interface RHRCHOOIIHCRHHHOIOHIHRIIIOOCHI<T> {\n    public T build();\n}\n\n",
+      "finalText": "/*\n * Decompiled with CFR 0.152.\n */\npackage com.moonsworth.lunar.client.util;\n\npublic interface RHRCHOOIIHCRHHHOIOHIHRIIIOOCHI<T> {\n    public T build();\n}\n\n",
+      "trialSnapshots": [
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial01/sources/com/moonsworth/lunar/client/util/RHRCHOOIIHCRHHHOIOHIHRIIIOOCHI.java",
+          "sha256": "14e391d95dc970bb52c9a701b09e2ddac4cbe103a6264d10f837d2e507c1d2ea"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial02/sources/com/moonsworth/lunar/client/util/RHRCHOOIIHCRHHHOIOHIHRIIIOOCHI.java",
+          "sha256": "14e391d95dc970bb52c9a701b09e2ddac4cbe103a6264d10f837d2e507c1d2ea"
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v7/evidence/trials/trial03/sources/com/moonsworth/lunar/client/util/RHRCHOOIIHCRHHHOIOHIHRIIIOOCHI.java",
+          "sha256": "14e391d95dc970bb52c9a701b09e2ddac4cbe103a6264d10f837d2e507c1d2ea"
+        }
+      ]
+    }
+  ]
+}
