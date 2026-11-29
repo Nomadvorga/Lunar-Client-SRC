@@ -1,0 +1,14 @@
+--- raw/.../HRIIORRRCCIIHRRIOHOHHIHROCIOHI.java
++++ sources/.../HRIIORRRCCIIHRRIOHOHHIHROCIOHI.java
+@@ private <C> List<C> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(List<? extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> list, Class<C> clazz)
+-        ArrayList<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> arrayList = new ArrayList<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC>();
++        ArrayList<C> arrayList = new ArrayList<C>();
+@@
+-                arrayList.add(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
++                arrayList.add((C)cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+
+Rationale: original method Signature <C:Ljava/lang/Object;>(Ljava/util/List<+L.../CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;>;Ljava/lang/Class<TC;>;)Ljava/util/List<TC;>;
+The private filter method checks getClass().equals(clazz), then ArrayList.add(Object).
+C is unbounded; its cast erases to Object and adds no checkcast instruction.
+The raw CFR typed ArrayList<Component> cannot be returned as List<C>.
+No filter, recursive descent, branch, member name, or callback implementation is replaced.
