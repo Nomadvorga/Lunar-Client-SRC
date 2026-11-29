@@ -1,0 +1,8 @@
+. "$PSScriptRoot/common.ps1"
+if (Test-Path "$Own/evidence/raw-messages-manifest.json") { throw 'Message experiment registered; no replay.' }
+$Selection=Get-Content "$Own/implementation-selection.json" -Raw | ConvertFrom-Json
+$Disasm=[IO.File]::ReadAllText((Join-Path $Root "$Own/evidence/original-implementations-jdk8-verbose.txt"))
+if ($Disasm -match 'RuntimeInvisibleTypeAnnotations|RuntimeVisibleTypeAnnotations|\bRecord:') { throw 'Unsupported metadata: do not compile.' }
+if ($Disasm -match '(?m)^\s+Exceptions:') { throw 'Review unexpected Exceptions attributes before source work.' }
+Save "$Own/evidence/implementation-hypothesis-review.json" ([ordered]@{preparation_hypothesis='Restore CFR-lost checked-exception declarations if original Exceptions attributes support them.';static_result='Falsified: none of the 12 original implementation closure classes declares an Exceptions attribute. No throws clause was invented.';compiler_experiment_hypothesis='Measure these four genuinely new raw implementations against the original genuine shaded protobuf dependencies to distinguish source representability/checked-exception diagnostics from supported strict structural mismatches.';original_disassembly_sha256=Hash "$Own/evidence/original-implementations-jdk8-verbose.txt";source_changes=@();forbidden_annotations_or_record_retry=$false;enum_failures_retried=$false})
+Save "$Own/evidence/raw-messages-manifest.json" ([ordered]@{schema='original-roundtrip-batch-v1';id='apollo-protobuf-v6-raw-messages';release=8;sourceRoot="$Own/sources";sources=@($Selection.sources.source);classpath=@('lunar-original.jar')})
