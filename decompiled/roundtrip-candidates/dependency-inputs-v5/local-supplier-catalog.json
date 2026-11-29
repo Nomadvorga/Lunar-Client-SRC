@@ -1,0 +1,900 @@
+{
+  "schema": "usable-local-supplier-catalog-v5",
+  "source_evidence": [
+    {
+      "path": "decompiled/roundtrip-candidates/dependency-inputs-v5/supplier-catalog.json",
+      "sha256": "1d8fc774bb4bf68823c8a6429c5f7854e79867609350ee07447aa8a0e80c5d2e"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/dependency-inputs-v5/closure-assessment.json",
+      "sha256": "37be6ea1e02f481e8e91ddddd84f7cba697b53753cb2a3d159f6435f15969694"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/dependency-inputs-v5/referrer-members-corrected.json",
+      "sha256": "fd0ba637633f7db618e4aafe49756fdd8dae281843c5c4c75f3cf294a0788305"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/dependency-inputs-v5/focused-supplier-details.json",
+      "sha256": "f8bc80f8b90d7e8fde2d373535bb073692f90e26e4cdee2662fe449f678f7198"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/dependency-inputs-v5/search-receipt.json",
+      "sha256": "b6c0f9ad5fe9e1ecca0abc4ccf1c116b9f82a16f20721a1cd757ac1c253720d2"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/dependency-inputs-v5/jdk-inputs.json",
+      "sha256": "a35c11cfab02bd371e862c328d86b70fa4641701d9f53a7e9cde604910a2d2db"
+    }
+  ],
+  "resolution_policy": {
+    "exact_base_entries": true,
+    "verify_archive_and_class_sha256_before_use": true,
+    "target_release_selection_required_if_variants_exist": true,
+    "duplicate_entry_policy": "reject including byte-identical duplicates",
+    "classpath_order_assumed": false,
+    "donor_whole_jar_classpath_approved": false,
+    "byte_extraction_performed": false,
+    "selection_purpose": "Concrete existing byte supplier choices for coordinator review; no dependency views or runtime classpath are installed."
+  },
+  "selected_existing_byte_suppliers": [
+    {
+      "owner": "com/mojang/authlib/minecraft/MinecraftSessionService",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+      "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+      "entry": "com/mojang/authlib/minecraft/MinecraftSessionService.class",
+      "class_sha256": "9fc430f092efd1f0ad73924b06cbfbab3220921f808a198702d29ec92682ab70",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": [],
+      "declared_methods": [
+        {
+          "name": "joinServer",
+          "descriptor": "(Ljava/util/UUID;Ljava/lang/String;Ljava/lang/String;)V",
+          "access": "0x0401"
+        },
+        {
+          "name": "hasJoinedServer",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/net/InetAddress;)Lcom/mojang/authlib/yggdrasil/ProfileResult;",
+          "access": "0x0401"
+        },
+        {
+          "name": "getPackedTextures",
+          "descriptor": "(Lcom/mojang/authlib/GameProfile;)Lcom/mojang/authlib/properties/Property;",
+          "access": "0x0401"
+        },
+        {
+          "name": "unpackTextures",
+          "descriptor": "(Lcom/mojang/authlib/properties/Property;)Lcom/mojang/authlib/minecraft/MinecraftProfileTextures;",
+          "access": "0x0401"
+        },
+        {
+          "name": "getTextures",
+          "descriptor": "(Lcom/mojang/authlib/GameProfile;)Lcom/mojang/authlib/minecraft/MinecraftProfileTextures;",
+          "access": "0x0001"
+        },
+        {
+          "name": "fetchProfile",
+          "descriptor": "(Ljava/util/UUID;Z)Lcom/mojang/authlib/yggdrasil/ProfileResult;",
+          "access": "0x0401"
+        },
+        {
+          "name": "getSecurePropertyValue",
+          "descriptor": "(Lcom/mojang/authlib/properties/Property;)Ljava/lang/String;",
+          "access": "0x0401"
+        }
+      ]
+    },
+    {
+      "owner": "com/mojang/authlib/properties/PropertyMap",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+      "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+      "entry": "com/mojang/authlib/properties/PropertyMap.class",
+      "class_sha256": "8613e96fe96c730b7fb5189bfb7dc2ce90c45eb1931527fbc1ac393ad509d4b6",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": [],
+      "declared_methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "access": "0x0001"
+        },
+        {
+          "name": "delegate",
+          "descriptor": "()Lcom/google/common/collect/Multimap;",
+          "access": "0x0004"
+        },
+        {
+          "name": "delegate",
+          "descriptor": "()Ljava/lang/Object;",
+          "access": "0x1044"
+        }
+      ]
+    },
+    {
+      "owner": "com/moonsworth/lunar/ichor/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "path_template": "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar",
+      "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+      "entry": "com/moonsworth/lunar/ichor/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "class_sha256": "fcd126cc6c68908356f87994467efa06fed5f8b69168a15f46a5b339ac4d7ae5",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": [],
+      "declared_methods": [
+        {
+          "name": "value",
+          "descriptor": "()[I",
+          "access": "0x0401"
+        },
+        {
+          "name": "min",
+          "descriptor": "()I",
+          "access": "0x0401"
+        },
+        {
+          "name": "max",
+          "descriptor": "()I",
+          "access": "0x0401"
+        },
+        {
+          "name": "inverted",
+          "descriptor": "()Z",
+          "access": "0x0401"
+        },
+        {
+          "name": "onReturn",
+          "descriptor": "()Z",
+          "access": "0x0401"
+        }
+      ]
+    },
+    {
+      "owner": "io/sentry/Attachment",
+      "path_template": "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar",
+      "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+      "entry": "io/sentry/Attachment.class",
+      "class_sha256": "1e792d1d9a24c13b3b3f3946de110e43f6143cb3204ee8353887e303f6e2d3bf",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": [],
+      "declared_methods": [
+        {
+          "name": "<init>",
+          "descriptor": "([BLjava/lang/String;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "([BLjava/lang/String;Ljava/lang/String;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "([BLjava/lang/String;Ljava/lang/String;Z)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Lio/sentry/JsonSerializable;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "getBytes",
+          "descriptor": "()[B",
+          "access": "0x0001"
+        },
+        {
+          "name": "getSerializable",
+          "descriptor": "()Lio/sentry/JsonSerializable;",
+          "access": "0x0001"
+        },
+        {
+          "name": "getPathname",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "0x0001"
+        },
+        {
+          "name": "getFilename",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "0x0001"
+        },
+        {
+          "name": "getContentType",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "0x0001"
+        },
+        {
+          "name": "isAddToTransactions",
+          "descriptor": "()Z",
+          "access": "0x0000"
+        },
+        {
+          "name": "getAttachmentType",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "0x0001"
+        },
+        {
+          "name": "fromScreenshot",
+          "descriptor": "([B)Lio/sentry/Attachment;",
+          "access": "0x0009"
+        },
+        {
+          "name": "fromViewHierarchy",
+          "descriptor": "(Lio/sentry/protocol/ViewHierarchy;)Lio/sentry/Attachment;",
+          "access": "0x0009"
+        },
+        {
+          "name": "fromThreadDump",
+          "descriptor": "([B)Lio/sentry/Attachment;",
+          "access": "0x0009"
+        }
+      ]
+    },
+    {
+      "owner": "io/sentry/Hint",
+      "path_template": "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar",
+      "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+      "entry": "io/sentry/Hint.class",
+      "class_sha256": "08a091fbe78fca93805689325210bc2ec44126cf23ddf5cf644e542e97ae0094",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": [],
+      "declared_methods": [
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "access": "0x0001"
+        },
+        {
+          "name": "withAttachment",
+          "descriptor": "(Lio/sentry/Attachment;)Lio/sentry/Hint;",
+          "access": "0x0009"
+        },
+        {
+          "name": "withAttachments",
+          "descriptor": "(Ljava/util/List;)Lio/sentry/Hint;",
+          "access": "0x0009"
+        },
+        {
+          "name": "set",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/Object;)V",
+          "access": "0x0021"
+        },
+        {
+          "name": "get",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/Object;",
+          "access": "0x0021"
+        },
+        {
+          "name": "getAs",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
+          "access": "0x0021"
+        },
+        {
+          "name": "remove",
+          "descriptor": "(Ljava/lang/String;)V",
+          "access": "0x0021"
+        },
+        {
+          "name": "addAttachment",
+          "descriptor": "(Lio/sentry/Attachment;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "addAttachments",
+          "descriptor": "(Ljava/util/List;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "getAttachments",
+          "descriptor": "()Ljava/util/List;",
+          "access": "0x0001"
+        },
+        {
+          "name": "replaceAttachments",
+          "descriptor": "(Ljava/util/List;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "clearAttachments",
+          "descriptor": "()V",
+          "access": "0x0001"
+        },
+        {
+          "name": "clear",
+          "descriptor": "()V",
+          "access": "0x0021"
+        },
+        {
+          "name": "setScreenshot",
+          "descriptor": "(Lio/sentry/Attachment;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "getScreenshot",
+          "descriptor": "()Lio/sentry/Attachment;",
+          "access": "0x0001"
+        },
+        {
+          "name": "setViewHierarchy",
+          "descriptor": "(Lio/sentry/Attachment;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "getViewHierarchy",
+          "descriptor": "()Lio/sentry/Attachment;",
+          "access": "0x0001"
+        },
+        {
+          "name": "setThreadDump",
+          "descriptor": "(Lio/sentry/Attachment;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "getThreadDump",
+          "descriptor": "()Lio/sentry/Attachment;",
+          "access": "0x0001"
+        },
+        {
+          "name": "getReplayRecording",
+          "descriptor": "()Lio/sentry/ReplayRecording;",
+          "access": "0x0001"
+        },
+        {
+          "name": "setReplayRecording",
+          "descriptor": "(Lio/sentry/ReplayRecording;)V",
+          "access": "0x0001"
+        },
+        {
+          "name": "isCastablePrimitive",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Class;)Z",
+          "access": "0x0002"
+        },
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "access": "0x0008"
+        }
+      ]
+    },
+    {
+      "owner": "com/mojang/authlib/GameProfile",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+      "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+      "entry": "com/mojang/authlib/GameProfile.class",
+      "class_sha256": "b7290c63605940fc71e0d0c6155d572f9b1879d271b9ab20e52f88bd3f9b04e7",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "com/mojang/authlib/properties/Property",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+      "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+      "entry": "com/mojang/authlib/properties/Property.class",
+      "class_sha256": "d35b5faa1064cc7931fcfae2579a755d4b8ca2bb0777dc37310f4bf6f2c3f1ea",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "com/mojang/authlib/properties/PropertyMap$Serializer",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+      "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+      "entry": "com/mojang/authlib/properties/PropertyMap$Serializer.class",
+      "class_sha256": "301e5287dd4f563fe9ad5745e47245db4a958d8027ffd1ee2dfcfaa169a860eb",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "com/mojang/authlib/exceptions/AuthenticationException",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+      "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+      "entry": "com/mojang/authlib/exceptions/AuthenticationException.class",
+      "class_sha256": "b773d5730f7b4ce863633bbc2360b75e32f0502e38815be468227f91a3ce884e",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "com/mojang/authlib/exceptions/AuthenticationUnavailableException",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+      "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+      "entry": "com/mojang/authlib/exceptions/AuthenticationUnavailableException.class",
+      "class_sha256": "1605e06c76c6f9db9cfb76beba1f038483cc3fd6af38c29c9ba045622f53e431",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "com/mojang/authlib/minecraft/InsecurePublicKeyException",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+      "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+      "entry": "com/mojang/authlib/minecraft/InsecurePublicKeyException.class",
+      "class_sha256": "5facb0645636034c01ba36945a3bc878befc94ddeaf934d23da6558fe414d9b6",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "com/mojang/authlib/minecraft/MinecraftProfileTextures",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+      "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+      "entry": "com/mojang/authlib/minecraft/MinecraftProfileTextures.class",
+      "class_sha256": "72ebc57883834277b92652ac3f5a6fb825b1ab475253aefc22cf7d44eed9fc0d",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "com/mojang/authlib/yggdrasil/ProfileResult",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+      "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+      "entry": "com/mojang/authlib/yggdrasil/ProfileResult.class",
+      "class_sha256": "da6a18c59c257b79c9a8dcef204649291c6e9a2f58f788c218248e831a042ccd",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "com/google/common/collect/ForwardingMultimap",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar",
+      "archive_sha256": "4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90",
+      "entry": "com/google/common/collect/ForwardingMultimap.class",
+      "class_sha256": "78a4e1d868318585c4c62fd88ace6ed3d450a478748081adf0b1aa52e32222b6",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "com/google/common/collect/LinkedHashMultimap",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar",
+      "archive_sha256": "4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90",
+      "entry": "com/google/common/collect/LinkedHashMultimap.class",
+      "class_sha256": "b9ccd974440b19af90566e91a8ee830a71abec5aa25006b6c0956561a248b3a5",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "com/google/common/collect/Multimap",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar",
+      "archive_sha256": "4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90",
+      "entry": "com/google/common/collect/Multimap.class",
+      "class_sha256": "eb8734644dcfeb93b36bf0c786c02196475e0b2e4b8acf06cefb05d5b0c2d440",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "com/google/common/collect/ImmutableMultimap",
+      "path_template": "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar",
+      "archive_sha256": "4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90",
+      "entry": "com/google/common/collect/ImmutableMultimap.class",
+      "class_sha256": "d6ef73f594d242fa2d801ec99bfd6ab7d5b95d977e61479b6568ac0597474166",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "io/sentry/JsonSerializable",
+      "path_template": "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar",
+      "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+      "entry": "io/sentry/JsonSerializable.class",
+      "class_sha256": "fc6234ad4619644c1d9655ee6ebfb8c7ef837d635e610f75f5d57d770f362514",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "io/sentry/ReplayRecording",
+      "path_template": "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar",
+      "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+      "entry": "io/sentry/ReplayRecording.class",
+      "class_sha256": "b76e8ecf683331b47af3655bc1353d8d8ba4a96c30b689d3cd6bb00d82df6c9e",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "io/sentry/protocol/ViewHierarchy",
+      "path_template": "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar",
+      "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+      "entry": "io/sentry/protocol/ViewHierarchy.class",
+      "class_sha256": "5fc178dcff5d3e62c481d2df14bdc503a684e71f83e21db37ae1f44b6bd06c84",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "io/sentry/Sentry",
+      "path_template": "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar",
+      "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+      "entry": "io/sentry/Sentry.class",
+      "class_sha256": "9f8b67c250e81e1adaefd88e02f924dd822ecf0837d24b18e8c67c615bc33b97",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "io/sentry/SentryEvent",
+      "path_template": "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar",
+      "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+      "entry": "io/sentry/SentryEvent.class",
+      "class_sha256": "cd440573350d7d78767ac16069622c9f6922b96477d7eaa6774b06b467c20570",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "versioned_alternatives": []
+    },
+    {
+      "owner": "io/sentry/BuildConfig",
+      "path_template": "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar",
+      "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+      "entry": "io/sentry/BuildConfig.class",
+      "class_sha256": "46082dc1aac559be8b69ec4fb0216b9e72e8d728f0ff56d9d0d5d52296cbdca8",
+      "class_major": 52,
+      "exact_base_entry_count": 1,
+      "supplementary_evidence": "sentry-buildconfig.javap.log"
+    },
+    {
+      "owner": "com/moonsworth/lunar/ichor/util/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+      "path_template": "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar",
+      "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+      "entry": "com/moonsworth/lunar/ichor/util/RRHICHRIRRRCORIIIOICHIOIROCCRO.class",
+      "class_sha256": "589a1cc8825ad5d9d9960b39b528ab77b45d101aab6a9d0ec82537890bdaef2c",
+      "class_major": 61,
+      "exact_base_entry_count": 1,
+      "supplementary_evidence": "ichor-meta-annotation.javap.log"
+    }
+  ],
+  "alternative_target_suppliers": [
+    {
+      "owner": "com/mojang/authlib/minecraft/MinecraftSessionService",
+      "groups": [
+        {
+          "archive_sha256": "09a152617bd23c86bf59db1f9ba82ede23ec8f691a824d6c5dec4f0175f82aa4",
+          "class_sha256": "9fc430f092efd1f0ad73924b06cbfbab3220921f808a198702d29ec92682ab70",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/7.0.61/efee1e6b54e863108576eb3b3ae71144626aaefc/authlib-7.0.61.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/7.0.61/authlib-7.0.61.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "1f77e70240548b9cd233da0e12938bbbe5597ac9e94f6c6b07577faf1461a951",
+          "class_sha256": "9fc430f092efd1f0ad73924b06cbfbab3220921f808a198702d29ec92682ab70",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/9.0.75/d61056a234d5e4b272e09d59b0713f80d6c0b6af/authlib-9.0.75.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/9.0.75/authlib-9.0.75.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "319ea7b53b5e52f62ad3e2b81e9db7f0751240edac548bd74f5f19e35dc21a3b",
+          "class_sha256": "9fc430f092efd1f0ad73924b06cbfbab3220921f808a198702d29ec92682ab70",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "697043d19e0b84b04f011dbec1bec3d80c04d8c468e7e4c6b221c0183bc1c0ef",
+          "class_sha256": "23d5ab470657b75ac0a45821561f9e7592e8b75995b8a0871c5c6a2dd4aece9d",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/4.0.43/2ff9d747a77570a07a60d32ac77eb6162ad2a2d9/authlib-4.0.43.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/4.0.43/authlib-4.0.43.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "7bea5444e83c8d343e11fb9e45939721f0db4321c5056ac846072e4a0bbe1321",
+          "class_sha256": "9fc430f092efd1f0ad73924b06cbfbab3220921f808a198702d29ec92682ab70",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.58/9261a6d53e629469fab20136b968bf5202d9c0f7/authlib-6.0.58.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/6.0.58/authlib-6.0.58.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+          "class_sha256": "9fc430f092efd1f0ad73924b06cbfbab3220921f808a198702d29ec92682ab70",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.57/bded3161a7346de32213da750388ec6529fe4f6b/authlib-6.0.57.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+            "${WORKSPACE}/fabric-mod/.gradle-user/caches/modules-2/files-2.1/com.mojang/authlib/6.0.57/bded3161a7346de32213da750388ec6529fe4f6b/authlib-6.0.57.jar",
+            "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        }
+      ]
+    },
+    {
+      "owner": "com/mojang/authlib/properties/PropertyMap",
+      "groups": [
+        {
+          "archive_sha256": "09a152617bd23c86bf59db1f9ba82ede23ec8f691a824d6c5dec4f0175f82aa4",
+          "class_sha256": "03a21e24eeb22c7750d13cbe499a364866af037279230324f0bb57e78ab3a8df",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/7.0.61/efee1e6b54e863108576eb3b3ae71144626aaefc/authlib-7.0.61.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/7.0.61/authlib-7.0.61.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "1f77e70240548b9cd233da0e12938bbbe5597ac9e94f6c6b07577faf1461a951",
+          "class_sha256": "03a21e24eeb22c7750d13cbe499a364866af037279230324f0bb57e78ab3a8df",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/9.0.75/d61056a234d5e4b272e09d59b0713f80d6c0b6af/authlib-9.0.75.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/9.0.75/authlib-9.0.75.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "319ea7b53b5e52f62ad3e2b81e9db7f0751240edac548bd74f5f19e35dc21a3b",
+          "class_sha256": "8613e96fe96c730b7fb5189bfb7dc2ce90c45eb1931527fbc1ac393ad509d4b6",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "521672866582633a412c82171d3cfa416ecaccdf05a43baf809c16f9aec07068",
+          "class_sha256": "03a21e24eeb22c7750d13cbe499a364866af037279230324f0bb57e78ab3a8df",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/10.0.77/add8754cda96cf0cd840441632875648836f8a71/authlib-10.0.77.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/10.0.77/authlib-10.0.77.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "697043d19e0b84b04f011dbec1bec3d80c04d8c468e7e4c6b221c0183bc1c0ef",
+          "class_sha256": "8613e96fe96c730b7fb5189bfb7dc2ce90c45eb1931527fbc1ac393ad509d4b6",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/4.0.43/2ff9d747a77570a07a60d32ac77eb6162ad2a2d9/authlib-4.0.43.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/4.0.43/authlib-4.0.43.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "7bea5444e83c8d343e11fb9e45939721f0db4321c5056ac846072e4a0bbe1321",
+          "class_sha256": "8613e96fe96c730b7fb5189bfb7dc2ce90c45eb1931527fbc1ac393ad509d4b6",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.58/9261a6d53e629469fab20136b968bf5202d9c0f7/authlib-6.0.58.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/6.0.58/authlib-6.0.58.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "e40ec0926a408aa05faf902f05dcde7e5f6255f6eeeb17f1e7ffb68b369d809a",
+          "class_sha256": "8613e96fe96c730b7fb5189bfb7dc2ce90c45eb1931527fbc1ac393ad509d4b6",
+          "paths": [
+            "${USERPROFILE}/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.57/bded3161a7346de32213da750388ec6529fe4f6b/authlib-6.0.57.jar",
+            "${APPDATA}/.minecraft/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar",
+            "${WORKSPACE}/fabric-mod/.gradle-user/caches/modules-2/files-2.1/com.mojang/authlib/6.0.57/bded3161a7346de32213da750388ec6529fe4f6b/authlib-6.0.57.jar",
+            "${WORKSPACE}/fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        }
+      ]
+    },
+    {
+      "owner": "com/moonsworth/lunar/ichor/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "groups": [
+        {
+          "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+          "class_sha256": "fcd126cc6c68908356f87994467efa06fed5f8b69168a15f46a5b339ac4d7ae5",
+          "paths": [
+            "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar"
+          ],
+          "class_major": 61,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        }
+      ]
+    },
+    {
+      "owner": "io/sentry/Attachment",
+      "groups": [
+        {
+          "archive_sha256": "33810ff4dcea206e24c3e18a393d8b85c4341fb3b57e2346b5823973b83c0c5b",
+          "class_sha256": "1e792d1d9a24c13b3b3f3946de110e43f6143cb3204ee8353887e303f6e2d3bf",
+          "paths": [
+            "${USERPROFILE}/.lunarclient/offline/multiver/genesis-0.1.0-SNAPSHOT-all.jar"
+          ],
+          "class_major": 52,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "40797ad1d1449ffff7c6e7342b79a3edc8d08517505dc2d57ce9d97e0669389c",
+          "class_sha256": "1e792d1d9a24c13b3b3f3946de110e43f6143cb3204ee8353887e303f6e2d3bf",
+          "paths": [
+            "${USERPROFILE}/.lunarclient/offline/multiver/1.21.4/genesis-0.1.0-SNAPSHOT-all.jar"
+          ],
+          "class_major": 52,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+          "class_sha256": "1e792d1d9a24c13b3b3f3946de110e43f6143cb3204ee8353887e303f6e2d3bf",
+          "paths": [
+            "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar"
+          ],
+          "class_major": 52,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "f5116490cdaa524bc3451298a3c5d0491da3d1fe824c4c4a74d230d7f4c29b04",
+          "class_sha256": "1e792d1d9a24c13b3b3f3946de110e43f6143cb3204ee8353887e303f6e2d3bf",
+          "paths": [
+            "${APPDATA}/.minecraft/versions/Lunar-1.21.4/Lunar-1.21.4.jar"
+          ],
+          "class_major": 52,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        }
+      ]
+    },
+    {
+      "owner": "io/sentry/Hint",
+      "groups": [
+        {
+          "archive_sha256": "33810ff4dcea206e24c3e18a393d8b85c4341fb3b57e2346b5823973b83c0c5b",
+          "class_sha256": "08a091fbe78fca93805689325210bc2ec44126cf23ddf5cf644e542e97ae0094",
+          "paths": [
+            "${USERPROFILE}/.lunarclient/offline/multiver/genesis-0.1.0-SNAPSHOT-all.jar"
+          ],
+          "class_major": 52,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "40797ad1d1449ffff7c6e7342b79a3edc8d08517505dc2d57ce9d97e0669389c",
+          "class_sha256": "08a091fbe78fca93805689325210bc2ec44126cf23ddf5cf644e542e97ae0094",
+          "paths": [
+            "${USERPROFILE}/.lunarclient/offline/multiver/1.21.4/genesis-0.1.0-SNAPSHOT-all.jar"
+          ],
+          "class_major": 52,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "bb49964cb7458e618545b8981a1ee6b2deb81cf44ce8d79e0ce1eb96aeda12c0",
+          "class_sha256": "08a091fbe78fca93805689325210bc2ec44126cf23ddf5cf644e542e97ae0094",
+          "paths": [
+            "${USERPROFILE}/Downloads/LunarStandaloneData/runtime/genesis-0.1.0-SNAPSHOT-all.jar"
+          ],
+          "class_major": 52,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        },
+        {
+          "archive_sha256": "f5116490cdaa524bc3451298a3c5d0491da3d1fe824c4c4a74d230d7f4c29b04",
+          "class_sha256": "08a091fbe78fca93805689325210bc2ec44126cf23ddf5cf644e542e97ae0094",
+          "paths": [
+            "${APPDATA}/.minecraft/versions/Lunar-1.21.4/Lunar-1.21.4.jar"
+          ],
+          "class_major": 52,
+          "all_original_required_direct_member_shapes_satisfied": true,
+          "original_build_version_proven": false
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "authlib_selected_version": "6.0.57 from exact existing repository/cache path; manifest and embedded Maven coordinates do not assert a version",
+    "guava_selected_version": "33.3.1-jre, existing SHA-pinned v4 supplier",
+    "genesis_selected_manifest_version": "9.9 (container implementation version, not Sentry or ichor version)",
+    "sentry_selected_embedded_buildconfig_version": "7.18.1 (selected donor only)",
+    "ichor_artifact_version": "unknown; exact owner, archive hash and class hash only"
+  },
+  "observed_subset_collisions": [
+    {
+      "owner": "com/google/gson/Gson",
+      "comparison": "original-vs-selected-genesis",
+      "original_class_sha256": "527bf3f11250855cf44ba671b153a668c567b0d68baf622cdacdf0857fc6bd89",
+      "donor_class_sha256": "527bf3f11250855cf44ba671b153a668c567b0d68baf622cdacdf0857fc6bd89",
+      "identical": true
+    },
+    {
+      "owner": "org/jetbrains/annotations/ApiStatus",
+      "comparison": "original-vs-selected-genesis",
+      "original_class_sha256": "eda58e29bb540cadd26dfef1f932c584b0d17d2dcafb5454f2ce03adce967df8",
+      "donor_class_sha256": "eda58e29bb540cadd26dfef1f932c584b0d17d2dcafb5454f2ce03adce967df8",
+      "identical": true
+    },
+    {
+      "owner": "org/jetbrains/annotations/ApiStatus$Internal",
+      "comparison": "original-vs-selected-genesis",
+      "original_class_sha256": "ff28599aa6251a38af25a8689d9d4abbd61d2e0ed607a7085a7d1d8f503a0dbc",
+      "donor_class_sha256": "ff28599aa6251a38af25a8689d9d4abbd61d2e0ed607a7085a7d1d8f503a0dbc",
+      "identical": true
+    },
+    {
+      "owner": "org/jetbrains/annotations/Nullable",
+      "comparison": "original-vs-selected-genesis",
+      "original_class_sha256": "c8ec2b67fd6d3d5a974e922b2e820e4315afcae03cf1ed305909de141c06675d",
+      "donor_class_sha256": "c8ec2b67fd6d3d5a974e922b2e820e4315afcae03cf1ed305909de141c06675d",
+      "identical": true
+    }
+  ],
+  "source_closure_implications": [
+    "All five v4 missing names have genuine local exact class bytes. This does not rewrite the sealed v4 MISSING status under its then-supplied inputs.",
+    "The original bridge only requires PropertyMap and MinecraftSessionService return types in this measured slice; authlib 4.x and 6.x+ session methods differ, and PropertyMap constructors differ at 7.x+. No global ABI substitution is inferred.",
+    "The config neighbor requires public Attachment(String) and public static Hint.withAttachment(Attachment):Hint, both declared exactly in each observed Sentry supplier.",
+    "The exact ichor annotation declares min():int with default -1 and runtime retention; its exact CLASS-retained ichor meta-annotation is also present in the selected donor.",
+    "All measured depth-one class/member/declared-descriptor names have local or actual-JDK bytes somewhere. PropertyMap needs separately selected Guava; original Gson, annotations and SLF4J have observed competing byte suppliers.",
+    "The selected Genesis archive includes byte-identical original Gson/annotation entries and must not be blindly appended as a whole-JAR source-recovery classpath. Its embedded Guava Maven record does not supply any measured Guava entry. Exact real-entry lookup views would need separate ownership, hashing and explicit adaptation evidence.",
+    "Sentry ReplayRecording/JsonSerializable/ViewHierarchy and authlib supporting profile/property/exception classes are present, but their dependencies are not recursively expanded here. Recursive API/annotation/resource/native/runtime closure remains unproved."
+  ],
+  "new_source_matches": {
+    "ordinary": [],
+    "adapted": []
+  }
+}

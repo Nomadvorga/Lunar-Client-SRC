@@ -1,0 +1,33 @@
+[
+  {
+    "label": "compile-helper-01",
+    "executable_name": "javac.exe",
+    "arguments": [
+      "-encoding",
+      "UTF-8",
+      "-d",
+      "fabric-mod/build/dependency-inputs-v5-tool",
+      "fabric-mod/tools/deobfuscation/BytecodeIndex.java",
+      "fabric-mod/tools/deobfuscation/FindRecoveryDependencyInputsV5.java"
+    ],
+    "started": true,
+    "exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "measure-01",
+    "executable_name": "java.exe",
+    "arguments": [
+      "-Xmx1536m",
+      "-cp",
+      "fabric-mod/build/dependency-inputs-v5-tool",
+      "FindRecoveryDependencyInputsV5",
+      "--measure-once"
+    ],
+    "started": true,
+    "exit_code": 0,
+    "stdout_sha256": "9a48edbeeed515c1734efbb56759891e631156be793dcb0e5d936e12c7c02e0f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]
