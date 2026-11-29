@@ -1,0 +1,14 @@
+const w=require('./workflow.cjs');
+const {own,build,abs,run,java,toolcp,files,json,load,strict,facts}=w;
+const input=build+'/trial-02/restored/classes', dest=build+'/trial-02-pruned';
+const source='fabric-mod/tools/deobfuscation/PruneDeadFrameLocals.java';
+run('trial-02-frame-snapshot',java,['-Xmx768m','-cp',toolcp,'PruneDeadFrameLocals','--snapshot','--input',abs(input),'--report',abs(dest+'/input.tsv')],[source,...files(input)]);
+run('trial-02-frame-prune',java,['-Xmx768m','-cp',toolcp,'PruneDeadFrameLocals','--input',abs(input),'--expect-input',abs(dest+'/input.tsv'),'--source',abs(source),'--encoding','compact','--output',abs(dest+'/classes'),'--report',abs(dest+'/pruning.json')],[source,dest+'/input.tsv',...files(input)]);
+strict('trial-02-pruning-preservation',dest+'/classes',input);
+facts('trial-02-pruning-preservation',dest+'/classes',input);
+const gate=load(own+'/evidence/trial-02-pruning-preservation.facts.json');
+const unauthorized=gate.results.flatMap(r=>r.allDifferences.filter(d=>!d.fact.endsWith('/StackMapTable')).map(d=>({entry:r.entry,...d})));
+json(own+'/evidence/pruning-preservation-gate.json',{selected:gate.selected,allEmittedClassesRetained:true,onlyStackMapFactsChanged:unauthorized.length===0,unauthorized,strictRawByteGuard:dest+'/pruning.json'});
+if(unauthorized.length)throw Error('Unauthorized pruning fact');
+strict('trial-02-pruned',dest+'/classes');facts('trial-02-pruned',dest+'/classes');
+run('trial-02-original-frame-audit',java,['-Xmx768m','-cp',toolcp,'StackMapFrameAudit','--original',abs('lunar-original.jar'),'--recompiled',abs(dest+'/classes'),'--output',abs(own+'/evidence/pruning-frame-audit.json')],[source,'fabric-mod/tools/deobfuscation/StackMapFrameAudit.java','lunar-original.jar',...files(dest+'/classes')]);
