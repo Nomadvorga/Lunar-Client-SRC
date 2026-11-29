@@ -1,0 +1,108 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.util;
+
+import com.moonsworth.lunar.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import lombok.Generated;
+
+public class CCIHRCIHIIRIRCCRORROORHRRRICCC {
+    final static public String CCCCRHIHOCCIORCCIIHCCOCCORIOHI = "https://textures.lunarclientcdn.com/file/";
+    final static public String IICIORHCICHOHRIOIOOICIIIIIICOH;
+    private final static String ORHCRCHCRCCICOIIOOOOCOCICOHORC;
+    private final static String OOCIIHCHHRRHRRCCIIHIICRRROOOOC;
+    private final static String CIHCOCHRHCIRCICRCHRIHHROIIHCCR;
+    private final static String OIRIIHCHOCCRHRIRCIROCCIHCCCHIH;
+    private final static String RHIIOCORCIIRCRHIIHHCCCRHHHCOOH;
+    private final static String CIHHOIRRIIHOHRICIHOORIIRCRCRIH;
+    private final static boolean RRIHOIORRIIRORICOOHCHHIRROHOIC;
+    private final static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC CHIOHCOHCRIHIHIOCORCIOHIHROROC;
+
+    public CCIHRCIHIIRIRCCRORROORHRRRICCC() {
+        super();
+    }
+
+    private static String OICHOCHRCHHIOORCOHIOROOROHOIOO(String string, String string2) {
+        if (CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC) {
+            return string2;
+        }
+        String string3 = System.getenv("serviceOverride" + string);
+        if (string3 != null) {
+            return string3;
+        }
+        return System.getProperty("serviceOverride" + string, string2);
+    }
+
+    @Generated
+    public static String RRCROHCRICIRCRHHIOOOIHOCOIIHIH() {
+        return ORHCRCHCRCCICOIIOOOOCOCICOHORC;
+    }
+
+    @Generated
+    public static String ORHHIRCRHIIRIRIOHCIRIIIIHROHHH() {
+        return OOCIIHCHHRRHRRCCIIHIICRRROOOOC;
+    }
+
+    @Generated
+    public static String ROIOICCIRRIHCRHCCRROOIIOHRCCIH() {
+        return CIHCOCHRHCIRCICRCHRIHHROIIHCCR;
+    }
+
+    @Generated
+    public static String ORHIHRCIHHOCCOIIOICIIHOCHCOOIR() {
+        return OIRIIHCHOCCRHRIRCIROCCIHCCCHIH;
+    }
+
+    @Generated
+    public static String IOOOHICCHOHRCICHOHHIORCCRROCCR() {
+        return RHIIOCORCIIRCRHIIHHCCCRHHHCOOH;
+    }
+
+    @Generated
+    public static String HIICICROHRCCOCCIHOHRCCIHCCHHII() {
+        return CIHHOIRRIIHOHRICIHOORIIRCRCRIH;
+    }
+
+    @Generated
+    public static boolean COIICORRHORHRIIRHIHIIHCCRHCCIC() {
+        return RRIHOIORRIIRORICOOHCHHIRROHOIC;
+    }
+
+    @Generated
+    public static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC RRHHCCCIOCRHRHIHCRHCCRROCCRROO() {
+        return CHIOHCOHCRIHIHIOCORCIOHIHROROC;
+    }
+
+    static {
+        String string = System.getenv("devServices");
+        String string2 = string = string == null ? "no" : string;
+        if (!CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC && string.equals("yes") || System.getProperty("devServices", "no").equals("yes")) {
+            String string3 = "lunarclientdev.com";
+            IICIORHCICHOHRIOIOOICIIIIIICOH = "mcstats.cloud";
+            ORHCRCHCRCCICOIIOOOOCOCICOHORC = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("Styngr", "https://stg.api.styngr.com/api");
+            OOCIIHCHHRRHRRCCIIHIICRRROOOOC = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("Skins", "https://skins." + IICIORHCICHOHRIOIOOICIIIIIICOH);
+            CIHCOCHRHCIRCICRCHRIHHROIIHCCR = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("HypixelCache", "https://thirdpartycache." + string3);
+            OIRIIHCHOCCRHRIRCIROCCIHCCCHIH = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("Authenticator", "wss://authenticator." + string3);
+            RHIIOCORCIIRCRHIIHHCCCRHHHCOOH = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("AssetServer", "wss://websocket." + string3);
+            CIHHOIRRIIHOHRICIHOORIIRCRCRIH = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("Api", "https://api." + string3);
+            CHIOHCOHCRIHIHIOCORCIOHIHROROC = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.DEVELOPMENT;
+            RRIHOIORRIIRORICOOHCHHIRROHOIC = true;
+        } else {
+            String string4 = "lunarclientprod.com";
+            IICIORHCICHOHRIOIOOICIIIIIICOH = "mcstats.com";
+            ORHCRCHCRCCICOIIOOOOCOCICOHORC = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("Styngr", "https://api.styngr.com/api");
+            OOCIIHCHHRRHRRCCIIHIICRRROOOOC = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("Skins", "https://skins." + IICIORHCICHOHRIOIOOICIIIIIICOH);
+            CIHCOCHRHCIRCICRCHRIHHROIIHCCR = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("HypixelCache", "https://thirdpartycache." + string4);
+            OIRIIHCHOCCRHRIRCIROCCIHCCCHIH = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("Authenticator", "wss://authenticator." + string4);
+            RHIIOCORCIIRCRHIIHHCCCRHHHCOOH = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("AssetServer", "wss://websocket." + string4);
+            CIHHOIRRIIHOHRICIHOORIIRCRCRIH = CCIHRCIHIIRIRCCRORROORHRRRICCC.OICHOCHRCHHIOORCOHIOROOROHOIOO("Api", "https://api." + string4);
+            CHIOHCOHCRIHIHIOCORCIOHIHROROC = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.PRODUCTION;
+            RRIHOIORRIIRORICOOHCHHIRROHOIC = false;
+        }
+    }
+}
+

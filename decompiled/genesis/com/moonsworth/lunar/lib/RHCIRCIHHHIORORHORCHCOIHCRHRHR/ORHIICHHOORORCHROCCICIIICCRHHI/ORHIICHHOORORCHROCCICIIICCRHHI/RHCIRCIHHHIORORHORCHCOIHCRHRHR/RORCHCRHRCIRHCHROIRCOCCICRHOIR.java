@@ -1,0 +1,160 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public abstract class RORCHCRHRCIRHCHROIRCOCCICRHOIR {
+   public static com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR var0, Class<?> var1
+   ) {
+      if (var1 == com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR.class) {
+         return new com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH();
+      } else {
+         if (Collection.class.isAssignableFrom(var1)) {
+            if (var1 == ArrayList.class) {
+               return RORCHCRHRCIRHCHROIRCOCCICRHOIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHOOHRCROHCCHHHIHIICHOOOOIOOOI;
+            }
+
+            if (Collections.EMPTY_SET.getClass() == var1) {
+               return new RORCHCRHRCIRHCHROIRCOCCICRHOIR.OROIHROHIRIOOOCCICOOOICHRCOCHI(Collections.EMPTY_SET);
+            }
+
+            if (Collections.EMPTY_LIST.getClass() == var1) {
+               return new RORCHCRHRCIRHCHROIRCOCCICRHOIR.OROIHROHIRIOOOCCICOOOICHRCOCHI(Collections.EMPTY_LIST);
+            }
+         } else if (Map.class.isAssignableFrom(var1)) {
+            if (var1 == LinkedHashMap.class) {
+               return RORCHCRHRCIRHCHROIRCOCCICRHOIR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.HRCRROCROIHRIOOOHHHROCHIRROCIH;
+            }
+
+            if (var1 == HashMap.class) {
+               return RORCHCRHRCIRHCHROIRCOCCICRHOIR.ORHIICHHOORORCHROCCICIIICCRHHI.RIRICHOIOIHIIIRIHCCOCRHOOHORCO;
+            }
+
+            if (Collections.EMPTY_MAP.getClass() == var1) {
+               return new RORCHCRHRCIRHCHROIRCOCCICRHOIR.OROIHROHIRIOOOCCICOOOICHRCOCHI(Collections.EMPTY_MAP);
+            }
+         }
+
+         return null;
+      }
+   }
+
+   private static class CIHOHRHCCIIHROIICOIICCHCHRHHOH
+      extends com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+      implements Serializable {
+      private static final long ORRICOORCORICORIIHOHOOIOCHHIRO = 2L;
+      public static final RORCHCRHRCIRHCHROIRCOCCICRHOIR.CIHOHRHCCIIHROIICOIICCHCHRHHOH HRCRROCROIHRIOOOHHHROCHIRROCIH = new RORCHCRHRCIRHCHROIRCOCCICRHOIR.CIHOHRHCCIIHROIICOIICCHCHRHHOH();
+
+      public CIHOHRHCCIIHROIICOIICCHCHRHHOH() {
+         super(LinkedHashMap.class);
+      }
+
+      @Override
+      public boolean CCRCIHCHRROOCOCCHICHROIHCIHCHI() {
+         return true;
+      }
+
+      @Override
+      public boolean OIRRROOOHCOOHOHOHRIOHCCRORHOCR() {
+         return true;
+      }
+
+      @Override
+      public Object CCCRIROROCORHRRIIOCIOHRCROIOHH(
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CRRCORCHIOCRROCCCHRORCOORCCRCI var1
+      ) {
+         return new LinkedHashMap();
+      }
+   }
+
+   private static class ORHIICHHOORORCHROCCICIIICCRHHI
+      extends com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+      implements Serializable {
+      private static final long COCHHHOCCCOHORRROCHCICIRIRIOHH = 2L;
+      public static final RORCHCRHRCIRHCHROIRCOCCICRHOIR.ORHIICHHOORORCHROCCICIIICCRHHI RIRICHOIOIHIIIRIHCCOCRHOOHORCO = new RORCHCRHRCIRHCHROIRCOCCICRHOIR.ORHIICHHOORORCHROCCICIIICCRHHI();
+
+      public ORHIICHHOORORCHROCCICIIICCRHHI() {
+         super(HashMap.class);
+      }
+
+      @Override
+      public boolean CCRCIHCHRROOCOCCHICHROIHCIHCHI() {
+         return true;
+      }
+
+      @Override
+      public boolean OIRRROOOHCOOHOHOHRIOHCCRORHOCR() {
+         return true;
+      }
+
+      @Override
+      public Object CCCRIROROCORHRRIIOCIOHRCROIOHH(
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CRRCORCHIOCRROCCCHRORCOORCCRCI var1
+      ) {
+         return new HashMap();
+      }
+   }
+
+   private static class OROIHROHIRIOOOCCICOOOICHRCOCHI
+      extends com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+      implements Serializable {
+      private static final long HRIORIHCIOCHCOOORROIIIIOIOOHCC = 2L;
+      protected final Object _value;
+
+      public OROIHROHIRIOOOCCICOOOICHRCOCHI(Object var1) {
+         super(var1.getClass());
+         this._value = var1;
+      }
+
+      @Override
+      public boolean CCRCIHCHRROOCOCCHICHROIHCIHCHI() {
+         return true;
+      }
+
+      @Override
+      public boolean OIRRROOOHCOOHOHOHRIOHCCRORHOCR() {
+         return true;
+      }
+
+      @Override
+      public Object CCCRIROROCORHRRIIOCIOHRCROIOHH(
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CRRCORCHIOCRROCCCHRORCOORCCRCI var1
+      ) {
+         return this._value;
+      }
+   }
+
+   private static class RHCIRCIHHHIORORHORCHCOIHCRHRHR
+      extends com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+      implements Serializable {
+      private static final long CCCOOIHRCRCCHHRIHCCRIOOOCHRCRO = 2L;
+      public static final RORCHCRHRCIRHCHROIRCOCCICRHOIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR RHOOHRCROHCCHHHIHIICHOOOOIOOOI = new RORCHCRHRCIRHCHROIRCOCCICRHOIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR();
+
+      public RHCIRCIHHHIORORHORCHCOIHCRHRHR() {
+         super(ArrayList.class);
+      }
+
+      @Override
+      public boolean CCRCIHCHRROOCOCCHICHROIHCIHCHI() {
+         return true;
+      }
+
+      @Override
+      public boolean OIRRROOOHCOOHOHOHRIOHCCRORHOCR() {
+         return true;
+      }
+
+      @Override
+      public Object CCCRIROROCORHRRIIOCIOHRCROIOHH(
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CRRCORCHIOCRROCCCHRORCOORCCRCI var1
+      ) {
+         return new ArrayList();
+      }
+   }
+}

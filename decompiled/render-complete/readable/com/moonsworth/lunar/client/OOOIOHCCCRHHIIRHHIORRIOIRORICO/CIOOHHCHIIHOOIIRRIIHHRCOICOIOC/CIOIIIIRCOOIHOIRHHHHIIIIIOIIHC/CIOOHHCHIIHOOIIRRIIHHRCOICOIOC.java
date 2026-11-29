@@ -1,0 +1,60 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+import com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import lombok.Generated;
+
+public class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+extends OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+    final private OCOCOCCRHCHOHCCHOROCHRHOIIIIRR ORHOOHOOHHHRRCCCCIOROCROCIHHOO;
+    final private double width;
+    final private double height;
+    final private boolean IOICROIHCHHROHRIICHOICRCICRHHR;
+
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, double d, double d2) {
+        this(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, d, d2, true);
+    }
+
+    @Generated
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, double d, double d2, boolean bl) {
+        super();
+        this.ORHOOHOOHHHRRCCCCIOROCROCIHHOO = oCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+        this.width = d;
+        this.height = d2;
+        this.IOICROIHCHHROHRIICHOICRCICRHHR = bl;
+    }
+
+    @Generated
+    public OCOCOCCRHCHOHCCHOROCHRHOIIIIRR OOICIOIRHOIOORIHORHORCIOOHIICR() {
+        return this.ORHOOHOOHHHRRCCCCIOROCROCIHHOO;
+    }
+
+    @Generated
+    public double getWidth() {
+        return this.width;
+    }
+
+    @Generated
+    public double getHeight() {
+        return this.height;
+    }
+
+    @Generated
+    public boolean HHHRCHRHRCRORICOOHHOHRCCHHOOII() {
+        return this.IOICROIHCHHROHRIICHOICRCICRHHR;
+    }
+
+    public static class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+    extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, double d, double d2, boolean bl) {
+            super(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, d, d2, bl);
+        }
+    }
+}
+

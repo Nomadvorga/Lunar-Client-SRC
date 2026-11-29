@@ -1,0 +1,22 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR;
+
+public class CRRRHIIOROHIIOHRHHHRHOHIHCROHC {
+    public String ROIIOIHICHIIHOOIOCROOCICIOCIOO;
+    public String CCIRCORHRHCCORRHRHIRHCOCCCRRRI;
+    public String version;
+    public String HHOOOCCIOCICROHHHCHRIICCHHHOOO;
+    public int CCORHHHROOCHHRCRCHIOHRRRCIOIRC;
+
+    public CRRRHIIOROHIIOHRHHHRHOHIHCROHC(String string, String string2, String string3, String string4, int n) {
+        super();
+        this.ROIIOIHICHIIHOOIOCROOCICIOCIOO = string;
+        this.CCIRCORHRHCCORRHRHIRHCOCCCRRRI = string2;
+        this.version = string3;
+        this.HHOOOCCIOCICROHHHCHRIICCHHHOOO = string4;
+        this.CCORHHHROOCHHRCRCHIOHRRRCIOIRC = n;
+    }
+}
+

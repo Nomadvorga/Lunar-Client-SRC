@@ -1,0 +1,9 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORIRROORIIOOHHOHRIHCCRRHIORIOI.CCCRIROROCORHRRIIOCIOHRCROIOHH;
+
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import org.spongepowered.asm.mixin.Mixin;
+
+@Mixin({AbstractContainerMenu.class})
+public abstract class OROIHROHIRIOOOCCICOOOICHRCOCHI
+   implements com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR {
+}

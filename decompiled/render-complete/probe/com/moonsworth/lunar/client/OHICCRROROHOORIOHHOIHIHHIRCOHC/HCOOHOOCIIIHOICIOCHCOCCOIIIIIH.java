@@ -1,0 +1,88 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  it.unimi.dsi.fastutil.Pair
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC;
+
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.HHIICHROIRHHCIRCIIOCOOHICCRIOC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+import com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.CRHICOOOCRHRIIHHOHHCRHICHIHROC;
+import com.moonsworth.lunar.client.util.HHCRICOHICCHRIORHROHRICHRCRRCH;
+import it.unimi.dsi.fastutil.Pair;
+import java.util.HashSet;
+import java.util.List;
+
+public interface HCOOHOOCIIIHOICIOCHCOCCOIIIIIH {
+    public List<String> CIIHOOIOIICRIOCIHRIIHROIRICICH();
+
+    public List<String> HROIHHRRRRRHIHOOCROCOCHHOCCOCI();
+
+    public void OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(CRRRHIIOROHIIOHRHHHRHOHIHCROHC var1);
+
+    public boolean OHCOOCHRIORIROIHHCOOIRRCCHOCOC(String var1);
+
+    public boolean HROOHCOIOIOCOHHHCIOHHOOCRHROOR(String var1);
+
+    public boolean HRIIHIRIRHRHCRRHOIIRRRRCIRHRHH(String var1);
+
+    public static HCOOHOOCIIIHOICIOCHCOCCOIIIIIH OCCIRHHRCCOHCRRHCOOORHOHHCCHIH() {
+        return new OCOCOCCRHCHOHCCHOROCHRHOIIIIRR();
+    }
+
+    public static Pair<List<String>, List<String>> COCIOCRRHIIRIROIHICIROOIIHCHIR(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC2) {
+        Object object;
+        Object object2;
+        HashSet<Object> hashSet = new HashSet<Object>();
+        HashSet<String> hashSet2 = new HashSet<String>();
+        OOOIOHCCCRHHIIRHHIORRIOIRORICO oOOIOHCCCRHHIIRHHIORRIOIRORICO = cRRRHIIOROHIIOHRHHHRHOHIHCROHC2.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(CRHICOOOCRHRIIHHOHHCRHICHIHROC.ROCOCICIOIIIRHRHOHRRHROORROOHC);
+        if (oOOIOHCCCRHHIIRHHIORRIOIRORICO != null) {
+            object2 = oOOIOHCCCRHHIIRHHIORRIOIRORICO.getName();
+            object = ((String)object2).split(" ");
+            hashSet.add(HHCRICOHICCHRIORHROHRICHRCRRCH.RICIHIHORRICCHIOOIORROHIHRRHHI((String)object2));
+            for (String[] stringArray2 : object) {
+                stringArray2 = HHCRICOHICCHRIORHROHRICHRCRRCH.RICIHIHORRICCHIOOIORROHIHRRHHI((String)stringArray2);
+                hashSet.add(stringArray2);
+            }
+            if (oOOIOHCCCRHHIIRHHIORRIOIRORICO.IRRIHHIORIOIOHCIHORHHOOOHORICI() != null) {
+                for (String string : oOOIOHCCCRHHIIRHHIORRIOIRORICO.IRRIHHIORIOIOHCIHORHHOOOHORICI()) {
+                    String[] stringArray;
+                    String[] stringArray2;
+                    stringArray2 = stringArray = string.split(" ");
+                    int n = stringArray2.length;
+                    for (int i = 0; i < n; ++i) {
+                        String string2 = stringArray2[i];
+                        hashSet.add(HHCRICOHICCHRIORHROHRICHRCRRCH.RICIHIHORRICCHIOOIORROHIHRRHHI(string2));
+                    }
+                }
+            }
+        }
+        hashSet.add(HHCRICOHICCHRIORHROHRICHRCRRCH.RICIHIHORRICCHIOOIORROHIHRRHHI(cRRRHIIOROHIIOHRHHHRHOHIHCROHC2.getId()));
+        object2 = cRRRHIIOROHIIOHRHHHRHOHIHCROHC2.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(CRHICOOOCRHRIIHHOHHCRHICHIHROC.ICIRCRIHROIOOORRIRRHOCRRICIICH);
+        if (object2 != null) {
+            object = object2.RRRIIIRIORHCIHRRORIRCOCHOCHRHC().iterator();
+            while (object.hasNext()) {
+                String[] stringArray;
+                HHIICHROIRHHCIRCIIOCOOHICCRIOC hHIICHROIRHHCIRCIIOCOOHICCRIOC = (HHIICHROIRHHCIRCIIOCOOHICCRIOC)object.next();
+                for (String string : stringArray = hHIICHROIRHHCIRCIIOCOOHICCRIOC.getName().split(" ")) {
+                    hashSet2.add(HHCRICOHICCHRIORHROHRICHRCRRCH.RICIHIHORRICCHIOOIORROHIHRRHHI(string));
+                }
+            }
+        }
+        if ((object = cRRRHIIOROHIIOHRHHHRHOHIHCROHC2.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(CRHICOOOCRHRIIHHOHHCRHICHIHROC.HCOORCHIRORROCCRIHRHCHOIOOHICC)) != null) {
+            object.RRHICHRIRRRCORIIIOICHIOIROCCRO(cRRRHIIOROHIIOHRHHHRHOHIHCROHC -> {
+                HCOOHOOCIIIHOICIOCHCOCCOIIIIIH hCOOHOOCIIIHOICIOCHCOCCOIIIIIH = cRRRHIIOROHIIOHRHHHRHOHIHCROHC.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(CRHICOOOCRHRIIHHOHHCRHICHIHROC.ROHRCOCHIRIOCIIORCIIOHICOIHOCH);
+                if (hCOOHOOCIIIHOICIOCHCOCCOIIIIIH != null) {
+                    hCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR((CRRRHIIOROHIIOHRHHHRHOHIHCROHC)cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+                    hashSet.addAll(hCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CIIHOOIOIICRIOCIHRIIHROIRICICH());
+                    hashSet2.addAll(hCOOHOOCIIIHOICIOCHCOCCOIIIIIH.HROIHHRRRRRHIHOOCROCOCHHOCCOCI());
+                }
+            });
+        }
+        return Pair.of(List.copyOf(hashSet), List.copyOf(hashSet2));
+    }
+}
+

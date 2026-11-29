@@ -1,0 +1,47 @@
+package dev.renderhud.menu;
+
+import com.google.gson.JsonObject;
+import dev.renderhud.core.HudSettings;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** A recording host used only by tests; production receives the actual Minecraft host. */
+final class TestHost implements MenuBridge.Host {
+    HudSettings hud = new HudSettings();
+    JsonObject state = new JsonObject();
+    final List<String> actions = new ArrayList<>();
+    String language = "en_us", clipboard = "";
+    int fps = 83, hudWrites;
+    boolean unicode, mainMenu = true, failWrites, modMenu;
+    public String username() { return "CurrentPlayer"; }
+    public String language() { return language; }
+    public String defaultLanguage() { return "en_us"; }
+    public List<MenuBridge.Language> languages() { return List.of(new MenuBridge.Language("en_us", "English", "US"), new MenuBridge.Language("ru_ru", "Русский", "Россия")); }
+    public String minecraftVersion() { return "1.21.4"; }
+    public String version() { return "Render HUD test"; }
+    public int fps() { return fps; }
+    public HudSettings hudSettings() { return hud; }
+    public void persistHudSettings(HudSettings settings) {
+        if (failWrites) throw new RuntimeException("sensitive-path");
+        hud = FpsSettingsModel.copy(settings); hudWrites++;
+    }
+    public JsonObject uiState() { return state; }
+    public void persistUiState(JsonObject value) { state = value.deepCopy(); }
+    public boolean forceUnicode() { return unicode; }
+    public void setForceUnicode(boolean value) { unicode = value; actions.add("unicode:" + value); }
+    public void openSingleplayer() { actions.add("singleplayer"); }
+    public void openMultiplayer() { actions.add("multiplayer"); }
+    public void openOptions() { actions.add("options"); }
+    public void selectLanguage(String code) { language = code; actions.add("language:" + code); }
+    public void quit() { actions.add("quit"); }
+    public void closeGui() { actions.add("close"); }
+    public void openHudEditor() { actions.add("editor"); }
+    public void copyToClipboard(String value) { clipboard = value; actions.add("clipboard"); }
+    public String clipboard() { return clipboard; }
+    public boolean isMainMenu() { return mainMenu; }
+    public boolean modLoaded(String id) { return modMenu && id.equals("modmenu"); }
+    public void openRealms() { actions.add("realms"); }
+    public void openModMenu() { actions.add("modmenu"); }
+    public void openUri(String uri) { actions.add("uri:" + uri); }
+}

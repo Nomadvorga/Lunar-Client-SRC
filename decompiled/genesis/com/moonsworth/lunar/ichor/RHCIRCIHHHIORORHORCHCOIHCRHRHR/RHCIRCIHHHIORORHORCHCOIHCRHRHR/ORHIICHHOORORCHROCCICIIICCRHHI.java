@@ -1,0 +1,23 @@
+package com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import java.lang.reflect.Method;
+import org.objectweb.asm.tree.ClassNode;
+
+public class ORHIICHHOORORCHROCCICIIICCRHHI
+   extends RCOORCCHCORROOCRICIICHHOIOROOI<com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH> {
+   public ORHIICHHOORORCHROCCICIIICCRHHI(
+      com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH var1,
+      com.moonsworth.lunar.ichor.CIHOHRHCCIIHROIICOIICCHCHRHHOH var2,
+      Method var3
+   ) {
+      super(var1, var2, var3);
+   }
+
+   @Override
+   public boolean OROIHROHIRIOOOCCICOOOICHRCOCHI(com.moonsworth.lunar.ichor.CCCRIROROCORHRRIIOCIOHRCROIOHH.ORHIICHHOORORCHROCCICIIICCRHHI var1) {
+      ClassNode var2 = var1.ICRHIHOHHOHHCOCHOICIOCCRIICIOO(this.RROHRRCICRHOHIOOOIIOHIORIHROHH.getDeclaringClass());
+      return this.RROHRRCICRHOHIOOOIIOHIORIHROHH.getParameterCount() == 1
+         ? this.OROIHROHIRIOOOCCICOOOICHRCOCHI(null, null, new Object[]{var2})
+         : this.OROIHROHIRIOOOCCICOOOICHRCOCHI(null, null, new Object[]{var2, var1.IOIICHOHORHOHCOROOCHCHORHIRIRI()});
+   }
+}

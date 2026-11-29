@@ -1,0 +1,263 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH;
+
+import java.io.Serializable;
+import java.util.Comparator;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   serializable = true
+)
+final class ICRCIICHCHRORCHIHHCRCCICRIIOII<T> implements Serializable {
+   private final Comparator<? super T> IRHORHHHIHCRRCROCICORIRHICOOHC;
+   private final boolean OCCCRRHIHCOCOICROOCIROORCIRROC;
+   @Nullable
+   private final T HCHHCIHCCROIOIRRCCCHIRROOCOICR;
+   private final CIICOCHROOOORCCICIOIOHIOCCROHR CHIORHOICHIICRRICROCIRRRRRRHRI;
+   private final boolean HIHCCIRHCIHOHCICRHIOCRHHCCORCH;
+   @Nullable
+   private final T IHCIHHHHHHCCIOCHRRRCHICHCRCORI;
+   private final CIICOCHROOOORCCICIOIOHIOCCROHR CCHIOOIHRRHCRHHHCCHRROCROCRHRH;
+   @Nullable
+   private transient ICRCIICHCHRORCHIHHCRCCICRIIOII<T> HCRIHCRCRICCRHCIOCRCOCCOIOCRII;
+
+   static <T extends Comparable> ICRCIICHCHRORCHIHHCRCCICRIIOII<T> CCCRIROROCORHRRIIOCIOHRCROIOHH(IROOHRICRICIIIIIRHOHCRRRICHORO<T> var0) {
+      Comparable var1 = var0.hasLowerBound() ? var0.lowerEndpoint() : null;
+      CIICOCHROOOORCCICIOIOHIOCCROHR var2 = var0.hasLowerBound() ? var0.RCCRICCIOCIOHORORORHHHIIHRRRHO() : CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN;
+      Comparable var3 = var0.hasUpperBound() ? var0.upperEndpoint() : null;
+      CIICOCHROOOORCCICIOIOHIOCCROHR var4 = var0.hasUpperBound() ? var0.CORCCIRRICIOIRROIICOCROHROHORR() : CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN;
+      return new ICRCIICHCHRORCHIHHCRCCICRIIOII<>(
+         RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI(), var0.hasLowerBound(), (T)var1, var2, var0.hasUpperBound(), (T)var3, var4
+      );
+   }
+
+   static <T> ICRCIICHCHRORCHIHHCRCCICRIIOII<T> CCCRIROROCORHRRIIOCIOHRCROIOHH(Comparator<? super T> var0) {
+      return new ICRCIICHCHRORCHIHHCRCCICRIIOII<>(var0, false, null, CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN, false, null, CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN);
+   }
+
+   static <T> ICRCIICHCHRORCHIHHCRCCICRIIOII<T> RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      Comparator<? super T> var0, @Nullable T var1, CIICOCHROOOORCCICIOIOHIOCCROHR var2
+   ) {
+      return new ICRCIICHCHRORCHIHHCRCCICRIIOII<>(var0, true, (T)var1, var2, false, null, CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN);
+   }
+
+   static <T> ICRCIICHCHRORCHIHHCRCCICRIIOII<T> OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      Comparator<? super T> var0, @Nullable T var1, CIICOCHROOOORCCICIOIOHIOCCROHR var2
+   ) {
+      return new ICRCIICHCHRORCHIHHCRCCICRIIOII<>(var0, false, null, CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN, true, (T)var1, var2);
+   }
+
+   static <T> ICRCIICHCHRORCHIHHCRCCICRIIOII<T> RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      Comparator<? super T> var0, @Nullable T var1, CIICOCHROOOORCCICIOIOHIOCCROHR var2, @Nullable T var3, CIICOCHROOOORCCICIOIOHIOCCROHR var4
+   ) {
+      return new ICRCIICHCHRORCHIHHCRCCICRIIOII<>(var0, true, (T)var1, var2, true, (T)var3, var4);
+   }
+
+   private ICRCIICHCHRORCHIHHCRCCICRIIOII(
+      Comparator<? super T> var1,
+      boolean var2,
+      @Nullable T var3,
+      CIICOCHROOOORCCICIOIOHIOCCROHR var4,
+      boolean var5,
+      @Nullable T var6,
+      CIICOCHROOOORCCICIOIOHIOCCROHR var7
+   ) {
+      this.IRHORHHHIHCRRCROCICORIRHICOOHC = com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1
+      );
+      this.OCCCRRHIHCOCOICROOCIROORCIRROC = var2;
+      this.HIHCCIRHCIHOHCICRHIOCRHHCCORCH = var5;
+      this.HCHHCIHCCROIOIRRCCCHIRROOCOICR = (T)var3;
+      this.CHIORHOICHIICRRICROCIRRRRRRHRI = com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var4
+      );
+      this.IHCIHHHHHHCCIOCHRRRCHICHCRCORI = (T)var6;
+      this.CCHIOOIHRRHCRHHHCCHRROCROCRHRH = com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var7
+      );
+      if (var2) {
+         var1.compare(var3, var3);
+      }
+
+      if (var5) {
+         var1.compare(var6, var6);
+      }
+
+      if (var2 && var5) {
+         int var8 = var1.compare(var3, var6);
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkArgument(
+            var8 <= 0, "lowerEndpoint (%s) > upperEndpoint (%s)", var3, var6
+         );
+         if (var8 == 0) {
+            com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkArgument(
+               var4 != CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN | var7 != CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN
+            );
+         }
+      }
+   }
+
+   Comparator<? super T> comparator() {
+      return this.IRHORHHHIHCRRCROCICORIRHICOOHC;
+   }
+
+   boolean hasLowerBound() {
+      return this.OCCCRRHIHCOCOICROOCIROORCIRROC;
+   }
+
+   boolean hasUpperBound() {
+      return this.HIHCCIRHCIHOHCICRHIOCRHHCCORCH;
+   }
+
+   boolean isEmpty() {
+      return this.hasUpperBound() && this.tooLow(this.getUpperEndpoint()) || this.hasLowerBound() && this.tooHigh(this.getLowerEndpoint());
+   }
+
+   boolean tooLow(@Nullable T var1) {
+      if (!this.hasLowerBound()) {
+         return false;
+      } else {
+         Object var2 = this.getLowerEndpoint();
+         int var3 = this.IRHORHHHIHCRRCROCICORIRHICOOHC.compare((T)var1, (T)var2);
+         return var3 < 0 | var3 == 0 & this.OROORRIOIIHOIHRCCRIRORCORRCHHI() == CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN;
+      }
+   }
+
+   boolean tooHigh(@Nullable T var1) {
+      if (!this.hasUpperBound()) {
+         return false;
+      } else {
+         Object var2 = this.getUpperEndpoint();
+         int var3 = this.IRHORHHHIHCRRCROCICORIRHICOOHC.compare((T)var1, (T)var2);
+         return var3 > 0 | var3 == 0 & this.OHHOHOOHCCIOCORIIROCIRRCIROOIH() == CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN;
+      }
+   }
+
+   boolean contains(@Nullable T var1) {
+      return !this.tooLow((T)var1) && !this.tooHigh((T)var1);
+   }
+
+   ICRCIICHCHRORCHIHHCRCCICRIIOII<T> RHCIRCIHHHIORORHORCHCOIHCRHRHR(ICRCIICHCHRORCHIHHCRCCICRIIOII<T> var1) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkArgument(
+         this.IRHORHHHIHCRRCROCICORIRHICOOHC.equals(var1.IRHORHHHIHCRRCROCICORIRHICOOHC)
+      );
+      boolean var2 = this.OCCCRRHIHCOCOICROOCIROORCIRROC;
+      Object var3 = this.getLowerEndpoint();
+      CIICOCHROOOORCCICIOIOHIOCCROHR var4 = this.OROORRIOIIHOIHRCCRIRORCORRCHHI();
+      if (!this.hasLowerBound()) {
+         var2 = var1.OCCCRRHIHCOCOICROOCIROORCIRROC;
+         var3 = var1.getLowerEndpoint();
+         var4 = var1.OROORRIOIIHOIHRCCRIRORCORRCHHI();
+      } else if (var1.hasLowerBound()) {
+         int var5 = this.IRHORHHHIHCRRCROCICORIRHICOOHC.compare(this.getLowerEndpoint(), (T)var1.getLowerEndpoint());
+         if (var5 < 0 || var5 == 0 && var1.OROORRIOIIHOIHRCCRIRORCORRCHHI() == CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN) {
+            var3 = var1.getLowerEndpoint();
+            var4 = var1.OROORRIOIIHOIHRCCRIRORCORRCHHI();
+         }
+      }
+
+      boolean var9 = this.HIHCCIRHCIHOHCICRHIOCRHHCCORCH;
+      Object var6 = this.getUpperEndpoint();
+      CIICOCHROOOORCCICIOIOHIOCCROHR var7 = this.OHHOHOOHCCIOCORIIROCIRRCIROOIH();
+      if (!this.hasUpperBound()) {
+         var9 = var1.HIHCCIRHCIHOHCICRHIOCRHHCCORCH;
+         var6 = var1.getUpperEndpoint();
+         var7 = var1.OHHOHOOHCCIOCORIIROCIRRCIROOIH();
+      } else if (var1.hasUpperBound()) {
+         int var8 = this.IRHORHHHIHCRRCROCICORIRHICOOHC.compare(this.getUpperEndpoint(), (T)var1.getUpperEndpoint());
+         if (var8 > 0 || var8 == 0 && var1.OHHOHOOHCCIOCORIIROCIRRCIROOIH() == CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN) {
+            var6 = var1.getUpperEndpoint();
+            var7 = var1.OHHOHOOHCCIOCORIIROCIRRCIROOIH();
+         }
+      }
+
+      if (var2 && var9) {
+         int var10 = this.IRHORHHHIHCRRCROCICORIRHICOOHC.compare((T)var3, (T)var6);
+         if (var10 > 0 || var10 == 0 && var4 == CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN && var7 == CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN) {
+            var3 = var6;
+            var4 = CIICOCHROOOORCCICIOIOHIOCCROHR.OPEN;
+            var7 = CIICOCHROOOORCCICIOIOHIOCCROHR.CLOSED;
+         }
+      }
+
+      return new ICRCIICHCHRORCHIHHCRCCICRIIOII<>(this.IRHORHHHIHCRRCROCICORIRHICOOHC, var2, (T)var3, var4, var9, (T)var6, var7);
+   }
+
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (!(var1 instanceof ICRCIICHCHRORCHIHHCRCCICRIIOII)) {
+         return false;
+      } else {
+         ICRCIICHCHRORCHIHHCRCCICRIIOII var2 = (ICRCIICHCHRORCHIHHCRCCICRIIOII)var1;
+         return this.IRHORHHHIHCRRCROCICORIRHICOOHC.equals(var2.IRHORHHHIHCRRCROCICORIRHICOOHC)
+            && this.OCCCRRHIHCOCOICROOCIROORCIRROC == var2.OCCCRRHIHCOCOICROOCIROORCIRROC
+            && this.HIHCCIRHCIHOHCICRHIOCRHHCCORCH == var2.HIHCCIRHCIHOHCICRHIOCRHHCCORCH
+            && this.OROORRIOIIHOIHRCCRIRORCORRCHHI().equals(var2.OROORRIOIIHOIHRCCRIRORCORRCHHI())
+            && this.OHHOHOOHCCIOCORIIROCIRRCIROOIH().equals(var2.OHHOHOOHCCIOCORIIROCIRRCIROOIH())
+            && com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO.equal(
+               this.getLowerEndpoint(), var2.getLowerEndpoint()
+            )
+            && com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO.equal(
+               this.getUpperEndpoint(), var2.getUpperEndpoint()
+            );
+      }
+   }
+
+   @Override
+   public int hashCode() {
+      return com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO.hashCode(
+         this.IRHORHHHIHCRRCROCICORIRHICOOHC,
+         this.getLowerEndpoint(),
+         this.OROORRIOIIHOIHRCCRIRORCORRCHHI(),
+         this.getUpperEndpoint(),
+         this.OHHOHOOHCCIOCORIIROCIRRCIROOIH()
+      );
+   }
+
+   ICRCIICHCHRORCHIHHCRCCICRIIOII<T> CRRCCRRROHCOHCOHICRRCRIICOORCO() {
+      ICRCIICHCHRORCHIHHCRCCICRIIOII var1 = this.HCRIHCRCRICCRHCIOCRCOCCOIOCRII;
+      if (var1 == null) {
+         var1 = new ICRCIICHCHRORCHIHHCRCCICRIIOII<>(
+            RIIRCHROICOICIIOHCRRRIRRROCORI.COCRRIIORICRHHIIIIORHRCHRIOCHR(this.IRHORHHHIHCRRCROCICORIRHICOOHC).ROORHHOHIRRIOCOIRCORRRICIOROCH(),
+            this.HIHCCIRHCIHOHCICRHIOCRHHCCORCH,
+            this.getUpperEndpoint(),
+            this.OHHOHOOHCCIOCORIIROCIRRCIROOIH(),
+            this.OCCCRRHIHCOCOICROOCIROORCIRROC,
+            this.getLowerEndpoint(),
+            this.OROORRIOIIHOIHRCCRIRORCORRCHHI()
+         );
+         var1.HCRIHCRCRICCRHCIOCRCOCCOIOCRII = this;
+         return this.HCRIHCRCRICCRHCIOCRCOCCOIOCRII = var1;
+      } else {
+         return var1;
+      }
+   }
+
+   @Override
+   public String toString() {
+      return this.IRHORHHHIHCRRCROCICORIRHICOOHC
+         + ":"
+         + (this.CHIORHOICHIICRRICROCIRRRRRRHRI == CIICOCHROOOORCCICIOIOHIOCCROHR.CLOSED ? 91 : 40)
+         + (this.OCCCRRHIHCOCOICROOCIROORCIRROC ? this.HCHHCIHCCROIOIRRCCCHIRROOCOICR : "-∞")
+         + ','
+         + (this.HIHCCIRHCIHOHCICRHIOCRHHCCORCH ? this.IHCIHHHHHHCCIOCHRRRCHICHCRCORI : "∞")
+         + (this.CCHIOOIHRRHCRHHHCCHRROCROCRHRH == CIICOCHROOOORCCICIOIOHIOCCROHR.CLOSED ? 93 : 41);
+   }
+
+   T getLowerEndpoint() {
+      return this.HCHHCIHCCROIOIRRCCCHIRROOCOICR;
+   }
+
+   CIICOCHROOOORCCICIOIOHIOCCROHR OROORRIOIIHOIHRCCRIRORCORRCHHI() {
+      return this.CHIORHOICHIICRRICROCIRRRRRRHRI;
+   }
+
+   T getUpperEndpoint() {
+      return this.IHCIHHHHHHCCIOCHRRRCHICHCRCORI;
+   }
+
+   CIICOCHROOOORCCICIOIOHIOCCROHR OHHOHOOHCCIOCORIIROCIRRCIROOIH() {
+      return this.CCHIOOIHRRHCRHHHCCHRROCROCRHRH;
+   }
+}

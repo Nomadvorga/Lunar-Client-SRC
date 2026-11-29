@@ -1,0 +1,38 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.lunarclient.websocket.handshake.v1.MinecraftIdentity;
+import lombok.Generated;
+
+public enum CRRRHIIOROHIIOHRHHHRHOHIHCROHC {
+    MOJANG("Mojang", MinecraftIdentity.Type.TYPE_MOJANG),
+    XBOX("Xbox", MinecraftIdentity.Type.TYPE_MICROSOFT);
+
+    final private String formatted;
+    final private MinecraftIdentity.Type protobufType;
+
+    @Generated
+    private CRRRHIIOROHIIOHRHHHRHOHIHCROHC(String string2, MinecraftIdentity.Type type) {
+        this.formatted = string2;
+        this.protobufType = type;
+    }
+
+    @Generated
+    public String getFormatted() {
+        return this.formatted;
+    }
+
+    @Generated
+    public MinecraftIdentity.Type getProtobufType() {
+        return this.protobufType;
+    }
+
+    static {
+    }
+}
+

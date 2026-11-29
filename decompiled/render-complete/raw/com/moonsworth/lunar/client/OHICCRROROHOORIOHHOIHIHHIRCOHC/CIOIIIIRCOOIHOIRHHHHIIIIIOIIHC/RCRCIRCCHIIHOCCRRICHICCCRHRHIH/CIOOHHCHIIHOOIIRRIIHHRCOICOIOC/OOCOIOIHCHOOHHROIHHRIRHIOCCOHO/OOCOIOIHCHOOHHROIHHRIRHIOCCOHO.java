@@ -1,0 +1,43 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RCRCIRCCHIIHOCCRRICHICCCRHRHIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RCRCIRCCHIIHOCCRRICHICCCRHRHIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+import com.moonsworth.lunar.client.util.COCOIIIHIRCIHIRRROHHRIRIHHOOCR;
+
+public class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+implements HRIIORRRCCIIHRRIOHOHHIHROCIOHI {
+    private final long start = System.nanoTime();
+    private final long ROCIIOIOHOOROCORCHRRHIROHHIHIO;
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(double d) {
+        super();
+        this.ROCIIOIOHOOROCORCHRRHIROHHIHIO = (long)(d * 1.0E9);
+    }
+
+    @Override
+    public float CRCRCRCHRICOCIOOOOOHIHRIOHHCIR() {
+        float f = this.CIIRHCHHHOHHCOOOHCCORRRRIIIIRC();
+        if (f > 1.0f) {
+            f = 2.0f - f;
+        }
+        return f;
+    }
+
+    @Override
+    public float CIIRHCHHHOHHCOOOHCCORRRRIIIIRC() {
+        long l = System.nanoTime() - this.start;
+        double d = (double)l / (double)this.ROCIIOIOHOOROCORCHRRHIROHHIHIO;
+        return COCOIIIHIRCIHIRRROHHRIRIHHOOCR.HRCICCIHHCRCROOIHHCIIHRHOIHOOI((float)(d *= 2.0), 0.0f, 2.0f);
+    }
+
+    @Override
+    public void HRIHORIHHHRICCRCRHHRROICCIRRCR() {
+    }
+
+    @Override
+    public void HRRROCCICHCIROCCIHIHHRCCRHROHO() {
+    }
+}
+

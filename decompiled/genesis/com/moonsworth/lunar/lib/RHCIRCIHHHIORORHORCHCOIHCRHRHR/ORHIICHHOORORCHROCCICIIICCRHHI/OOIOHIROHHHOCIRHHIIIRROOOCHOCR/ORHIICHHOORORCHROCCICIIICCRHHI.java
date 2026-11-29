@@ -1,0 +1,69 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR;
+
+import java.util.ArrayList;
+
+public final class ORHIICHHOORORCHROCCICIIICCRHHI {
+   protected final ORHIICHHOORORCHROCCICIIICCRHHI RCOCRRHHRORHHOIROCIRROICRIIHHH;
+   protected final Class<?> OOIHRHORCCORORIIROOHCRIIOHHOHO;
+   private ArrayList<IHCOHCICCORIIRCIRIORIICICHOIRC> IOROCCHHIORCOIRIOOORCRCORRCOCI;
+
+   public ORHIICHHOORORCHROCCICIIICCRHHI(Class<?> var1) {
+      this(null, var1);
+   }
+
+   private ORHIICHHOORORCHROCCICIIICCRHHI(ORHIICHHOORORCHROCCICIIICCRHHI var1, Class<?> var2) {
+      this.RCOCRRHHRORHHOIROCIRROICRIIHHH = var1;
+      this.OOIHRHORCCORORIIROOHCRIIOHHOHO = var2;
+   }
+
+   public ORHIICHHOORORCHROCCICIIICCRHHI IHCOCCRRCHOOICIIHICHOICHOCIIHI(Class<?> var1) {
+      return new ORHIICHHOORORCHROCCICIIICCRHHI(this, var1);
+   }
+
+   public void RHCIRCIHHHIORORHORCHCOIHCRHRHR(IHCOHCICCORIIRCIRIORIICICHOIRC var1) {
+      if (this.IOROCCHHIORCOIRIOOORCRCORRCOCI == null) {
+         this.IOROCCHHIORCOIRIOOORCRCORRCOCI = new ArrayList<>();
+      }
+
+      this.IOROCCHHIORCOIRIOOORCRCORRCOCI.add(var1);
+   }
+
+   public void HOCRCRHOOOHCHHHCCROIOOCRHHOCCR(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI var1
+   ) {
+      if (this.IOROCCHHIORCOIRIOOORCRCORRCOCI != null) {
+         for (IHCOHCICCORIIRCIRIORIICICHOIRC var3 : this.IOROCCHHIORCOIRIOOORCRCORRCOCI) {
+            var3.IIORCRCOIOOCCOHHOOIHOOOROOCHRH(var1);
+         }
+      }
+   }
+
+   public ORHIICHHOORORCHROCCICIIICCRHHI OCOROROCOCHORIRCCHROICOORIRCRI(Class<?> var1) {
+      if (this.OOIHRHORCCORORIIROOHCRIIOHHOHO == var1) {
+         return this;
+      } else {
+         for (ORHIICHHOORORCHROCCICIIICCRHHI var2 = this.RCOCRRHHRORHHOIROCIRROICRIIHHH; var2 != null; var2 = var2.RCOCRRHHRORHHOIROCIRROICRIIHHH) {
+            if (var2.OOIHRHORCCORORIIROOHCRIIOHHOHO == var1) {
+               return var2;
+            }
+         }
+
+         return null;
+      }
+   }
+
+   @Override
+   public String toString() {
+      StringBuilder var1 = new StringBuilder();
+      var1.append("[ClassStack (self-refs: ")
+         .append(this.IOROCCHHIORCOIRIOOORCRCORRCOCI == null ? "0" : String.valueOf(this.IOROCCHHIORCOIRIOOORCRCORRCOCI.size()))
+         .append(')');
+
+      for (ORHIICHHOORORCHROCCICIIICCRHHI var2 = this; var2 != null; var2 = var2.RCOCRRHHRORHHOIROCIRROICRIIHHH) {
+         var1.append(' ').append(var2.OOIHRHORCCORORIIROOHCRIIOHHOHO.getName());
+      }
+
+      var1.append(']');
+      return var1.toString();
+   }
+}

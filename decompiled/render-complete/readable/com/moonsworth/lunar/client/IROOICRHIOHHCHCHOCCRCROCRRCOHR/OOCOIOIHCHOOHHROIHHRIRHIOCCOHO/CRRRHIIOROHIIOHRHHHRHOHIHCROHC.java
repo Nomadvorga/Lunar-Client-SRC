@@ -1,0 +1,17 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.moonsworth.lunar.RHRIIIOICIOOICOHOIHHIIRORHORIR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+ */
+package com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.google.gson.JsonPrimitive;
+import com.moonsworth.lunar.RHRIIIOICIOOICOHOIHHIIRORHORIR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+public interface CRRRHIIOROHIIOHRHHHRHOHIHCROHC {
+    public boolean CRRRHIIOROHIIOHRHHHRHOHIHCROHC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1);
+
+    public JsonPrimitive CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(String var1, JsonPrimitive var2);
+}
+

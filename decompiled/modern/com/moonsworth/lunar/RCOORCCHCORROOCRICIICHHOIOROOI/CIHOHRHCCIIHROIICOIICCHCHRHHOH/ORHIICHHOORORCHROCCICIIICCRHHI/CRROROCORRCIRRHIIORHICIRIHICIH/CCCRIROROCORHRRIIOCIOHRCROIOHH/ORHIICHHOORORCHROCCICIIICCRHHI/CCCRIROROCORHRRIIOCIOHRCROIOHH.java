@@ -1,0 +1,37 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.ORHIICHHOORORCHROCCICIIICCRHHI;
+
+import com.moonsworth.lunar.client.util.OHOIRHHIIHOICOHCOCICHIOHICCCOH;
+import net.minecraft.client.renderer.entity.state.HitboxRenderState;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+
+@com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   min = 29
+)
+@Mixin({HitboxRenderState.class})
+public class CCCRIROROCORHRRIIOCIOHRCROIOHH
+   implements com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI {
+   @Unique
+   private String lunar$entityConfigurationName;
+   @Unique
+   private com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OCHHHRRCORHOOIICIROCOCIORICCOH.CIHOHRHCCIIHROIICOIICCHCHRHHOH lunar$entity;
+
+   public String bridge$getEntityConfigurationName() {
+      return this.lunar$entityConfigurationName;
+   }
+
+   public com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OCHHHRRCORHOOIICIROCOCIORICCOH.CIHOHRHCCIIHROIICOIICCHCHRHHOH bridge$getEntity() {
+      return this.lunar$entity;
+   }
+
+   public void bridge$extractRenderStates(
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OCHHHRRCORHOOIICIROCOCIORICCOH.CIHOHRHCCIIHROIICOIICCHCHRHHOH var1
+   ) {
+      this.lunar$entity = var1;
+      this.lunar$entityConfigurationName = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+         .RIRRCOORIHCCRHHRCOHROOORHORCCO()
+         .CIORRIHHOHCOOOHRIIRORCORIIOIRH(var1)
+         .getType();
+   }
+}

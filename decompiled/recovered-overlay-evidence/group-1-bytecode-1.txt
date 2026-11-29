@@ -1,0 +1,616 @@
+public interface com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC {
+  public static final com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC IOOORRIIOHCOIHCCRIRHRCHORRIOCI;
+    descriptor: Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+
+  public abstract int bridge$getX();
+    descriptor: ()I
+
+  public abstract int bridge$getY();
+    descriptor: ()I
+
+  public abstract int bridge$getZ();
+    descriptor: ()I
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC bridge$offset(int, int, int);
+    descriptor: (III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: aload_0
+         1: new           #10                 // class org/joml/Vector3i
+         4: dup
+         5: iload_1
+         6: iload_2
+         7: iload_3
+         8: invokespecial #22                 // Method org/joml/Vector3i."<init>":(III)V
+        11: invokeinterface #33,  2           // InterfaceMethod bridge$add:(Lorg/joml/Vector3ic;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+        16: areturn
+
+  public abstract com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC bridge$add(org.joml.Vector3ic);
+    descriptor: (Lorg/joml/Vector3ic;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+
+  public default org.joml.Vector3i bridge$toJoml();
+    descriptor: ()Lorg/joml/Vector3i;
+    Code:
+         0: new           #10                 // class org/joml/Vector3i
+         3: dup
+         4: aload_0
+         5: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+        10: aload_0
+        11: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        16: aload_0
+        17: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        22: invokespecial #22                 // Method org/joml/Vector3i."<init>":(III)V
+        25: areturn
+
+  public default boolean CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;)Z
+    Code:
+         0: aload_1
+         1: ifnonnull     6
+         4: iconst_0
+         5: ireturn
+         6: aload_0
+         7: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+        12: aload_1
+        13: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+        18: if_icmpne     55
+        21: aload_0
+        22: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        27: aload_1
+        28: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        33: if_icmpne     55
+        36: aload_0
+        37: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        42: aload_1
+        43: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        48: if_icmpne     55
+        51: iconst_1
+        52: goto          56
+        55: iconst_0
+        56: ireturn
+
+  public default double CRIHCRIRROOHHOHCCHOCIICHHIRRHR(double, double, double);
+    descriptor: (DDD)D
+    Code:
+         0: aload_0
+         1: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         6: i2d
+         7: dload_1
+         8: dsub
+         9: dstore        7
+        11: aload_0
+        12: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        17: i2d
+        18: dload_3
+        19: dsub
+        20: dstore        9
+        22: aload_0
+        23: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        28: i2d
+        29: dload         5
+        31: dsub
+        32: dstore        11
+        34: dload         7
+        36: dload         7
+        38: dmul
+        39: dload         9
+        41: dload         9
+        43: dmul
+        44: dadd
+        45: dload         11
+        47: dload         11
+        49: dmul
+        50: dadd
+        51: dreturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC ICOIIRIRRICCHHCCHRIHCHIROCOOHO(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+         9: aload_1
+        10: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        15: imul
+        16: aload_0
+        17: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        22: aload_1
+        23: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        28: imul
+        29: isub
+        30: aload_0
+        31: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        36: aload_1
+        37: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+        42: imul
+        43: aload_0
+        44: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+        49: aload_1
+        50: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        55: imul
+        56: isub
+        57: aload_0
+        58: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+        63: aload_1
+        64: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        69: imul
+        70: aload_0
+        71: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        76: aload_1
+        77: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+        82: imul
+        83: isub
+        84: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        89: areturn
+
+  public default boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC, double);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;D)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #28,  2           // InterfaceMethod HRIIORRRCCIIHRRIOHOHHIHROCIOHI:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;)D
+         7: dload_2
+         8: dload_2
+         9: dmul
+        10: dcmpg
+        11: ifge          18
+        14: iconst_1
+        15: goto          19
+        18: iconst_0
+        19: ireturn
+
+  public default boolean OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC, double);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;D)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #32,  2           // InterfaceMethod OOOIOHCCCRHHIIRHHIORRIOIRORICO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;)D
+         7: dload_2
+         8: dload_2
+         9: dmul
+        10: dcmpg
+        11: ifge          18
+        14: iconst_1
+        15: goto          19
+        18: iconst_0
+        19: ireturn
+
+  public default boolean OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.COCRHOOHOCCIIRORRHHCRCHOHHCHCI, double);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;D)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #30,  2           // InterfaceMethod OHICCRROROHOORIOHHOIHIHHIRCOHC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;)D
+         7: dload_2
+         8: dload_2
+         9: dmul
+        10: dcmpg
+        11: ifge          18
+        14: iconst_1
+        15: goto          19
+        18: iconst_0
+        19: ireturn
+
+  public default double HRIIORRRCCIIHRRIOHOHHIHROCIOHI(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;)D
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         7: i2d
+         8: aload_1
+         9: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        14: i2d
+        15: aload_1
+        16: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        21: i2d
+        22: invokeinterface #31,  7           // InterfaceMethod OICHIRCRICRRCCOCCIRIIOCOOHOHCR:(DDD)D
+        27: dreturn
+
+  public default double OOOIOHCCCRHHIIRHHIORRIOIRORICO(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;)D
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         7: i2d
+         8: aload_1
+         9: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        14: i2d
+        15: aload_1
+        16: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        21: i2d
+        22: invokeinterface #29,  7           // InterfaceMethod IHRRIHORRHOCOIOROOCIHROHHCOIRH:(DDD)D
+        27: dreturn
+
+  public default double OHICCRROROHOORIOHHOIHIHHIRCOHC(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.COCRHOOHOCCIIRORRHHCRCHOHHCHCI);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;)D
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #24,  1           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI.bridge$xCoord:()D
+         7: aload_1
+         8: invokeinterface #25,  1           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI.bridge$yCoord:()D
+        13: aload_1
+        14: invokeinterface #26,  1           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI.bridge$zCoord:()D
+        19: invokeinterface #29,  7           // InterfaceMethod IHRRIHORRHOCOIOROOCIHROHHCOIRH:(DDD)D
+        24: dreturn
+
+  public default double IHRRIHORRHOCOIOROOCIHROHHCOIRH(double, double, double);
+    descriptor: (DDD)D
+    Code:
+         0: aload_0
+         1: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         6: i2d
+         7: ldc2_w        #11                 // double 0.5d
+        10: dadd
+        11: dload_1
+        12: dsub
+        13: dstore        7
+        15: aload_0
+        16: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        21: i2d
+        22: ldc2_w        #11                 // double 0.5d
+        25: dadd
+        26: dload_3
+        27: dsub
+        28: dstore        9
+        30: aload_0
+        31: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        36: i2d
+        37: ldc2_w        #11                 // double 0.5d
+        40: dadd
+        41: dload         5
+        43: dsub
+        44: dstore        11
+        46: dload         7
+        48: dload         7
+        50: dmul
+        51: dload         9
+        53: dload         9
+        55: dmul
+        56: dadd
+        57: dload         11
+        59: dload         11
+        61: dmul
+        62: dadd
+        63: dreturn
+
+  public default double OICHIRCRICRRCCOCCIRIIOCOOHOHCR(double, double, double);
+    descriptor: (DDD)D
+    Code:
+         0: aload_0
+         1: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         6: i2d
+         7: dload_1
+         8: dsub
+         9: dstore        7
+        11: aload_0
+        12: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        17: i2d
+        18: dload_3
+        19: dsub
+        20: dstore        9
+        22: aload_0
+        23: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        28: i2d
+        29: dload         5
+        31: dsub
+        32: dstore        11
+        34: dload         7
+        36: dload         7
+        38: dmul
+        39: dload         9
+        41: dload         9
+        43: dmul
+        44: dadd
+        45: dload         11
+        47: dload         11
+        49: dmul
+        50: dadd
+        51: dreturn
+
+  public default int CRIHCRIRROOHHOHCCHOCIICHHIRRHR(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;)I
+    Code:
+         0: aload_1
+         1: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         6: aload_0
+         7: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+        12: isub
+        13: invokestatic  #21                 // Method java/lang/Math.abs:(I)I
+        16: i2f
+        17: fstore_2
+        18: aload_1
+        19: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        24: aload_0
+        25: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        30: isub
+        31: invokestatic  #21                 // Method java/lang/Math.abs:(I)I
+        34: i2f
+        35: fstore_3
+        36: aload_1
+        37: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        42: aload_0
+        43: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        48: isub
+        49: invokestatic  #21                 // Method java/lang/Math.abs:(I)I
+        52: i2f
+        53: fstore        4
+        55: fload_2
+        56: fload_3
+        57: fadd
+        58: fload         4
+        60: fadd
+        61: f2i
+        62: ireturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iconst_1
+         3: invokeinterface #27,  3           // InterfaceMethod CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;I)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+         8: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO, int);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;I)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: iload_2
+         1: ifne          8
+         4: aload_0
+         5: goto          55
+         8: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        11: aload_0
+        12: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+        17: aload_1
+        18: invokevirtual #18                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getOffsetX:()I
+        21: iload_2
+        22: imul
+        23: iadd
+        24: aload_0
+        25: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        30: aload_1
+        31: invokevirtual #19                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getOffsetY:()I
+        34: iload_2
+        35: imul
+        36: iadd
+        37: aload_0
+        38: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        43: aload_1
+        44: invokevirtual #20                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getOffsetZ:()I
+        47: iload_2
+        48: imul
+        49: iadd
+        50: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        55: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC, int);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;I)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: iload_2
+         1: ifne          6
+         4: aload_0
+         5: areturn
+         6: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         9: aload_0
+        10: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+        15: aload_1
+        16: getstatic     #13                 // Field com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.X:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        19: if_acmpne     26
+        22: iload_2
+        23: goto          27
+        26: iconst_0
+        27: iadd
+        28: aload_0
+        29: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        34: aload_1
+        35: getstatic     #14                 // Field com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.Y:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        38: if_acmpne     45
+        41: iload_2
+        42: goto          46
+        45: iconst_0
+        46: iadd
+        47: aload_0
+        48: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        53: aload_1
+        54: getstatic     #15                 // Field com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.Z:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        57: if_acmpne     64
+        60: iload_2
+        61: goto          65
+        64: iconst_0
+        65: iadd
+        66: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        71: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC bridge$above();
+    descriptor: ()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: aload_0
+        10: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        15: iconst_1
+        16: iadd
+        17: aload_0
+        18: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC CCHRCIIOCOOCHICHORRHRRORCHOIOH(int);
+    descriptor: (I)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: aload_0
+        10: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        15: iload_1
+        16: iadd
+        17: aload_0
+        18: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC bridge$below();
+    descriptor: ()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: aload_0
+        10: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        15: iconst_1
+        16: isub
+        17: aload_0
+        18: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC IROOICRHIOHHCHCHOCCRCROCRRCOHR(int);
+    descriptor: (I)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: aload_0
+        10: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        15: iload_1
+        16: isub
+        17: aload_0
+        18: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC ORHRIIIIIIOOCICCHRRROCHIRHIROH();
+    descriptor: ()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: aload_0
+        10: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        15: aload_0
+        16: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        21: iconst_1
+        22: isub
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC IHIHROICRRHCROCIIIOOHIIHICORIH(int);
+    descriptor: (I)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: aload_0
+        10: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        15: aload_0
+        16: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        21: iload_1
+        22: isub
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC CHOCOHIIORCCHRHHHIRRCRHCIHIHOR();
+    descriptor: ()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: aload_0
+        10: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        15: aload_0
+        16: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        21: iconst_1
+        22: iadd
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC ORHHHIOORROROCCHCIRHHCIHHHIHRC(int);
+    descriptor: (I)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: aload_0
+        10: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        15: aload_0
+        16: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        21: iload_1
+        22: iadd
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC ROOCOCCHHIOOIHOCIIRROCIRHIOCIR();
+    descriptor: ()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: iconst_1
+        10: isub
+        11: aload_0
+        12: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        17: aload_0
+        18: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC COCRHOOHOCCIIRORRHHCRCHOHHCHCI(int);
+    descriptor: (I)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: iload_1
+        10: isub
+        11: aload_0
+        12: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        17: aload_0
+        18: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC CIORHHRCOIROCRRHCRHOHCCCRCCIOR();
+    descriptor: ()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: iconst_1
+        10: iadd
+        11: aload_0
+        12: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        17: aload_0
+        18: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  public default com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC HRIOHIIRHHRHHCRORHHIIIICCRRICC(int);
+    descriptor: (I)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: aload_0
+         4: invokeinterface #34,  1           // InterfaceMethod bridge$getX:()I
+         9: iload_1
+        10: iadd
+        11: aload_0
+        12: invokeinterface #35,  1           // InterfaceMethod bridge$getY:()I
+        17: aload_0
+        18: invokeinterface #36,  1           // InterfaceMethod bridge$getZ:()I
+        23: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: invokestatic  #17                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: iconst_0
+         4: iconst_0
+         5: iconst_0
+         6: invokeinterface #23,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(III)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        11: putstatic     #16                 // Field IOOORRIIOHCOIHCCRIRHRCHORRIOCI:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+        14: return
+}

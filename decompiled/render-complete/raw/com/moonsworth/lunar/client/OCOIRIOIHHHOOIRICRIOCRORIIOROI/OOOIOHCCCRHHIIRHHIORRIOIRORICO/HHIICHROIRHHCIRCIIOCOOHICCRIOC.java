@@ -1,0 +1,32 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OICHIRCRICRRCCOCCIRIIOCOOHOHCR;
+import com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import net.kyori.adventure.text.Component;
+
+public class HHIICHROIRHHCIRCIIOCOOHICCRIOC
+extends CRRRHIIOROHIIOHRHHHRHOHIHCROHC<UUID, List<Component>>
+implements OOOIOHCCCRHHIIRHHIORRIOIRORICO {
+    public HHIICHROIRHHCIRCIIOCOOHICCRIOC() {
+        super();
+        this.handle(OICHIRCRICRRCCOCCIRIIOCOOHOHCR.class, this::CRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+    }
+
+    private void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(OICHIRCRICRRCCOCCIRIIOCOOHOHCR oICHIRCRICRRCCOCCIRIIOCOOHOHCR) {
+        this.clear();
+    }
+
+    @Override
+    protected Map<UUID, List<Component>> RCRROOHROIHRCRIOHRRIRICOCHIHRI() {
+        return new ConcurrentHashMap<UUID, List<Component>>();
+    }
+}
+

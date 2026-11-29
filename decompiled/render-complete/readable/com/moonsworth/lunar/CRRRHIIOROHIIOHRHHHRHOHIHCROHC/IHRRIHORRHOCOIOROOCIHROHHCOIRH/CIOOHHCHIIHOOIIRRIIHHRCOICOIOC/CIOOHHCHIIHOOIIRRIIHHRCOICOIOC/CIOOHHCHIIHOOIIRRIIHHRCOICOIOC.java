@@ -1,0 +1,11 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import net.kyori.adventure.text.format.Style;
+
+public interface CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    public boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(int var1, Style var2, int var3);
+}
+

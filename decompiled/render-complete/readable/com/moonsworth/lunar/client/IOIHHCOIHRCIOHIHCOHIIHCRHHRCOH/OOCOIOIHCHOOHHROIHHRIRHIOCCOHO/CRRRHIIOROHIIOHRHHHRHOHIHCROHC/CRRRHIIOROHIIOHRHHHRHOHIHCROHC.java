@@ -1,0 +1,101 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.HHIICHROIRHHCIRCIIOCOOHICCRIOC;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import java.util.List;
+import java.util.function.BooleanSupplier;
+import lombok.Generated;
+import org.jetbrains.annotations.Nullable;
+
+public class CRRRHIIOROHIIOHRHHHRHOHIHCROHC
+implements OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> {
+    private final List<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> ORHIHHHHIOHRCIOHRHRORHCIOCRCOI;
+    private final HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> HOHHRRHICORCHCROCIRHRRIOIOHCIR;
+    private final List<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> IRRROCHCROCOOCICOHCRCORCOHHIHO;
+    @Nullable
+    private BooleanSupplier IIHROOCCCCHCIHCCCOOCIHICIRROHI;
+    private boolean HOCHRCRORHCCROCCIIIRCRHIIRIOOR;
+    private boolean IHCIIOCHHRCHROOCCIHRCOCHRIRRCO;
+
+    public String toString() {
+        return this.getClass().getSimpleName() + " - " + this.HOHHRRHICORCHCROCIRHRRIOIOHCIR.toString();
+    }
+
+    public int hashCode() {
+        return this.HOHHRRHICORCHCROCIRHRRIOIOHCIR.hashCode();
+    }
+
+    public boolean equals(Object object) {
+        if (object instanceof CRRRHIIOROHIIOHRHHHRHOHIHCROHC) {
+            CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC = (CRRRHIIOROHIIOHRHHHRHOHIHCROHC)object;
+            return cRRRHIIOROHIIOHRHHHRHOHIHCROHC.HHRHCOHCHCCOOCHCOIHORRICCRCCHR().equals(this.HHRHCOHCHCCOOCHCOIHORRICCRCCHR());
+        }
+        return false;
+    }
+
+    @Generated
+    public List<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> RHCORROHCCICOHHCICRIOIRIICHOHI() {
+        return this.ORHIHHHHIOHRCIOHRHRORHCIOCRCOI;
+    }
+
+    @Generated
+    public HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> HHRHCOHCHCCOOCHCOIHORRICCRCCHR() {
+        return this.HOHHRRHICORCHCROCIRHRRIOIOHCIR;
+    }
+
+    @Override
+    @Generated
+    public List<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> getChildren() {
+        return this.IRRROCHCROCOOCICOHCRCORCOHHIHO;
+    }
+
+    @Override
+    @Nullable
+    @Generated
+    public BooleanSupplier IIOHOIRHRHOOCCICHOCOOCRICIOICR() {
+        return this.IIHROOCCCCHCIHCCCOOCIHICIRROHI;
+    }
+
+    @Generated
+    public boolean HHCHHOROHHCOHHCHIROIRRHROICIOO() {
+        return this.HOCHRCRORHCCROCCIIIRCRHIIRIOOR;
+    }
+
+    @Generated
+    public boolean HICOHICHCICICCIICOHICRRRIRHORO() {
+        return this.IHCIIOCHHRCHROOCCIHRCOCHRIRRCO;
+    }
+
+    @Generated
+    public void CRIHCRIRROOHHOHCCHOCIICHHIRRHR(@Nullable BooleanSupplier booleanSupplier) {
+        this.IIHROOCCCCHCIHCCCOOCIHICIRROHI = booleanSupplier;
+    }
+
+    @Generated
+    public void CIOOHROCRROCCORRIOOORORRCIRIOH(boolean bl) {
+        this.HOCHRCRORHCCROCCIIIRCRHIIRIOOR = bl;
+    }
+
+    @Generated
+    public void ICOOIOIOOIHIRIICHRICCIHHRRHHCC(boolean bl) {
+        this.IHCIIOCHHRCHROOCCIHRCOCHRIRRCO = bl;
+    }
+
+    @Generated
+    public CRRRHIIOROHIIOHRHHHRHOHIHCROHC(List<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> list, HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> hHIICHROIRHHCIRCIIOCOOHICCRIOC, List<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> list2, @Nullable BooleanSupplier booleanSupplier, boolean bl, boolean bl2) {
+        super();
+        this.ORHIHHHHIOHRCIOHRHRORHCIOCRCOI = list;
+        this.HOHHRRHICORCHCROCIRHRRIOIOHCIR = hHIICHROIRHHCIRCIIOCOOHICCRIOC;
+        this.IRRROCHCROCOOCICOHCRCORCOHHIHO = list2;
+        this.IIHROOCCCCHCIHCCCOOCIHICIRROHI = booleanSupplier;
+        this.HOCHRCRORHCCROCCIIIRCRHIIRIOOR = bl;
+        this.IHCIIOCHHRCHROOCCIHRCOCHRIRRCO = bl2;
+    }
+}
+

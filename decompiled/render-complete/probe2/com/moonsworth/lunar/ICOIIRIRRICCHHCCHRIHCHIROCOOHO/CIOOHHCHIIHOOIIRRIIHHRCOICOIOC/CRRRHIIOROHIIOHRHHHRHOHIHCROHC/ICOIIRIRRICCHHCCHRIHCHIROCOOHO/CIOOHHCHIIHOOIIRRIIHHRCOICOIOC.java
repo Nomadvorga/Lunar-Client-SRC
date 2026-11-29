@@ -1,0 +1,119 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+
+import com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR;
+import com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR;
+import com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COIRICIRIIORIRCORHOHICHOHHHRHO;
+import com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RHRIIIOICIOOICOHOIHHIIRORHORIR;
+import com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH;
+import com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+import com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ROHRORIOICHORHHHCRCIIRRHCCCOIR;
+import com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.COIRICIRIIORIRCORHOHICHOHHHRHO;
+import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.TimeZone;
+import javax.xml.datatype.DatatypeConfigurationException;
+import javax.xml.datatype.DatatypeFactory;
+import javax.xml.datatype.Duration;
+import javax.xml.datatype.XMLGregorianCalendar;
+import javax.xml.namespace.QName;
+
+public class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+extends COIRICIRIIORIRCORHOHICHOHHHRHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    static final DatatypeFactory ORCCOIOICIORHOOOIOHOIOIHOOOCHI;
+    protected static final int CIOORCIRRHRHROORICHCCHHIHIHORH = 1;
+    protected static final int ICORICROHIHHIHIHCRORIIROOCORIC = 2;
+    protected static final int HOICIICRHRORICCCHIHORHHCCCIIOH = 3;
+
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() {
+        super();
+    }
+
+    @Override
+    public ROHRORIOICHORHHHCRCIIRRHCCCOIR<?> findBeanDeserializer(HCOOHOOCIIIHOICIOCHCOCCOIIIIIH hCOOHOOCIIIHOICIOCHCOCCOIIIIIH, OOOIOHCCCRHHIIRHHIORRIOIRORICO oOOIOHCCCRHHIIRHHIORRIOIRORICO, CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {
+        Class<?> clazz = hCOOHOOCIIIHOICIOCHCOCCOIIIIIH.ICROHCCRRIOROOIIRIICRRIOOHOHOR();
+        if (clazz == QName.class) {
+            return new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz, 3);
+        }
+        if (clazz == XMLGregorianCalendar.class) {
+            return new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz, 2);
+        }
+        if (clazz == Duration.class) {
+            return new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz, 1);
+        }
+        return null;
+    }
+
+    @Override
+    public boolean CRRRHIIOROHIIOHRHHHRHOHIHCROHC(OOOIOHCCCRHHIIRHHIORRIOIRORICO oOOIOHCCCRHHIIRHHIORRIOIRORICO, Class<?> clazz) {
+        return clazz == QName.class || clazz == XMLGregorianCalendar.class || clazz == Duration.class;
+    }
+
+    static {
+        try {
+            ORCCOIOICIORHOOOIOHOIOIHOOOCHI = DatatypeFactory.newInstance();
+        }
+        catch (DatatypeConfigurationException datatypeConfigurationException) {
+            throw new RuntimeException(datatypeConfigurationException);
+        }
+    }
+
+    public static class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+    extends RHRIIIOICIOOICOHOIHHIIRORHORIR<Object> {
+        private static final long HHRIHHCOROHRHHCOOOCHOCOOIORCCR = 1L;
+        protected final int OHHOCORIHRICRCHRRRHHCHCOHHRROH;
+
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Class<?> clazz, int n) {
+            super(clazz);
+            this.OHHOCORIHRICRCHRRRHHCHCOHHRROH = n;
+        }
+
+        @Override
+        public Object deserialize(com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH hCOOHOOCIIIHOICIOCHCOCCOIIIIIH, CRIHCRIRROOHHOHCCHOCIICHHIRRHR cRIHCRIRROOHHOHCCHOCIICHHIRRHR) {
+            if (this.OHHOCORIHRICRCHRRRHHCHCOHHRROH == 2 && hCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(COIRICIRIIORIRCORHOHICHOHHHRHO.VALUE_NUMBER_INT)) {
+                return this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cRIHCRIRROOHHOHCCHOCIICHHIRRHR, this._parseDate(hCOOHOOCIIIHOICIOCHCOCCOIIIIIH, cRIHCRIRROOHHOHCCHOCIICHHIRRHR));
+            }
+            return super.deserialize(hCOOHOOCIIIHOICIOCHCOCCOIIIIIH, cRIHCRIRROOHHOHCCHOCIICHHIRRHR);
+        }
+
+        @Override
+        protected Object OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(String string, CRIHCRIRROOHHOHCCHOCIICHHIRRHR cRIHCRIRROOHHOHCCHOCIICHHIRRHR) {
+            switch (this.OHHOCORIHRICRCHRRRHHCHCOHHRROH) {
+                case 1: {
+                    return ORCCOIOICIORHOOOIOHOIOIHOOOCHI.newDuration(string);
+                }
+                case 3: {
+                    return QName.valueOf(string);
+                }
+                case 2: {
+                    Date date;
+                    try {
+                        date = this._parseDate(string, cRIHCRIRROOHHOHCCHOCIICHHIRRHR);
+                    }
+                    catch (COOCOOOHIOOOOCHRIRIRORHOHIOCHR cOOCOOOHIOOOOCHRIRIRORHOHIOCHR) {
+                        return ORCCOIOICIORHOOOIOHOIOIHOOOCHI.newXMLGregorianCalendar(string);
+                    }
+                    return this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cRIHCRIRROOHHOHCCHOCIICHHIRRHR, date);
+                }
+            }
+            throw new IllegalStateException();
+        }
+
+        protected XMLGregorianCalendar CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRIHCRIRROOHHOHCCHOCIICHHIRRHR cRIHCRIRROOHHOHCCHOCIICHHIRRHR, Date date) {
+            if (date == null) {
+                return null;
+            }
+            GregorianCalendar gregorianCalendar = new GregorianCalendar();
+            gregorianCalendar.setTime(date);
+            TimeZone timeZone = cRIHCRIRROOHHOHCCHOCIICHHIRRHR.getTimeZone();
+            if (timeZone != null) {
+                gregorianCalendar.setTimeZone(timeZone);
+            }
+            return ORCCOIOICIORHOOOIOHOIOIHOOOCHI.newXMLGregorianCalendar(gregorianCalendar);
+        }
+    }
+}
+

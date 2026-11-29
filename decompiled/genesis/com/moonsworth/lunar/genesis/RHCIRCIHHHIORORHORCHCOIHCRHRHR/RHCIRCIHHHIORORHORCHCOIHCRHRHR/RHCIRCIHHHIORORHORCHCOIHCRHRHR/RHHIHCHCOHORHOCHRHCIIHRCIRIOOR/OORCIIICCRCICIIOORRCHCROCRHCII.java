@@ -1,0 +1,158 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR;
+
+import com.google.errorprone.annotations.CanIgnoreReturnValue;
+
+final class OORCIIICCRCICIIOORRCHCROCRHCII<N, V> extends RORHIICOCCORRHOOCIHRHRCOCRHHOR<N, V> implements IIHCRRRORCCHCOCRHOIHICRHROHRHO<N, V> {
+   private final IRHHIIIRICCRCHHCHHIRHIIOOOIRRI<N> IOIRCRHHHICRIOCIRCIIRRRCRIOICC;
+
+   OORCIIICCRCICIIOORRCHCROCRHCII(CIHOHRHCCIIHROIICOIICCHCHRHHOH<? super N> var1) {
+      super(var1);
+      this.IOIRCRHHHICRIOCIRCIIRRRCRIOICC = var1.IRIHIIIOIOIOIIROHCHRCHRHOOOCCO.CIRCIOHIHRORHOROROIROICIICHIOR();
+   }
+
+   @Override
+   public IRHHIIIRICCRCHHCHHIRHIIOOOIRRI<N> OCCOIIICCHRHHHIOROCHIICCCOCHOR() {
+      return this.IOIRCRHHHICRIOCIRCIIRRRCRIOICC;
+   }
+
+   @CanIgnoreReturnValue
+   @Override
+   public boolean addNode(N var1) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1, "node"
+      );
+      if (this.IRROCCCCIRRCRCIHRRCOIOHCCOHHIH((N)var1)) {
+         return false;
+      } else {
+         this.IHCOCCRRCHOOICIIHICHOICHOCIIHI((N)var1);
+         return true;
+      }
+   }
+
+   @CanIgnoreReturnValue
+   private HRHRHOIHHCROROIOIRHOCRRIROCIRH<N, V> IHCOCCRRCHOOICIIHICHOICHOCIIHI(N var1) {
+      HRHRHOIHHCROROIOIRHOCRRIROCIRH var2 = this.RHOHICIORRCRIHCCHCHOHCOOROIOHH();
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkState(
+         this.ICIIHIRIHCRCIRCIOCCOOCOHCOOOHR.HICIOHHOROCHOCRHOHCCHHOCCIHOHO((N)var1, var2) == null
+      );
+      return var2;
+   }
+
+   @CanIgnoreReturnValue
+   @Override
+   public V putEdgeValue(N var1, N var2, V var3) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1, "nodeU"
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var2, "nodeV"
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var3, "value"
+      );
+      if (!this.allowsSelfLoops()) {
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkArgument(
+            !var1.equals(var2),
+            "Cannot add self-loop edge on node %s, as self-loops are not allowed. To construct a graph that allows self-loops, call allowsSelfLoops(true) on the Builder.",
+            var1
+         );
+      }
+
+      HRHRHOIHHCROROIOIRHOCRRIROCIRH var4 = this.ICIIHIRIHCRCIRCIOCCOOCOHCOOOHR.get(var1);
+      if (var4 == null) {
+         var4 = this.IHCOCCRRCHOOICIIHICHOICHOCIIHI((N)var1);
+      }
+
+      Object var5 = var4.addSuccessor(var2, var3);
+      HRHRHOIHHCROROIOIRHOCRRIROCIRH var6 = this.ICIIHIRIHCRCIRCIOCCOOCOHCOOOHR.get(var2);
+      if (var6 == null) {
+         var6 = this.IHCOCCRRCHOOICIIHICHOICHOCIIHI((N)var2);
+      }
+
+      var6.addPredecessor(var1, var3);
+      if (var5 == null) {
+         ORIRROORIIOOHHOHRIHCCRRHIORIOI.checkPositive(++this.edgeCount);
+      }
+
+      return (V)var5;
+   }
+
+   @CanIgnoreReturnValue
+   @Override
+   public V CCCRIROROCORHRRIIOCIOHRCROIOHH(IROORICIORORHHCIRCHOCRHIOOCHHR<N> var1, V var2) {
+      this.OROIHROHIRIOOOCCICOOOICHRCOCHI(var1);
+      return this.putEdgeValue((N)var1.OOHOHORIICHOOIHOCCOCIIHCHIRCCR(), (N)var1.CHHORRRCIRRHRICRORHHOCHCIRHIOI(), (V)var2);
+   }
+
+   @CanIgnoreReturnValue
+   @Override
+   public boolean removeNode(N var1) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1, "node"
+      );
+      HRHRHOIHHCROROIOIRHOCRRIROCIRH var2 = this.ICIIHIRIHCRCIRCIOCCOOCOHCOOOHR.get(var1);
+      if (var2 == null) {
+         return false;
+      } else {
+         if (this.allowsSelfLoops() && var2.removeSuccessor(var1) != null) {
+            var2.removePredecessor(var1);
+            this.edgeCount--;
+         }
+
+         for (Object var4 : var2.successors()) {
+            this.ICIIHIRIHCRCIRCIOCCOOCOHCOOOHR.HHRIIHOHCOOCIHOCHOOIIOCICIHCRR(var4).removePredecessor((N)var1);
+            this.edgeCount--;
+         }
+
+         if (this.isDirected()) {
+            for (Object var6 : var2.predecessors()) {
+               com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkState(
+                  this.ICIIHIRIHCRCIRCIOCCOOCOHCOOOHR.HHRIIHOHCOOCIHOCHOOIIOCICIHCRR(var6).removeSuccessor((N)var1) != null
+               );
+               this.edgeCount--;
+            }
+         }
+
+         this.ICIIHIRIHCRCIRCIOCCOOCOHCOOOHR.IIHRIRRICRCIHHCRCIIROIROROCHOI(var1);
+         ORIRROORIIOOHHOHRIHCCRRHIORIOI.checkNonNegative(this.edgeCount);
+         return true;
+      }
+   }
+
+   @CanIgnoreReturnValue
+   @Override
+   public V removeEdge(N var1, N var2) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1, "nodeU"
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var2, "nodeV"
+      );
+      HRHRHOIHHCROROIOIRHOCRRIROCIRH var3 = this.ICIIHIRIHCRCIRCIOCCOOCOHCOOOHR.get(var1);
+      HRHRHOIHHCROROIOIRHOCRRIROCIRH var4 = this.ICIIHIRIHCRCIRCIOCCOOCOHCOOOHR.get(var2);
+      if (var3 != null && var4 != null) {
+         Object var5 = var3.removeSuccessor(var2);
+         if (var5 != null) {
+            var4.removePredecessor(var1);
+            ORIRROORIIOOHHOHRIHCCRRHIORIOI.checkNonNegative(--this.edgeCount);
+         }
+
+         return (V)var5;
+      } else {
+         return null;
+      }
+   }
+
+   @CanIgnoreReturnValue
+   @Override
+   public V CIORRIHHOHCOOOHRIIRORCORIIOIRH(IROORICIORORHHCIRCHOCRHIOOCHHR<N> var1) {
+      this.OROIHROHIRIOOOCCICOOOICHRCOCHI(var1);
+      return this.removeEdge((N)var1.OOHOHORIICHOOIHOCCOCIIHCHIRCCR(), (N)var1.CHHORRRCIRRHRICRORHHOCHCIRHIOI());
+   }
+
+   private HRHRHOIHHCROROIOIRHOCRRIROCIRH<N, V> RHOHICIORRCRIHCCHCHOHCOOROIOHH() {
+      return (HRHRHOIHHCROROIOIRHOCRRIROCIRH<N, V>)(this.isDirected()
+         ? OCHHHRRCORHOOIICIROCOCIORICCOH.RHCIRCIHHHIORORHORCHCOIHCRHRHR(this.IOIRCRHHHICRIOCIRCIIRRRCRIOICC)
+         : CHCRRRHICORRHCHROCHIOHRROIRCRR.RCOORCCHCORROOCRICIICHHOIOROOI(this.IOIRCRHHHICRIOCIRCIIRRRCRIOICC));
+   }
+}

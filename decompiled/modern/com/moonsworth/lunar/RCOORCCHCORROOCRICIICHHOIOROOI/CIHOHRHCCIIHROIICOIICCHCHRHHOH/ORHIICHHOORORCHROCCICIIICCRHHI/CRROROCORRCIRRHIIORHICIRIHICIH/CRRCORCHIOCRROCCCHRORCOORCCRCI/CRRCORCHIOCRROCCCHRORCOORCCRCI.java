@@ -1,0 +1,43 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.CRROROCORRCIRRHIIORHICIRIHICIH.CRRCORCHIOCRROCCCHRORCOORCCRCI;
+
+import com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.OHOICORIHCIHIRCCHHCIRHIIICOOIH;
+import com.moonsworth.lunar.client.util.OHOIRHHIIHOICOHCOCICHIOHICCCOH;
+import java.util.Optional;
+import net.minecraft.client.renderer.block.model.ItemTransform;
+import net.minecraft.client.renderer.item.ItemStackRenderState.LayerRenderState;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.sprite.Material.Baked;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+
+@com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   min = 29
+)
+@Mixin({LayerRenderState.class})
+public class CRRCORCHIOCRROCCCHRORCOORCCRCI
+   implements com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OCHHHRRCORHOOIICIROCOCIORICCOH.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR {
+   @Shadow
+   public TextureAtlasSprite particleIcon$v1_21_5;
+   @Shadow
+   public ItemTransform transform$v1_21_5;
+   @Shadow
+   public Baked particleMaterial$v26_1;
+   @Shadow
+   public net.minecraft.client.resources.model.cuboid.ItemTransform itemTransform$v26_1;
+
+   public boolean bridge$isGui3D() {
+      return false;
+   }
+
+   public Optional<OHOICORIHCIHIRCCHHCIRHIIICOOIH> bridge$getParticleTexture() {
+      return OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 35
+         ? Optional.ofNullable((OHOICORIHCIHIRCCHHCIRHIIICOOIH)this.particleIcon$v1_21_5)
+         : Optional.ofNullable(this.particleMaterial$v26_1).map(var0 -> (OHOICORIHCIHIRCCHHCIRHIIICOOIH)var0);
+   }
+
+   public com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR bridge$getItemCameraTransforms() {
+      return OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 35
+         ? (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this.transform$v1_21_5
+         : (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this.itemTransform$v26_1;
+   }
+}

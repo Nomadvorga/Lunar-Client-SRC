@@ -1,0 +1,74 @@
+{
+  "format": "evidence-only-render-name-map-v1",
+  "source": "lunar-original.jar",
+  "rule": "Names below are labels for navigation only. They do not replace bytecode names and are not used to rewrite source.",
+  "confirmedBy": [
+    "bridge method names",
+    "resource paths and shader names",
+    "constant-pool strings",
+    "decompiled method bodies"
+  ],
+  "classes": {
+    "com.moonsworth.lunar.client.util.HRIIORRRCCIIHRRIOHOHHIHROCIOHI": {
+      "label": "MenuBlurShaderController",
+      "evidence": [
+        "loads shaders/post/menu_blur.json",
+        "tracks the Progress shader uniform",
+        "stops the active post-effect shader"
+      ]
+    },
+    "com.moonsworth.lunar.client.util.HHIICHROIRHHCIRCIIOCOOHICCRIOC": {
+      "label": "NametagRenderStateBridge",
+      "evidence": [
+        "setRenderNametag(boolean)",
+        "shouldRenderNametag()"
+      ]
+    },
+    "com.moonsworth.lunar.client.util.CHROIIOOOOICOOOROICIRHHOOORHHR": {
+      "label": "ScreenPositionProjector",
+      "evidence": [
+        "screenPosition-related constant-pool and method references"
+      ]
+    },
+    "com.moonsworth.lunar.client.util.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR": {
+      "label": "RenderContext",
+      "evidence": [
+        "render context and transform operations",
+        "push/pop/translate and render state operations"
+      ]
+    },
+    "com.moonsworth.lunar.client.util.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR": {
+      "label": "ModernRenderContext",
+      "evidence": [
+        "modern render-context implementation"
+      ]
+    },
+    "com.moonsworth.lunar.client.util.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR.OHICCRROROHOORIOHHOIHIHHIRCOHC": {
+      "label": "LegacyRenderContext",
+      "evidence": [
+        "legacy render-context implementation"
+      ]
+    },
+    "com.moonsworth.lunar.client.util.RIHOOHIRHCIOROHICIIRRRHOICHOCC": {
+      "label": "ArmorRenderBridge",
+      "evidence": [
+        "armorPredicate",
+        "GUI/WORLD/IN_GUI/IN_PLAYER_MODEL render modes"
+      ]
+    },
+    "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OHICCRROROHOORIOHHOIHIHHIRCOHC": {
+      "label": "TypedHudRenderer",
+      "evidence": [
+        "TypedHudRenderer string in the class",
+        "HudSize and HudComponentValue usage",
+        "bridge$drawString and bridge$renderItemAndEffectIntoGUI calls"
+      ]
+    },
+    "com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.CRHICOOOCRHRIIHHOHHCRHICHIHROC": {
+      "label": "HudRendererModuleRegistration",
+      "evidence": [
+        "hud_renderer feature identifier"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.IROORICIORORHHCIRCHOCRHIOOCHHR;
+
+import com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR;
+import java.lang.reflect.Type;
+import java.lang.reflect.TypeVariable;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+public abstract class CRROROCORRCIRRHIIORHICIRIHICIH<T> extends OCHHHRRCORHOOIICIROCOCIORICCOH<T> {
+   final TypeVariable<?> IICHROCCCRHIOIRHCRIIOHIRCIIOOO;
+
+   protected CRROROCORRCIRRHIIORHICIRIHICIH() {
+      Type var1 = this.OHHRHCOOCHIIIOOOHCCRORRHOHHIRI();
+      COCRRIIORICRHHIIIIORHRCHRIOCHR.checkArgument(var1 instanceof TypeVariable, "%s should be a type variable.", var1);
+      this.IICHROCCCRHIOIRHCRIIOHIRCIIOOO = (TypeVariable<?>)var1;
+   }
+
+   @Override
+   public final int hashCode() {
+      return this.IICHROCCCRHIOIRHCRIIOHIRCIIOOO.hashCode();
+   }
+
+   @Override
+   public final boolean equals(@Nullable Object var1) {
+      if (var1 instanceof CRROROCORRCIRRHIIORHICIRIHICIH) {
+         CRROROCORRCIRRHIIORHICIRIHICIH var2 = (CRROROCORRCIRRHIIORHICIRIHICIH)var1;
+         return this.IICHROCCCRHIOIRHCRIIOHIRCIIOOO.equals(var2.IICHROCCCRHIOIRHCRIIOHIRCIIOOO);
+      } else {
+         return false;
+      }
+   }
+
+   @Override
+   public String toString() {
+      return this.IICHROCCCRHIOIRHCRIIOHIRCIIOOO.toString();
+   }
+}

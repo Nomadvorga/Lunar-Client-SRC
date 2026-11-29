@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "tool": "ClassAnnotationIndex",
+  "input": {"label": "explicit-supplied-original-jar", "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441", "bytes": 58984756},
+  "complete": true,
+  "counters": {
+    "archive_entries": 18610,
+    "directories": 0,
+    "non_class_entries": 1178,
+    "class_entries": 17432,
+    "parsed_classes": 17432,
+    "failed_classes": 0,
+    "physical_multi_release_classes": 0,
+    "top_level_annotations": 2717,
+    "visible_annotations": 2483,
+    "invisible_annotations": 234,
+    "value_rows": 3832
+  },
+  "value_kinds": {"annotation": 191, "array": 1090, "boolean": 4, "class": 330, "enum": 1819, "int": 181, "string": 217},
+  "failure_codes": {},
+  "unsupported_kinds": {},
+  "unsupported_or_opaque_attributes": {"class.BootstrapMethods": 3405, "class.EnclosingMethod": 2400, "class.InnerClasses": 12568, "class.NestHost": 2305, "class.NestMembers": 1040, "class.PermittedSubclasses": 9, "class.RuntimeVisibleTypeAnnotations": 2, "class.Signature": 5798, "field.ConstantValue": 7808, "field.RuntimeInvisibleAnnotations": 828, "field.RuntimeInvisibleTypeAnnotations": 423, "field.RuntimeVisibleAnnotations": 2469, "field.RuntimeVisibleTypeAnnotations": 94, "field.Signature": 9363, "method.AnnotationDefault": 265, "method.Code": 214373, "method.RuntimeInvisibleAnnotations": 11157, "method.RuntimeInvisibleParameterAnnotations": 2776, "method.RuntimeInvisibleTypeAnnotations": 4366, "method.RuntimeVisibleAnnotations": 4669, "method.RuntimeVisibleParameterAnnotations": 262, "method.RuntimeVisibleTypeAnnotations": 717, "method.Signature": 25538},
+  "attribute_counts_scope": "successfully parsed classes only; field/method attributes counted by envelope; Code internals not visited",
+  "artifacts": {
+    "annotation-values.csv": {"bytes": 1153231, "sha256": "91f1c6b65b44883112c4b0d3577cb5abe4866be6317a13af5eaba20a8715343c"},
+    "annotations.csv": {"bytes": 639275, "sha256": "b7d47e5eef61f30306698a35122304d4281f52998fefdff8af93045bddac3354"},
+    "coverage.csv": {"bytes": 5063084, "sha256": "eb669fd5c623656fac45cce579f0ee17e96de00dcd45c4ca05fcaee91134f3ad"}
+  },
+  "artifact_hash_scope": "three CSV files; report.json hash emitted on stdout to avoid self-reference",
+  "limits": {"max_class_bytes": 67108864, "max_jar_bytes": 8589934592, "max_central_directory_bytes": 67108864, "max_archive_name_chars": 16777216, "max_expanded_bytes_per_pass": 17179869184, "max_archive_entries": 1000000, "max_class_entries": 250000, "max_structural_name_chars": 4096, "max_annotation_depth": 64, "max_annotation_nodes_per_class": 100000, "max_element_path_chars": 8192, "max_row_chars_per_class": 33554432, "max_major": 65, "max_physical_release": 65535},
+  "boundaries": [
+    "Only explicit RuntimeVisibleAnnotations and RuntimeInvisibleAnnotations on class declarations; not complete annotations of all kinds.",
+    "All physical .class entries, including module-info, package-info and multi-release variants; release 0 means base; no runtime overlay or manifest dependency.",
+    "Field/method/Code payloads, type/parameter/record-component annotations, AnnotationDefault, bootstrap tables and every other attribute are opaque; their internal indices are not validated.",
+    "All Java 21 CP tags are structurally decoded and CP reference kinds checked; dynamic bootstrap table indices are not resolved. This is not a JVM verifier or annotation type resolver.",
+    "No loading, execution, inheritance expansion, default expansion, repeatable flattening, dependency resolution, numeric payload decoding or primitive/string literal export.",
+    "Nested annotations and arrays have container rows; root annotation_descriptor remains unchanged. Members use escaped segments, dots separate nesting, and [n] indexes arrays.",
+    "Every duplicate physical class name fails without annotation rows; sequential duplicate hashing avoids ambiguous ZipFile name lookups.",
+    "Invalid or overlong archive names use a bounded SHA-256 label; unread classes may have blank hash/bytes. Failed classes contribute no annotation/value or opaque-attribute counts.",
+    "Stable lexicographic entry/hash order and classfile annotation/element order; ZIP order only changes required input provenance hashes, not CSV content.",
+    "Outputs require unredirected task-owned paths, reject input aliases, use exclusive staging and replace rather than truncate existing files. Concurrent hostile filesystem changes are outside the guard model. Publication is per-file, not a four-file transaction."
+  ]
+}

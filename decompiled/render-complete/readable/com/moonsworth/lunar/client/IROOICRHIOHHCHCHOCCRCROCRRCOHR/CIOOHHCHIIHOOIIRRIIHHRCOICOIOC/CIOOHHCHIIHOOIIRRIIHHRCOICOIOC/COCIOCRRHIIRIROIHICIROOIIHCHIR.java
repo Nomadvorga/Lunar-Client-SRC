@@ -1,0 +1,37 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.gson.JsonObject;
+import com.moonsworth.lunar.client.CCIHRCIHIIRIRCCRORROORHRRRICCC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+public class COCIOCRRHIIRIROIHICIROOIIHCHIR
+implements CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+    public COCIOCRRHIIRIROIHICIROOIIHCHIR() {
+        super();
+    }
+
+    @Override
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, Object object, JsonObject jsonObject) {
+        if (object instanceof com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+            for (CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC : CRRRHIIOROHIIOHRHHHRHOHIHCROHC.values()) {
+                this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(cRRRHIIOROHIIOHRHHHRHOHIHCROHC.getName(), cRRRHIIOROHIIOHRHHHRHOHIHCROHC.getShowCosmetic().getId(), jsonObject);
+            }
+        }
+    }
+
+    private void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(String string, String string2, JsonObject jsonObject) {
+        if (!string.equals(string2) && COCIOCRRHIIRIROIHICIROOIIHCHIR.OHICCRROROHOORIOHHOIHIHHIRCOHC(string, jsonObject)) {
+            jsonObject.add(string2, jsonObject.get(string));
+            jsonObject.remove(string);
+        }
+    }
+
+    private static boolean OHICCRROROHOORIOHHOIHIHHIRCOHC(String string, JsonObject jsonObject) {
+        return jsonObject.has(string) && !jsonObject.get(string).isJsonNull();
+    }
+}
+

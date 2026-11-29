@@ -1,0 +1,13 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI;
+
+public interface ORHIICHHOORORCHROCCICIIICCRHHI
+   extends com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRROROCORRCIRRHIIORHICIRIHICIH.CRRCORCHIOCRROCCCHRORCOORCCRCI {
+   @Override
+   boolean enabledByDefault();
+
+   @Override
+   int getMask();
+
+   @Override
+   boolean enabledIn(int var1);
+}

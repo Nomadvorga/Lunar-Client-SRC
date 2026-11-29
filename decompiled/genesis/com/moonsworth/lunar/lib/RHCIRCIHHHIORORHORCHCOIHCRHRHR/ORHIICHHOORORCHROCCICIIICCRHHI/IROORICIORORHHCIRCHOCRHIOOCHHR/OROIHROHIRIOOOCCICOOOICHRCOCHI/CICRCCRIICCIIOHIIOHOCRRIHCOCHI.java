@@ -1,0 +1,138 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.OROIHROHIRIOOOCCICOOOICHRCOCHI;
+
+import java.util.Objects;
+import java.util.UUID;
+
+public class CICRCCRIICCIIOHIIOHOCRRIHCOCHI
+   extends CHIOICCRIHCRHRHIOOCOHIOCCCHCRH<UUID>
+   implements com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.CRROROCORRCIRRHIIORHICIRIHICIH {
+   static final char[] CHIRCRCIOOIORICIRCHHORCIOORHIO = "0123456789abcdef".toCharArray();
+   protected final Boolean CHCIOCRCCRHOHOIRHHOCICCIIICCCC;
+
+   public CICRCCRIICCIIOHIIOHOCRRIHCOCHI() {
+      this(null);
+   }
+
+   protected CICRCCRIICCIIOHIIOHOCRRIHCOCHI(Boolean var1) {
+      super(UUID.class);
+      this.CHCIOCRCCRHOHOIRHHOCICCIIICCCC = var1;
+   }
+
+   public boolean RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OOCOCHORHCRCROHCICCHIIRCHCOIIR var1, UUID var2
+   ) {
+      return var2.getLeastSignificantBits() == 0L && var2.getMostSignificantBits() == 0L;
+   }
+
+   @Override
+   public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH<?> createContextual(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OOCOCHORHCRCROHCICCHIIRCHCOIIR var1,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH var2
+   ) {
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.IROORICIORORHHCIRCHOCRHIOOCHHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH var3 = this.findFormatOverrides(
+         var1, var2, this.handledType()
+      );
+      Boolean var4 = null;
+      if (var3 != null) {
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.IROORICIORORHHCIRCHOCRHIOOCHHR.ORHIICHHOORORCHROCCICIIICCRHHI var5 = var3.CCCIOHROCCIOCIROCHOHIRHIHCIORO();
+         if (var5
+            == com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.IROORICIORORHHCIRCHOCRHIOOCHHR.ORHIICHHOORORCHROCCICIIICCRHHI.BINARY
+            )
+          {
+            var4 = true;
+         } else if (var5
+            == com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.IROORICIORORHHCIRCHOCRHIOOCHHR.ORHIICHHOORORCHROCCICIIICCRHHI.STRING
+            )
+          {
+            var4 = false;
+         }
+      }
+
+      return !Objects.equals(var4, this.CHCIOCRCCRHOHOIRHHOCICCIIICCCC) ? new CICRCCRIICCIIOHIIOHOCRRIHCOCHI(var4) : this;
+   }
+
+   public void RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      UUID var1,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRROROCORRCIRRHIIORHICIRIHICIH var2,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OOCOCHORHCRCROHCICCHIIRCHCOIIR var3
+   ) {
+      if (this.ORIRROORIIOOHHOHRIHCCRRHIORIOI(var2)) {
+         var2.CCHCIRIHRCIORCCICROORRCCRORRCC(HHRHHOICHCCIIHOOHOHCRRHHOIHCCO(var1));
+      } else {
+         char[] var4 = new char[36];
+         long var5 = var1.getMostSignificantBits();
+         RHHIHCHCOHORHOCHRHCIIHRCIRIOOR((int)(var5 >> 32), var4, 0);
+         var4[8] = '-';
+         int var7 = (int)var5;
+         CRRCORCHIOCRROCCCHRORCOORCCRCI(var7 >>> 16, var4, 9);
+         var4[13] = '-';
+         CRRCORCHIOCRROCCCHRORCOORCCRCI(var7, var4, 14);
+         var4[18] = '-';
+         long var8 = var1.getLeastSignificantBits();
+         CRRCORCHIOCRROCCCHRORCOORCCRCI((int)(var8 >>> 48), var4, 19);
+         var4[23] = '-';
+         CRRCORCHIOCRROCCCHRORCOORCCRCI((int)(var8 >>> 32), var4, 24);
+         RHHIHCHCOHORHOCHRHCIIHRCIRIOOR((int)var8, var4, 28);
+         var2.OROIHROHIRIOOOCCICOOOICHRCOCHI(var4, 0, 36);
+      }
+   }
+
+   protected boolean ORIRROORIIOOHHOHRIHCCRRHIORIOI(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRROROCORRCIRRHIIORHICIRIHICIH var1
+   ) {
+      return this.CHCIOCRCCRHOHOIRHHOCICCIIICCCC != null
+         ? this.CHCIOCRCCRHOHOIRHHOCICCIIICCCC
+         : !(
+               var1 instanceof com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.IOCOIHRIHHRHORIIHRHHRRHRRIIOOI
+            )
+            && var1.CCICIHHOIHOOIHIRCIOOOIHOCIICHC();
+   }
+
+   @Override
+   public void acceptJsonFormatVisitor(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OCHHHRRCORHOOIICIROCOCIORICCOH.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR var1,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI var2
+   ) {
+      this.visitStringFormat(
+         var1,
+         var2,
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OCHHHRRCORHOOIICIROCOCIORICCOH.IROORICIORORHHCIRCHOCRHIOOCHHR.UUID
+      );
+   }
+
+   private static void RHHIHCHCOHORHOCHRHCIIHRCIRIOOR(int var0, char[] var1, int var2) {
+      CRRCORCHIOCRROCCCHRORCOORCCRCI(var0 >> 16, var1, var2);
+      CRRCORCHIOCRROCCCHRORCOORCCRCI(var0, var1, var2 + 4);
+   }
+
+   private static void CRRCORCHIOCRROCCCHRORCOORCCRCI(int var0, char[] var1, int var2) {
+      var1[var2] = CHIRCRCIOOIORICIRCHHORCIOORHIO[var0 >> 12 & 15];
+      var2++;
+      var1[var2] = CHIRCRCIOOIORICIRCHHORCIOORHIO[var0 >> 8 & 15];
+      var2++;
+      var1[var2] = CHIRCRCIOOIORICIRCHHORCIOORHIO[var0 >> 4 & 15];
+      var2++;
+      var1[var2] = CHIRCRCIOOIORICIRCHHORCIOORHIO[var0 & 15];
+   }
+
+   private static final byte[] HHRHHOICHCCIIHOOHOHCRRHHOIHCCO(UUID var0) {
+      byte[] var1 = new byte[16];
+      long var2 = var0.getMostSignificantBits();
+      long var4 = var0.getLeastSignificantBits();
+      CRRCORCHIOCRROCCCHRORCOORCCRCI((int)(var2 >> 32), var1, 0);
+      CRRCORCHIOCRROCCCHRORCOORCCRCI((int)var2, var1, 4);
+      CRRCORCHIOCRROCCCHRORCOORCCRCI((int)(var4 >> 32), var1, 8);
+      CRRCORCHIOCRROCCCHRORCOORCCRCI((int)var4, var1, 12);
+      return var1;
+   }
+
+   private static final void CRRCORCHIOCRROCCCHRORCOORCCRCI(int var0, byte[] var1, int var2) {
+      var1[var2] = (byte)(var0 >> 24);
+      var2++;
+      var1[var2] = (byte)(var0 >> 16);
+      var2++;
+      var1[var2] = (byte)(var0 >> 8);
+      var2++;
+      var1[var2] = (byte)var0;
+   }
+}

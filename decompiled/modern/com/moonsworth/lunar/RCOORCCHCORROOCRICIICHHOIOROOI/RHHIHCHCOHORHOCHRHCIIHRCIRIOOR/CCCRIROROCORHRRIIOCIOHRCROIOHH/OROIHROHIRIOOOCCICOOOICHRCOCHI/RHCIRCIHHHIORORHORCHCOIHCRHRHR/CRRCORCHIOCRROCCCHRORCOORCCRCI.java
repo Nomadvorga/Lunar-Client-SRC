@@ -1,0 +1,281 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import com.google.common.collect.Lists;
+import com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.HORHHICRICRIRORRRICCCOOHOHHIHI;
+import com.moonsworth.lunar.client.util.ICRCIICHCHRORCHIHHCRCCICRIIOII;
+import com.moonsworth.lunar.client.util.OHOIRHHIIHOICOHCOCICHIOHICCCOH;
+import java.io.File;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+import lombok.Generated;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
+import net.minecraft.client.gui.screens.packs.TransferableSelectionList_v1_16_1;
+import net.minecraft.client.gui.screens.packs.TransferableSelectionList_v1_16_1.PackEntry;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.server.packs.repository.PackCompatibility;
+import org.spongepowered.asm.mixin.Unique;
+
+@com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   max = 32
+)
+public class CRRCORCHIOCRROCCCHRORCOORCCRCI extends PackEntry {
+   private final List<PackEntry> COIHIHIOCROCROOCICOOOOCCROOICH = Lists.newArrayList();
+   private com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR HCOICOOICOHORCCOICROOHIOIHCHHH;
+   private int CICOIRHRHRCOHOOCCICOIIHRRCCOOH;
+   private int CCIHIRORCRRRCHOHCCIHIROHHHICOI;
+
+   public static CRRCORCHIOCRROCCCHRORCOORCCRCI RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      Minecraft var0,
+      TransferableSelectionList_v1_16_1 var1,
+      Screen var2,
+      File var3,
+      File var4,
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var5,
+      Supplier<List<PackEntry>> var6,
+      Map<File, CRRCORCHIOCRROCCCHRORCOORCCRCI> var7
+   ) {
+      if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 16) {
+         return new CRRCORCHIOCRROCCCHRORCOORCCRCI(var0, var1, var2, var3, var4, var5, var6, var7, false);
+      } else {
+         return OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 7
+            ? new CRRCORCHIOCRROCCCHRORCOORCCRCI(var0, var1, var2, var3, var4, var5, var6, var7)
+            : new CRRCORCHIOCRROCCCHRORCOORCCRCI(var0, var1, var2, var3, var4, var5, var6, var7, 0);
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 6
+   )
+   private CRRCORCHIOCRROCCCHRORCOORCCRCI(
+      Minecraft var1,
+      TransferableSelectionList_v1_16_1 var2,
+      Screen var3,
+      File var4,
+      File var5,
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var6,
+      Supplier<List<PackEntry>> var7,
+      Map<File, CRRCORCHIOCRROCCCHRORCOORCCRCI> var8,
+      int var9
+   ) {
+      super(var1, var2, var3, new ORHIICHHOORORCHROCCICIIICCRHHI(var4));
+      this.OROIHROHIRIOOOCCICOOOICHRCOCHI(var1, var2, var3, var4, var5, var6, var7, var8);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 7,
+      max = 15
+   )
+   private CRRCORCHIOCRROCCCHRORCOORCCRCI(
+      Minecraft var1,
+      TransferableSelectionList_v1_16_1 var2,
+      Screen var3,
+      File var4,
+      File var5,
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var6,
+      Supplier<List<PackEntry>> var7,
+      Map<File, CRRCORCHIOCRROCCCHRORCOORCCRCI> var8
+   ) {
+      super(var1, var2, var3, new CIHOHRHCCIIHROIICOIICCHCHRHHOH(var4));
+      this.OROIHROHIRIOOOCCICOOOICHRCOCHI(var1, var2, var3, var4, var5, var6, var7, var8);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 16
+   )
+   private CRRCORCHIOCRROCCCHRORCOORCCRCI(
+      Minecraft var1,
+      TransferableSelectionList_v1_16_1 var2,
+      Screen var3,
+      File var4,
+      File var5,
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var6,
+      Supplier<List<PackEntry>> var7,
+      Map<File, CRRCORCHIOCRROCCCHRORCOORCCRCI> var8,
+      boolean var9
+   ) {
+      super(var1, var2, new CIHOHRHCCIIHROIICOIICCHCHRHHOH(var4));
+      this.OROIHROHIRIOOOCCICOOOICHRCOCHI(var1, var2, var3, var4, var5, var6, var7, var8);
+   }
+
+   private void OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      Minecraft var1,
+      TransferableSelectionList_v1_16_1 var2,
+      Screen var3,
+      File var4,
+      File var5,
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var6,
+      Supplier<List<PackEntry>> var7,
+      Map<File, CRRCORCHIOCRROCCCHRORCOORCCRCI> var8
+   ) {
+      if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 6) {
+         ((ORHIICHHOORORCHROCCICIIICCRHHI)this.pack$v1_16_1).RHCIRCIHHHIORORHORCHCOIHCRHRHR(this);
+      } else {
+         ((CIHOHRHCCIIHROIICOIICCHCHRHHOH)this.pack$v1_16_5).OROIHROHIRIOOOCCICOOOICHRCOCHI(this);
+      }
+
+      this.HCOICOOICOHORCCOICROOHIOIHCHHH = var6;
+      var8.put(var4, this);
+      this.COIHIHIOCROCROOCICOOOOCCROOICH.add(RCOORCCHCORROOCRICIICHHOIOROOI.RHCIRCIHHHIORORHORCHCOIHCRHRHR(var1, var2, var3, var5.getName(), var7));
+      String[] var9 = var4.list(ICRCIICHCHRORCHIHHCRCCICRIIOII.ROOHCHCCOOICIIOROOHRHROCOOIHOR());
+      if (var9 != null) {
+         for (String var13 : var9) {
+            File var14 = new File(var4, var13);
+            this.COIHIHIOCROCROOCICOOOOCCROOICH
+               .add(RHCIRCIHHHIORORHORCHCOIHCRHRHR(var1, var2, var3, var14, var4, null, () -> this.COIHIHIOCROCROOCICOOOOCCROOICH, var8));
+         }
+      }
+   }
+
+   public void OIRIROHOIHIOHIHRHHOICOIORHRRCI() {
+      this.CCIHIRORCRRRCHOHCCIHIROHHHICOI = ORHIICHHOORORCHROCCICIIICCRHHI(this);
+      this.CICOIRHRHRCOHOOCCICOIIHRRCCOOH = CIHOHRHCCIIHROIICOIICCHCHRHHOH(this);
+
+      for (PackEntry var2 : this.COIHIHIOCROCROOCICOOOOCCROOICH) {
+         if (var2 instanceof CRRCORCHIOCRROCCCHRORCOORCCRCI) {
+            ((CRRCORCHIOCRROCCCHRORCOORCCRCI)var2).OIRIROHOIHIOHIHRHHOICOIORHRRCI();
+         }
+      }
+
+      if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 7) {
+         com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var3 = (com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this;
+         var3.bridge$setNameDisplayCache$v1_16_5(
+            com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.bridge$cacheName$v1_16_5(
+               this.minecraft, this.pack$v1_16_5.getTitle()
+            )
+         );
+         var3.bridge$setDescriptionDisplayCache$v1_16_5(
+            com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.bridge$cacheDescription$v1_16_5(
+               this.minecraft, this.pack$v1_16_5.getExtendedDescription()
+            )
+         );
+      }
+   }
+
+   public boolean OIOOHORIOHOCIIRHCROCRHCRICHRRR() {
+      return true;
+   }
+
+   private static int ORHIICHHOORORCHROCCICIIICCRHHI(CRRCORCHIOCRROCCCHRORCOORCCRCI var0) {
+      int var1 = 0;
+
+      for (PackEntry var3 : var0.COIHIHIOCROCROOCICOOOOCCROOICH) {
+         if (var3 instanceof CRRCORCHIOCRROCCCHRORCOORCCRCI) {
+            var1 += 1 + ORHIICHHOORORCHROCCICIIICCRHHI((CRRCORCHIOCRROCCCHRORCOORCCRCI)var3);
+         }
+      }
+
+      return var1;
+   }
+
+   private static int CIHOHRHCCIIHROIICOIICCHCHRHHOH(CRRCORCHIOCRROCCCHRORCOORCCRCI var0) {
+      int var1 = 0;
+
+      for (PackEntry var3 : var0.COIHIHIOCROCROOCICOOOOCCROOICH) {
+         if (var3 instanceof CRRCORCHIOCRROCCCHRORCOORCCRCI) {
+            var1 += CIHOHRHCCIIHROIICOIICCHCHRHHOH((CRRCORCHIOCRROCCCHRORCOORCCRCI)var3);
+         } else if (!(var3 instanceof RCOORCCHCORROOCRICIICHHOIOROOI)) {
+            var1++;
+         }
+      }
+
+      return var1;
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 32
+   )
+   public boolean mouseClicked$v1_16_1(double var1, double var3, int var5) {
+      return this.lunar$mouseClicked(var1, var3, var5);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 33
+   )
+   public boolean mouseClicked$v1_21_9(MouseButtonEvent var1, boolean var2) {
+      int var3 = var1.button();
+      if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 40) {
+         var3 = com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHICOHORCOHOOOHRIIHIOIHHHCOHRO(
+            var3
+         );
+      }
+
+      return this.lunar$mouseClicked(var1.x(), var1.y(), var3);
+   }
+
+   @Unique
+   public boolean lunar$mouseClicked(double var1, double var3, int var5) {
+      if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 21 || this.OIOOHORIOHOCIIRHCROCRHCRICHRRR() && var1 - (double)this.parent.getRowLeft() <= 32.0) {
+         this.open();
+      }
+
+      return false;
+   }
+
+   public void open() {
+      PackSelectionScreen var1;
+      if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 16) {
+         var1 = this.parent.screen$v1_19_4;
+      } else {
+         var1 = (PackSelectionScreen)this.screen$v1_16_1;
+      }
+
+      com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR var2 = (com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)var1.availablePackList$v1_16_1;
+      var2.bridge$clearEntries();
+
+      for (PackEntry var4 : this.COIHIHIOCROCROOCICOOOOCCROOICH) {
+         boolean var5;
+         if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 6) {
+            var5 = var4.pack$v1_16_1.getCompatibility() == PackCompatibility.COMPATIBLE;
+         } else {
+            var5 = var4.pack$v1_16_5.getCompatibility() == PackCompatibility.COMPATIBLE;
+         }
+
+         if (var5
+            || (Boolean)com.moonsworth.lunar.client.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ICRHICHHOHHOHHRHRCCRCIIIICHCHR()
+               .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+               .ROOCCIOHHIRCRHHRHIHOHICORRHCRC()
+               .CHCHOIHOIHIOICCOHIROHOIRIOHORI()
+               .get()) {
+            var2.bridge$addEntry(var4);
+         }
+      }
+
+      ((HORHHICRICRIRORRRICCCOOHOHHIHI)var1).bridge$handlePackSwapList();
+      if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 33) {
+         var1.keyReleased$v1_21_9(new KeyEvent(0, 0, 0));
+      } else {
+         var1.keyReleased$v1_16_1(0, 0, 0);
+      }
+   }
+
+   @Generated
+   public List<PackEntry> CROCIRCHHRIIIOHHRCHCCRCHCIRHHI() {
+      return this.COIHIHIOCROCROOCICOOOOCCROOICH;
+   }
+
+   @Generated
+   public com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR ROCCICRHHHRIRRROROIIHCOCOOIRRH() {
+      return this.HCOICOOICOHORCCOICROOHIOIHCHHH;
+   }
+
+   @Generated
+   public int CCHIHICCOCIHOHROHIIIRCOHHIRICR() {
+      return this.CICOIRHRHRCOHOOCCICOIIHRRCCOOH;
+   }
+
+   @Generated
+   public int IORRHCOCOCCOCOORCHIOIRCROHOORI() {
+      return this.CCIHIRORCRRRCHOHCCIHIROHHHICOI;
+   }
+
+   @Generated
+   public void RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var1
+   ) {
+      this.HCOICOOICOHORCCOICROOHIOIHCHHH = var1;
+   }
+}

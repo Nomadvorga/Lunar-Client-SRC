@@ -1,0 +1,19 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.IHCOHCICCORIIRCIRIORIICICHOIRC.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.moonsworth.lunar.client.util.RORCHCRHRCIRHCHROIRCOCCICRHOIR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR;
+import org.lwjgl.opengl.ARBDirectStateAccess;
+import org.spongepowered.asm.mixin.Mixin;
+
+@Mixin({ARBDirectStateAccess.class})
+public class RHCIRCIHHHIORORHORCHCOIHCRHRHR {
+   @WrapMethod(
+      method = {"glCreateBuffers()I"}
+   )
+   private static int lunar$createBuffer(Operation<Integer> var0) {
+      int var1 = (Integer)var0.call(new Object[0]);
+      OOIOHIROHHHOCIRHHIIIRROOOCHOCR.HHOOICCORRCCOORRHIRIOOCIHIIHCR().IRORIORIHOIRRIOCCOOCCHHOIOHHHC(var1);
+      return var1;
+   }
+}

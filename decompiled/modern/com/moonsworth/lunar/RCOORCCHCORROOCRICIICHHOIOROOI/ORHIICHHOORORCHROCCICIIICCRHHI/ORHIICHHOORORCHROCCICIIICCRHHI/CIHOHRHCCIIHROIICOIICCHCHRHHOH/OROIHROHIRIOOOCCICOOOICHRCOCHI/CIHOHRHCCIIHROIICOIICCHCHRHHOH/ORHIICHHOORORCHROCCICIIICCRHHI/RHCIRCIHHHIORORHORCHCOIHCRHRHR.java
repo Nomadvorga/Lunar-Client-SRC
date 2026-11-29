@@ -1,0 +1,1569 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.OROIHROHIRIOOOCCICOOOICHRCOCHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import com.lunarclient.apollo.module.inventory.InventoryModule;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH;
+import com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRORHCOICCROICICCIOHROHOCIROOR;
+import com.moonsworth.lunar.client.util.OHOIRHHIIHOICOHCOCICHIOHICCCOH;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Dynamic;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.At.Shift;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin({AbstractContainerScreen.class})
+public abstract class RHCIRCIHHHIORORHORCHCOIHCRHRHR<T extends AbstractContainerMenu> extends Screen implements MenuAccess<T> {
+   @Shadow
+   public Slot hoveredSlot;
+   @Final
+   @Shadow
+   public T menu;
+   @Shadow
+   public boolean doubleclick;
+   @Shadow
+   public int leftPos;
+   @Shadow
+   public int topPos;
+
+   @Unique
+   private static List<Component> lunar$fromBridge(
+      List<com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR> var0
+   ) {
+      return var0;
+   }
+
+   @WrapMethod(
+      method = {"Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V"}
+   )
+   private void lunar$slotClicked(Slot var1, int var2, int var3, ContainerInput var4, Operation<Void> var5) {
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var6 = (com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR)com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.class,
+            () -> new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+                  (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this,
+                  (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var1,
+                  var2,
+                  var3,
+                  com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.fromId(
+                     OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 29 ? var4.id$v1_21_5() : var4.ordinal()
+                  )
+               )
+         );
+      if (var6 == null) {
+         var5.call(new Object[]{var1, var2, var3, var4});
+      } else if (!var6.isCancelled()) {
+         if (!var6.isModified()) {
+            var5.call(new Object[]{var1, var2, var3, var4});
+         } else {
+            ContainerInput var7 = (ContainerInput)var6.CHORCCIHOOCOIRIHRIROROIOCOHCIC().toVanilla(ContainerInput.values());
+            int var8 = var6.getSlotId();
+            if (var8 >= 0) {
+               Slot var9 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 8 ? (Slot)this.menu.slots$v1_17_0.get(var8) : (Slot)this.menu.slots$v1_16_1.get(var8);
+               var5.call(new Object[]{var9, var8, var6.CIIIRHOICHHRHOIORICCIRIRIIIICC(), var7});
+            }
+         }
+      }
+   }
+
+   @Unique
+   private com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI lunar$getClickTypeFromVanilla(
+      ContainerInput var1
+   ) {
+      return switch (var1) {
+         case PICKUP -> com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.PICKUP;
+         case QUICK_MOVE -> com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.QUICK_MOVE;
+         case SWAP -> com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.SWAP;
+         case CLONE -> com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CLONE;
+         case THROW -> com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.THROW;
+         case QUICK_CRAFT -> com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.QUICK_CRAFT;
+         case PICKUP_ALL -> com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.PICKUP_ALL;
+         default -> throw new IncompatibleClassChangeError();
+      };
+   }
+
+   @Unique
+   private ContainerInput lunar$getClickTypeFromEvent(
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI var1
+   ) {
+      return switch (var1) {
+         case PICKUP -> ContainerInput.PICKUP;
+         case QUICK_MOVE -> ContainerInput.QUICK_MOVE;
+         case SWAP -> ContainerInput.SWAP;
+         case CLONE -> ContainerInput.CLONE;
+         case THROW -> ContainerInput.THROW;
+         case QUICK_CRAFT -> ContainerInput.QUICK_CRAFT;
+         case PICKUP_ALL -> ContainerInput.PICKUP_ALL;
+         default -> throw new IncompatibleClassChangeError();
+      };
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 32
+   )
+   @Inject(
+      method = {"mouseClicked$v1_16_1"},
+      at = {@At(
+         value = "FIELD",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;doubleclick:Z",
+         opcode = 181,
+         shift = Shift.AFTER
+      )}
+   )
+   private void lunar$evaluateDoubleClick$v1_16_1(double var1, double var3, int var5, CallbackInfoReturnable<Boolean> var6, @Local Slot var7) {
+      this.lunar$evaluateDoubleClick(var1, var3, var5, var6, var7);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 33
+   )
+   @Inject(
+      method = {"mouseClicked$v1_21_9"},
+      at = {@At(
+         value = "FIELD",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;doubleclick:Z",
+         opcode = 181,
+         shift = Shift.AFTER
+      )}
+   )
+   private void lunar$evaluateDoubleClick$v1_21_9(MouseButtonEvent var1, boolean var2, CallbackInfoReturnable<Boolean> var3, @Local Slot var4) {
+      int var5 = var1.button();
+      if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 40) {
+         var5 = com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHICOHORCOHOOOHRIIHIOIHHHCOHRO(
+            var5
+         );
+      }
+
+      this.lunar$evaluateDoubleClick(var1.x(), var1.y(), var5, var3, var4);
+   }
+
+   @Unique
+   private void lunar$evaluateDoubleClick(double var1, double var3, int var5, CallbackInfoReturnable<Boolean> var6, @Local Slot var7) {
+      if (var7 != null) {
+         com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HIRRCRHRCICRRCHRRIHROICHCCIRRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR var8 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+            .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+            .IORORCHRIOCCIHOIOORIOOCOOICICI();
+         if (var8.isEnabled()) {
+            int var9 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 8 ? this.menu.slots$v1_17_0.indexOf(var7) : this.menu.slots$v1_16_1.indexOf(var7);
+            int var10 = com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HIRRCRHRCICRRCHRRIHROICHCCIRRH.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+               (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this,
+               var9
+            );
+            if (var10 > 0) {
+               com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HIRRCRHRCICRRCHRRIHROICHCCIRRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR var11 = var8.OCROCHIRORROOHIHOIIHIIIHCCRCHH();
+               com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HIRRCRHRCICRRCHRRIHROICHCCIRRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RCOORCCHCORROOCRICIICHHOIOROOI var12 = var8.COORIIHCOHCHHRHROOOCCOIROCHCOO();
+               if (var11.isEnabled() && var11.HIRROIOHCHRHCRIHOOOHRRCIICOICR(var10)) {
+                  this.doubleclick = false;
+               }
+
+               if (var12.isEnabled() && var12.OICRCCIHHCROIIIRRIOIIOOOHOHOIC(var10)) {
+                  this.doubleclick = false;
+               }
+            }
+         }
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 32
+   )
+   @WrapOperation(
+      method = {"mouseClicked$v1_16_1", "mouseReleased$v1_16_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lcom/mojang/blaze3d/platform/InputConstants;isKeyDown(JI)Z"
+      )}
+   )
+   private boolean lunar$isShiftKeyDown(long var1, int var3, Operation<Boolean> var4) {
+      com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HHROIIORHHIIOIOIRCRRROCRHCHICH.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var5 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+         .OCCIROIIRHHCICOOOIIHROHIHRCICI();
+      if (!var5.OCRCHIOHIOHRHOCHCHIRHHRHRICCRC()) {
+         return (Boolean)var4.call(new Object[]{var1, var3});
+      } else {
+         com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HHROIIORHHIIOIOIRCRRROCRHCHICH.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.RHCIRCIHHHIORORHORCHCOIHCRHRHR var6 = ((com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HHROIIORHHIIOIOIRCRRROCRHCHICH.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.CIHOHRHCCIIHROIICOIICCHCHRHHOH)var5.CIRCRIROCCCOORROOHCCCOIOCOICII()
+               .CRRRCHCHCRRHIHCIHCIRRCCIRORCHO()
+               .get())
+            .IHHOCORRHORIROOOCOICRRROOHIOCC();
+         return var6.CIORIHOORHIHIRIHRRIRRICROIRCHI();
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 33
+   )
+   @WrapOperation(
+      method = {"mouseClicked$v1_21_9", "mouseReleased$v1_21_9"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/input/MouseButtonEvent;hasShiftDown()Z"
+      )}
+   )
+   private boolean lunar$isShiftKeyDown$v1_21_9(MouseButtonEvent var1, Operation<Boolean> var2) {
+      com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HHROIIORHHIIOIOIRCRRROCRHCHICH.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var3 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+         .OCCIROIIRHHCICOOOIIHROHIHRCICI();
+      if (!var3.OCRCHIOHIOHRHOCHCHIRHHRHRICCRC()) {
+         return (Boolean)var2.call(new Object[]{var1});
+      } else {
+         com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HHROIIORHHIIOIOIRCRRROCRHCHICH.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.RHCIRCIHHHIORORHORCHCOIHCRHRHR var4 = ((com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HHROIIORHHIIOIOIRCRRROCRHCHICH.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.CIHOHRHCCIIHROIICOIICCHCHRHHOH)var3.CIRCRIROCCCOORROOHCCCOIOCOICII()
+               .CRRRCHCHCRRHIHCIHCIRRCCIRORCHO()
+               .get())
+            .IHHOCORRHORIROOOCOICRRROOHIOCC();
+         return var4.CIORIHOORHIHIRIHRRIRRICROIRCHI();
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 32
+   )
+   @ModifyExpressionValue(
+      method = {"keyPressed$v1_16_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;hasControlDown$v1_16_1()Z"
+      )}
+   )
+   private boolean lunar$dropStackFromSlot$v1_16_5(boolean var1) {
+      return this.lunar$isDropStackDown();
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 33
+   )
+   @ModifyExpressionValue(
+      method = {"keyPressed$v1_21_9"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/input/KeyEvent;hasControlDown()Z"
+      )}
+   )
+   private boolean lunar$dropStackFromSlot$v1_21_9(boolean var1) {
+      return this.lunar$isDropStackDown();
+   }
+
+   @Unique
+   private boolean lunar$isDropStackDown() {
+      com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HHROIIORHHIIOIOIRCRRROCRHCHICH.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var1 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+         .OCCIROIIRHHCICOOOIIHROHIHRCICI();
+      if (!var1.OCRCHIOHIOHRHOCHCHIRHHRHRICCRC()) {
+         return OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+            .ROCCICOIOROCHIRHCCHOIRIIHOHOOI()
+            .IICRHOHRIRRCOHIHICCCRRIHHOIIHI()
+            .RHIIIHROHRCRHOIOICIHHCCRHRHRHI()
+            .isKeyDown();
+      } else {
+         com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HHROIIORHHIIOIOIRCRRROCRHCHICH.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.RHCIRCIHHHIORORHORCHCOIHCRHRHR var2 = ((com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HHROIIORHHIIOIOIRCRRROCRHCHICH.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.CIHOHRHCCIIHROIICOIICCHCHRHHOH)var1.CIRCRIROCCCOORROOHCCCOIOCOICII()
+               .CRRRCHCHCRRHIHCIHCIRRCCIRORCHO()
+               .get())
+            .IHHOCORRHORIROOOCOICRRROOHIOCC();
+         return var2.CHCCRRHIHOOHHOICICCROCIOHOHRHI();
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 22,
+      max = 32
+   )
+   @Redirect(
+      method = {"renderBackground$v1_20_2"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderTransparentBackground$v1_20_2(Lnet/minecraft/client/gui/GuiGraphics;)V"
+      )}
+   )
+   @Dynamic
+   private void lunar$menuBlurGradient$v1_20_5(AbstractContainerScreen var1, GuiGraphics var2) {
+      this.lunar$menuBlurGradient(
+         var2, (PoseStack)((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var2).bridge$getPoseStack(), 0, 0, this.width, this.height, -1072689136, -804253680
+      );
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 22,
+      max = 32
+   )
+   @Unique
+   private void lunar$menuBlurGradient(GuiGraphics var1, PoseStack var2, int var3, int var4, int var5, int var6, int var7, int var8) {
+      com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.IROIOHIOOCRRCROHIRIOHIRRRRHCRI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var9 = com.moonsworth.lunar.client.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ICRHICHHOHHOHHRHRCCRCIIIICHCHR()
+         .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+         .CORRIRRHIRHIHHRCRRRRIHRIRHICOH();
+      Screen var10 = this;
+      if (var9.isEnabled()) {
+         Optional var11 = var9.OHOICORIHCIHIRCCHHCIRHIIICOOIH((CRORHCOICCROICICCIOHROHOCIROOR)var10);
+         if (var11.isPresent()) {
+            var7 = var8 = (Integer)var11.get();
+         }
+      }
+
+      Object var14 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 30
+         ? new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+            (CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1
+         )
+         : new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI(
+            com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+               .OROIHROHIRIOOOCCICOOOICHRCOCHI(((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1).bridge$getPoseStack())
+               .RHCIRCIHHHIORORHORCHCOIHCRHRHR((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1)
+               .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+                  com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                     .bridge$getRenderBuffers()
+                     .bridge$bufferSource()
+               )
+               .ORHIICHHOORORCHROCCICIIICCRHHI(
+                  com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+               )
+               .CHOOORROCOIIRRHCOHHHIIIRCIORCI()
+         );
+      int var12 = var7;
+      int var13 = var8;
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI.ORHIICHHOORORCHROCCICIIICCRHHI.class,
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.class,
+            var1x -> var1x.wrapEvents(
+                  () -> new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI.ORHIICHHOORORCHROCCICIIICCRHHI(
+                        var14,
+                        com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.GRADIENT_BACKDROP
+                     ),
+                  () -> new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                        var14,
+                        com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.GRADIENT_BACKDROP
+                     )
+               ),
+            () -> var1.fillGradient(var3, var4, var5, var6, var12, var13)
+         );
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 7
+   )
+   @Inject(
+      method = {"onClose$v1_16_5"},
+      at = {@At("HEAD")},
+      cancellable = true
+   )
+   private void lunar$containerCloseEvent$v1_16_5(CallbackInfo var1) {
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI var2 = (com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI)com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.class,
+            () -> new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                  (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this
+               )
+         );
+      if (var2 != null && var2.isCancelled()) {
+         var1.cancel();
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI({6})
+   @WrapOperation(
+      method = {"keyPressed$v1_16_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/player/LocalPlayer;closeContainer()V"
+      )}
+   )
+   private void lunar$containerCloseEvent$v1_16_1(LocalPlayer var1, Operation<Void> var2) {
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI var3 = (com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI)com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.class,
+            () -> new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                  (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this
+               )
+         );
+      if (var3 == null || !var3.isCancelled()) {
+         var2.call(new Object[]{var1});
+      }
+   }
+
+   @Unique
+   private PoseStack lunar$slotEventPoseStack() {
+      PoseStack var1 = new PoseStack();
+      if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 16) {
+         float var2 = ((CRORHCOICCROICICCIOHROHOCIROOR)this).bridge$getInventoryScaleFactor();
+         if (var2 != 1.0F) {
+            var1.scale(var2, var2, 1.0F);
+         }
+
+         com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HIRRCRHRCICRRCHRRIHROICHCCIRRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR var3 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+            .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+            .IORORCHRIOCCIHOIOORIOOCOOICICI()
+            .OOHCHRCROIOCCCICIHCHORROHCCROR();
+         com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HIRRCRHRCICRRCHRRIHROICHCCIRRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH var4 = var3.isEnabled()
+            ? var3.HHCCHRHOCHOCOOHCRHCHICCRRCIICH()
+            : null;
+         if (var4 != null) {
+            var1.translate((double)var4.OIHCRIIORRICIHROOICHOCHRRHOOOI(), (double)var4.IOHRRIICIRCOICHHRRCRIOICCCHIHO(), 0.0);
+            if (var4.scale() != 1.0F) {
+               var1.scale(var4.scale(), var4.scale(), 1.0F);
+            }
+         }
+      }
+
+      return var1;
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 16
+   )
+   @ModifyExpressionValue(
+      method = {"renderSlot$v1_16_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/world/inventory/Slot;getItem()Lnet/minecraft/world/item/ItemStack;",
+         ordinal = 0
+      )}
+   )
+   private ItemStack lunar$fireEventRenderSlotPre$v1_16_1(
+      ItemStack var1,
+      @Local(argsOnly = true) PoseStack var2,
+      @Local(argsOnly = true) Slot var3,
+      @Share("renderedStack") LocalRef<com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR> var4
+   ) {
+      if (!(
+         this instanceof com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+      )) {
+         return var1;
+      } else {
+         com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var5 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+            .bridge$getRenderBuffers()
+            .bridge$bufferSource();
+         com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.OROIHROHIRIOOOCCICOOOICHRCOCHI var6 = (com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.OROIHROHIRIOOOCCICOOOICHRCOCHI)com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+            .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+               com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.OROIHROHIRIOOOCCICOOOICHRCOCHI.class,
+               () -> {
+                  com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var3x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                     .OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                        (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH)this.lunar$slotEventPoseStack()
+                     )
+                     .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var5)
+                     .ORHIICHHOORORCHROCCICIIICCRHHI(
+                        com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                     )
+                     .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+                  com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI var4x = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                     var3x
+                  );
+                  return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                     var4x,
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this,
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var3
+                  );
+               }
+            );
+         if (var6 != null) {
+            var5.bridge$endBatch();
+         }
+
+         if (var6 != null && var6.RICCRRORCHCHIHROOHRHICHHRROCCO() != null) {
+            var4.set(var6.RICCRRORCHCHIHROOHRHICHHRROCCO());
+            return (ItemStack)var6.RICCRRORCHCHIHROOHRHICHHRROCCO();
+         } else {
+            var4.set((com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR)var1);
+            return var1;
+         }
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 17,
+      max = 35
+   )
+   @ModifyExpressionValue(
+      method = {"renderSlot$v1_20_0", "renderSlot$v1_21_11"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/world/inventory/Slot;getItem()Lnet/minecraft/world/item/ItemStack;",
+         ordinal = 0
+      )}
+   )
+   private ItemStack lunar$fireEventRenderSlotPre$v1_20_0(
+      ItemStack var1,
+      @Local(argsOnly = true) GuiGraphics var2,
+      @Local(argsOnly = true) Slot var3,
+      @Share("renderedStack") LocalRef<com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR> var4
+   ) {
+      return this.lunar$fireEventRenderSlotPre(var1, (CIORRIHHOHCOOOHRIIRORCORIIOIRH)var2, var3, var4);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 36
+   )
+   @ModifyExpressionValue(
+      method = {"extractSlot$v26_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/world/inventory/Slot;getItem()Lnet/minecraft/world/item/ItemStack;",
+         ordinal = 0
+      )}
+   )
+   private ItemStack lunar$fireEventRenderSlotPre$v1_20_0(
+      ItemStack var1,
+      @Local(argsOnly = true) GuiGraphicsExtractor var2,
+      @Local(argsOnly = true) Slot var3,
+      @Share("renderedStack") LocalRef<com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR> var4
+   ) {
+      return this.lunar$fireEventRenderSlotPre(var1, (CIORRIHHOHCOOOHRIIRORCORIIOIRH)var2, var3, var4);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 17
+   )
+   @Unique
+   private ItemStack lunar$fireEventRenderSlotPre(
+      ItemStack var1,
+      CIORRIHHOHCOOOHRIIRORCORIIOIRH var2,
+      Slot var3,
+      LocalRef<com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR> var4
+   ) {
+      if (!(
+         this instanceof com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+      )) {
+         return var1;
+      } else {
+         if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 36) {
+            ((GuiGraphicsExtractor)var2).pose().translate((float)(-this.leftPos), (float)(-this.topPos));
+         } else if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 30) {
+            ((GuiGraphics)var2).pose$v1_21_6().translate((float)(-this.leftPos), (float)(-this.topPos));
+         }
+
+         com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.OROIHROHIRIOOOCCICOOOICHRCOCHI var5 = (com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.OROIHROHIRIOOOCCICOOOICHRCOCHI)com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+            .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+               com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.OROIHROHIRIOOOCCICOOOICHRCOCHI.class,
+               () -> {
+                  Object var3x;
+                  if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 30) {
+                     var3x = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+                        var2
+                     );
+                  } else {
+                     com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var4x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                        .bridge$getRenderBuffers()
+                        .bridge$bufferSource();
+                     com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var5x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                        .OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                           (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH)this.lunar$slotEventPoseStack()
+                        )
+                        .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var4x)
+                        .ORHIICHHOORORCHROCCICIIICCRHHI(
+                           com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                        )
+                        .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+                     var3x = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                        var5x
+                     );
+                  }
+
+                  return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.OROIHROHIRIOOOCCICOOOICHRCOCHI)var3x,
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this,
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var3
+                  );
+               }
+            );
+         if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 36) {
+            ((GuiGraphicsExtractor)var2).pose().translate((float)this.leftPos, (float)this.topPos);
+         } else if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 30) {
+            ((GuiGraphics)var2).pose$v1_21_6().translate((float)this.leftPos, (float)this.topPos);
+         }
+
+         if (var5 != null && var5.RICCRRORCHCHIHROOHRHICHHRROCCO() != null) {
+            var4.set(var5.RICCRRORCHCHIHROOHRHICHHRROCCO());
+            return (ItemStack)var5.RICCRRORCHCHIHROOHRHICHHRROCCO();
+         } else {
+            var4.set((com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR)var1);
+            return var1;
+         }
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 16
+   )
+   @Inject(
+      method = {"renderSlot$v1_16_1"},
+      at = {@At("RETURN")}
+   )
+   private void lunar$fireEventRenderSlotPost$v1_16_1(
+      PoseStack var1,
+      Slot var2,
+      CallbackInfo var3,
+      @Share("renderedStack") LocalRef<com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR> var4
+   ) {
+      if (this instanceof com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+         )
+       {
+         com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+            .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+               com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.class,
+               () -> {
+                  com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var4x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                     .bridge$getRenderBuffers()
+                     .bridge$bufferSource();
+                  com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var5 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                     .OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                        (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH)this.lunar$slotEventPoseStack()
+                     )
+                     .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var4x)
+                     .ORHIICHHOORORCHROCCICIIICCRHHI(
+                        com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                     )
+                     .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+                  com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI var3x = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                     var5
+                  );
+                  return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+                     var3x,
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this,
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var2,
+                     lunar$getRenderedStack(var2, var4)
+                  );
+               }
+            );
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI({35})
+   @Inject(
+      method = {"renderSlot$v1_21_11"},
+      at = {@At("RETURN")}
+   )
+   private void lunar$fireEventRenderSlotPost$v1_21_11(
+      GuiGraphics var1,
+      Slot var2,
+      int var3,
+      int var4,
+      CallbackInfo var5,
+      @Share("renderedStack") LocalRef<com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR> var6
+   ) {
+      this.lunar$fireEventRenderSlotPost((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1, var2, var6);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 36
+   )
+   @Inject(
+      method = {"extractSlot$v26_1"},
+      at = {@At("RETURN")}
+   )
+   private void lunar$fireEventRenderSlotPost$v26_1(
+      GuiGraphicsExtractor var1,
+      Slot var2,
+      int var3,
+      int var4,
+      CallbackInfo var5,
+      @Share("renderedStack") LocalRef<com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR> var6
+   ) {
+      this.lunar$fireEventRenderSlotPost((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1, var2, var6);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 17,
+      max = 34
+   )
+   @Inject(
+      method = {"renderSlot$v1_20_0"},
+      at = {@At("RETURN")}
+   )
+   private void lunar$fireEventRenderSlotPost$v1_20_0(
+      GuiGraphics var1,
+      Slot var2,
+      CallbackInfo var3,
+      @Share("renderedStack") LocalRef<com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR> var4
+   ) {
+      this.lunar$fireEventRenderSlotPost((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1, var2, var4);
+   }
+
+   @Unique
+   private static com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR lunar$getRenderedStack(
+      Slot var0, LocalRef<com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR> var1
+   ) {
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR var2 = (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR)var1.get();
+      return var2 == null
+         ? (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR)var0.getItem()
+         : var2;
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 17
+   )
+   private void lunar$fireEventRenderSlotPost(
+      CIORRIHHOHCOOOHRIIRORCORIIOIRH var1,
+      Slot var2,
+      LocalRef<com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IROORICIORORHHCIRCHOCRHIOOCHHR> var3
+   ) {
+      if (this instanceof com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+         )
+       {
+         if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 36) {
+            ((GuiGraphicsExtractor)var1).pose().translate((float)(-this.leftPos), (float)(-this.topPos));
+         } else if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 30) {
+            ((GuiGraphics)var1).pose$v1_21_6().translate((float)(-this.leftPos), (float)(-this.topPos));
+         }
+
+         com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+            .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+               com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.class,
+               () -> {
+                  Object var4;
+                  if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 30) {
+                     var4 = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+                        var1
+                     );
+                  } else {
+                     com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var5 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                        .bridge$getRenderBuffers()
+                        .bridge$bufferSource();
+                     com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var6 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                        .OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                           (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH)this.lunar$slotEventPoseStack()
+                        )
+                        .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var5)
+                        .ORHIICHHOORORCHROCCICIIICCRHHI(
+                           com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                        )
+                        .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+                     var4 = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                        var6
+                     );
+                  }
+
+                  return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.OROIHROHIRIOOOCCICOOOICHRCOCHI)var4,
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this,
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var2,
+                     lunar$getRenderedStack(var2, var3)
+                  );
+               }
+            );
+         if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 36) {
+            ((GuiGraphicsExtractor)var1).pose().translate((float)this.leftPos, (float)this.topPos);
+         } else if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 30) {
+            ((GuiGraphics)var1).pose$v1_21_6().translate((float)this.leftPos, (float)this.topPos);
+         }
+      }
+   }
+
+   @ModifyExpressionValue(
+      method = {"renderTooltip$v1_16_1(Lcom/mojang/blaze3d/vertex/PoseStack;II)V", "renderTooltip$v1_20_0", "extractTooltip$v26_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/world/inventory/Slot;getItem()Lnet/minecraft/world/item/ItemStack;"
+      )}
+   )
+   private ItemStack lunar$fireEventRenderTooltip(ItemStack var1) {
+      if (!(
+         this instanceof com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+      )) {
+         return var1;
+      } else {
+         com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI var2 = (com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI)com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+            .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+               com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.class,
+               () -> new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI(
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this,
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.CCCRIROROCORHRRIIOCIOHRCROIOHH)this.hoveredSlot
+                  )
+            );
+         return var2 != null && var2.RICCRRORCHCHIHROOHRHICHHRROCCO() != null ? (ItemStack)var2.RICCRRORCHCHIHROOHRHICHHRROCCO() : var1;
+      }
+   }
+
+   @Inject(
+      method = {"Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V"},
+      at = {@At("HEAD")},
+      cancellable = true
+   )
+   private void apollo$inventoryModule(Slot var1, int var2, int var3, ContainerInput var4, CallbackInfo var5) {
+      if (this.apollo$handleInventoryClick(var1)) {
+         var5.cancel();
+      }
+   }
+
+   @Unique
+   private boolean apollo$handleInventoryClick(Slot var1) {
+      com.moonsworth.lunar.client.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI var2 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .ROIHROIHRORORHOOHIOHHRCRHCCIHC();
+      Optional var3 = var2.CRRCORCHIOCRROCCCHRORCOORCCRCI(InventoryModule.class);
+      return var3.<Boolean>map(
+            var1x -> var1x.ORHIICHHOORORCHROCCICIIICCRHHI(
+                  (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var1
+               )
+         )
+         .orElse(false);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 7
+   )
+   @WrapWithCondition(
+      method = {"render$v1_16_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;fillGradient$v1_16_1(Lcom/mojang/blaze3d/vertex/PoseStack;IIIIII)V",
+         ordinal = 0
+      )}
+   )
+   @Dynamic
+   private boolean lunar$onSlotHighlight$v1_16_1(AbstractContainerScreen<?> var1, PoseStack var2, int var3, int var4, int var5, int var6, int var7, int var8) {
+      return !this.apollo$handleSlotHightlight(this.hoveredSlot);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 8,
+      max = 16
+   )
+   @WrapWithCondition(
+      method = {"render$v1_16_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderSlotHighlight$v1_17_0(Lcom/mojang/blaze3d/vertex/PoseStack;III)V"
+      )}
+   )
+   private boolean lunar$onSlotHightlight$v1_17_0(PoseStack var1, int var2, int var3, int var4) {
+      return !this.apollo$handleSlotHightlight(this.hoveredSlot);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 17,
+      max = 25
+   )
+   @WrapWithCondition(
+      method = {"render$v1_20_0"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderSlotHighlight$v1_20_0(Lnet/minecraft/client/gui/GuiGraphics;III)V"
+      )}
+   )
+   @Dynamic
+   private boolean lunar$onSlotHighlight$v1_20_0(GuiGraphics var1, int var2, int var3, int var4) {
+      return !this.apollo$handleSlotHightlight(this.hoveredSlot);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 26,
+      max = 29
+   )
+   @WrapWithCondition(
+      method = {"render$v1_20_0"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderSlotHighlightBack$v1_21_2(Lnet/minecraft/client/gui/GuiGraphics;)V"
+      )}
+   )
+   @Dynamic
+   private boolean lunar$onSlotBackHighlight$v1_21_2(AbstractContainerScreen<?> var1, GuiGraphics var2, @Share("slotHighlight") LocalRef<Boolean> var3) {
+      var3.set(!this.apollo$handleSlotHightlight(this.hoveredSlot));
+      return (Boolean)var3.get();
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 26,
+      max = 29
+   )
+   @WrapWithCondition(
+      method = {"render$v1_20_0"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderSlotHighlightFront$v1_21_2(Lnet/minecraft/client/gui/GuiGraphics;)V"
+      )}
+   )
+   @Dynamic
+   private boolean lunar$onSlotFrontHighlight$v1_21_2(AbstractContainerScreen<?> var1, GuiGraphics var2, @Share("slotHighlight") LocalRef<Boolean> var3) {
+      return (Boolean)var3.get();
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 30,
+      max = 35
+   )
+   @WrapWithCondition(
+      method = {"renderContents$v1_21_6(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderSlotHighlightBack$v1_21_2(Lnet/minecraft/client/gui/GuiGraphics;)V"
+      )}
+   )
+   private boolean lunar$onSlotBackHighlight$v1_21_6(AbstractContainerScreen<?> var1, GuiGraphics var2, @Share("slotHighlight") LocalRef<Boolean> var3) {
+      var3.set(!this.apollo$handleSlotHightlight(this.hoveredSlot));
+      return (Boolean)var3.get();
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 36
+   )
+   @WrapWithCondition(
+      method = {"extractContents$v26_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractSlotHighlightBack$v26_1(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
+      )}
+   )
+   private boolean lunar$onSlotBackHighlight$v26_1(AbstractContainerScreen<?> var1, GuiGraphicsExtractor var2, @Share("slotHighlight") LocalRef<Boolean> var3) {
+      var3.set(!this.apollo$handleSlotHightlight(this.hoveredSlot));
+      return (Boolean)var3.get();
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 30,
+      max = 35
+   )
+   @WrapWithCondition(
+      method = {"renderContents$v1_21_6(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderSlotHighlightFront$v1_21_2(Lnet/minecraft/client/gui/GuiGraphics;)V"
+      )}
+   )
+   private boolean lunar$onSlotFrontHighlight$v1_21_6(AbstractContainerScreen<?> var1, GuiGraphics var2, @Share("slotHighlight") LocalRef<Boolean> var3) {
+      return (Boolean)var3.get();
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 36
+   )
+   @WrapWithCondition(
+      method = {"extractContents$v26_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractSlotHighlightFront$v26_1(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
+      )}
+   )
+   private boolean lunar$onSlotFrontHighlight$v26_1(AbstractContainerScreen<?> var1, GuiGraphicsExtractor var2, @Share("slotHighlight") LocalRef<Boolean> var3) {
+      return (Boolean)var3.get();
+   }
+
+   @Unique
+   private boolean apollo$handleSlotHightlight(Slot var1) {
+      com.moonsworth.lunar.client.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI var2 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .ROIHROIHRORORHOOHIOHHRCRHCCIHC();
+      Optional var3 = var2.CRRCORCHIOCRROCCCHRORCOORCCRCI(InventoryModule.class);
+      return var3.<Boolean>map(
+            var1x -> var1x.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+                  (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var1
+               )
+         )
+         .orElse(false);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 16
+   )
+   @Inject(
+      method = {"renderTooltip$v1_16_1(Lcom/mojang/blaze3d/vertex/PoseStack;II)V"},
+      at = {@At("HEAD")},
+      cancellable = true
+   )
+   private void lunar$onHoveredTooltip$v1_16_1(PoseStack var1, int var2, int var3, CallbackInfo var4) {
+      if (this.apollo$handleTooltipRender(this.hoveredSlot)) {
+         var4.cancel();
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 17,
+      max = 35
+   )
+   @Inject(
+      method = {"renderTooltip$v1_20_0"},
+      at = {@At("HEAD")},
+      cancellable = true
+   )
+   private void lunar$onHoveredTooltip$v1_20_0(GuiGraphics var1, int var2, int var3, CallbackInfo var4) {
+      if (this.apollo$handleTooltipRender(this.hoveredSlot)) {
+         var4.cancel();
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 36
+   )
+   @Inject(
+      method = {"extractTooltip$v26_1"},
+      at = {@At("HEAD")},
+      cancellable = true
+   )
+   private void lunar$onHoveredTooltip$v26_1(GuiGraphicsExtractor var1, int var2, int var3, CallbackInfo var4) {
+      if (this.apollo$handleTooltipRender(this.hoveredSlot)) {
+         var4.cancel();
+      }
+   }
+
+   @Unique
+   private boolean apollo$handleTooltipRender(Slot var1) {
+      com.moonsworth.lunar.client.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI var2 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .ROIHROIHRORORHOOHIOHHRCRHCCIHC();
+      Optional var3 = var2.CRRCORCHIOCRROCCCHRORCOORCCRCI(InventoryModule.class);
+      return var3.<Boolean>map(
+            var1x -> var1x.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                  (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var1
+               )
+         )
+         .orElse(false);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 30,
+      max = 35
+   )
+   @Inject(
+      method = {"renderContents$v1_21_6"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/Screen;render$v1_20_0(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",
+         shift = Shift.AFTER
+      )}
+   )
+   private void lunar$renderGuiBeforeItems$v1_21_6(GuiGraphics var1, int var2, int var3, float var4, CallbackInfo var5) {
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI.class,
+            () -> {
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var5x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                  .bridge$getRenderBuffers()
+                  .bridge$bufferSource();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var6 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                  .OROIHROHIRIOOOCCICOOOICHRCOCHI(((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1).bridge$getPoseStack())
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var5x)
+                  .ORHIICHHOORORCHROCCICIIICCRHHI(
+                     com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                  )
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1)
+                  .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.CIHOHRHCCIIHROIICOIICCHCHRHHOH var7 = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+                  (CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1
+               );
+               return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                  new com.moonsworth.lunar.client.RORHIICOCCORRHOOCIHRHRCOCRHHOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                     (double)var2, (double)var3
+                  ),
+                  var4,
+                  (CRORHCOICCROICICCIOHROHOCIROOR)this,
+                  var6,
+                  var7
+               );
+            }
+         );
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 36
+   )
+   @Inject(
+      method = {"extractContents$v26_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState$v26_1(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+         shift = Shift.AFTER
+      )}
+   )
+   private void lunar$renderGuiBeforeItems$v26_1(GuiGraphicsExtractor var1, int var2, int var3, float var4, CallbackInfo var5) {
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI.class,
+            () -> {
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var5x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                  .bridge$getRenderBuffers()
+                  .bridge$bufferSource();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var6 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                  .OROIHROHIRIOOOCCICOOOICHRCOCHI(((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1).bridge$getPoseStack())
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var5x)
+                  .ORHIICHHOORORCHROCCICIIICCRHHI(
+                     com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                  )
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1)
+                  .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.CIHOHRHCCIIHROIICOIICCHCHRHHOH var7 = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+                  (CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1
+               );
+               return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                  new com.moonsworth.lunar.client.RORHIICOCCORRHOOCIHRHRCOCRHHOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                     (double)var2, (double)var3
+                  ),
+                  var4,
+                  (CRORHCOICCROICICCIOHROHOCIROOR)this,
+                  var6,
+                  var7
+               );
+            }
+         );
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 30,
+      max = 35
+   )
+   @Inject(
+      method = {"renderContents$v1_21_6"},
+      at = {@At("RETURN")}
+   )
+   private void lunar$renderGuiAfterItems$v1_21_6(GuiGraphics var1, int var2, int var3, float var4, CallbackInfo var5) {
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.class,
+            () -> {
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var5x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                  .bridge$getRenderBuffers()
+                  .bridge$bufferSource();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var6 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                  .OROIHROHIRIOOOCCICOOOICHRCOCHI(((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1).bridge$getPoseStack())
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var5x)
+                  .ORHIICHHOORORCHROCCICIIICCRHHI(
+                     com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                  )
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1)
+                  .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.CIHOHRHCCIIHROIICOIICCHCHRHHOH var7 = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+                  (CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1
+               );
+               return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+                  new com.moonsworth.lunar.client.RORHIICOCCORRHOOCIHRHRCOCRHHOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                     (double)var2, (double)var3
+                  ),
+                  var4,
+                  (CRORHCOICCROICICCIOHROHOCIROOR)this,
+                  var6,
+                  var7
+               );
+            }
+         );
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 36
+   )
+   @Inject(
+      method = {"extractContents$v26_1"},
+      at = {@At("RETURN")}
+   )
+   private void lunar$renderGuiAfterItems$v26_1(GuiGraphicsExtractor var1, int var2, int var3, float var4, CallbackInfo var5) {
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.class,
+            () -> {
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var5x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                  .bridge$getRenderBuffers()
+                  .bridge$bufferSource();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var6 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                  .OROIHROHIRIOOOCCICOOOICHRCOCHI(((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1).bridge$getPoseStack())
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var5x)
+                  .ORHIICHHOORORCHROCCICIIICCRHHI(
+                     com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                  )
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1)
+                  .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.CIHOHRHCCIIHROIICOIICCHCHRHHOH var7 = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+                  (CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1
+               );
+               return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+                  new com.moonsworth.lunar.client.RORHIICOCCORRHOOCIHRHRCOCRHHOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                     (double)var2, (double)var3
+                  ),
+                  var4,
+                  (CRORHCOICCROICICCIOHROHOCIROOR)this,
+                  var6,
+                  var7
+               );
+            }
+         );
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 17,
+      max = 29
+   )
+   @Inject(
+      method = {"render$v1_20_0"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/Screen;render$v1_20_0(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",
+         shift = Shift.AFTER
+      )}
+   )
+   @Dynamic
+   private void lunar$renderGuiBeforeItems$v1_20(GuiGraphics var1, int var2, int var3, float var4, CallbackInfo var5) {
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI.class,
+            () -> {
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var5x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                  .bridge$getRenderBuffers()
+                  .bridge$bufferSource();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var6 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                  .OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var1.pose$v1_20_0()
+                  )
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var5x)
+                  .ORHIICHHOORORCHROCCICIIICCRHHI(
+                     com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                  )
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1)
+                  .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI var7 = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                  var6
+               );
+               return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                  new com.moonsworth.lunar.client.RORHIICOCCORRHOOCIHRHRCOCRHHOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                     (double)var2, (double)var3
+                  ),
+                  var4,
+                  (CRORHCOICCROICICCIOHROHOCIROOR)this,
+                  var6,
+                  var7
+               );
+            }
+         );
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 17,
+      max = 29
+   )
+   @Inject(
+      method = {"render$v1_20_0"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderLabels$v1_20_0(Lnet/minecraft/client/gui/GuiGraphics;II)V"
+      )}
+   )
+   @Dynamic
+   private void lunar$renderGuiAfterItems$v1_20(GuiGraphics var1, int var2, int var3, float var4, CallbackInfo var5) {
+      var1.pose$v1_20_0().translate((double)(-this.leftPos), (double)(-this.topPos), 0.0);
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.class,
+            () -> {
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var5x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                  .bridge$getRenderBuffers()
+                  .bridge$bufferSource();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var6 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                  .OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var1.pose$v1_20_0()
+                  )
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var5x)
+                  .ORHIICHHOORORCHROCCICIIICCRHHI(
+                     com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                  )
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR((CIORRIHHOHCOOOHRIIRORCORIIOIRH)var1)
+                  .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI var7 = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                  var6
+               );
+               return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+                  new com.moonsworth.lunar.client.RORHIICOCCORRHOOCIHRHRCOCRHHOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                     (double)var2, (double)var3
+                  ),
+                  var4,
+                  (CRORHCOICCROICICCIOHROHOCIROOR)this,
+                  var6,
+                  var7
+               );
+            }
+         );
+      var1.pose$v1_20_0().translate((double)this.leftPos, (double)this.topPos, 0.0);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 16
+   )
+   @Inject(
+      method = {"render$v1_16_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/Screen;render$v1_16_1(Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V",
+         shift = Shift.AFTER
+      )}
+   )
+   private void lunar$renderGuiBeforeItems$v1_16_1(PoseStack var1, int var2, int var3, float var4, CallbackInfo var5) {
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI.class,
+            () -> {
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var5x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                  .bridge$getRenderBuffers()
+                  .bridge$bufferSource();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var6 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                  .OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var1
+                  )
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var5x)
+                  .ORHIICHHOORORCHROCCICIIICCRHHI(
+                     com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                  )
+                  .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI var7 = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                  var6
+               );
+               return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                  new com.moonsworth.lunar.client.RORHIICOCCORRHOOCIHRHRCOCRHHOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                     (double)var2, (double)var3
+                  ),
+                  var4,
+                  (CRORHCOICCROICICCIOHROHOCIROOR)this,
+                  var6,
+                  var7
+               );
+            }
+         );
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 16
+   )
+   @Inject(
+      method = {"render$v1_16_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderLabels$v1_16_1(Lcom/mojang/blaze3d/vertex/PoseStack;II)V"
+      )}
+   )
+   private void lunar$renderGuiAfterItems$v1_16_1(PoseStack var1, int var2, int var3, float var4, CallbackInfo var5) {
+      var1.translate((double)(-this.leftPos), (double)(-this.topPos), 0.0);
+      com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.ORHIICHHOORORCHROCCICIIICCRHHI.RCIRRRHCRHHOIOOICCIHHOCIORRIRR()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.class,
+            () -> {
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var5x = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OCRRCCIOIOHIIICHIHRCOOHRORHIOI()
+                  .bridge$getRenderBuffers()
+                  .bridge$bufferSource();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR var6 = com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.IRCIOOIIICIOCCOOIOIHRIRHICRIIO()
+                  .OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                     (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH)var1
+                  )
+                  .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var5x)
+                  .ORHIICHHOORORCHROCCICIIICCRHHI(
+                     com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHRIOHRHIHHIIHRCICRCCHHHCHRRRR()
+                  )
+                  .CHOOORROCOIIRRHCOHHHIIIRCIORCI();
+               com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI var7 = new com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CRROROCORRCIRRHIIORHICIRIHICIH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                  var6
+               );
+               return new com.moonsworth.lunar.client.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+                  new com.moonsworth.lunar.client.RORHIICOCCORRHOOCIHRHRCOCRHHOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI(
+                     (double)var2, (double)var3
+                  ),
+                  var4,
+                  (CRORHCOICCROICICCIOHROHOCIROOR)this,
+                  var6,
+                  var7
+               );
+            }
+         );
+      var1.translate((double)this.leftPos, (double)this.topPos, 0.0);
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 32
+   )
+   @Inject(
+      method = {"checkHotbarKeyPressed$v1_16_1"},
+      at = {@At("HEAD")},
+      cancellable = true
+   )
+   private void lunar$cancelHotbarKeys$1_16_1(int var1, int var2, CallbackInfoReturnable<Boolean> var3) {
+      if (!com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.CCOCOHOCHICRCRIIHROCRCHROICICH.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHRICROCHOORIOOCCRRICHHIROOOO
+         .ORHHIIHHORHOORCCRRCOCRHIOHHORI()) {
+         var3.cancel();
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 33
+   )
+   @Inject(
+      method = {"checkHotbarKeyPressed$v1_21_9"},
+      at = {@At("HEAD")},
+      cancellable = true
+   )
+   private void lunar$cancelHotbarKeys$1_21_9(KeyEvent var1, CallbackInfoReturnable<Boolean> var2) {
+      if (!com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.CCOCOHOCHICRCRIIHROCRCHROICICH.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHRICROCHOORIOOCCRRICHHIROOOO
+         .ORHHIIHHORHOORCCRRCOCRHIOHHORI()) {
+         var2.cancel();
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 26,
+      max = 28
+   )
+   @WrapOperation(
+      method = {"mouseClicked$v1_16_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;hasInfiniteItems()Z"
+      )}
+   )
+   private boolean lunar$fixMiddleClickArmor$v1_21_2(MultiPlayerGameMode var1, Operation<Boolean> var2) {
+      com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.CCOCOHOCHICRCRIIHROCRCHROICICH.ORHIICHHOORORCHROCCICIIICCRHHI var3 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+         .HIRHCCRCHOORCORIHHROORRRIROHCC();
+      return var3.isEnabled()
+            && var3.OCIORCIRIIHOIOHROOOHCOCRRCRCCC().get()
+            && com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.CCOCOHOCHICRCRIIHROCRCHROICICH.OCHHHRRCORHOOIICIROCOCIORICCOH.IHCOHCICCORIIRCIRIORIICICHOIRC.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.OOROHIIIORROIIROIRICOIOIHRRHRR()
+         ? true
+         : (Boolean)var2.call(new Object[]{var1});
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 29
+   )
+   @WrapOperation(
+      method = {"mouseClicked$v1_16_1", "mouseClicked$v1_21_9"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/player/LocalPlayer;hasInfiniteMaterials$v1_20_5()Z"
+      )}
+   )
+   private boolean lunar$fixMiddleClickArmor$v1_21_5(LocalPlayer var1, Operation<Boolean> var2) {
+      com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.CCOCOHOCHICRCRIIHROCRCHROICICH.ORHIICHHOORORCHROCCICIIICCRHHI var3 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+         .HIRHCCRCHOORCORIHHROORRRIROHCC();
+      return var3.isEnabled()
+            && var3.OCIORCIRIIHOIOHROOOHCOCRRCRCCC().get()
+            && com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.CCOCOHOCHICRCRIIHROCRCHROICICH.OCHHHRRCORHOOIICIROCOCIORICCOH.IHCOHCICCORIIRCIRIORIICICHOIRC.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.OOROHIIIORROIIROIRICOIOIHRRHRR()
+         ? true
+         : (Boolean)var2.call(new Object[]{var1});
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 16
+   )
+   @WrapOperation(
+      method = {"render$v1_16_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderBg$v1_16_1(Lcom/mojang/blaze3d/vertex/PoseStack;FII)V"
+      )}
+   )
+   private void lunar$tintContainerBg$v1_16_1(AbstractContainerScreen<?> var1, PoseStack var2, float var3, int var4, int var5, Operation<Void> var6) {
+      this.lunar$tintContainerBg(() -> var6.call(new Object[]{var1, var2, var3, var4, var5}));
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 17,
+      max = 35
+   )
+   @WrapOperation(
+      method = {"render$v1_20_0", "renderBackground$v1_20_2"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderBg$v1_20_0(Lnet/minecraft/client/gui/GuiGraphics;FII)V"
+      )}
+   )
+   private void lunar$tintContainerBg$v1_20_0(AbstractContainerScreen<?> var1, GuiGraphics var2, float var3, int var4, int var5, Operation<Void> var6) {
+      this.lunar$tintContainerBg(() -> var6.call(new Object[]{var1, var2, var3, var4, var5}));
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      max = 16
+   )
+   @WrapOperation(
+      method = {"render$v1_16_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderLabels$v1_16_1(Lcom/mojang/blaze3d/vertex/PoseStack;II)V"
+      )}
+   )
+   private void lunar$applyTextColor$v1_16_1(AbstractContainerScreen<?> var1, PoseStack var2, int var3, int var4, Operation<Void> var5) {
+      this.lunar$applyTextColor(() -> var5.call(new Object[]{var1, var2, var3, var4}));
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 17,
+      max = 35
+   )
+   @WrapOperation(
+      method = {"render$v1_20_0", "renderContents$v1_21_6"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderLabels$v1_20_0(Lnet/minecraft/client/gui/GuiGraphics;II)V"
+      )}
+   )
+   private void lunar$applyTextColor$v1_20_0(AbstractContainerScreen<?> var1, GuiGraphics var2, int var3, int var4, Operation<Void> var5) {
+      this.lunar$applyTextColor(() -> var5.call(new Object[]{var1, var2, var3, var4}));
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 36
+   )
+   @WrapOperation(
+      method = {"extractContents$v26_1"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractLabels$v26_1(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"
+      )}
+   )
+   private void lunar$applyTextColor$v26_1(AbstractContainerScreen<?> var1, GuiGraphicsExtractor var2, int var3, int var4, Operation<Void> var5) {
+      this.lunar$applyTextColor(() -> var5.call(new Object[]{var1, var2, var3, var4}));
+   }
+
+   @Unique
+   private void lunar$tintContainerBg(Runnable var1) {
+      com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.OHRHORRHHRICOCIHCHORICOCRHRCCO.CCCRIROROCORHRRIIOCIOHRCROIOHH var2 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+         .IIORCRRHHHIHHCRHOICHCRCCHIOHHR();
+      if (!var2.IOCICRORROROHIHORRCOIOOICCRIHO()) {
+         var1.run();
+      } else {
+         com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.OHRHORRHHRICOCIHCHORICOCRHRCCO.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORIHRCRHRRIOHOCICRICOCCRIROCCI(
+            var2.RIIRRIOIHRHRRCRHCRIORRRRROIIRH()
+         );
+
+         try {
+            var1.run();
+         } finally {
+            com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.OHRHORRHHRICOCIHCHORICOCRHRCCO.CIHOHRHCCIIHROIICOIICCHCHRHHOH.IHIIRIIHHRIRRCROICCOIOOOIIRIIC();
+         }
+      }
+   }
+
+   @Unique
+   private void lunar$applyTextColor(Runnable var1) {
+      com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.OHRHORRHHRICOCIHCHORICOCRHRCCO.CCCRIROROCORHRRIIOCIOHRCROIOHH var2 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+         .IIORCRRHHHIHHCRHOICHCRCCHIOHHR();
+      if (!var2.IORIIHICIRIOHCOIRIORRRHORCRIOC()) {
+         var1.run();
+      } else {
+         com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.OHRHORRHHRICOCIHCHORICOCRHRCCO.CIHOHRHCCIIHROIICOIICCHCHRHHOH.CICCCORRCIIORIRHIRRCORRRCOIHCC(
+            var2.IRCHOHRHORHCIOOCHIIORCORHCOOIR()
+         );
+
+         try {
+            var1.run();
+         } finally {
+            com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.OHRHORRHHRICOCIHCHORICOCRHRCCO.CIHOHRHCCIIHROIICOIICCHCHRHHOH.HIIOOHHRRHORIORCORRHRHOCRIIHCC();
+         }
+      }
+   }
+}

@@ -1,0 +1,96 @@
+package dev.renderhud.client.web;
+
+import java.io.IOException;
+import java.lang.reflect.Constructor;
+import java.net.URI;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Locale;
+import java.util.function.Consumer;
+
+/** Virtual file:/// root, independent of the game's working directory. */
+final class LocalUiFileSystem {
+    private static final String RESOURCE_PREFIX = "/__webosr_resources/";
+    private final Path ui;
+    private final Path resources;
+    private final Constructor<?> payload;
+    private final Consumer<String> log;
+    // Original native URL loading can retain the supplied direct pointer after onRequest returns.
+    // Keep immutable resource buffers alive for the complete browser/engine lifetime.
+    private final java.util.Map<Path, ByteBuffer> retained = new java.util.concurrent.ConcurrentHashMap<>();
+
+    LocalUiFileSystem(WebOsrRuntime runtime, Path ui, Consumer<String> log) throws IOException {
+        this.ui = ui.toRealPath();
+        resources = runtime.root.resolve("resources").toRealPath();
+        this.log = log;
+        if (!Files.isRegularFile(this.ui.resolve("index.html"))) throw new IOException("UI root has no index.html");
+        try {
+            payload = runtime.type("handler.FileSystem$Payload")
+                    .getConstructor(ByteBuffer.class, int.class, String.class, int.class);
+        } catch (ReflectiveOperationException e) { throw new IllegalStateException("WebOSR Payload API mismatch", e); }
+    }
+
+    Object proxy(WebOsrRuntime runtime) {
+        return runtime.proxy("handler.FileSystem", (p, method, args) -> {
+            Path file = resolve((String) args[0]);
+            if (method.getName().equals("doesResourceExist")) return file != null;
+            if (!method.getName().equals("onRequest")) throw new UnsupportedOperationException(method.toString());
+            if (file == null) return payload.newInstance(null, 0, "application/octet-stream", 404);
+            try {
+                ByteBuffer bytes = retained.get(file);
+                if (bytes == null) {
+                    byte[] data = Files.readAllBytes(file);
+                    bytes = ByteBuffer.allocateDirect(data.length).order(ByteOrder.nativeOrder());
+                    bytes.put(data).flip();
+                    retained.put(file, bytes);
+                }
+                return payload.newInstance(bytes.duplicate(), bytes.capacity(), mime(file), 200);
+            } catch (IOException e) {
+                log.accept("Cannot read local UI resource: " + e.getMessage());
+                return payload.newInstance(null, 0, "application/octet-stream", 500);
+            }
+        });
+    }
+
+    Path resolve(String url) {
+        try {
+            URI uri = URI.create(url);
+            if (!"file".equalsIgnoreCase(uri.getScheme()) || uri.getAuthority() != null) return null;
+            String path = uri.getPath();
+            if (path == null || !path.startsWith("/") || path.indexOf('\\') >= 0) return null;
+            Path root = path.startsWith(RESOURCE_PREFIX) ? resources : ui;
+            String relative = path.startsWith(RESOURCE_PREFIX) ? path.substring(RESOURCE_PREFIX.length()) : path.substring(1);
+            Path candidate = root.resolve(relative).normalize();
+            if (!candidate.startsWith(root) || !Files.isRegularFile(candidate)) return null;
+            Path real = candidate.toRealPath();
+            return real.startsWith(root) ? real : null;
+        } catch (IllegalArgumentException | IOException e) { return null; }
+    }
+
+    static String mime(Path file) {
+        String name = file.getFileName().toString().toLowerCase(Locale.ROOT);
+        int dot = name.lastIndexOf('.');
+        return switch (dot < 0 ? "" : name.substring(dot + 1)) {
+            case "html", "htm" -> "text/html";
+            case "js", "mjs" -> "application/javascript";
+            case "css" -> "text/css";
+            case "json", "map" -> "application/json";
+            case "svg" -> "image/svg+xml";
+            case "png" -> "image/png";
+            case "jpg", "jpeg" -> "image/jpeg";
+            case "gif" -> "image/gif";
+            case "webp" -> "image/webp";
+            case "ico" -> "image/x-icon";
+            case "woff" -> "font/woff";
+            case "woff2" -> "font/woff2";
+            case "ttf" -> "font/ttf";
+            case "otf" -> "font/otf";
+            case "mp3" -> "audio/mpeg";
+            case "ogg" -> "audio/ogg";
+            case "txt", "imgsrc" -> "text/plain";
+            default -> "application/octet-stream";
+        };
+    }
+}

@@ -1,0 +1,54 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.util.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.client.util.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+import com.moonsworth.lunar.client.util.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import lombok.Generated;
+
+public class RRHICHRIRRRCORIIIOICHIOIROCCRO<T>
+implements HRIIORRRCCIIHRRIOHOHHIHROCIOHI {
+    private final String ORORHOHRRIRCOCHRCROICHORRCHORI;
+    private final T ORHHRHCRIOCIIIHRHRORCRRCOHRCCH;
+
+    @Override
+    public String HHIIROHHHRORHCHHIHRIIRIOCRCCIC(int n) {
+        String string;
+        String string2 = OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RIICCOOIHHCICCHOOIHRRCOHIROOHC(n);
+        T t2 = this.ORHHRHCRIOCIIIHRHRORCRRCOHRCCH;
+        if (t2 instanceof HRIIORRRCCIIHRRIOHOHHIHROCIOHI) {
+            HRIIORRRCCIIHRRIOHOHHIHROCIOHI hRIIORRRCCIIHRRIOHOHHIHROCIOHI = (HRIIORRRCCIIHRRIOHOHHIHROCIOHI)t2;
+            string = hRIIORRRCCIIHRRIOHOHHIHROCIOHI.HHIIROHHHRORHCHHIHRIIRIOCRCCIC(n);
+        } else {
+            string = this.ORHHRHCRIOCIIIHRHRORCRRCOHRCCH.toString();
+        }
+        return string2 + string + " " + this.ORORHOHRRIRCOCHRCROICHORRCHORI;
+    }
+
+    @Generated
+    public String ORHCIRRHIIIOHOCOOIOIRORIOCCICR() {
+        return this.ORORHOHRRIRCOCHRCROICHORRCHORI;
+    }
+
+    @Generated
+    public T HCHIRIIOICCHRORRHCHHCHRIRROIOC() {
+        return this.ORHHRHCRIOCIIIHRHRORCRRCOHRCCH;
+    }
+
+    @Generated
+    private RRHICHRIRRRCORIIIOICHIOIROCCRO(String string, T t2) {
+        super();
+        this.ORORHOHRRIRCOCHRCROICHORRCHORI = string;
+        this.ORHHRHCRIOCIIIHRHRORCRRCOHRCCH = t2;
+    }
+
+    @Generated
+    public static <T> RRHICHRIRRRCORIIIOICHIOIROCCRO<T> COCIOCRRHIIRIROIHICIROOIIHCHIR(String string, T t2) {
+        return new RRHICHRIRRRCORIIIOICHIOIROCCRO<T>(string, t2);
+    }
+}
+

@@ -1,0 +1,11 @@
+package com.moonsworth.lunar.modern.optifine.wrapper;
+
+import com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH.CCCRIROROCORHRRIIOCIOHRCROIOHH.OHOICORIHCIHIRCCHHCIRHIIICOOIH;
+import net.optifine.Config;
+
+public class CCCRIROROCORHRRIIOCIOHRCROIOHH extends OHOICORIHCIHIRCCHHCIRHIIICOOIH {
+   @Override
+   public boolean RCORRCHOIOHIHOIHRICHHRCOIHIRRC() {
+      return !Config.isFastRender() && !Config.isAntialiasing();
+   }
+}

@@ -1,0 +1,82 @@
+Yn0 = () => {
+    const [e, t] = m.useState(null),
+      [r, o] = m.useState({ x: 0, y: 0 }),
+      [n, s] = m.useState({ x: 0, y: 0 }),
+      l = m.useMemo(
+        () =>
+          new Map([
+            [i4.FRIENDS, i.jsx(Nn0, {}, "friends")],
+            [i4.BROWSER, i.jsx(En0, {}, "browser")],
+            [i4.HOSTED_WORLDS_CONFIRMATION, i.jsx(Gn0, {}, "language")],
+            [i4.LOCKER_SETTINGS, i.jsx(i31, {}, "lockerSettings")],
+            [i4.SB_STORAGE_OVERLAY_SETTINGS, i.jsx($n0, {}, "sbStorageOverlaySettings")],
+            [i4.ACCOUNT_SETTINGS, i.jsx(Vn0, {}, "accountSettings")],
+            [i4.ACCOUNT_SWITCHER, i.jsx(Wn0, {}, "accountSwitcher")],
+            [i4.THEME_SELECTOR, i.jsx(Kn0, {}, "themeSelector")],
+            [i4.SOCIAL_LINK, i.jsx(Zn0, {}, "socialLink")],
+          ]),
+        [],
+      ),
+      [a, c] = m.useState(void 0),
+      [u, d] = m.useState({ button: "", description: "", title: "", username: "", uuid: "" }),
+      C = (x) => {
+        const F = x.detail;
+        if (F.state) {
+          if (F.overlay == i4.HOSTED_WORLDS_CONFIRMATION) {
+            const L = x.detail.params;
+            d(L);
+          }
+          (l.forEach((L, w) => {
+            if (w == F.overlay) {
+              c(L);
+              return;
+            }
+          }),
+            v9({
+              level: "info",
+              category: "bridge.overlay",
+              message: "Overlay",
+              data: { overlay: F.overlay, state: F.params },
+            }));
+        } else c(void 0);
+      };
+    m.useEffect(
+      () => (
+        H.subscribe("overlay", C),
+        () => {
+          H.unsubscribe("overlay", C);
+        }
+      ),
+      [],
+    );
+    const h = m.useMemo(
+        () => ({
+          activeConversationTab: e,
+          setActiveConversationTab: t,
+          chatBoxPos: r,
+          setChatBoxPos: o,
+        }),
+        [e, r],
+      ),
+      g = m.useMemo(() => ({ playerListPos: n, setPlayerListPos: s }), [n]),
+      v = m.useMemo(
+        () => ({
+          button: (u == null ? void 0 : u.button) ?? "",
+          description: (u == null ? void 0 : u.description) ?? "",
+          title: (u == null ? void 0 : u.title) ?? "",
+          username: (u == null ? void 0 : u.username) ?? "",
+          uuid: (u == null ? void 0 : u.uuid) ?? "",
+        }),
+        [u],
+      );
+    return i.jsx(Mf.Provider, {
+      value: h,
+      children: i.jsx(M31.Provider, {
+        value: g,
+        children: i.jsx(k31.Provider, {
+          value: v,
+          children: a != null && i.jsx($F2, { children: a }),
+        }),
+      }),
+    });
+  }

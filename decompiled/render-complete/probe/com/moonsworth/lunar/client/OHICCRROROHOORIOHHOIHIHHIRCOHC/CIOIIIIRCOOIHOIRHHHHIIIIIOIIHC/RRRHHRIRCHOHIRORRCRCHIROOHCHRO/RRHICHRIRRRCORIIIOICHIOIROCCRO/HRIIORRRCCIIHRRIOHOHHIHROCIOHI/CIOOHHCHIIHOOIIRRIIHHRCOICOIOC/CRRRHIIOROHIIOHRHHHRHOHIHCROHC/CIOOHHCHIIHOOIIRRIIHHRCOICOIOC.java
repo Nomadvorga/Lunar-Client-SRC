@@ -1,0 +1,83 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.RRHICHRIRRRCORIIIOICHIOIROCCRO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.RHRIIIOICIOOICOHOIHHIIRORHORIR;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.ORROHCOIIRHIHRRRICICIHOOCIOIRO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import java.util.HashSet;
+import java.util.Set;
+import lombok.Generated;
+import net.kyori.adventure.text.format.NamedTextColor;
+
+public enum CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    HEALER(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICICICCCCIIOIROIRHRCROICORCHII().IOCICHORHRRHCHHCCCIHOHHRCCIRRH(), "Healer", NamedTextColor.LIGHT_PURPLE),
+    ARCHER(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICICICCCCIIOIROIRHRCROICORCHII().RCOHCCOOOROHRCCCCHRHRCIORHOOCI(), "Archer", NamedTextColor.GREEN),
+    TANK(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICICICCCCIIOIROIRHRCROICORCHII().OCCIROHOCRHICIHCIOIIIOCOCIHICH(), "Tank", NamedTextColor.GRAY),
+    MAGE(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICICICCCCIIOIROIRHRCROICORCHII().CCHHRRRICHIROORIOIORRROOCIRIHR(), "Mage", NamedTextColor.AQUA),
+    BERSERK(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICICICCCCIIOIROIRHRCROICORCHII().OOCHHRRHIRRCCIIHCIIICOIOOICCHH(), "Berserk", NamedTextColor.RED);
+
+    private final char firstLetter = this.name().charAt(0);
+    private final RHRIIIOICIOOICOHOIHHIIRORHORIR item;
+    private final String chatDisplayName;
+    private final NamedTextColor color;
+
+    private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOOIOHCCCRHHIIRHHIORRIOIRORICO oOOIOHCCCRHHIIRHHIORRIOIRORICO, String string2, NamedTextColor namedTextColor) {
+        this.item = OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC().OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(oOOIOHCCCRHHIIRHHIORRIOIRORICO);
+        this.chatDisplayName = string2;
+        this.color = namedTextColor;
+    }
+
+    public static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC fromFirstLetter(char c) {
+        for (CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC : CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.values()) {
+            if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.firstLetter != c) continue;
+            return cIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        }
+        CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(new IllegalStateException("Unrecognized first letter: " + c), "DungeonClass");
+        return null;
+    }
+
+    public static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC fromDisplayName(String string) {
+        for (CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC : CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.values()) {
+            if (!cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.chatDisplayName.equals(string)) continue;
+            return cIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        }
+        return null;
+    }
+
+    public char getFirstLetter() {
+        return this.chatDisplayName.charAt(0);
+    }
+
+    public static Set<String> ids() {
+        HashSet<String> hashSet = new HashSet<String>();
+        for (CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC : CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.values()) {
+            hashSet.add(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.chatDisplayName);
+        }
+        return hashSet;
+    }
+
+    @Generated
+    public RHRIIIOICIOOICOHOIHHIIRORHORIR getItem() {
+        return this.item;
+    }
+
+    @Generated
+    public String getChatDisplayName() {
+        return this.chatDisplayName;
+    }
+
+    @Generated
+    public NamedTextColor getColor() {
+        return this.color;
+    }
+
+    static {
+    }
+}
+

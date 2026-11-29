@@ -1,0 +1,115 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.IROORICIORORHHCIRCHOCRHIOOCHHR;
+
+import com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.CIIRCOCIRRROCRCICORRRIOCRRIRRC;
+import com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.HCIIOIIIRHRICOHCRICCRRHICHORRI;
+import com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH.HIIRRCRRCIICRRIRICCOHRROHIOICO;
+import com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR;
+import java.lang.annotation.Annotation;
+import java.lang.reflect.AnnotatedElement;
+import java.lang.reflect.AnnotatedType;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+public final class RHHIHCHCOHORHOCHRHCIIHRCIRIOOR implements AnnotatedElement {
+   private final CCCRIROROCORHRRIIOCIOHRCROIOHH<?, ?> RHCIRRORCOIOOICOIHIHOIIRHIHOHO;
+   private final int HHIIRHIOHIICIOIIOCRRHCHOCRCCOH;
+   private final IRHHIIIRICCRCHHCHHIRHIIOOOIRRI<?> RHOHIIICHIRCRRIRCRHHIOIHICRRHC;
+   private final CIIRCOCIRRROCRCICORRRIOCRRIRRC<Annotation> RRHRCIROCICRROHHHHHCRICIOIORCI;
+   private final AnnotatedType COHOIIHRICOORCOORRCRHRCRCHIIOR;
+
+   RHHIHCHCOHORHOCHRHCIIHRCIRIOOR(
+      CCCRIROROCORHRRIIOCIOHRCROIOHH<?, ?> var1, int var2, IRHHIIIRICCRCHHCHHIRHIIOOOIRRI<?> var3, Annotation[] var4, AnnotatedType var5
+   ) {
+      this.RHCIRRORCOIOOICOIHIHOIIRHIHOHO = var1;
+      this.HHIIRHIOHIICIOIIOCRRHCHOCRCCOH = var2;
+      this.RHOHIIICHIRCRRIRCRHHIOIHICRRHC = var3;
+      this.RRHRCIROCICRROHHHHHCRICIOIORCI = CIIRCOCIRRROCRCICORRRIOCRRIRRC.RCIRIOHCCOHCHIHOHIORCIIRCCIIOH(var4);
+      this.COHOIIHRICOORCOORRCRHRCRCHIIOR = var5;
+   }
+
+   public IRHHIIIRICCRCHHCHHIRHIIOOOIRRI<?> IORRCOCIHHOCCCORIOHRCCCIOHIIIO() {
+      return this.RHOHIIICHIRCRRIRCRHHIOIHICRRHC;
+   }
+
+   public CCCRIROROCORHRRIIOCIOHRCROIOHH<?, ?> ICROOHOIRCOIIOCOOIRIIIHROIOOHO() {
+      return this.RHCIRRORCOIOOICOIHIHOIIRHIHOHO;
+   }
+
+   @Override
+   public boolean isAnnotationPresent(Class<? extends Annotation> var1) {
+      return this.getAnnotation(var1) != null;
+   }
+
+   @Nullable
+   @Override
+   public <A extends Annotation> A getAnnotation(Class<A> var1) {
+      COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var1);
+      HIIRRCRRCIICRRIRICCOHRROHIOICO var2 = this.RRHRCIROCICRROHHHHHCRICIOIORCI.COCHRCIRHHRCROOORIHRCIRHRHHCIH();
+
+      while (var2.hasNext()) {
+         Annotation var3 = (Annotation)var2.next();
+         if (var1.isInstance(var3)) {
+            return (A)var1.cast(var3);
+         }
+      }
+
+      return null;
+   }
+
+   @Override
+   public Annotation[] getAnnotations() {
+      return this.getDeclaredAnnotations();
+   }
+
+   @Override
+   public <A extends Annotation> A[] getAnnotationsByType(Class<A> var1) {
+      return (A[])this.getDeclaredAnnotationsByType(var1);
+   }
+
+   @Override
+   public Annotation[] getDeclaredAnnotations() {
+      return this.RRHRCIROCICRROHHHHHCRICIOIORCI.toArray(new Annotation[0]);
+   }
+
+   @Nullable
+   @Override
+   public <A extends Annotation> A getDeclaredAnnotation(Class<A> var1) {
+      COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var1);
+      return HCIIOIIIRHRICOHCRICCRRHICHORRI.IHCOHCICCORIIRCIRIORIICICHOIRC(this.RRHRCIROCICRROHHHHHCRICIOIORCI)
+         .<A>RIOIRIHCHROIIIOOROCHIHCCHIHIIC(var1)
+         .ROCRIRIORHHRIRIIHOICOCCOCHICOR()
+         .orNull();
+   }
+
+   @Override
+   public <A extends Annotation> A[] getDeclaredAnnotationsByType(Class<A> var1) {
+      return (A[])HCIIOIIIRHRICOHCRICCRRHICHORRI.IHCOHCICCORIIRCIRIORIICICHOIRC(this.RRHRCIROCICRROHHHHHCRICIOIORCI)
+         .RIOIRIHCHROIIIOOROCHIHCCHIHIIC(var1)
+         .RHRHOHOIRROICORHCRHHCOROCORIOO(var1);
+   }
+
+   public AnnotatedType getAnnotatedType() {
+      return this.COHOIIHRICOORCOORRCRHRCRCHIIOR;
+   }
+
+   @Override
+   public boolean equals(@Nullable Object var1) {
+      if (!(var1 instanceof RHHIHCHCOHORHOCHRHCIIHRCIRIOOR)) {
+         return false;
+      } else {
+         RHHIHCHCOHORHOCHRHCIIHRCIRIOOR var2 = (RHHIHCHCOHORHOCHRHCIIHRCIRIOOR)var1;
+         return this.HHIIRHIOHIICIOIIOCRRHCHOCRCCOH == var2.HHIIRHIOHIICIOIIOCRRHCHOCRCCOH
+            && this.RHCIRRORCOIOOICOIHIHOIIRHIHOHO.equals(var2.RHCIRRORCOIOOICOIHIHOIIRHIHOHO);
+      }
+   }
+
+   @Override
+   public int hashCode() {
+      return this.HHIIRHIOHIICIOIIOCRRHCHOCRCCOH;
+   }
+
+   @Override
+   public String toString() {
+      return this.RHOHIIICHIRCRRIRCRHHIOIHICRRHC + " arg" + this.HHIIRHIOHIICIOIIOCRRHCHOCRCCOH;
+   }
+}

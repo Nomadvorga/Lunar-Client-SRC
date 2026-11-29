@@ -1,0 +1,82 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI
+class RORHIICOCCORRHOOCIHRHRCOCRHHOR<V> implements CICRCCRIICCIIOHIIOHOCRRIHCOCHI<V> {
+   static final CICRCCRIICCIIOHIIOHOCRRIHCOCHI<?> OHCOOHROHCIHHORIIHRRHCHCHCICOI = new RORHIICOCCORRHOOCIHRHRCOCRHHOR(null);
+   private static final Logger OOIHOHRHOCRRORHHRCCICICRRIOROR = Logger.getLogger(RORHIICOCCORRHOOCIHRHRCOCRHHOR.class.getName());
+   @Nullable
+   private final V HRCRCCRROOOHIICIIHIHHRHIHOOIIR;
+
+   RORHIICOCCORRHOOCIHRHRCOCRHHOR(@Nullable V var1) {
+      this.HRCRCCRROOOHIICIIHIHHRHIHOOIIR = (V)var1;
+   }
+
+   @Override
+   public void addListener(Runnable var1, Executor var2) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1, "Runnable was null."
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var2, "Executor was null."
+      );
+
+      try {
+         var2.execute(var1);
+      } catch (RuntimeException var4) {
+         OOIHOHRHOCRRORHHRCCICICRRIOROR.log(Level.SEVERE, "RuntimeException while executing runnable " + var1 + " with executor " + var2, (Throwable)var4);
+      }
+   }
+
+   @Override
+   public boolean cancel(boolean var1) {
+      return false;
+   }
+
+   @Override
+   public V get() {
+      return this.HRCRCCRROOOHIICIIHIHHRHIHOOIIR;
+   }
+
+   @Override
+   public V get(long var1, TimeUnit var3) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var3
+      );
+      return this.get();
+   }
+
+   @Override
+   public boolean isCancelled() {
+      return false;
+   }
+
+   @Override
+   public boolean isDone() {
+      return true;
+   }
+
+   @Override
+   public String toString() {
+      return super.toString() + "[status=SUCCESS, result=[" + this.HRCRCCRROOOHIICIIHIHHRHIHOOIIR + "]]";
+   }
+
+   static final class OROIHROHIRIOOOCCICOOOICHRCOCHI<V>
+      extends com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OCHHHRRCORHOOIICIROCOCIORICCOH<V> {
+      OROIHROHIRIOOOCCICOOOICHRCOCHI(Throwable var1) {
+         this.setException(var1);
+      }
+   }
+
+   static final class RHCIRCIHHHIORORHORCHCOIHCRHRHR<V>
+      extends com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OCHHHRRCORHOOIICIROCOCIORICCOH<V> {
+      RHCIRCIHHHIORORHORCHCOIHCRHRHR() {
+         this.cancel(false);
+      }
+   }
+}

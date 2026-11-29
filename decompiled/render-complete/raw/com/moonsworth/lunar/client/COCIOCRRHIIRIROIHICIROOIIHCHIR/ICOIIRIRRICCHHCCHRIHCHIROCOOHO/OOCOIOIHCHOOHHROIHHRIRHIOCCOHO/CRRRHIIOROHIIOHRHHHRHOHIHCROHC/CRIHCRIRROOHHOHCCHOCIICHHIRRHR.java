@@ -1,0 +1,123 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH;
+import lombok.Generated;
+
+public class CRIHCRIRROOHHOHCCHOCIICHHIRRHR
+extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    private static final HHHIHHHCCHIORIOORIHOICHOORCOOR HOCRCCHHRCHRRHHHHORCRRICRIIRHO = HHHIHHHCCHIORIOORIHOICHOORCOOR.create("lunar", "icons/assets/arrow-up-17x17-small.png");
+    private static final HHHIHHHCCHIORIOORIHOICHOORCOOR CCCROIROROIIRICIRRHOIIHRIHOCHI = HHHIHHHCCHIORIOORIHOICHOORCOOR.create("lunar", "icons/assets/arrow-down-17x17-small.png");
+    private String text;
+    private Runnable HRCOICCHOHOIRICIRHIRROHHOOICOC;
+    private Runnable OHHRCOCRHCCCRIRIIRHOOIICOORHOO;
+    private boolean isFirst;
+    private boolean IHIIICIOHOROCIIRHRRRHCHIIIOOIH;
+    private final com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO OOROHHHOHHOIHRIRICCHROOHRCHCCH;
+
+    public CRIHCRIRROOHHOHCCHOCIICHHIRRHR(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, String string) {
+        this(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, string, HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCIICRCIIOOHOCOROCCIIOHIRHIIR());
+    }
+
+    public CRIHCRIRROOHHOHCCHOCIICHHIRRHR(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, String string, com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        super(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+        this.text = string;
+        this.OOROHHHOHHOIHRIRICCHROOHRCHCCH = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+    }
+
+    @Override
+    public void update() {
+    }
+
+    @Override
+    public void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, float f, float f2, boolean bl) {
+        boolean bl2;
+        boolean bl3 = bl && this.COCIOCRRHIIRIROIHICIROOIIHCHIR(f, f2);
+        ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, this.x, this.y, this.width, this.height, 0.5f, -820044001, -820175587);
+        float f3 = this.height - 8.0f;
+        float f4 = this.y + 4.0f;
+        float f5 = this.x + 4.0f;
+        float f6 = this.x + this.height + 4.0f;
+        boolean bl4 = !this.isFirst && bl3 && f >= this.x && f < this.x + this.height;
+        boolean bl5 = bl2 = !this.IHIIICIOHOROCIIRHRRRHCHIIIOOIH && bl3 && f >= this.x + this.height && f < this.x + 2.0f * this.height;
+        if (!this.isFirst) {
+            ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, HOCRCCHHRCHRRHHHHORCRRICRIIRHO, f5, f4, f3, f3, bl4 ? -1 : -1342177281);
+        }
+        if (!this.IHIIICIOHOROCIIRHRRRHCHIIIOOIH) {
+            ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, CCCROIROROIIRICIRRHOIIHRIHOCHI, f6, f4, f3, f3, bl2 ? -1 : -1342177281);
+        }
+        this.OOROHHHOHHOIHRIRICCHROOHRCHCCH.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, this.text, this.x + 2.0f * this.height + 4.0f, this.y + this.height / 2.0f - ((float)this.OOROHHHOHHOIHRIRICCHROOHRCHCCH.getHeight() + 4.0f) / 2.0f, bl3 ? -1 : -1342177281);
+    }
+
+    @Override
+    public boolean CORCRIRHROCICICHRHCIRCIHRHCIIO(float f, float f2, int n) {
+        if (!this.COCIOCRRHIIRIROIHICIROOIIHCHIR(f, f2)) {
+            return super.CORCRIRHROCICICHRHCIRCIHRHCIIO(f, f2, n);
+        }
+        if (!this.isFirst && f >= this.x && f < this.x + this.height) {
+            if (this.HRCOICCHOHOIRICIRHIRROHHOOICOC != null) {
+                this.HRCOICCHOHOIRICIRHIRROHHOOICOC.run();
+            }
+            return true;
+        }
+        if (!this.IHIIICIOHOROCIIRHRRRHCHIIIOOIH && f >= this.x + this.height && f < this.x + 2.0f * this.height) {
+            if (this.OHHRCOCRHCCCRIRIIRHOOIICOORHOO != null) {
+                this.OHHRCOCRHCCCRIRIIRHOOIICOORHOO.run();
+            }
+            return true;
+        }
+        return super.CORCRIRHROCICICHRHCIRCIHRHCIIO(f, f2, n);
+    }
+
+    @Override
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(char c, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+    }
+
+    @Override
+    public void close() {
+    }
+
+    @Generated
+    public String getText() {
+        return this.text;
+    }
+
+    @Generated
+    public void setText(String string) {
+        this.text = string;
+    }
+
+    @Generated
+    public void HRRIHIOIRHRCOCIHRHIRIHRROCOOHI(Runnable runnable) {
+        this.HRCOICCHOHOIRICIRHIRROHHOOICOC = runnable;
+    }
+
+    @Generated
+    public void RCORHCHCCORHIOICHIHCOOHHHOOHHH(Runnable runnable) {
+        this.OHHRCOCRHCCCRIRIIRHOOIICOORHOO = runnable;
+    }
+
+    @Generated
+    public void RORIIRIHCOCCRRORHRIHRRROOOHOOO(boolean bl) {
+        this.isFirst = bl;
+    }
+
+    @Generated
+    public void CHCOIIHRHRCOHROOORCOHHHCIRHCHI(boolean bl) {
+        this.IHIIICIOHOROCIIRHRRRHCHIIIOOIH = bl;
+    }
+
+    static {
+    }
+}
+

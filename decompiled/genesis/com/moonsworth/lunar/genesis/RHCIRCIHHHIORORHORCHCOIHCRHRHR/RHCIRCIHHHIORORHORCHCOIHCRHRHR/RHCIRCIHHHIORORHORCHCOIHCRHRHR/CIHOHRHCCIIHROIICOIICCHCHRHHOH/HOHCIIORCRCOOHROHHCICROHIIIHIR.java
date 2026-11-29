@@ -1,0 +1,456 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH;
+
+import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import com.google.errorprone.annotations.concurrent.LazyInit;
+import java.io.InvalidObjectException;
+import java.io.ObjectInputStream;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.NavigableSet;
+import java.util.SortedSet;
+import java.util.Spliterator;
+import java.util.Spliterators.AbstractSpliterator;
+import java.util.function.Consumer;
+import java.util.stream.Collector;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   serializable = true,
+   emulated = true
+)
+public abstract class HOHCIIORCRCOOHROHHCICROHIIIHIR<E> extends IORIOHRIRCHHOROIIIRIHHOIROIHRO<E> implements HOHCICRCRCCOIHRHIRCRROIORCCHII<E>, NavigableSet<E> {
+   static final int CCIORIHOCOHORHIIHOHIICRHIIIHIH = 1301;
+   final transient Comparator<? super E> ICCOIOIIHOICCIHHCHOICROCCHCCCH;
+   @LazyInit
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   transient HOHCIIORCRCOOHROHHCICROHIIIHIR<E> CRCHCHRCIOCORHRRCRROHOHHCRRIHC;
+
+   public static <E> Collector<E, ?, HOHCIIORCRCOOHROHHCICROHIIIHIR<E>> toImmutableSortedSet(Comparator<? super E> var0) {
+      return RROHRHCCHOHRRRCIOHHIICIRHRICCC.toImmutableSortedSet(var0);
+   }
+
+   static <E> CIHIORCICOOCHOHOIRIICICOIRRRHI<E> IIRRCOIICHHCIOHHOOIOHIHIHHCHCR(Comparator<? super E> var0) {
+      return (CIHIORCICOOCHOHOIRIICICOIRRRHI<E>)(RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI().equals(var0)
+         ? CIHIORCICOOCHOHOIRIICICOIRRRHI.IIRIORICIOOORIRHOIHHOCHCRCORHC
+         : new CIHIORCICOOCHOHOIRIICICOIRRRHI<>(CIIRCOCIRRROCRCICORRRIOCRRIRRC.HRIOHCOHCIOHCIHIOCCRCCHIROCOOR(), var0));
+   }
+
+   public static <E> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> CIHOOROHHCIIRIIOIRICICIHCCIHRO() {
+      return (HOHCIIORCRCOOHROHHCICROHIIIHIR<E>)CIHIORCICOOCHOHOIRIICICOIRRRHI.IIRIORICIOOORIRHOIHHOCHCRCORHC;
+   }
+
+   public static <E extends Comparable<? super E>> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> RHHIHCHCOHORHOCHRHCIIHRCIRIOOR(E var0) {
+      return new CIHIORCICOOCHOHOIRIICICOIRRRHI<>(
+         CIIRCOCIRRROCRCICORRRIOCRRIRRC.CIOHCRRCROROHOCHHRCHOHRCROIICO((E)var0), RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI()
+      );
+   }
+
+   public static <E extends Comparable<? super E>> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> CIHOHRHCCIIHROIICOIICCHCHRHHOH(E var0, E var1) {
+      return RHCIRCIHHHIORORHORCHCOIHCRHRHR(RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI(), 2, (E[])(new Comparable[]{var0, var1}));
+   }
+
+   public static <E extends Comparable<? super E>> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> OROIHROHIRIOOOCCICOOOICHRCOCHI(E var0, E var1, E var2) {
+      return RHCIRCIHHHIORORHORCHCOIHCRHRHR(RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI(), 3, (E[])(new Comparable[]{var0, var1, var2}));
+   }
+
+   public static <E extends Comparable<? super E>> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> OROIHROHIRIOOOCCICOOOICHRCOCHI(E var0, E var1, E var2, E var3) {
+      return RHCIRCIHHHIORORHORCHCOIHCRHRHR(RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI(), 4, (E[])(new Comparable[]{var0, var1, var2, var3}));
+   }
+
+   public static <E extends Comparable<? super E>> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> OROIHROHIRIOOOCCICOOOICHRCOCHI(E var0, E var1, E var2, E var3, E var4) {
+      return RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+         RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI(), 5, (E[])(new Comparable[]{var0, var1, var2, var3, var4})
+      );
+   }
+
+   public static <E extends Comparable<? super E>> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      E var0, E var1, E var2, E var3, E var4, E var5, E... var6
+   ) {
+      Comparable[] var7 = new Comparable[6 + var6.length];
+      var7[0] = var0;
+      var7[1] = var1;
+      var7[2] = var2;
+      var7[3] = var3;
+      var7[4] = var4;
+      var7[5] = var5;
+      System.arraycopy(var6, 0, var7, 6, var6.length);
+      return RHCIRCIHHHIORORHORCHCOIHCRHRHR(RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI(), var7.length, (E[])var7);
+   }
+
+   public static <E extends Comparable<? super E>> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> OROIHROHIRIOOOCCICOOOICHRCOCHI(E[] var0) {
+      return RHCIRCIHHHIORORHORCHCOIHCRHRHR(RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI(), var0.length, (E[])((Object[])var0.clone()));
+   }
+
+   public static <E> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> RORHIICOCCORRHOOCIHRHRCOCRHHOR(Iterable<? extends E> var0) {
+      RIIRCHROICOICIIOHCRRRIRRROCORI var1 = RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI();
+      return ORHIICHHOORORCHROCCICIIICCRHHI(var1, var0);
+   }
+
+   public static <E> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> COCRRIIORICRHHIIIIORHRCHRIOCHR(Collection<? extends E> var0) {
+      RIIRCHROICOICIIOHCRRRIRRROCORI var1 = RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI();
+      return ORHIICHHOORORCHROCCICIIICCRHHI(var1, var0);
+   }
+
+   public static <E> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> IRHHIIIRICCRCHHCHHIRHIIOOOIRRI(Iterator<? extends E> var0) {
+      RIIRCHROICOICIIOHCRRRIRRROCORI var1 = RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI();
+      return OROIHROHIRIOOOCCICOOOICHRCOCHI(var1, var0);
+   }
+
+   public static <E> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> OROIHROHIRIOOOCCICOOOICHRCOCHI(Comparator<? super E> var0, Iterator<? extends E> var1) {
+      return new HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<E>(var0).IROORICIORORHHCIRCHOCRHIOOCHHR(var1).OCHCHHOIOHOHRHCOIRRRRCRIORROCI();
+   }
+
+   public static <E> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> ORHIICHHOORORCHROCCICIIICCRHHI(Comparator<? super E> var0, Iterable<? extends E> var1) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var0
+      );
+      boolean var2 = OCRRCCIOIOHIIICHIHRCOOHRORHIOI.hasSameComparator(var0, var1);
+      if (var2 && var1 instanceof HOHCIIORCRCOOHROHHCICROHIIIHIR) {
+         HOHCIIORCRCOOHROHHCICROHIIIHIR var3 = (HOHCIIORCRCOOHROHHCICROHIIIHIR)var1;
+         if (!var3.isPartialView()) {
+            return var3;
+         }
+      }
+
+      Object[] var4 = OICRCCIHHCROIIIRRIOIIOOOHOHOIC.toArray(var1);
+      return RHCIRCIHHHIORORHORCHCOIHCRHRHR(var0, var4.length, (E[])var4);
+   }
+
+   public static <E> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> ORHIICHHOORORCHROCCICIIICCRHHI(Comparator<? super E> var0, Collection<? extends E> var1) {
+      return ORHIICHHOORORCHROCCICIIICCRHHI(var0, var1);
+   }
+
+   public static <E> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> RHCIRCIHHHIORORHORCHCOIHCRHRHR(SortedSet<E> var0) {
+      Comparator var1 = OCRRCCIOIOHIIICHIHRCOOHRORHIOI.comparator(var0);
+      CIIRCOCIRRROCRCICORRRIOCRRIRRC var2 = CIIRCOCIRRROCRCICORRRIOCRRIRRC.HORHHICRICRIRORRRICCCOOHOHHIHI(var0);
+      return var2.isEmpty() ? IIRRCOIICHHCIOHHOOIOHIHIHHCHCR(var1) : new CIHIORCICOOCHOHOIRIICICOIRRRHI<>(var2, var1);
+   }
+
+   static <E> HOHCIIORCRCOOHROHHCICROHIIIHIR<E> RHCIRCIHHHIORORHORCHCOIHCRHRHR(Comparator<? super E> var0, int var1, E... var2) {
+      if (var1 == 0) {
+         return IIRRCOIICHHCIOHHOOIOHIHIHHCHCR(var0);
+      } else {
+         CHORRCOHCRROIOCRHRCCHRIIIHCHIR.checkElementsNotNull(var2, var1);
+         Arrays.sort(var2, 0, var1, var0);
+         int var3 = 1;
+
+         for (int var4 = 1; var4 < var1; var4++) {
+            Object var5 = var2[var4];
+            Object var6 = var2[var3 - 1];
+            if (var0.compare(var5, var6) != 0) {
+               var2[var3++] = var5;
+            }
+         }
+
+         Arrays.fill(var2, var3, var1, null);
+         return new CIHIORCICOOCHOHOIRIICICOIRRRHI<>(CIIRCOCIRRROCRCICORRRIOCRRIRRC.OROIHROHIRIOOOCCICOOOICHRCOCHI(var2, var3), var0);
+      }
+   }
+
+   public static <E> HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<E> ORIRROORIIOOHHOHRIHCCRRHIORIOI(Comparator<E> var0) {
+      return new HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<>(var0);
+   }
+
+   public static <E extends Comparable<?>> HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<E> ROCIOCCCOHOOORORIHRRHRRCROICIC() {
+      return new HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<>(Collections.reverseOrder());
+   }
+
+   public static <E extends Comparable<?>> HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<E> ROHCRIHCHOOHCIHOIOHHHRRIRROHCO() {
+      return new HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<>(RIIRCHROICOICIIOHCRRRIRRROCORI.RIOCIOORCRRICIOIRCCOICRIIRIOHI());
+   }
+
+   int unsafeCompare(Object var1, Object var2) {
+      return unsafeCompare(this.ICCOIOIIHOICCIHHCHOICROCCHCCCH, var1, var2);
+   }
+
+   static int unsafeCompare(Comparator<?> var0, Object var1, Object var2) {
+      return var0.compare(var1, var2);
+   }
+
+   HOHCIIORCRCOOHROHHCICROHIIIHIR(Comparator<? super E> var1) {
+      this.ICCOIOIIHOICCIHHCHOICROCCHCCCH = var1;
+   }
+
+   @Override
+   public Comparator<? super E> comparator() {
+      return this.ICCOIOIIHOICCIHHCHOICROCCHCCCH;
+   }
+
+   @Override
+   public abstract HIIRRCRRCIICRRIRICCOHRROHIOICO<E> COCHRCIRHHRCROOORIHRCIRHRHHCIH();
+
+   public HOHCIIORCRCOOHROHHCICROHIIIHIR<E> IORIOHRIRCHHOROIIIRIHHOIROIHRO(E var1) {
+      return this.CRROROCORRCIRRHIIORHICIRIHICIH((E)var1, false);
+   }
+
+   public HOHCIIORCRCOOHROHHCICROHIIIHIR<E> CRROROCORRCIRRHIIORHICIRIHICIH(E var1, boolean var2) {
+      return this.CRRCORCHIOCRROCCCHRORCOORCCRCI(
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+            (E)var1
+         ),
+         var2
+      );
+   }
+
+   public HOHCIIORCRCOOHROHHCICROHIIIHIR<E> IRHHIIIRICCRCHHCHHIRHIIOOOIRRI(E var1, E var2) {
+      return this.OROIHROHIRIOOOCCICOOOICHRCOCHI((E)var1, true, (E)var2, false);
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   public HOHCIIORCRCOOHROHHCICROHIIIHIR<E> OROIHROHIRIOOOCCICOOOICHRCOCHI(E var1, boolean var2, E var3, boolean var4) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var3
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkArgument(
+         this.ICCOIOIIHOICCIHHCHOICROCCHCCCH.compare((E)var1, (E)var3) <= 0
+      );
+      return this.RHCIRCIHHHIORORHORCHCOIHCRHRHR((E)var1, var2, (E)var3, var4);
+   }
+
+   public HOHCIIORCRCOOHROHHCICROHIIIHIR<E> HOHCIIORCRCOOHROHHCICROHIIIHIR(E var1) {
+      return this.OCHHHRRCORHOOIICIROCOCIORICCOH((E)var1, true);
+   }
+
+   public HOHCIIORCRCOOHROHHCICROHIIIHIR<E> OCHHHRRCORHOOIICIROCOCIORICCOH(E var1, boolean var2) {
+      return this.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR(
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+            (E)var1
+         ),
+         var2
+      );
+   }
+
+   abstract HOHCIIORCRCOOHROHHCICROHIIIHIR<E> CRRCORCHIOCRROCCCHRORCOORCCRCI(E var1, boolean var2);
+
+   abstract HOHCIIORCRCOOHROHHCICROHIIIHIR<E> RHCIRCIHHHIORORHORCHCOIHCRHRHR(E var1, boolean var2, E var3, boolean var4);
+
+   abstract HOHCIIORCRCOOHROHHCICROHIIIHIR<E> RHHIHCHCOHORHOCHRHCIIHRCIRIOOR(E var1, boolean var2);
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   @Override
+   public E lower(E var1) {
+      return CHRIIOHRRICCRRCRHHRHCHHHRRCIIH.getNext(this.CRROROCORRCIRRHIIORHICIRIHICIH((E)var1, false).IIIHRHHIRHIOIIRRRHCIRRHICHRCOC(), null);
+   }
+
+   @Override
+   public E floor(E var1) {
+      return CHRIIOHRRICCRRCRHHRHCHHHRRCIIH.getNext(this.CRROROCORRCIRRHIIORHICIRIHICIH((E)var1, true).IIIHRHHIRHIOIIRRRHCIRRHICHRCOC(), null);
+   }
+
+   @Override
+   public E ceiling(E var1) {
+      return OICRCCIHHCROIIIRRIOIIOOOHOHOIC.getFirst(this.OCHHHRRCORHOOIICIROCOCIORICCOH((E)var1, true), null);
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   @Override
+   public E higher(E var1) {
+      return OICRCCIHHCROIIIRRIOIIOOOHOHOIC.getFirst(this.OCHHHRRCORHOOIICIROCOCIORICCOH((E)var1, false), null);
+   }
+
+   @Override
+   public E first() {
+      return this.COCHRCIRHHRCROOORIHRCIRHRHHCIH().next();
+   }
+
+   @Override
+   public E last() {
+      return this.IIIHRHHIRHIOIIRRRHCIRRHICHRCOC().next();
+   }
+
+   @Deprecated
+   @CanIgnoreReturnValue
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   @Override
+   public final E pollFirst() {
+      throw new UnsupportedOperationException();
+   }
+
+   @Deprecated
+   @CanIgnoreReturnValue
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   @Override
+   public final E pollLast() {
+      throw new UnsupportedOperationException();
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   public HOHCIIORCRCOOHROHHCICROHIIIHIR<E> HOROIHRRHCRIOOOCRIHCRCCRCOCCIH() {
+      HOHCIIORCRCOOHROHHCICROHIIIHIR var1 = this.CRCHCHRCIOCORHRRCRROHOHHCRRIHC;
+      if (var1 == null) {
+         var1 = this.CRCHCHRCIOCORHRRCRROHOHHCRRIHC = this.OHIICCHORHIHHHIIIROIOCCRRCRROC();
+         var1.CRCHCHRCIOCORHRRCRROHOHHCRRIHC = this;
+      }
+
+      return var1;
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   abstract HOHCIIORCRCOOHROHHCICROHIIIHIR<E> OHIICCHORHIHHHIIIROIOCCRRCRROC();
+
+   @Override
+   public Spliterator<E> spliterator() {
+      return new AbstractSpliterator<E>((long)this.size(), 1365) {
+         final HIIRRCRRCIICRRIRICCOHRROHIOICO<E> HRCHCHRRIOIOCCIOOORRIIHCHCIRCR = HOHCIIORCRCOOHROHHCICROHIIIHIR.this.COCHRCIRHHRCROOORIHRCIRHRHHCIH();
+
+         @Override
+         public boolean tryAdvance(Consumer<? super E> var1) {
+            if (this.HRCHCHRRIOIOCCIOOORRIIHCHCIRCR.hasNext()) {
+               var1.accept(this.HRCHCHRRIOIOCCIOOORRIIHCHCIRCR.next());
+               return true;
+            } else {
+               return false;
+            }
+         }
+
+         @Override
+         public Comparator<? super E> getComparator() {
+            return HOHCIIORCRCOOHROHHCICROHIIIHIR.this.ICCOIOIIHOICCIHHCHOICROCCHCCCH;
+         }
+      };
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   public abstract HIIRRCRRCIICRRIRICCOHRROHIOICO<E> IIIHRHHIRHIOIIRRRHCIRRHICHRCOC();
+
+   abstract int indexOf(@Nullable Object var1);
+
+   private void readObject(ObjectInputStream var1) {
+      throw new InvalidObjectException("Use SerializedForm");
+   }
+
+   @Override
+   Object writeReplace() {
+      return new HOHCIIORCRCOOHROHHCICROHIIIHIR.OROIHROHIRIOOOCCICOOOICHRCOCHI<>(this.ICCOIOIIHOICCIHHCHOICROCCHCCCH, this.toArray());
+   }
+
+   private static class OROIHROHIRIOOOCCICOOOICHRCOCHI<E> implements Serializable {
+      final Comparator<? super E> RROIRHHORIICORIICCCICRHIHCCRRH;
+      final Object[] IIOHCROIRHIHIICCCCHHIRHRRCOHIH;
+      private static final long RCRRICHOCCRIOOOHRRRCRORRORCRII = 0L;
+
+      public OROIHROHIRIOOOCCICOOOICHRCOCHI(Comparator<? super E> var1, Object[] var2) {
+         this.RROIRHHORIICORIICCCICRHIHCCRRH = var1;
+         this.IIOHCROIRHIHIICCCCHHIRHRRCOHIH = var2;
+      }
+
+      Object readResolve() {
+         return new HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<>(this.RROIRHHORIICORIICCCICRHIHCCRRH)
+            .HCCOHCHROCCHIOOHCORCHCOORICRIO((E[])this.IIOHCROIRHIHIICCCCHHIRHRRCOHIH)
+            .OCHCHHOIOHOHRHCOIRRRRCRIORROCI();
+      }
+   }
+
+   public static final class RHCIRCIHHHIORORHORCHCOIHCRHRHR<E> extends RIHOIOIHIIHHORRORRIICOCHRCIIII.RHCIRCIHHHIORORHORCHCOIHCRHRHR<E> {
+      private final Comparator<? super E> OHRCCCIIICOHHICOCIOIHCIOIHIICR;
+      private E[] elements;
+      private int n;
+
+      public RHCIRCIHHHIORORHORCHCOIHCRHRHR(Comparator<? super E> var1) {
+         super(true);
+         this.OHRCCCIIICOHHICOCIOIHCIOIHIICR = com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+            var1
+         );
+         this.elements = (E[])(new Object[4]);
+         this.n = 0;
+      }
+
+      @Override
+      void copy() {
+         this.elements = Arrays.copyOf(this.elements, this.elements.length);
+      }
+
+      private void sortAndDedup() {
+         if (this.n != 0) {
+            Arrays.sort(this.elements, 0, this.n, this.OHRCCCIIICOHHICOCIOIHCIOIHIICR);
+            int var1 = 1;
+
+            for (int var2 = 1; var2 < this.n; var2++) {
+               int var3 = this.OHRCCCIIICOHHICOCIOIHCIOIHIICR.compare(this.elements[var1 - 1], this.elements[var2]);
+               if (var3 < 0) {
+                  this.elements[var1++] = this.elements[var2];
+               } else if (var3 > 0) {
+                  throw new AssertionError("Comparator " + this.OHRCCCIIICOHHICOCIOIHCIOIHIICR + " compare method violates its contract");
+               }
+            }
+
+            Arrays.fill(this.elements, var1, this.n, null);
+            this.n = var1;
+         }
+      }
+
+      @CanIgnoreReturnValue
+      public HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<E> RRIOHIIROHIROCIHCICIIHRORCCRRC(E var1) {
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+            var1
+         );
+         this.COOCIHRHHICOCRHROROIOORICCHOCH();
+         if (this.n == this.elements.length) {
+            this.sortAndDedup();
+            int var2 = OCIOOCROCHIRCORROHHROCCIIOHOOI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.expandedCapacity(this.n, this.n + 1);
+            if (var2 > this.elements.length) {
+               this.elements = Arrays.copyOf(this.elements, var2);
+            }
+         }
+
+         this.elements[this.n++] = (E)var1;
+         return this;
+      }
+
+      @CanIgnoreReturnValue
+      public HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<E> HCCOHCHROCCHIOOHCORCHCOORICRIO(E... var1) {
+         CHORRCOHCRROIOCRHRCCHRIIIHCHIR.checkElementsNotNull(var1);
+
+         for (Object var5 : var1) {
+            this.RRIOHIIROHIROCIHCICIIHRORCCRRC((E)var5);
+         }
+
+         return this;
+      }
+
+      @CanIgnoreReturnValue
+      public HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<E> IOHOIRHOROHCIHROHHIIOROHCOHCCO(Iterable<? extends E> var1) {
+         super.OOCOCHORHCRCROHCICCHIIRCHCOIIR(var1);
+         return this;
+      }
+
+      @CanIgnoreReturnValue
+      public HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<E> IROORICIORORHHCIRCHOCRHIOOCHHR(Iterator<? extends E> var1) {
+         super.CRROROCORRCIRRHIIORHICIRIHICIH(var1);
+         return this;
+      }
+
+      @CanIgnoreReturnValue
+      HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<E> OROIHROHIRIOOOCCICOOOICHRCOCHI(
+         RIHOIOIHIIHHORRORRIICOCHRCIIII.RHCIRCIHHHIORORHORCHCOIHCRHRHR<E> var1
+      ) {
+         this.COOCIHRHHICOCRHROROIOORICCHOCH();
+         HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR var2 = (HOHCIIORCRCOOHROHHCICROHIIIHIR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)var1;
+
+         for (int var3 = 0; var3 < var2.n; var3++) {
+            this.RRIOHIIROHIROCIHCICIIHRORCCRRC(var2.elements[var3]);
+         }
+
+         return this;
+      }
+
+      public HOHCIIORCRCOOHROHHCICROHIIIHIR<E> OCHCHHOIOHOHRHCOIRRRRCRIORROCI() {
+         this.sortAndDedup();
+         if (this.n == 0) {
+            return HOHCIIORCRCOOHROHHCICROHIIIHIR.IIRRCOIICHHCIOHHOOIOHIHIHHCHCR(this.OHRCCCIIICOHHICOCIOIHCIOIHIICR);
+         } else {
+            this.forceCopy = true;
+            return new CIHIORCICOOCHOHOIRIICICOIRRRHI<>(
+               CIIRCOCIRRROCRCICORRRIOCRRIRRC.OROIHROHIRIOOOCCICOOOICHRCOCHI(this.elements, this.n), this.OHRCCCIIICOHHICOCIOIHCIOIHIICR
+            );
+         }
+      }
+   }
+}

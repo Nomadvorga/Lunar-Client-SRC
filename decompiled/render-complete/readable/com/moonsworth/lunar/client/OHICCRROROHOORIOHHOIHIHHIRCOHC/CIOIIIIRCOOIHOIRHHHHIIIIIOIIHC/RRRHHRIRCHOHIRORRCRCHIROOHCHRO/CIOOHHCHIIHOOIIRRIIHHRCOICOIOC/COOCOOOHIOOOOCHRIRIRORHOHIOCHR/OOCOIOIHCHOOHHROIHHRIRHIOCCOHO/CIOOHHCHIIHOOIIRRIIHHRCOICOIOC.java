@@ -1,0 +1,55 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.RHRIIIOICIOOICOHOIHHIIRORHORIR;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.RRHICHRIRRRCORIIIOICHIOIROCCRO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import java.util.regex.Pattern;
+import lombok.Generated;
+import net.kyori.adventure.text.format.NamedTextColor;
+
+public enum CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    MITHRIL("Mithril", NamedTextColor.DARK_GREEN, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.LIME)),
+    GEMSTONE("Gemstone", NamedTextColor.LIGHT_PURPLE, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.PINK)),
+    GLACITE("Glacite", NamedTextColor.AQUA, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.LIGHT_BLUE));
+
+    final private String id;
+    final private NamedTextColor color;
+    final private Pattern pattern;
+    final private RHRIIIOICIOOICOHOIHHIIRORHORIR icon;
+
+    private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(String string2, NamedTextColor namedTextColor, RHRIIIOICIOOICOHOIHHIIRORHORIR rHRIIIOICIOOICOHOIHHIIRORHORIR) {
+        this.id = string2;
+        this.color = namedTextColor;
+        this.pattern = Pattern.compile("^ " + string2 + ": ([\\d,]+)$");
+        this.icon = rHRIIIOICIOOICOHOIHHIIRORHORIR;
+    }
+
+    @Generated
+    public String getId() {
+        return this.id;
+    }
+
+    @Generated
+    public NamedTextColor getColor() {
+        return this.color;
+    }
+
+    @Generated
+    public Pattern getPattern() {
+        return this.pattern;
+    }
+
+    @Generated
+    public RHRIIIOICIOOICOHOIHHIIRORHORIR getIcon() {
+        return this.icon;
+    }
+
+    static {
+    }
+}
+

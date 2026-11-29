@@ -1,0 +1,131 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH.CCCRIROROCORHRRIIOCIOHRCROIOHH;
+
+import com.mojang.renderpearl.backend.opengl.GlBuffer;
+import com.moonsworth.lunar.client.util.OHOIRHHIIHOICOHCOCICHIOHICCCOH;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Map.Entry;
+import org.lwjgl.opengl.GL;
+import org.lwjgl.opengl.GL20;
+import org.lwjgl.opengl.GL31;
+import org.lwjgl.opengl.GL43;
+import org.lwjgl.opengl.GLCapabilities;
+
+public class CIHCCCICCIHOORHHIIORCHICRIROCI
+   implements com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI {
+   public static CIHCCCICCIHOORHHIIORCHICRIROCI IOIIIOROIOOORCIIRCICCIOROIHIHC;
+   private static Boolean HHRHOCIORROCIIOHRHOORRCRRHOCRC = null;
+   private final Map<Integer, Map<Integer, com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CCCRIROROCORHRRIIOCIOHRCROIOHH.RHCIRCIHHHIORORHORCHCOIHCRHRHR>> RHRHHIROOCOHRCCHIHHOCRIHIOIHRR = new HashMap<>();
+
+   public static boolean IRHHHCCCHHCRRCHCRCOIICICOHCRCC() {
+      if (HHRHOCIORROCIIOHRHOORRCRRHOCRC == null) {
+         GLCapabilities var0 = GL.getCapabilities();
+         HHRHOCIORROCIIOHRHOORRCRRHOCRC = var0.GL_ARB_compute_shader && var0.GL_ARB_shader_image_load_store;
+      }
+
+      return HHRHOCIORROCIIOHRHOORRCRRHOCRC;
+   }
+
+   public int RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      String var1,
+      Map<Integer, com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CCCRIROROCORHRRIIOCIOHRCROIOHH.RHCIRCIHHHIORORHORCHCOIHCRHRHR> var2
+   ) {
+      int var3 = GL20.glCreateShader(37305);
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.RRCCROIRHCOICCOCCHOIHHOOHHCRCO()
+         .RHCIRCIHHHIORORHORCHCOIHCRHRHR(var3, var1);
+      GL20.glCompileShader(var3);
+      if (GL20.glGetShaderi(var3, 35713) != 1) {
+         com.moonsworth.lunar.client.RCIRIOHCCOHCHIHOHIORCIIRCCIIOH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+            "Failed to compile compute shader %s", new Object[]{GL20.glGetShaderInfoLog(var3)}
+         );
+         GL20.glDeleteShader(var3);
+         return -1;
+      } else {
+         int var4 = GL20.glCreateProgram();
+         GL20.glAttachShader(var4, var3);
+         GL20.glLinkProgram(var4);
+         GL20.glGetProgrami(var4, 35716);
+         if (GL20.glGetProgrami(var4, 35714) != 1) {
+            com.moonsworth.lunar.client.RCIRIOHCCOHCHIHOHIORCIIRCCIIOH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+               "Failed to link program %s", new Object[]{GL20.glGetProgramInfoLog(var4)}
+            );
+            GL20.glDeleteProgram(var4);
+            GL20.glDeleteShader(var3);
+            return -1;
+         } else {
+            this.RHRHHIROOCOHRCCHIHHOCRIHIOIHRR.put(var4, var2);
+            return var4;
+         }
+      }
+   }
+
+   public void RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      int var1,
+      int var2,
+      int var3,
+      int var4,
+      Map<Integer, com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR> var5
+   ) {
+      int var6 = com.moonsworth.lunar.client.util.RORCHCRHRCIRHCHROIRCOCCICRHOIR.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OCOICCOCCCICIHIHHCCCRRCHIRIRCH();
+      GL20.glUseProgram(var1);
+      Map var7 = this.RHRHHIROOCOHRCCHIHHOCRIHIOIHRR.get(var1);
+
+      for (Entry var9 : var5.entrySet()) {
+         int var10 = (Integer)var9.getKey();
+         int var11;
+         if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 40) {
+            var11 = ((GlBuffer)var9.getValue()).handle;
+         } else if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 29) {
+            var11 = ((com.mojang.blaze3d.opengl.GlBuffer)var9.getValue()).handle;
+         } else {
+            var11 = ((com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI)var9.getValue())
+               .lunar$getHandle();
+         }
+
+         com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CCCRIROROCORHRRIIOCIOHRCROIOHH.RHCIRCIHHHIORORHORCHCOIHCRHRHR var12 = (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.CCCRIROROCORHRRIIOCIOHRCROIOHH.RHCIRCIHHHIORORHORCHCOIHCRHRHR)var7.get(
+            var10
+         );
+         switch (var12) {
+            case UNIFORM_BUFFER:
+               GL31.glBindBufferBase(35345, var10, var11);
+               break;
+            case STORAGE_BUFFER:
+               GL31.glBindBufferBase(37074, var10, var11);
+         }
+      }
+
+      GL43.glDispatchCompute(var2, var3, var4);
+      GL20.glUseProgram(var6);
+   }
+
+   public void OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var1
+   ) {
+   }
+
+   public void ORHIICHHOORORCHROCCICIIICCRHHI(
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var1
+   ) {
+      GL43.glMemoryBarrier(8192);
+   }
+
+   public void CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var1
+   ) {
+      GL43.glMemoryBarrier(1);
+   }
+
+   public void CCCRIROROCORHRRIIOCIOHRCROIOHH(
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var1
+   ) {
+      GL43.glMemoryBarrier(8192);
+   }
+
+   public void close() {
+      for (Integer var2 : this.RHRHHIROOCOHRCCHIHHOCRIHIOIHRR.keySet()) {
+         GL20.glDeleteProgram(var2);
+      }
+
+      this.RHRHHIROOCOHRCCHIHHOCRIHIOIHRR.clear();
+   }
+}

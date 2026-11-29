@@ -1,0 +1,90 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.google.common.io.LittleEndianDataInputStream
+ */
+package com.moonsworth.lunar.client.util.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.common.io.LittleEndianDataInputStream;
+import com.moonsworth.lunar.client.util.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.util.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import java.io.BufferedInputStream;
+import java.io.FileInputStream;
+import java.io.InputStream;
+
+public class CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+    private final LittleEndianDataInputStream OIHHRCHOCRCCHHOCICCIORIIOIRHOC;
+
+    private CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(InputStream inputStream) {
+        super();
+        this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC = new LittleEndianDataInputStream(inputStream);
+    }
+
+    public static CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC COOHRCCRCHOOHCIIHRCIOIHRORRHCC(String string) {
+        return new CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(new BufferedInputStream(new FileInputStream(string)));
+    }
+
+    public static CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC OOOIOHCCCRHHIIRHHIORRIOIRORICO(InputStream inputStream) {
+        return new CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(inputStream);
+    }
+
+    public CRRRHIIOROHIIOHRHHHRHOHIHCROHC OIRRHROCRHCHIHIHRRIOCCORICHOHR() {
+        return this.ORHRHIHHHRCIRRORCIORCROOHIHOOI() ? this.CRHIIRHROIIIOIOIHHCIORRIHIICII() : null;
+    }
+
+    public CRRRHIIOROHIIOHRHHHRHOHIHCROHC HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH(long l) {
+        while (this.ORHRHIHHHRCIRRORCIORCROOHIHOOI()) {
+            CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC = this.CRHIIRHROIIIOIOIHHCIORRIHIICII();
+            if (cRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCICRIIIOIHIOOIIHIHHRIOOHOIRCI() != l) continue;
+            return cRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        }
+        return null;
+    }
+
+    private boolean ORHRHIHHHRCIRRORCIORCROOHIHOOI() {
+        int n = 0;
+        while (n < CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRIHHCHIRORCIOICHIRHHCCIOHROCH.length) {
+            int n2 = this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC.read();
+            if (n2 == -1) {
+                return false;
+            }
+            if (n2 == CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRIHHCHIRORCIOICHIRHHCCIOHROCH[n]) {
+                ++n;
+                continue;
+            }
+            n = n2 == CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRIHHCHIRORCIOICHIRHHCCIOHROCH[0] ? 1 : 0;
+        }
+        return true;
+    }
+
+    private CRRRHIIOROHIIOHRHHHRHOHIHCROHC CRHIIRHROIIIOIOIHHCIORRIHIICII() {
+        CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC = CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HRIOIHCOCCICRORIOCCHOHCHCRCRIC();
+        int n = this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC.readUnsignedByte();
+        if (n != 0) {
+            throw new OOCOIOIHCHOOHHROIHHRIRHIOCCOHO("Unsupported Ogg page version: " + n);
+        }
+        cRRRHIIOROHIIOHRHHHRHOHIHCROHC.OHIOHHCROCIOHRCHIORHCOHIHICCIO(this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC.readUnsignedByte());
+        cRRRHIIOROHIIOHRHHHRHOHIHCROHC.RCRRCRHHHROHIICRIORCORRRHOIHOO(this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC.readLong());
+        cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CCOICHHORHHIHOCCROHHOHORCOOCII(Integer.toUnsignedLong(this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC.readInt()));
+        cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CCCIIRCCRROOHRROOHRICOCRRIIHOO(Integer.toUnsignedLong(this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC.readInt()));
+        cRRRHIIOROHIIOHRHHHRHOHIHCROHC.OIIOROIHHHHRIORIHICRHIOICOCIOI(this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC.readInt());
+        int n2 = this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC.readUnsignedByte();
+        byte[] byArray = this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC.readNBytes(n2);
+        int n3 = 0;
+        for (byte by : byArray) {
+            int n4 = Byte.toUnsignedInt(by);
+            n3 += n4;
+            if (n4 >= 255) continue;
+            byte[] byArray2 = this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC.readNBytes(n3);
+            cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(byArray2);
+            n3 = 0;
+        }
+        if (n3 != 0) {
+            byte[] byArray3 = this.OIHHRCHOCRCCHHOCICCIORIIOIRHOC.readNBytes(n3);
+            cRRRHIIOROHIIOHRHHHRHOHIHCROHC.RRHICHRIRRRCORIIIOICHIOIROCCRO(byArray3);
+        }
+        return cRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+    }
+}
+

@@ -1,0 +1,42 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CRROROCORRCIRRHIIORHICIRIHICIH.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH.CIHOHRHCCIIHROIICOIICCHCHRHHOH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.HCCOHCHROCCHIOOHCORCHCOORICRIO;
+import com.moonsworth.lunar.client.util.OHOIRHHIIHOICOHCOCICHIOHICCCOH;
+import java.util.List;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket;
+import net.minecraft.network.protocol.game.ClientboundSetBorderPacket;
+import net.minecraft.network.protocol.game.GamePacketTypes;
+import net.minecraft.network.protocol.game.ClientboundSetBorderPacket.Type;
+import net.minecraft.world.level.Level;
+
+public class CRROROCORRCIRRHIIORHICIRIHICIH
+   extends COCRRIIORICRHHIIIIORHRCHRIOCHR
+   implements com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH.CIHOHRHCCIIHROIICOIICCHCHRHHOH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CRROROCORRCIRRHIIORHICIRIHICIH {
+   public CRROROCORRCIRRHIIORHICIRIHICIH(List<HCCOHCHROCCHIOOHCORCHCOORICRIO> var1) {
+      super(
+         OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 7 ? ClientboundSetBorderPacket.class : ClientboundInitializeBorderPacket.class,
+         OHOIRHHIIHOICOHCOCICHIOHICCCOH(() -> OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 21 ? null : GamePacketTypes.CLIENTBOUND_INITIALIZE_BORDER),
+         var1
+      );
+   }
+
+   public com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH.CIHOHRHCCIIHROIICOIICCHCHRHHOH OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.COIIHHICRRRHRRCHHOIIORHHICIOOO.CCCRIROROCORHRRIIOCIOHRCROIOHH var1
+   ) {
+      Level var2 = (Level)var1;
+      if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 33) {
+         return (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH.CIHOHRHCCIIHROIICOIICCHCHRHHOH)(
+            new ClientboundInitializeBorderPacket(Minecraft.getInstance().level.getWorldBorder$v1_21_9())
+         );
+      } else {
+         return OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 8
+            ? (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH.CIHOHRHCCIIHROIICOIICCHCHRHHOH)(
+               new ClientboundInitializeBorderPacket(var2.getWorldBorder$v1_16_1())
+            )
+            : (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH.CIHOHRHCCIIHROIICOIICCHCHRHHOH)(
+               new ClientboundSetBorderPacket(var2.getWorldBorder$v1_16_1(), Type.INITIALIZE)
+            );
+      }
+   }
+}

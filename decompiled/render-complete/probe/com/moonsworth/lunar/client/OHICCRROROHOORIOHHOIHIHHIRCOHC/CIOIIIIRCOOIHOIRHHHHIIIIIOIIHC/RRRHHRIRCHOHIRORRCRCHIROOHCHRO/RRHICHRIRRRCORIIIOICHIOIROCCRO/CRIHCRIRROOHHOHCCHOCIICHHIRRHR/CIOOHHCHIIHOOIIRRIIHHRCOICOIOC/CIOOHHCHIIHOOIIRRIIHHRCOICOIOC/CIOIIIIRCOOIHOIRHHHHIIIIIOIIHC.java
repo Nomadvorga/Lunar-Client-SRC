@@ -1,0 +1,51 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.RRHICHRIRRRCORIIIOICHIOIROCCRO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.RHRIIIOICIOOICOHOIHHIIRORHORIR;
+import java.lang.invoke.MethodHandle;
+import java.lang.runtime.ObjectMethods;
+import net.kyori.adventure.text.TextComponent;
+
+public final class CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+extends Record {
+    private final TextComponent RHHRIIOOHOOOIHRRHCOHCOCHCHIHRH;
+    private final TextComponent HHIOIRCCRIOCRCHCHOICOIIOCRHIRH;
+    private final RHRIIIOICIOOICOHOIHHIIRORHORIR OROCRCIHRCRHCHRIOIHOORIOHHOORO;
+
+    public CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(TextComponent textComponent, TextComponent textComponent2, RHRIIIOICIOOICOHOIHHIIRORHORIR rHRIIIOICIOOICOHOIHHIIRORHORIR) {
+        super();
+        this.RHHRIIOOHOOOIHRRHCOHCOCHCHIHRH = textComponent;
+        this.HHIOIRCCRIOCRCHCHOICOIIOCRHIRH = textComponent2;
+        this.OROCRCIHRCRHCHRIOIHOORIOHHOORO = rHRIIIOICIOOICOHOIHHIIRORHORIR;
+    }
+
+    @Override
+    public final String toString() {
+        return ObjectMethods.bootstrap("toString", new MethodHandle[]{CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class, "name;efficiency;item", "RHHRIIOOHOOOIHRRHCOHCOCHCHIHRH", "HHIOIRCCRIOCRCHCHOICOIIOCRHIRH", "OROCRCIHRCRHCHRIOIHOORIOHHOORO"}, this);
+    }
+
+    @Override
+    public final int hashCode() {
+        return (int)ObjectMethods.bootstrap("hashCode", new MethodHandle[]{CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class, "name;efficiency;item", "RHHRIIOOHOOOIHRRHCOHCOCHCHIHRH", "HHIOIRCCRIOCRCHCHOICOIIOCRHIRH", "OROCRCIHRCRHCHRIOIHOORIOHHOORO"}, this);
+    }
+
+    @Override
+    public final boolean equals(Object object) {
+        return (boolean)ObjectMethods.bootstrap("equals", new MethodHandle[]{CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class, "name;efficiency;item", "RHHRIIOOHOOOIHRRHCOHCOCHCHIHRH", "HHIOIRCCRIOCRCHCHOICOIIOCRHIRH", "OROCRCIHRCRHCHRIOIHOORIOHHOORO"}, this, object);
+    }
+
+    public TextComponent RROICOCCCRIRHOROIHHCROCIIOIHHI() {
+        return this.RHHRIIOOHOOOIHRRHCOHCOCHCHIHRH;
+    }
+
+    public TextComponent HROROROHRIOOOOHIHIRRRRRIORRCRR() {
+        return this.HHIOIRCCRIOCRCHCHOICOIIOCRHIRH;
+    }
+
+    public RHRIIIOICIOOICOHOIHHIIRORHORIR CIOHHRRRHHOHOORHCROCHCHHOIRRCO() {
+        return this.OROCRCIHRCRHCHRIOIHOORIOHHOORO;
+    }
+}
+

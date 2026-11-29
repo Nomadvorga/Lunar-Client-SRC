@@ -1,0 +1,182 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR;
+import java.util.Locale;
+import java.util.Set;
+import lombok.Generated;
+
+public class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    final private String CRCIOICCCCRRIHHOHHHIHHICIOICCC;
+    final private String IOIICICCCRRRIHRIIRORHOCRCCHHOC;
+    final private boolean HCORHCCHOHOCHRHCOOHHOHIIIIORHC;
+    final private String IRHCCCROIRIHRRCHIOOHCCOCHIHOIC;
+    final private boolean CIRCIIOOOCRIIHHCHRIHCIRCOCROII;
+    final private Set<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> RCIHCRRROOIIOOCCHOOIRCIRCRRHOH;
+    private Set<String> HRHIORIROIOHCORRRRORCCROROOCOO;
+    private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC CHIROCIRHRORRHRHRRCOHRRCIROHOC;
+
+    public HHHIHHHCCHIORIOORIHOICHOORCOOR CHCCHHIHOORIICIHHIRIICIHHHCORR() {
+        String string = this.IRHCCCROIRIHRRCHIOOHCCOCHIHOIC == null || this.IRHCCCROIRIHRRCHIOOHCCOCHIHOIC.isEmpty() ? "unknown" : this.IRHCCCROIRIHRRCHIOOHCCOCHIHOIC.toLowerCase(Locale.ROOT);
+        return HHHIHHHCCHIORIOORIHOICHOORCOOR.create("lunar", "icons/hypixel/" + string + ".webp");
+    }
+
+    public String key() {
+        return this.CRCIOICCCCRRIHHOHHHIHHICIOICCC;
+    }
+
+    public String key(String string) {
+        return this.CRCIOICCCCRRIHHOHHHIHHICIOICCC + ":" + string;
+    }
+
+    public static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC ORRRHIHHIHCOHCROIHCOCIOHOCIRCI() {
+        return new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC();
+    }
+
+    @Generated
+    CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(String string, String string2, boolean bl, String string3, boolean bl2, Set<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> set, Set<String> set2, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        super();
+        this.CRCIOICCCCRRIHHOHHHIHHICIOICCC = string;
+        this.IOIICICCCRRRIHRIIRORHOCRCCHHOC = string2;
+        this.HCORHCCHOHOCHRHCOOHHOHIIIIORHC = bl;
+        this.IRHCCCROIRIHRRCHIOOHCCOCHIHOIC = string3;
+        this.CIRCIIOOOCRIIHHCHRIHCIRCOCROII = bl2;
+        this.RCIHCRRROOIIOOCCHOOIRCIRCRRHOH = set;
+        this.HRHIORIROIOHCORRRRORCCROROOCOO = set2;
+        this.CHIROCIRHRORRHRHRRCOHRRCIROHOC = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+    }
+
+    @Generated
+    public String getPrettyName() {
+        return this.CRCIOICCCCRRIHHOHHHIHHICIOICCC;
+    }
+
+    @Generated
+    public String getCommand() {
+        return this.IOIICICCCRRRIHRIIRORHOCRCCHHOC;
+    }
+
+    @Generated
+    public boolean CCHIRRRCCHHHHICIORRRCORORIICIR() {
+        return this.HCORHCCHOHOCHRHCOOHHOHIIIIORHC;
+    }
+
+    @Generated
+    public String getIcon() {
+        return this.IRHCCCROIRIHRRCHIOOHCCOCHIHOIC;
+    }
+
+    @Generated
+    public boolean ICCICHHICROOCIIOOIOCCOHROHRCIC() {
+        return this.CIRCIIOOOCRIIHHCHRIHCIRCOCROII;
+    }
+
+    @Generated
+    public Set<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> ICCRCCCCIIRHRRHCHHHHROOOCCCCRR() {
+        return this.RCIHCRRROOIIOOCCHOOIRCIRCRRHOH;
+    }
+
+    @Generated
+    public Set<String> CIOOIHHCROCCIHCCIIRCHIICIORRHO() {
+        return this.HRHIORIROIOHCORRRRORCCROROOCOO;
+    }
+
+    @Generated
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC IHCRHCHROOIHOIRIICICOIRRCRHOII() {
+        return this.CHIROCIRHRORRHRHRRCOHRRCIROHOC;
+    }
+
+    @Generated
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        this.CHIROCIRHRORRHRHRRCOHRRCIROHOC = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+    }
+
+    @Generated
+    public static class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+        @Generated
+        private String prettyName;
+        @Generated
+        private String RRHHCCICCCHCHCCCICHROICRRHROCO;
+        @Generated
+        private boolean HCORHCCHOHOCHRHCOOHHOHIIIIORHC;
+        @Generated
+        private String HROOIOOCOORCCIRICOICROICIICCHC;
+        @Generated
+        private boolean CIRCIIOOOCRIIHHCHRIHCIRCOCROII;
+        @Generated
+        private Set<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> RCIHCRRROOIIOOCCHOOIRCIRCRRHOH;
+        @Generated
+        private Set<String> HRHIORIROIOHCORRRRORCCROROOCOO;
+        @Generated
+        private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC CHIROCIRHRORRHRHRRCOHRRCIROHOC;
+
+        @Generated
+        CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() {
+            super();
+        }
+
+        @Generated
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC COOIRRORHICRCRORHIIOORCRRCHRHC(String string) {
+            this.prettyName = string;
+            return this;
+        }
+
+        @Generated
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC OOOCHRCHHIOOHICCOICIHIHOHRRCOR(String string) {
+            this.RRHHCCICCCHCHCCCICHROICRRHROCO = string;
+            return this;
+        }
+
+        @Generated
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC CCOROHICRRICCICCIIOIIORRRIRHIC(boolean bl) {
+            this.HCORHCCHOHOCHRHCOOHHOHIIIIORHC = bl;
+            return this;
+        }
+
+        @Generated
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC RICIIOCRRIRRRCOIORCHRICHIOCIII(String string) {
+            this.HROOIOOCOORCCIRICOICROICIICCHC = string;
+            return this;
+        }
+
+        @Generated
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC HCCOHCROCRROOOCRIROCOOHORHOHII(boolean bl) {
+            this.CIRCIIOOOCRIIHHCHRIHCIRCOCROII = bl;
+            return this;
+        }
+
+        @Generated
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC RRHICHRIRRRCORIIIOICHIOIROCCRO(Set<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> set) {
+            this.RCIHCRRROOIIOOCCHOOIRCIRCRRHOH = set;
+            return this;
+        }
+
+        @Generated
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC OHICCRROROHOORIOHHOIHIHHIRCOHC(Set<String> set) {
+            this.HRHIORIROIOHCORRRRORCCROROOCOO = set;
+            return this;
+        }
+
+        @Generated
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+            this.CHIROCIRHRORRHRHRRCOHRRCIROHOC = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+            return this;
+        }
+
+        @Generated
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC RRHCOICCCCHHROHRHIHRORIRHIRRCC() {
+            return new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this.prettyName, this.RRHHCCICCCHCHCCCICHROICRRHROCO, this.HCORHCCHOHOCHRHCOOHHOHIIIIORHC, this.HROOIOOCOORCCIRICOICROICIICCHC, this.CIRCIIOOOCRIIHHCHRIHCIRCOCROII, this.RCIHCRRROOIIOOCCHOOIRCIRCRRHOH, this.HRHIORIROIOHCORRRRORCCROROOCOO, this.CHIROCIRHRORRHRHRRCOHRRCIROHOC);
+        }
+
+        @Generated
+        public String toString() {
+            return "SkyBlockCommand.SkyBlockCommandBuilder(prettyName=" + this.prettyName + ", command=" + this.RRHHCCICCCHCHCCCICHROICRRHROCO + ", allowsArguments=" + this.HCORHCCHOHOCHRHCOOHHOHIIIIORHC + ", icon=" + this.HROOIOOCOORCCIRICOICROICIICCHC + ", anySubCommand=" + this.CIRCIIOOOCRIIHHCHRIHCIRCOCROII + ", subCommands=" + String.valueOf(this.RCIHCRRROOIIOOCCHOOIRCIRCRRHOH) + ", userDefinedSubCommands=" + String.valueOf(this.HRHIORIROIOHCORRRRORCCROROOCOO) + ", parent=" + String.valueOf(this.CHIROCIRHRORRHRHRRCOHRRCIROHOC) + ")";
+        }
+    }
+}
+

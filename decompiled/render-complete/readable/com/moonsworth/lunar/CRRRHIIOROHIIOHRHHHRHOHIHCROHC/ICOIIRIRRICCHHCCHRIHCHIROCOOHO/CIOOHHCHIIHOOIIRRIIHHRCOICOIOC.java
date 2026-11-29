@@ -1,0 +1,78 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import lombok.Generated;
+
+public interface CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    public double bridge$getPosX();
+
+    public double bridge$getPosY();
+
+    public double bridge$getPosZ();
+
+    public float bridge$getYaw();
+
+    public float bridge$getPitch();
+
+    public void bridge$setEyeHeight(float var1);
+
+    public static class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+    implements CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+        final private float HOCORHHHHOHCRHOCRRIRCCHHRCIIRO;
+        final private CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC CCIRIHCCICIIOHOOOCCHHORRCCROCH;
+
+        private static double lerp(double d, double d2, double d3) {
+            return d + (d2 - d) * d3;
+        }
+
+        @Override
+        public double bridge$getPosX() {
+            return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.lerp(this.CCIRIHCCICIIOHOOOCCHHORRCCROCH.HRHHROOCOHCOCIHCCCCCIRCIORRHIO(), this.CCIRIHCCICIIOHOOOCCHHORRCCROCH.bridge$getPosX(), this.HOCORHHHHOHCRHOCRRIRCCHHRCIIRO);
+        }
+
+        @Override
+        public double bridge$getPosY() {
+            return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.lerp(this.CCIRIHCCICIIOHOOOCCHHORRCCROCH.IRIRRCORCORRCCIROIIRIRRORHCRII(), this.CCIRIHCCICIIOHOOOCCHHORRCCROCH.bridge$getPosY(), this.HOCORHHHHOHCRHOCRRIRCCHHRCIIRO);
+        }
+
+        @Override
+        public double bridge$getPosZ() {
+            return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.lerp(this.CCIRIHCCICIIOHOOOCCHHORRCCROCH.RCCRHHHHCOIIHHOOCOIIOIHOHHRRRC(), this.CCIRIHCCICIIOHOOOCCHHORRCCROCH.bridge$getPosZ(), this.HOCORHHHHOHCRHOCRRIRCCHHRCIIRO);
+        }
+
+        @Override
+        public float bridge$getYaw() {
+            return (float)CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.lerp(this.CCIRIHCCICIIOHOOOCCHHORRCCROCH.bridge$getPreviousRotationYaw(), this.CCIRIHCCICIIOHOOOCCHHORRCCROCH.bridge$getRotationYaw(), this.HOCORHHHHOHCRHOCRRIRCCHHRCIIRO);
+        }
+
+        @Override
+        public float bridge$getPitch() {
+            return (float)CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.lerp(this.CCIRIHCCICIIOHOOOCCHHORRCCROCH.bridge$getPreviousRotationPitch(), this.CCIRIHCCICIIOHOOOCCHHORRCCROCH.bridge$getRotationPitch(), this.HOCORHHHHOHCRHOCRRIRCCHHRCIIRO);
+        }
+
+        @Override
+        public void bridge$setEyeHeight(float f) {
+        }
+
+        public boolean IOHICRHRORHIHRHHHRRIHRRIRHIRHC() {
+            OOOIOHCCCRHHIIRHHIORRIOIRORICO oOOIOHCCCRHHIIRHHIORRIOIRORICO;
+            CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC = this.CCIRIHCCICIIOHOOOCCHHORRCCROCH;
+            return cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC instanceof OOOIOHCCCRHHIIRHHIORRIOIRORICO && (oOOIOHCCCRHHIIRHHIORRIOIRORICO = (OOOIOHCCCRHHIIRHHIORRIOIRORICO)((Object)cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC)).OOOCHRCHHIOOHICCOICIHIHOHRRCOR();
+        }
+
+        @Generated
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(float f, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC) {
+            super();
+            this.HOCORHHHHOHCRHOCRRIRCCHHRCIIRO = f;
+            this.CCIRIHCCICIIOHOOOCCHHORRCCROCH = cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+        }
+    }
+}
+

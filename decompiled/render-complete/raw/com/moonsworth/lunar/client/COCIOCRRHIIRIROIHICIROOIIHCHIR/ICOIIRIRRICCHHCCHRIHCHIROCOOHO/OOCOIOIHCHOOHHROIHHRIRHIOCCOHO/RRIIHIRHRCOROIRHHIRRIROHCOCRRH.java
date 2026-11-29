@@ -1,0 +1,127 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.lunarclient.dfu.serialization.Codec;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HRHHIHCRCCIORIOOIIHROOIIRHIOHH;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RCOOHCHOIROIOIOHIOHIHIOOIRHOOR;
+import com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.HHIICHROIRHHCIRCIIOCOOHICCRIOC;
+import com.moonsworth.lunar.client.util.CCCCROOICIHRIRRCOOHHRROHOHOOIH;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import lombok.Generated;
+import org.jetbrains.annotations.Nullable;
+
+public class RRIIHIRHRCOROIRHHIRRIROHCOCRRH
+extends HHIICHROIRHHCIRCIIOCOOHICCRIOC<String>
+implements CRRRHIIOROHIIOHRHHHRHOHIHCROHC {
+    private boolean IRRRCHRCHHOOCRCRCCHRORHHCCHIRC;
+    List<Consumer<String>> HHIRIIHIHIOICCCOHHCIOHHCCCIOIH = new CopyOnWriteArrayList<Consumer<String>>();
+    List<Consumer<String>> OHOCHHIHIOHRRHCCIRRRCIRRHCHRRC = new CopyOnWriteArrayList<Consumer<String>>();
+    private Function<String, String> HRROCHIROICCRHOIHOOCICCOIRROII = string -> string;
+    private Function<Character, @Nullable Character> CCRHCCOOIIICHRCOOOHHCHORHIROHH = c -> c;
+    private int HRRRHRCCHRCRIOROHOICCOIOHRCRCI = 256;
+
+    public RRIIHIRHRCOROIRHHIRRIROHCOCRRH(@CCCCROOICIHRIRRCOOHHRROHOHOOIH(ICCOICCHHHCRRRCCOIIRRCIORIOOHO=CCCCROOICIHRIRRCOOHHRROHOHOOIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.SETTING) String string2, String string3) {
+        super(string2, Codec.STRING, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.TEXT, string3);
+    }
+
+    public RRIIHIRHRCOROIRHHIRRIROHCOCRRH(@CCCCROOICIHRIRRCOOHHRROHOHOOIH(ICCOICCHHHCRRRCCOIIRRCIORIOOHO=CCCCROOICIHRIRRCOOHHRROHOHOOIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.SETTING) String string2, String string3, BooleanSupplier booleanSupplier) {
+        super(string2, Codec.STRING, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.TEXT, string3, booleanSupplier);
+    }
+
+    public RRIIHIRHRCOROIRHHIRRIROHCOCRRH(@CCCCROOICIHRIRRCOOHHRROHOHOOIH(ICCOICCHHHCRRRCCOIIRRCIORIOOHO=CCCCROOICIHRIRRCOOHHRROHOHOOIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.SETTING) String string2, String string3, int n) {
+        super(string2, Codec.STRING, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.TEXT, string3);
+        this.HRRRHRCCHRCRIOROHOICCOIOHRCRCI = n;
+    }
+
+    public RRIIHIRHRCOROIRHHIRRIROHCOCRRH(@CCCCROOICIHRIRRCOOHHRROHOHOOIH(ICCOICCHHHCRRRCCOIIRRCIORIOOHO=CCCCROOICIHRIRRCOOHHRROHOHOOIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.SETTING) String string2, String string3, int n, BooleanSupplier booleanSupplier) {
+        super(string2, Codec.STRING, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.TEXT, string3, booleanSupplier);
+        this.HRRRHRCCHRCRIOROHOICCOIOHRCRCI = n;
+    }
+
+    public static boolean CRRRHIIOROHIIOHRHHHRHOHIHCROHC(char c) {
+        return c == '\b' || c == '\u0000';
+    }
+
+    @Override
+    public void RROROORHOCIHOHRICIOICCHICCRORH(String string) {
+        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(string, false);
+    }
+
+    @Override
+    public Optional<String> CHCHHICOCCCOCHRIHRICCOIHOIOCIO(String string) {
+        return Optional.ofNullable(string);
+    }
+
+    public boolean isEmpty() {
+        return this.get() == null || ((String)this.get()).trim().isEmpty();
+    }
+
+    @Override
+    public HRHHIHCRCCIORIOOIIHROOIIRHIOHH<?> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        RCOOHCHOIROIOIOHIOHIHIOOIRHOOR rCOOHCHOIROIOIOHIOHIHIOOIRHOOR = new RCOOHCHOIROIOIOHIOHIHIOOIRHOOR(this, this.HRRRHRCCHRCRIOROHOICCOIOHRCRCI, cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+        rCOOHCHOIROIOIOHIOHIHIOOIRHOOR.HOHOHOHHHCRHOCIRHICHCIHIRRCRIO().RCHHCHIHOCHROCRROIHCHCCIHHHCCI().OOOIOHCCCRHHIIRHHIORRIOIRORICO(this.HRROCHIROICCRHOIHOOCICCOIRROII);
+        return rCOOHCHOIROIOIOHIOHIHIOOIRHOOR;
+    }
+
+    @Override
+    public boolean isEditing() {
+        return this.IRRRCHRCHHOOCRCRCCHRORHHCCHIRC;
+    }
+
+    public void RCORHCHCCORHIOICHIHCOOHHHOOHHH(Consumer<String> consumer) {
+        this.OHOCHHIHIOHRRHCCIRRRCIRRHCHRRC.add(consumer);
+    }
+
+    public void HRHHIHCRCCIORIOOIIHROOIIRHIOHH(Consumer<String> consumer) {
+        this.HHIRIIHIHIOICCCOHHCIOHHCCCIOIH.add(consumer);
+    }
+
+    @Generated
+    public boolean HHICCIHIROOOHHCRRRHOCIRCHRCIHH() {
+        return this.IRRRCHRCHHOOCRCRCCHRORHHCCHIRC;
+    }
+
+    @Generated
+    public void OOCOICCCRHRHHORIIOOOHCHROROOCI(boolean bl) {
+        this.IRRRCHRCHHOOCRCRCCHRORHHCCHIRC = bl;
+    }
+
+    @Generated
+    public void OOOIOHCCCRHHIIRHHIORRIOIRORICO(Function<String, String> function) {
+        this.HRROCHIROICCRHOIHOOCICCOIRROII = function;
+    }
+
+    @Generated
+    public Function<Character, @Nullable Character> CIIIICHHIRHIROIHCIHHCOROOCIORI() {
+        return this.CCRHCCOOIIICHRCOOOHHCHORHIROHH;
+    }
+
+    @Generated
+    public void CRIHCRIRROOHHOHCCHOCIICHHIRRHR(Function<Character, @Nullable Character> function) {
+        this.CCRHCCOOIIICHRCOOOHHCHORHIROHH = function;
+    }
+
+    @Generated
+    public void HRHOCCCIROCHRHCICOCRRROOCIIRHH(int n) {
+        this.HRRRHRCCHRCRIOROHOICCOIOHRCRCI = n;
+    }
+
+    @Override
+    public /* synthetic */ void RCOOHCHOIROIOIOHIOHIHIOOIRHOOR(Object object) {
+        this.RROROORHOCIHOHRICIOICCHICCRORH((String)object);
+    }
+}
+

@@ -1,0 +1,92 @@
+package com.moonsworth.lunar.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import java.util.Objects;
+import java.util.function.Predicate;
+import javax.annotation.Nullable;
+
+public record CIHOHRHCCIIHROIICOIICCHCHRHHOH() {
+   private final String HHHRHIHROCRIHORICIOROCRIRHIOOI;
+   private final String HICROOICHRCOCCIHIHIRIOIRIORIRH;
+   @Nullable
+   private final String RIRIIIOORCHCIHOOOOCHIRORCHOHCO;
+   private final boolean HRIORIRIHCCCOCHCHOOHCHICIHHCOO;
+   private final boolean optional;
+   @Nullable
+   private final Predicate<RCOORCCHCORROOCRICIICHHOIOROOI> HRIIHHOOROHRICCRIROHHIHICRRHRH;
+
+   public CIHOHRHCCIIHROIICOIICCHCHRHHOH(String var1, String var2, String var3) {
+      this(var1, var2, var3, false, false);
+   }
+
+   public CIHOHRHCCIIHROIICOIICCHCHRHHOH(String var1, String var2, String var3, boolean var4, boolean var5) {
+      this(var1, var2, var3, var4, var5, null);
+   }
+
+   public CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+      String var1, String var2, @Nullable String var3, boolean var4, boolean var5, @Nullable Predicate<RCOORCCHCORROOCRICIICHHOIOROOI> var6
+   ) {
+      this.HHHRHIHROCRIHORICIOROCRIRHIOOI = var1;
+      this.HICROOICHRCOCCIHIHIRIOIRIORIRH = var2;
+      this.RIRIIIOORCHCIHOOOOCHIRORCHOHCO = var3;
+      this.HRIORIRIHCCCOCHCHOOHCHICIHHCOO = var4;
+      this.optional = var5;
+      this.HRIIHHOOROHRICCRIROHHIHICRRHRH = var6;
+   }
+
+   public CIHOHRHCCIIHROIICOIICCHCHRHHOH ORHIICHHOORORCHROCCICIIICCRHHI(CCCRIROROCORHRRIIOCIOHRCROIOHH.RHCIRCIHHHIORORHORCHCOIHCRHRHR var1) {
+      String var2 = var1.OICHHRHIICIIIRIRHRHCIRRCHHOCOI(this.HICROOICHRCOCCIHIHIRIOIRIORIRH);
+      String var3 = var1.OICHHRHIICIIIRIRHRHCIRRCHHOCOI(this.RIRIIIOORCHCIHOOOOCHIRORCHOHCO);
+      return new CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+         this.HHHRHIHROCRIHORICIOROCRIRHIOOI, var2, var3, this.HRIORIRIHCCCOCHCHOOHCHICIHHCOO, this.optional, this.HRIIHHOOROHRICCRIROHHIHICRRHRH
+      );
+   }
+
+   public String CIHOHRHCCIIHROIICOIICCHCHRHHOH(CCCRIROROCORHRRIIOCIOHRCROIOHH.RHCIRCIHHHIORORHORCHCOIHCRHRHR var1) {
+      return this.HHHRHIHROCRIHORICIOROCRIRHIOOI + "/" + var1.OICHHRHIICIIIRIRHRHCIRRCHHOCOI(this.HICROOICHRCOCCIHIHIRIOIRIORIRH);
+   }
+
+   @Override
+   public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      } else if (var1 != null && this.getClass() == var1.getClass()) {
+         CIHOHRHCCIIHROIICOIICCHCHRHHOH var2 = (CIHOHRHCCIIHROIICOIICCHCHRHHOH)var1;
+         return this.HHHRHIHROCRIHORICIOROCRIRHIOOI.equals(var2.HHHRHIHROCRIHORICIOROCRIRHIOOI)
+            && this.HICROOICHRCOCCIHIHIRIOIRIORIRH.equals(var2.HICROOICHRCOCCIHIHIRIOIRIORIRH)
+            && Objects.equals(this.RIRIIIOORCHCIHOOOOCHIRORCHOHCO, var2.RIRIIIOORCHCIHOOOOCHIRORCHOHCO);
+      } else {
+         return false;
+      }
+   }
+
+   @Override
+   public int hashCode() {
+      return Objects.hash(this.HHHRHIHROCRIHORICIOROCRIRHIOOI, this.HICROOICHRCOCCIHIHIRIOIRIORIRH, this.RIRIIIOORCHCIHOOOOCHIRORCHOHCO);
+   }
+
+   public boolean OROIHROHIRIOOOCCICOOOICHRCOCHI(RCOORCCHCORROOCRICIICHHOIOROOI var1) {
+      return this.HRIIHHOOROHRICCRIROHHIHICRRHRH == null || this.HRIIHHOOROHRICCRIROHHIHICRRHRH.test(var1);
+   }
+
+   public String namespace() {
+      return this.HHHRHIHROCRIHORICIOROCRIRHIOOI;
+   }
+
+   public String HHHOOHICHOICIOIRICCRIIOCRIRICH() {
+      return this.HICROOICHRCOCCIHIHIRIOIRIORIRH;
+   }
+
+   @Nullable
+   public String url() {
+      return this.RIRIIIOORCHCIHOOOOCHIRORCHOHCO;
+   }
+
+   public boolean RIHIICORRRCHOHROIOOCIIRIHIOIRC() {
+      return this.HRIORIRIHCCCOCHCHOOHCHICIHHCOO;
+   }
+
+   @Nullable
+   public Predicate<RCOORCCHCORROOCRICIICHHOIOROOI> IORHORROHCOCORHCCHCIHIRIIIIOII() {
+      return this.HRIIHHOOROHRICCRIROHHIHICRRHRH;
+   }
+}

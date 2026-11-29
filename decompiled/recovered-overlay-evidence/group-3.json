@@ -1,0 +1,276 @@
+{
+  "schema": "source-repair-evidence-v1",
+  "group": 3,
+  "files": [
+    {
+      "source": "com/moonsworth/lunar/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI.java",
+      "originalSha256": "437b49648a623ae385a890e896548bad83d278aab49f08b581529252489d9f5c",
+      "recoveredSha256": "0b75c43240b1ea44b5f1c08caeea5b7195f63d5c4da5cb1e8bde25f93b9d8aab",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace the illegal fully qualified enum declaration identifier with its existing simple binary-member name CIOOHHCHIIHOOIIRRIIHHRCOICOIOC, and spell its constructor with that same simple name. All enum constants and method bodies remain. The readable constructor placeholder cfr_renamed_0 is thereby replaced by the bytecode name.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC: exit 0; enum extends java.lang.Enum; <init>(Ljava/lang/String;ILjava/lang/String;)V offsets 0-3 call Enum.<init>, offsets 6-8 assign value from the user String argument, offset 11 returns.",
+            "Raw source counterpart decompiled/render-complete/raw/com/moonsworth/lunar/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OCOIRIOIHHHOOIRICRIOCRORIIOROI.java SHA256 916229f6c3cee044849c3e3a3b20e31099dac99250fffb6b4f6c9ff63558aa28; source lines 136-196 retain MONO/STEREO, value, conversion and adapter bodies.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "originalSha256 identifies decompiled/render-complete/readable/<source>, matching sourceCoverage; the overlay was copied from the raw CFR counterpart and retains its ordinary modifier ordering and synthetic comments.",
+        "Same-named nested enum/adapter symbols and binary-name type references are retained. Parse success is not attribution, compilation, executable behavior or bytecode parity.",
+        "No same-path alternate source exists under decompiled/original-full, decompiled/modern, decompiled/genesis, decompiled/cfr-lenient or decompiled/antiobf-test. Bytecode, rather than unavailable alternate decompilation, supports this repair."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "originalSha256": "736d63e3328cfe84d4022357c106f40af7b1a1364f70b162d1722f5a58282379",
+      "recoveredSha256": "e17f659af7c1bcbf8b7a26958c6ebcd12b21d8d2ba0956361872cc75c22808c3",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace CFR's illegal GOTO lbl28 with a labelled asciiRun block feeding the existing UTF-8 decoding block from either initial-byte or ASCII-run exit. Add the byte-array/int local declarations already established by bytecode. Keep decoding masks, continuation-byte checks, surrogate handling, incomplete-byte rollback, pointer updates and returned count unchanged.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC: exit 0; read([CII)I offsets 9-14 set the output limit, 13-14 initialize the output index, 109-125 cache byte[] and input indexes, 127-145 dispatch the first negative byte to 231.",
+            "Same owner read([CII)I: offsets 148-188 copy initial ASCII and calculate bounds; 190-197 exit to 570 when ASCII bounds are exhausted; 200-215 dispatch an inner negative byte to 231; 218-228 copy ASCII and loop. These are the two break-asciiRun edges and the break-block0 edge.",
+            "Same owner read([CII)I: offsets 231-321 classify UTF-8, 323-336 roll back an incomplete lead byte, 339-496 consume/check continuation bytes, 498-544 emit/store surrogate halves, 547-567 emit the decoded character and loop; the shared exit starts at 570, stores the input pointer at 573, and computes the returned character count at 576-580.",
+            "Raw source counterpart decompiled/render-complete/raw/com/moonsworth/lunar/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java SHA256 a136a73d44a43ad3a91938ca01de7989b76c78a018486e2727b61c1d16a0afef; all non-read method bodies were retained.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "originalSha256 identifies decompiled/render-complete/readable/<source>, matching sourceCoverage; the overlay uses the raw CFR counterpart and retains its modifier ordering.",
+        "Local control-flow recovery was checked against javap; missing checked-exception declarations and other attribution problems elsewhere in the decompilation were not repaired. Syntax success is not compilation or full behavioral/bytecode parity.",
+        "No same-path alternate Java source exists in decompiled/original-full, modern, genesis, cfr-lenient or antiobf-test. No original class was executed."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/IROOICRHIOHHCHCHOCCRCROCRRCOHR.java",
+      "originalSha256": "a52b4e7b7a1e10cfe813ba0e1bda4ea119097643ce69c39a83de06e32c4f1a4f",
+      "recoveredSha256": "a45304954dc9d16ebb9321dd62b4e13f0140be2087aa6fd229f9eba522808ec5",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Change only the impossible enhanced-for element type void to Throwable, preserving var12_18, the Throwable[] traversal and addSuppressed body.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.IROOICRHIOHHCHCHOCCRCROCRRCOHR: exit 0; RHRIIIOICIOOICOHOIHHIIRORHORIR(parser,context)Ljava/lang/Object; offsets 468-480 load the suppressed-Throwable array and its length; 482-489 loop over indexes; 492-497 aaload/astore 12; 499-503 call Throwable.addSuppressed(Ljava/lang/Throwable;)V; 506-509 increment and repeat.",
+            "Raw source counterpart decompiled/render-complete/raw/com/moonsworth/lunar/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/IROOICRHIOHHCHCHOCCRCROCRRCOHR.java SHA256 628420e349929ffeea7bf326598376c54dd7e0aaf222437245769cd2b9b72271; lines 61 and 103-106 establish Throwable[] and the existing body.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "originalSha256 is the readable source hash matching sourceCoverage. The overlay retains raw CFR modifier ordering.",
+        "Parse-only validation performs no symbol attribution or compilation and does not establish whole-class behavioral or bytecode parity.",
+        "No same-path alternate Java source exists in decompiled/original-full, modern, genesis, cfr-lenient or antiobf-test."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OCOIRIOIHHHOOIRICRIOCRORIIOROI.java",
+      "originalSha256": "43486e363b34a0952cfc53394f1580039055b6b1bfc80f1e9d2c1fa249e3453f",
+      "recoveredSha256": "fb7fdf0dcdd90a3d72e19640ad5e7b6e39c11749356ddf6c491e5fa84c091b8b",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove the empty static block forbidden in a Java interface. Both real initializer expressions remain on their existing static final fields; no executable initialization or method body is removed.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OCOIRIOIHHHOOIRICRIOCRORIIOROI: exit 0; <clinit>()V offsets 0-3 call IICCICOOIRCIOICRHCHRCOHRIHIIIC and putstatic CIIICOROHIRIOCOICHOIRIHRHOHOOO; 6-15 construct the single-space RHRIIIOICIOOICOHOIHHIIRORHORIR and putstatic HHCHIIORICHHHCIHHRROOOIRRRICIR; 18 returns.",
+            "Raw source counterpart decompiled/render-complete/raw/com/moonsworth/lunar/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OCOIRIOIHHHOOIRICRIOCRORIIOROI.java SHA256 cff4b8fb75b388a0fe45755eed470d7ff4b8260e6cbf40910c43dc10f0546370; field initializer expressions on lines 10-11 account for all non-return <clinit> instructions.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "originalSha256 is the readable source hash matching sourceCoverage. The overlay retains raw CFR modifier ordering.",
+        "Parse success is syntax only, not attribution, compilation or behavioral/bytecode parity.",
+        "No same-path alternate Java source exists in decompiled/original-full, modern, genesis, cfr-lenient or antiobf-test."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/HRIIORRRCCIIHRRIOHOHHIHROCIOHI.java",
+      "originalSha256": "6c62667157ec9bfd295ff7dd6d073a03c7d62afd15329cc70619b5cb3b03de91",
+      "recoveredSha256": "574470e9fbb5f28b2d945ea5c04946e228848d14cc6c5d10eb5ff890b98c434a",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove the empty static block forbidden in the functional interface. Keep the EMPTY lambda field initializer and complete DNS/SRV methods and lambda body unchanged.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.CICIOCIOOCROCIORCRHOHHRRIOOHHI.HRIIORRRCCIIHRRIOHOHHIHROCIOHI: exit 0; <clinit>()V offsets 0-5 use invokedynamic lookupRedirect and putstatic EMPTY, offset 8 returns. The retained EMPTY lambda initializer represents all initialization work.",
+            "Raw source counterpart decompiled/render-complete/raw/com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/HRIIORRRCCIIHRRIOHOHHIHROCIOHI.java SHA256 efb51c3ae3809e5891cd265d8d53dd7da10e80e958127bd53a157e769c43c1a2; lines 16-51 retain all original initializer/method bodies.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "originalSha256 is the readable source hash matching sourceCoverage. The overlay retains raw CFR modifier ordering.",
+        "Syntax parsing is not attribution, compilation or behavioral/bytecode parity. No DNS, network, class initialization or original code was executed.",
+        "No same-path alternate Java source exists in decompiled/original-full, modern, genesis, cfr-lenient or antiobf-test."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "originalSha256": "29b9258f3f40e2ea70cf39dca462bc3b790ae59fc38da0026162c4d1ffac5d15",
+      "recoveredSha256": "6fb25a14042bf29c34f393245a92930a92c60a0b6240b0b6854a92911f2bc7f1",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Recover the merged title local in IICCRCRRHROHHHCICHHIIRIRHCOROH(): remove void var3_7, assign both title-producing branches to the already initialized String string, and pass string to the title property. Retain every player loop, localization call, synchronized block and description assignment.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CRRRHIIOROHIIOHRHHHRHOHIHCROHC: exit 0; IICCRCRRHROHHHCICHHIIRIRHCOROH()V offsets 98-100 initialize slot 3 with the empty String, 101-103 initialize description slot 4; offsets 154-157 and 449-452 store each hostedWorldNameText localization result into the SAME slot 3.",
+            "Same owner IICCRCRRHROHHHCICHHIIRIRHCOROH()V: offsets 525-532 load the title key and aload_3 for CRIHCRIRROOHHOHCCHOCIICHHIRRHR(String,Object); 535-543 independently pass description slot 4; exception handlers 327-504 -> 507 and 507-512 -> 507 preserve synchronized release paths.",
+            "Raw source counterpart decompiled/render-complete/raw/com/moonsworth/lunar/client/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java SHA256 b66a21351700d09de87cb37f3ef397d5fc2a6eeb72d9136637556ae5d9a9ceba; original lines 463-503 contain the full retained method.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "originalSha256 is the readable source hash matching sourceCoverage. The overlay retains raw CFR modifier ordering.",
+        "This repairs the title local backed by bytecode slots. Existing decompiler warnings elsewhere, obfuscated symbol collisions and attribution errors remain outside this syntax repair. Parsing does not establish compilation or whole-class parity.",
+        "No same-path alternate Java source exists in decompiled/original-full, modern, genesis, cfr-lenient or antiobf-test."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ROHRORIOICHORHHHCRCIIRRHCCCOIR.java",
+      "originalSha256": "925594a48ff6e9155d6b30144e926385d26fad11e1da879427b1d5ef8a0cc1e5",
+      "recoveredSha256": "4e4200c3e7f1fffe43f77f0cbd1a2a8e09a1d1c58b5942ae0968ad451d6fd454",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Merge the impossible void hotkey-counter declaration and spurious boolean i=false into int hHIICHROIRHHCIRCIIOCOOHICCRIOC2=0. Preserve the existing counter symbol, <50 condition, hotkey-key construction, transformations and increment.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ROHRORIOICHORHHHCRCIIRRHCCCOIR: exit 0; CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(config,Object,JsonObject)V offsets 105-106 iconst_0/istore 9, 108-112 compare the same int against 50, 115-122 form the hotkey string from that int, 190-193 iinc 9,1/goto 108.",
+            "Raw/readable source decompiled/render-complete/raw/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ROHRORIOICHORHHHCRCIIRRHCCCOIR.java SHA256 925594a48ff6e9155d6b30144e926385d26fad11e1da879427b1d5ef8a0cc1e5; original lines 53-67 retain the original while-body.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "The raw and readable originals have the same SHA256 for this source.",
+        "Other incorrectly merged local types/casts, duplicate local declarations and obfuscated type collisions remain. JavacTask.parse() does not attribute or compile them; syntax success is not behavioral or bytecode parity.",
+        "No same-path alternate Java source exists in decompiled/original-full, modern, genesis, cfr-lenient or antiobf-test."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "originalSha256": "b803a9280abc7b1bc2169373369c771617d031947220e5d9084d548065e125be",
+      "recoveredSha256": "671361dd26d74b8acb5f8a557f794ce8e9be89ec6cec12012e494710e283065a",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace CFR's illegal GOTO/else label with an instance-check block and initially-false boolean v0, set true only after the existing version/name predicate. Declare the already present receiver locals with var and the existing cast local with its original interface type. Retain null handling and both skin/nametag property writes.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO: exit 0; RRHICHRIRRRCORIIIOICHIOIROCCRO(event)V offsets 18-22 test nullable selected entity; 28-47 cache, instanceof, cast and store the receiver; 48-60 branch on MC_VERSION==0 or bridge$shouldShowName(); 63-68 choose true/false; 68-71 box/pass nametag; 74-87 compute skin; 93-110 set both properties false for null.",
+            "Raw/readable source decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java SHA256 b803a9280abc7b1bc2169373369c771617d031947220e5d9084d548065e125be; source lines 21-44 supply all retained expressions.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "The raw and readable originals have the same SHA256 for this source.",
+        "Structured branching follows the original bytecode; no original classes were executed. Parse success is not attribution, compilation or whole-class behavioral/bytecode parity.",
+        "No same-path alternate Java source exists in decompiled/original-full, modern, genesis, cfr-lenient or antiobf-test."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "originalSha256": "8e83541d58efffdc78ffb5c11b74232ddf1e8ab249925ae5633d7411168cff4d",
+      "recoveredSha256": "85e126b2609a341b82275c88e8dfcd54cab33d4a6d20138232fef2ce91458873",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Recover the merged vertical movement counter as int var4_14=0 in place of the void declaration/spurious boolean, and have KEY_UP decrement that same counter rather than declaring void var4_13. Leave the horizontal counter, KEY_DOWN increment, selected-item loop and x/y setter expressions unchanged.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO: exit 0; OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(char,key)V offsets 699-700 set horizontal slot 3 to 0; 701-702 set vertical slot 4 to 0; 718/735 iinc slot 3 by -1/+1; 738-752 handle KEY_UP with iinc 4,-1; 755-769 handle KEY_DOWN with iinc 4,1.",
+            "Same owner OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(char,key)V: offsets 805-815 read X and add float-converted slot 3; 818-829 read Y and add float-converted slot 4. This proves both arrow directions share the vertical counter consumed by setY.",
+            "Raw source counterpart decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java SHA256 fb9a6cb40214ca415a5c8014e73d66899a71df1474cb14e0dd6f52fcba2cd048; original source lines 449-469 contain the retained movement block; all other methods remain.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "originalSha256 is the readable source hash matching sourceCoverage. The overlay retains raw CFR modifier ordering.",
+        "Existing generic/local attribution problems and decompiler warnings outside this repair remain. Parse-only validation is not compilation or whole-class behavioral/bytecode parity.",
+        "No same-path alternate Java source exists in decompiled/original-full, modern, genesis, cfr-lenient or antiobf-test."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/RRHICHRIRRRCORIIIOICHIOIROCCRO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "originalSha256": "a40aa216c17dfce0c5589330a9a2046378d030e59eeb78909875cd2f644dfd37",
+      "recoveredSha256": "40cc45f160905fc5f497e5956ce10dbdee293a60e9b46add1bbbaf2a9ad01556",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove the illegal explicit instance-field duplicate of record component secrets; the record component still declares that exact field. Keep every constructor assignment and all method bodies. Using the original raw CFR counterpart also restores this.blcRotOffset=n instead of the readable copy's literal 9, as required by the original constructor bytecode.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.RRHICHRIRRRCORIIIOICHIOIROCCRO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO: exit 0; class extends java.lang.Record and has ONE private final secrets:Ljava/util/Set; field. <init>(String[],String[],String,String,int,int,Integer,Set,roomType,size)V offsets 25-28 load slot 5 then putfield blcRotOffset:I; 43-46 load slot 8 then putfield secrets:Ljava/util/Set;.",
+            "Same owner secrets()Ljava/util/Set; offsets 0-4 load that same secrets field and invoke Set.stream, 9-27 map/collect; the source accessor body is retained.",
+            "Raw counterpart decompiled/render-complete/raw/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/RRHICHRIRRRCORIIIOICHIOIROCCRO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java SHA256 6605a814d41aca51a31044c52b7a6f2b8f2dec379e661b6531ec0e47fb279284; original raw line 28 assigns parameter n, while the readable counterpart assigns 9.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "originalSha256 identifies the readable counterpart matching sourceCoverage. The overlay's raw baseline intentionally corrects its blcRotOffset literal using bytecode evidence.",
+        "Canonical-constructor parameter naming/super-call restrictions and other attribution issues were not compiled or repaired. The component/accessor algorithm is retained; syntax success does not establish complete compilation or bytecode/behavioral parity.",
+        "No same-path alternate Java source exists in decompiled/original-full, modern, genesis, cfr-lenient or antiobf-test."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/RRHICHRIRRRCORIIIOICHIOIROCCRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "originalSha256": "3a5c902ff4bc27f9f305140602d3b6feff9a0c0ff8e5b2e661c3fefc1308a4f9",
+      "recoveredSha256": "f8d249331f66164defaf18ac7da7dd4dd00ea1792ceaa8fb196d897f7328080d",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove the empty static block forbidden in the interface, retaining the UUID field initializer and the complete nested Record class, including all existing constructor/accessor/ObjectMethods bodies.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.RRHICHRIRRRCORIIIOICHIOIROCCRO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC: exit 0; <clinit>()V offsets 0-10 construct UUID(Long.MAX_VALUE,Long.MIN_VALUE), offset 13 putstatic HHRRRHCHHOCCHCIOOCRCCRCOOOOCCR, offset 16 return. The retained field expression accounts for all initialization work.",
+            "Raw counterpart decompiled/render-complete/raw/com/moonsworth/lunar/client/RRHICHRIRRRCORIIIOICHIOIROCCRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java SHA256 20a79ee7aba56f0e045a8ee0c812cc535ac1792e39d4fd1280161c4c466b3b83; field line 19 and nested class lines 62-95 retained.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "originalSha256 identifies the readable source matching sourceCoverage. The overlay retains raw CFR modifier ordering.",
+        "Same-named nested/outer types, explicit extends Record and decompiled ObjectMethods bootstrap invocations remain attribution/compilation concerns. Syntax parsing is not full compilation or behavioral/bytecode parity.",
+        "No same-path alternate Java source exists in decompiled/original-full, modern, genesis, cfr-lenient or antiobf-test."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/util/Wasapi.java",
+      "originalSha256": "023be180ca5e5a98f58de1e4691b1ab9cd11a8d7e6b817bd71fc96f3cedcb4a8",
+      "recoveredSha256": "7a4ad80d4cde37f1f0be40d1439583793541334eca1bb3264a8eb406e2ee684f",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove the empty static blocks forbidden in Wasapi and nested Kernel32 interfaces. Retain all four GUID initializer expressions, Kernel32.INSTANCE Native.load expression, constants, native/COM wrappers and nested structure classes unchanged.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.util.Wasapi: exit 0; <clinit>()V offsets 0-9 construct/assign CLSID_MMDeviceEnumerator, 12-21 IID_IMMDeviceEnumerator, 24-33 IID_IAudioClient, 36-45 IID_IAudioCaptureClient, 48 return. All four expressions remain on fields.",
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.util.Wasapi$Kernel32: exit 0; <clinit>()V offsets 0-7 load kernel32, Kernel32.class and W32APIOptions.UNICODE_OPTIONS then call Native.load; offsets 10-13 cast/store INSTANCE, 16 return. This complete operation remains in the INSTANCE field initializer.",
+            "Raw counterpart decompiled/render-complete/raw/com/moonsworth/lunar/client/util/Wasapi.java SHA256 1be049a2c02dfe0ec3db3972c51c50267968609d31ed4cc63872b1a56f0de7dd; original field initializers lines 44-47 and 157 retained; only original empty blocks at 49-50 and 165-166 removed.",
+            "JDK 25.0.4 Group3Parse.java using JavacTask.parse() with -proc:none --release 25: one tree, zero diagnostics, PARSED."
+          ]
+        }
+      ],
+      "limitations": [
+        "originalSha256 identifies the readable source matching sourceCoverage. The overlay retains raw CFR modifier ordering.",
+        "JNA dependencies were not attributed or compiled and native classes/libraries were never initialized or executed. Syntax success is not behavioral or bytecode parity.",
+        "No same-path alternate Java source exists in decompiled/original-full, modern, genesis, cfr-lenient or antiobf-test."
+      ]
+    }
+  ]
+}

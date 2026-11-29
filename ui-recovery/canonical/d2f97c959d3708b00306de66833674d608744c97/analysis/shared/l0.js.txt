@@ -1,0 +1,17 @@
+class l0 {
+  constructor(t, r = "") {
+    F1(this, "argument");
+    F1(this, "name");
+    F1(this, "event");
+    ((this.name = t), (this.argument = r), (this.event = "data:" + (r == "" ? t : t + "-" + r)));
+  }
+  async invoke(t, ...r) {
+    return window.lunarInternalInvoke(this.name, t, ...r).then((o) => {
+      try {
+        return JSON.parse(o);
+      } catch {
+        return o;
+      }
+    });
+  }
+}

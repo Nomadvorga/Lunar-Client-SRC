@@ -1,0 +1,219 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.google.common.collect.BiMap
+ *  com.google.common.collect.HashBiMap
+ */
+package com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.common.collect.BiMap;
+import com.google.common.collect.HashBiMap;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonPrimitive;
+import com.google.gson.JsonSerializationContext;
+import com.google.gson.JsonSerializer;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import java.lang.reflect.Type;
+import java.util.Map;
+
+public abstract class HRIIORRRCCIIHRRIOHOHHIHROCIOHI
+implements JsonDeserializer<ICOIIRIRRICCHHCCHRIHCHIROCOOHO>,
+JsonSerializer<ICOIIRIRRICCHHCCHRIHCHIROCOOHO> {
+    public BiMap<String, Class<? extends com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC>> CHHIRIHROOIHCHOICOCORIHRROIOIR = HashBiMap.create();
+
+    public static boolean ROHRORIOICHORHHHCRCIIRRHCCCOIR(JsonElement jsonElement) {
+        if (jsonElement.isJsonArray()) {
+            return jsonElement.getAsJsonArray().size() == 0;
+        }
+        if (jsonElement.isJsonObject()) {
+            return jsonElement.getAsJsonObject().entrySet().size() == 0;
+        }
+        if (jsonElement.isJsonPrimitive()) {
+            JsonPrimitive jsonPrimitive = jsonElement.getAsJsonPrimitive();
+            if (jsonPrimitive.isString()) {
+                return jsonPrimitive.getAsString().isEmpty();
+            }
+            if (jsonPrimitive.isNumber()) {
+                return OOOIOHCCCRHHIIRHHIORRIOIRORICO.equals(jsonPrimitive.getAsDouble(), 0.0);
+            }
+        }
+        return jsonElement.isJsonNull();
+    }
+
+    public HRIIORRRCCIIHRRIOHOHHIHROCIOHI() {
+        super();
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_local_space", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_initialization", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_rate_instant", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_rate_steady", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_lifetime_looping", CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_lifetime_once", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_lifetime_expression", OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_shape_disc", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_shape_box", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_shape_entity_aabb", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_shape_point", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:emitter_shape_sphere", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:particle_lifetime_expression", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:particle_kill_plane", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:particle_appearance_lighting", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:particle_initial_speed", CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:particle_initial_spin", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:particle_motion_collision", CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:particle_motion_dynamic", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class);
+        this.CHHIRIHROOIHCHOICOCORIHRROIOIR.put((Object)"minecraft:particle_motion_parametric", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.class);
+    }
+
+    public ICOIIRIRRICCHHCCHRIHCHIROCOOHO HRCICCIHHCRCROOIHHCIIHRHOIHOOI(JsonElement jsonElement, Type type, JsonDeserializationContext jsonDeserializationContext) {
+        ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO = new ICOIIRIRRICCHHCCHRIHCHIROCOOHO();
+        if (!jsonElement.isJsonObject()) {
+            throw new JsonParseException("The root element of Bedrock particle should be an object!");
+        }
+        JsonObject jsonObject = jsonElement.getAsJsonObject();
+        try {
+            this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(iCOIIRIRRICCHHCCHRIHCHIROCOOHO, this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(jsonObject, "particle_effect", "No particle_effect was found..."));
+        }
+        catch (com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+            throw new JsonParseException("Couldn't parse some MoLang expression!", cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+        }
+        iCOIIRIRRICCHHCCHRIHCHIROCOOHO.setup();
+        return iCOIIRIRRICCHHCCHRIHCHIROCOOHO;
+    }
+
+    private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO, JsonObject jsonObject) {
+        JsonElement jsonElement;
+        this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(iCOIIRIRRICCHHCCHRIHCHIROCOOHO, this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(jsonObject, "description", "No particle_effect.description was found..."));
+        if (jsonObject.has("curves") && (jsonElement = jsonObject.get("curves")).isJsonObject()) {
+            this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(iCOIIRIRRICCHHCCHRIHCHIROCOOHO, jsonElement.getAsJsonObject());
+        }
+        this.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(iCOIIRIRRICCHHCCHRIHCHIROCOOHO, this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(jsonObject, "components", "No particle_effect.components was found..."));
+    }
+
+    private void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO, JsonObject jsonObject) {
+        String string;
+        JsonObject jsonObject2;
+        if (jsonObject.has("identifier")) {
+            iCOIIRIRRICCHHCCHRIHCHIROCOOHO.identifier = jsonObject.get("identifier").getAsString();
+        }
+        if ((jsonObject2 = this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(jsonObject, "basic_render_parameters", "No particle_effect.basic_render_parameters was found...")).has("material")) {
+            iCOIIRIRRICCHHCCHRIHCHIROCOOHO.IHOCIOOORRICIHRIOOROCHHICHOROR = com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.fromString(jsonObject2.get("material").getAsString());
+        }
+        if (jsonObject2.has("bone")) {
+            iCOIIRIRRICCHHCCHRIHCHIROCOOHO.bone = jsonObject2.get("bone").getAsString();
+        }
+        if (jsonObject2.has("texture") && !(string = jsonObject2.get("texture").getAsString()).equals("textures/particle/particles")) {
+            if (com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getMinecraftVersion().OICOHIHIOROHRIRIIHCHOCOHHCCHOH()) {
+                string = string.replace("minecraft:textures/blocks/", "minecraft:textures/block/");
+                string = string.replace("minecraft:textures/items/", "minecraft:textures/item/");
+                if (jsonObject2.has("modern_texture")) {
+                    string = jsonObject2.get("modern_texture").getAsString();
+                }
+            } else {
+                string = string.replace("minecraft:textures/block/", "minecraft:textures/blocks/");
+                string = string.replace("minecraft:textures/item/", "minecraft:textures/items/");
+            }
+            iCOIIRIRRICCHHCCHRIHCHIROCOOHO.texture = HHHIHHHCCHIORIOORIHOICHOORCOOR.create(string);
+        }
+    }
+
+    private void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO, JsonObject jsonObject) {
+        for (Map.Entry<String, JsonElement> entry : jsonObject.entrySet()) {
+            JsonElement jsonElement = entry.getValue();
+            if (!jsonElement.isJsonObject()) continue;
+            com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC();
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(jsonElement.getAsJsonObject(), iCOIIRIRRICCHHCCHRIHCHIROCOOHO.RRRCCIRRHHCORHCHICOIOROORORRHH);
+            iCOIIRIRRICCHHCCHRIHCHIROCOOHO.OCIHCIHIRRRCHOOOIIRROHROOHCIOH.put(entry.getKey(), cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+        }
+    }
+
+    private void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO, JsonObject jsonObject) {
+        for (Map.Entry<String, JsonElement> entry : jsonObject.entrySet()) {
+            String string = entry.getKey();
+            if (!this.CHHIRIHROOIHCHOICOCORIHRROIOIR.containsKey((Object)string)) continue;
+            com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = null;
+            try {
+                cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = (com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC)((Class)this.CHHIRIHROOIHCHOICOCORIHRROIOIR.get((Object)string)).getConstructor(new Class[0]).newInstance(new Object[0]);
+            }
+            catch (Exception exception) {
+                // empty catch block
+            }
+            if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC != null) {
+                cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(entry.getValue(), iCOIIRIRRICCHHCCHRIHCHIROCOOHO.RRRCCIRRHHCORHCHICOIOROORORRHH);
+                iCOIIRIRRICCHHCCHRIHCHIROCOOHO.CCCICCRHORIRCCORRRCIHCIOIICOII.add(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+                continue;
+            }
+            System.out.println("Failed to parse given component " + string + " in " + iCOIIRIRRICCHHCCHRIHCHIROCOOHO.identifier + "!");
+        }
+    }
+
+    private JsonObject OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(JsonObject jsonObject, String string, String string2) {
+        if (!jsonObject.has(string) && !jsonObject.get(string).isJsonObject()) {
+            throw new JsonParseException(string2);
+        }
+        return jsonObject.get(string).getAsJsonObject();
+    }
+
+    public JsonElement CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO, Type type, JsonSerializationContext jsonSerializationContext) {
+        JsonObject jsonObject = new JsonObject();
+        JsonObject jsonObject2 = new JsonObject();
+        jsonObject.addProperty("format_version", "1.10.0");
+        jsonObject.add("particle_effect", jsonObject2);
+        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(jsonObject2, iCOIIRIRRICCHHCCHRIHCHIROCOOHO);
+        this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(jsonObject2, iCOIIRIRRICCHHCCHRIHCHIROCOOHO);
+        this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(jsonObject2, iCOIIRIRRICCHHCCHRIHCHIROCOOHO);
+        return jsonObject;
+    }
+
+    private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JsonObject jsonObject, ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO) {
+        JsonObject jsonObject2 = new JsonObject();
+        JsonObject jsonObject3 = new JsonObject();
+        jsonObject.add("description", jsonObject2);
+        jsonObject2.addProperty("identifier", iCOIIRIRRICCHHCCHRIHCHIROCOOHO.identifier);
+        jsonObject2.add("basic_render_parameters", jsonObject3);
+        jsonObject3.addProperty("material", iCOIIRIRRICCHHCCHRIHCHIROCOOHO.IHOCIOOORRICIHRIOOROCHHICHOROR.id);
+        jsonObject3.addProperty("texture", "textures/particle/particles");
+        if (iCOIIRIRRICCHHCCHRIHCHIROCOOHO.texture != null && !iCOIIRIRRICCHHCCHRIHCHIROCOOHO.texture.equals(ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CHRIHCCHOCHCOIHROOCHOOIIRHRIOR)) {
+            jsonObject3.addProperty("texture", iCOIIRIRRICCHHCCHRIHCHIROCOOHO.texture.toString());
+        }
+    }
+
+    private void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(JsonObject jsonObject, ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO) {
+        JsonObject jsonObject2 = new JsonObject();
+        jsonObject.add("curves", jsonObject2);
+        for (Map.Entry<String, com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> entry : iCOIIRIRRICCHHCCHRIHCHIROCOOHO.OCIHCIHIRRRCHOOOIIRROHROOHCIOH.entrySet()) {
+            jsonObject2.add(entry.getKey(), entry.getValue().RRHRCOCOCRRIHCCCCOCROOHIRHHRHI());
+        }
+    }
+
+    private void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(JsonObject jsonObject, ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO) {
+        JsonObject jsonObject2 = new JsonObject();
+        jsonObject.add("components", jsonObject2);
+        for (com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC : iCOIIRIRRICCHHCCHRIHCHIROCOOHO.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+            JsonElement jsonElement = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RRHRCOCOCRRIHCCCCOCROOHIRHHRHI();
+            if (HRIIORRRCCIIHRRIOHOHHIHROCIOHI.ROHRORIOICHORHHHCRCIIRRHCCCOIR(jsonElement) && !cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRRHIOORCOCCRCICHIOCCHHHRIHRRH()) continue;
+            jsonObject2.add((String)this.CHHIRIHROOIHCHOICOCORIHRROIOIR.inverse().get(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getClass()), jsonElement);
+        }
+    }
+
+    @Override
+    public Object deserialize(JsonElement jsonElement, Type type, JsonDeserializationContext jsonDeserializationContext) {
+        return this.HRCICCIHHCRCROOIHHCIIHRHOIHOOI(jsonElement, type, jsonDeserializationContext);
+    }
+
+    @Override
+    public JsonElement serialize(Object object, Type type, JsonSerializationContext jsonSerializationContext) {
+        return this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((ICOIIRIRRICCHHCCHRIHCHIROCOOHO)object, type, jsonSerializationContext);
+    }
+}
+

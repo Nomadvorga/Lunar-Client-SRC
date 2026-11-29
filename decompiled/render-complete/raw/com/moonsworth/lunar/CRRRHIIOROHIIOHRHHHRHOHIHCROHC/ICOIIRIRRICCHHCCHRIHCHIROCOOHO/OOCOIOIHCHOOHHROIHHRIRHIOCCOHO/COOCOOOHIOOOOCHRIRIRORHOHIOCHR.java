@@ -1,0 +1,77 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.RHRIIIOICIOOICOHOIHHIIRORHORIR;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR;
+import java.util.List;
+import net.kyori.adventure.text.Component;
+
+public interface COOCOOOHIOOOOCHRIRIRORHOHIOCHR {
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public int bridge$guiWidth();
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public int bridge$guiHeight();
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=26)
+    public void bridge$blitGuiSprite$v1_21_2(HHHIHHHCCHIORIOORIHOICHOORCOOR var1, int var2, int var3, int var4, int var5, int var6, int var7, int var8, int var9, float var10, float var11, float var12, float var13);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public void bridge$blit$v1_20_0(HHHIHHHCCHIORIOORIHOICHOORCOOR var1, int var2, int var3, int var4, int var5, int var6, int var7, int var8, int var9);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public void bridge$fill$v1_20_0(int var1, int var2, int var3, int var4, int var5);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public void bridge$drawString$v1_20_0(ICOIIRIRRICCHHCCHRIHCHIROCOOHO var1, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var2, int var3, int var4, int var5, boolean var6);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    default public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO, Component component, int n, int n2, int n3, boolean bl) {
+        this.bridge$drawString$v1_20_0(iCOIIRIRRICCHHCCHRIHCHIROCOOHO, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.asBridge(component), n, n2, n3, bl);
+    }
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public void bridge$drawStringNoBidi$v1_20_0(ICOIIRIRRICCHHCCHRIHCHIROCOOHO var1, String var2, int var3, int var4, int var5, boolean var6);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=30)
+    public void bridge$blit$v1_21_6(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1, HHHIHHHCCHIORIOORIHOICHOORCOOR var2, int var3, int var4, float var5, float var6, int var7, int var8, int var9, int var10, int var11);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO bridge$getPoseStack();
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO bridge$getBufferSource();
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public void bridge$fillGradient$v1_20_0(int var1, int var2, int var3, int var4, int var5, int var6);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=30)
+    public void bridge$submitGraph$v1_21_6(int var1, int var2, int[] var3, int var4, int var5, int var6);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public void bridge$drawItem$1_20_0(RHRIIIOICIOOICOHOIHHIIRORHORIR var1, int var2, int var3);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=30)
+    public void bridge$setTooltipForNextFrame$1_21_6(ICOIIRIRRICCHHCCHRIHCHIROCOOHO var1, RHRIIIOICIOOICOHOIHHIIRORHORIR var2, int var3, int var4);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=30)
+    public void bridge$setTooltipForNextFrame$1_21_6(ICOIIRIRRICCHHCCHRIHCHIROCOOHO var1, List<Component> var2, int var3, int var4);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=30)
+    public void bridge$renderDeferredElements$1_21_6(int var1, int var2);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public void bridge$scissor$1_20_0(int var1, int var2, int var3, int var4);
+
+    @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min=17)
+    public void bridge$stopScissor$1_20_0();
+}
+

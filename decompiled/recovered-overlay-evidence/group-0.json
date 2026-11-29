@@ -1,0 +1,265 @@
+{
+  "schema": "source-repair-evidence-v1",
+  "group": 0,
+  "selection": "sourceCoverage status PARSED_WITH_ERRORS; source paths sorted using JavaScript Array.sort(); indices i % 4 == 0 of 48 entries",
+  "originalRoot": "decompiled/render-complete/readable",
+  "recoveredRoot": "decompiled/recovered-overlay",
+  "bytecodeJar": "lunar-original.jar",
+  "bytecodeJarSha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "verification": {
+    "mode": "JavacTask.parse",
+    "javaVersion": "21.0.11",
+    "compilerOptions": ["-proc:none", "--release", "21"],
+    "helper": "decompiled/recovered-overlay-evidence/Group0Parse.java",
+    "helperSha256": "76e95d44e74e79ee2b0a13714a9612b1f4abac37e412faa9fcf38abe7dbe6f8e",
+    "command": "java decompiled/recovered-overlay-evidence/Group0Parse.java <each of the 12 assigned recoveredRoot/source paths in ordinal order>",
+    "filesParsed": 12,
+    "returnedCompilationUnits": 12,
+    "errorDiagnostics": 0,
+    "exitCode": 0,
+    "semanticAttribution": false,
+    "originalClientExecuted": false
+  },
+  "files": [
+    {
+      "source": "com/lunarclient/adventure/matcher/ComponentMatchPerformerImpl.java",
+      "originalSha256": "813bd24ea4e50c1fe18e14aed50099801162677e4559c0572280b27a0237e14a",
+      "recoveredSha256": "d9c8093a180cfdd7a10befb2ce89fdbc9f1ff9dfd3793634c798ad33fa39b004",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace three CFR GOTO pseudo-statements with switch breaks and place the common post-switch matching body after the switch, preserving the five branch behaviors and existing labeled outer exits. Restore declarations for the decompiler's local variables using their existing names and inferred types. Replace unavailable _1 synthetic switch-map references with direct enum switches using the original switch-map assignments. Restore the unconditional outer-loop exit after child traversal that CFR incorrectly rendered as a repeat.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.lunarclient.adventure.matcher.ComponentMatchPerformerImpl: matches(Component, State)Z offsets 10-70 identify deque/style-frame locals; 70-100 identify boolean and pattern locals; 142-173 identify traversal flag/result locals.",
+            "Owner com.lunarclient.adventure.matcher.ComponentMatchPerformerImpl, matches(Component, State)Z: tableswitch 184; cases at 220-238 set flags and goto 282; SOFT_STOP 241-261 advances iterator, increments successfulMatches and goes to 73; STOP 264-279 advances iterator, clears running and goes to 892. Common body begins at 282, including cases 1-3; it must execute after the switch rather than only for its default arm.",
+            "Owner com.lunarclient.adventure.matcher.ComponentMatchPerformerImpl$1, <clinit>()V offsets 48-134: NEXT_COMPONENT -> 1, BREAK -> 2, BREAK_NO_CHILDREN -> 3, SOFT_STOP -> 4, STOP -> 5, CONTINUE -> 6. These mappings are used by both reconstructed enum switches; enum symbols are unchanged.",
+            "Owner com.lunarclient.adventure.matcher.ComponentMatchPerformerImpl, matches(Component, State)Z offsets 299-402 identify text, pattern, matcher and match-result locals; 413-584 preserve the second switch and all its existing transitions.",
+            "Owner com.lunarclient.adventure.matcher.ComponentMatchPerformerImpl, matches(Component, State)Z offsets 785-824 identify child-list/count/index/component locals; 883-886 repeat the child loop; 889 is goto 892, not a jump to outer iterator test 73. Added the corresponding break after the child loop. Final state/style cleanup at 892-959 is retained."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; no attribution, compilation, execution, or bytecode-equivalence validation was performed.",
+        "Existing synthetic bridge declarations, generic bounds, dependencies, and unrelated decompiler output remain unaudited. The original Unable to fully structure code warning is retained as provenance."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "originalSha256": "b095723bbdb3f3a613cd1ce76da9593cc904c3a8346453dafee02085819020ae",
+      "recoveredSha256": "0c9bf909230eac6a62ad9fb4eb03eb5cd1960b55facd9cbefc98a12783f20dd1",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove only the illegal empty interface static initializer. Preserve all six axis-lambda field initializers and every method body.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC: <clinit>()V offsets 0,8,16,24,32,40 create six rotation lambdas; putstatic at 5,13,21,29,37,45 assigns XN,XP,YN,YP,ZN,ZP; return at 48. All work already appears in the preserved source field initializers; the removed source block contained no statements."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; this does not establish compilability or behavioral parity. Dependency resolution and unrelated methods were not attributed or executed."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "originalSha256": "9483c57cbba4f8a8a497f787d0ac960528eeec6477b4ff68d01cad90e0964f6a",
+      "recoveredSha256": "3e4cd859d50ecfef75ae74bb9c8ce7b444d98211a25a762d36f9b1e2fcfbce34",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove only the illegal empty interface static initializer. Preserve both static field initializers, interface declarations, and the nested implementation.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC: <clinit>()V 0-7 constructs ROHRORIOICHORHHHCRCIIRRHCCCOIR$CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC and assigns RRCHROCHIHIOHRHIRIHCCRRIRIICHC; 10-13 calls OCOIRIOIHHHOOIRICRIOCRORIIOROI$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOROHHRRRCHOORRCHHHHRORIICRHOI and assigns CHOIIICCIHHRIOHCHRRHORRHOCROOR; return 16. Both operations are already preserved as field initializers; the removed source block was empty."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; source attribution, full compilation and behavioral equivalence remain unverified."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CICIOCIOOCROCIORCRHOHHRRIOOHHI.java",
+      "originalSha256": "a91a285ef833cf4c9f97fe1a71c8437cc58e41d11c0d5e549e3c1fb4d2681321",
+      "recoveredSha256": "13dcf3e750c8b32a0ec812c8e19dad66abce3d0fb346c893e4f668de7b8d7e0b",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Repair two void-local merge artifacts in property ordering: use the mutable enhanced-for variable string for the original slot-13 key, including replacement by getName(); replace void var10_17 with Collection<COCICIOHOOIIHHHIRCHORHIIHOHRIR> assigned in both ordering branches. Preserve every property lookup, loop, and map mutation.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CICIOCIOOCROCIORCRHOHHRRIOOHHI: RHOOCIRCIOICHIOOOCHOIHRRROIIOC(Ljava/util/Map;)V offsets 209-214 load the iteration key into slot 13; 216-228 remove that key and store the property; 283-292 replace slot 13 with property.getName() on internal-name match; 305-311 insert slot 13 and the property. CFR string2 and var13_27 were split representations of the existing string slot.",
+            "Same owner and method: 501-569 constructs/sorts a TreeMap and stores values() into slot 10 at 567; 572-576 assigns IOICRCHOORHOCCOCHCCOCORIHRCIRI to slot 10; 578-580 iterates Collection.iterator() on that shared slot; 597-639 preserves the conditional ordered insertion."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; no semantic attribution or equivalence check was performed.",
+        "Other pre-existing decompiler type conflations, raw collections, casts and obfuscated-name conflicts remain outside this local syntax repair."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO.java",
+      "originalSha256": "4b3fe5c321c996d56c40d4d366f5b0133484eee760b8044d0e97c482790461ec",
+      "recoveredSha256": "9982d6031027aad0fcc824076428a676ac063ec5bd28ce952c363c79253e356b",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace void var9_15 and the disconnected null/branch locals with one nullable vertex-buffer-output variable of the exact bridge return type, using the existing var9_15 name. Assign the optional glint branch result to it and retain its original constructor use.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.CCIHRCIHIIRIRCCRORROORHRRRICCC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.RRHICHRIRRRCORIIIOICHIOIROCCRO: private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(AnimationProcessor, CRRRHIIOROHIIOHRHHHRHOHIHCROHC, COIRICIRIIORIRCORHOHICHOHHHRHO, boolean) method offsets 0-921; conditional output creation 193-208 invokes bridge CIOOHHCHIIHOOIIRRIIHHRCOICOIOC and stores slot 9 at 208.",
+            "Same owner and method offsets 861-880: construct RRHICHRIRRRCORIIIOICHIOIROCCRO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC; aload slot 9 at 878 supplies its last argument. Constructor descriptor ends with Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V. Existing null initialization and conditional creation are merged, not removed."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; graphics behavior was not executed or validated.",
+        "Pre-existing record-as-class output, ObjectMethods.bootstrap artifacts, synthetic bridges, type conflicts and external dependencies remain; syntax cleanliness does not imply compilability or parity."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRIHCRIRROOHHOHCCHOCIICHHIRRHR.java",
+      "originalSha256": "0cbd345de7c892c84178c72bc646d03f3cff058c3f7df47f6352745aff0fe609",
+      "recoveredSha256": "e08352fed17fe9a5eb88ae74cef145f1e033f4fa1bdc3d18c642ae86157291d4",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace void var11_31 with an int initialized to zero beside the existing column counter immediately before filtering and grid layout; retain all increments and layout uses.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR: CRHICOOOCRHRIIHHOHHCRHICHIHROC(FFFF)V offsets 765-769 contain iconst_0; istore 10; iconst_0; istore 11. The existing source int n represents slot 10 and the repaired var11_31 represents slot 11.",
+            "Same owner/method offsets 1882-1885 load integer slot 11 and convert to float for grid vertical positioning; 1932 and 1961-1964 reuse slot 11 for scroll extent. The source's existing ++var11_31 and placement arithmetic are preserved."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; grid behavior, full compilation and parity were not verified.",
+        "Existing Object-typed decompiler merges and name/type conflicts remain unattributed."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO.java",
+      "originalSha256": "82fee00fbe787b0b905187802927e4436929e650a36e2f9706c97bea8347519b",
+      "recoveredSha256": "5b42660f3d50d049d7ed45c7da8ef238ac674c683718fd59edca471153c23310",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace the void constructor-local artifact with Constructor<?> var8_18 declared before the cache lookup. Assign both cache-hit and ExecutionException fallback results to that shared variable, then preserve newInstance and its exception handling.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar 'com.moonsworth.lunar.client.HHIICHROIRHHCIRCIIOCOOHICCRIOC.RRHICHRIRRRCORIIIOICHIOIROCCRO$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO': CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO; cache lookup region 456-479; ExecutionException handler at 482.",
+            "Same owner/method offsets 484-505 create the MolangJit fallback constructor and astore slot 8 at 505; 507 loads slot 8, 509-511 converts captured values to an array, and 516 calls Constructor.newInstance. Exception table maps 456-479 to handler 482 and 507-522 to 523 for InstantiationException, IllegalAccessException and InvocationTargetException."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; no generated Molang bytecode or original client class was executed.",
+        "Existing Object-typed ASM variable merges, lambda capture attribution and external dependencies remain unresolved; this repair is not proof of compilation or runtime parity."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO.java",
+      "originalSha256": "8f2cd2d4bef67bd8244d560e4bb6b0e50a9b0173c36e01e113a9fe2310d5aef5",
+      "recoveredSha256": "6f9d19f18bd3bec68c8978491034badbc25b08460820ed7c0cdef2a6185fc81c",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace the illegal fully qualified binary name in the nested class declaration with its original simple name CIOOHHCHIIHOOIIRRIIHHRCOICOIOC and restore its cfr_renamed_0 constructor name. Normalize references to that same nested owner from binary-name spelling to RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC. No method logic or runtime exception was removed.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar 'com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RRHICHRIRRRCORIIIOICHIOIROCCRO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC': class header declares the exact nested binary owner; private <init>()V starts with Object.<init> at 1 and initializes OIIOORHCIICHHOICHRIHRCHHORORIO at 4-9 before loading ROHCRROOOHIICHIIRIRHOHRCOIRIHR at 12-16.",
+            "The corresponding original source at originalRoot/source has the same fully qualified owner in its declaration and on eight body/type/initializer source lines, but names its constructor cfr_renamed_0. The repair restores canonical Java nested-type syntax while retaining the binary owner suffix and the pre-existing holder class's obfuscated simple name."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; no full compilation or behavioral equivalence validation was performed.",
+        "The original obfuscated nested class and its nested singleton holder share the same simple name. That JVM-legal source-name collision remains; preserving symbols means this syntax-clean source is not claimed to be Java-attributable.",
+        "Pre-existing Unimplemented method: asNewOptionId() runtime exception and other existing bodies are preserved, not replaced by generated placeholders."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "originalSha256": "57e3e3655fa47f18082bd173a7a7888ec3f0d2725e851c3aa861702ef3a298ca",
+      "recoveredSha256": "ba114c64b5408253c835d261c4d20cc27f55b2b1255b327361cb05279b19e2df",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace void var16_22 and its disconnected branch temporaries with a shared variable of the exact loopback-audio metadata class. Assign deserialized metadata in the present branch and null in the absent branch; retain the existing downstream recording-construction call.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC: ICHHCIIOHIICIHROICOHOIHHIORHRH()V offsets 571-578 check loopbackAudioMetadata; 581-596 deserialize and checkcast the result to ROOHICICCOOOCHOHCCRCCIRHCHOHCI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC; 599 stores slot 16; 604-605 stores null into the same slot.",
+            "Same owner/method offsets 622-643 assemble the recording-construction arguments. aload 16 at 637 passes the metadata variable immediately before file and additional-file-list arguments, confirming the merged source use."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; no source attribution, compilation, original-client execution or parity check was performed.",
+        "Other pre-existing local type conflations, including ArrayList/File/JsonObject/String merges elsewhere in this method, remain unchanged."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "originalSha256": "bac5e909350b48b272b9f084db37a18998d34b2f2919fb249a671dcf5195bdb9",
+      "recoveredSha256": "fb7e85b36c1888ac9ab1e56f532ffa5fbbeea36ca71c45843af504c216625bf4",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove illegal ? super K and ? super V wildcard pseudo-types from four WeakHashMap.forEach lambda parameter lists. Retain both parameter names, captured entity values, method calls, and all surrounding behavior; allow the functional interface to infer parameter types.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC: IHCIOIHHOIIRHHRCCCICOHCCRHOHCI(T)Z offsets 33-43 load HIHOHHORHRHCRHHIHIIIRRHCRROCRH, capture entity, create BiConsumer and call WeakHashMap.forEach.",
+            "Same owner: COCRHOOHOCCIIRORRHHCRCHOHHCHCI(T)V offsets 16-26 and CROHOCIHCIORCIRRCHOHHRORIOHRHH(T)V offsets 8-18 likewise supply BiConsumers to WeakHashMap.forEach; clear()V offsets 64-73 supplies a non-capturing BiConsumer. Original source callback bodies and key/value arity are preserved at all four sites."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; generic attribution, dependency availability, full compilation and behavioral equivalence remain unverified."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/RRHICHRIRRRCORIIIOICHIOIROCCRO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR.java",
+      "originalSha256": "528511c26a7bf9ecffe7e63c83b2d5f0a07f344a323d9066495fb2fc8fbce824",
+      "recoveredSha256": "781865f1bcaac179de1b142a5bf36964bf47574ad005a6bd55911b4bb8a6901a",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace the illegal qualified binary name in the nested record-as-class declaration with its original simple name CIOOHHCHIIHOOIIRRIIHHRCOICOIOC. Rename only the cfr_renamed_0 constructor to match. Preserve all constructor assignments, record-like methods, nested enum, and existing symbols.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar 'com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.RRHICHRIRRRCORIIIOICHIOIROCCRO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC': header declares final class of that exact name extending java.lang.Record.",
+            "Same owner's <init>(int, OCOCOCCRHCHOHCCHOROCHRHOIIIIRR$CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC, OCOCOCCRHCHOHCCHOROCHRHOIIIIRR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC)V offsets 0-19 call Record.<init> and assign HHHCOCHHOHOIOCHIRHROCOIRHHIICR at 6, COCHIIOHIOHOCOCIHIRHHIOOIRHHII at 11, and CCHIRHCHOOCRHICICOHOHRCOOCHOOO at 16. Existing source assignments and method bodies are unchanged."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; this is a syntax repair, not a claim of compilability or bytecode parity.",
+        "Pre-existing direct extends Record and ObjectMethods.bootstrap decompilation artifacts remain. Binary-name class-literal references and the collision between this class's simple name and its nested enum's simple name also remain semantically unresolved; they were not silently renamed or replaced."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/util/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "originalSha256": "00461270666df658b5543e2e79378e8f404ebd79ec2aa4030f61e585d3ed2942",
+      "recoveredSha256": "9490638f757c13a63aa22b4a1765f4304af594875582e00cfdb725f0e56433a2",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove three illegal ? super R pseudo-types from lambda parameters. Replace the unavailable anonymous-class alias _6 with an unqualified call to its own existing private static empty-map helper. Remove the Object cast in the map codec's flatMap lambda so it targets the original MapLike overload rather than recursively selecting the generic Object overload. Preserve all decode, encode, empty-value and result-wrapping logic.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar 'com.moonsworth.lunar.client.util.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$6': decode(DynamicOps,Object)DataResult offsets 0-2 invoke the same owner's OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(DynamicOps,Object)Z; 21-37 decode the wrapped codec then map its Pair; private lambda$decode$0(Pair)Pair offsets 0-9 invoke Pair.mapFirst with Optional::of. The private empty-map helper body at 0-48 is retained.",
+            "javap -c -p -s -classpath lunar-original.jar 'com.moonsworth.lunar.client.util.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC': decode(DynamicOps,Object)DataResult offsets 0-10 call getMap and setLifecycle(stable); 15-22 create/apply flatMap callback; 27-33 create/apply Pair-wrapping map callback.",
+            "Same nested map-codec owner: private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(DynamicOps,MapLike)DataResult offsets 0-3 invoke decode:(DynamicOps,MapLike)DataResult, return 6. This proves the removed Object cast was an overload-selection artifact. Private static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Object,Map)Pair offsets 0-2 call Pair.of(map,input), return 5, matching the preserved final mapping lambda."
+          ]
+        }
+      ],
+      "limitations": [
+        "Parse-only verification returned one compilation unit and zero errors; there was no semantic attribution, full compilation, original-client execution, or equivalence validation.",
+        "Existing nested classes with colliding obfuscated names, record-as-class output, ObjectMethods.bootstrap artifacts and synthetic bridges remain outside this local repair."
+      ]
+    }
+  ]
+}

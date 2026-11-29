@@ -1,0 +1,99 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import java.util.Collection;
+import java.util.Map;
+
+public final class IRHHIIIRICCRCHHCHHIRHIIOOOIRRI
+   extends com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.IIRRCOIICHHCIOHHOOIOHIHIHHCHCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR {
+   private static final long ICRHICCIHCICHOHRORRHCHHOHHCHHO = 1L;
+   protected final String HHRCIORCHCRICRCIRHHORHHCCROCCO;
+   protected final boolean RRIOIOHIIRRRORHROIOOIIRRCOORIR;
+   protected final com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.IIRRCOIICHHCIOHHOOIOHIHIHHCHCR OHIHCOHHORHOHOOCCCOCHRROCOCHCH;
+
+   public IRHHIIIRICCRCHHCHHIRHIIOOOIRRI(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.IIRRCOIICHHCIOHHOOIOHIHIHHCHCR var1,
+      String var2,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.IIRRCOIICHHCIOHHOOIOHIHIHHCHCR var3,
+      boolean var4
+   ) {
+      super(var1);
+      this.HHRCIORCHCRICRCIRHHORHHCCROCCO = var2;
+      this.OHIHCOHHORHOHOOCCCOCHRROCOCHCH = var3;
+      this.RRIOIOHIIRRRORHROIOOIIRRCOORIR = var4;
+   }
+
+   @Override
+   protected com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.IIRRCOIICHHCIOHHOOIOHIHIHHCHCR CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.IIRRCOIICHHCIOHHOOIOHIHIHHCHCR var1
+   ) {
+      throw new IllegalStateException("Should never try to reset delegate");
+   }
+
+   @Override
+   public void CCCRIROROCORHRRIIOCIOHRCROIOHH(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR var1
+   ) {
+      this.CHRHOCHORIOOROCOCRIHROCICCCIHH.CCCRIROROCORHRRIIOCIOHRCROIOHH(var1);
+      this.OHIHCOHHORHOHOOCCCOCHRROCOCHCH.CCCRIROROCORHRRIIOCIOHRCROIOHH(var1);
+   }
+
+   @Override
+   public void CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI var1,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CRRCORCHIOCRROCCCHRORCOORCCRCI var2,
+      Object var3
+   ) {
+      this.set(var3, this.CHRHOCHORIOOROCOCRIHROCICCCIHH.CRORHCOICCROICICCIOHROHOCIROOR(var1, var2));
+   }
+
+   @Override
+   public Object CCCRIROROCORHRRIIOCIOHRCROIOHH(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI var1,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CRRCORCHIOCRROCCCHRORCOORCCRCI var2,
+      Object var3
+   ) {
+      return this.IROIOHIOOCRRCROHIRIOHIRRRRHCRI(var3, this.CRORHCOICCROICICCIOHROHOCIROOR(var1, var2));
+   }
+
+   @Override
+   public final void set(Object var1, Object var2) {
+      this.IROIOHIOOCRRCROHIRIOHIRRRRHCRI(var1, var2);
+   }
+
+   @Override
+   public Object IROIOHIOOCRRCROHIRIOHIRRRRHCRI(Object var1, Object var2) {
+      if (var2 != null) {
+         if (this.RRIOIOHIIRRRORHROIOOIIRRCOORIR) {
+            if (var2 instanceof Object[]) {
+               for (Object var6 : (Object[])var2) {
+                  if (var6 != null) {
+                     this.OHIHCOHHORHOHOOCCCOCHRROCOCHCH.set(var6, var1);
+                  }
+               }
+            } else if (var2 instanceof Collection) {
+               for (Object var9 : (Collection)var2) {
+                  if (var9 != null) {
+                     this.OHIHCOHHORHOHOOCCCOCHRROCOCHCH.set(var9, var1);
+                  }
+               }
+            } else {
+               if (!(var2 instanceof Map)) {
+                  throw new IllegalStateException(
+                     "Unsupported container type (" + var2.getClass().getName() + ") when resolving reference '" + this.HHRCIORCHCRICRCIRHHORHHCCROCCO + "'"
+                  );
+               }
+
+               for (Object var10 : ((Map)var2).values()) {
+                  if (var10 != null) {
+                     this.OHIHCOHHORHOHOOCCCOCHRROCOCHCH.set(var10, var1);
+                  }
+               }
+            }
+         } else {
+            this.OHIHCOHHORHOHOOCCCOCHRROCOCHCH.set(var2, var1);
+         }
+      }
+
+      return this.CHRHOCHORIOOROCOCRIHROCICCCIHH.IROIOHIOOCRRCROHIRIOHIRRRRHCRI(var1, var2);
+   }
+}

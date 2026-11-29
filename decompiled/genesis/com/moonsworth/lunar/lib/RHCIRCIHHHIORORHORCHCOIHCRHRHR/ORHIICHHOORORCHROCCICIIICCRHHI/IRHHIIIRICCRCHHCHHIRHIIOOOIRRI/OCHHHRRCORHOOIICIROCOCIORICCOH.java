@@ -1,0 +1,133 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI;
+
+import com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OOCOCHORHCRCROHCICCHIIRCHCOIIR;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+
+public class OCHHHRRCORHOOIICIROCOCIORICCOH extends RCIRIOHCCOHCHIHOHIORCIIRCCIIOH {
+   protected final float IHHIIRCOOHORICHCOICOHHRIHCRRCC;
+
+   public OCHHHRRCORHOOIICIROCOCIORICCOH(float var1) {
+      this.IHHIIRCOOHORICHCOICOHHRIHCRRCC = var1;
+   }
+
+   public static OCHHHRRCORHOOIICIROCOCIORICCOH OROOIOIOHIIHICHRCORORHRRIRRRRI(float var0) {
+      return new OCHHHRRCORHOOIICIROCOCIORICCOH(var0);
+   }
+
+   @Override
+   public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CIHCCCICCIHOORHHIIORCHICRIROCI RRRRIRHCCOCCHCORRRHHHIICHOOIHH() {
+      return com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CIHCCCICCIHOORHHIIORCHICRIROCI.VALUE_NUMBER_FLOAT;
+   }
+
+   @Override
+   public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.OROIHROHIRIOOOCCICOOOICHRCOCHI OICIIOHHIORRHHHOOCHICOOCIORCHH() {
+      return com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.OROIHROHIRIOOOCCICOOOICHRCOCHI.FLOAT;
+   }
+
+   @Override
+   public boolean HHOCCHRIHCHOIHRIHCCOOHIHROHIOO() {
+      return true;
+   }
+
+   @Override
+   public boolean HCHCCICHOIHCIHRCCOOOIIOOOCCORO() {
+      return true;
+   }
+
+   @Override
+   public boolean CHIIOOORRCRHRRRICHRHRROOIHCCHR() {
+      return this.IHHIIRCOOHORICHCOICOHHRIHCRRCC >= -2.1474836E9F && this.IHHIIRCOOHORICHCOICOHHRIHCRRCC <= 2.1474836E9F;
+   }
+
+   @Override
+   public boolean HRCRCIHOROOOOHHRHHIHHCCHOCCOOI() {
+      return this.IHHIIRCOOHORICHCOICOHHRIHCRRCC >= -9.223372E18F && this.IHHIIRCOOHORICHCOICOHHRIHCRRCC <= 9.223372E18F;
+   }
+
+   @Override
+   public boolean HHHRRHHIRROHRCROHORIICCIHCORHH() {
+      return !Float.isNaN(this.IHHIIRCOOHORICHCOICOHHRIHCRRCC)
+         && !Float.isInfinite(this.IHHIIRCOOHORICHCOICOHHRIHCRRCC)
+         && this.IHHIIRCOOHORICHCOICOHHRIHCRRCC == (float)Math.round(this.IHHIIRCOOHORICHCOICOHHRIHCRRCC);
+   }
+
+   @Override
+   public Number OHRRCRRHCHHRICOHHHCOCICORRHORC() {
+      return this.IHHIIRCOOHORICHCOICOHHRIHCRRCC;
+   }
+
+   @Override
+   public short shortValue() {
+      return (short)((int)this.IHHIIRCOOHORICHCOICOHHRIHCRRCC);
+   }
+
+   @Override
+   public int intValue() {
+      return (int)this.IHHIIRCOOHORICHCOICOHHRIHCRRCC;
+   }
+
+   @Override
+   public long longValue() {
+      return (long)this.IHHIIRCOOHORICHCOICOHHRIHCRRCC;
+   }
+
+   @Override
+   public float floatValue() {
+      return this.IHHIIRCOOHORICHCOICOHHRIHCRRCC;
+   }
+
+   @Override
+   public double doubleValue() {
+      return (double)this.IHHIIRCOOHORICHCOICOHHRIHCRRCC;
+   }
+
+   @Override
+   public BigDecimal OORHCHHCCOOIOICOICHOHHCHIOCIRI() {
+      return BigDecimal.valueOf((double)this.IHHIIRCOOHORICHCOICOHHRIHCRRCC);
+   }
+
+   @Override
+   public BigInteger bigIntegerValue() {
+      return this.OORHCHHCCOOIOICOICHOHHCHIOCIRI().toBigInteger();
+   }
+
+   @Override
+   public String OHROOIOCIIHHIORORCOHRIRCIOOCII() {
+      return com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.RCOORCCHCORROOCRICIICHHOIOROOI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.OOOCRHICIIHOIOOHRIHORRICHRHORO(
+         this.IHHIIRCOOHORICHCOICOHHRIHCRRCC
+      );
+   }
+
+   @Override
+   public boolean isNaN() {
+      return Float.isNaN(this.IHHIIRCOOHORICHCOICOHHRIHCRRCC) || Float.isInfinite(this.IHHIIRCOOHORICHCOICOHHRIHCRRCC);
+   }
+
+   @Override
+   public final void RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRROROCORRCIRRHIIORHICIRIHICIH var1,
+      OOCOCHORHCRCROHCICCHIIRCHCOIIR var2
+   ) {
+      var1.ROOOOIRORIROCOHRHROOCCICIORCCO(this.IHHIIRCOOHORICHCOICOHHRIHCRRCC);
+   }
+
+   @Override
+   public boolean equals(Object var1) {
+      if (var1 == this) {
+         return true;
+      } else if (var1 == null) {
+         return false;
+      } else if (var1 instanceof OCHHHRRCORHOOIICIROCOCIORICCOH) {
+         float var2 = ((OCHHHRRCORHOOIICIROCOCIORICCOH)var1).IHHIIRCOOHORICHCOICOHHRIHCRRCC;
+         return Float.compare(this.IHHIIRCOOHORICHCOICOHHRIHCRRCC, var2) == 0;
+      } else {
+         return false;
+      }
+   }
+
+   @Override
+   public int hashCode() {
+      return Float.floatToIntBits(this.IHHIIRCOOHORICHCOICOHHRIHCRRCC);
+   }
+}

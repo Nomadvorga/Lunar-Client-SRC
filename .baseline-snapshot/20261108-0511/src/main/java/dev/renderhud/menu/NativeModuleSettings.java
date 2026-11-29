@@ -1,0 +1,137 @@
+package dev.renderhud.menu;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Predicate;
+
+/** Shared, Minecraft-independent contract for the native Lunar-style module pages. */
+public final class NativeModuleSettings {
+    private NativeModuleSettings() {
+    }
+
+    public enum Kind {
+        TOGGLE,
+        SLIDER,
+        CHOICE,
+        COLOR,
+        ACTION
+    }
+
+    public record Option(String id, String label, Kind kind, double min, double max, double step,
+                         List<String> choices) {
+        public Option {
+            Objects.requireNonNull(id, "id");
+            Objects.requireNonNull(label, "label");
+            Objects.requireNonNull(kind, "kind");
+            choices = List.copyOf(Objects.requireNonNull(choices, "choices"));
+            if (!Double.isFinite(min) || !Double.isFinite(max) || !Double.isFinite(step)
+                    || max < min || step <= 0) {
+                throw new IllegalArgumentException("invalid setting range");
+            }
+            if (kind == Kind.CHOICE && choices.isEmpty()) {
+                throw new IllegalArgumentException("choice setting needs choices");
+            }
+        }
+
+        public static Option toggle(String id, String label) {
+            return new Option(id, label, Kind.TOGGLE, 0, 1, 1, List.of());
+        }
+
+        public static Option slider(String id, String label, double min, double max, double step) {
+            return new Option(id, label, Kind.SLIDER, min, max, step, List.of());
+        }
+
+        public static Option choice(String id, String label, List<String> choices) {
+            return new Option(id, label, Kind.CHOICE, 0, Math.max(0, choices.size() - 1), 1, choices);
+        }
+
+        public static Option color(String id, String label) {
+            return new Option(id, label, Kind.COLOR, 0, 0, 1, List.of());
+        }
+
+        public static Option action(String id, String label) {
+            return new Option(id, label, Kind.ACTION, 0, 0, 1, List.of());
+        }
+    }
+
+    public sealed interface Node permits Item, Group, Action {
+        String id();
+
+        String label();
+
+        Predicate<Page> visibleWhen();
+
+        default boolean visible(Page page) {
+            return visibleWhen().test(page);
+        }
+    }
+
+    public record Item(Option option, Predicate<Page> visibleWhen) implements Node {
+        public Item {
+            Objects.requireNonNull(option, "option");
+            Objects.requireNonNull(visibleWhen, "visibleWhen");
+        }
+
+        public Item(Option option) {
+            this(option, ignored -> true);
+        }
+
+        @Override public String id() { return option.id(); }
+        @Override public String label() { return option.label(); }
+    }
+
+    public record Group(String id, String label, List<Node> children, boolean expandedByDefault,
+                        Predicate<Page> visibleWhen) implements Node {
+        public Group {
+            Objects.requireNonNull(id, "id");
+            Objects.requireNonNull(label, "label");
+            children = List.copyOf(Objects.requireNonNull(children, "children"));
+            Objects.requireNonNull(visibleWhen, "visibleWhen");
+        }
+
+        public Group(String id, String label, List<Node> children, boolean expandedByDefault) {
+            this(id, label, children, expandedByDefault, ignored -> true);
+        }
+    }
+
+    public record Action(String id, String label, Predicate<Page> visibleWhen) implements Node {
+        public Action {
+            Objects.requireNonNull(id, "id");
+            Objects.requireNonNull(label, "label");
+            Objects.requireNonNull(visibleWhen, "visibleWhen");
+        }
+
+        public Action(String id, String label) {
+            this(id, label, ignored -> true);
+        }
+    }
+
+    /** A detached settings page; implementations own validation and persistence. */
+    public interface Page {
+        String id();
+
+        String title();
+
+        String description();
+
+        List<Option> options();
+
+        default List<Node> nodes() {
+            return options().stream().map(option -> (Node) new Item(option)).toList();
+        }
+
+        Object value(String id);
+
+        Object defaultValue(String id);
+
+        void update(String id, String encoded);
+
+        void reset(String id);
+
+        void resetAll();
+
+        default void performAction(String id) {
+            throw new UnsupportedOperationException("Unsupported settings action: " + id);
+        }
+    }
+}

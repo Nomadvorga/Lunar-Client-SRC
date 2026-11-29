@@ -1,0 +1,171 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CCIHRCIHIIRIRCCRORROORHRRRICCC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.RRHICHRIRRRCORIIIOICHIOIROCCRO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import lombok.Generated;
+
+public class OHICCRROROHOORIOHHOIHIHHIRCOHC
+extends com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    private String OOCIHRCOOOORHRHICHOROOICOHOHOR;
+    private String key;
+    private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC CCOIIHRORIRROHIORCRRHCOCROIRCI;
+    private Object value;
+
+    @Override
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RRHICHRIRRRCORIIIOICHIOIROCCRO rRHICHRIRRRCORIIIOICHIOIROCCRO) {
+        this.OOCIHRCOOOORHRHICHOROOICOHOHOR = rRHICHRIRRRCORIIIOICHIOIROCCRO.readString();
+        this.key = rRHICHRIRRRCORIIIOICHIOIROCCRO.readString();
+        this.CCOIIHRORIRROHIORCRRHCOCROIRCI = rRHICHRIRRRCORIIIOICHIOIROCCRO.COIRICIRIIORIRCORHOHICHOHHHRHO(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class);
+        switch (this.CCOIIHRORIRROHIORCRRHCOCROIRCI) {
+            case STRING: {
+                this.value = rRHICHRIRRRCORIIIOICHIOIROCCRO.readString();
+                break;
+            }
+            case INTEGER: {
+                this.value = rRHICHRIRRRCORIIIOICHIOIROCCRO.readVarInt();
+                break;
+            }
+            case FLOAT: {
+                this.value = Float.valueOf(rRHICHRIRRRCORIIIOICHIOIROCCRO.readFloat());
+                break;
+            }
+            case DOUBLE: {
+                this.value = rRHICHRIRRRCORIIIOICHIOIROCCRO.readDouble();
+                break;
+            }
+            case LONG: {
+                this.value = rRHICHRIRRRCORIIIOICHIOIROCCRO.readLong();
+                break;
+            }
+            case BOOLEAN: {
+                this.value = rRHICHRIRRRCORIIIOICHIOIROCCRO.readBoolean();
+            }
+        }
+    }
+
+    @Override
+    public void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(RRHICHRIRRRCORIIIOICHIOIROCCRO rRHICHRIRRRCORIIIOICHIOIROCCRO) {
+        rRHICHRIRRRCORIIIOICHIOIROCCRO.OICHCIROIRRCORRCHIRRIHICICCIIO(this.OOCIHRCOOOORHRHICHOROOICOHOHOR);
+        rRHICHRIRRRCORIIIOICHIOIROCCRO.OICHCIROIRRCORRCHIRRIHICICCIIO(this.key);
+        rRHICHRIRRRCORIIIOICHIOIROCCRO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this.CCOIIHRORIRROHIORCRRHCOCROIRCI);
+        switch (this.CCOIIHRORIRROHIORCRRHCOCROIRCI) {
+            case STRING: {
+                rRHICHRIRRRCORIIIOICHIOIROCCRO.OICHCIROIRRCORRCHIRRIHICICCIIO((String)this.value);
+                break;
+            }
+            case INTEGER: {
+                rRHICHRIRRRCORIIIOICHIOIROCCRO.RCROOCHOCIRIRHCOHOCORRHCRCHIOI((Integer)this.value);
+                break;
+            }
+            case FLOAT: {
+                rRHICHRIRRRCORIIIOICHIOIROCCRO.writeFloat(((Float)this.value).floatValue());
+                break;
+            }
+            case DOUBLE: {
+                rRHICHRIRRRCORIIIOICHIOIROCCRO.writeDouble((Double)this.value);
+                break;
+            }
+            case LONG: {
+                rRHICHRIRRRCORIIIOICHIOIROCCRO.writeLong((Long)this.value);
+                break;
+            }
+            case BOOLEAN: {
+                rRHICHRIRRRCORIIIOICHIOIROCCRO.writeBoolean((Boolean)this.value);
+            }
+        }
+    }
+
+    public static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC HRIOHIIRHHRHHCRORHHIIIICCRRICC(Object object) {
+        if (object instanceof String) {
+            return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.STRING;
+        }
+        if (object instanceof Integer) {
+            return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.INTEGER;
+        }
+        if (object instanceof Float) {
+            return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.FLOAT;
+        }
+        if (object instanceof Double) {
+            return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.DOUBLE;
+        }
+        if (object instanceof Long) {
+            return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.LONG;
+        }
+        if (object instanceof Boolean) {
+            return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.BOOLEAN;
+        }
+        throw new IllegalArgumentException("Unsupported value type: " + String.valueOf(object.getClass()));
+    }
+
+    @Override
+    public void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC) {
+        CCIHRCIHIIRIRCCRORROORHRRRICCC cCIHRCIHIIRIRCCRORROORHRRRICCC = OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI();
+        for (CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC : cCIHRCIHIIRIRCCRORROORHRRRICCC.IROOOHHROICCHORCICOCRCORHIRROH()) {
+            if (!cRRRHIIOROHIIOHRHHHRHOHIHCROHC.getId().equals(this.OOCIHRCOOOORHRHICHOROOICOHOHOR)) continue;
+            if (!(cRRRHIIOROHIIOHRHHHRHOHIHCROHC instanceof com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC)) break;
+            com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = (com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC)cRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OCOIIIHHCHIIIIOCHICOCORHRCRRIH().set(this.key, this.value);
+            break;
+        }
+    }
+
+    @Generated
+    public OHICCRROROHOORIOHHOIHIHHIRCOHC(String string, String string2, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, Object object) {
+        super();
+        this.OOCIHRCOOOORHRHICHOROOICOHOHOR = string;
+        this.key = string2;
+        this.CCOIIHRORIRROHIORCRRHCOCROIRCI = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        this.value = object;
+    }
+
+    @Generated
+    public OHICCRROROHOORIOHHOIHIHHIRCOHC() {
+        super();
+    }
+
+    @Generated
+    public String CHIIOOOHICOOORIRRCHRHHHCRHHOOR() {
+        return this.OOCIHRCOOOORHRHICHOROOICOHOHOR;
+    }
+
+    @Generated
+    public String getKey() {
+        return this.key;
+    }
+
+    @Generated
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC OOORHRICCRCICOCOOROCCIOCRICIOI() {
+        return this.CCOIIHRORIRROHIORCRRHCOCROIRCI;
+    }
+
+    @Generated
+    public Object getValue() {
+        return this.value;
+    }
+
+    public static enum CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+        STRING,
+        INTEGER,
+        FLOAT,
+        DOUBLE,
+        LONG,
+        BOOLEAN;
+
+
+        private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() {
+        }
+
+        static {
+        }
+    }
+}
+

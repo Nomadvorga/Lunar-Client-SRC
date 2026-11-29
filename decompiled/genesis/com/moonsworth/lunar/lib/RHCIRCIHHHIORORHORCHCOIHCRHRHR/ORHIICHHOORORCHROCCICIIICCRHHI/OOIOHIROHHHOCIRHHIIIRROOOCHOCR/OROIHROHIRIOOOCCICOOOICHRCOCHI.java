@@ -1,0 +1,56 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR;
+
+import java.io.Serializable;
+
+public final class OROIHROHIRIOOOCCICOOOICHRCOCHI implements Serializable, Comparable<OROIHROHIRIOOOCCICOOOICHRCOCHI> {
+   private static final long CICHRCCHIIRRHCORCCHCICIRHRIHOH = 1L;
+   private String CCICHOOCICICHHHOORHICIRIIIOIRH;
+   private Class<?> RIHHHRRRHIHCOOIRHRRIOOHHIICIOR;
+   private int OCRHHCHHHIRCOHHRCICRRIRHRRORHC;
+
+   public OROIHROHIRIOOOCCICOOOICHRCOCHI() {
+      this.RIHHHRRRHIHCOOIRHRRIOOHHIICIOR = null;
+      this.CCICHOOCICICHHHOORHICIRIIIOIRH = null;
+      this.OCRHHCHHHIRCOHHRCICRRIRHRRORHC = 0;
+   }
+
+   public OROIHROHIRIOOOCCICOOOICHRCOCHI(Class<?> var1) {
+      this.RIHHHRRRHIHCOOIRHRRIOOHHIICIOR = var1;
+      this.CCICHOOCICICHHHOORHICIRIIIOIRH = var1.getName();
+      this.OCRHHCHHHIRCOHHRCICRRIRHRRORHC = this.CCICHOOCICICHHHOORHICIRIIIOIRH.hashCode();
+   }
+
+   public void OHORIROHIOCOROIHOCCRIRROCOIHHH(Class<?> var1) {
+      this.RIHHHRRRHIHCOOIRHRRIOOHHIICIOR = var1;
+      this.CCICHOOCICICHHHOORHICIRIIIOIRH = var1.getName();
+      this.OCRHHCHHHIRCOHHRCICRRIRHRRORHC = this.CCICHOOCICICHHHOORHICIRIIIOIRH.hashCode();
+   }
+
+   public int RHCIRCIHHHIORORHORCHCOIHCRHRHR(OROIHROHIRIOOOCCICOOOICHRCOCHI var1) {
+      return this.CCICHOOCICICHHHOORHICIRIIIOIRH.compareTo(var1.CCICHOOCICICHHHOORHICIRIIIOIRH);
+   }
+
+   @Override
+   public boolean equals(Object var1) {
+      if (var1 == this) {
+         return true;
+      } else if (var1 == null) {
+         return false;
+      } else if (var1.getClass() != this.getClass()) {
+         return false;
+      } else {
+         OROIHROHIRIOOOCCICOOOICHRCOCHI var2 = (OROIHROHIRIOOOCCICOOOICHRCOCHI)var1;
+         return var2.RIHHHRRRHIHCOOIRHRRIOOHHIICIOR == this.RIHHHRRRHIHCOOIRHRRIOOHHIICIOR;
+      }
+   }
+
+   @Override
+   public int hashCode() {
+      return this.OCRHHCHHHIRCOHHRCICRRIRHRRORHC;
+   }
+
+   @Override
+   public String toString() {
+      return this.CCICHOOCICICHHHOORHICIRIIIOIRH;
+   }
+}

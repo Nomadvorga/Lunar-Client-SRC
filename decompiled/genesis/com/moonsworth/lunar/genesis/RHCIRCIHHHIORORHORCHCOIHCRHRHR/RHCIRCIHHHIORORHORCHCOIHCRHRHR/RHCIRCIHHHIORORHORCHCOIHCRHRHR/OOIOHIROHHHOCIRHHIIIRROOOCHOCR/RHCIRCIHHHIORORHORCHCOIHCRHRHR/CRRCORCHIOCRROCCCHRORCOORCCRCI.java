@@ -1,0 +1,170 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import com.google.errorprone.annotations.ForOverride;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI
+abstract class CRRCORCHIOCRROCCCHRORCOORCCRCI<I, O, F, T> extends CRORHCOICCROICICCIOHROHOCIROOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<O> implements Runnable {
+   @Nullable
+   CICRCCRIICCIIOHIIOHOCRRIHCOCHI<? extends I> IOOCRHHHIHCCOOHIICICIRORRCOIIO;
+   @Nullable
+   F function;
+
+   static <I, O> CICRCCRIICCIIOHIIOHOCRRIHCOCHI<O> RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      CICRCCRIICCIIOHIIOHOCRRIHCOCHI<I> var0, IHCOHCICCORIIRCIRIORIICICHOIRC<? super I, ? extends O> var1, Executor var2
+   ) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var2
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CRRCORCHIOCRROCCCHRORCOORCCRCI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var3 = new com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CRRCORCHIOCRROCCCHRORCOORCCRCI.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+         var0, var1
+      );
+      var0.addListener(var3, RIOIRIHCHROIIIOOROCHIHCCHIHIIC.RHCIRCIHHHIORORHORCHCOIHCRHRHR(var2, var3));
+      return var3;
+   }
+
+   static <I, O> CICRCCRIICCIIOHIIOHOCRRIHCOCHI<O> RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      CICRCCRIICCIIOHIIOHOCRRIHCOCHI<I> var0,
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<? super I, ? extends O> var1,
+      Executor var2
+   ) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI var3 = new com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CRRCORCHIOCRROCCCHRORCOORCCRCI.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+         var0, var1
+      );
+      var0.addListener(var3, RIOIRIHCHROIIIOOROCHIHCCHIHIIC.RHCIRCIHHHIORORHORCHCOIHCRHRHR(var2, var3));
+      return var3;
+   }
+
+   CRRCORCHIOCRROCCCHRORCOORCCRCI(CICRCCRIICCIIOHIIOHOCRRIHCOCHI<? extends I> var1, F var2) {
+      this.IOOCRHHHIHCCOOHIICICIRORRCOIIO = com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1
+      );
+      this.function = com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         (F)var2
+      );
+   }
+
+   @Override
+   public final void run() {
+      CICRCCRIICCIIOHIIOHOCRRIHCOCHI var1 = this.IOOCRHHHIHCCOOHIICICIRORRCOIIO;
+      Object var2 = this.function;
+      if (!(this.isCancelled() | var1 == null | var2 == null)) {
+         this.IOOCRHHHIHCCOOHIICICIRORRCOIIO = null;
+         if (var1.isCancelled()) {
+            boolean var19 = this.OROIHROHIRIOOOCCICOOOICHRCOCHI(var1);
+         } else {
+            Object var3;
+            try {
+               var3 = HICIOHHOROCHOCRHOHCCHHOCCIHOHO.getDone(var1);
+            } catch (CancellationException var13) {
+               this.cancel(false);
+               return;
+            } catch (ExecutionException var14) {
+               this.setException(var14.getCause());
+               return;
+            } catch (RuntimeException var15) {
+               this.setException(var15);
+               return;
+            } catch (Error var16) {
+               this.setException(var16);
+               return;
+            }
+
+            Object var4;
+            label65: {
+               try {
+                  var4 = this.doTransform((F)var2, (I)var3);
+                  break label65;
+               } catch (Throwable var17) {
+                  this.setException(var17);
+               } finally {
+                  this.function = null;
+               }
+
+               return;
+            }
+
+            this.setResult((T)var4);
+         }
+      }
+   }
+
+   @ForOverride
+   @Nullable
+   abstract T doTransform(F var1, @Nullable I var2);
+
+   @ForOverride
+   abstract void setResult(@Nullable T var1);
+
+   @Override
+   protected final void afterDone() {
+      this.ORHIICHHOORORCHROCCICIIICCRHHI(this.IOOCRHHHIHCCOOHIICICIRORRCOIIO);
+      this.IOOCRHHHIHCCOOHIICICIRORRCOIIO = null;
+      this.function = null;
+   }
+
+   @Override
+   protected String pendingToString() {
+      CICRCCRIICCIIOHIIOHOCRRIHCOCHI var1 = this.IOOCRHHHIHCCOOHIICICIRORRCOIIO;
+      Object var2 = this.function;
+      String var3 = super.pendingToString();
+      String var4 = "";
+      if (var1 != null) {
+         var4 = "inputFuture=[" + var1 + "], ";
+      }
+
+      if (var2 != null) {
+         return var4 + "function=[" + var2 + "]";
+      } else {
+         return var3 != null ? var4 + var3 : null;
+      }
+   }
+
+   private static final class OROIHROHIRIOOOCCICOOOICHRCOCHI<I, O>
+      extends com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CRRCORCHIOCRROCCCHRORCOORCCRCI<I, O, com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<? super I, ? extends O>, O> {
+      OROIHROHIRIOOOCCICOOOICHRCOCHI(
+         CICRCCRIICCIIOHIIOHOCRRIHCOCHI<? extends I> var1,
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<? super I, ? extends O> var2
+      ) {
+         super(var1, var2);
+      }
+
+      @Nullable
+      O RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<? super I, ? extends O> var1,
+         @Nullable I var2
+      ) {
+         return (O)var1.apply(var2);
+      }
+
+      @Override
+      void setResult(@Nullable O var1) {
+         this.set((O)var1);
+      }
+   }
+
+   private static final class RHCIRCIHHHIORORHORCHCOIHCRHRHR<I, O>
+      extends com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CRRCORCHIOCRROCCCHRORCOORCCRCI<I, O, IHCOHCICCORIIRCIRIORIICICHOIRC<? super I, ? extends O>, CICRCCRIICCIIOHIIOHOCRRIHCOCHI<? extends O>> {
+      RHCIRCIHHHIORORHORCHCOIHCRHRHR(CICRCCRIICCIIOHIIOHOCRRIHCOCHI<? extends I> var1, IHCOHCICCORIIRCIRIORIICICHOIRC<? super I, ? extends O> var2) {
+         super(var1, var2);
+      }
+
+      CICRCCRIICCIIOHIIOHOCRRIHCOCHI<? extends O> RHCIRCIHHHIORORHORCHCOIHCRHRHR(IHCOHCICCORIIRCIRIORIICICHOIRC<? super I, ? extends O> var1, @Nullable I var2) {
+         CICRCCRIICCIIOHIIOHOCRRIHCOCHI var3 = var1.apply(var2);
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+            var3, "AsyncFunction.apply returned null instead of a Future. Did you mean to return immediateFuture(null)? %s", var1
+         );
+         return var3;
+      }
+
+      void RHCIRCIHHHIORORHORCHCOIHCRHRHR(CICRCCRIICCIIOHIIOHOCRRIHCOCHI<? extends O> var1) {
+         this.OROIHROHIRIOOOCCICOOOICHRCOCHI(var1);
+      }
+   }
+}

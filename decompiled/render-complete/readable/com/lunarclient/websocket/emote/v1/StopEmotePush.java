@@ -1,0 +1,759 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.lunarclient.websocket.emote.v1;
+
+import com.google.protobuf.AbstractMessage;
+import com.google.protobuf.AbstractMessageLite;
+import com.google.protobuf.AbstractParser;
+import com.google.protobuf.ByteString;
+import com.google.protobuf.CodedInputStream;
+import com.google.protobuf.CodedOutputStream;
+import com.google.protobuf.Descriptors;
+import com.google.protobuf.ExtensionRegistryLite;
+import com.google.protobuf.GeneratedMessageV3;
+import com.google.protobuf.InvalidProtocolBufferException;
+import com.google.protobuf.Message;
+import com.google.protobuf.MessageLite;
+import com.google.protobuf.Parser;
+import com.google.protobuf.SingleFieldBuilderV3;
+import com.google.protobuf.UninitializedMessageException;
+import com.google.protobuf.UnknownFieldSet;
+import com.lunarclient.common.v1.Uuid;
+import com.lunarclient.common.v1.UuidOrBuilder;
+import com.lunarclient.websocket.emote.v1.PushProto;
+import com.lunarclient.websocket.emote.v1.StopEmotePushOrBuilder;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
+
+public final class StopEmotePush
+extends GeneratedMessageV3
+implements StopEmotePushOrBuilder {
+    private final static long serialVersionUID = 0L;
+    private int bitField0_;
+    public final static int PLAYER_UUID_FIELD_NUMBER = 1;
+    private Uuid playerUuid_;
+    private byte memoizedIsInitialized = -1;
+    private final static StopEmotePush DEFAULT_INSTANCE = new StopEmotePush();
+    private final static Parser<StopEmotePush> PARSER = new AbstractParser<StopEmotePush>(){
+
+        @Override
+        public StopEmotePush com_lunarclient_websocket_emote_v1_StopEmotePush_parsePartialFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) {
+            Builder builder = StopEmotePush.newBuilder();
+            try {
+                builder.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeFrom(codedInputStream, extensionRegistryLite);
+            }
+            catch (InvalidProtocolBufferException invalidProtocolBufferException) {
+                throw invalidProtocolBufferException.setUnfinishedMessage(builder.com_lunarclient_websocket_emote_v1_StopEmotePush_buildPartial());
+            }
+            catch (UninitializedMessageException uninitializedMessageException) {
+                throw uninitializedMessageException.asInvalidProtocolBufferException().setUnfinishedMessage(builder.com_lunarclient_websocket_emote_v1_StopEmotePush_buildPartial());
+            }
+            catch (IOException iOException) {
+                throw new InvalidProtocolBufferException(iOException).setUnfinishedMessage(builder.com_lunarclient_websocket_emote_v1_StopEmotePush_buildPartial());
+            }
+            return builder.com_lunarclient_websocket_emote_v1_StopEmotePush_buildPartial();
+        }
+
+        @Override
+        public Object java_lang_Object_parsePartialFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush_parsePartialFrom(codedInputStream, extensionRegistryLite);
+        }
+    };
+
+    private StopEmotePush(GeneratedMessageV3.Builder<?> builder) {
+        super(builder);
+    }
+
+    private StopEmotePush() {
+        super();
+    }
+
+    @Override
+    protected Object newInstance(GeneratedMessageV3.UnusedPrivateParameter unusedPrivateParameter) {
+        return new StopEmotePush();
+    }
+
+    public static final Descriptors.Descriptor getDescriptor() {
+        return PushProto.internal_static_lunarclient_websocket_emote_v1_StopEmotePush_descriptor;
+    }
+
+    @Override
+    protected GeneratedMessageV3.FieldAccessorTable internalGetFieldAccessorTable() {
+        return PushProto.internal_static_lunarclient_websocket_emote_v1_StopEmotePush_fieldAccessorTable.ensureFieldAccessorsInitialized(StopEmotePush.class, Builder.class);
+    }
+
+    @Override
+    public boolean hasPlayerUuid() {
+        return (this.bitField0_ & 1) != 0;
+    }
+
+    @Override
+    public Uuid getPlayerUuid() {
+        return this.playerUuid_ == null ? Uuid.getDefaultInstance() : this.playerUuid_;
+    }
+
+    @Override
+    public UuidOrBuilder getPlayerUuidOrBuilder() {
+        return this.playerUuid_ == null ? Uuid.getDefaultInstance() : this.playerUuid_;
+    }
+
+    @Override
+    public final boolean isInitialized() {
+        byte by = this.memoizedIsInitialized;
+        if (by == 1) {
+            return true;
+        }
+        if (by == 0) {
+            return false;
+        }
+        this.memoizedIsInitialized = 1;
+        return true;
+    }
+
+    @Override
+    public void writeTo(CodedOutputStream codedOutputStream) {
+        if ((this.bitField0_ & 1) != 0) {
+            codedOutputStream.writeMessage(1, this.getPlayerUuid());
+        }
+        this.getUnknownFields().writeTo(codedOutputStream);
+    }
+
+    @Override
+    public int getSerializedSize() {
+        int n = this.memoizedSize;
+        if (n != -1) {
+            return n;
+        }
+        n = 0;
+        if ((this.bitField0_ & 1) != 0) {
+            n += CodedOutputStream.computeMessageSize(1, this.getPlayerUuid());
+        }
+        this.memoizedSize = n += this.getUnknownFields().getSerializedSize();
+        return n;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == this) {
+            return true;
+        }
+        if (!(object instanceof StopEmotePush)) {
+            return super.equals(object);
+        }
+        StopEmotePush stopEmotePush = (StopEmotePush)object;
+        if (this.hasPlayerUuid() != stopEmotePush.hasPlayerUuid()) {
+            return false;
+        }
+        if (this.hasPlayerUuid() && !this.getPlayerUuid().equals(stopEmotePush.getPlayerUuid())) {
+            return false;
+        }
+        return this.getUnknownFields().equals(stopEmotePush.getUnknownFields());
+    }
+
+    @Override
+    public int hashCode() {
+        if (this.memoizedHashCode != 0) {
+            return this.memoizedHashCode;
+        }
+        int n = 41;
+        n = 19 * n + StopEmotePush.getDescriptor().hashCode();
+        if (this.hasPlayerUuid()) {
+            n = 37 * n + 1;
+            n = 53 * n + this.getPlayerUuid().hashCode();
+        }
+        this.memoizedHashCode = n = 29 * n + this.getUnknownFields().hashCode();
+        return n;
+    }
+
+    public static StopEmotePush parseFrom(ByteBuffer byteBuffer) {
+        return PARSER.parseFrom(byteBuffer);
+    }
+
+    public static StopEmotePush parseFrom(ByteBuffer byteBuffer, ExtensionRegistryLite extensionRegistryLite) {
+        return PARSER.parseFrom(byteBuffer, extensionRegistryLite);
+    }
+
+    public static StopEmotePush parseFrom(ByteString byteString) {
+        return PARSER.parseFrom(byteString);
+    }
+
+    public static StopEmotePush parseFrom(ByteString byteString, ExtensionRegistryLite extensionRegistryLite) {
+        return PARSER.parseFrom(byteString, extensionRegistryLite);
+    }
+
+    public static StopEmotePush parseFrom(byte[] byArray) {
+        return PARSER.parseFrom(byArray);
+    }
+
+    public static StopEmotePush parseFrom(byte[] byArray, ExtensionRegistryLite extensionRegistryLite) {
+        return PARSER.parseFrom(byArray, extensionRegistryLite);
+    }
+
+    public static StopEmotePush parseFrom(InputStream inputStream) {
+        return GeneratedMessageV3.parseWithIOException(PARSER, inputStream);
+    }
+
+    public static StopEmotePush parseFrom(InputStream inputStream, ExtensionRegistryLite extensionRegistryLite) {
+        return GeneratedMessageV3.parseWithIOException(PARSER, inputStream, extensionRegistryLite);
+    }
+
+    public static StopEmotePush parseDelimitedFrom(InputStream inputStream) {
+        return GeneratedMessageV3.parseDelimitedWithIOException(PARSER, inputStream);
+    }
+
+    public static StopEmotePush parseDelimitedFrom(InputStream inputStream, ExtensionRegistryLite extensionRegistryLite) {
+        return GeneratedMessageV3.parseDelimitedWithIOException(PARSER, inputStream, extensionRegistryLite);
+    }
+
+    public static StopEmotePush parseFrom(CodedInputStream codedInputStream) {
+        return GeneratedMessageV3.parseWithIOException(PARSER, codedInputStream);
+    }
+
+    public static StopEmotePush parseFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) {
+        return GeneratedMessageV3.parseWithIOException(PARSER, codedInputStream, extensionRegistryLite);
+    }
+
+    @Override
+    public Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_newBuilderForType() {
+        return StopEmotePush.newBuilder();
+    }
+
+    public static Builder newBuilder() {
+        return DEFAULT_INSTANCE.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_toBuilder();
+    }
+
+    public static Builder newBuilder(StopEmotePush stopEmotePush) {
+        return DEFAULT_INSTANCE.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_toBuilder().mergeFrom(stopEmotePush);
+    }
+
+    @Override
+    public Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_toBuilder() {
+        return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @Override
+    protected Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_newBuilderForType(GeneratedMessageV3.BuilderParent builderParent) {
+        Builder builder = new Builder(builderParent);
+        return builder;
+    }
+
+    public static StopEmotePush getDefaultInstance() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static Parser<StopEmotePush> parser() {
+        return PARSER;
+    }
+
+    public Parser<StopEmotePush> getParserForType() {
+        return PARSER;
+    }
+
+    @Override
+    public StopEmotePush com_lunarclient_websocket_emote_v1_StopEmotePush_getDefaultInstanceForType() {
+        return DEFAULT_INSTANCE;
+    }
+
+    @Override
+    protected Message.Builder com_google_protobuf_Message$Builder_newBuilderForType(GeneratedMessageV3.BuilderParent builderParent) {
+        return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_newBuilderForType(builderParent);
+    }
+
+    @Override
+    public Message.Builder com_google_protobuf_Message$Builder_toBuilder() {
+        return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_toBuilder();
+    }
+
+    @Override
+    public Message.Builder com_google_protobuf_Message$Builder_newBuilderForType() {
+        return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_newBuilderForType();
+    }
+
+    @Override
+    public MessageLite.Builder com_google_protobuf_MessageLite$Builder_toBuilder() {
+        return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_toBuilder();
+    }
+
+    @Override
+    public MessageLite.Builder com_google_protobuf_MessageLite$Builder_newBuilderForType() {
+        return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_newBuilderForType();
+    }
+
+    @Override
+    public MessageLite com_google_protobuf_MessageLite_getDefaultInstanceForType() {
+        return this.com_lunarclient_websocket_emote_v1_StopEmotePush_getDefaultInstanceForType();
+    }
+
+    @Override
+    public Message com_google_protobuf_Message_getDefaultInstanceForType() {
+        return this.com_lunarclient_websocket_emote_v1_StopEmotePush_getDefaultInstanceForType();
+    }
+
+    static {
+    }
+
+    public static final class Builder
+    extends GeneratedMessageV3.Builder<Builder>
+    implements StopEmotePushOrBuilder {
+        private int bitField0_;
+        private Uuid playerUuid_;
+        private SingleFieldBuilderV3<Uuid, Uuid.Builder, UuidOrBuilder> playerUuidBuilder_;
+
+        public static final Descriptors.Descriptor getDescriptor() {
+            return PushProto.internal_static_lunarclient_websocket_emote_v1_StopEmotePush_descriptor;
+        }
+
+        @Override
+        protected GeneratedMessageV3.FieldAccessorTable internalGetFieldAccessorTable() {
+            return PushProto.internal_static_lunarclient_websocket_emote_v1_StopEmotePush_fieldAccessorTable.ensureFieldAccessorsInitialized(StopEmotePush.class, Builder.class);
+        }
+
+        private Builder() {
+            super();
+            this.maybeForceBuilderInitialization();
+        }
+
+        private Builder(GeneratedMessageV3.BuilderParent builderParent) {
+            super(builderParent);
+            this.maybeForceBuilderInitialization();
+        }
+
+        private void maybeForceBuilderInitialization() {
+            if (alwaysUseFieldBuilders) {
+                this.getPlayerUuidFieldBuilder();
+            }
+        }
+
+        @Override
+        public Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clear() {
+            super.clear();
+            this.bitField0_ = 0;
+            this.playerUuid_ = null;
+            if (this.playerUuidBuilder_ != null) {
+                this.playerUuidBuilder_.dispose();
+                this.playerUuidBuilder_ = null;
+            }
+            return this;
+        }
+
+        @Override
+        public Descriptors.Descriptor getDescriptorForType() {
+            return PushProto.internal_static_lunarclient_websocket_emote_v1_StopEmotePush_descriptor;
+        }
+
+        @Override
+        public StopEmotePush com_lunarclient_websocket_emote_v1_StopEmotePush_getDefaultInstanceForType() {
+            return StopEmotePush.getDefaultInstance();
+        }
+
+        @Override
+        public StopEmotePush com_lunarclient_websocket_emote_v1_StopEmotePush_build() {
+            StopEmotePush stopEmotePush = this.com_lunarclient_websocket_emote_v1_StopEmotePush_buildPartial();
+            if (!stopEmotePush.isInitialized()) {
+                throw Builder.newUninitializedMessageException(stopEmotePush);
+            }
+            return stopEmotePush;
+        }
+
+        @Override
+        public StopEmotePush com_lunarclient_websocket_emote_v1_StopEmotePush_buildPartial() {
+            StopEmotePush stopEmotePush = new StopEmotePush(this);
+            if (this.bitField0_ != 0) {
+                this.buildPartial0(stopEmotePush);
+            }
+            this.onBuilt();
+            return stopEmotePush;
+        }
+
+        private void buildPartial0(StopEmotePush stopEmotePush) {
+            int n = this.bitField0_;
+            int n2 = 0;
+            if ((n & 1) != 0) {
+                stopEmotePush.playerUuid_ = this.playerUuidBuilder_ == null ? this.playerUuid_ : this.playerUuidBuilder_.build();
+                n2 |= 1;
+            }
+            StopEmotePush stopEmotePush2 = stopEmotePush;
+            stopEmotePush2.bitField0_ = stopEmotePush2.bitField0_ | n2;
+        }
+
+        @Override
+        public Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clone() {
+            return (Builder)super.clone();
+        }
+
+        @Override
+        public Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_setField(Descriptors.FieldDescriptor fieldDescriptor, Object object) {
+            return (Builder)super.setField(fieldDescriptor, object);
+        }
+
+        @Override
+        public Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clearField(Descriptors.FieldDescriptor fieldDescriptor) {
+            return (Builder)super.clearField(fieldDescriptor);
+        }
+
+        @Override
+        public Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clearOneof(Descriptors.OneofDescriptor oneofDescriptor) {
+            return (Builder)super.clearOneof(oneofDescriptor);
+        }
+
+        @Override
+        public Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_setRepeatedField(Descriptors.FieldDescriptor fieldDescriptor, int n, Object object) {
+            return (Builder)super.setRepeatedField(fieldDescriptor, n, object);
+        }
+
+        @Override
+        public Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_addRepeatedField(Descriptors.FieldDescriptor fieldDescriptor, Object object) {
+            return (Builder)super.addRepeatedField(fieldDescriptor, object);
+        }
+
+        @Override
+        public Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeFrom(Message message) {
+            if (message instanceof StopEmotePush) {
+                return this.mergeFrom((StopEmotePush)message);
+            }
+            super.mergeFrom(message);
+            return this;
+        }
+
+        public Builder mergeFrom(StopEmotePush stopEmotePush) {
+            if (stopEmotePush == StopEmotePush.getDefaultInstance()) {
+                return this;
+            }
+            if (stopEmotePush.hasPlayerUuid()) {
+                this.mergePlayerUuid(stopEmotePush.getPlayerUuid());
+            }
+            this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeUnknownFields(stopEmotePush.getUnknownFields());
+            this.onChanged();
+            return this;
+        }
+
+        @Override
+        public final boolean isInitialized() {
+            return true;
+        }
+
+        @Override
+        public Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) {
+            if (extensionRegistryLite == null) {
+                throw new NullPointerException();
+            }
+            try {
+                boolean bl = false;
+                block9: while (!bl) {
+                    int n = codedInputStream.readTag();
+                    switch (n) {
+                        case 0: {
+                            bl = true;
+                            continue block9;
+                        }
+                        case 10: {
+                            codedInputStream.readMessage(this.getPlayerUuidFieldBuilder().getBuilder(), extensionRegistryLite);
+                            this.bitField0_ |= 1;
+                            continue block9;
+                        }
+                    }
+                    if (super.parseUnknownField(codedInputStream, extensionRegistryLite, n)) continue;
+                    bl = true;
+                }
+            }
+            catch (InvalidProtocolBufferException invalidProtocolBufferException) {
+                throw invalidProtocolBufferException.unwrapIOException();
+            }
+            finally {
+                this.onChanged();
+            }
+            return this;
+        }
+
+        @Override
+        public boolean hasPlayerUuid() {
+            return (this.bitField0_ & 1) != 0;
+        }
+
+        @Override
+        public Uuid getPlayerUuid() {
+            if (this.playerUuidBuilder_ == null) {
+                return this.playerUuid_ == null ? Uuid.getDefaultInstance() : this.playerUuid_;
+            }
+            return this.playerUuidBuilder_.getMessage();
+        }
+
+        public Builder setPlayerUuid(Uuid uuid) {
+            if (this.playerUuidBuilder_ == null) {
+                if (uuid == null) {
+                    throw new NullPointerException();
+                }
+                this.playerUuid_ = uuid;
+            } else {
+                this.playerUuidBuilder_.setMessage(uuid);
+            }
+            this.bitField0_ |= 1;
+            this.onChanged();
+            return this;
+        }
+
+        public Builder setPlayerUuid(Uuid.Builder builder) {
+            if (this.playerUuidBuilder_ == null) {
+                this.playerUuid_ = builder.build();
+            } else {
+                this.playerUuidBuilder_.setMessage(builder.build());
+            }
+            this.bitField0_ |= 1;
+            this.onChanged();
+            return this;
+        }
+
+        public Builder mergePlayerUuid(Uuid uuid) {
+            if (this.playerUuidBuilder_ == null) {
+                if ((this.bitField0_ & 1) != 0 && this.playerUuid_ != null && this.playerUuid_ != Uuid.getDefaultInstance()) {
+                    this.getPlayerUuidBuilder().mergeFrom(uuid);
+                } else {
+                    this.playerUuid_ = uuid;
+                }
+            } else {
+                this.playerUuidBuilder_.mergeFrom(uuid);
+            }
+            if (this.playerUuid_ != null) {
+                this.bitField0_ |= 1;
+                this.onChanged();
+            }
+            return this;
+        }
+
+        public Builder clearPlayerUuid() {
+            this.bitField0_ &= 0xFFFFFFFE;
+            this.playerUuid_ = null;
+            if (this.playerUuidBuilder_ != null) {
+                this.playerUuidBuilder_.dispose();
+                this.playerUuidBuilder_ = null;
+            }
+            this.onChanged();
+            return this;
+        }
+
+        public Uuid.Builder getPlayerUuidBuilder() {
+            this.bitField0_ |= 1;
+            this.onChanged();
+            return this.getPlayerUuidFieldBuilder().getBuilder();
+        }
+
+        @Override
+        public UuidOrBuilder getPlayerUuidOrBuilder() {
+            if (this.playerUuidBuilder_ != null) {
+                return this.playerUuidBuilder_.getMessageOrBuilder();
+            }
+            return this.playerUuid_ == null ? Uuid.getDefaultInstance() : this.playerUuid_;
+        }
+
+        private SingleFieldBuilderV3<Uuid, Uuid.Builder, UuidOrBuilder> getPlayerUuidFieldBuilder() {
+            if (this.playerUuidBuilder_ == null) {
+                this.playerUuidBuilder_ = new SingleFieldBuilderV3(this.getPlayerUuid(), this.getParentForChildren(), this.isClean());
+                this.playerUuid_ = null;
+            }
+            return this.playerUuidBuilder_;
+        }
+
+        @Override
+        public final Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_setUnknownFields(UnknownFieldSet unknownFieldSet) {
+            return (Builder)super.setUnknownFields(unknownFieldSet);
+        }
+
+        @Override
+        public final Builder com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeUnknownFields(UnknownFieldSet unknownFieldSet) {
+            return (Builder)super.mergeUnknownFields(unknownFieldSet);
+        }
+
+        @Override
+        public GeneratedMessageV3.Builder com_google_protobuf_GeneratedMessageV3$Builder_mergeUnknownFields(UnknownFieldSet unknownFieldSet) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeUnknownFields(unknownFieldSet);
+        }
+
+        @Override
+        public GeneratedMessageV3.Builder com_google_protobuf_GeneratedMessageV3$Builder_setUnknownFields(UnknownFieldSet unknownFieldSet) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_setUnknownFields(unknownFieldSet);
+        }
+
+        @Override
+        public GeneratedMessageV3.Builder com_google_protobuf_GeneratedMessageV3$Builder_addRepeatedField(Descriptors.FieldDescriptor fieldDescriptor, Object object) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_addRepeatedField(fieldDescriptor, object);
+        }
+
+        @Override
+        public GeneratedMessageV3.Builder com_google_protobuf_GeneratedMessageV3$Builder_setRepeatedField(Descriptors.FieldDescriptor fieldDescriptor, int n, Object object) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_setRepeatedField(fieldDescriptor, n, object);
+        }
+
+        @Override
+        public GeneratedMessageV3.Builder com_google_protobuf_GeneratedMessageV3$Builder_clearOneof(Descriptors.OneofDescriptor oneofDescriptor) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clearOneof(oneofDescriptor);
+        }
+
+        @Override
+        public GeneratedMessageV3.Builder com_google_protobuf_GeneratedMessageV3$Builder_clearField(Descriptors.FieldDescriptor fieldDescriptor) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clearField(fieldDescriptor);
+        }
+
+        @Override
+        public GeneratedMessageV3.Builder com_google_protobuf_GeneratedMessageV3$Builder_setField(Descriptors.FieldDescriptor fieldDescriptor, Object object) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_setField(fieldDescriptor, object);
+        }
+
+        @Override
+        public GeneratedMessageV3.Builder com_google_protobuf_GeneratedMessageV3$Builder_clear() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clear();
+        }
+
+        @Override
+        public GeneratedMessageV3.Builder com_google_protobuf_GeneratedMessageV3$Builder_clone() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clone();
+        }
+
+        @Override
+        public AbstractMessage.Builder com_google_protobuf_AbstractMessage$Builder_mergeUnknownFields(UnknownFieldSet unknownFieldSet) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeUnknownFields(unknownFieldSet);
+        }
+
+        @Override
+        public AbstractMessage.Builder com_google_protobuf_AbstractMessage$Builder_mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeFrom(codedInputStream, extensionRegistryLite);
+        }
+
+        @Override
+        public AbstractMessage.Builder com_google_protobuf_AbstractMessage$Builder_mergeFrom(Message message) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeFrom(message);
+        }
+
+        @Override
+        public AbstractMessage.Builder com_google_protobuf_AbstractMessage$Builder_clear() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clear();
+        }
+
+        @Override
+        public AbstractMessage.Builder com_google_protobuf_AbstractMessage$Builder_clearOneof(Descriptors.OneofDescriptor oneofDescriptor) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clearOneof(oneofDescriptor);
+        }
+
+        @Override
+        public AbstractMessage.Builder com_google_protobuf_AbstractMessage$Builder_clone() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clone();
+        }
+
+        @Override
+        public Message.Builder com_google_protobuf_Message$Builder_mergeUnknownFields(UnknownFieldSet unknownFieldSet) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeUnknownFields(unknownFieldSet);
+        }
+
+        @Override
+        public Message.Builder com_google_protobuf_Message$Builder_setUnknownFields(UnknownFieldSet unknownFieldSet) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_setUnknownFields(unknownFieldSet);
+        }
+
+        @Override
+        public Message.Builder com_google_protobuf_Message$Builder_addRepeatedField(Descriptors.FieldDescriptor fieldDescriptor, Object object) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_addRepeatedField(fieldDescriptor, object);
+        }
+
+        @Override
+        public Message.Builder com_google_protobuf_Message$Builder_setRepeatedField(Descriptors.FieldDescriptor fieldDescriptor, int n, Object object) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_setRepeatedField(fieldDescriptor, n, object);
+        }
+
+        @Override
+        public Message.Builder com_google_protobuf_Message$Builder_clearOneof(Descriptors.OneofDescriptor oneofDescriptor) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clearOneof(oneofDescriptor);
+        }
+
+        @Override
+        public Message.Builder com_google_protobuf_Message$Builder_clearField(Descriptors.FieldDescriptor fieldDescriptor) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clearField(fieldDescriptor);
+        }
+
+        @Override
+        public Message.Builder com_google_protobuf_Message$Builder_setField(Descriptors.FieldDescriptor fieldDescriptor, Object object) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_setField(fieldDescriptor, object);
+        }
+
+        @Override
+        public Message.Builder com_google_protobuf_Message$Builder_mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeFrom(codedInputStream, extensionRegistryLite);
+        }
+
+        @Override
+        public Message.Builder com_google_protobuf_Message$Builder_clone() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clone();
+        }
+
+        @Override
+        public Message com_google_protobuf_Message_buildPartial() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush_buildPartial();
+        }
+
+        @Override
+        public Message com_google_protobuf_Message_build() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush_build();
+        }
+
+        @Override
+        public Message.Builder com_google_protobuf_Message$Builder_mergeFrom(Message message) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeFrom(message);
+        }
+
+        @Override
+        public Message.Builder com_google_protobuf_Message$Builder_clear() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clear();
+        }
+
+        @Override
+        public MessageLite.Builder com_google_protobuf_MessageLite$Builder_mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeFrom(codedInputStream, extensionRegistryLite);
+        }
+
+        @Override
+        public MessageLite.Builder com_google_protobuf_MessageLite$Builder_clone() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clone();
+        }
+
+        @Override
+        public MessageLite com_google_protobuf_MessageLite_buildPartial() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush_buildPartial();
+        }
+
+        @Override
+        public MessageLite com_google_protobuf_MessageLite_build() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush_build();
+        }
+
+        @Override
+        public MessageLite.Builder com_google_protobuf_MessageLite$Builder_clear() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clear();
+        }
+
+        @Override
+        public MessageLite com_google_protobuf_MessageLite_getDefaultInstanceForType() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush_getDefaultInstanceForType();
+        }
+
+        @Override
+        public Message com_google_protobuf_Message_getDefaultInstanceForType() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush_getDefaultInstanceForType();
+        }
+
+        @Override
+        public AbstractMessageLite.Builder com_google_protobuf_AbstractMessageLite$Builder_mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_mergeFrom(codedInputStream, extensionRegistryLite);
+        }
+
+        @Override
+        public AbstractMessageLite.Builder com_google_protobuf_AbstractMessageLite$Builder_clone() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clone();
+        }
+
+        @Override
+        public Object java_lang_Object_clone() {
+            return this.com_lunarclient_websocket_emote_v1_StopEmotePush$Builder_clone();
+        }
+    }
+}
+

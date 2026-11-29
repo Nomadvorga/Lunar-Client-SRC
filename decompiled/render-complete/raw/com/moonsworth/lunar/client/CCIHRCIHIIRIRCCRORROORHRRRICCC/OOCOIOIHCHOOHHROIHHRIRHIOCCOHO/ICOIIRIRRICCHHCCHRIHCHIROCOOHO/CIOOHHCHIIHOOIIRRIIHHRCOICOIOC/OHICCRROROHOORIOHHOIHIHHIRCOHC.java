@@ -1,0 +1,76 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.CCIHRCIHIIRIRCCRORROORHRRRICCC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.lunarclient.websocket.cosmetic.v2.EquipCondition;
+import com.lunarclient.websocket.cosmetic.v2.WeatherCondition;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCICIOHOOIIHHHIRCHORHIIHOHRIR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCICIOHOOIIHHHIRCHORHIIHOHRIR.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.RRHICHRIRRRCORIIIOICHIOIROCCRO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.CCIHRCIHIIRIRCCRORROORHRRRICCC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+public class OHICCRROROHOORIOHHOIHIHHIRCOHC
+extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<WeatherCondition> {
+    public OHICCRROROHOORIOHHOIHIHHIRCOHC(EquipCondition equipCondition) {
+        super(equipCondition);
+    }
+
+    @Override
+    public boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC, WeatherCondition weatherCondition) {
+        if (cRRRHIIOROHIIOHRHHHRHOHIHCROHC == null) {
+            return false;
+        }
+        WeatherCondition.Weather weather = this.CCHRCIIOCOOCHICHORRHRRORCHOIOH(cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+        return weather != WeatherCondition.Weather.WEATHER_UNSPECIFIED && weather == weatherCondition.getWeather();
+    }
+
+    @Override
+    public String RCORHCHCCORHIOICHIHCOOHHHOOHHH(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {
+        if (cRRRHIIOROHIIOHRHHHRHOHIHCROHC == null) {
+            return null;
+        }
+        WeatherCondition.Weather weather = this.CCHRCIIOCOOCHICHORRHRRORCHOIOH(cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+        if (weather == WeatherCondition.Weather.WEATHER_UNSPECIFIED) {
+            return null;
+        }
+        return weather.name();
+    }
+
+    private WeatherCondition.Weather CCHRCIIOCOOCHICHORRHRRORCHOIOH(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {
+        HRIIORRRCCIIHRRIOHOHHIHROCIOHI hRIIORRRCCIIHRRIOHOHHIHROCIOHI = cRRRHIIOROHIIOHRHHHRHOHIHCROHC.bridge$getWorld();
+        if (hRIIORRRCCIIHRRIOHOHHIHROCIOHI == null) {
+            return WeatherCondition.Weather.WEATHER_UNSPECIFIED;
+        }
+        if (hRIIORRRCCIIHRRIOHOHHIHROCIOHI.bridge$isThundering()) {
+            return WeatherCondition.Weather.WEATHER_THUNDERSTORM;
+        }
+        if (hRIIORRRCCIIHRRIOHOHHIHROCIOHI.bridge$isRaining()) {
+            float f = this.ORRHOCCIOCCOHRHRRCRHRCROROCIOI(cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+            if (f >= 2.0f) {
+                return WeatherCondition.Weather.WEATHER_CLEAR;
+            }
+            if (f < 0.15f) {
+                return WeatherCondition.Weather.WEATHER_SNOW;
+            }
+            return WeatherCondition.Weather.WEATHER_RAIN;
+        }
+        return WeatherCondition.Weather.WEATHER_CLEAR;
+    }
+
+    private float ORRHOCCIOCCOHRHRRCRHRCROROCIOI(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {
+        int n;
+        int n2;
+        HRIIORRRCCIIHRRIOHOHHIHROCIOHI hRIIORRRCCIIHRRIOHOHHIHROCIOHI = cRRRHIIOROHIIOHRHHHRHOHIHCROHC.bridge$getWorld();
+        if (hRIIORRRCCIIHRRIOHOHHIHROCIOHI == null) {
+            return 0.2f;
+        }
+        int n3 = (int)Math.floor(cRRRHIIOROHIIOHRHHHRHOHIHCROHC.bridge$getPosX());
+        OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = hRIIORRRCCIIHRRIOHOHHIHROCIOHI.bridge$getBiome(n3, n2 = (int)Math.floor(cRRRHIIOROHIIOHRHHHRHOHIHCROHC.bridge$getPosY()), n = (int)Math.floor(cRRRHIIOROHIIOHRHHHRHOHIHCROHC.bridge$getPosZ()));
+        if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO == null) {
+            return 0.2f;
+        }
+        return oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.bridge$getTemperature(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC().CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(n3, n2, n));
+    }
+}
+

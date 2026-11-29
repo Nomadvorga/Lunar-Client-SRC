@@ -1,0 +1,31 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+public interface CRRRHIIOROHIIOHRHHHRHOHIHCROHC {
+    public boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1);
+
+    public String OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1);
+
+    public void CRHICOOOCRHRIIHHOHHCRHICHIHROC(boolean var1);
+
+    public int CRRRHIIOROHIIOHRHHHRHOHIHCROHC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1);
+
+    default public boolean OCCCHRCICRIRCCOCCRHHIHHCRICHRI(String object) {
+        if (!((String)object).startsWith("KEY_")) {
+            object = "KEY_" + (String)object;
+        }
+        return this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.valueOf((String)object));
+    }
+
+    default public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO OICROHIICHRROOHCOIHROHOROIHCHH(String object) {
+        if (!((String)object).startsWith("KEY_")) {
+            object = "KEY_" + (String)object;
+        }
+        return OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.valueOf((String)object);
+    }
+}
+

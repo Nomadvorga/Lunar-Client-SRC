@@ -1,0 +1,51 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OHICCRROROHOORIOHHOIHIHHIRCOHC;
+
+import com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR;
+
+public final class RRHICHRIRRRCORIIIOICHIOIROCCRO<F extends CRIHCRIRROOHHOHCCHOCIICHHIRRHR> {
+    protected int HIORICHIIRRORHCRRRHIIRIIRHRRHH;
+
+    protected RRHICHRIRRRCORIIIOICHIOIROCCRO(int n) {
+        super();
+        this.HIORICHIIRRORHCRRRHIIRIIRHRRHH = n;
+    }
+
+    public static <F extends CRIHCRIRROOHHOHCCHOCIICHHIRRHR> RRHICHRIRRRCORIIIOICHIOIROCCRO<F> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(F[] FArray) {
+        if (FArray.length > 31) {
+            String string = FArray[0].getClass().getName();
+            throw new IllegalArgumentException(String.format("Can not use type `%s` with JacksonFeatureSet: too many entries (%d > 31)", string, FArray.length));
+        }
+        int n = 0;
+        for (F f : FArray) {
+            if (!f.enabledByDefault()) continue;
+            n |= f.getMask();
+        }
+        return new RRHICHRIRRRCORIIIOICHIOIROCCRO<F>(n);
+    }
+
+    public static <F extends CRIHCRIRROOHHOHCCHOCIICHHIRRHR> RRHICHRIRRRCORIIIOICHIOIROCCRO<F> ICRHIRCCROHRHCCIIRHCIRICRIOCIO(int n) {
+        return new RRHICHRIRRRCORIIIOICHIOIROCCRO<F>(n);
+    }
+
+    public RRHICHRIRRRCORIIIOICHIOIROCCRO<F> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(F f) {
+        int n = this.HIORICHIIRRORHCRRRHIIRIIRHRRHH | f.getMask();
+        return n == this.HIORICHIIRRORHCRRRHIIRIIRHRRHH ? this : new RRHICHRIRRRCORIIIOICHIOIROCCRO<F>(n);
+    }
+
+    public RRHICHRIRRRCORIIIOICHIOIROCCRO<F> OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(F f) {
+        int n = this.HIORICHIIRRORHCRRRHIIRIIRHRRHH & ~f.getMask();
+        return n == this.HIORICHIIRRORHCRRRHIIRIIRHRRHH ? this : new RRHICHRIRRRCORIIIOICHIOIROCCRO<F>(n);
+    }
+
+    public boolean CRRRHIIOROHIIOHRHHHRHOHIHCROHC(F f) {
+        return (f.getMask() & this.HIORICHIIRRORHCRRRHIIRIIRHRRHH) != 0;
+    }
+
+    public int OHRIRRCOHCHCCIRORRHOHHRROHOIRO() {
+        return this.HIORICHIIRRORHCRRRHIIRIIRHRRHH;
+    }
+}
+

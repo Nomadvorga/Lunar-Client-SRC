@@ -1,0 +1,143 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.moonsworth.lunar.ichor.util.RRHICHRIRRRCORIIIOICHIOIROCCRO
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.RRHICHRIRRRCORIIIOICHIOIROCCRO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HRIOHIIRHHRHHCRORHHIIIICCRRICC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.RRHICHRIRRRCORIIIOICHIOIROCCRO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+import com.moonsworth.lunar.ichor.util.RRHICHRIRRRCORIIIOICHIOIROCCRO;
+import java.util.ArrayList;
+import java.util.Collections;
+import lombok.Generated;
+import org.jetbrains.annotations.Nullable;
+
+public class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+    @RRHICHRIRRRCORIIIOICHIOIROCCRO
+    final private HRIIORRRCCIIHRRIOHOHHIHROCIOHI type;
+    @RRHICHRIRRRCORIIIOICHIOIROCCRO
+    final private HRIOHIIRHHRHHCRORHHIIIICCRRICC pos;
+    @Nullable
+    @RRHICHRIRRRCORIIIOICHIOIROCCRO
+    final private HRIOHIIRHHRHHCRORHHIIIICCRRICC entrance;
+    @Nullable
+    @RRHICHRIRRRCORIIIOICHIOIROCCRO
+    final private ArrayList<HRIOHIIRHHRHHCRORHHIIIICCRRICC> levers;
+    @Nullable
+    @RRHICHRIRRRCORIIIOICHIOIROCCRO
+    final private HRIOHIIRHHRHHCRORHHIIIICCRRICC superboom;
+    @RRHICHRIRRRCORIIIOICHIOIROCCRO
+    final private ArrayList<HRIOHIIRHHRHHCRORHHIIIICCRRICC> redstoneKey;
+    @Nullable
+    @RRHICHRIRRRCORIIIOICHIOIROCCRO
+    final private HRIOHIIRHHRHHCRORHHIIIICCRRICC redstoneKeyPlacement;
+    transient private boolean found;
+    transient private ArrayList<Boolean> ORCIOORCRIIIHOHHHRHHIOCOCIHHIC;
+    transient private boolean OIRHIHIIROIRRIHROHCCCIOCCROCOC;
+    transient private boolean IHRRCOCICIRIIIRCOHIICOHOORHHCC;
+    transient private boolean HIICORCIHOIOCHOOIORIHOCROIROOR;
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(HRIIORRRCCIIHRRIOHOHHIHROCIOHI hRIIORRRCCIIHRRIOHOHHIHROCIOHI, HRIOHIIRHHRHHCRORHHIIIICCRRICC hRIOHIIRHHRHHCRORHHIIIICCRRICC, @Nullable HRIOHIIRHHRHHCRORHHIIIICCRRICC hRIOHIIRHHRHHCRORHHIIIICCRRICC2, @Nullable ArrayList<HRIOHIIRHHRHHCRORHHIIIICCRRICC> arrayList, @Nullable HRIOHIIRHHRHHCRORHHIIIICCRRICC hRIOHIIRHHRHHCRORHHIIIICCRRICC3, ArrayList<HRIOHIIRHHRHHCRORHHIIIICCRRICC> arrayList2, @Nullable HRIOHIIRHHRHHCRORHHIIIICCRRICC hRIOHIIRHHRHHCRORHHIIIICCRRICC4) {
+        super();
+        this.type = hRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+        this.pos = hRIOHIIRHHRHHCRORHHIIIICCRRICC;
+        this.entrance = hRIOHIIRHHRHHCRORHHIIIICCRRICC2;
+        this.levers = arrayList;
+        this.superboom = hRIOHIIRHHRHHCRORHHIIIICCRRICC3;
+        this.redstoneKey = arrayList2;
+        this.redstoneKeyPlacement = hRIOHIIRHHRHHCRORHHIIIICCRRICC4;
+        this.ORCIOORCRIIIHOHHHRHHIOCOCIHHIC = arrayList != null ? new ArrayList<Boolean>(Collections.nCopies(arrayList.size(), false)) : new ArrayList();
+    }
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO CORIICOIHOIOHICICOHOICORRHRROI() {
+        return new OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this.type, this.pos, this.entrance, this.levers, this.superboom, this.redstoneKey, this.redstoneKeyPlacement);
+    }
+
+    @Generated
+    public HRIIORRRCCIIHRRIOHOHHIHROCIOHI RICORCRCOICORCOCCORHRHIHIRIIIC() {
+        return this.type;
+    }
+
+    @Generated
+    public HRIOHIIRHHRHHCRORHHIIIICCRRICC OIHHHORICRCCCHCRHHCHHRIRHHOHIR() {
+        return this.pos;
+    }
+
+    @Nullable
+    @Generated
+    public HRIOHIIRHHRHHCRORHHIIIICCRRICC RORHCRRCIIOCOICHRHOOIOCIHRHROH() {
+        return this.entrance;
+    }
+
+    @Nullable
+    @Generated
+    public ArrayList<HRIOHIIRHHRHHCRORHHIIIICCRRICC> RRHCHCORHIHRCHORHRICCHCIOOICOC() {
+        return this.levers;
+    }
+
+    @Nullable
+    @Generated
+    public HRIOHIIRHHRHHCRORHHIIIICCRRICC ORIHCCIHRROOCIORIOIHHHHHICRHHR() {
+        return this.superboom;
+    }
+
+    @Generated
+    public ArrayList<HRIOHIIRHHRHHCRORHHIIIICCRRICC> OCCIRRHRIIIRHHRIRHRCHHHROCORHH() {
+        return this.redstoneKey;
+    }
+
+    @Nullable
+    @Generated
+    public HRIOHIIRHHRHHCRORHHIIIICCRRICC HCRRRRHOCHRCIOICHIRCOIHCRCRROR() {
+        return this.redstoneKeyPlacement;
+    }
+
+    @Generated
+    public boolean OOHHICCRHRIOHIHHCIIICRCORHCHHC() {
+        return this.found;
+    }
+
+    @Generated
+    public ArrayList<Boolean> OICOHCHHHIIIROOOIIHHOCOIIOHOCO() {
+        return this.ORCIOORCRIIIHOHHHRHHIOCOCIHHIC;
+    }
+
+    @Generated
+    public boolean COROICHHCHOIORHRIRIRHHCIROIORH() {
+        return this.OIRHIHIIROIRRIHROHCCCIOCCROCOC;
+    }
+
+    @Generated
+    public boolean OCCOCHIRRRCIHIHIOCCOIIIHOCHOIH() {
+        return this.IHRRCOCICIRIIIRCOHIICOHOORHHCC;
+    }
+
+    @Generated
+    public boolean ICHHIHRRRHHHOHROHHROCROOIRCOHH() {
+        return this.HIICORCIHOIOCHOOIORIHOCROIROOR;
+    }
+
+    @Generated
+    public void IRRCIRCHROCROOCORIOHOOHHCIIHRI(boolean bl) {
+        this.found = bl;
+    }
+
+    @Generated
+    public void RHOIHCCCHHIIOOHIHRRHIHIIHCRHOC(boolean bl) {
+        this.OIRHIHIIROIRRIHROHCCCIOCCROCOC = bl;
+    }
+
+    @Generated
+    public void IRRROIRIICHRCRCRHRRHHHRRCIRRHR(boolean bl) {
+        this.IHRRCOCICIRIIIRCOHIICOHOORHHCC = bl;
+    }
+
+    @Generated
+    public void OICOICRCRHCRORHRCCOCRRHROCOORR(boolean bl) {
+        this.HIICORCIHOIOCHOOIORIHOCROIROOR = bl;
+    }
+}
+

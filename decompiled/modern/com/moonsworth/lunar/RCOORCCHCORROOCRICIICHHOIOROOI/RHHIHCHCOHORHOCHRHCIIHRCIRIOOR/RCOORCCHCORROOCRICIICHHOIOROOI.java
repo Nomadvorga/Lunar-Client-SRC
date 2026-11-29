@@ -1,0 +1,5 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR;
+
+public interface RCOORCCHCORROOCRICIICHHOIOROOI {
+   boolean lunar$isGlowWithDepth();
+}

@@ -1,0 +1,13 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+
+public interface CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    public String bridge$getEntityString(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var1);
+
+    public int bridge$getEntityId(String var1);
+}
+

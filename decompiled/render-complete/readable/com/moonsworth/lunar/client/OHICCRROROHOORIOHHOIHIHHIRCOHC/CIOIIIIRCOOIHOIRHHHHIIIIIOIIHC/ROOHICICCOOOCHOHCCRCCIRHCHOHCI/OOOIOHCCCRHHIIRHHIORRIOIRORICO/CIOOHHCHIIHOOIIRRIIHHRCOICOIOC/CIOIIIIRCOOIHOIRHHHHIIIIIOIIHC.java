@@ -1,0 +1,154 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.google.common.hash.Hashing
+ *  org.apache.commons.lang3.StringUtils
+ *  org.lwjgl.util.opus.Opus
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.common.hash.Hashing;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.RRHICHRIRRRCORIIIOICHIOIROCCRO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.util.COIRICIRIIORIRCORHOHICHOHHHRHO;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import java.io.DataInputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.io.Reader;
+import java.nio.ByteBuffer;
+import java.nio.IntBuffer;
+import java.nio.ShortBuffer;
+import java.nio.charset.StandardCharsets;
+import org.apache.commons.lang3.StringUtils;
+import org.lwjgl.actually3.BufferUtils;
+import org.lwjgl.util.opus.Opus;
+
+public class CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+extends OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<DataInputStream> {
+    final private com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO OIORRRORCOIHIHRCRHOIRCCROICORO;
+    final private CRRRHIIOROHIIOHRHHHRHOHIHCROHC ICRRORICHHHOROIROHOHIHRIOICIHC;
+    private long OOHROIOICICCOOHHIRHHOOOCOHROII;
+
+    public CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(File file, String string, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        super(file, string, cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+        this.OIORRRORCOIHIHRCRHOIRCCROICORO = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+        this.ICRRORICHHHOROIROHOHIHRIOICIHC = COIRICIRIIORIRCORHOHICHOHHHRHO.HHRIOCCICHIOHOHCRRCIOOCCHCOICI.fromJson((Reader)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OICRICRRRORRCRIOIRCRHIRHCRHRII("audio/" + this.COIHRICORCRHCHRCIRCHRIRRRRICIH + ".json"), CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class);
+        this.init();
+        this.IRHCHICHICRCCHRCIIHHCOOIOHIHRI();
+    }
+
+    @Override
+    public String getName() {
+        return OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC().OIHIOICCCIHOCIHIHHIIOIHICIICCI().CIOOHHCHIIHOOIIRRIIHHRCOICOIOC("rewind", "audio" + StringUtils.capitalize((String)this.COIHRICORCRHCHRCIRCHRIRRRRICIH), new Object[0]);
+    }
+
+    @Override
+    protected void IRHCHICHICRCCHRCIIHHCOOIOHIHRI() {
+        this.CCHHHICHOHIOOORORRRORHOOHRROIH();
+        super.IRHCHICHICRCCHRCIIHHCOOIOHIHRI();
+        Opus.opus_decoder_destroy((long)this.OOHROIOICICCOOHHIRHHOOOCOHROII);
+    }
+
+    @Override
+    protected void createSource() {
+        super.createSource();
+        this.CCHHHICHOHIOOORORRRORHOOHRROIH();
+    }
+
+    private void CCHHHICHOHIOOORORRRORHOOHRROIH() {
+        IntBuffer intBuffer = BufferUtils.createIntBuffer(1);
+        this.OOHROIOICICCOOHHIRHHOOOCOHROII = Opus.opus_decoder_create((int)this.ICRRORICHHHOROIROHOHIHRIOICIHC.getFrequency(), (int)this.ICRRORICHHHOROIROHOHIHRIOICIHC.getChannels(), (IntBuffer)intBuffer);
+        if (intBuffer.get() != 0) {
+            throw new RuntimeException("Failed to create Opus decoder: " + intBuffer.get());
+        }
+    }
+
+    protected DataInputStream ICHRCRRCIHHRRCRIRCICIRCRCOIIHO() {
+        return this.OIORRRORCOIHIHRCRHOIRCCROICORO.RIICCOOIHHCICCHOOIHRRCOHIROOHC("audio/" + this.COIHRICORCRHCHRCIRCHRIRRRRICIH + ".dat");
+    }
+
+    @Override
+    protected com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC HOCCORRCHOOHRIIRIHHIRROOHHICHR() {
+        return com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getFormat(this.ICRRORICHHHOROIROHOHIHRIOICIHC.getChannels(), this.ICRRORICHHHOROIROHOHIHRIOICIHC.getBytesPerSample());
+    }
+
+    @Override
+    protected int CRIHCOHCIICHHRCIHIHCRCORHOOOOR() {
+        return this.ICRRORICHHHOROIROHOHIHRIOICIHC.getFrequency();
+    }
+
+    @Override
+    protected int HCIIHOHRHCIORCCHRROIHHRIOOIIOR() {
+        return this.ICRRORICHHHOROIROHOHIHRIOICIHC.getFrameSize();
+    }
+
+    @Override
+    protected String IOIRRIOORHRCHIHRHRCHCIHCCCROCO() {
+        return Hashing.md5().hashString((CharSequence)this.OCHOOROOOHICHRIIIHIOIIHCOCHOHC, StandardCharsets.UTF_8).toString();
+    }
+
+    @Override
+    public long IRCHIHICCOCIROHHOORRRRIROIICIO() {
+        return this.ICRRORICHHHOROIROHOHIHRIOICIHC.IRCHIHICCOCIROHHOORRRRIROIICIO();
+    }
+
+    protected void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(DataInputStream dataInputStream) {
+        for (int i = 0; i < this.ICRRORICHHHOROIROHOHIHRIOICIHC.getChannels(); ++i) {
+            int n = RRHICHRIRRRCORIIIOICHIOIROCCRO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(dataInputStream);
+            dataInputStream.skipBytes(n);
+        }
+    }
+
+    @Override
+    protected void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(DataInputStream dataInputStream, ByteBuffer byteBuffer, ShortBuffer shortBuffer) {
+        int n = RRHICHRIRRRCORIIIOICHIOIROCCRO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(dataInputStream);
+        byte[] byArray = new byte[n];
+        int n2 = dataInputStream.read(byArray);
+        if (n2 == -1) {
+            this.HIHRCOCCIOCIIRIOOIIIRHCCCRHHCI(true);
+            return;
+        }
+        byteBuffer.clear();
+        byteBuffer.put(byArray);
+        byteBuffer.flip();
+        shortBuffer.clear();
+        shortBuffer.limit(Opus.opus_decode((long)this.OOHROIOICICCOOHHIRHHOOOCOHROII, (ByteBuffer)byteBuffer, (ShortBuffer)shortBuffer, (int)this.ICRRORICHHHOROIROHOHIHRIOICIHC.getFrameSize(), 0));
+    }
+
+    @Override
+    public void cleanup() {
+        super.cleanup();
+        Opus.opus_decoder_destroy((long)this.OOHROIOICICCOOHHIRHHOOOCOHROII);
+    }
+
+    @Override
+    public void reload() {
+        Opus.opus_decoder_destroy((long)this.OOHROIOICICCOOHHIRHHOOOCOHROII);
+        super.reload();
+    }
+
+    @Override
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<DataInputStream> CIROCCCCRICIRCHCRRIHCCOIRRIRCC() {
+        return new CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(this.OROOIOCIIOOCHIRHCHCHIOIHRIIOIR, this.OCHOOROOOHICHRIIIHIOIIHCOCHOHC, this.CHIHOIHHIOOOICICIIHRCHRIIOCCRR, this.OIORRRORCOIHIHRCRHOIRCCROICORO);
+    }
+
+    @Override
+    protected void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(InputStream inputStream, ByteBuffer byteBuffer, ShortBuffer shortBuffer) {
+        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((DataInputStream)inputStream, byteBuffer, shortBuffer);
+    }
+
+    @Override
+    protected void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(InputStream inputStream) {
+        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((DataInputStream)inputStream);
+    }
+
+    @Override
+    protected InputStream CCOOCHHRORCHHRCCCIIIOCORHRRRII() {
+        return this.ICHRCRRCIHHRRCRIRCICIRCRCOIIHO();
+    }
+}
+

@@ -1,0 +1,62 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.COCIOCRRHIIRIROIHICIROOIIHCHIR;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import java.util.List;
+import lombok.Generated;
+
+public enum OOCOIOIHCHOOHHROIHHRIRHIOCCOHO implements COCIOCRRHIIRIROIHICIROOIIHCHIR
+{
+    MP4("mp4", true, List.of(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.H264, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HEVC, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.VP9, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.AV1)),
+    MKV("mkv", true, List.of(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.H264, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HEVC, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.AV1)),
+    MOV("mov", true, List.of(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.H264, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HEVC, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.AV1, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.WEBP)),
+    AVI("avi", true, List.of(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.H264)),
+    WEBP("webp", false, List.of(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.WEBP)),
+    WEBM("webm", true, List.of(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.AV1));
+
+    final private String id;
+    final private boolean supportsAudio;
+    final private List<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> codecs;
+
+    @Override
+    public String id() {
+        return this.id;
+    }
+
+    @Override
+    public String toString() {
+        return this.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(this.id, new Object[0]);
+    }
+
+    @Generated
+    public String getId() {
+        return this.id;
+    }
+
+    @Generated
+    public boolean isSupportsAudio() {
+        return this.supportsAudio;
+    }
+
+    @Generated
+    public List<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> getCodecs() {
+        return this.codecs;
+    }
+
+    @Generated
+    private OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(String string2, boolean bl, List<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> list) {
+        this.id = string2;
+        this.supportsAudio = bl;
+        this.codecs = list;
+    }
+
+    static {
+    }
+}
+

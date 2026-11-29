@@ -1,0 +1,261 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath 'net.fabricmc:fabric-loom:1.9.2'
+    }
+}
+
+apply plugin: 'fabric-loom'
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories { mavenCentral() }
+
+loom {
+    splitEnvironmentSourceSets()
+    mixin {
+        useLegacyMixinAp = true
+        add sourceSets.client, 'renderhud.refmap.json'
+    }
+    mods {
+        renderhud {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+    runs {
+        client {
+            if (project.hasProperty('menuSmoke')) {
+                vmArg '-Drenderhud.gameSmoke=true'
+                vmArg '-XX:-CreateCoredumpOnCrash'
+                programArgs '--width', '1440', '--height', '900', '--username', 'MenuSmoke'
+                runDir 'build/game-smoke'
+            }
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    implementation 'com.google.code.gson:gson:2.11.0'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    dependsOn 'bundleWebRuntime'
+    from(layout.buildDirectory.dir('generated-web'))
+    from('tools/web-runtime/runtime/ui/backgrounds') {
+        include 'panorama_?.png'
+        into 'assets/renderhud/textures/menu'
+    }
+    from('tools/web-runtime/runtime/translations') { into 'assets/renderhud/web/lang' }
+    from('tools/web-runtime/runtime/ui') {
+        include 'fonts/roboto-bold.ttf', 'fonts/roboto-light.ttf', 'fonts/roboto-medium.ttf'
+        include 'logo/logo-branding-light-215x33.png', 'icons/mainmenu/exit-17x17.png', 'icons/mainmenu/cog-20x20.png'
+        include 'icons/features/fps-52x52.png', 'icons/features/fps-20x20.png', 'icons/assets/magnifying-glass-12x12.png'
+        include 'icons/compact-menu-24x24.png', 'icons/large-menu-24x24.png', 'icons/sort_icons/alphabetical.png'
+        include 'icons/settings/arrow-left-32x32.png', 'icons/settings/reset-16x16.png'
+        include 'icons/reset-settings-24x24.png', 'icons/reset-position-24x24.png'
+        include 'icons/settings/arrow-right-18x18.png', 'ui/components/hue_selector.png', 'ui/components/alpha_selector.png'
+        into 'assets/renderhud/lunar-ui'
+    }
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+
+tasks.register('bundleWebRuntime', Zip) {
+    from('tools/web-runtime/runtime') {
+        include 'webosr.jar', 'natives/**', 'resources/**', 'ui/**', 'SHA256SUMS'
+    }
+    archiveFileName = 'runtime.zip'
+    destinationDirectory = layout.buildDirectory.dir('generated-web/assets/renderhud/web')
+    doFirst {
+        if (!file('tools/web-runtime/runtime/ui/index.html').isFile())
+            throw new GradleException('Missing local original UI runtime; see tools/web-runtime/README.md')
+    }
+}
+
+tasks.register('webBackendChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/web-runtime/CheckRuntime.java'
+}
+tasks.register('moduleInventoryChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/module-inventory/ModuleInventory.java'
+    args '--self-test'
+}
+tasks.register('productionSmokeChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/production-smoke/ProductionSmoke.java'
+    args '--self-test'
+}
+tasks.register('bytecodeIndexChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/BytecodeIndex.java'
+    maxHeapSize = '2g'
+    args '--self-test'
+}
+tasks.register('nativeModuleTraceChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/NativeModuleTrace.java'
+    args '--self-test'
+}
+tasks.register('deobfuscationLinkChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/LinkEvidence.java'
+    args '--self-test'
+}
+tasks.register('classAnnotationChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/ClassAnnotationIndex.java'
+    maxHeapSize = '1200m'
+    args '--self-test'
+}
+tasks.register('memberAnnotationChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/MemberAnnotationIndex.java'
+    maxHeapSize = '1200m'
+    args '--self-test'
+}
+tasks.register('lambdaLinkChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/LambdaLinks.java'
+    maxHeapSize = '1200m'
+    args '--self-test'
+}
+tasks.register('eventResourceLinkChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/EventResourceLinks.java'
+    maxHeapSize = '1200m'
+    args '--self-test'
+}
+tasks.register('hudOffsetIndexChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/HudOffsetIndex.java'
+    maxHeapSize = '1200m'
+    args '--self-test'
+}
+tasks.register('eventRegistrationFlowChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/EventRegistrationFlow.java'
+    maxHeapSize = '1500m'
+    args '--self-test'
+}
+tasks.register('deobfuscationAuditChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/DeobfuscationAudit.java'
+    maxHeapSize = '2g'
+    args '--self-test'
+}
+tasks.register('deobfuscationReviewChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/ReviewResultVerifier.java'
+    args '--self-test'
+}
+tasks.register('moduleBehaviorChecks', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/deobfuscation/ModuleBehaviorIndex.java'
+    maxHeapSize = '2g'
+    args '--self-test'
+}
+tasks.named('check') {
+    dependsOn 'webBackendChecks', 'moduleInventoryChecks', 'productionSmokeChecks',
+            'bytecodeIndexChecks', 'nativeModuleTraceChecks', 'deobfuscationLinkChecks',
+            'classAnnotationChecks', 'memberAnnotationChecks', 'lambdaLinkChecks', 'eventResourceLinkChecks',
+            'hudOffsetIndexChecks', 'eventRegistrationFlowChecks', 'deobfuscationAuditChecks',
+            'deobfuscationReviewChecks', 'moduleBehaviorChecks'
+}
+
+sourceSets.test.compileClasspath += sourceSets.client.output
+sourceSets.test.runtimeClasspath += sourceSets.client.output
+tasks.register('nativeMenuSmoke', JavaExec) {
+    dependsOn testClasses, clientClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.renderhud.menu.NativeMenuCheck'
+    jvmArgs '-XX:-CreateCoredumpOnCrash'
+}
+
+tasks.register('saveMenuEvidence', Copy) {
+    from('build/game-smoke/menu-smoke') { include '*.png', 'result.json' }
+    into 'docs/evidence/menu'
+    doFirst {
+        def result = file('build/game-smoke/menu-smoke/result.json')
+        if (!result.isFile() || !new groovy.json.JsonSlurper().parse(result).passed)
+            throw new GradleException('No successful game smoke to preserve')
+    }
+}
+
+tasks.register('verifyDistribution', JavaExec) {
+    dependsOn 'remapJar'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/VerifyDistribution.java'
+    args layout.buildDirectory.file("libs/${archives_base_name}-${version}.jar").get().asFile.toString(), project.version.toString()
+}
+
+tasks.register('productionArtifactSmoke', JavaExec) {
+    dependsOn 'remapJar'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/production-smoke/ProductionSmoke.java'
+    args '--jar', layout.buildDirectory.file("libs/${archives_base_name}-${version}.jar").get().asFile.toString(),
+          '--loader', providers.gradleProperty('productionSmokeLoader').getOrElse('0.19.5'),
+          '--mode', providers.gradleProperty('productionSmokeMode').getOrElse('transform')
+    def timeout = providers.gradleProperty('productionSmokeTimeout')
+    if (timeout.isPresent()) args '--timeout', timeout.get()
+    if (gradle.startParameter.offline) args '--offline'
+}
+
+tasks.register('saveProductionEvidence', Copy) {
+    def source = 'tools/production-smoke/run/0.19.5/full'
+    from(source) { include 'result.json', 'transform-result.json'; into 'launch' }
+    from("${source}/game/menu-smoke") { include '*.png', 'result.json'; into 'menu' }
+    into "docs/evidence/production-${version}"
+    doFirst {
+        def resultFile = file("${source}/result.json")
+        if (!resultFile.isFile()) throw new GradleException('No production smoke result')
+        def result = new groovy.json.JsonSlurper().parse(resultFile)
+        def artifact = layout.buildDirectory.file("libs/${archives_base_name}-${version}.jar").get().asFile
+        def hash = java.security.MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString()
+        if (!result.passed || result.artifactSha256 != hash) throw new GradleException('Production evidence is not for this artifact')
+    }
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    testLogging { events 'passed', 'skipped', 'failed' }
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+dependencyLocking {
+    lockAllConfigurations()
+}
+
+tasks.named('wrapper') {
+    gradleVersion = '8.14'
+    distributionType = Wrapper.DistributionType.BIN
+    distributionSha256Sum = '61ad310d3c7d3e5da131b76bbf22b5a4c0786e9d892dae8c1658d4b484de3caa'
+}

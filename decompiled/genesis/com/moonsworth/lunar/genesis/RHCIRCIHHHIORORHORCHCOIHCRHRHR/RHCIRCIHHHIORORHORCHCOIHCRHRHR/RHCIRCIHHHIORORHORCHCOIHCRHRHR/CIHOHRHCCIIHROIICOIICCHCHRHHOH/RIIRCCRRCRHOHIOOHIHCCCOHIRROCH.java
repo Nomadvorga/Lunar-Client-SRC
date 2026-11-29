@@ -1,0 +1,28 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH;
+
+import java.io.Serializable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   serializable = true
+)
+final class RIIRCCRRCRHOHIOOHIHCCCOHIRROCH extends RIIRCHROICOICIIOHCRRRIRRROCORI<Object> implements Serializable {
+   static final RIIRCCRRCRHOHIOOHIHCCCOHIRROCH OHRCRHIRIRROOHIRHIRCRCHRCRHOOO = new RIIRCCRRCRHOHIOOHIHCCCOHIRROCH();
+   private static final long HCCRIHICOHHIOIOCRRRRHCCIRRCORI = 0L;
+
+   @Override
+   public int compare(Object var1, Object var2) {
+      return var1.toString().compareTo(var2.toString());
+   }
+
+   private Object readResolve() {
+      return OHRCRHIRIRROOHIRHIRCRCHRCRHOOO;
+   }
+
+   @Override
+   public String toString() {
+      return "Ordering.usingToString()";
+   }
+
+   private RIIRCCRRCRHOHIOOHIHCCCOHIRROCH() {
+   }
+}

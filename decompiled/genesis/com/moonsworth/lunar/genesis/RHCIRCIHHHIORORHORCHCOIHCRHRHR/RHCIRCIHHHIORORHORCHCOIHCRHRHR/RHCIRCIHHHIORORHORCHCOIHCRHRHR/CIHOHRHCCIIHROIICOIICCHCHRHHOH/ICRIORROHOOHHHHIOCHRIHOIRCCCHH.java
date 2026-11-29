@@ -1,0 +1,66 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH;
+
+import java.util.Spliterator;
+import java.util.Spliterators;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   serializable = true,
+   emulated = true
+)
+class ICRIORROHOOHHHHIOCHRIHOIRCCCHH<E> extends CIIRCOCIRRROCRCICORRRIOCRRIRRC<E> {
+   static final CIIRCOCIRRROCRCICORRRIOCRRIRRC<Object> CHOOCHHRRHIRCHHIRRRIOORHRORRIC = new ICRIORROHOOHHHHIOCHRIHOIRCCCHH<>(new Object[0]);
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH
+   final transient Object[] IIHRCHCICOORHRRHOCIHOIRHHRICCH;
+
+   ICRIORROHOOHHHHIOCHRIHOIRCCCHH(Object[] var1) {
+      this.IIHRCHCICOORHRRHOCIHOIRHHRICCH = var1;
+   }
+
+   @Override
+   public int size() {
+      return this.IIHRCHCICOORHRRHOCIHOIRHHRICCH.length;
+   }
+
+   @Override
+   boolean isPartialView() {
+      return false;
+   }
+
+   @Override
+   Object[] internalArray() {
+      return this.IIHRCHCICOORHRRHOCIHOIRHHRICCH;
+   }
+
+   @Override
+   int internalArrayStart() {
+      return 0;
+   }
+
+   @Override
+   int internalArrayEnd() {
+      return this.IIHRCHCICOORHRRHOCIHOIRHHRICCH.length;
+   }
+
+   @Override
+   int copyIntoArray(Object[] var1, int var2) {
+      System.arraycopy(this.IIHRCHCICOORHRRHOCIHOIRHHRICCH, 0, var1, var2, this.IIHRCHCICOORHRRHOCIHOIRHHRICCH.length);
+      return var2 + this.IIHRCHCICOORHRRHOCIHOIRHHRICCH.length;
+   }
+
+   @Override
+   public E get(int var1) {
+      return (E)this.IIHRCHCICOORHRRHOCIHOIRHHRICCH[var1];
+   }
+
+   @Override
+   public RCOICOIHROHHHRHRHHIHIHOHOCHIOH<E> CCRRROIRIHCHRHIIHRIORIOORCHRIH(int var1) {
+      return CHRIIOHRRICCRRCRHHRHCHHHRRCIIH.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+         (E[])this.IIHRCHCICOORHRRHOCIHOIRHHRICCH, 0, this.IIHRCHCICOORHRRHOCIHOIRHHRICCH.length, var1
+      );
+   }
+
+   @Override
+   public Spliterator<E> spliterator() {
+      return Spliterators.spliterator(this.IIHRCHCICOORHRRHOCIHOIRHHRICCH, 1296);
+   }
+}

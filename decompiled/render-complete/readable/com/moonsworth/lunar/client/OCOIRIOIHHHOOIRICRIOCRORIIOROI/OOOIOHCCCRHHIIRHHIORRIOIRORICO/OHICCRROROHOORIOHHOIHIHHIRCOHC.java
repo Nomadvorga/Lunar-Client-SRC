@@ -1,0 +1,81 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import java.util.OptionalInt;
+import lombok.Generated;
+
+public final class OHICCRROROHOORIOHHOIHIHHIRCOHC {
+    static public OptionalInt CIIOHHCHCOIOIHCIHRHIRHOICOOHRH = OptionalInt.empty();
+    static private boolean IICOCRIHRCRROHCOHHCORCRICIOHCH;
+    static private boolean OIHHCHHOIOOOOHOCRCROCRCIOROORR;
+    static private boolean IIIHHIOIRRHIRRHCCRRICCCOHICOCO;
+
+    public static void IICRIRHHOIIOICCRICICOHRCIOCCCR() {
+        if (!OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORHOOHOICRRRIOIORIOIHORCRRICIC()) {
+            return;
+        }
+        if (!OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$isWindowFocused() && OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC().RCORCIHOIIRIHOIROIOCCCCHHOCHHC().OORCHCIHCOCHRCICHHIOIOHOHHIOOR().CCIROOIHOCRRHORRIHRRHIRHRIRHRI().CRROCOHOCHOCHHCOCRCRHCOROOIIIR().booleanValue()) {
+            if (!IICOCRIHRCRROHCOHHCORCRICIOHCH) {
+                CIIOHHCHCOIOIHCIHRHIRHOICOOHRH = OptionalInt.of(OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getGameSettings().bridge$getFrameRateLimit());
+                OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getGameSettings().bridge$setFrameRateLimit((Integer)OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC().RCORCIHOIIRIHOIROIOCCCCHHOCHHC().OORCHCIHCOCHRCICHHIOIOHOHHIOOR().OCIOHIIIICIORIRIIHCCHROHHHRCIO().get());
+                IICOCRIHRCRROHCOHHCORCRICIOHCH = true;
+                OIHHCHHOIOOOOHOCRCROCRCIOROORR = false;
+            }
+        } else {
+            IICOCRIHRCRROHCOHHCORCRICIOHCH = false;
+            if (!OIHHCHHOIOOOOHOCRCROCRCIOROORR && CIIOHHCHCOIOIHCIHRHIRHOICOOHRH.isPresent()) {
+                OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getGameSettings().bridge$setFrameRateLimit(CIIOHHCHCOIOIHCIHRHIRHOICOOHRH.getAsInt());
+                CIIOHHCHCOIOIHCIHRHIRHOICOOHRH = OptionalInt.empty();
+                OIHHCHHOIOOOOHOCRCROCRCIOROORR = true;
+                IICOCRIHRCRROHCOHHCORCRICIOHCH = false;
+            }
+        }
+        OHICCRROROHOORIOHHOIHIHHIRCOHC.RIIRCICIRICCRRRCHRRHHROCOCCHHI();
+    }
+
+    private static void RIIRCICIRICCRRRCHRRHHROCOCCHHI() {
+        if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$isWindowFocused()) {
+            IIIHHIOIRRHIRRHCCRRICCCOHICOCO = false;
+        } else if (!IIIHHIOIRRHIRRHCCRRICCCOHICOCO) {
+            IIIHHIOIRRHIRRHCCRRICCCOHICOCO = true;
+            System.gc();
+        }
+    }
+
+    @Generated
+    private OHICCRROROHOORIOHHOIHIHHIRCOHC() {
+        super();
+        throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
+    }
+
+    @Generated
+    public static OptionalInt IRRRIHRCORROIOCHOICROCCOIORCOR() {
+        return CIIOHHCHCOIOIHCIHRHIRHOICOOHRH;
+    }
+
+    @Generated
+    public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OptionalInt optionalInt) {
+        CIIOHHCHCOIOIHCIHRHIRHOICOOHRH = optionalInt;
+    }
+
+    @Generated
+    public static boolean CIRCHHIHOOOHCOCRRICCCOCICCCOIR() {
+        return OIHHCHHOIOOOOHOCRCROCRCIOROORR;
+    }
+
+    @Generated
+    public static void COHHCRIOIOOIIIHRCIHIIICHOCCOHH(boolean bl) {
+        OIHHCHHOIOOOOHOCRCROCRCIOROORR = bl;
+    }
+
+    static {
+        IIIHHIOIRRHIRRHCCRRICCCOHICOCO = false;
+    }
+}
+

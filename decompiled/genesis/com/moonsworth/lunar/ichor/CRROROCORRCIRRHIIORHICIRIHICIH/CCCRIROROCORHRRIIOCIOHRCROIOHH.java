@@ -1,0 +1,68 @@
+package com.moonsworth.lunar.ichor.CRROROCORRCIRRHIIORHICIRIHICIH;
+
+import java.util.List;
+import java.util.Map;
+
+public record CCCRIROROCORHRRIIOCIOHRCROIOHH() {
+   private final Map<String, RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI> OHIOCHRHRCRIICRCHCIRCROHOOCHCR;
+   private final CRRCORCHIOCRROCCCHRORCOORCCRCI HCIIIHRRRCOOCIHHOOICOCIHICIOOH;
+   private final List<CRRCORCHIOCRROCCCHRORCOORCCRCI> OHIRHRIOROIRORIOROOCIRCRHOHRRO;
+
+   public CCCRIROROCORHRRIIOCIOHRCROIOHH(
+      Map<String, RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI> var1,
+      CRRCORCHIOCRROCCCHRORCOORCCRCI var2,
+      List<CRRCORCHIOCRROCCCHRORCOORCCRCI> var3
+   ) {
+      this.OHIOCHRHRCRIICRCHCIRCROHOOCHCR = var1;
+      this.HCIIIHRRRCOOCIHHOOICOCIHICIOOH = var2;
+      this.OHIRHRIOROIRORIOROOCIRCRHOHRRO = var3;
+   }
+
+   @Override
+   public String toString() {
+      StringBuilder var1 = new StringBuilder();
+      if (!this.OHIOCHRHRCRIICRCHCIRCROHOOCHCR.isEmpty()) {
+         var1.append("<");
+
+         for (RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI var3 : this.OHIOCHRHRCRIICRCHCIRCROHOOCHCR.values()) {
+            var1.append(var3.OIROOIIOCIHHRHOOOOORHHRCOHHOHR);
+            boolean var4 = var3.IIOOHHIOHCRCRHRRHOOHHIRRIHCHOC != null;
+            boolean var5 = !var3.IIRRHIRIHOOICCHHIRIHHOHIRCIHHR.isEmpty();
+            var1.append(":");
+            if (var4) {
+               var1.append(var3.IIOOHHIOHCRCRHRRHOOHHIRRIHCHOC);
+            }
+
+            if (var5) {
+               var1.append(":");
+
+               for (CRRCORCHIOCRROCCCHRORCOORCCRCI var7 : var3.IIRRHIRIHOOICCHHIRIHHOHIRCIHHR) {
+                  var1.append(var7.toString());
+               }
+            }
+         }
+
+         var1.append(">");
+      }
+
+      var1.append(this.HCIIIHRRRCOOCIHHOOICOCIHICIOOH.toString());
+
+      for (CRRCORCHIOCRROCCCHRORCOORCCRCI var9 : this.OHIRHRIOROIRORIOROOCIRCRHOHRRO) {
+         var1.append(var9.toString());
+      }
+
+      return var1.toString();
+   }
+
+   public Map<String, RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OROIHROHIRIOOOCCICOOOICHRCOCHI> ICCRRRIOHHHICRCCIOHIIOICOICCOH() {
+      return this.OHIOCHRHRCRIICRCHCIRCROHOOCHCR;
+   }
+
+   public CRRCORCHIOCRROCCCHRORCOORCCRCI HIROHHCCROHRCIHORRIHHORHIRHOOC() {
+      return this.HCIIIHRRRCOOCIHHOOICOCIHICIOOH;
+   }
+
+   public List<CRRCORCHIOCRROCCCHRORCOORCCRCI> ORICHRRIOCOHIOCRHCCICHHOOCRROH() {
+      return this.OHIRHRIOROIRORIOROOCIRCRHOHRRO;
+   }
+}

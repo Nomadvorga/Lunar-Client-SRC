@@ -1,0 +1,19 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RRHICHRIRRRCORIIIOICHIOIROCCRO;
+import java.util.Optional;
+
+public interface RCORHCHCCORHIOICHIHCOOHHHOOHHH
+extends RRHICHRIRRRCORIIIOICHIOIROCCRO {
+    default public void bridge$handlePackSwapList() {
+    }
+
+    @Override
+    default public Optional<String> IOCCCCHCCRCROCHROIRCHCHHHRIOHC() {
+        return Optional.of("Resource Packs");
+    }
+}
+

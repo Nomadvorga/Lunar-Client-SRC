@@ -1,0 +1,420 @@
+OC = (e) => {
+    const t = L9(),
+      r = n2(B6),
+      o = n2((r1) => r1.auth.accounts),
+      n = n2((r1) => r1.auth.addingAccount),
+      s = n2((r1) => r1.auth.loggingIn),
+      l = n2(le),
+      a = n2(kf),
+      [c, u] = m.useState(),
+      [d, C] = m.useState([]),
+      [h, g] = m.useState([]),
+      [v, x] = m.useState({ themes: [], theme: "", additions: [], year: 0, balloonHighscore: 0 }),
+      [F, L] = m.useState(),
+      [w, y] = m.useState({ currentSong: "", musicPlaying: !1, volume: 0 }),
+      [b, k] = m.useState(0),
+      M = ms((r1) => {
+        H.home.radio.setVolume(r1);
+      }, 17),
+      E = n2(le),
+      j = n2((r1) => r1.assetsclient.state),
+      O = n2((r1) => r1.assetsclient.coins),
+      A = n2((r1) => {
+        switch (r1.assetsclient.onlineStatus) {
+          case d0.ONLINE:
+            return p0.Online;
+          case d0.AWAY:
+            return p0.Away;
+          case d0.BUSY:
+            return p0.DoNotDisturb;
+          case d0.INVISIBLE:
+          case d0.OFFLINE:
+            return p0.Offline;
+        }
+      }),
+      [P, I] = m.useState(void 0),
+      [T, B] = m.useState({ isLunarPlus: !1, logoColor: "#FFF", plusColor: "#000000" }),
+      [z, Y] = m.useState(!0);
+    (v2(H.outfit, (r1) => {
+      var a1;
+      const t1 =
+        (a1 = r1.outfits.find((D1) => D1.id == r1.defaultOutfitId)) == null ? void 0 : a1.badge;
+      t1 && I({ resourceUi: t1.resourceUi, name: t1.name });
+    }),
+      v2(H.lunarPlus, (r1) => {
+        B(r1.lunarPlus);
+      }));
+    const [W, U] = m.useState(!1);
+    v2(H.home.alerts, (r1) => {
+      u(r1.alerts.filter((t1) => !r1.dismissed.includes(t1.id))[0]);
+    });
+    const q = m.useRef([]);
+    (v2(H.home.blogPosts, (r1) => {
+      C(
+        r1.blogPosts.map((t1) => ({
+          src: t1.imageUrl,
+          title: t1.title,
+          onMouseDown: () => {
+            (H.playClickSound(), H.home.blogPosts.open(t1.title, t1.link));
+          },
+          onImpress: () => {
+            q.current.includes(t1.title) ||
+              (Fl.submit(Vo.BLOG_POST_INTERACTION, {
+                post_id: t1.title,
+                interaction_type: "impression",
+              }),
+              q.current.push(t1.title));
+          },
+        })),
+      );
+    }),
+      v2(H.home.navigation, (r1) => {
+        g(r1);
+      }),
+      v2(H.home.theme, (r1) => {
+        x(r1);
+        const t1 = r1.themes.filter((a1) => a1.name == r1.theme)[0] ?? r1.themes[0];
+        L([...r1.additions, ...((t1 == null ? void 0 : t1.additions) ?? [])]);
+      }),
+      v2(H.home.radio, (r1) => {
+        y(r1);
+      }));
+    const [G, N] = m.useState([]),
+      [$, o1] = m.useState([]),
+      [n1, i1] = m.useState(null);
+    v2(H.promotion, (r1) => {
+      (r1.promotions && N(r1.promotions), r1.pendingRewards && o1(r1.pendingRewards));
+    });
+    const l1 = m.useMemo(() => $.find((r1) => r1.type === By.PENDING_REWARD_TYPE_MEDAL), [$]),
+      m1 = m.useMemo(() => !l1 && G.find((r1) => r1 === m8.PROMOTION_TYPE_MEDAL), [G, l1]),
+      u1 = () => {
+        k((r1) => r1 + 1);
+      };
+    if (
+      (m.useEffect(
+        () => (
+          window.addEventListener("resize", u1),
+          () => {
+            (H.home.radio.close(), window.removeEventListener("resize", u1));
+          }
+        ),
+        [],
+      ),
+      !t.isMainMenu)
+    )
+      return i.jsx(i.Fragment, {
+        children: e.center
+          ? i.jsx("div", {
+              style: {
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "100%",
+                zIndex: 1,
+              },
+              children: e.children,
+            })
+          : e.children,
+      });
+    const e1 = m.useMemo(
+      () =>
+        e.minimal && !t.vanillaHome
+          ? null
+          : i.jsxs(i.Fragment, {
+              children: [
+                i.jsx(Jb2, {
+                  coins: O,
+                  onMouseDown: () => {
+                    (H.playClickSound(), H.home.theme.openStoreCoins());
+                  },
+                }),
+                i.jsx(TD2, {
+                  onOpen: () => {
+                    (H.playClickSound(), H.setActiveOverlay(i4.THEME_SELECTOR));
+                  },
+                }),
+              ],
+            }),
+      [e.minimal, t.vanillaHome, O],
+    );
+    return i.jsxs(i.Fragment, {
+      children: [
+        !W &&
+          i.jsxs(i.Fragment, {
+            children: [
+              v.theme == "halloween" &&
+                i.jsx("div", {
+                  style: {
+                    position: "fixed",
+                    top: 0,
+                    left: 0,
+                    width: "100vw",
+                    height: "100vh",
+                    zIndex: "-1",
+                  },
+                  children: i.jsx("img", {
+                    src: Or0,
+                    alt: "",
+                    style: { width: "100%", height: "100%", objectFit: "cover", opacity: "0.5" },
+                  }),
+                }),
+              i.jsx(II2, {
+                isOpen: n,
+                onClose: () => {},
+                ariaHideApp: !0,
+                children: i.jsx(pb, { text: "Adding Account" }),
+              }),
+              i.jsx(Lj2, {
+                children: i.jsxs(bj2, {
+                  children: [
+                    i.jsxs(kj2, {
+                      children: [
+                        i.jsxs("div", {
+                          style: { display: "flex", gap: "10px", marginLeft: "5px" },
+                          children: [
+                            i.jsx(vL2, {
+                              status: A,
+                              loggingIn: s || !!(l != null && l.loading),
+                              connecting:
+                                (!(s || (l != null && l.loading)) && j == e6.DISCONNECTED) ||
+                                E == null,
+                              invalid: !!l && !!l.invalid,
+                              onMouseDown: () => {
+                                (H.playClickSound(), H.accounts.addAccount());
+                              },
+                              lunarPlus: T,
+                              badge: P,
+                              accounts: o
+                                ? o.map((r1) => ({
+                                    uuid: r1.uuid,
+                                    localId: r1.localId,
+                                    username: r1.username,
+                                    isSelected: (l == null ? void 0 : l.uuid) == r1.uuid,
+                                    lastUsedAt: r1.lastUsedAt,
+                                    lastUsedAtReadable: r1.lastUsedAtReadable,
+                                    loading: r1.loading,
+                                    invalid: r1.invalid == !0,
+                                    createdAt: r1.createdAt,
+                                    onRemove: () => {
+                                      (H.playClickSound(), H.accounts.removeAccount(r1));
+                                    },
+                                    onAdd: () => {
+                                      H.accounts.addAccount();
+                                    },
+                                    onMouseDown: () => {
+                                      if (!r1.loading) {
+                                        if (r1.invalid == !0) {
+                                          H.accounts.addAccount();
+                                          return;
+                                        }
+                                        o.length == 0
+                                          ? H.accounts.addAccount()
+                                          : (l == null ? void 0 : l.uuid) != r1.uuid &&
+                                            (H.playClickSound(), H.accounts.selectAccount(r1));
+                                      }
+                                    },
+                                  }))
+                                : [],
+                              onManage: () => {
+                                (H.playClickSound(), H.setActiveOverlay(i4.ACCOUNT_SWITCHER));
+                              },
+                              onSettings: () => {
+                                (H.playClickSound(), H.setActiveOverlay(i4.ACCOUNT_SETTINGS));
+                              },
+                            }),
+                            i.jsx(yD2, {
+                              onOpen: () => {
+                                (H.playClickSound(), H.setActiveOverlay(i4.SOCIAL_LINK));
+                              },
+                            }),
+                          ],
+                        }),
+                        i.jsxs("div", {
+                          style: {
+                            position: "absolute",
+                            left: "50%",
+                            transform: "translateX(-50%)",
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            flexDirection: "column",
+                            gap: "0.5rem",
+                          },
+                          children: [
+                            c &&
+                              i.jsx(qX, {
+                                icon:
+                                  yA({ prefix: "fas", iconName: c.icon.replace("_", "-") }) ??
+                                  yA({ prefix: "fab", iconName: c.icon.replace("_", "-") }),
+                                text: c.text,
+                                dismissible: c.dismissible,
+                                onClick: () => {
+                                  (H.playClickSound(),
+                                    c.link && H.openUri(c.link, Cl.INITIATOR_ALERT));
+                                },
+                                onCloseClick: () => {
+                                  (H.playClickSound(),
+                                    c != null && c.dismissible && H.home.alerts.dismiss(c.id));
+                                },
+                              }),
+                            z &&
+                              (F == null ? void 0 : F.includes("countdown")) &&
+                              i.jsx($r0, {
+                                onClose: () => {
+                                  Y(!1);
+                                },
+                              }),
+                          ],
+                        }),
+                        i.jsxs("div", {
+                          style: { display: "flex", gap: "10px", marginRight: "6px" },
+                          children: [
+                            e1,
+                            i.jsx(hP2, {
+                              style: e.minimal && !t.vanillaHome ? "return" : "close",
+                              onMouseDown: () => {
+                                (H.playClickSound(), H.onClick("game-exit"));
+                              },
+                            }),
+                          ],
+                        }),
+                      ],
+                    }),
+                    e.center
+                      ? i.jsx("div", {
+                          style: {
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            height: "100%",
+                            zIndex: 1,
+                          },
+                          children: e.children,
+                        })
+                      : e.children,
+                    i.jsxs(yj2, {
+                      children: [
+                        i.jsxs(Sj2, {
+                          children: [
+                            l1 &&
+                              i.jsx(Br0, {
+                                reward: l1,
+                                onSuccess: (r1) => {
+                                  i1(r1);
+                                },
+                              }),
+                            m1 && i.jsx(Nr0, {}),
+                            i.jsx("div", {
+                              style: { zIndex: "-1", minWidth: 0, maxWidth: "100%" },
+                              children: i.jsx(Z, {
+                                fontFamily: "modern",
+                                fontWeight: "450",
+                                color: "var(--colors-neutrals-space-alpha-8)",
+                                fontSize: "16px",
+                                textAlign: "left",
+                                select: !1,
+                                CSS: { whiteSpace: "normal", overflowWrap: "anywhere" },
+                                children:
+                                  !e.minimal &&
+                                  i.jsxs(i.Fragment, {
+                                    children: [
+                                      "Lunar Client",
+                                      " ",
+                                      a.minecraftVersionStr,
+                                      " ",
+                                      "(",
+                                      a.version,
+                                      ")",
+                                    ],
+                                  }),
+                              }),
+                            }),
+                          ],
+                        }),
+                        i.jsx(Hr0, {
+                          navButtons: h,
+                          getTooltip: (r1) => r(r1),
+                          onButtonClick: (r1) => {
+                            H.onClick(r1);
+                          },
+                        }),
+                        i.jsxs("div", {
+                          style: {
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "flex-end",
+                            minWidth: 0,
+                            maxWidth: "100%",
+                          },
+                          children: [
+                            i.jsxs(Dj2, {
+                              children: [
+                                (F == null ? void 0 : F.includes("radio")) &&
+                                  !e.minimal &&
+                                  i.jsx(hD2, {
+                                    title: w.currentSong,
+                                    subtitle: "Courtesy of Epidemic Sounds",
+                                    toggled: w.musicPlaying && w.volume > 0,
+                                    onToggleClick: () => void H.home.radio.mute(),
+                                    santaHat: F == null ? void 0 : F.includes("santaHat"),
+                                    onChange: (r1) => {
+                                      M(r1.target.valueAsNumber);
+                                    },
+                                    min: "0",
+                                    max: "10",
+                                    defaultValue: w.volume.toString(),
+                                    value: w.volume.toString(),
+                                  }),
+                                (F == null ? void 0 : F.includes("blog")) &&
+                                  d.length > 0 &&
+                                  !e.minimal &&
+                                  i.jsx(Ub2, { posts: d, duration: 5 }),
+                              ],
+                            }),
+                            i.jsx(Ej2, {
+                              children: i.jsx(Z, {
+                                fontFamily: "modern",
+                                fontWeight: "450",
+                                color: "var(--colors-neutrals-space-alpha-8)",
+                                fontSize: "16px",
+                                select: !1,
+                                textAlign: "right",
+                                CSS: { whiteSpace: "normal", overflowWrap: "anywhere" },
+                                children:
+                                  !e.minimal &&
+                                  i.jsx(i.Fragment, {
+                                    children:
+                                      "Not affiliated with Mojang or Microsoft. Do not distribute!",
+                                  }),
+                              }),
+                            }),
+                          ],
+                        }),
+                      ],
+                    }),
+                  ],
+                }),
+              }),
+              (F == null ? void 0 : F.includes("snow")) && i.jsx(r31, {}, b),
+              (F == null ? void 0 : F.includes("fireworks")) &&
+                new Date().getMonth() == 0 &&
+                i.jsx(zy, { style: { position: "absolute", width: "100%", height: "99%" } }, b),
+              (F == null ? void 0 : F.includes("cherry-blossom")) &&
+                i.jsx(n31, { intensity: "medium" }, b),
+              n1 &&
+                i.jsx(Wr0, {
+                  cosmetic: n1,
+                  onClose: () => {
+                    i1(null);
+                  },
+                }),
+            ],
+          }),
+        v.theme == "anniversary" &&
+          i.jsx(Gr0, {
+            onShowOnlyAnniversary: () => U((r1) => !r1),
+            highScore: v.balloonHighscore,
+          }),
+      ],
+    });
+  }

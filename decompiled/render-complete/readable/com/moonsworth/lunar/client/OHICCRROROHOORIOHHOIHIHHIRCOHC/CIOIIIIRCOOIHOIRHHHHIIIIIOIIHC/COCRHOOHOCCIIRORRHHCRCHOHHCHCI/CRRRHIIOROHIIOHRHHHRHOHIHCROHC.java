@@ -1,0 +1,16 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+
+public class CRRRHIIOROHIIOHRHHHRHOHIHCROHC {
+    static final public int HOIIROORICIHHIRRHRCRCCHOHORCCI = 16;
+    static final public int RHIIHICCRIHOCOCHIICIOOOIICOICC = 4;
+    static final public int HCHHHROICOCRROOHIRRIHRHOCRHHIC = 32;
+    static final public int RIIHIOIIHOIORCRICOIOOOOHIHORHC = 5;
+
+    public CRRRHIIOROHIIOHRHHHRHOHIHCROHC() {
+        super();
+    }
+}
+

@@ -1,0 +1,73 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.CRROROCORRCIRRHIIORHICIRIHICIH.IROORICIORORHHCIRCHOCRHIOOCHHR;
+
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.CIHCCCICCIHOORHHIIORCHICRIROCI;
+import com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.OHOICORIHCIHIRCCHHCIRHIIICOOIH;
+import com.moonsworth.lunar.client.util.OHOIRHHIIHOICOHCOCICHIOHICCCOH;
+import net.minecraft.client.renderer.texture.SpriteContents;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.texture.UvMapping;
+import net.minecraft.resources.Identifier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+
+@Mixin({TextureAtlasSprite.class})
+public abstract class IRHHIIIRICCRCHHCHHIRHIIOOOIRRI implements OHOICORIHCIHIRCCHHCIRHIIICOOIH {
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 8,
+      max = 14
+   )
+   @Unique
+   private boolean lunar$shouldAlwaysAnimate;
+   @Unique
+   private com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.RHCIRCIHHHIORORHORCHCOIHCRHRHR lunar$sourceImage = null;
+
+   public void bridge$setShouldAlwaysAnimate(boolean var1) {
+      if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 8 && OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 14) {
+         this.lunar$shouldAlwaysAnimate = var1;
+      }
+   }
+
+   public boolean bridge$shouldAlwaysAnimate() {
+      return OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 8 && OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 14 ? this.lunar$shouldAlwaysAnimate : false;
+   }
+
+   @Shadow
+   public abstract SpriteContents contents$v1_19_3();
+
+   @Shadow
+   public abstract VertexConsumer wrap$v1_16_1(VertexConsumer var1);
+
+   @Shadow
+   public abstract Identifier getName$v1_16_1();
+
+   public String bridge$getName() {
+      return OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION > 14 ? this.contents$v1_19_3().name.toString() : this.getName$v1_16_1().toString();
+   }
+
+   public CIHCCCICCIHOORHHIIORCHICRIROCI bridge$getContents() {
+      return OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 15 ? (CIHCCCICCIHOORHHIIORCHICRIROCI)this.contents$v1_19_3() : null;
+   }
+
+   public com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RCOORCCHCORROOCRICIICHHOIOROOI bridge$wrap(
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RCOORCCHCORROOCRICIICHHOIOROOI var1
+   ) {
+      return OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 40
+         ? (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RCOORCCHCORROOCRICIICHHOIOROOI)((UvMapping)this)
+            .wrap((VertexConsumer)var1)
+         : (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RCOORCCHCORROOCRICIICHHOIOROOI)this.wrap$v1_16_1(
+            (VertexConsumer)var1
+         );
+   }
+
+   public com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.RHCIRCIHHHIORORHORCHCOIHCRHRHR bridge$getSourceImage() {
+      return this.lunar$sourceImage;
+   }
+
+   public void bridge$setSourceImage(
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.OHOICORIHCIHIRCCHHCIRHIIICOOIH.RHCIRCIHHHIORORHORCHCOIHCRHRHR var1
+   ) {
+      this.lunar$sourceImage = var1;
+   }
+}

@@ -1,0 +1,63 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COIRICIRIIORIRCORHOHICHOHHHRHO;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import lombok.Generated;
+
+public final class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    private final OOCOIOIHCHOOHHROIHHRIRHIOCCOHO OHIROIHCIOICIRCRHORCRIRRIRIHCI;
+    private final int OIRORCCRORICROOCCRORIRCICIOHOR;
+    private final boolean IOIIOOIRRROHOCHOOROIHRHHCOHOIO;
+    private final int CHHCHOORORHRCICCRORHRCRRHCHOIC;
+    private long lastUpdated;
+    private int RCIOICOHHROROCCIOHCIOHCRRRIOIR = 0;
+    private int frameCount;
+
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        super();
+        this.OHIROIHCIOICIRCRHORCRIRRIRIHCI = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+        this.OIRORCCRORICROOCCRORIRCICIOHOR = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.bridge$getFrameTime();
+        this.IOIIOOIRRROHOCHOOROIHRHHCOHOIO = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.bridge$getFrameCount() > 0;
+        this.CHHCHOORORHRCICCRORHRCRRHCHOIC = this.IOIIOOIRRROHOCHOOROIHRHHCOHOIO ? oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.bridge$getFrameCount() : 0;
+    }
+
+    public int getFrame() {
+        return this.IOIIOOIRRROHOCHOOROIHRHHCOHOIO ? this.OHIROIHCIOICIRCRHORCRIRRIRIHCI.bridge$getFrameIndex(this.RCIOICOHHROROCCIOHCIOHCRRRIOIR) : this.RCIOICOHHROROCCIOHCIOHCRRRIOIR;
+    }
+
+    public void updateAnimation() {
+        int n;
+        int n2 = this.IOIIOOIRRROHOCHOOROIHRHHCOHOIO && this.OHIROIHCIOICIRCRHORCRIRRIRIHCI.bridge$hasTime(n = this.getFrame()) ? this.OHIROIHCIOICIRCRHORCRIRRIRIHCI.bridge$getFrameTimeSingle(n) : this.OIRORCCRORICROOCCRORIRCICIOHOR;
+        if (System.currentTimeMillis() - this.lastUpdated >= (long)(n2 *= 50)) {
+            if (++this.RCIOICOHHROROCCIOHCIOHCRRRIOIR >= (this.IOIIOOIRRROHOCHOOROIHRHHCOHOIO ? this.CHHCHOORORHRCICCRORHRCRRHCHOIC : this.frameCount)) {
+                this.RCIOICOHHROROCCIOHCIOHCRRRIOIR = 0;
+            }
+            this.lastUpdated = System.currentTimeMillis();
+        }
+    }
+
+    public void setFrameCount(int n) {
+        this.frameCount = this.IOIIOOIRRROHOCHOOROIHRHHCOHOIO ? this.OHIROIHCIOICIRCRHORCRIRRIRIHCI.bridge$getFrameCount() : n / this.OHIROIHCIOICIRCRHORCRIRRIRIHCI.bridge$getFrameHeight();
+    }
+
+    @Generated
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO IIORORCHRIICHOROHRHOIIHIOHHHRR() {
+        return this.OHIROIHCIOICIRCRHORCRIRRIRIHCI;
+    }
+
+    @Generated
+    public int IIRCHCCORRIRHORCIHHORIORORROIR() {
+        return this.RCIOICOHHROROCCIOHCIOHCRRRIOIR;
+    }
+
+    @Generated
+    public int getFrameCount() {
+        return this.frameCount;
+    }
+}
+

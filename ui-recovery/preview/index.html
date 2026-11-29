@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Lunar — локальный разбор оригинального GUI</title>
+  <style>
+    body { margin: 0; background: #17191f; color: #eee; font: 14px system-ui; }
+    header { padding: 12px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    button, a { color: inherit; cursor: pointer; }
+    button { background: #30333e; border: 1px solid #555; padding: 6px 10px; }
+    iframe { display: block; border: 0; width: 100%; height: calc(100vh - 150px); background: #101218; }
+    p { padding: 0 16px; }
+    code { color: #b4cff5; }
+  </style>
+  <script src="/__recovery/tools.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong>Оригинальный веб-бандл · изолированный preview</strong>
+    <button data-route="/home">Главное меню</button>
+    <button data-route="/language">Языки</button>
+    <button data-route="/locker">Locker</button>
+    <button data-route="/navigator">Navigator</button>
+    <button data-overlay="themeSelector">GUI выбора темы</button>
+    <a href="/#/home" target="_blank">Открыть без панели</a>
+  </header>
+  <p id="bundle"></p>
+  <p>JS/CSS оригинальные. Данные Java — <b>тестовые</b>; вход, магазин, игровые действия и внешняя сеть отключены.
+    Тёмная подложка iframe — инструмент просмотра, не восстановленный игровой фон. Это ещё не 1:1 в Minecraft.</p>
+  <iframe id="view" src="/#/home" title="Оригинальный Lunar GUI"
+    sandbox="allow-scripts allow-same-origin"></iframe>
+</body>
+</html>

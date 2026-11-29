@@ -1,0 +1,61 @@
+JJ1 = (e) => {
+    const t = m.useMemo(() => {
+        var n;
+        return (n = e.text) == null
+          ? void 0
+          : n.replace(/\w\S*/g, (s) => s.charAt(0).toUpperCase() + s.substr(1).toLowerCase());
+      }, [e.text]),
+      r = m.useMemo(
+        () =>
+          e.icon
+            ? typeof e.icon == "string"
+              ? i.jsx("img", { src: e.icon, alt: "icon" })
+              : Q(e.icon)
+            : null,
+        [e.icon],
+      ),
+      o = m.useMemo(
+        () =>
+          !e.badge || e.badge.length <= 0
+            ? null
+            : i.jsx(Bx, {
+                children: i.jsx(Z, {
+                  fontFamily: "modern",
+                  fontWeight: "600",
+                  fontSize: "14px",
+                  textAlign: "center",
+                  select: !1,
+                  children: e.badge,
+                }),
+              }),
+        [e.badge],
+      );
+    return i.jsx(X1, {
+      placement: e.tooltipPlacement || "bottom",
+      text: e.tooltip,
+      children: i.jsxs(WV, {
+        "data-reset-cursor": !0,
+        onMouseDown: (n) => {
+          n.button == 0 && e.onMouseDown && e.onMouseDown();
+        },
+        css: { width: e.halfWidth ? "195px" : "400px" },
+        styling: e.styling,
+        children: [
+          i.jsxs(QJ1, {
+            children: [
+              r,
+              i.jsx(Z, {
+                fontFamily: "modern",
+                fontWeight: "500",
+                fontSize: "18px",
+                textAlign: "center",
+                select: !1,
+                children: t,
+              }),
+            ],
+          }),
+          o,
+        ],
+      }),
+    });
+  }

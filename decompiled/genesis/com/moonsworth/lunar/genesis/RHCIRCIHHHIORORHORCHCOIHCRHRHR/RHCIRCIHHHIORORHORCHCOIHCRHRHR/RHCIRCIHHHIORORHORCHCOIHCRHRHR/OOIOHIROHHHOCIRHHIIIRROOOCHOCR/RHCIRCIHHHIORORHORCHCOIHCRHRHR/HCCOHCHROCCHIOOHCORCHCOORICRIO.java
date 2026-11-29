@@ -1,0 +1,50 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI
+final class HCCOHCHROCCHIOOHCORCHCOORICRIO<V> extends CRORHCOICCROICICCIOHROHOCIROOR<V> {
+   private final CICRCCRIICCIIOHIIOHOCRRIHCOCHI<V> IOCHICCHIIIHIIIOCHCIOCOORCIOOR;
+
+   HCCOHCHROCCHIOOHCORCHCOORICRIO(CICRCCRIICCIIOHIIOHOCRRIHCOCHI<V> var1) {
+      this.IOCHICCHIIIHIIIOCHCIOCOORCIOOR = com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1
+      );
+   }
+
+   @Override
+   public void addListener(Runnable var1, Executor var2) {
+      this.IOCHICCHIIIHIIIOCHCIOCOORCIOOR.addListener(var1, var2);
+   }
+
+   @Override
+   public boolean cancel(boolean var1) {
+      return this.IOCHICCHIIIHIIIOCHCIOCOORCIOOR.cancel(var1);
+   }
+
+   @Override
+   public boolean isCancelled() {
+      return this.IOCHICCHIIIHIIIOCHCIOCOORCIOOR.isCancelled();
+   }
+
+   @Override
+   public boolean isDone() {
+      return this.IOCHICCHIIIHIIIOCHCIOCOORCIOOR.isDone();
+   }
+
+   @Override
+   public V get() {
+      return this.IOCHICCHIIIHIIIOCHCIOCOORCIOOR.get();
+   }
+
+   @Override
+   public V get(long var1, TimeUnit var3) {
+      return this.IOCHICCHIIIHIIIOCHCIOCOORCIOOR.get(var1, var3);
+   }
+
+   @Override
+   public String toString() {
+      return this.IOCHICCHIIIHIIIOCHCIOCOORCIOOR.toString();
+   }
+}

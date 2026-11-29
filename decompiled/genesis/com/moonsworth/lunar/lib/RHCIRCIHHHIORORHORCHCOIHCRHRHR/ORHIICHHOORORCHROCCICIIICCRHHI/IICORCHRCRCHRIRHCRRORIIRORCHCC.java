@@ -1,0 +1,200 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI;
+
+import java.io.Serializable;
+
+public abstract class IICORCHRCRCHRIRHCRRORIIRORCHCC implements Serializable {
+   private static final long OOCCHRCRCRRCOICOIHROCCIRRCOOOC = 2L;
+   public static final COCRRIIORICRHHIIIIORHRCHRIOCHR ORCROOCIIRIIOORCRICCHHRRHHRCOC = IICORCHRCRCHRIRHCRRORIIRORCHCC.OROIHROHIRIOOOCCICOOOICHRCOCHI.OIOOOOCHOIRHIRROIOOROIORRICOCO;
+   public static final COCRRIIORICRHHIIIIORHRCHRIOCHR IRHCOHOHIIOCOIICIICRCCHCICIRII = IICORCHRCRCHRIRHCRRORIIRORCHCC.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.HORHHIRROOCOIHIIOCROCORRIHHOOH;
+   public static final COCRRIIORICRHHIIIIORHRCHRIOCHR HCCROCHOORRCRCOCIIRHIORORROHOR = IICORCHRCRCHRIRHCRRORIIRORCHCC.RCOORCCHCORROOCRICIICHHOIOROOI.OOORIHOIOIHRIHRIROIOOHHCOCOCIC;
+   public static final COCRRIIORICRHHIIIIORHRCHRIOCHR CIICIHIRCHCCCHIOHHOIOCOHROIHIC = IICORCHRCRCHRIRHCRRORIIRORCHCC.CRRCORCHIOCRROCCCHRORCOORCCRCI.CCRHIRCHROHIHCOCCHHCHRCHOHHCRR;
+   public static final COCRRIIORICRHHIIIIORHRCHRIOCHR RHHHICHIIIIOCORRCHIORIHIIHHRCC = IICORCHRCRCHRIRHCRRORIIRORCHCC.ORHIICHHOORORCHROCCICIIICCRHHI.CIIRCCOOIHCIHROHHORHOHCHHCHRRI;
+   public static final COCRRIIORICRHHIIIIORHRCHRIOCHR OHHIHIROCHOORCORIHRORCRRCHIIHR = IICORCHRCRCHRIRHCRRORIIRORCHCC.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RRHROOICICHRIIOIHHCOIOCCHOCRRC;
+   public static final COCRRIIORICRHHIIIIORHRCHRIOCHR IOCIORORRRHRIHHORCROCCRRIOIHRR = IICORCHRCRCHRIRHCRRORIIRORCHCC.CIHOHRHCCIIHROIICOIICCHCHRHHOH.COOHRCOHIHHOCCIROHRRCRCOCOOIHC;
+
+   public abstract static class CCCRIROROCORHRRIIOCIOHRCROIOHH extends COCRRIIORICRHHIIIIORHRCHRIOCHR {
+      private static final long CRRIROHOHCOIOOHOHIRHOCIOICHIHC = 2L;
+
+      @Override
+      public String RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH<?> var1,
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI.CRRCORCHIOCRROCCCHRORCOORCCRCI var2,
+         String var3
+      ) {
+         return this.HHCRCHHIRHCCRCCIHIICHIICHCCHRI(var3);
+      }
+
+      @Override
+      public String RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH<?> var1,
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI.RORCHCRHRCIRHCHROIRCOCCICRHOIR var2,
+         String var3
+      ) {
+         return this.HHCRCHHIRHCCRCCIHIICHIICHCCHRI(var3);
+      }
+
+      @Override
+      public String OROIHROHIRIOOOCCICOOOICHRCOCHI(
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH<?> var1,
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI.RORCHCRHRCIRHCHROIRCOCCICRHOIR var2,
+         String var3
+      ) {
+         return this.HHCRCHHIRHCCRCCIHIICHIICHCCHRI(var3);
+      }
+
+      @Override
+      public String RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH<?> var1,
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI.IROORICIORORHHCIRCHOCRHIOOCHHR var2,
+         String var3
+      ) {
+         return this.HHCRCHHIRHCCRCCIHIICHIICHCCHRI(var3);
+      }
+
+      public abstract String HHCRCHHIRHCCRCCIHIICHIICHCCHRI(String var1);
+
+      protected String CCCRIROROCORHRRIIOCIOHRCROIOHH(String var1, char var2) {
+         if (var1 != null && !var1.isEmpty()) {
+            int var3 = var1.length();
+            StringBuilder var4 = new StringBuilder(var3 + (var3 >> 1));
+            int var5 = 0;
+
+            for (int var6 = 0; var6 < var3; var6++) {
+               char var7 = var1.charAt(var6);
+               char var8 = Character.toLowerCase(var7);
+               if (var8 == var7) {
+                  if (var5 > 1) {
+                     var4.insert(var4.length() - 1, var2);
+                  }
+
+                  var5 = 0;
+               } else {
+                  if (var5 == 0 && var6 > 0) {
+                     var4.append(var2);
+                  }
+
+                  var5++;
+               }
+
+               var4.append(var8);
+            }
+
+            return var4.toString();
+         } else {
+            return var1;
+         }
+      }
+   }
+
+   public static class CIHOHRHCCIIHROIICOIICCHCHRHHOH extends IICORCHRCRCHRIRHCRRORIIRORCHCC.CCCRIROROCORHRRIIOCIOHRCROIOHH {
+      private static final long IICCOHORIORHRCCIIHHHIOCCOCRCHH = 2L;
+      public static final IICORCHRCRCHRIRHCRRORIIRORCHCC.CIHOHRHCCIIHROIICOIICCHCHRHHOH COOHRCOHIHHOCCIROHRRCRCOCOOIHC = new IICORCHRCRCHRIRHCRRORIIRORCHCC.CIHOHRHCCIIHROIICOIICCHCHRHHOH();
+
+      @Override
+      public String HHCRCHHIRHCCRCCIHIICHIICHCCHRI(String var1) {
+         return this.CCCRIROROCORHRRIIOCIOHRCROIOHH(var1, '.');
+      }
+   }
+
+   public static class CRRCORCHIOCRROCCCHRORCOORCCRCI extends IICORCHRCRCHRIRHCRRORIIRORCHCC.RCOORCCHCORROOCRICIICHHOIOROOI {
+      private static final long OCHCHRRCOOOHRHHCIRROCOOORCRCCO = 2L;
+      public static final IICORCHRCRCHRIRHCRRORIIRORCHCC.CRRCORCHIOCRROCCCHRORCOORCCRCI CCRHIRCHROHIHCOCCHHCHRCHOHHCRR = new IICORCHRCRCHRIRHCRRORIIRORCHCC.CRRCORCHIOCRROCCCHRORCOORCCRCI();
+
+      @Override
+      public String HHCRCHHIRHCCRCCIHIICHIICHCCHRI(String var1) {
+         String var2 = super.HHCRCHHIRHCCRCCIHIICHIICHCCHRI(var1);
+         return var2 == null ? null : var2.toUpperCase();
+      }
+   }
+
+   public static class ORHIICHHOORORCHROCCICIIICCRHHI extends IICORCHRCRCHRIRHCRRORIIRORCHCC.CCCRIROROCORHRRIIOCIOHRCROIOHH {
+      private static final long RIIOOCRCRHCRICIHOIOOHIRCCRHOCC = 2L;
+      public static final IICORCHRCRCHRIRHCRRORIIRORCHCC.ORHIICHHOORORCHROCCICIIICCRHHI CIIRCCOOIHCIHROHHORHOHCHHCHRRI = new IICORCHRCRCHRIRHCRRORIIRORCHCC.ORHIICHHOORORCHROCCICIIICCRHHI();
+
+      @Override
+      public String HHCRCHHIRHCCRCCIHIICHIICHCCHRI(String var1) {
+         return var1 != null && !var1.isEmpty() ? var1.toLowerCase() : var1;
+      }
+   }
+
+   public static class OROIHROHIRIOOOCCICOOOICHRCOCHI extends IICORCHRCRCHRIRHCRRORIIRORCHCC.CCCRIROROCORHRRIIOCIOHRCROIOHH {
+      private static final long OORCOROHOCRCIORCOORCCHHCIRCCRI = 2L;
+      public static final IICORCHRCRCHRIRHCRRORIIRORCHCC.OROIHROHIRIOOOCCICOOOICHRCOCHI OIOOOOCHOIRHIRROIOOROIORRICOCO = new IICORCHRCRCHRIRHCRRORIIRORCHCC.OROIHROHIRIOOOCCICOOOICHRCOCHI();
+
+      @Override
+      public String HHCRCHHIRHCCRCCIHIICHIICHCCHRI(String var1) {
+         return var1;
+      }
+   }
+
+   public static class RCOORCCHCORROOCRICIICHHOIOROOI extends IICORCHRCRCHRIRHCRRORIIRORCHCC.CCCRIROROCORHRRIIOCIOHRCROIOHH {
+      private static final long ROHHROHCHRRHICHCOIOCHHCCICHCII = 2L;
+      public static final IICORCHRCRCHRIRHCRRORIIRORCHCC.RCOORCCHCORROOCRICIICHHOIOROOI OOORIHOIOIHRIHRIROIOOHHCOCOCIC = new IICORCHRCRCHRIRHCRRORIIRORCHCC.RCOORCCHCORROOCRICIICHHOIOROOI();
+
+      @Override
+      public String HHCRCHHIRHCCRCCIHIICHIICHCCHRI(String var1) {
+         if (var1 == null) {
+            return var1;
+         } else {
+            int var2 = var1.length();
+            StringBuilder var3 = new StringBuilder(var2 * 2);
+            int var4 = 0;
+            boolean var5 = false;
+
+            for (int var6 = 0; var6 < var2; var6++) {
+               char var7 = var1.charAt(var6);
+               if (var6 > 0 || var7 != '_') {
+                  if (Character.isUpperCase(var7)) {
+                     if (!var5 && var4 > 0 && var3.charAt(var4 - 1) != '_') {
+                        var3.append('_');
+                        var4++;
+                     }
+
+                     var7 = Character.toLowerCase(var7);
+                     var5 = true;
+                  } else {
+                     var5 = false;
+                  }
+
+                  var3.append(var7);
+                  var4++;
+               }
+            }
+
+            return var4 > 0 ? var3.toString() : var1;
+         }
+      }
+   }
+
+   public static class RHCIRCIHHHIORORHORCHCOIHCRHRHR extends IICORCHRCRCHRIRHCRRORIIRORCHCC.CCCRIROROCORHRRIIOCIOHRCROIOHH {
+      private static final long ROICROIROICIOHHIHOCROIORCCCHIO = 2L;
+      public static final IICORCHRCRCHRIRHCRRORIIRORCHCC.RHCIRCIHHHIORORHORCHCOIHCRHRHR RRHROOICICHRIIOIHHCOIOCCHOCRRC = new IICORCHRCRCHRIRHCRRORIIRORCHCC.RHCIRCIHHHIORORHORCHCOIHCRHRHR();
+
+      @Override
+      public String HHCRCHHIRHCCRCCIHIICHIICHCCHRI(String var1) {
+         return this.CCCRIROROCORHRRIIOCIOHRCROIOHH(var1, '-');
+      }
+   }
+
+   public static class RHHIHCHCOHORHOCHRHCIIHRCIRIOOR extends IICORCHRCRCHRIRHCRRORIIRORCHCC.CCCRIROROCORHRRIIOCIOHRCROIOHH {
+      private static final long RRCHIORIROCHRCIOHROOROIRRCIIHO = 2L;
+      public static final IICORCHRCRCHRIRHCRRORIIRORCHCC.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR HORHHIRROOCOIHIIOCROCORRIHHOOH = new IICORCHRCRCHRIRHCRRORIIRORCHCC.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR();
+
+      @Override
+      public String HHCRCHHIRHCCRCCIHIICHIICHCCHRI(String var1) {
+         if (var1 != null && !var1.isEmpty()) {
+            char var2 = var1.charAt(0);
+            char var3 = Character.toUpperCase(var2);
+            if (var2 == var3) {
+               return var1;
+            } else {
+               StringBuilder var4 = new StringBuilder(var1);
+               var4.setCharAt(0, var3);
+               return var4.toString();
+            }
+         } else {
+            return var1;
+         }
+      }
+   }
+}

@@ -1,0 +1,37 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH;
+
+import java.util.Set;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   serializable = true
+)
+final class RRHROOCROHIROIORRIROHOORHRIROI<E> extends HORHHCHCCIHRCRHOICIHRHHRHORHOI<E> {
+   private final Set<?> OORORHHIRORIHHOIOIROICCRRIORCH;
+   private final CIIRCOCIRRROCRCICORRRIOCRRIRRC<E> CCOIHHCRCOHOOOHORROOOHCHCRORII;
+
+   RRHROOCROHIROIORRIROHOORHRIROI(Set<?> var1, CIIRCOCIRRROCRCICORRRIOCRRIRRC<E> var2) {
+      this.OORORHHIRORIHHOIOIROICCRRIORCH = var1;
+      this.CCOIHHCRCOHOOOHORROOOHCHCRORII = var2;
+   }
+
+   @Override
+   E get(int var1) {
+      return this.CCOIHHCRCOHOOOHORROOOHCHCRORII.get(var1);
+   }
+
+   @Override
+   public boolean contains(@Nullable Object var1) {
+      return this.OORORHHIRORIHHOIOIROICCRRIORCH.contains(var1);
+   }
+
+   @Override
+   boolean isPartialView() {
+      return false;
+   }
+
+   @Override
+   public int size() {
+      return this.CCOIHHCRCOHOOOHORROOOHCHCRORII.size();
+   }
+}

@@ -1,0 +1,35 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRRCORCHIOCRROCCCHRORCOORCCRCI;
+
+public final class CIHOHRHCCIIHROIICOIICCHCHRHHOH extends ORHIICHHOORORCHROCCICIIICCRHHI {
+   private static final CIHOHRHCCIIHROIICOIICCHCHRHHOH RCHOIIROCIHIROOCCOROIORORHRRRC = new CIHOHRHCCIIHROIICOIICCHCHRHHOH("", 0, 0);
+   private final int IHRHORIHIOCRHOICHOORIRICOOOOHI;
+
+   CIHOHRHCCIIHROIICOIICCHCHRHHOH(String var1, int var2, int var3) {
+      super(var1, var2);
+      this.IHRHORIHIOCRHOICHOORIRICOOOOHI = var3;
+   }
+
+   public static CIHOHRHCCIIHROIICOIICCHCHRHHOH RCIRRROIIOICRCIIIRHROCHOOHOROH() {
+      return RCHOIIROCIHIROOCCOROIORORHRRRC;
+   }
+
+   @Override
+   public boolean OICICCHIRCCHOORRRIHRCICCIOHCRR(int var1) {
+      return var1 == this.IHRHORIHIOCRHOICHOORIRICOOOOHI;
+   }
+
+   @Override
+   public boolean CHHIRRCHHRIOHOHCIHRCRHHOHHRHCR(int var1, int var2) {
+      return var1 == this.IHRHORIHIOCRHOICHOORIRICOOOOHI && var2 == 0;
+   }
+
+   @Override
+   public boolean CICIRIHIHICHRCICCCHORCIHCORROO(int var1, int var2, int var3) {
+      return false;
+   }
+
+   @Override
+   public boolean RHHIHCHCOHORHOCHRHCIIHRCIRIOOR(int[] var1, int var2) {
+      return var2 == 1 && var1[0] == this.IHRHORIHIOCRHOICHOORIRICOOOOHI;
+   }
+}

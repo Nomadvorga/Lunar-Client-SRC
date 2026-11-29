@@ -1,0 +1,12 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.RRHICHRIRRRCORIIIOICHIOIROCCRO;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import java.util.function.Consumer;
+
+public interface OCOCOCCRHCHOHCCHOROCHRHOIIIIRR {
+    public void bridge$setPacketsConsumer(Consumer<CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC> var1);
+}
+

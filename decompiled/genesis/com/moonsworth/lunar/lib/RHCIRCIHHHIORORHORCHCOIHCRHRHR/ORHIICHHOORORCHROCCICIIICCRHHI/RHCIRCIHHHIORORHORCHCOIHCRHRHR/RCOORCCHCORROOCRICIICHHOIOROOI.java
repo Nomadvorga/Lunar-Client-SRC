@@ -1,0 +1,32 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Target({ElementType.ANNOTATION_TYPE, ElementType.TYPE})
+@Retention(RetentionPolicy.RUNTIME)
+@com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+public @interface RCOORCCHCORROOCRICIICHHOIOROOI {
+   String RRHCHIHHHORIRORIRHCIROCOOORCIC = "build";
+   String COOROCHICOIOHOOOCHOHCCCROCIOIC = "with";
+
+   String RIIOCIHOOIROIOCCOIIIHIHHCCOHHH() default "build";
+
+   String IOHOHIIORROIORCOOORCIICIIRCRCC() default "with";
+
+   public static class RHCIRCIHHHIORORHORCHCOIHCRHRHR {
+      public final String RICCOORIHRORCICHIOCHIRROHOOCHC;
+      public final String HICOCCOICCCOHCOIROOOCIICHHOHOC;
+
+      public RHCIRCIHHHIORORHORCHCOIHCRHRHR(RCOORCCHCORROOCRICIICHHOIOROOI var1) {
+         this(var1.RIIOCIHOOIROIOCCOIIIHIHHCCOHHH(), var1.IOHOHIIORROIORCOOORCIICIIRCRCC());
+      }
+
+      public RHCIRCIHHHIORORHORCHCOIHCRHRHR(String var1, String var2) {
+         this.RICCOORIHRORCICHIOCHIRROHOOCHC = var1;
+         this.HICOCCOICCCOHCOIROOOCIICHHOHOC = var2;
+      }
+   }
+}

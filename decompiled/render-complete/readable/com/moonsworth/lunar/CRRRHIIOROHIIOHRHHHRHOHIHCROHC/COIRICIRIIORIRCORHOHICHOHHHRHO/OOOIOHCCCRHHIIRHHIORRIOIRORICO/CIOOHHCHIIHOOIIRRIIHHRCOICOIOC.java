@@ -1,0 +1,14 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COIRICIRIIORIRCORHOHICHOHHHRHO.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import net.kyori.adventure.text.Component;
+
+public interface CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    public boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Component var1, double var2, double var4, double var6, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var8, boolean var9);
+
+    public void free();
+}
+

@@ -1,0 +1,12 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI;
+
+import net.minecraft.client.renderer.entity.EntityRenderer_v1_21_2;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.world.entity.Entity;
+
+public class CRRCORCHIOCRROCCCHRORCOORCCRCI {
+   public boolean IOCHOOCIHRRIHRICOHHROOOICCOHCH;
+   public boolean RCHOOROHORCCICHHIORIIRRHCRRRRO;
+   public boolean CIOIHIIIRCRCRIHOIORIIHHCIROCOI;
+   public EntityRenderer_v1_21_2<Entity, EntityRenderState> HOOIHCOCOHHOOHIOOCRORIRCROHCOR;
+}

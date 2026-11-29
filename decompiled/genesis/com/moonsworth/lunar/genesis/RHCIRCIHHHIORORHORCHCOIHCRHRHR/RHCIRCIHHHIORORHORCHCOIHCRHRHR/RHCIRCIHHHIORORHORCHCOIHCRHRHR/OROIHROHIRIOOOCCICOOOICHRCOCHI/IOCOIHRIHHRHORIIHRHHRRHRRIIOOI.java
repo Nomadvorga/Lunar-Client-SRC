@@ -1,0 +1,557 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
+import java.util.regex.Pattern;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   emulated = true
+)
+public final class IOCOIHRIHHRHORIIHRHHRRHRRIIOOI {
+   private IOCOIHRIHHRHORIIHRHHRRHRRIIOOI() {
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      serializable = true
+   )
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> COHOIOHOCHCCIROCCCCRCHOHHHRCRO() {
+      return IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.OCHHHRRCORHOOIICIROCOCIORICCOH.ALWAYS_TRUE.withNarrowedType();
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      serializable = true
+   )
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> HIHHHHRHCHCCHIRRHRIHCRHHIOOCIH() {
+      return IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.OCHHHRRCORHOOIICIROCOCIORICCOH.ALWAYS_FALSE.withNarrowedType();
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      serializable = true
+   )
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> ROCHOHHRRHOIORCOOCRHROCIHOHRCI() {
+      return IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.OCHHHRRCORHOOIICIROCOCIORICCOH.IS_NULL.withNarrowedType();
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      serializable = true
+   )
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> RHHIHOICCHCRCRRHORIOHICCIHCCOR() {
+      return IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.OCHHHRRCORHOOIICIROCOCIORICCOH.NOT_NULL.withNarrowedType();
+   }
+
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> ORHIICHHOORORCHROCCICIIICCRHHI(HCCOHCHROCCHIOOHCORCHCOORICRIO<T> var0) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CRRCORCHIOCRROCCCHRORCOORCCRCI<>(var0);
+   }
+
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> CCCRIROROCORHRRIIOCIOHRCROIOHH(Iterable<? extends HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T>> var0) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RHCIRCIHHHIORORHORCHCOIHCRHRHR<>(defensiveCopy(var0));
+   }
+
+   @SafeVarargs
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> RHCIRCIHHHIORORHORCHCOIHCRHRHR(HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T>... var0) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RHCIRCIHHHIORORHORCHCOIHCRHRHR<>(defensiveCopy(var0));
+   }
+
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T> var0, HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T> var1
+   ) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RHCIRCIHHHIORORHORCHCOIHCRHRHR<>(
+         ORHIICHHOORORCHROCCICIIICCRHHI(COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var0), COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var1))
+      );
+   }
+
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> RCOORCCHCORROOCRICIICHHOIOROOI(Iterable<? extends HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T>> var0) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CRROROCORRCIRRHIIORHICIRIHICIH<>(defensiveCopy(var0));
+   }
+
+   @SafeVarargs
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> OROIHROHIRIOOOCCICOOOICHRCOCHI(HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T>... var0) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CRROROCORRCIRRHIIORHICIRIHICIH<>(defensiveCopy(var0));
+   }
+
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T> var0, HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T> var1
+   ) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CRROROCORRCIRRHIIORHICIRIHICIH<>(
+         ORHIICHHOORORCHROCCICIIICCRHHI(COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var0), COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var1))
+      );
+   }
+
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> CICCHHOOCIHHOIIORCICIIHCCHRHOI(@Nullable T var0) {
+      return (HCCOHCHROCCHIOOHCORCHCOORICRIO<T>)(var0 == null
+         ? ROCHOHHRRHOIORCOOCRHROCIHOHRCI()
+         : new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR<>(var0));
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   public static HCCOHCHROCCHIOOHCORCHCOORICRIO<Object> OOIORHOIHRHICOHHCCCRHHICRORRII(Class<?> var0) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RCOORCCHCORROOCRICIICHHOIOROOI(var0);
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+   public static HCCOHCHROCCHIOOHCORCHCOORICRIO<Class<?>> CIRCCRICOROCCHOHRHCRRHOIIICIOH(Class<?> var0) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RORCHCRHRCIRHCHROIRCOCCICRHOIR(var0);
+   }
+
+   public static <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> ORIRROORIIOOHHOHRIHCCRRHIORIOI(Collection<? extends T> var0) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CCCRIROROCORHRRIIOCIOHRCROIOHH<>(var0);
+   }
+
+   public static <A, B> HCCOHCHROCCHIOOHCORCHCOORICRIO<A> RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      HCCOHCHROCCHIOOHCORCHCOORICRIO<B> var0, HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<A, ? extends B> var1
+   ) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.OROIHROHIRIOOOCCICOOOICHRCOCHI<>(var0, var1);
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   public static HCCOHCHROCCHIOOHCORCHCOORICRIO<CharSequence> OHHOIIOHCIIOCOHOIHIIRCROHOCIOH(String var0) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.ORHIICHHOORORCHROCCICIIICCRHHI(var0);
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI("java.util.regex.Pattern")
+   public static HCCOHCHROCCHIOOHCORCHCOORICRIO<CharSequence> RHCIRCIHHHIORORHORCHCOIHCRHRHR(Pattern var0) {
+      return new IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH(new IIRRCOIICHHCIOHHOOIOHIHIHHCHCR(var0));
+   }
+
+   private static String toStringHelper(String var0, Iterable<?> var1) {
+      StringBuilder var2 = new StringBuilder("Predicates.").append(var0).append('(');
+      boolean var3 = true;
+
+      for (Object var5 : var1) {
+         if (!var3) {
+            var2.append(',');
+         }
+
+         var2.append(var5);
+         var3 = false;
+      }
+
+      return var2.append(')').toString();
+   }
+
+   private static <T> List<HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T>> ORHIICHHOORORCHROCCICIIICCRHHI(
+      HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T> var0, HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T> var1
+   ) {
+      return Arrays.asList(var0, var1);
+   }
+
+   private static <T> List<T> defensiveCopy(T... var0) {
+      return defensiveCopy(Arrays.asList((T[])var0));
+   }
+
+   static <T> List<T> defensiveCopy(Iterable<T> var0) {
+      ArrayList var1 = new ArrayList();
+
+      for (Object var3 : var0) {
+         var1.add(COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var3));
+      }
+
+      return var1;
+   }
+
+   private static class CCCRIROROCORHRRIIOCIOHRCROIOHH<T> implements HCCOHCHROCCHIOOHCORCHCOORICRIO<T>, Serializable {
+      private final Collection<?> HCCIROCHCCHIRCIIHRRHOCHHHOCHCH;
+      private static final long CCHRRHIRRCIIRHOHORRHRCCOOHOIII = 0L;
+
+      private CCCRIROROCORHRRIIOCIOHRCROIOHH(Collection<?> var1) {
+         this.HCCIROCHCCHIRCIIHRRHOCHHHOCHCH = COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var1);
+      }
+
+      @Override
+      public boolean apply(@Nullable T var1) {
+         try {
+            return this.HCCIROCHCCHIRCIIHRRHOCHHHOCHCH.contains(var1);
+         } catch (ClassCastException | NullPointerException var3) {
+            return false;
+         }
+      }
+
+      @Override
+      public boolean equals(@Nullable Object var1) {
+         if (var1 instanceof IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CCCRIROROCORHRRIIOCIOHRCROIOHH) {
+            IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CCCRIROROCORHRRIIOCIOHRCROIOHH var2 = (IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CCCRIROROCORHRRIIOCIOHRCROIOHH)var1;
+            return this.HCCIROCHCCHIRCIIHRRHOCHHHOCHCH.equals(var2.HCCIROCHCCHIRCIIHRRHOCHHHOCHCH);
+         } else {
+            return false;
+         }
+      }
+
+      @Override
+      public int hashCode() {
+         return this.HCCIROCHCCHIRCIIHRRHOCHHHOCHCH.hashCode();
+      }
+
+      @Override
+      public String toString() {
+         return "Predicates.in(" + this.HCCIROCHCCHIRCIIHRRHOCHHHOCHCH + ")";
+      }
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   private static class CIHOHRHCCIIHROIICOIICCHCHRHHOH implements HCCOHCHROCCHIOOHCORCHCOORICRIO<CharSequence>, Serializable {
+      final com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRRCORCHIOCRROCCCHRORCOORCCRCI CIOIHRRHOIOHOIHICHHOIRIROIOHOH;
+      private static final long HCCRHRCHRRRCHCIIRCRIRIROOCIHOR = 0L;
+
+      CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRRCORCHIOCRROCCCHRORCOORCCRCI var1
+      ) {
+         this.CIOIHRRHOIOHOIHICHHOIRIROIOHOH = COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var1);
+      }
+
+      public boolean apply(CharSequence var1) {
+         return this.CIOIHRRHOIOHOIHICHHOIRIROIOHOH.CCCRIROROCORHRRIIOCIOHRCROIOHH(var1).find();
+      }
+
+      @Override
+      public int hashCode() {
+         return CRHHIICHIHHRROHRRHCORCOHRCHCIO.hashCode(this.CIOIHRRHOIOHOIHICHHOIRIROIOHOH.pattern(), this.CIOIHRRHOIOHOIHICHHOIRIROIOHOH.flags());
+      }
+
+      @Override
+      public boolean equals(@Nullable Object var1) {
+         if (!(var1 instanceof IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH)) {
+            return false;
+         } else {
+            IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH var2 = (IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH)var1;
+            return CRHHIICHIHHRROHRRHCORCOHRCHCIO.equal(this.CIOIHRRHOIOHOIHICHHOIRIROIOHOH.pattern(), var2.CIOIHRRHOIOHOIHICHHOIRIROIOHOH.pattern())
+               && this.CIOIHRRHOIOHOIHICHHOIRIROIOHOH.flags() == var2.CIOIHRRHOIOHOIHICHHOIRIROIOHOH.flags();
+         }
+      }
+
+      @Override
+      public String toString() {
+         String var1 = CIICOCHROOOORCCICIOIOHIOCCROHR.HOCHHCIRHCIICHICCCRCIHIOCRHRCH(this.CIOIHRRHOIOHOIHICHHOIRIROIOHOH)
+            .OHOICORIHCIHIRCCHHCIRHIIICOOIH("pattern", this.CIOIHRRHOIOHOIHICHHOIRIROIOHOH.pattern())
+            .OOCOCHORHCRCROHCICCHIIRCHCOIIR("pattern.flags", this.CIOIHRRHOIOHOIHICHHOIRIROIOHOH.flags())
+            .toString();
+         return "Predicates.contains(" + var1 + ")";
+      }
+   }
+
+   private static class CRRCORCHIOCRROCCCHRORCOORCCRCI<T> implements HCCOHCHROCCHIOOHCORCHCOORICRIO<T>, Serializable {
+      final HCCOHCHROCCHIOOHCORCHCOORICRIO<T> HIHORIORHOOOIHCICHOCROIIIRRHCI;
+      private static final long IRHROIIRROCCOOOHHHIRHIRCCRRCII = 0L;
+
+      CRRCORCHIOCRROCCCHRORCOORCCRCI(HCCOHCHROCCHIOOHCORCHCOORICRIO<T> var1) {
+         this.HIHORIORHOOOIHCICHOCROIIIRRHCI = COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var1);
+      }
+
+      @Override
+      public boolean apply(@Nullable T var1) {
+         return !this.HIHORIORHOOOIHCICHOCROIIIRRHCI.apply((T)var1);
+      }
+
+      @Override
+      public int hashCode() {
+         return ~this.HIHORIORHOOOIHCICHOCROIIIRRHCI.hashCode();
+      }
+
+      @Override
+      public boolean equals(@Nullable Object var1) {
+         if (var1 instanceof IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CRRCORCHIOCRROCCCHRORCOORCCRCI) {
+            IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CRRCORCHIOCRROCCCHRORCOORCCRCI var2 = (IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CRRCORCHIOCRROCCCHRORCOORCCRCI)var1;
+            return this.HIHORIORHOOOIHCICHOCROIIIRRHCI.equals(var2.HIHORIORHOOOIHCICHOCROIIIRRHCI);
+         } else {
+            return false;
+         }
+      }
+
+      @Override
+      public String toString() {
+         return "Predicates.not(" + this.HIHORIORHOOOIHCICHOCROIIIRRHCI + ")";
+      }
+   }
+
+   private static class CRROROCORRCIRRHIIORHICIRIHICIH<T> implements HCCOHCHROCCHIOOHCORCHCOORICRIO<T>, Serializable {
+      private final List<? extends HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T>> CRICOIRHHRIOIOCORIOCHHICIHHOHO;
+      private static final long HCCCCICCRRRRRHCIHIORRIOIIRRHOI = 0L;
+
+      private CRROROCORRCIRRHIIORHICIRIHICIH(List<? extends HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T>> var1) {
+         this.CRICOIRHHRIOIOCORIOCHHICIHHOHO = var1;
+      }
+
+      @Override
+      public boolean apply(@Nullable T var1) {
+         for (int var2 = 0; var2 < this.CRICOIRHHRIOIOCORIOCHHICIHHOHO.size(); var2++) {
+            if (this.CRICOIRHHRIOIOCORIOCHHICIHHOHO.get(var2).apply((T)var1)) {
+               return true;
+            }
+         }
+
+         return false;
+      }
+
+      @Override
+      public int hashCode() {
+         return this.CRICOIRHHRIOIOCORIOCHHICIHHOHO.hashCode() + 87855567;
+      }
+
+      @Override
+      public boolean equals(@Nullable Object var1) {
+         if (var1 instanceof IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CRROROCORRCIRRHIIORHICIRIHICIH) {
+            IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CRROROCORRCIRRHIIORHICIRIHICIH var2 = (IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CRROROCORRCIRRHIIORHICIRIHICIH)var1;
+            return this.CRICOIRHHRIOIOCORIOCHHICIHHOHO.equals(var2.CRICOIRHHRIOIOCORIOCHHICIHHOHO);
+         } else {
+            return false;
+         }
+      }
+
+      @Override
+      public String toString() {
+         return IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.toStringHelper("or", this.CRICOIRHHRIOIOCORIOCHHICIHHOHO);
+      }
+   }
+
+   static enum OCHHHRRCORHOOIICIROCOCIORICCOH implements HCCOHCHROCCHIOOHCORCHCOORICRIO<Object> {
+      ALWAYS_TRUE {
+         @Override
+         public boolean apply(@Nullable Object var1) {
+            return true;
+         }
+
+         @Override
+         public String toString() {
+            return "Predicates.alwaysTrue()";
+         }
+      },
+      ALWAYS_FALSE {
+         @Override
+         public boolean apply(@Nullable Object var1) {
+            return false;
+         }
+
+         @Override
+         public String toString() {
+            return "Predicates.alwaysFalse()";
+         }
+      },
+      IS_NULL {
+         @Override
+         public boolean apply(@Nullable Object var1) {
+            return var1 == null;
+         }
+
+         @Override
+         public String toString() {
+            return "Predicates.isNull()";
+         }
+      },
+      NOT_NULL {
+         @Override
+         public boolean apply(@Nullable Object var1) {
+            return var1 != null;
+         }
+
+         @Override
+         public String toString() {
+            return "Predicates.notNull()";
+         }
+      };
+
+      private OCHHHRRCORHOOIICIROCOCIORICCOH() {
+      }
+
+      <T> HCCOHCHROCCHIOOHCORCHCOORICRIO<T> withNarrowedType() {
+         return this;
+      }
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   private static class ORHIICHHOORORCHROCCICIIICCRHHI extends IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH {
+      private static final long IIRHOOHOCOCCIIIHOHHICHRIRIIIRO = 0L;
+
+      ORHIICHHOORORCHROCCICIIICCRHHI(String var1) {
+         super(IICORCHRCRCHRIRHCRRORIIRORCHCC.CICRHHOOCIIOOIHIOICHHOIIRHORCC(var1));
+      }
+
+      @Override
+      public String toString() {
+         return "Predicates.containsPattern(" + this.CIOIHRRHOIOHOIHICHHOIRIROIOHOH.pattern() + ")";
+      }
+   }
+
+   private static class OROIHROHIRIOOOCCICOOOICHRCOCHI<A, B> implements HCCOHCHROCCHIOOHCORCHCOORICRIO<A>, Serializable {
+      final HCCOHCHROCCHIOOHCORCHCOORICRIO<B> RHHROOORICIOICOIROHHOHROCHIIRI;
+      final HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<A, ? extends B> CRRHOIHCOOICOOOICIICHOORROOHCR;
+      private static final long HHICIIOHIRRRHIIIRRCRCOROCCHHIH = 0L;
+
+      private OROIHROHIRIOOOCCICOOOICHRCOCHI(HCCOHCHROCCHIOOHCORCHCOORICRIO<B> var1, HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<A, ? extends B> var2) {
+         this.RHHROOORICIOICOIROHHOHROCHIIRI = COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var1);
+         this.CRRHOIHCOOICOOOICIICHOORROOHCR = COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var2);
+      }
+
+      @Override
+      public boolean apply(@Nullable A var1) {
+         return this.RHHROOORICIOICOIROHHOHROCHIIRI.apply((B)this.CRRHOIHCOOICOOOICIICHOORROOHCR.apply((A)var1));
+      }
+
+      @Override
+      public boolean equals(@Nullable Object var1) {
+         if (!(var1 instanceof IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.OROIHROHIRIOOOCCICOOOICHRCOCHI)) {
+            return false;
+         } else {
+            IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.OROIHROHIRIOOOCCICOOOICHRCOCHI var2 = (IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.OROIHROHIRIOOOCCICOOOICHRCOCHI)var1;
+            return this.CRRHOIHCOOICOOOICIICHOORROOHCR.equals(var2.CRRHOIHCOOICOOOICIICHOORROOHCR)
+               && this.RHHROOORICIOICOIROHHOHROCHIIRI.equals(var2.RHHROOORICIOICOIROHHOHROCHIIRI);
+         }
+      }
+
+      @Override
+      public int hashCode() {
+         return this.CRRHOIHCOOICOOOICIICHOORROOHCR.hashCode() ^ this.RHHROOORICIOICOIROHHOHROCHIIRI.hashCode();
+      }
+
+      @Override
+      public String toString() {
+         return this.RHHROOORICIOICOIROHHOHROCHIIRI + "(" + this.CRRHOIHCOOICOOOICIICHOORROOHCR + ")";
+      }
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   private static class RCOORCCHCORROOCRICIICHHOIOROOI implements HCCOHCHROCCHIOOHCORCHCOORICRIO<Object>, Serializable {
+      private final Class<?> ORRHIHOCOICCRCCORCOIICRRHCRHOI;
+      private static final long ICIRCICIOHICCIORCRHIICHCRRRRIC = 0L;
+
+      private RCOORCCHCORROOCRICIICHHOIOROOI(Class<?> var1) {
+         this.ORRHIHOCOICCRCCORCOIICRRHCRHOI = COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var1);
+      }
+
+      @Override
+      public boolean apply(@Nullable Object var1) {
+         return this.ORRHIHOCOICCRCCORCOIICRRHCRHOI.isInstance(var1);
+      }
+
+      @Override
+      public int hashCode() {
+         return this.ORRHIHOCOICCRCCORCOIICRRHCRHOI.hashCode();
+      }
+
+      @Override
+      public boolean equals(@Nullable Object var1) {
+         if (var1 instanceof IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RCOORCCHCORROOCRICIICHHOIOROOI) {
+            IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RCOORCCHCORROOCRICIICHHOIOROOI var2 = (IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RCOORCCHCORROOCRICIICHHOIOROOI)var1;
+            return this.ORRHIHOCOICCRCCORCOIICRRHCRHOI == var2.ORRHIHOCOICCRCCORCOIICRRHCRHOI;
+         } else {
+            return false;
+         }
+      }
+
+      @Override
+      public String toString() {
+         return "Predicates.instanceOf(" + this.ORRHIHOCOICCRCCORCOIICRRHCRHOI.getName() + ")";
+      }
+   }
+
+   private static class RHCIRCIHHHIORORHORCHCOIHCRHRHR<T> implements HCCOHCHROCCHIOOHCORCHCOORICRIO<T>, Serializable {
+      private final List<? extends HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T>> RCOOICRHOHOIRCIRIOCCHIOOOCHHOI;
+      private static final long ROICICCHRHHRICRHICIIHCIIOOCCII = 0L;
+
+      private RHCIRCIHHHIORORHORCHCOIHCRHRHR(List<? extends HCCOHCHROCCHIOOHCORCHCOORICRIO<? super T>> var1) {
+         this.RCOOICRHOHOIRCIRIOCCHIOOOCHHOI = var1;
+      }
+
+      @Override
+      public boolean apply(@Nullable T var1) {
+         for (int var2 = 0; var2 < this.RCOOICRHOHOIRCIRIOCCHIOOOCHHOI.size(); var2++) {
+            if (!this.RCOOICRHOHOIRCIRIOCCHIOOOCHHOI.get(var2).apply((T)var1)) {
+               return false;
+            }
+         }
+
+         return true;
+      }
+
+      @Override
+      public int hashCode() {
+         return this.RCOOICRHOHOIRCIRIOCCHIOOOCHHOI.hashCode() + 306654252;
+      }
+
+      @Override
+      public boolean equals(@Nullable Object var1) {
+         if (var1 instanceof IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RHCIRCIHHHIORORHORCHCOIHCRHRHR) {
+            IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var2 = (IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RHCIRCIHHHIORORHORCHCOIHCRHRHR)var1;
+            return this.RCOOICRHOHOIRCIRIOCCHIOOOCHHOI.equals(var2.RCOOICRHOHOIRCIRIOCCHIOOOCHHOI);
+         } else {
+            return false;
+         }
+      }
+
+      @Override
+      public String toString() {
+         return IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.toStringHelper("and", this.RCOOICRHOHOIRCIRIOCCHIOOOCHHOI);
+      }
+   }
+
+   private static class RHHIHCHCOHORHOCHRHCIIHRCIRIOOR<T> implements HCCOHCHROCCHIOOHCORCHCOORICRIO<T>, Serializable {
+      private final T IOHCCIRHOICHCRRCHRCOROHICOOHHC;
+      private static final long ICHORRHRIROOIHOHROOHIRIORRCRII = 0L;
+
+      private RHHIHCHCOHORHOCHRHCIIHRCIRIOOR(T var1) {
+         this.IOHCCIRHOICHCRRCHRCOROHICOOHHC = (T)var1;
+      }
+
+      @Override
+      public boolean apply(T var1) {
+         return this.IOHCCIRHOICHCRRCHRCOROHICOOHHC.equals(var1);
+      }
+
+      @Override
+      public int hashCode() {
+         return this.IOHCCIRHOICHCRRCHRCOROHICOOHHC.hashCode();
+      }
+
+      @Override
+      public boolean equals(@Nullable Object var1) {
+         if (var1 instanceof IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR) {
+            IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR var2 = (IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR)var1;
+            return this.IOHCCIRHOICHCRRCHRCOROHICOOHHC.equals(var2.IOHCCIRHOICHCRRCHRCOROHICOOHHC);
+         } else {
+            return false;
+         }
+      }
+
+      @Override
+      public String toString() {
+         return "Predicates.equalTo(" + this.IOHCCIRHOICHCRRCHRCOROHICOOHHC + ")";
+      }
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+   private static class RORCHCRHRCIRHCHROIRCOCCICRHOIR implements HCCOHCHROCCHIOOHCORCHCOORICRIO<Class<?>>, Serializable {
+      private final Class<?> OIOHCOOICHIHCIRROHCRHIRRIRIRRH;
+      private static final long RORHIRCRIOCOOOOHRRIORCIICCHOHO = 0L;
+
+      private RORCHCRHRCIRHCHROIRCOCCICRHOIR(Class<?> var1) {
+         this.OIOHCOOICHIHCIRROHCRHIRRIRIRRH = COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(var1);
+      }
+
+      public boolean apply(Class<?> var1) {
+         return this.OIOHCOOICHIHCIRROHCRHIRRIRIRRH.isAssignableFrom(var1);
+      }
+
+      @Override
+      public int hashCode() {
+         return this.OIOHCOOICHIHCIRROHCRHIRRIRIRRH.hashCode();
+      }
+
+      @Override
+      public boolean equals(@Nullable Object var1) {
+         if (var1 instanceof IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RORCHCRHRCIRHCHROIRCOCCICRHOIR) {
+            IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RORCHCRHRCIRHCHROIRCOCCICRHOIR var2 = (IOCOIHRIHHRHORIIHRHHRRHRRIIOOI.RORCHCRHRCIRHCHROIRCOCCICRHOIR)var1;
+            return this.OIOHCOOICHIHCIRROHCRHIRRIRIRRH == var2.OIOHCOOICHIHCIRROHCRHIRRIRIRRH;
+         } else {
+            return false;
+         }
+      }
+
+      @Override
+      public String toString() {
+         return "Predicates.subtypeOf(" + this.OIOHCOOICHIHCIRROHCRHIRRIRIRRH.getName() + ")";
+      }
+   }
+}

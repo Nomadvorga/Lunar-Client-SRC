@@ -1,0 +1,33 @@
+{
+  "schema": "source-repair-evidence-v1",
+  "group": 4,
+  "scope": "One additional syntax-valid source containing an explicit failed-decompilation method body; outside the 48 syntax-error assignments.",
+  "originalJarSha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "files": [
+    {
+      "source": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "originalSha256": "d4e2218876fbc92f7fd65fbc0796a472e4fa3b11ab477cf994d328a3dd6b1ef8",
+      "recoveredSha256": "ce12a72b755e9fae2cd4894108d243a9ed65cc1bf49bebfda069b0a58025b231",
+      "status": "REPAIRED",
+      "repairKind": "DECOMPILER_BODY",
+      "repairs": [
+        {
+          "description": "Replace the CFR failed-decompilation exception in CRHICOOOCRHRIIHHOHHCRHICHIHROC(File):String with the original nested try-with-resources flow: open ZIP, lookup root data.json, read with platform-default InputStreamReader, append readLine results without separators, return text; missing entry returns null. Catch only IOException, preserve the exact logger category/message/exception vararg, and return null after the catch. Preserve all other existing methods and fields.",
+          "evidence": [
+            "Exact owner: com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC; method CRHICOOOCRHRIIHHOHHCRHICHIHROC(Ljava/io/File;)Ljava/lang/String;.",
+            "waypoint-importer-bytecode.txt:137-251, SHA256 4bb112f3473274307705be929457be88eb2a19fdc308323dff6229fd88e5e4ef. Code 0-25 opens ZIP and gets data.json; 27-43 creates reader; 45-81 joins lines; 83-104 closes reader/input/ZIP before returning; 105-178 contains suppressed-close handlers; 182-206 catches IOException, logs, returns null.",
+            "Original exception table: 45..83->105 Throwable; 107..112->115 Throwable; 27..88->127 Throwable; 105..127->127 Throwable; 134..139->142 Throwable; 9..98->161 Throwable; 105..154->161 Throwable; 162..166->169 Throwable; 0..102->182 IOException; 105..179->182 IOException.",
+            "waypoint-importer-verbose.txt:1613-1616, SHA256 909e30af74ded478e4d7a590dadc7742df8c113f1719e774c2068f1e431f6921. Bootstrap 0 recipe is 'Failed to extract JSON from zip file: ' followed by File.getPath(); static logger receives Waypoints, the message and a one-element Object[] containing the IOException.",
+            "fabric-mod/tools/deobfuscation/WaypointBodyChecks.java extracts this exact recovered method into a JDK-only wrapper with a local logger substitute; fixtures compile with JDK21 and cover multiline/empty/long/default-charset data, exact ZIP entry lookup, missing entry/file, malformed ZIP, handle release, uncaught null input and logger runtime exceptions. Report: fabric-mod/build/deobfuscation/waypoint-body/result.json; tested method source SHA256 8446b40f8393056336408a698e164f493a9ac322014eab25b38140ce161dd309."
+          ]
+        }
+      ],
+      "limitations": [
+        "The whole original importer class was not executed, attributed or compiled; other methods retain decompiler defects, missing dependency/type-resolution issues and omitted checked-exception declarations.",
+        "Fixture execution uses the recovered method unchanged inside a separate wrapper and a local logger substitute, not a real client/profile or original importer instance.",
+        "Suppressed-close ordering is recovered from the exception table and nested resource construction; individual close failures are not dynamically injected by the fixtures.",
+        "No whole-class bytecode round-trip or full module behavioral equivalence is claimed; original local variable names are unknown."
+      ]
+    }
+  ]
+}

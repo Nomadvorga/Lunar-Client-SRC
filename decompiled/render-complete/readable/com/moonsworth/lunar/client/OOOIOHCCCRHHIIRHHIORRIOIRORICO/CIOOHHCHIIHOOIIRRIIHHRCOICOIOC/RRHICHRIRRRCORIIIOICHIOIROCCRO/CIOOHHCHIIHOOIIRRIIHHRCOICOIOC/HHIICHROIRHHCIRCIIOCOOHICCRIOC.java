@@ -1,0 +1,44 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import lombok.Generated;
+
+public class HHIICHROIRHHCIRCIIOCOOHICCRIOC
+extends CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+    private float RHOCHCCCCORRRRHIOCICHCHRHORHCI;
+    private float HOORRIIIRORRORHRCIRCRCHROICCCC;
+
+    @Generated
+    public float RIICHOHOOCHHOCCRRRHOORCCIRRHIH() {
+        return this.RHOCHCCCCORRRRHIOCICHCHRHORHCI;
+    }
+
+    @Generated
+    public float ORIHRCOHCICICRHCIOHIIROOHRHOII() {
+        return this.HOORRIIIRORRORHRCIRCRCHROICCCC;
+    }
+
+    @Generated
+    public void ORHHHIOORROROCCHCIRHHCIHHHIHRC(float f) {
+        this.RHOCHCCCCORRRRHIOCICHCHRHORHCI = f;
+    }
+
+    @Generated
+    public void COCRHOOHOCCIIRORRHHCRCHOHHCHCI(float f) {
+        this.HOORRIIIRORRORHRCIRCRCHROICCCC = f;
+    }
+
+    @Generated
+    public HHIICHROIRHHCIRCIIOCOOHICCRIOC(float f, float f2) {
+        super();
+        this.RHOCHCCCCORRRRHIOCICHCHRHORHCI = f;
+        this.HOORRIIIRORRORHRCIRCRCHROICCCC = f2;
+    }
+}
+

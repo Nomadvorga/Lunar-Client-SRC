@@ -1,0 +1,22 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+public interface CRHICOOOCRHRIIHHOHHCRHICHIHROC {
+    public static final int RIOOICHROHOHIHIIRIHCHHHIRIHOCH = -1;
+    public static final int RCCRCOCRHRICCHIHOIROOIORCHHRHH = 0;
+    public static final int RHROCIOHHHCHHHOOCOIIRHRCROHOII = 1;
+    public static final int IIRIOCHCROROIIRCHICICHRHRHHCIC = 2;
+    public static final int CHRICHCRIHCIOHRCCHHICRROHOCOHH = 3;
+    public static final int RRCOHHIOOROIIHIIRCORCROICCRIRR = 4;
+    public static final int CRRICCCOCCCCOCHOIORIOHRRIORRCR = 5;
+    public static final int OOOOCHCCRHIOCRIRCHICOCCIHRIHCH = 6;
+    public static final int OORIHHCRROOHOCRIOIOCIROHIHCROI = 7;
+    public static final int OHRHIOHOHHHRIIRCIOOICIRCIHICHC = 8;
+    public static final int COHRORHOHOORIHHOCHCORORCIRCOCC = 9;
+    public static final int COCOHRRIIRCHIOIOORRIHORCIOOCIH = 10;
+    public static final int CHICOIRHRRICIOIHHCOCRCOOHHRRCO = 11;
+    public static final int CRHIIROOHCIRORIHHOCROOHHRCRIRH = 12;
+}
+

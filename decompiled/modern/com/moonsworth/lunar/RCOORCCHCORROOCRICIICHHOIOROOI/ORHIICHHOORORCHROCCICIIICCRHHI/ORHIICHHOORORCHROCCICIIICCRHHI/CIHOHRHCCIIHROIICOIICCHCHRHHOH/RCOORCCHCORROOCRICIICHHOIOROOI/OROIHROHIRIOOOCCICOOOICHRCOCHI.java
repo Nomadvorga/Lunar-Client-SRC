@@ -1,0 +1,23 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.RCOORCCHCORROOCRICIICHHOIOROOI;
+
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.HugeExplosionSeedParticle;
+import net.minecraft.core.particles.ParticleOptions;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin({HugeExplosionSeedParticle.class})
+public abstract class OROIHROHIRIOOOCCICOOOICHRCOCHI {
+   @WrapWithCondition(
+      method = {"tick"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"
+      )}
+   )
+   private boolean lunar$spawnParticle(ClientLevel var1, ParticleOptions var2, double var3, double var5, double var7, double var9, double var11, double var13) {
+      return !((com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH)this)
+         .IHHOHCHRORHCOOIOOHRIIRCOHIRRHR();
+   }
+}

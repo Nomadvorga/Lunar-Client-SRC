@@ -1,0 +1,122 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI;
+
+import java.util.Collection;
+
+public abstract class IROORICIORORHHCIRCHOCRHIOOCHHR<T>
+   implements com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH {
+   public abstract T deserialize(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI var1,
+      CRRCORCHIOCRROCCCHRORCOORCCRCI var2
+   );
+
+   public T deserialize(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI var1,
+      CRRCORCHIOCRROCCCHRORCOORCCRCI var2,
+      T var3
+   ) {
+      var2.RHCIRCIHHHIORORHORCHCOIHCRHRHR(this);
+      return this.deserialize(var1, var2);
+   }
+
+   public Object deserializeWithType(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI var1,
+      CRRCORCHIOCRROCCCHRORCOORCCRCI var2,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR.RCOORCCHCORROOCRICIICHHOIOROOI var3
+   ) {
+      return var3.ROIIRIIIRORIRIRRCRCRCCCCIICHRO(var1, var2);
+   }
+
+   public Object deserializeWithType(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI var1,
+      CRRCORCHIOCRROCCCHRORCOORCCRCI var2,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR.RCOORCCHCORROOCRICIICHHOIOROOI var3,
+      T var4
+   ) {
+      var2.RHCIRCIHHHIORORHORCHCOIHCRHRHR(this);
+      return this.deserializeWithType(var1, var2, var3);
+   }
+
+   public IROORICIORORHHCIRCHOCRHIOOCHHR<T> unwrappingDeserializer(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.IIRRCOIICHHCIOHHOOIOHIHIHHCHCR var1
+   ) {
+      return this;
+   }
+
+   public IROORICIORORHHCIRCHOCRHIOOCHHR<?> replaceDelegatee(IROORICIORORHHCIRCHOCRHIOOCHHR<?> var1) {
+      throw new UnsupportedOperationException();
+   }
+
+   public Class<?> handledType() {
+      return null;
+   }
+
+   public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR logicalType() {
+      return null;
+   }
+
+   public boolean isCachable() {
+      return false;
+   }
+
+   public IROORICIORORHHCIRCHOCRHIOOCHHR<?> getDelegatee() {
+      return null;
+   }
+
+   public Collection<Object> getKnownPropertyNames() {
+      return null;
+   }
+
+   @Override
+   public T getNullValue(CRRCORCHIOCRROCCCHRORCOORCCRCI var1) {
+      return this.getNullValue();
+   }
+
+   @Override
+   public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR getNullAccessPattern() {
+      return com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CONSTANT;
+   }
+
+   @Override
+   public Object getAbsentValue(CRRCORCHIOCRROCCCHRORCOORCCRCI var1) {
+      return this.getNullValue(var1);
+   }
+
+   public Object getEmptyValue(CRRCORCHIOCRROCCCHRORCOORCCRCI var1) {
+      return this.getNullValue(var1);
+   }
+
+   public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR getEmptyAccessPattern() {
+      return com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.DYNAMIC;
+   }
+
+   public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH getObjectIdReader() {
+      return null;
+   }
+
+   public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.IIRRCOIICHHCIOHHOOIOHIHIHHCHCR findBackReference(
+      String var1
+   ) {
+      throw new IllegalArgumentException(
+         "Cannot handle managed/back reference '" + var1 + "': type: value deserializer of type " + this.getClass().getName() + " does not support them"
+      );
+   }
+
+   public Boolean supportsUpdate(RHHIHCHCOHORHOCHRHCIIHRCIRIOOR var1) {
+      return null;
+   }
+
+   @Deprecated
+   public T getNullValue() {
+      return null;
+   }
+
+   @Deprecated
+   public Object getEmptyValue() {
+      return this.getNullValue();
+   }
+
+   public abstract static class RHCIRCIHHHIORORHORCHCOIHCRHRHR extends IROORICIORORHHCIRCHOCRHIOOCHHR<Object> {
+      private RHCIRCIHHHIORORHORCHCOIHCRHRHR() {
+      }
+   }
+}

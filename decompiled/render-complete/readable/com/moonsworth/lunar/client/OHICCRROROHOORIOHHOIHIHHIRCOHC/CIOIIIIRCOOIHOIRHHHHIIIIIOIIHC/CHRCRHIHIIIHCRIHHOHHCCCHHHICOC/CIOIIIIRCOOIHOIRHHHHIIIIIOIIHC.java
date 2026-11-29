@@ -1,0 +1,150 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CHRCRHIHIIIHCRIHHOHHCCCHHHICOC;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+import lombok.Generated;
+
+public class CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+implements HRIIORRRCCIIHRRIOHOHHIHROCIOHI {
+    static public CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC HIHOOHHRCCHRROHROIRCCROCIIOORO = new CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC();
+    final private OOOIOHCCCRHHIIRHHIORRIOIRORICO OCIOROICIOCRRHRCRORHOIOROIROCO = new OOOIOHCCCRHHIIRHHIORRIOIRORICO("color", 0);
+    private boolean OHRIHOHHIHRICHIRIRCIIIHOIOCOOH = true;
+    private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC RCORCIOOOCRICOCCHRICIRIRIOOICC = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.PI_MAP_PIN_SOLID;
+    private boolean HHCRHRCCCHROIIHROCCRRROHHCICOH = false;
+    private boolean CIOOORHHORHCIIOORIRCHHOHRHRHCC = true;
+    private boolean IOICRCHROROICCCHIHRRCORIICICCO = true;
+
+    public void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC) {
+        this.OHRIHOHHIHRICHIRIRCIIIHOIOCOOH = cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OHRIHOHHIHRICHIRIRCIIIHOIOCOOH;
+        this.RCORCIOOOCRICOCCHRICIRIRIOOICC = cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RCORCIOOOCRICOCCHRICIRIRIOOICC;
+        this.HHCRHRCCCHROIIHROCCRRROHHCICOH = cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HHCRHRCCCHROIIHROCCRRROHHCICOH;
+        this.CIOOORHHORHCIIOORIRCHHOHRHRHCC = cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOORHHORHCIIOORIRCHHOHRHRHCC;
+        this.IOICRCHROROICCCHIHRRCORIICICCO = cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.IOICRCHROROICCCHIHRRCORIICICCO;
+        this.OCIOROICIOCRRHRCRORHOIOROIROCO.RRHICHRIRRRCORIIIOICHIOIROCCRO(cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OCIOROICIOCRRHRCRORHOIOROIROCO);
+    }
+
+    public void load(JsonObject jsonObject) {
+        if (jsonObject.has("color")) {
+            this.OCIOROICIOCRRHRCRORHOIOROIROCO.load(jsonObject);
+        }
+        if (jsonObject.has("showBeam")) {
+            this.OHRIHOHHIHRICHIRIRCIIIHOIOCOOH = jsonObject.get("showBeam").getAsBoolean();
+        }
+        if (jsonObject.has("icon")) {
+            this.RCORCIOOOCRICOCCHRICIRIRIOOICC = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.valueOf(jsonObject.get("icon").getAsString());
+        }
+        if (jsonObject.has("highlightBlock")) {
+            this.HHCRHRCCCHROIIHROCCRRROHHCICOH = jsonObject.get("highlightBlock").getAsBoolean();
+        }
+        if (jsonObject.has("showText")) {
+            this.CIOOORHHORHCIIOORIRCHHOHRHRHCC = jsonObject.get("showText").getAsBoolean();
+        }
+        if (jsonObject.has("showDistance")) {
+            this.IOICRCHROROICCCHIHRRCORIICICCO = jsonObject.get("showDistance").getAsBoolean();
+        }
+    }
+
+    @Override
+    public JsonElement IRHOORHHHHOHCCCHORHCICHIIHHCII() {
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.addProperty("showBeam", this.OHRIHOHHIHRICHIRIRCIIIHOIOCOOH);
+        jsonObject.addProperty("showText", this.CIOOORHHORHCIIOORIRCHHOHRHRHCC);
+        jsonObject.addProperty("showDistance", this.IOICRCHROROICCCHIHRRCORIICICCO);
+        jsonObject.addProperty("highlightBlock", this.HHCRHRCCCHROIIHROCCRRROHHCICOH);
+        jsonObject.addProperty("icon", this.RCORCIOOOCRICOCCHRICIRIRIOOICC.ordinal());
+        jsonObject.add("color", this.OCIOROICIOCRRHRCRORHOIOROIROCO.provide());
+        return jsonObject;
+    }
+
+    public void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(JsonObject jsonObject) {
+        jsonObject.addProperty("showBeam", this.OHRIHOHHIHRICHIRIRCIIIHOIOCOOH);
+        jsonObject.addProperty("showText", this.CIOOORHHORHCIIOORIRCHHOHRHRHCC);
+        jsonObject.addProperty("showDistance", this.IOICRCHROROICCCHIHRRCORIICICCO);
+        jsonObject.addProperty("highlightBlock", this.HHCRHRCCCHROIIHROCCRRROHHCICOH);
+        jsonObject.addProperty("icon", this.RCORCIOOOCRICOCCHRICIRIRIOOICC.name());
+        this.OCIOROICIOCRRHRCRORHOIOROIROCO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(jsonObject);
+    }
+
+    @Generated
+    public OOOIOHCCCRHHIIRHHIORRIOIRORICO COOIOIRIHHHIHCCHICICCHHCCHIROR() {
+        return this.OCIOROICIOCRRHRCRORHOIOROIROCO;
+    }
+
+    @Generated
+    public boolean IHCHHHIRIRCOOOIORIHOHHOCCOIHOO() {
+        return this.OHRIHOHHIHRICHIRIRCIIIHOIOCOOH;
+    }
+
+    @Generated
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC getIcon() {
+        return this.RCORCIOOOCRICOCCHRICIRIRIOOICC;
+    }
+
+    @Generated
+    public boolean IHCHCCCROICRCCHHORCRCRROIIRCRO() {
+        return this.HHCRHRCCCHROIIHROCCRRROHHCICOH;
+    }
+
+    @Generated
+    public boolean CHCICHCRORCICOOHROOHCICOIOIHOI() {
+        return this.CIOOORHHORHCIIOORIRCHHOHRHRHCC;
+    }
+
+    @Generated
+    public boolean RCHCOICIHICCORHORIHOIRIHOHOROC() {
+        return this.IOICRCHROROICCCHIHRRCORIICICCO;
+    }
+
+    @Generated
+    public void ICICICCCCIIOIROIRHRCROICORCHII(boolean bl) {
+        this.OHRIHOHHIHRICHIRIRCIIIHOIOCOOH = bl;
+    }
+
+    @Generated
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        this.RCORCIOOOCRICOCCHRICIRIRIOOICC = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+    }
+
+    @Generated
+    public void HRHOCCCIROCHRHCICOCRRROOCIIRHH(boolean bl) {
+        this.HHCRHRCCCHROIIHROCCRRROHHCICOH = bl;
+    }
+
+    @Generated
+    public void RCROIRIHIHHHRCHROCHRCCCICCROHR(boolean bl) {
+        this.CIOOORHHORHCIIOORIRCHHOHRHRHCC = bl;
+    }
+
+    @Generated
+    public void HOCCCHCIRCORHRCCHCCORIICCROIRO(boolean bl) {
+        this.IOICRCHROROICCCHIHRRCORIICICCO = bl;
+    }
+
+    @Generated
+    public CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(boolean bl, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, boolean bl2, boolean bl3, boolean bl4) {
+        super();
+        this.OHRIHOHHIHRICHIRIRCIIIHOIOCOOH = bl;
+        this.RCORCIOOOCRICOCCHRICIRIRIOOICC = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        this.HHCRHRCCCHROIIHROCCRRROHHCICOH = bl2;
+        this.CIOOORHHORHCIIOORIRCHHOHRHRHCC = bl3;
+        this.IOICRCHROROICCCHIHRRCORIICICCO = bl4;
+    }
+
+    @Generated
+    public CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC() {
+        super();
+    }
+
+    static {
+    }
+}
+

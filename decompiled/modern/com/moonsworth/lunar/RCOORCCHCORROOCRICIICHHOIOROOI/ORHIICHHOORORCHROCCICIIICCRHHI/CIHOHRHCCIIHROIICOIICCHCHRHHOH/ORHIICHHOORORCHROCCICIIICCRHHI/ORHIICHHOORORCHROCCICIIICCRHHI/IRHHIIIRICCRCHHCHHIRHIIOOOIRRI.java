@@ -1,0 +1,151 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI;
+
+import java.util.List;
+import net.minecraft.client.model.geom.ModelPart;
+
+@com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   min = 26
+)
+public final class IRHHIIIRICCRCHHCHHIRHIIOOOIRRI implements AutoCloseable {
+   private final IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.RHCIRCIHHHIORORHORCHCOIHCRHRHR[] OCHHHOHIOROCRCHROOCIHROOOHROOC;
+
+   public IRHHIIIRICCRCHHCHHIRHIIOOOIRRI(List<ModelPart> var1) {
+      this.OCHHHOHIOROCRCHROOCIHROOOHROOC = new IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.RHCIRCIHHHIORORHORCHCOIHCRHRHR[var1.size()];
+
+      for (int var2 = 0; var2 < var1.size(); var2++) {
+         this.OCHHHOHIOROCRCHROOCIHROOOHROOC[var2] = new IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.RHCIRCIHHHIORORHORCHCOIHCRHRHR((ModelPart)var1.get(var2));
+      }
+   }
+
+   @Override
+   public void close() {
+      for (IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var4 : this.OCHHHOHIOROCRCHROOCIHROOOHROOC) {
+         var4.restore();
+      }
+   }
+
+   @com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      min = 26
+   )
+   private static record RHCIRCIHHHIORORHORCHCOIHCRHRHR() {
+      private final ModelPart RRRIROIORHCIOICCRROIRIOHOCORRO;
+      private final float RCRHOIORCHCIHOOICCRROHRRRHRHOI;
+      private final float IHIHICCCHIRCOOIRHCHIOORIOCRIIC;
+      private final float IORRHRRRROOCCHCCCRCCRHCHROIIIH;
+      private final float RCIHHRRCROROIHOCOHCCOIHOCCHOOR;
+      private final float ICCRRCHCCOIHHHRRHHHCRRICRRCHIC;
+      private final float ROOIRHOIOCHRHRHOIOIIIIOOHORCCO;
+      private final float HCOCCOCCCCIRCOHIOCICCCORHCRCCH;
+      private final float CHHICICIRCOIORRCHHCHIHOOIIOHCI;
+      private final float OICOIOCCRROROOIOCRCRORHHHOIICH;
+      private final boolean OCCICCORHOIRCCHOCIRRHROOCCRRIO;
+      private final boolean IICCCCHHRCOCROHRRCCORORCIIRCOH;
+
+      private RHCIRCIHHHIORORHORCHCOIHCRHRHR(ModelPart var1) {
+         this(
+            var1,
+            var1.x,
+            var1.y,
+            var1.z,
+            var1.xRot,
+            var1.yRot,
+            var1.zRot,
+            var1.xScale$v1_19_pre,
+            var1.yScale$v1_19_pre,
+            var1.zScale$v1_19_pre,
+            var1.visible,
+            var1.skipDraw$v1_19_pre
+         );
+      }
+
+      private RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+         ModelPart var1,
+         float var2,
+         float var3,
+         float var4,
+         float var5,
+         float var6,
+         float var7,
+         float var8,
+         float var9,
+         float var10,
+         boolean var11,
+         boolean var12
+      ) {
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO = var1;
+         this.RCRHOIORCHCIHOOICCRROHRRRHRHOI = var2;
+         this.IHIHICCCHIRCOOIRHCHIOORIOCRIIC = var3;
+         this.IORRHRRRROOCCHCCCRCCRHCHROIIIH = var4;
+         this.RCIHHRRCROROIHOCOHCCOIHOCCHOOR = var5;
+         this.ICCRRCHCCOIHHHRRHHHCRRICRRCHIC = var6;
+         this.ROOIRHOIOCHRHRHOIOIIIIOOHORCCO = var7;
+         this.HCOCCOCCCCIRCOHIOCICCCORHCRCCH = var8;
+         this.CHHICICIRCOIORRCHHCHIHOOIIOHCI = var9;
+         this.OICOIOCCRROROOIOCRCRORHHHOIICH = var10;
+         this.OCCICCORHOIRCCHOCIRRHROOCCRRIO = var11;
+         this.IICCCCHHRCOCROHRRCCORORCIIRCOH = var12;
+      }
+
+      private void restore() {
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO.x = this.RCRHOIORCHCIHOOICCRROHRRRHRHOI;
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO.y = this.IHIHICCCHIRCOOIRHCHIOORIOCRIIC;
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO.z = this.IORRHRRRROOCCHCCCRCCRHCHROIIIH;
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO.xRot = this.RCIHHRRCROROIHOCOHCCOIHOCCHOOR;
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO.yRot = this.ICCRRCHCCOIHHHRRHHHCRRICRRCHIC;
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO.zRot = this.ROOIRHOIOCHRHRHOIOIIIIOOHORCCO;
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO.xScale$v1_19_pre = this.HCOCCOCCCCIRCOHIOCICCCORHCRCCH;
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO.yScale$v1_19_pre = this.CHHICICIRCOIORRCHHCHIHOOIIOHCI;
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO.zScale$v1_19_pre = this.OICOIOCCRROROOIOCRCRORHHHOIICH;
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO.visible = this.OCCICCORHOIRCCHOCIRRHROOCCRRIO;
+         this.RRRIROIORHCIOICCRROIRIOHOCORRO.skipDraw$v1_19_pre = this.IICCCCHHRCOCROHRRCCORORCIIRCOH;
+      }
+
+      public ModelPart IICRIOOOCOHRCIOHIHIOIHHOHIICOO() {
+         return this.RRRIROIORHCIOICCRROIRIOHOCORRO;
+      }
+
+      public float x() {
+         return this.RCRHOIORCHCIHOOICCRROHRRRHRHOI;
+      }
+
+      public float y() {
+         return this.IHIHICCCHIRCOOIRHCHIOORIOCRIIC;
+      }
+
+      public float z() {
+         return this.IORRHRRRROOCCHCCCRCCRHCHROIIIH;
+      }
+
+      public float OIOIOOOCOICROHCIOHHHOHIIHHCCRH() {
+         return this.RCIHHRRCROROIHOCOHCCOIHOCCHOOR;
+      }
+
+      public float IHRIOIIRRIHIIRORCHHIRIIOCROHIO() {
+         return this.ICCRRCHCCOIHHHRRHHHCRRICRRCHIC;
+      }
+
+      public float RIHCIHCCCIORROHCCOOORRICIOOOOC() {
+         return this.ROOIRHOIOCHRHRHOIOIIIIOOHORCCO;
+      }
+
+      public float CORCHRIHOOOROOCOCCOOHOIOHCHOHC() {
+         return this.HCOCCOCCCCIRCOHIOCICCCORHCRCCH;
+      }
+
+      public float CCOHRCRROICHHCCRHCICCHCHICOCRH() {
+         return this.CHHICICIRCOIORRCHHCHIHOOIIOHCI;
+      }
+
+      public float OIICRCOHHRRCIICCRROIOHCIHOCCRO() {
+         return this.OICOIOCCRROROOIOCRCRORHHHOIICH;
+      }
+
+      public boolean HOHRCRROHIOROOHHIOIOHCHRCORRRC() {
+         return this.OCCICCORHOIRCCHOCIRRHROOCCRRIO;
+      }
+
+      public boolean OIIRCRIOOHHHCOOOIRCHCROHHRCORH() {
+         return this.IICCCCHHRCOCROHRRCCORORCIIRCOH;
+      }
+   }
+}

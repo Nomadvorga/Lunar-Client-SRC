@@ -1,0 +1,9 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+public interface CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    public boolean bridge$givesBadEffect();
+}
+

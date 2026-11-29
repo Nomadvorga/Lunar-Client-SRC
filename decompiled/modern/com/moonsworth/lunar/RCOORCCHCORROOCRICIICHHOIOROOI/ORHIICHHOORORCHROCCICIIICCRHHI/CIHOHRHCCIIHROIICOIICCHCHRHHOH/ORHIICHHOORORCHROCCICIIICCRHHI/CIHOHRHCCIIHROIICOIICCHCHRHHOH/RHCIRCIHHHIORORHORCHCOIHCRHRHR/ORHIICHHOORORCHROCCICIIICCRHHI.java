@@ -1,0 +1,11 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import java.util.zip.ZipEntry;
+import org.jspecify.annotations.Nullable;
+
+public interface ORHIICHHOORORCHROCCICIIICCRHHI {
+   @Nullable
+   ZipEntry[] lunar$sortedEntries();
+
+   void lunar$cleanIndexedEntries();
+}

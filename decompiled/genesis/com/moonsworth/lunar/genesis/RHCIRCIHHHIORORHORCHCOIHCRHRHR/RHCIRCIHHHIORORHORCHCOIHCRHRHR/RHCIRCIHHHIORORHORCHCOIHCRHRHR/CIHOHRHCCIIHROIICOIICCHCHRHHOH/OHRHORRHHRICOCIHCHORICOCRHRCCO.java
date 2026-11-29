@@ -1,0 +1,45 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH;
+
+import java.util.Set;
+import java.util.Map.Entry;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI
+final class OHRHORRHHRICOCIHCHORICOCRHRCCO<K, V> extends HCCOOCCICRRRICHIIIRRCOROCORIHR<K, V> implements CCHCIRIHRCIORCCICROORRCCRORRCC<K, V> {
+   OHRHORRHHRICOCIHCHORICOCRHRCCO(
+      RHCRHIRRCHRHCHHRIIRICOCOIIOCOO<K, V> var1,
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HCCOHCHROCCHIOOHCORCHCOORICRIO<? super Entry<K, V>> var2
+   ) {
+      super(var1, var2);
+   }
+
+   @Override
+   public RHCRHIRRCHRHCHHRIIRICOCOIIOCOO<K, V> HCOCCHICIHIHOCRCCHORRRHIRIOHOC() {
+      return (RHCRHIRRCHRHCHHRIIRICOCOIIOCOO<K, V>)this.HCCCCHCOIHHORCCIIIRCHOROIOCOCR;
+   }
+
+   @Override
+   public Set<V> get(K var1) {
+      return (Set<V>)super.get((K)var1);
+   }
+
+   @Override
+   public Set<V> removeAll(Object var1) {
+      return (Set<V>)super.removeAll(var1);
+   }
+
+   @Override
+   public Set<V> replaceValues(K var1, Iterable<? extends V> var2) {
+      return (Set<V>)super.replaceValues((K)var1, var2);
+   }
+
+   Set<Entry<K, V>> createEntries() {
+      return CRIRHCIHRHIIORRRCOIHOOHHIRIHOI.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+         this.HCOCCHICIHIHOCRCCHORRRHIRIOHOC().entries(), this.COICHHIHCCHIRICOCIIHCCCOIICHRC()
+      );
+   }
+
+   @Override
+   public Set<Entry<K, V>> entries() {
+      return (Set<Entry<K, V>>)super.entries();
+   }
+}

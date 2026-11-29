@@ -1,0 +1,7 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI;
+
+import net.minecraft.resources.Identifier;
+
+public interface RORCHCRHRCIRHCHROIRCOCCICRHOIR {
+   Identifier bridge$getResourceLocation();
+}

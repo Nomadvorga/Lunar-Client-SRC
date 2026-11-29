@@ -1,0 +1,19 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+public enum OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+    Fail,
+    TryConvert,
+    AsNull,
+    AsEmpty;
+
+
+    private OOCOIOIHCHOOHHROIHHRIRHIOCCOHO() {
+    }
+
+    static {
+    }
+}
+

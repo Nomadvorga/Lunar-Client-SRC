@@ -1,0 +1,118 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
+import com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import java.util.HashMap;
+import java.util.Map;
+import lombok.Generated;
+
+public class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    private final OOCOIOIHCHOOHHROIHHRIRHIOCCOHO HCHHIOIOHCOOCHOIIRHIHRICRROIII;
+    private boolean HOCCOCHHOIIIHCIHICROCIHHCHCRHR;
+    private int[] HROIRHCIOIICIHICIHCIRIOICROCHC = new int[]{0, 1, 2, 3, 4, 5, 6, 7};
+    private boolean HCOHCOIRCICCORRHRCCIHCOIRCOICR;
+    private static final HashMap<String, Integer> HICHCCIRROCIIHROORCIIOHOHOROOH = new HashMap();
+
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        super();
+        this.HCHHIOIOHCOOCHOIIRHIHRICRROIII = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+    }
+
+    public void RHIHRCCOCRRCRICORHRHCHHHOHIIHR() {
+        if (!(this.HCHHIOIOHCOOCHOIIRHIHRICRROIII.RHCRCCCOORCCCCCOIICHRHCCHRIICH() && this.HCHHIOIOHCOOCHOIIRHIHRICRROIII.isEnabled() && this.HCHHIOIOHCOOCHOIIRHIHRICRROIII.CRRRIIOICCRHOIHROHIRCHRHCRORIR().CRROCOHOCHOCHHCOCRCRHCOROOIIIR().booleanValue())) {
+            this.HOCCOCHHOIIIHCIHICROCIHHCHCRHR = false;
+            return;
+        }
+        com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCHROCHIOCRHRCCCOCCRIRIICICORH.ICRCRROHOROIHORIHHIIRICCOCROHI();
+        this.HOCCOCHHOIIIHCIHICROCIHHCHCRHR = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CHCRHHCRORRCHOOIRIHOHOIRCIRIRR.equals("BEDWARS") && cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIOCHIOHICHCORROOCCHROORIOROR != null;
+    }
+
+    private int[] CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JsonArray jsonArray) {
+        int[] nArray = new int[8];
+        for (int i = 0; i < jsonArray.size(); ++i) {
+            JsonPrimitive jsonPrimitive = jsonArray.get(i).getAsJsonPrimitive();
+            nArray[i] = jsonPrimitive.isString() ? HICHCCIRROCIIHROORCIIOHOHOROOH.getOrDefault(jsonPrimitive.getAsString(), 5).intValue() : jsonPrimitive.getAsInt();
+        }
+        return nArray;
+    }
+
+    private boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JsonObject jsonObject, JsonElement jsonElement) {
+        if (jsonElement == null) {
+            return false;
+        }
+        if (jsonElement instanceof JsonArray) {
+            this.HROIRHCIOIICIHICIHCIRIOICROCHC = this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(jsonElement.getAsJsonArray());
+            return true;
+        }
+        String string = jsonElement.getAsString();
+        if ((jsonElement = jsonObject.get(string)) instanceof JsonArray) {
+            this.HROIRHCIOIICIHICIHCIRIOICROCHC = this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(jsonElement.getAsJsonArray());
+            return true;
+        }
+        return false;
+    }
+
+    public void OHRCRORHCRIHCIRIIOOCIIHRHCRROI() {
+        if (this.HCHHIOIOHCOOCHOIIRHIHRICRROIII.HIRICIRORROIOCIIIRCIIHHHHHRIHI() != null) {
+            JsonObject jsonObject;
+            com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCHROCHIOCRHRCCCOCCRIRIICICORH.ICRCRROHOROIHORIHHIIRICCOCROHI();
+            if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIOCHIOHICHCORROOCCHROORIOROR != null) {
+                jsonObject = this.HCHHIOIOHCOOCHOIIRHIHRICRROIII.HIRICIRORROIOCIIIRCIIHHHHHRIHI().get("map").getAsJsonObject();
+                if (this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this.HCHHIOIOHCOOCHOIIRHIHRICRROIII.HIRICIRORROIOCIIIRCIIHHHHHRIHI(), jsonObject.get(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIOCHIOHICHCORROOCCHROORIOROR))) {
+                    return;
+                }
+            }
+            if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ROHCHICCICHRIIOOOCHHRHRCCCCRCO != null) {
+                jsonObject = this.HCHHIOIOHCOOCHOIIRHIHRICRROIII.HIRICIRORROIOCIIIRCIIHHHHHRIHI().get("modes").getAsJsonObject();
+                for (Map.Entry<String, JsonElement> entry : jsonObject.entrySet()) {
+                    if (!cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ROHCHICCICHRIIOOOCHHRHRCCCCRCO.contains(entry.getKey()) || !this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this.HCHHIOIOHCOOCHOIIRHIHRICRROIII.HIRICIRORROIOCIIIRCIIHHHHHRIHI(), entry.getValue())) continue;
+                    return;
+                }
+            }
+            this.HROIRHCIOIICIHICIHCIRIOICROCHC = this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this.HCHHIOIOHCOOCHOIIRHIHRICRROIII.HIRICIRORROIOCIIIRCIIHHHHHRIHI().get("default").getAsJsonArray());
+        }
+    }
+
+    @Generated
+    public boolean HOHHORCCRCCIOHIHORHHORCIIRCOHI() {
+        return this.HOCCOCHHOIIIHCIHICROCIHHCHCRHR;
+    }
+
+    @Generated
+    public int[] HHHHRIHCCIIHHIOHRCCCCROHCORIHH() {
+        return this.HROIRHCIOIICIHICIHCIRIOICROCHC;
+    }
+
+    @Generated
+    public void IOHORHROICOIIHOCIHCRCCIOHHIHRH(boolean bl) {
+        this.HCOHCOIRCICCORRHRCCIHCOIRCOICR = bl;
+    }
+
+    @Generated
+    public boolean CIIOHOHCROOCIRICRCHRRHIOOCHCHI() {
+        return this.HCOHCOIRCICCORRHRCCIHCOIRCOICR;
+    }
+
+    static {
+        HICHCCIRROCIIHROORCIIOHOHOROOH.put("yellow", 0);
+        HICHCCIRROCIIHROORCIIOHOHOROOH.put("cyan", 1);
+        HICHCCIRROCIIHROORCIIOHOHOROOH.put("aqua", 1);
+        HICHCCIRROCIIHROORCIIOHOHOROOH.put("white", 2);
+        HICHCCIRROCIIHROORCIIOHOHOROOH.put("pink", 3);
+        HICHCCIRROCIIHROORCIIOHOHOROOH.put("gray", 4);
+        HICHCCIRROCIIHROORCIIOHOHOROOH.put("red", 5);
+        HICHCCIRROCIIHROORCIIOHOHOROOH.put("blue", 6);
+        HICHCCIRROCIIHROORCIIOHOHOROOH.put("green", 7);
+    }
+}
+

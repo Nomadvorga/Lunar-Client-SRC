@@ -1,0 +1,63 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ *  org.joml.Vector3i
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.RRHICHRIRRRCORIIIOICHIOIROCCRO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+
+import com.google.gson.annotations.SerializedName;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import lombok.Generated;
+import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3i;
+
+public class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+    @SerializedName(value="fairySouls")
+    final private Map<CRRRHIIOROHIIOHRHHHRHOHIHCROHC, Set<Vector3i>> HHOOCRHIROIHRCHRIRHOHIOIIOHHHH;
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO() {
+        super();
+        this.HHOOCRHIROIHRCHRIRHOHIOIIOHHHH = new EnumMap<CRRRHIIOROHIIOHRHHHRHOHIHCROHC, Set<Vector3i>>(CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class);
+    }
+
+    @NotNull
+    public Set<Vector3i> CRRRHIIOROHIIOHRHHHRHOHIHCROHC(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {
+        return this.IOCIOHHHHRHIRORRRIIICIHCOOHHRR().getOrDefault(cRRRHIIOROHIIOHRHHHRHOHIHCROHC, new HashSet());
+    }
+
+    public boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC, Vector3i vector3i) {
+        Set<Vector3i> set = this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+        if (set.add(vector3i)) {
+            this.IOCIOHHHHRHIRORRRIIICIHCOOHHRR().put(cRRRHIIOROHIIOHRHHHRHOHIHCROHC, set);
+            return true;
+        }
+        return false;
+    }
+
+    public boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC, Set<Vector3i> set) {
+        Set<Vector3i> set2 = this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+        if (set2.addAll(set)) {
+            this.IOCIOHHHHRHIRORRRIIICIHCOOHHRR().put(cRRRHIIOROHIIOHRHHHRHOHIHCROHC, set);
+            return true;
+        }
+        return false;
+    }
+
+    @Generated
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Map<CRRRHIIOROHIIOHRHHHRHOHIHCROHC, Set<Vector3i>> map) {
+        super();
+        this.HHOOCRHIROIHRCHRIRHOHIOIIOHHHH = map;
+    }
+
+    @Generated
+    public Map<CRRRHIIOROHIIOHRHHHRHOHIHCROHC, Set<Vector3i>> IOCIOHHHHRHIRORRRIIICIHCOOHHRR() {
+        return this.HHOOCRHIROIHRCHRIRHOHIOIIOHHHH;
+    }
+}
+

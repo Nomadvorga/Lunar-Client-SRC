@@ -1,0 +1,125 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.moonsworth.lunar.RHRIIIOICIOOICOHOIHHIIRORHORIR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+ *  org.cadixdev.bombe.provider.ClassProvider
+ *  org.cadixdev.lorenz.MappingSet
+ *  org.cadixdev.lorenz.model.Mapping
+ *  org.objectweb.asm.tree.ClassNode
+ *  org.objectweb.asm.tree.MethodNode
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import java.lang.invoke.MethodHandle;
+import java.lang.runtime.ObjectMethods;
+import javax.annotation.Nullable;
+import org.cadixdev.bombe.provider.ClassProvider;
+import org.cadixdev.lorenz.MappingSet;
+import org.cadixdev.lorenz.model.Mapping;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.MethodNode;
+
+public final class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+extends Record {
+    final private String IRHHOIOOHIHRHCOHHCCRIIHROOHRIO;
+    final private CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC ROICCIHHIRRROCOHRHHHCOIRHOOCOI;
+    final private com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC[] HCOHHHIHRHIOIRHRCIOHHHROCCIHRO;
+
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(String string, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC[] cRRRHIIOROHIIOHRHHHRHOHIHCROHCArray) {
+        super();
+        this.IRHHOIOOHIHRHCOHHCCRIIHROOHRIO = string;
+        this.ROICCIHHIRRROCOHRHHHCOIRHOOCOI = cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+        this.HCOHHHIHRHIOIRHRCIOHHHROCCIHRO = cRRRHIIOROHIIOHRHHHRHOHIHCROHCArray;
+    }
+
+    @Nullable
+    public String CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.RHRIIIOICIOOICOHOIHHIIRORHORIR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        ICOIIRIRRICCHHCCHRIHCHIROCOOHO[] iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray = this.ROICCIHHIRRROCOHRHHHCOIRHOOCOI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+        if (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray != null && iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray.length > 0) {
+            return iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray[0].HIICOCICHHROIIIHORRIROORRHHORC()[0];
+        }
+        return null;
+    }
+
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC, ClassNode classNode, com.moonsworth.lunar.RHRIIIOICIOOICOHOIHHIIRORHORIR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, ClassProvider classProvider) {
+        boolean bl = this.IRHHOIOOHIHRHCOHHCCRIIHROOHRIO.equals(classNode.name);
+        if (!bl && !classNode.interfaces.contains(this.IRHHOIOOHIHRHCOHHCCRIIHROOHRIO)) {
+            classNode.interfaces.add(this.IRHHOIOOHIHRHCOHHCCRIIHROOHRIO);
+        }
+        for (com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC2 : this.HCOHHHIHRHIOIRHRCIOHHHROCCIHRO) {
+            if (bl != cRRRHIIOROHIIOHRHHHRHOHIHCROHC2.isStatic()) continue;
+            try {
+                this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cRRRHIIOROHIIOHRHHHRHOHIHCROHC, classNode, cRRRHIIOROHIIOHRHHHRHOHIHCROHC2, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, classProvider);
+            }
+            catch (Exception exception) {
+                MethodNode methodNode = cRRRHIIOROHIIOHRHHHRHOHIHCROHC2.HHRRRCHORCHHOIHOOOHOCCHIOIOHCR();
+                throw new RuntimeException("Failed to generate bridge implementation for '%s%s' in '%s'".formatted(methodNode.name, methodNode.desc, classNode.name), exception);
+            }
+        }
+    }
+
+    private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC, ClassNode classNode, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC2, com.moonsworth.lunar.RHRIIIOICIOOICOHOIHHIIRORHORIR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, ClassProvider classProvider) {
+        String string = this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+        if (string == null) {
+            return;
+        }
+        MappingSet mappingSet = cRRRHIIOROHIIOHRHHHRHOHIHCROHC.getMappings();
+        if (mappingSet != null) {
+            string = mappingSet.getClassMapping(string).map(Mapping::getFullDeobfuscatedName).orElse(string);
+        }
+        MethodNode methodNode = cRRRHIIOROHIIOHRHHHRHOHIHCROHC2.HHRRRCHORCHHOIHOOOHOCCHIOIOHCR();
+        ICOIIRIRRICCHHCCHRIHCHIROCOOHO[] iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray = cRRRHIIOROHIIOHRHHHRHOHIHCROHC2.HRRICHICCHHIRIOROOOHCHCIRHORIO().OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+        if (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray == null || iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray.length == 0) {
+            return;
+        }
+        if (cRRRHIIOROHIIOHRHHHRHOHIHCROHC2.isStatic()) {
+            MethodNode methodNode3 = classNode.methods.stream().filter(methodNode2 -> methodNode2.name.equals(methodNode.name) && methodNode2.desc.equals(methodNode.desc)).findFirst().orElseThrow();
+            ClassNode classNode2 = classProvider.getAsNode(string, 1);
+            if (classNode2 == null) {
+                throw new IllegalStateException("%s was expecting a ClassNode for %s.".formatted(classNode.name, string));
+            }
+            methodNode3.instructions = new OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(cRRRHIIOROHIIOHRHHHRHOHIHCROHC2, cRRRHIIOROHIIOHRHHHRHOHIHCROHC, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, classProvider, classNode2).RHOCRHCCCHRHRCCHIRRROOHHIICHHO();
+        } else {
+            MethodNode methodNode4 = new MethodNode();
+            methodNode4.name = methodNode.name;
+            methodNode4.desc = methodNode.desc;
+            methodNode4.signature = methodNode.signature;
+            methodNode4.access = 1;
+            methodNode4.instructions = new OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(cRRRHIIOROHIIOHRHHHRHOHIHCROHC2, cRRRHIIOROHIIOHRHHHRHOHIHCROHC, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, classProvider, classNode).RHOCRHCCCHRHRCCHIRRROOHHIICHHO();
+            classNode.methods.add(methodNode4);
+        }
+    }
+
+    @Override
+    public final String toString() {
+        return ObjectMethods.bootstrap("toString", new MethodHandle[]{CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class, "interfaceName;clazz;methods", "IRHHOIOOHIHRHCOHHCCRIIHROOHRIO", "ROICCIHHIRRROCOHRHHHCOIRHOOCOI", "HCOHHHIHRHIOIRHRCIOHHHROCCIHRO"}, this);
+    }
+
+    @Override
+    public final int hashCode() {
+        return (int)ObjectMethods.bootstrap("hashCode", new MethodHandle[]{CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class, "interfaceName;clazz;methods", "IRHHOIOOHIHRHCOHHCCRIIHROOHRIO", "ROICCIHHIRRROCOHRHHHCOIRHOOCOI", "HCOHHHIHRHIOIRHRCIOHHHROCCIHRO"}, this);
+    }
+
+    @Override
+    public final boolean equals(Object object) {
+        return (boolean)ObjectMethods.bootstrap("equals", new MethodHandle[]{CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class, "interfaceName;clazz;methods", "IRHHOIOOHIHRHCOHHCCRIIHROOHRIO", "ROICCIHHIRRROCOHRHHHCOIRHOOCOI", "HCOHHHIHRHIOIRHRCIOHHHROCCIHRO"}, this, object);
+    }
+
+    public String CRRIRCHIIHOCHICCCCCICHIOHROHHI() {
+        return this.IRHHOIOOHIHRHCOHHCCRIIHROOHRIO;
+    }
+
+    public CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC ORICRIICHRHCCROHRHORORHCHOCCRI() {
+        return this.ROICCIHHIRRROCOHRHHHCOIRHOOCOI;
+    }
+
+    public com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC[] HCROHHRHCHOOCICCICCRHHRCOOOIHO() {
+        return this.HCOHHHIHRHIOIRHRCIOHHHROCCIHRO;
+    }
+}
+

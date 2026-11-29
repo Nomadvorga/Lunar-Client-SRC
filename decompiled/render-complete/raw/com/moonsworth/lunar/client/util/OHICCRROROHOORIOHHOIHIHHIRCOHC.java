@@ -1,0 +1,15 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.util;
+
+import com.moonsworth.lunar.client.util.CCCCROOICIHRIRRCOOHHRROHOHOOIH;
+
+public @interface OHICCRROROHOORIOHHOIHIHHIRCOHC {
+    public CCCCROOICIHRIRRCOOHHRROHOHOOIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC ICCOICCHHHCRRRCCOIIRRCIORIOOHO();
+
+    public String HOICRHHHIIORIIICHICRRRCCIIRIRI();
+
+    public boolean HHOROHCOIRIHCCCOIIRRIOIHOIRORC() default false;
+}
+

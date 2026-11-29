@@ -1,0 +1,51 @@
+package com.moonsworth.lunar.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import com.moonsworth.lunar.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH.OCHHHRRCORHOOIICIROCOCIORICCOH;
+import com.moonsworth.lunar.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CRRCORCHIOCRROCCCHRORCOORCCRCI;
+import com.moonsworth.lunar.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RCOORCCHCORROOCRICIICHHOIOROOI;
+import java.io.InputStream;
+import java.util.Optional;
+import lombok.Generated;
+
+public class OROIHROHIRIOOOCCICOOOICHRCOCHI
+   extends com.moonsworth.lunar.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR {
+   private ClassLoader classLoader;
+
+   public OROIHROHIRIOOOCCICOOOICHRCOCHI(CRRCORCHIOCRROCCCHRORCOORCCRCI var1) {
+      this(var1, OROIHROHIRIOOOCCICOOOICHRCOCHI.class.getClassLoader());
+   }
+
+   public OROIHROHIRIOOOCCICOOOICHRCOCHI(CRRCORCHIOCRROCCCHRORCOORCCRCI var1, ClassLoader var2) {
+      super(var1);
+      this.classLoader = var2;
+   }
+
+   @Override
+   public Optional<com.moonsworth.lunar.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR> RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      RCOORCCHCORROOCRICIICHHOIOROOI var1,
+      com.moonsworth.lunar.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH var2
+   ) {
+      try {
+         InputStream var3 = this.classLoader.getResourceAsStream(var2.CIHOHRHCCIIHROIICOIICCHCHRHHOH(var1));
+         return var3 == null
+            ? super.RHCIRCIHHHIORORHORCHCOIHCRHRHR(var1, var2)
+            : Optional.of(
+               new com.moonsworth.lunar.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+                  var2, OCHHHRRCORHOOIICIROCOCIORICCOH.toByteArray(var3)
+               )
+            );
+      } catch (Throwable var4) {
+         throw var4;
+      }
+   }
+
+   @Generated
+   public ClassLoader getClassLoader() {
+      return this.classLoader;
+   }
+
+   @Generated
+   public void setClassLoader(ClassLoader var1) {
+      this.classLoader = var1;
+   }
+}

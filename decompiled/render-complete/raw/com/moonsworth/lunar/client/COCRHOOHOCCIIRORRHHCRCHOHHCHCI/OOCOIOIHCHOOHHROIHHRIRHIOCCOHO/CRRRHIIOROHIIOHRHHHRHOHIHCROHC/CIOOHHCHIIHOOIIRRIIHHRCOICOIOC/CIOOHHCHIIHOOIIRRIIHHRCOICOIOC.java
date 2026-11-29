@@ -1,0 +1,92 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRHICOOOCRHRIIHHOHHCRHICHIHROC;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OHICCRROROHOORIOHHOIHIHHIRCOHC.IHRRIHORRHOCOIOROOCIHROHHCOIRH;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR;
+import com.moonsworth.lunar.client.util.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import com.moonsworth.webosr.TextureHandler;
+import java.nio.ByteBuffer;
+import java.nio.IntBuffer;
+import java.util.HashMap;
+import java.util.Map;
+
+public class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+implements TextureHandler {
+    private static final CIOOHHCHIIHOOIIRRIIHHRCOICOIOC OHHICRCORRIICICRRCIIHIOOOCOOIO = new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC();
+    private final Map<Integer, CRHICOOOCRHRIIHHOHHCRHICHIHROC> OHCIHOIIIOICIOIOROCIHCRRHROICO = new HashMap<Integer, CRHICOOOCRHRIIHHOHHCRHICHIHROC>();
+    private int CCHRHIIOCRHOCOHCIRHIIHOIHHIIIO = 1;
+
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() {
+        super();
+    }
+
+    @Override
+    public int createTexture(int n, int n2, int n3) {
+        HHHIHHHCCHIORIOORIHOICHOORCOOR hHHIHHHCCHIORIOORIHOICHOORCOOR = HHHIHHHCCHIORIOORIHOICHOORCOOR.create("webosr", "texture-" + this.CCHRHIIOCRHOCOHCIRHIIHOIHHIIIO);
+        IHRRIHORRHOCOIOROOCIHROHHCOIRH iHRRIHORRHOCOIOROOCIHROHHCOIRH = OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getTextureManager().CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(hHHIHHHCCHIORIOORIHOICHOORCOOR, new HRIIORRRCCIIHRRIOHOHHIHROCIOHI());
+        int n4 = this.CCHRHIIOCRHOCOHCIRHIIHOIHHIIIO++;
+        this.OHCIHOIIIOICIOIOROCIHCRRHROICO.put(n4, iHRRIHORRHOCOIOROOCIHROHHCOIRH);
+        iHRRIHORRHOCOIOROOCIHROHHCOIRH.bridge$allocate(false, false, n, n2, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RGBA8, false);
+        return n4;
+    }
+
+    @Override
+    public void resizeTexture(int n, int n2, int n3, int n4) {
+        CRHICOOOCRHRIIHHOHHCRHICHIHROC cRHICOOOCRHRIIHHOHHCRHICHIHROC = this.OHCIHOIIIOICIOIOROCIHCRRHROICO.get(n);
+        cRHICOOOCRHRIIHHOHHCRHICHIHROC.bridge$allocate(false, false, n2, n3, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RGBA8, false);
+    }
+
+    @Override
+    public void uploadTexture(int n, ByteBuffer byteBuffer, int n2, int n3, int n4, int n5, int n6) {
+        int n7;
+        int n8;
+        if (n4 == 0 || n5 == 0) {
+            return;
+        }
+        CRHICOOOCRHRIIHHOHHCRHICHIHROC cRHICOOOCRHRIIHHOHHCRHICHIHROC = this.OHCIHOIIIOICIOIOROCIHCRRHROICO.get(n);
+        int[] nArray = new int[n4 * n5];
+        int n9 = n6 / 4;
+        if (n9 != n4) {
+            IntBuffer intBuffer = byteBuffer.asIntBuffer();
+            for (n8 = 0; n8 < n5; ++n8) {
+                n7 = (n3 + n8) * n9 + n2;
+                intBuffer.get(n7, nArray, n4 * n8, n4);
+            }
+        } else {
+            byteBuffer.asIntBuffer().get(n3 * n9 + n2, nArray);
+        }
+        n8 = nArray.length;
+        for (int i = 0; i < n8; ++i) {
+            n7 = nArray[i];
+            nArray[i] = (n7 & 0xFF) << 24 | n7 >> 8 & 0xFFFFFF;
+        }
+        cRHICOOOCRHRIIHHOHHCRHICHIHROC.bridge$upload(n2, n3, n4, n5, nArray);
+    }
+
+    @Override
+    public void deleteTexture(int n) {
+        CRHICOOOCRHRIIHHOHHCRHICHIHROC cRHICOOOCRHRIIHHOHHCRHICHIHROC = this.OHCIHOIIIOICIOIOROCIHCRRHROICO.remove(n);
+        cRHICOOOCRHRIIHHOHHCRHICHIHROC.HCIHRCIIIOIHOCCOHCHOCRHHOHRCIR();
+    }
+
+    @Override
+    public void readTexture(int n, ByteBuffer byteBuffer, int n2, int n3, int n4) {
+        throw new UnsupportedOperationException();
+    }
+
+    public CRHICOOOCRHRIIHHOHHCRHICHIHROC CHROICHIRCIOIRRCRRRHHIRHHORHIO(int n) {
+        return this.OHCIHOIIIOICIOIOROCIHCRRHROICO.get(n);
+    }
+
+    public static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC RIHIHIIRCRORCRRCOIOOOIIICOCHHR() {
+        return OHHICRCORRIICICRRCIIHIOOOCOOIO;
+    }
+
+    static {
+    }
+}
+

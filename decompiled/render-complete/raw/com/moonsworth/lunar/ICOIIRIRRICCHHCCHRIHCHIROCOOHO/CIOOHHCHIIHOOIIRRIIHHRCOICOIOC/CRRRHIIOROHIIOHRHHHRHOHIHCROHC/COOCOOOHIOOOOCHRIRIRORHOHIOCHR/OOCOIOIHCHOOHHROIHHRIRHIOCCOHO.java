@@ -1,0 +1,67 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR;
+
+import java.io.Serializable;
+
+public final class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+implements Serializable,
+Comparable<OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> {
+    private static final long CRROOOHHOICOICOCCCROHHHHCOOIRI = 1L;
+    private String CIOCHOIRCOOORRCHRICCHIOROCCCII;
+    private Class<?> RRIOOIIHHICRIIRIRCRCOHIOHHIIRO;
+    private int OIIIROOCCRCRRCHRICICHHICOORHRH;
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO() {
+        super();
+        this.RRIOOIIHHICRIIRIRCRCOHIOHHIIRO = null;
+        this.CIOCHOIRCOOORRCHRICCHIOROCCCII = null;
+        this.OIIIROOCCRCRRCHRICICHHICOORHRH = 0;
+    }
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Class<?> clazz) {
+        super();
+        this.RRIOOIIHHICRIIRIRCRCOHIOHHIIRO = clazz;
+        this.CIOCHOIRCOOORRCHRICCHIOROCCCII = clazz.getName();
+        this.OIIIROOCCRCRRCHRICICHHICOORHRH = this.CIOCHOIRCOOORRCHRICCHIOROCCCII.hashCode();
+    }
+
+    public void IRRCIRCHROCROOCORIOHOOHHCIIHRI(Class<?> clazz) {
+        this.RRIOOIIHHICRIIRIRCRCOHIOHHIIRO = clazz;
+        this.CIOCHOIRCOOORRCHRICCHIOROCCCII = clazz.getName();
+        this.OIIIROOCCRCRRCHRICICHHICOORHRH = this.CIOCHOIRCOOORRCHRICCHIOROCCCII.hashCode();
+    }
+
+    public int CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        return this.CIOCHOIRCOOORRCHRICCHIOROCCCII.compareTo(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOCHOIRCOOORRCHRICCHIOROCCCII);
+    }
+
+    public boolean equals(Object object) {
+        if (object == this) {
+            return true;
+        }
+        if (object == null) {
+            return false;
+        }
+        if (object.getClass() != this.getClass()) {
+            return false;
+        }
+        OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = (OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)object;
+        return oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RRIOOIIHHICRIIRIRCRCOHIOHHIIRO == this.RRIOOIIHHICRIIRIRCRCOHIOHHIIRO;
+    }
+
+    public int hashCode() {
+        return this.OIIIROOCCRCRRCHRICICHHICOORHRH;
+    }
+
+    public String toString() {
+        return this.CIOCHOIRCOOORRCHRICCHIOROCCCII;
+    }
+
+    @Override
+    public /* synthetic */ int compareTo(Object object) {
+        return this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)object);
+    }
+}
+

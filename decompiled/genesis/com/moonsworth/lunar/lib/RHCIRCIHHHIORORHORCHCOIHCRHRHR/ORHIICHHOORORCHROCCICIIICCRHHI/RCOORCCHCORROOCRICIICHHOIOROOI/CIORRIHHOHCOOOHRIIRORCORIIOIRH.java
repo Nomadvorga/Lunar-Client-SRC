@@ -1,0 +1,270 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI;
+
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map.Entry;
+
+public abstract class CIORRIHHOHCOOOHRIIRORCORIIOIRH {
+   protected static final com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.OROIHROHIRIOOOCCICOOOICHRCOCHI RCRORHIIROOIICCORIIIHIHHCHCHRC = new CIORRIHHOHCOOOHRIIRORCORIIOIRH.ORHIICHHOORORCHROCCICIIICCRHHI();
+   protected final Object IROCOOCCOCRHHORROIIOIRRCROHIOO;
+
+   protected CIORRIHHOHCOOOHRIIRORCORIIOIRH(Object var1) {
+      this.IROCOOCCOCRHHORROIIOIRRCROHIOO = var1;
+   }
+
+   public static com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.OROIHROHIRIOOOCCICOOOICHRCOCHI RRCIRRCIRRRRHRRCCIHIIRROHIOHIC() {
+      return RCRORHIIROOIICCORIIIHIHHCHCHRC;
+   }
+
+   public static CIORRIHHOHCOOOHRIIRORCORIIOIRH ROICRCORCORIOCCHICCCCCHRHRHCHI() {
+      return CIORRIHHOHCOOOHRIIRORCORIIOIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RCCROROIOOOCOORICIHOCHIRICIRII;
+   }
+
+   public static CIORRIHHOHCOOOHRIIRORCORIIOIRH ORIHRROICROHRORCCIHHHOROCIHRRC(Object var0) {
+      return new CIORRIHHOHCOOOHRIIRORCORIIOIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR(var0);
+   }
+
+   public abstract com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.OROIHROHIRIOOOCCICOOOICHRCOCHI RRHHOOOIHOHCRCOOICROCOHICOIHIH();
+
+   public abstract OHOICORIHCIHIRCCHHCIRHIIICOOIH COHCRHCCIHIHIIRHIOCOHCHRIORHCR();
+
+   public Object getData() {
+      return this.IROCOOCCOCRHHORROIIOIRRCROHIOO;
+   }
+
+   public abstract boolean ORHIICHHOORORCHROCCICIIICCRHHI(Annotation var1);
+
+   public abstract CIORRIHHOHCOOOHRIIRORCORIIOIRH CIHOHRHCCIIHROIICOIICCHCHRHHOH(Annotation var1);
+
+   static class CCCRIROROCORHRRIIOCIOHRCROIOHH extends CIORRIHHOHCOOOHRIIRORCORIIOIRH {
+      private Class<?> ROHHIIRICCOROHRCOCCOCORCCRCCRH;
+      private Annotation HCHRCOCIIOIHCHOIROOCOROOCOCIRI;
+
+      public CCCRIROROCORHRRIIOCIOHRCROIOHH(Object var1, Class<?> var2, Annotation var3) {
+         super(var1);
+         this.ROHHIIRICCOROHRCOCCOCORCCRCCRH = var2;
+         this.HCHRCOCIIOIHCHOIROOCOROOCOCIRI = var3;
+      }
+
+      @Override
+      public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.OROIHROHIRIOOOCCICOOOICHRCOCHI RRHHOOOIHOHCRCOOICROCOHICOIHIH() {
+         return new CIORRIHHOHCOOOHRIIRORCORIIOIRH.CIHOHRHCCIIHROIICOIICCHCHRHHOH(this.ROHHIIRICCOROHRCOCCOCORCCRCCRH, this.HCHRCOCIIOIHCHOIROOCOROOCOCIRI);
+      }
+
+      @Override
+      public OHOICORIHCIHIRCCHHCIRHIIICOOIH COHCRHCCIHIHIIRHIOCOHCHRIORHCR() {
+         return OHOICORIHCIHIRCCHHCIRHIIICOOIH.RHCIRCIHHHIORORHORCHCOIHCRHRHR(this.ROHHIIRICCOROHRCOCCOCORCCRCCRH, this.HCHRCOCIIOIHCHOIROOCOROOCOCIRI);
+      }
+
+      @Override
+      public boolean ORHIICHHOORORCHROCCICIIICCRHHI(Annotation var1) {
+         return var1.annotationType() == this.ROHHIIRICCOROHRCOCCOCORCCRCCRH;
+      }
+
+      @Override
+      public CIORRIHHOHCOOOHRIIRORCORIIOIRH CIHOHRHCCIIHROIICOIICCHCHRHHOH(Annotation var1) {
+         Class var2 = var1.annotationType();
+         if (this.ROHHIIRICCOROHRCOCCOCORCCRCCRH == var2) {
+            this.HCHRCOCIIOIHCHOIROOCOROOCOCIRI = var1;
+            return this;
+         } else {
+            return new CIORRIHHOHCOOOHRIIRORCORIIOIRH.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+               this.IROCOOCCOCRHHORROIIOIRRCROHIOO, this.ROHHIIRICCOROHRCOCCOCORCCRCCRH, this.HCHRCOCIIOIHCHOIROOCOROOCOCIRI, var2, var1
+            );
+         }
+      }
+   }
+
+   public static class CIHOHRHCCIIHROIICOIICCHCHRHHOH
+      implements com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.OROIHROHIRIOOOCCICOOOICHRCOCHI,
+      Serializable {
+      private static final long COOHHIIIHRIOICIHCIHRIHCCOHHOOR = 1L;
+      private final Class<?> ICOCHCOCCCCHCIHOCHHHICCCCRROCO;
+      private final Annotation HCHRCOCIIOIHCHOIROOCOROOCOCIRI;
+
+      public CIHOHRHCCIIHROIICOIICCHCHRHHOH(Class<?> var1, Annotation var2) {
+         this.ICOCHCOCCCCHCIHOCHHHICCCCRROCO = var1;
+         this.HCHRCOCIIOIHCHOIROOCOROOCOCIRI = var2;
+      }
+
+      @Override
+      public <A extends Annotation> A RCCORIRHIRICHIORRHCCCRRRRORHHH(Class<A> var1) {
+         return (A)(this.ICOCHCOCCCCHCIHOCHHHICCCCRROCO == var1 ? this.HCHRCOCIIOIHCHOIROOCOROOCOCIRI : null);
+      }
+
+      @Override
+      public boolean RORCOOOHCRRHORIHOOHOOCOCROICRO(Class<?> var1) {
+         return this.ICOCHCOCCCCHCIHOCHHHICCCCRROCO == var1;
+      }
+
+      @Override
+      public boolean RCOORCCHCORROOCRICIICHHOIOROOI(Class<? extends Annotation>[] var1) {
+         for (Class var5 : var1) {
+            if (var5 == this.ICOCHCOCCCCHCIHOCHHHICCCCRROCO) {
+               return true;
+            }
+         }
+
+         return false;
+      }
+
+      @Override
+      public int size() {
+         return 1;
+      }
+   }
+
+   public static class ORHIICHHOORORCHROCCICIIICCRHHI
+      implements com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.OROIHROHIRIOOOCCICOOOICHRCOCHI,
+      Serializable {
+      private static final long OCOHOHOHHICOOHHORCHCICIHIRCORC = 1L;
+
+      ORHIICHHOORORCHROCCICIIICCRHHI() {
+      }
+
+      @Override
+      public <A extends Annotation> A RCCORIRHIRICHIORRHCCCRRRRORHHH(Class<A> var1) {
+         return null;
+      }
+
+      @Override
+      public boolean RORCOOOHCRRHORIHOOHOOCOCROICRO(Class<?> var1) {
+         return false;
+      }
+
+      @Override
+      public boolean RCOORCCHCORROOCRICIICHHOIOROOI(Class<? extends Annotation>[] var1) {
+         return false;
+      }
+
+      @Override
+      public int size() {
+         return 0;
+      }
+   }
+
+   static class OROIHROHIRIOOOCCICOOOICHRCOCHI extends CIORRIHHOHCOOOHRIIRORCORIIOIRH {
+      protected final HashMap<Class<?>, Annotation> IIIIRIOHHCIHCRRIIIHOCCHICIROII = new HashMap<>();
+
+      public OROIHROHIRIOOOCCICOOOICHRCOCHI(Object var1, Class<?> var2, Annotation var3, Class<?> var4, Annotation var5) {
+         super(var1);
+         this.IIIIRIOHHCIHCRRIIIHOCCHICIROII.put(var2, var3);
+         this.IIIIRIOHHCIHCRRIIIHOCCHICIROII.put(var4, var5);
+      }
+
+      @Override
+      public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.OROIHROHIRIOOOCCICOOOICHRCOCHI RRHHOOOIHOHCRCOOICROCOHICOIHIH() {
+         if (this.IIIIRIOHHCIHCRRIIIHOCCHICIROII.size() == 2) {
+            Iterator var1 = this.IIIIRIOHHCIHCRRIIIHOCCHICIROII.entrySet().iterator();
+            Entry var2 = (Entry)var1.next();
+            Entry var3 = (Entry)var1.next();
+            return new CIORRIHHOHCOOOHRIIRORCORIIOIRH.RCOORCCHCORROOCRICIICHHOIOROOI(
+               (Class<?>)var2.getKey(), (Annotation)var2.getValue(), (Class<?>)var3.getKey(), (Annotation)var3.getValue()
+            );
+         } else {
+            return new OHOICORIHCIHIRCCHHCIRHIIICOOIH(this.IIIIRIOHHCIHCRRIIIHOCCHICIROII);
+         }
+      }
+
+      @Override
+      public OHOICORIHCIHIRCCHHCIRHIIICOOIH COHCRHCCIHIHIIRHIOCOHCHRIORHCR() {
+         OHOICORIHCIHIRCCHHCIRHIIICOOIH var1 = new OHOICORIHCIHIRCCHHCIRHIIICOOIH();
+
+         for (Annotation var3 : this.IIIIRIOHHCIHCRRIIIHOCCHICIROII.values()) {
+            var1.RCOORCCHCORROOCRICIICHHOIOROOI(var3);
+         }
+
+         return var1;
+      }
+
+      @Override
+      public boolean ORHIICHHOORORCHROCCICIIICCRHHI(Annotation var1) {
+         return this.IIIIRIOHHCIHCRRIIIHOCCHICIROII.containsKey(var1.annotationType());
+      }
+
+      @Override
+      public CIORRIHHOHCOOOHRIIRORCORIIOIRH CIHOHRHCCIIHROIICOIICCHCHRHHOH(Annotation var1) {
+         this.IIIIRIOHHCIHCRRIIIHOCCHICIROII.put(var1.annotationType(), var1);
+         return this;
+      }
+   }
+
+   public static class RCOORCCHCORROOCRICIICHHOIOROOI
+      implements com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.OROIHROHIRIOOOCCICOOOICHRCOCHI,
+      Serializable {
+      private static final long ICCHOCROIOHOIOIIROIICHIIIIOIOC = 1L;
+      private final Class<?> ROCCHHHIHOIROCOICIOIICCORICHCH;
+      private final Class<?> OCIOOICHRCHCRHCHCOICIOHCHCIHOC;
+      private final Annotation RRCRCHORHCCRCRIIIICHIRIRORICOH;
+      private final Annotation IRIHHIOOCOIICOIOIHHROICIOOCIOI;
+
+      public RCOORCCHCORROOCRICIICHHOIOROOI(Class<?> var1, Annotation var2, Class<?> var3, Annotation var4) {
+         this.ROCCHHHIHOIROCOICIOIICCORICHCH = var1;
+         this.RRCRCHORHCCRCRIIIICHIRIRORICOH = var2;
+         this.OCIOOICHRCHCRHCHCOICIOHCHCIHOC = var3;
+         this.IRIHHIOOCOIICOIOIHHROICIOOCIOI = var4;
+      }
+
+      @Override
+      public <A extends Annotation> A RCCORIRHIRICHIORRHCCCRRRRORHHH(Class<A> var1) {
+         if (this.ROCCHHHIHOIROCOICIOIICCORICHCH == var1) {
+            return (A)this.RRCRCHORHCCRCRIIIICHIRIRORICOH;
+         } else {
+            return (A)(this.OCIOOICHRCHCRHCHCOICIOHCHCIHOC == var1 ? this.IRIHHIOOCOIICOIOIHHROICIOOCIOI : null);
+         }
+      }
+
+      @Override
+      public boolean RORCOOOHCRRHORIHOOHOOCOCROICRO(Class<?> var1) {
+         return this.ROCCHHHIHOIROCOICIOIICCORICHCH == var1 || this.OCIOOICHRCHCRHCHCOICIOHCHCIHOC == var1;
+      }
+
+      @Override
+      public boolean RCOORCCHCORROOCRICIICHHOIOROOI(Class<? extends Annotation>[] var1) {
+         for (Class var5 : var1) {
+            if (var5 == this.ROCCHHHIHOIROCOICIOIICCORICHCH || var5 == this.OCIOOICHRCHCRHCHCOICIOHCHCIHOC) {
+               return true;
+            }
+         }
+
+         return false;
+      }
+
+      @Override
+      public int size() {
+         return 2;
+      }
+   }
+
+   static class RHCIRCIHHHIORORHORCHCOIHCRHRHR extends CIORRIHHOHCOOOHRIIRORCORIIOIRH {
+      public static final CIORRIHHOHCOOOHRIIRORCORIIOIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR RCCROROIOOOCOORICIHOCHIRICIRII = new CIORRIHHOHCOOOHRIIRORCORIIOIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+         null
+      );
+
+      RHCIRCIHHHIORORHORCHCOIHCRHRHR(Object var1) {
+         super(var1);
+      }
+
+      @Override
+      public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.OROIHROHIRIOOOCCICOOOICHRCOCHI RRHHOOOIHOHCRCOOICROCOHICOIHIH() {
+         return RCRORHIIROOIICCORIIIHIHHCHCHRC;
+      }
+
+      @Override
+      public OHOICORIHCIHIRCCHHCIRHIIICOOIH COHCRHCCIHIHIIRHIOCOHCHRIORHCR() {
+         return new OHOICORIHCIHIRCCHHCIRHIIICOOIH();
+      }
+
+      @Override
+      public boolean ORHIICHHOORORCHROCCICIIICCRHHI(Annotation var1) {
+         return false;
+      }
+
+      @Override
+      public CIORRIHHOHCOOOHRIIRORCORIIOIRH CIHOHRHCCIIHROIICOIICCHCHRHHOH(Annotation var1) {
+         return new CIORRIHHOHCOOOHRIIRORCORIIOIRH.CCCRIROROCORHRRIIOCIOHRCROIOHH(this.IROCOOCCOCRHHORROIIOIRRCROHIOO, var1.annotationType(), var1);
+      }
+   }
+}

@@ -1,0 +1,27 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.gson.JsonElement;
+import com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import org.jetbrains.annotations.Nullable;
+
+public class ROHRORIOICHORHHHCRCIIRRHCCCOIR
+implements com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    public ROHRORIOICHORHHHCRCIIRRHCCCOIR() {
+        super();
+    }
+
+    @Override
+    @Nullable
+    public JsonElement IRHOORHHHHOHCCCHORHCICHIIHHCII() {
+        return null;
+    }
+
+    @Override
+    public JsonElement provide() {
+        return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC().HHOOIRRROIHOCRHHHOICCHCRRRORIR().provide();
+    }
+}
+

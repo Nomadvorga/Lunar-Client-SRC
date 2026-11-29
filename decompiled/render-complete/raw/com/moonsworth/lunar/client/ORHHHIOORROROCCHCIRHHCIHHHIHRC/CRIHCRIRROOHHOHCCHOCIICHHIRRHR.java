@@ -1,0 +1,39 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC;
+
+import com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.RHRIIIOICIOOICOHOIHHIIRORHORIR;
+import java.util.Optional;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+public interface CRIHCRIRROOHHOHCCHOCIICHHIRRHR {
+    @Nullable
+    public <T> T HRHHIHCRCCIORIOOIIHROOIIRHIOHH(RHRIIIOICIOOICOHOIHHIIRORHORIR<T> var1);
+
+    default public boolean RCORHCHCCORHIOICHIHCOOHHHOOHHH(RHRIIIOICIOOICOHOIHHIIRORHORIR<?> rHRIIIOICIOOICOHOIHHIIRORHORIR) {
+        return this.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(rHRIIIOICIOOICOHOIHHIIRORHORIR) != null;
+    }
+
+    default public <T> Optional<T> CORCRIRHROCICICHRHCIRCIHRHCIIO(RHRIIIOICIOOICOHOIHHIIRORHORIR<T> rHRIIIOICIOOICOHOIHHIIRORHORIR) {
+        return Optional.ofNullable(this.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(rHRIIIOICIOOICOHOIHHIIRORHORIR));
+    }
+
+    @NotNull
+    default public <T> T ORRHOCCIOCCOHRHRRCRHRCROROCIOI(RHRIIIOICIOOICOHOIHHIIRORHORIR<T> rHRIIIOICIOOICOHOIHHIIRORHORIR) {
+        T t2 = this.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(rHRIIIOICIOOICOHOIHHIIRORHORIR);
+        if (t2 == null) {
+            throw new RuntimeException("Trait ID " + rHRIIIOICIOOICOHOIHHIIRORHORIR.getId() + " hasn't been set!");
+        }
+        return t2;
+    }
+
+    @Contract(value="_,!null->!null; _,_->_")
+    default public <T> T OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(RHRIIIOICIOOICOHOIHHIIRORHORIR<T> rHRIIIOICIOOICOHOIHHIIRORHORIR, T t2) {
+        T t3 = this.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(rHRIIIOICIOOICOHOIHHIIRORHORIR);
+        return t3 != null ? t3 : t2;
+    }
+}
+

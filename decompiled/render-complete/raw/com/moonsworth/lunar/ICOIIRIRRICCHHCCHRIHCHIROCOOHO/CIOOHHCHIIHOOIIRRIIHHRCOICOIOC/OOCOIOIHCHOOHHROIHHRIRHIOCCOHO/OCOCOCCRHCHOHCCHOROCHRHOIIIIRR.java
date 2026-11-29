@@ -1,0 +1,156 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import java.io.Serializable;
+
+public class OCOCOCCRHCHOHCCHOROCHRHOIIIIRR
+implements Serializable {
+    private static final long CHRRHHRICIRCRCCHRCIORIIHRCOICC = 2L;
+    @Deprecated
+    public static final int HHRORIRCOCCIRHHRRCRRIRCORIHCRH = 500;
+    public static final OCOCOCCRHCHOHCCHOROCHRHOIIIIRR RRIHOOCROORROROHRIOOCORHROHCHR = new OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRHCRIOCICCIHHICHCHHCHOCOOOCOC(), -1L, -1L, -1, -1);
+    protected final long OCIOOHHRCOCOCOHRCROHICIRRRRRHI;
+    protected final long COHRICHOOIROHRRCIOHRCRCOHRCIRR;
+    protected final int HRRCCHOCIORRHOOIOIOIHHOOIRORIO;
+    protected final int CRIRHRHOHORHCICCHIOHCHROIOCCIC;
+    protected final ICOIIRIRRICCHHCCHRIHCHIROCOOHO RROOHOHRRIRCIORRCIOOICIOIROCHO;
+    protected transient String IROHHHOHROOIOOHICOCOCRRROIHOCC;
+
+    public OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO, long l, int n, int n2) {
+        this(iCOIIRIRRICCHHCCHRIHCHIROCOOHO, -1L, l, n, n2);
+    }
+
+    public OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO, long l, long l2, int n, int n2) {
+        super();
+        if (iCOIIRIRRICCHHCCHRIHCHIROCOOHO == null) {
+            iCOIIRIRRICCHHCCHRIHCHIROCOOHO = ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRHCRIOCICCIHHICHCHHCHOCOOOCOC();
+        }
+        this.RROOHOHRRIRCIORRCIOOICIOIROCHO = iCOIIRIRRICCHHCCHRIHCHIROCOOHO;
+        this.OCIOOHHRCOCOCOHRCROHICIRRRRRHI = l;
+        this.COHRICHOOIROHRRCIOHRCRCOHRCIRR = l2;
+        this.HRRCCHOCIORRHOOIOIOIHHOOIRORIO = n;
+        this.CRIRHRHOHORHCICCHIOHCHROIOCCIC = n2;
+    }
+
+    @Deprecated
+    public OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(Object object, long l, int n, int n2) {
+        this(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR.ICIRCOCOCIOCCCOHHIHHOIRHICRCHC(object), l, n, n2);
+    }
+
+    @Deprecated
+    public OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(Object object, long l, long l2, int n, int n2) {
+        this(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR.ICIRCOCOCIOCCCOHHIHHOIRHICRCHC(object), l, l2, n, n2);
+    }
+
+    protected static ICOIIRIRRICCHHCCHRIHCHIROCOOHO ICIRCOCOCIOCCCOHHIHHOIRHICRCHC(Object object) {
+        if (object instanceof ICOIIRIRRICCHHCCHRIHCHIROCOOHO) {
+            return (ICOIIRIRRICCHHCCHRIHCHIROCOOHO)object;
+        }
+        return ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(false, object);
+    }
+
+    public ICOIIRIRRICCHHCCHRIHCHIROCOOHO CCHRIOOHCIHRRRIICIIIIORROOOCCI() {
+        return this.RROOHOHRRIRCIORRCIOOICIOIROCHO;
+    }
+
+    @Deprecated
+    public Object OCOROCHORCOHROHCIRCOCCOIHHHICO() {
+        return this.RROOHOHRRIRCIORRCIOOICIOIROCHO.IRHRCIHCOCOCIIIOROCROOHIHOICRO();
+    }
+
+    public int CIRCCRIIHCHIHHOCHICHCCORHIORCO() {
+        return this.HRRCCHOCIORRHOOIOIOIHHOOIRORIO;
+    }
+
+    public int HIOROIHCRHRCCOCIIOOORHCCCICHCI() {
+        return this.CRIRHRHOHORHCICCHIOHCHROIOCCIC;
+    }
+
+    public long HHHCCHORICHROOROCRHHHCRIIOIIOR() {
+        return this.COHRICHOOIROHRRCIOHRCRCOHRCIRR;
+    }
+
+    public long CCCOOCRCRCRIICCOIRIOOIROHHCHCO() {
+        return this.OCIOOHHRCOCOCOHRCROHICIRRRRRHI;
+    }
+
+    public String RHCICOIIIROOOCROOHOCRRHCRCIRHC() {
+        if (this.IROHHHOHROOIOOHICOCOCRRROIHOCC == null) {
+            this.IROHHHOHROOIOOHICOCOCRRROIHOCC = this.RROOHOHRRIRCIORRCIOOICIOIROCHO.RICOHICIHHOIOCHROOOICHHHCCIIRH();
+        }
+        return this.IROHHHOHROOIOOHICOCOCRRROIHOCC;
+    }
+
+    public String HHHOORICOHRHCRORRROICOIHOCHCRI() {
+        return this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(new StringBuilder(40)).toString();
+    }
+
+    public StringBuilder CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(StringBuilder stringBuilder) {
+        if (this.RROOHOHRRIRCIORRCIOOICIOIROCHO.OOHCRORROCCRHORIRCOIICHORIOHRC()) {
+            stringBuilder.append("line: ");
+            if (this.HRRCCHOCIORRHOOIOIOIHHOOIRORIO >= 0) {
+                stringBuilder.append(this.HRRCCHOCIORRHOOIOIOIHHOOIRORIO);
+            } else {
+                stringBuilder.append("UNKNOWN");
+            }
+            stringBuilder.append(", column: ");
+            if (this.CRIRHRHOHORHCICCHIOHCHROIOCCIC >= 0) {
+                stringBuilder.append(this.CRIRHRHOHORHCICCHIOHCHROIOCCIC);
+            } else {
+                stringBuilder.append("UNKNOWN");
+            }
+        } else if (this.HRRCCHOCIORRHOOIOIOIHHOOIRORIO > 0) {
+            stringBuilder.append("line: ").append(this.HRRCCHOCIORRHOOIOIOIHHOOIRORIO);
+            if (this.CRIRHRHOHORHCICCHIOHCHROIOCCIC > 0) {
+                stringBuilder.append(", column: ");
+                stringBuilder.append(this.CRIRHRHOHORHCICCHIOHCHROIOCCIC);
+            }
+        } else {
+            stringBuilder.append("byte offset: #");
+            if (this.OCIOOHHRCOCOCOHRCROHICIRRRRRHI >= 0L) {
+                stringBuilder.append(this.OCIOOHHRCOCOCOHRCROHICIRRRRRHI);
+            } else {
+                stringBuilder.append("UNKNOWN");
+            }
+        }
+        return stringBuilder;
+    }
+
+    public int hashCode() {
+        int n = this.RROOHOHRRIRCIORRCIOOICIOIROCHO == null ? 1 : 2;
+        n ^= this.HRRCCHOCIORRHOOIOIOIHHOOIRORIO;
+        n += this.CRIRHRHOHORHCICCHIOHCHROIOCCIC;
+        n ^= (int)this.COHRICHOOIROHRRCIOHRCRCOHRCIRR;
+        return n += (int)this.OCIOOHHRCOCOCOHRCROHICIRRRRRHI;
+    }
+
+    public boolean equals(Object object) {
+        if (object == this) {
+            return true;
+        }
+        if (object == null) {
+            return false;
+        }
+        if (!(object instanceof OCOCOCCRHCHOHCCHOROCHRHOIIIIRR)) {
+            return false;
+        }
+        OCOCOCCRHCHOHCCHOROCHRHOIIIIRR oCOCOCCRHCHOHCCHOROCHRHOIIIIRR = (OCOCOCCRHCHOHCCHOROCHRHOIIIIRR)object;
+        if (this.RROOHOHRRIRCIORRCIOOICIOIROCHO == null ? oCOCOCCRHCHOHCCHOROCHRHOIIIIRR.RROOHOHRRIRCIORRCIOOICIOIROCHO != null : !this.RROOHOHRRIRCIORRCIOOICIOIROCHO.equals(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR.RROOHOHRRIRCIORRCIOOICIOIROCHO)) {
+            return false;
+        }
+        return this.HRRCCHOCIORRHOOIOIOIHHOOIRORIO == oCOCOCCRHCHOHCCHOROCHRHOIIIIRR.HRRCCHOCIORRHOOIOIOIHHOOIRORIO && this.CRIRHRHOHORHCICCHIOHCHROIOCCIC == oCOCOCCRHCHOHCCHOROCHRHOIIIIRR.CRIRHRHOHORHCICCHIOHCHROIOCCIC && this.COHRICHOOIROHRRCIOHRCRCOHRCIRR == oCOCOCCRHCHOHCCHOROCHRHOIIIIRR.COHRICHOOIROHRRCIOHRCRCOHRCIRR && this.OCIOOHHRCOCOCOHRCROHICIRRRRRHI == oCOCOCCRHCHOHCCHOROCHRHOIIIIRR.OCIOOHHRCOCOCOHRCROHICIRRRRRHI;
+    }
+
+    public String toString() {
+        String string = this.RHCICOIIIROOOCROOHOCRRHCRCIRHC();
+        StringBuilder stringBuilder = new StringBuilder(40 + string.length()).append("[Source: ").append(string).append("; ");
+        return this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(stringBuilder).append(']').toString();
+    }
+
+    static {
+    }
+}
+

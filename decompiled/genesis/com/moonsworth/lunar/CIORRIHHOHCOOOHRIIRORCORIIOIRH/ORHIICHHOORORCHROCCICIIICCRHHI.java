@@ -1,0 +1,45 @@
+package com.moonsworth.lunar.CIORRIHHOHCOOOHRIIRORCORIIOIRH;
+
+public class ORHIICHHOORORCHROCCICIIICCRHHI {
+   public static final int HICIHHOCRIHIOCRIRCRHCIICIHIOCH = 0;
+   public static final int ORIRCOORIRRROOCRIOIOHRIOIRRCOI = 1;
+   public static final int IOCHOCROOIROOCOHICRIOOROCHCOHI = 2;
+   public static final int HCRCCOOIRIIOHIRHIHRCCHIIOCIRCR = 3;
+   public static final int IIIRIIICRROIHROHIHROHIOCIHCIOH = 4;
+   public static final int HIRIRIRIRIRHOOIIIICORHOCHORCIO = 5;
+   public static final int COHCCOICCOORCRCCROOCIOIRRCCICR = 6;
+   public static final int RCRIIORRIORRCRORICIROOIICCCRRO = 7;
+   public static final int CRRCRIIOCRRCRIOORICHRCCHICHIII = 8;
+   public static final int ROORCCOCHORCCHOCIHCIRCHICIHRHH = 9;
+   public static final int ORCOROOHIHOCHCCCOCHRHCCIHHIRRO = 10;
+   public static final int RCHIHCCOIRCRIRCHIIOCIOIOHCCHHC = 11;
+   public static final int IICOCCICOIIIIRCOHIRHIHOIHHCHOI = 12;
+   public static final int OCORCRIOIOHORHRORHORICRHRHCOIH = 13;
+   public static final int IHRCOCORIIHRRCRROORRCIRORHHHHI = 14;
+   public static final int HCRROROOOCRORHCIOIIHHIIRHRCCRO = 15;
+   public static final int RHHCHOORCHORHRRRCIHCHHROHCOHRR = 16;
+   public static final int OROIOHHRIHOICOCIHCIOIOIRCOCICI = 17;
+   public static final int IOCOCCOIHORIHIROIROHOROCHIHHRH = 18;
+   public static final int HOCORCCHCOHCIHIOIHIRHCOHCHOHHO = 19;
+   public static final int ROOCICORCRCIRCIHIROICOHRRIHIOC = 20;
+   public static final int CCORHOICHCIHRIHHCIOCRHICCIOIRO = 21;
+   public static final int CCRCIICRHHOHCRICRCORIORCICCCIR = 22;
+   public static final int HCOIOOHOIROHRHROHCOORHHRRIHICH = 23;
+   public static final int ROIRRHCORHROIHRHHIRHCHRIOCIIIC = 24;
+   public static final int RCHOHHROCHHOOIHORHOIOORIROIOCI = 25;
+   public static final int HRIRIIICORIHOOCRIRRIHIIRCCOCOH = 26;
+   public static final int RCICOHIICIHRCOIHOIHIORRROCCHHO = 27;
+   public static final int CIHOOORIIIOOIIIIRRHHRICRRCIHII = 28;
+   public static final int RIICRICIHCCCOOIROORCCHRCRRRCHR = 29;
+   public static final int ICIIOCORCIOOORCCCOOOCIRIOIORIH = 30;
+   public static final int RCIOHOHHRRCHIRICHRRRHHOIROHCCH = 31;
+   public static final int OIRCHIHIOOHOHOCORHCRRCROCOHRCC = 32;
+   public static final int OCHRCOICHCCCOHCROIRICIICOICOII = 33;
+   public static final int ORHCHRRRCHIIHOCROCIRCOIORCOCIC = 34;
+   public static final int OOROIIIOCCRIRIIIIROIOIIRHICIOI = 35;
+   public static final int CIRCOOIHOIRHROICRHCHRIOOHHHHIC = 36;
+   public static final int OIRCICHICCRIRIRROHCCOICCRICIIR = 37;
+   public static final int HRRCIRORRCCROROHCCRHHHIORROICH = 38;
+   public static final int RCHIHCHOHHHORRIOHRCHOHHCCHOOIH = 39;
+   public static final int HIICHRCOOCRHHHCIHIHHIOIRCCIICI = 40;
+}

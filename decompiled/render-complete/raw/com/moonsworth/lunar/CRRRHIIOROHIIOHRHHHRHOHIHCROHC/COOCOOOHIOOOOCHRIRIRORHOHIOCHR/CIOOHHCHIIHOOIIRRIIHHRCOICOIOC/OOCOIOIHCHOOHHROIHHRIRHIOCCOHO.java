@@ -1,0 +1,13 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import org.jetbrains.annotations.Nullable;
+
+@FunctionalInterface
+public interface OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+    @Nullable
+    public com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHICOOOCRHRIIHHOHHCRHICHIHROC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO bridge$getData();
+}
+

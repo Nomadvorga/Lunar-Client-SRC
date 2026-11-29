@@ -1,0 +1,37 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.FutureTask;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+public class RRIICOOICHCROIHHHOHROHOIOROORH<V> extends FutureTask<V> implements CICRCCRIICCIIOHIIOHOCRRIHCOCHI<V> {
+   private final ORIRROORIIOOHHOHRIHCCRRHIORIOI HICIOIHIIHORCCCHIOIIIOHHHOHHHI = new ORIRROORIIOOHHOHRIHCCRRHIORIOI();
+
+   public static <V> RRIICOOICHCROIHHHOHROHOIOROORH<V> RCOORCCHCORROOCRICIICHHOIOROOI(Callable<V> var0) {
+      return new RRIICOOICHCROIHHHOHROHOIOROORH<>(var0);
+   }
+
+   public static <V> RRIICOOICHCROIHHHOHROHOIOROORH<V> CIHOHRHCCIIHROIICOIICCHCHRHHOH(Runnable var0, @Nullable V var1) {
+      return new RRIICOOICHCROIHHHOHROHOIOROORH<>(var0, (V)var1);
+   }
+
+   RRIICOOICHCROIHHHOHROHOIOROORH(Callable<V> var1) {
+      super(var1);
+   }
+
+   RRIICOOICHCROIHHHOHROHOIOROORH(Runnable var1, @Nullable V var2) {
+      super(var1, (V)var2);
+   }
+
+   @Override
+   public void addListener(Runnable var1, Executor var2) {
+      this.HICIOIHIIHORCCCHIOIIIOHHHOHHHI.add(var1, var2);
+   }
+
+   @Override
+   protected void done() {
+      this.HICIOIHIIHORCCCHIOIIIOHHHOHHHI.execute();
+   }
+}

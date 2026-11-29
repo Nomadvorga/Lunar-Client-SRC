@@ -1,0 +1,55 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import lombok.Generated;
+
+public enum CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    GL_ZERO(0),
+    GL_ONE(1),
+    GL_SRC_COLOR(768),
+    GL_ONE_MINUS_SRC_COLOR(769),
+    GL_DST_COLOR(774),
+    GL_ONE_MINUS_DST_COLOR(775),
+    GL_SRC_ALPHA(770),
+    GL_ONE_MINUS_SRC_ALPHA(771),
+    GL_DST_ALPHA(772),
+    GL_ONE_MINUS_DST_ALPHA(773),
+    GL_CONSTANT_COLOR(32769),
+    GL_ONE_MINUS_CONSTANT_COLOR(32770),
+    GL_CONSTANT_ALPHA(32771),
+    GL_ONE_MINUS_CONSTANT_ALPHA(32772),
+    GL_SRC_ALPHA_SATURATE(776),
+    GL_SRC1_COLOR(35065),
+    GL_ONE_MINUS_SRC1_COLOR(35066),
+    GL_SRC1_ALPHA(34185),
+    GL_ONE_MINUS_SRC1_ALPHA(35067);
+
+    final private int id;
+
+    public static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC fromId(int n) {
+        for (CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC : CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.values()) {
+            if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.id != n) continue;
+            return cIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        }
+        return null;
+    }
+
+    @Generated
+    public int getId() {
+        return this.id;
+    }
+
+    @Generated
+    private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(int n2) {
+        this.id = n2;
+    }
+
+    static {
+    }
+}
+

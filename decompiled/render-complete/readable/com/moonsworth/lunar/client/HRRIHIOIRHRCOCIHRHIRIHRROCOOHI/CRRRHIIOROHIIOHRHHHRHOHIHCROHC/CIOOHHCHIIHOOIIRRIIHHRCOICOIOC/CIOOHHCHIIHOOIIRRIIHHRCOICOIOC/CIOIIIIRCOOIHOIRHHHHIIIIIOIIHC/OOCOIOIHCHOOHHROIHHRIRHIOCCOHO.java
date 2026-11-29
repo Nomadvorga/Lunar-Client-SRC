@@ -1,0 +1,116 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+
+public class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+implements ICOIIRIRRICCHHCCHRIHCHIROCOOHO {
+    public boolean OOCOCORIICOIRHRROOOROIRCHOHIHH;
+    public boolean IHRORHHCRIROOICRCOOICHIOROHOIO;
+    public boolean COOOOCOCORRICCCRHRCHHCHCHHCOOI = true;
+    public boolean HHHIHCROHICHHOCOICCCOOHCCROIIR = true;
+    public boolean RCRORRRCORIHRCHOOOHRCCCHIOIIRO;
+    public boolean HOIHCRHCRRHRHIHOCIIIRIIICRRHHR;
+    public boolean HORIHRIOORHROHHORHIROOOIIHOHCC;
+    public float IHOHOHIOHHOIOCHIHCOORHOIIIICRR;
+    public float HICRHCOCCRHCROCCICOHHIOOOOOCIH;
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO() {
+        super();
+    }
+
+    @Override
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JsonElement jsonElement, com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        if (!jsonElement.isJsonObject()) {
+            return super.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(jsonElement, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+        }
+        JsonObject jsonObject = jsonElement.getAsJsonObject();
+        if (jsonObject.has("position")) {
+            this.OOCOCORIICOIRHRROOOROIRCHOHIHH = jsonObject.get("position").getAsBoolean();
+        }
+        if (jsonObject.has("rotation")) {
+            this.IHRORHHCRIROOICRCOOICHIOROHOIO = jsonObject.get("rotation").getAsBoolean();
+        }
+        if (jsonObject.has("scale")) {
+            this.COOOOCOCORRICCCRHRCHHCHCHHCOOI = jsonObject.get("scale").getAsBoolean();
+        }
+        if (jsonObject.has("scale_billboard")) {
+            this.HHHIHCROHICHHOCOICCCOOHCCROIIR = jsonObject.get("scale_billboard").getAsBoolean();
+        }
+        if (jsonObject.has("direction")) {
+            this.RCRORRRCORIHRCHOOOHRCCCHIOIIRO = jsonObject.get("direction").getAsBoolean();
+        }
+        if (jsonObject.has("acceleration")) {
+            this.HOIHCRHCRRHRHIHOCIIIRIIICRRHHR = jsonObject.get("acceleration").getAsBoolean();
+        }
+        if (jsonObject.has("gravity")) {
+            this.HORIHRIOORHROHHORHIROOOIIHOHCC = jsonObject.get("gravity").getAsBoolean();
+        }
+        if (jsonObject.has("linear_velocity")) {
+            this.IHOHOHIOHHOIOCHIHCOORHOIIIICRR = jsonObject.get("linear_velocity").getAsFloat();
+        }
+        if (jsonObject.has("angular_velocity")) {
+            this.HICRHCOCCRHCROCCICOHHIOOOOOCIH = jsonObject.get("angular_velocity").getAsFloat();
+        }
+        return super.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(jsonObject, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+    }
+
+    @Override
+    public JsonElement RRHRCOCOCRRIHCCCCOCROOHIRHHRHI() {
+        JsonObject jsonObject = new JsonObject();
+        if (this.OOCOCORIICOIRHRROOOROIRCHOHIHH) {
+            jsonObject.addProperty("position", true);
+        }
+        if (this.IHRORHHCRIROOICRCOOICHIOROHOIO) {
+            jsonObject.addProperty("rotation", true);
+        }
+        if (this.COOOOCOCORRICCCRHRCHHCHCHHCOOI) {
+            jsonObject.addProperty("scale", true);
+        }
+        if (this.HHHIHCROHICHHOCOICCCOOHCCROIIR) {
+            jsonObject.addProperty("scale_billboard", true);
+        }
+        if (this.RCRORRRCORIHRCHOOOHRCCCHIOIIRO) {
+            jsonObject.addProperty("direction", true);
+        }
+        if (this.HOIHCRHCRRHRHIHOCIIIRIIICRRHHR) {
+            jsonObject.addProperty("acceleration", true);
+        }
+        if (this.HORIHRIOORHROHHORHIROOOIIHOHCC) {
+            jsonObject.addProperty("gravity", true);
+        }
+        if (this.IHOHOHIOHHOIOCHIHCOORHOIIIICRR != 0.0f) {
+            jsonObject.addProperty("linear_velocity", Float.valueOf(this.IHOHOHIOHHOIOCHIHCOORHOIIIICRR));
+        }
+        if (this.HICRHCOCCRHCROCCICOHHIOOOOOCIH != 0.0f) {
+            jsonObject.addProperty("angular_velocity", Float.valueOf(this.HICRHCOCCRHCROCCICOHHIOOOOOCIH));
+        }
+        return jsonObject;
+    }
+
+    @Override
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OICOHRCIORCORICCRRCCRORIHRHRCR = this.OOCOCORIICOIRHRROOOROIRCHOHIHH;
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CROHCOOIOOOIICOORCROHIRCRIOICH = this.IHRORHHCRIROOICRCOOICHIOROHOIO;
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOOICCRIIIOHIIHOCHOHCRHIHCHOOR = this.COOOOCOCORRICCCRHRCHHCHCHHCOOI;
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OHCHORRICCOCOCORRCOHOCIHHOIOOC = this.HHHIHCROHICHHOCOICCCOOHCCROIIR;
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RCIHHHRIRRCRHIRRHRIRHIHIRCOICC = this.RCRORRRCORIHRCHOOOHRCCCHIOIIRO;
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HHRRRRRCRIIOIHRCICHCCHRHCOOHIO = this.HOIHCRHCRRHRHIHOCIIIRIIICRRHHR;
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HORIHRIOORHROHHORHIROOOIIHOHCC = this.HORIHRIOORHROHHORHIROOOIIHOHCC;
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.IHOHOHIOHHOIOCHIHCOORHOIIIICRR = this.IHOHOHIOHHOIOCHIHCOORHOIIIICRR;
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HICRHCOCCRHCROCCICOHHIOOOOOCIH = this.HICRHCOCCRHCROCCICOHHIOOOOOCIH;
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+    }
+
+    @Override
+    public int OICIIIRCCRHCIRRCCCCIIICOOIHOIC() {
+        return 1000;
+    }
+}
+

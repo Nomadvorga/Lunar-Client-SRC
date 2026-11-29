@@ -1,0 +1,52 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RCRCIRCCHIIHOCCRRICHICCCRHRHIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RCRCIRCCHIIHOCCRRICHICCCRHRHIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+import com.moonsworth.lunar.client.util.COCOIIIHIRCIHIRRROHHRIRIHHOOCR;
+
+public class IHRRIHORRHOCOIOROOCIHROHHCOIRH
+implements ICOIIRIRRICCHHCCHRIHCHIROCOOHO {
+    public IHRRIHORRHOCOIOROOCIHROHHCOIRH() {
+        super();
+    }
+
+    @Override
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(HRIIORRRCCIIHRRIOHOHHIHROCIOHI hRIIORRRCCIIHRRIOHOHHIHROCIOHI, float f, int n, OCOCOCCRHCHOHCCHOROCHRHOIIIIRR oCOCOCCRHCHOHCCHOROCHRHOIIIIRR) {
+        float f2;
+        float f3 = hRIIORRRCCIIHRRIOHOHHIHROCIOHI.getWidth();
+        boolean bl = (double)f3 / 1.5 > (double)(f2 = hRIIORRRCCIIHRRIOHOHHIHROCIOHI.getHeight());
+        float f4 = bl ? f3 : f2;
+        float f5 = 0.0f;
+        float f6 = 0.0f;
+        int n2 = (int)(8.0f + (bl ? f3 / f2 : f2 / f3));
+        float f7 = f4 / (float)n2;
+        float f8 = 1.0f / (float)n2;
+        for (int i = 0; i < n2; ++i) {
+            float f9;
+            float f10;
+            float f11;
+            if (bl) {
+                f11 = f8 * (float)(i + 1);
+                f10 = COCOIIIHIRCIHIRRROHHRIRIHHOOCR.HRCICCIHHCRCROOIHHCIIHRHOIHOOI(f / f11, 0.0f, 1.0f);
+                f9 = f2 * f10 / 2.0f;
+                this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, f5, f6, Math.min(f7, f4), f9, n);
+                this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, f5, hRIIORRRCCIIHRRIOHOHHIHROCIOHI.getHeight() - f9, Math.min(f7, f4), f9, n);
+                f5 += f7;
+                f4 -= f7;
+                continue;
+            }
+            f11 = f8 * (float)(i + 1);
+            f10 = COCOIIIHIRCIHIRRROHHRIRIHHOOCR.HRCICCIHHCRCROOIHHCIIHRHOIHOOI(f / f11, 0.0f, 1.0f);
+            f9 = f3 * f10 / 2.0f;
+            this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, f5, f6, f9, Math.min(f7, f4), n);
+            this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, hRIIORRRCCIIHRRIOHOHHIHROCIOHI.getWidth() - f9, f6, f9, Math.min(f7, f4), n);
+            f6 += f7;
+            f4 -= f7;
+        }
+    }
+}
+

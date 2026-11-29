@@ -1,0 +1,265 @@
+{
+  "schema": "source-repair-evidence-v1",
+  "group": 2,
+  "files": [
+    {
+      "source": "com/lunarclient/adventure/pattern/StylePattern.java",
+      "originalSha256": "f023452b3d264bb3848ced6b6841b019a71b7e309620e51ef68bf01b8f9eb08a",
+      "recoveredSha256": "e943aa67f066fdbca2177e1570d4ee643909884dd9d44dbd5559662a57151d74",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove the empty CFR static initializer block, which is illegal inside an interface. Preserve every field initializer, lambda and method body.",
+          "evidence": [
+            "Original baseline: decompiled/render-complete/readable/com/lunarclient/adventure/pattern/StylePattern.java; SHA256 matches sourceCoverage.",
+            "javap -c -p -s -classpath lunar-original.jar com.lunarclient.adventure.pattern.StylePattern: <clinit>()V offsets 0-56 consist of invokedynamic/putstatic pairs for IS_EMPTY, NOT_EMPTY, HAS_COLOR, HAS_SHADOW_COLOR, HAS_CLICK_EVENT, HAS_HOVER_EVENT and HAS_INSERTION, followed by return; these assignments remain represented by the existing field initializers.",
+            "Full bytecode: decompiled/recovered-overlay-evidence/group-2-javap-00.txt; parse result: decompiled/recovered-overlay-evidence/group-2-parse.json."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors. Parse-only validation is not attribution, successful compilation, runtime testing or behavior/binary parity.",
+        "Unrelated CFR output was preserved; no original JAR classes were executed."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "originalSha256": "81abfbbddbc369943c1ed068d8bbf706f39f8bf3fd24b8f251df850bb917a854",
+      "recoveredSha256": "2636b163be9e5f13f0c22081a7785fc7b1b4c1b38e75c8fcdf2a55344724d53e",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace the two impossible jumps into an ASCII fast loop with a labeled Java block and breaks to the shared non-ASCII encoder. Restore missing int and byte[] local declarations, retaining CFR local names, buffer flushes, surrogate handling, byte emission and final pointer assignment.",
+          "evidence": [
+            "javap owner: com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC; full dump: decompiled/recovered-overlay-evidence/group-2-javap-01.txt.",
+            "write([CII)V: local slots 4/5/6 are int/byte[]/int at offsets 46-67. Initial character load 95-101 and if_icmpge at 108 jump to shared encoder 193. ASCII scan 151-190 branches back to outer loop 68 at 157, or to encoder 193 at 176. The new block1 break preserves those two entries and ASCII exhaustion preserves the outer-loop edge.",
+            "write(Ljava/lang/String;II)V: corresponding local setup offsets 50-71; initial charAt load 99-107; if_icmpge 114 targets encoder 201. ASCII scan 157-198 returns to outer loop 72 at 163 or targets encoder 201 at 184.",
+            "Original baseline is the same source-relative path under decompiled/render-complete/readable; its SHA256 matches sourceCoverage. Repaired methods were not replaced by stubs."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors; compilation, checked-exception declarations, obfuscated symbol attribution and runtime/binary parity were not validated.",
+        "Unrelated CFR bridge methods and other existing decompiler artifacts remain. No original JAR classes were executed."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "originalSha256": "44836e31ae8d5d05fff56db6a4cdfa3826db0d7e4fec03277ce10cb2e2f5cb0c",
+      "recoveredSha256": "4df0678de2520c726dcc33b2d29924684da4cd41f393607a4c88b8e722103e58",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace the void-typed EnumMap instantiator local with IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH and merge the null and factory-result assignments into that same local. Preserve the generic-key check and constructor arguments.",
+          "evidence": [
+            "javap owner: com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO; full dump: decompiled/recovered-overlay-evidence/group-2-javap-02.txt.",
+            "Exact CIOOHHCHIIHOOIIRRIIHHRCOICOIOC overload and descriptor are at group-2-javap-02.txt lines 2627-2628 (second parameter COOCOOOHIOOOOCHRIRIRORHOHIOCHR.RRHICHRIRRRCORIIIOICHIOIROCCRO). Offsets 100-110 store null into slot 12 for EnumMap.class; offsets 113-119 invoke the instantiator factory and store its IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH result into slot 12 for subclasses; offsets 139-152 pass slot 12 into the deserializer constructor.",
+            "Only three executable/declaration lines in this 200543-byte baseline were repaired, plus the overlay writer's final blank-line normalization; original sourceCoverage SHA256 was verified."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors. Parse success does not establish semantic attribution, compilation or parity.",
+        "Existing same-simple-name imports, casts, generics and other CFR artifacts elsewhere in this large class are unchanged and may fail attribution."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CRHICOOOCRHRIIHHOHHCRHICHIHROC.java",
+      "originalSha256": "e6234854f0ce1c0c2e9f27115c160f78de1555e59de0730c9a837b5446ee500a",
+      "recoveredSha256": "1506c968c7ac72b7151e787da4718b969751533fb907a535910cffd365dce16e",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Repair both UTF-8 writer overloads with labeled exits from the ASCII scan to the existing shared encoder and restore their missing local types. Retain the class's own static illegal-character helper and all existing surrogate, flush and buffer updates.",
+          "evidence": [
+            "javap owner: com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CRHICOOOCRHRIIHHOHHCRHICHIHROC; full dump: decompiled/recovered-overlay-evidence/group-2-javap-03.txt.",
+            "write([CII)V: int pointer, byte[] buffer and int boundary are loaded into slots 4-6 at offsets 46-67. Initial non-ASCII branch 108 and scan non-ASCII branch 176 both target encoder 193; scan exhaustion at 157 targets outer loop 68. The labeled block implements those exact edges.",
+            "write(Ljava/lang/String;II)V: local setup offsets 50-71; initial non-ASCII branch 114 and scan branch 184 target encoder 201; scan exhaustion 163 targets outer loop 72. Original non-ASCII and surrogate calculations were preserved.",
+            "Original readable-source SHA256 matches sourceCoverage; parse details are in decompiled/recovered-overlay-evidence/group-2-parse.json."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors. No attribution, compilation, runtime testing or binary/behavior parity claim.",
+        "Existing CFR checked-exception signatures and bridge artifacts were not broadly rewritten. No original classes were executed."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "originalSha256": "d79563f4f17afa0378d29e8c0c83b31afa1d763f1e9715c9b32aa5b28b8ae574",
+      "recoveredSha256": "3d2283ed2bbc0f680238c350bfc41ed942fdffb179f46051f64fa6b569b041e8",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove the empty illegal interface static block. Preserve the SYSTEM field's complete lambda initializer and resolve method declaration.",
+          "evidence": [
+            "javap -c -p -s -classpath lunar-original.jar com.moonsworth.lunar.client.CICIOCIOOCROCIORCRHOHHRRIOOHHI.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC: <clinit>()V offsets 0 invokedynamic resolve, 5 putstatic SYSTEM and 8 return are already represented by the retained SYSTEM field initializer.",
+            "Full bytecode: decompiled/recovered-overlay-evidence/group-2-javap-04.txt. Original readable SHA256 matches sourceCoverage."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors. This is not a compile or behavior/parity validation; no original classes were executed."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OIHIOOCCCHCCROOIHIRCOIIRRRHRCC.java",
+      "originalSha256": "d173a0ce8e5b56dd9b6064e973851e6886b5441bdd683b4dea4010e90644e3c7",
+      "recoveredSha256": "1d25392722e47b031ada40e5a3a63cb11499c3bf3b99bb7de52c633ef2d51ee8",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove the void suffix local and restore the single mutable String used for an entity ID suffix: retain the complete value when length is at most three, otherwise assign its final three characters, then concatenate that value into the name property.",
+          "evidence": [
+            "javap owner: com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OIHIOOCCCHCCROOIHIRCOIIRRRHRCC; provide()Lcom/google/gson/JsonElement; full dump: decompiled/recovered-overlay-evidence/group-2-javap-05.txt.",
+            "provide offsets 216-223 load get() as a String into slot 4; 225-231 compare length with 3; 234-246 replace slot 4 with substring(length-3); 261-264 consume the entity name and that same slot 4 in the concatenation. Existing world-player enumeration, exception logging and JSON properties remain intact."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors. No semantic attribution, compilation, original-class execution or behavior/binary parity verification."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "originalSha256": "9d5af876f08e9afc9c9c1f39a2ce5eee1aa763997dc737e79fa075b80fe6af8e",
+      "recoveredSha256": "17696bb960b3afe14b8a12e5c88000b8ec0da06c1a00a52f3f411318d499ac39",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Restore the nullable String party-leader accumulator instead of a void local and discarded shadow assignments. Preserve the scan's last eligible token selection and its membership/leader updates.",
+          "evidence": [
+            "javap owner: com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC; method CCIHRCIHIIRIRCCRORROORHRRRICCC (exact descriptor in decompiled/recovered-overlay-evidence/group-2-javap-06.txt lines 144-145).",
+            "Offsets 151-152 initialize slot 6 to null; token tests at 180-200 skip the bullet and rank-prefix tokens; 203-205 assign each eligible String to slot 6; 213-235 test and use that same slot for Set.add and the leader field."
+          ]
+        },
+        {
+          "description": "Restore array casts where CFR reused Object locals for String[] values, and reconnect the split boolean declarations to the one actual join/remove flag used later in this same method.",
+          "evidence": [
+            "The same method's aaload and arraylength operations establish the String[] uses at offsets 154-178, 296-320, 397-417, 447-454, 545-568, 657-661, 686-690, 715-719, 757-761 and 799-803.",
+            "Offsets 625-629 initialize the join flag in slot 6 to false. Writes at 666-667 and 695-696 set it true, writes at 737-738, 779-780 and 821-822 set it false, and 854-855 set it true for the regex branch. Reads from that same slot at 921 and later control leader initialization and final membership changes. The prior bl3 through bl8 shadow declarations were merged into the existing bl local.",
+            "Full dump: decompiled/recovered-overlay-evidence/group-2-javap-06.txt. Chat patterns, string literals, state-reset branches and scheduling logic remain unchanged."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors. Known obfuscation/import/type collisions are not resolved by parsing; compilation and runtime/binary parity remain unverified.",
+        "No algorithms or stub methods were introduced; repairs follow the observed local-slot data flow. No original JAR classes were executed."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/IOHORHROICOIIHOCIHCRCCIOHHIHRH/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "originalSha256": "ddb27f409fc0d73a1894fcf348720ae7fc0ac8ebd26b31ca4a3092b5514aa400",
+      "recoveredSha256": "253ea98c3c97994ad5a15ebdb82e0af95e347f23cb9a4dffc20f6364a18f01b8",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace malformed goto/else and LambdaMetafactory pseudo-Java with the bytecode's short-circuit condition and a bound BooleanSupplier method reference. Restore missing String, boolean, float, resource-location and inferred render-context local declarations while preserving drawing operations and coordinates.",
+          "evidence": [
+            "Exact bytecode owner: com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.IOHORHROICOIIHOCIHCRCCIOHHIHRH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC. Its render CIOOHHCHIIHOOIIRRIIHHRCOICOIOC method and exact descriptor are at decompiled/recovered-overlay-evidence/group-2-javap-7-nested-2.txt lines 18-19.",
+            "Render offsets 42-79: background flag true jumps from 44 to false at 78; otherwise isConditionalOrTrue executes at 68, with false from 71 also targeting 78 and true from 74 reaching slot 7 at 79. This proves !var6_6 && conditionalSupplier, including evaluation order.",
+            "Render invokedynamic at 63 uses bootstrap 0. decompiled/recovered-overlay-evidence/group-2-bootstrap-07.txt records REF_invokeVirtual com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRROCOHOCHOCHHCOCRCRHCOROOIIIR:()Ljava/lang/Boolean; adapted to ()Z. A bound method reference preserves the requireNonNull receiver check at 59.",
+            "Local slots and operations: String slot 5 at 21-28; boolean slots 6/7/8 at 30-108; float width/height slots 9/10/11 at 110-179; render context slot 12 at 198-202; float and resource-location reuse of slot 13 at 209-220, 296-323 and 342-364; final float slot 14 at 366-377. Original render invocation remains at 379-403."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors. The same-simple-name outer/inner class collision and other obfuscated attribution problems are preserved; compilation is not claimed.",
+        "Render-context type uses Java local-variable inference from the original getter. No render execution, screenshot comparison, behavior parity or binary parity was performed."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "originalSha256": "24ed646c2bbf3f0da823413a1460f43b5847afa56276c33fc4b8ac6f1296416d",
+      "recoveredSha256": "ec37bbae43098a6b58df9781b367281146a671b834677c7e9c9e82e96baea32e",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace the void pack-index local and disconnected boolean initializer with an int local initialized to zero. Preserve the existing pack-list iteration, ZIP names, file copies and increment.",
+          "evidence": [
+            "javap owner: com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC; method is the unique public static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC, with exact declaration/descriptor at decompiled/recovered-overlay-evidence/group-2-javap-08.txt lines 1452-1453.",
+            "Offsets 345-346 initialize int slot 14 with iconst_0/istore; 348-357 compare it against list parameter slot 4 size; 360-364 use it in List.get; 380-382 use it for the packs ZIP-entry name; 409 increments it and 412 returns to condition 348. The pre-existing object local name was retained with the correct int type."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors. Existing CFR exception-signature, import/type and other attribution issues were not broadly repaired.",
+        "Compilation, archive output comparison, original-class execution and binary/behavior parity are unverified."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "originalSha256": "3336f367cb3e18a5d0a0c3c1b556b78258cebabfac6197450bf294a8bf17604a",
+      "recoveredSha256": "65208a6eaa3df433186b62a006c97375c80ae789f64f8ced789bf950b1aec799",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove two void merge artifacts and reconnect the route-normalization transformations to the existing per-segment String variable. Preserve the default :0 suffix, player-prefixed fallback condition and semicolon concatenation.",
+          "evidence": [
+            "javap owner: com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO; CRRCHRHORORHHROHICCOCHCOROHHIC(Ljava/lang/String;)Ljava/lang/String; full dump: decompiled/recovered-overlay-evidence/group-2-javap-09.txt.",
+            "Offsets 40-45 store each segment in slot 7; 60-77 test ':' and store the suffixed segment back into slot 7. Offsets 84-98 derive playerName-segment into slot 9; 100-145 perform the original route/fallback checks; 148-150 replace slot 7 with slot 9 only on success; 152-155 append slot 7. This is one mutable String, not the separate void/object/shadow variables emitted by CFR."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors. Symbol attribution, successful compilation and behavior/binary parity are not established; no original classes were executed."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI.java",
+      "originalSha256": "d83357524677049463a3c18acec1bf4be44ea21d25479fd8f730633b0159f95d",
+      "recoveredSha256": "968806e0007f01e875bf67ef2adc9703df357fd59fa59d51cecc6c8d3827b78e",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Replace the impossible fully qualified binary name in the nested class declaration with its actual simple name and restore the constructor name from CFR's cfr_renamed_0 artifact. No methods or data structures were removed or stubbed.",
+          "evidence": [
+            "Exact nested bytecode owner: com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC; decompiled/recovered-overlay-evidence/group-2-javap-10-nested-2.txt declares its private <init>()V at lines 240-241, with Object.<init> at 1, Int2ObjectOpenHashMap initialization at 4-12 and return at 15. Its map initializer remains at the field declaration.",
+            "The enclosing owner and factory OHCHCRIHIOORCICIIICRRHRCICROOO are retained in decompiled/recovered-overlay-evidence/group-2-javap-10.txt. The deeper nested record bytecode was retained separately in group-2-javap-10-nested-3.txt; its source body was not rewritten."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors; this status describes syntax repair only.",
+        "The deeper nested class still has the same simple name as its enclosing nested class. Binary-name return-type spellings, direct extends Record and ObjectMethods bootstrap pseudo-calls are preserved CFR attribution/compilation limitations. No compile or parity claim is made."
+      ]
+    },
+    {
+      "source": "com/moonsworth/lunar/client/util/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java",
+      "originalSha256": "6aea63c95fe00f3df09214da5652254bba4d8f7e78de12fd993f032aa873e4dd",
+      "recoveredSha256": "b355aebf027f43dd91c88d1f224b8b52a51746f233065b52dba79914562075ba",
+      "status": "REPAIRED",
+      "parseStatus": "PARSED",
+      "repairs": [
+        {
+          "description": "Remove the void texture-name local and restore mutation of the existing String before Set.add. Preserve the version gate, prefix/path/extension normalization, domain concatenation, null handling and predicate checks.",
+          "evidence": [
+            "javap owner: com.moonsworth.lunar.client.util.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.ICOIIRIRRICCHHCCHRIHCHIROCOOHO; CIOOHHCHIIHOOIIRRIIHHRCOICOIOC([Ljava/lang/String;Ljava/util/Set;Ljava/util/function/Predicate;)V; full dump: decompiled/recovered-overlay-evidence/group-2-javap-11.txt.",
+            "Offsets 22-27 load each input String into slot 7; offsets 29-49 apply null/predicate filters; 52-56 skip normalization below MC_VERSION 1; 59-157 normalize the resource path; 159-173 concatenate domain and path and overwrite slot 7; 175-178 pass slot 7 to Set.add. Thus the unnormalized original is retained when the version branch skips normalization."
+          ]
+        },
+        {
+          "description": "Restore the nested map-holder's simple class declaration and constructor name, replacing a qualified binary declaration and cfr_renamed_0 constructor artifact.",
+          "evidence": [
+            "Exact nested owner: com.moonsworth.lunar.client.util.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.ICOIIRIRRICCHHCCHRIHCHIROCOOHO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC; its public <init>()V invokes Object.<init> at offset 1, initializes the HashMap at offsets 4-12, and returns at 15, as recorded in decompiled/recovered-overlay-evidence/group-2-javap-11-nested-2.txt. The deeper nested record is recorded in group-2-javap-11-nested-3.txt and was preserved."
+          ]
+        }
+      ],
+      "limitations": [
+        "JDK 25.0.4 JavacTask.parse passed with zero errors; no attribution, compilation or runtime/binary parity verification.",
+        "Same-simple-name nested class collisions, direct extends Record and ObjectMethods bootstrap pseudo-calls remain as pre-existing CFR semantic limitations. No original classes were executed."
+      ]
+    }
+  ]
+}

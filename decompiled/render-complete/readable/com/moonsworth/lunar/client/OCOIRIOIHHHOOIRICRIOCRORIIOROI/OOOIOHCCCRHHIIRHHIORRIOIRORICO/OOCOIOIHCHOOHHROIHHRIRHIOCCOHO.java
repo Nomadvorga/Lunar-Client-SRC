@@ -1,0 +1,118 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  io.netty.util.internal.ConcurrentSet
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
+import com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import io.netty.util.internal.ConcurrentSet;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+import lombok.Generated;
+
+public class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+extends com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC>
+implements CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC,
+OOOIOHCCCRHHIIRHHIORRIOIRORICO {
+    final private CRRRHIIOROHIIOHRHHHRHOHIHCROHC IOHOORHRCHIORROIOCICROHCHIOCIC = new CRRRHIIOROHIIOHRHHHRHOHIHCROHC();
+    final private Set<Integer> CCROIOOHIHIROIRHRHHRIOCIOIHHCI = new ConcurrentSet();
+    private Map<String, com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> CCOCCRCIRCHHRRRHHIIHOHCRRCOHII = new HashMap<String, com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO>();
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO() {
+        super();
+    }
+
+    @Override
+    public void init() {
+        super.init();
+        this.IOHICCCIICRHRCRRRHROIHCOCIOICI();
+        this.ICRORRRHIRCRCOHCCRRIIHRHROIOIO();
+    }
+
+    @Override
+    protected Set<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> ROIOOIHCHOICRHIOIICRIIHCOCCORR() {
+        return new LinkedHashSet<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC>();
+    }
+
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        super.IROOOHHROICCHORCICOCRCORHIRROH().add(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+        this.ICRORRRHIRCRCOHCCRRIIHRHROIOIO();
+    }
+
+    public boolean OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        return this.CCROIOOHIHIROIRHRHHRIOCIOIHHCI.contains(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getId());
+    }
+
+    @Override
+    public String CHHCIHCHCHIIHOCICIICHHCRCOOOOI() {
+        return "alert_manager.json";
+    }
+
+    @Override
+    public void load(JsonObject jsonObject) {
+        for (JsonElement jsonElement : jsonObject.getAsJsonArray("dismissed")) {
+            this.CCROIOOHIHIROIRHRHHRIOCIOIHHCI.add(jsonElement.getAsInt());
+        }
+    }
+
+    @Override
+    public void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(JsonObject jsonObject) {
+        JsonArray jsonArray = new JsonArray();
+        for (Integer n : this.CCROIOOHIHIROIRHRHHRIOCIOIHHCI) {
+            jsonArray.add(new JsonPrimitive(n));
+        }
+        jsonObject.add("dismissed", jsonArray);
+    }
+
+    public void HHHIHHHCCHIORIOORIHOICHOORCOOR(Integer n) {
+        CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC2 = this.IROOOHHROICCHORCICOCRCORHIRROH().stream().filter(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC -> cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getId() == n.intValue()).findFirst().orElse(null);
+        if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC2 == null || !cIOOHHCHIIHOOIIRRIIHHRCOICOIOC2.OCHRHIIHIIOCIRCCRRIICRHRCHHRHR()) {
+            return;
+        }
+        this.CCROIOOHIHIROIRHRHHRIOCIOIHHCI.add(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC2.getId());
+        this.ICRORRRHIRCRCOHCCRRIIHRHROIOIO();
+        OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$submit(this::HHRCIRORROORRCRIICRRHCROCOHOOH);
+    }
+
+    public void ICRORRRHIRCRCOHCCRRIIHRHROIOIO() {
+        JsonArray jsonArray = new JsonArray();
+        for (Object object : this.IROOOHHROICCHORCICOCRCORHIRROH()) {
+            jsonArray.add(((CIOOHHCHIIHOOIIRRIIHHRCOICOIOC)object).provide());
+        }
+        this.IOHOORHRCHIORROIOCICROHCHIOCIC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR("alerts", jsonArray);
+        JsonArray jsonArray2 = new JsonArray();
+        for (Integer n : this.CCROIOOHIHIROIRHRHHRIOCIOIHHCI) {
+            jsonArray2.add(n);
+        }
+        this.IOHOORHRCHIORROIOCICROHCHIOCIC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR("dismissed", jsonArray2);
+    }
+
+    @Override
+    @Generated
+    public CRRRHIIOROHIIOHRHHHRHOHIHCROHC OIHORHCRHIIHROHCIHIIIICCRIOORI() {
+        return this.IOHOORHRCHIORROIOCICROHCHIOCIC;
+    }
+
+    @Generated
+    public Map<String, com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> getColors() {
+        return this.CCOCCRCIRCHHRRRHHIIHOHCRRCOHII;
+    }
+
+    @Generated
+    public void OICHIRCRICRRCCOCCIRIIOCOOHOHCR(Map<String, com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> map) {
+        this.CCOCCRCIRCHHRRRHHIIHOHCRRCOHII = map;
+    }
+}
+

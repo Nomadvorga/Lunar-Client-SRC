@@ -1,0 +1,104 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  org.lwjgl.util.opus.Opus
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COIRICIRIIORIRCORHOHICHOHHHRHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.RRHICHRIRRRCORIIIOICHIOIROCCRO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import com.moonsworth.lunar.client.ORROHCOIIRHIHRRRICICIHOOCIOIRO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.ShortBuffer;
+import org.lwjgl.actually3.BufferUtils;
+import org.lwjgl.util.opus.Opus;
+
+public class ICOIIRIRRICCHHCCHRIHCHIROCOOHO
+extends CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+    private static final com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC CRRIOROOOIHRHHRCORHORCRHHICHHR = com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.MONO16;
+    private final Object IIHOIROICOCHIIOIIHCORIHIRCOOCR;
+    private final CIOOHHCHIIHOOIIRRIIHHRCOICOIOC RRIOIOHOHRCCOIHHOOIHHHHOCRHRRI = OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HROOHCOIOIOCOHHHCIOHHOOCRHROOR();
+
+    public ICOIIRIRRICCHHCCHRIHCHIROCOOHO(com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        super();
+        this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.frequency = 48000;
+        this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.bytesPerSample = CRRIOROOOIHRHHRCORHORCRHHICHHR.getBytesPerSample();
+        this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.channels = CRRIOROOOIHRHHRCORHORCRHHICHHR.getChannels();
+        this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.frameSize = 960;
+        String string = (String)cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOHIIOHRIICROIRIHOOIORIORIRIOO().get();
+        try {
+            if (!cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOHIIOHRIICROIRIHOOIORIORIRIOO().IHRRICHHHICOOCIOHICRROOHIROHIR().call().contains(string)) {
+                string = "default";
+                cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOHIIOHRIICROIRIHOOIORIORIRIOO().RCOOHCHOIROIOIOHIOHIHIOOIRHOOR(string);
+            }
+        }
+        catch (Exception exception) {
+            exception.printStackTrace();
+        }
+        if (string.equalsIgnoreCase("default") || string.isEmpty()) {
+            string = null;
+        }
+        this.IIHOIROICOCHIIOIIHCORIHIRCOOCR = this.RRIOIOHOHRCCOIHHOOIHHHHOCRHRRI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(string, this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.frequency, CRRIOROOOIHRHHRCORHORCRHHICHHR.getAlFormat(), this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.frameSize * this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.channels * 4);
+        if (this.IIHOIROICOCHIIOIIHCORIHIRCOOCR == null || this.IIHOIROICOCHIIOIIHCORIHIRCOOCR == Long.valueOf(0L)) {
+            throw new IllegalStateException("Failed to open the microphone device.");
+        }
+        this.ORRCIOCIOHHICHOHCHOIIRRICCHOCR();
+    }
+
+    @Override
+    public void start() {
+        this.RRIOIOHOHRCCOIHHOOIHHHHOCRHRRI.OHICCRROROHOORIOHHOIHIHHIRCOHC(this.IIHOIROICOCHIIOIIHCORIHIRCOOCR);
+        int n = this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.frameSize * this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.channels;
+        int n2 = n * this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.bytesPerSample;
+        ByteBuffer byteBuffer = BufferUtils.createByteBuffer(n2).order(ByteOrder.LITTLE_ENDIAN);
+        ByteBuffer byteBuffer2 = BufferUtils.createByteBuffer(n2).order(ByteOrder.LITTLE_ENDIAN);
+        byte[] byArray = new byte[n2];
+        ShortBuffer shortBuffer = byteBuffer.asShortBuffer();
+        this.COOCOOOHIOOOOCHRIRIRORHOHIOCHR(() -> {
+            while (!Thread.currentThread().isInterrupted()) {
+                int n = this.RRIOIOHOHRCCOIHHOOIHHHHOCRHRRI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this.IIHOIROICOCHIIOIIHCORIHIRCOOCR, 786);
+                while (n >= this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.frameSize) {
+                    n -= this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.frameSize;
+                    this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH(this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.IRCHIHICCOCIROHHOORRRRIROIICIO() + (long)this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.frameSize * 1000L / (long)this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.frequency);
+                    this.RRIOIOHOHRCCOIHHOOIHHHHOCRHRRI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this.IIHOIROICOCHIIOIIHCORIHIRCOOCR, byteBuffer, this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.frameSize);
+                    if (this.CCHRRIRROICCRCOCOICCORHRHORIHR()) continue;
+                    try {
+                        byteBuffer2.clear();
+                        int n2 = Opus.opus_encode((long)this.CORHIORRRIHIIIHIHCIRHOCHHRRICC, (ShortBuffer)shortBuffer, (int)this.OHRRHCRORRCHRIRICIRHHRHROOIIHR.frameSize, (ByteBuffer)byteBuffer2);
+                        byteBuffer2.get(byArray, 0, n2);
+                        for (DataOutputStream dataOutputStream : this.IHCHIHCIHRIIHROORIIIOCHHCCROHO) {
+                            RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(dataOutputStream, n2);
+                            dataOutputStream.write(byArray, 0, n2);
+                        }
+                    }
+                    catch (IOException iOException) {
+                        CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(iOException, "Rewind");
+                    }
+                }
+                try {
+                    Thread.sleep(5L);
+                }
+                catch (InterruptedException interruptedException) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        });
+    }
+
+    @Override
+    public void stop() {
+        super.stop();
+        this.RRIOIOHOHRCCOIHHOOIHHHHOCRHRRI.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(this.IIHOIROICOCHIIOIIHCORIHIRCOOCR);
+        this.RRIOIOHOHRCCOIHHOOIHHHHOCRHRRI.COCIOCRRHIIRIROIHICIROOIIHCHIR(this.IIHOIROICOCHIIOIIHCORIHIRCOOCR);
+    }
+
+    static {
+    }
+}
+

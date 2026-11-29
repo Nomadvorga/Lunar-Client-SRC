@@ -1,0 +1,33 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.moonsworth.lunar.ichor.util.RRHICHRIRRRCORIIIOICHIOIROCCRO
+ */
+package com.moonsworth.lunar.client.HHIICHROIRHHCIRCIIOCOOHICCRIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.client.HHIICHROIRHHCIRCIIOCOOHICCRIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+import com.moonsworth.lunar.ichor.util.RRHICHRIRRRCORIIIOICHIOIROCCRO;
+
+public class COCICIOHOOIIHHHIRCHORHIIHOHRIR
+implements HRIIORRRCCIIHRRIOHOHHIHROCIOHI {
+    public COCICIOHOOIIHHHIRCHORHIIHOHRIR() {
+        super();
+    }
+
+    @Override
+    public boolean HRIIHIRIRHRHCRRHOIIRRRRCIRHRHH(int n) {
+        return n == 1;
+    }
+
+    @Override
+    public boolean RHCICIHCRHOOHCHOIHIIHRCOOHIIIO(int n) {
+        return true;
+    }
+
+    @RRHICHRIRRRCORIIIOICHIOIROCCRO
+    public static double call(double d) {
+        return d < 0.0 ? Math.ceil(d) : Math.floor(d);
+    }
+}
+

@@ -1,0 +1,626 @@
+diff --git "a/decompiled\\render-complete\\readable\\com\\lunarclient\\adventure\\pattern\\StylePattern.java" "b/decompiled\\recovered-overlay\\com\\lunarclient\\adventure\\pattern\\StylePattern.java"
+index 629254f..0a83280 100644
+--- "a/decompiled\\render-complete\\readable\\com\\lunarclient\\adventure\\pattern\\StylePattern.java"
++++ "b/decompiled\\recovered-overlay\\com\\lunarclient\\adventure\\pattern\\StylePattern.java"
+@@ -88,9 +88,6 @@ extends Matchable {
+         return new Builder();
+     }
+ 
+-    static {
+-    }
+-
+     public static class Builder {
+         @Nullable
+         private @Nullable Predicate<@Nullable TextColor> colorPredicate = null;
+@@ -432,4 +429,3 @@ extends Matchable {
+         }
+     }
+ }
+-
+diff --git "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java" "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java"
+index 5618177..c7b5c5d 100644
+--- "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java"
++++ "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java"
+@@ -101,6 +101,7 @@ extends Writer {
+      */
+     @Override
+     public void write(char[] var1_1, int var2_2, int var3_3) {
++        int var4_4;
+         if (var3_3 < 2) {
+             if (var3_3 == 1) {
+                 this.write(var1_1[var2_2]);
+@@ -113,18 +114,20 @@ extends Writer {
+             this.write(this.RIIOIRRICIHIIORRIOCRCHRIIRCRHC(var4_4));
+         }
+         var4_4 = this.RHCOHHCORHCIHCRRHIHHORIROCOCHO;
+-        var5_5 = this.OCCOOCORHROIHIICRCICICCRHIRCRC;
+-        var6_6 = this.HRCCORIRCHCHCRCRIHCHOIHOCHCIOO;
++        byte[] var5_5 = this.OCCOOCORHROIHIICRCICICCRHIRCRC;
++        int var6_6 = this.HRCCORIRCHCHCRCRIHCHOIHOCHCIOO;
+         var3_3 += var2_2;
+         block0: while (var2_2 < var3_3) {
+             if (var4_4 >= var6_6) {
+                 this.CICROIOHROROHCOCOIRCHOOOOROOHI.write(var5_5, 0, var4_4);
+                 var4_4 = 0;
+             }
+-            if ((var7_7 = var1_1[var2_2++]) >= 128) ** GOTO lbl28
++            int var7_7;
++            block1: {
++            if ((var7_7 = var1_1[var2_2++]) >= 128) break block1;
+             var5_5[var4_4++] = (byte)var7_7;
+-            var8_8 = var3_3 - var2_2;
+-            var9_9 = var6_6 - var4_4;
++            int var8_8 = var3_3 - var2_2;
++            int var9_9 = var6_6 - var4_4;
+             if (var8_8 > var9_9) {
+                 var8_8 = var9_9;
+             }
+@@ -134,9 +137,10 @@ extends Writer {
+                     var5_5[var4_4++] = (byte)var7_7;
+                     continue;
+                 }
+-lbl28:
+-                // 3 sources
+-
++                break block1;
++            }
++            continue block0;
++            }
+                 if (var7_7 < 2048) {
+                     var5_5[var4_4++] = (byte)(192 | var7_7 >> 6);
+                     var5_5[var4_4++] = (byte)(128 | var7_7 & 63);
+@@ -163,7 +167,6 @@ lbl28:
+                 var5_5[var4_4++] = (byte)(128 | var7_7 >> 6 & 63);
+                 var5_5[var4_4++] = (byte)(128 | var7_7 & 63);
+                 continue block0;
+-            }
+         }
+         this.RHCOHHCORHCIHCRRHIHHORIROCOCHO = var4_4;
+     }
+@@ -217,6 +220,7 @@ lbl28:
+      */
+     @Override
+     public void write(String var1_1, int var2_2, int var3_3) {
++        int var4_4;
+         if (var3_3 < 2) {
+             if (var3_3 == 1) {
+                 this.write(var1_1.charAt(var2_2));
+@@ -229,18 +233,20 @@ lbl28:
+             this.write(this.RIIOIRRICIHIIORRIOCRCHRIIRCRHC(var4_4));
+         }
+         var4_4 = this.RHCOHHCORHCIHCRRHIHHORIROCOCHO;
+-        var5_5 = this.OCCOOCORHROIHIICRCICICCRHIRCRC;
+-        var6_6 = this.HRCCORIRCHCHCRCRIHCHOIHOCHCIOO;
++        byte[] var5_5 = this.OCCOOCORHROIHIICRCICICCRHIRCRC;
++        int var6_6 = this.HRCCORIRCHCHCRCRIHCHOIHOCHCIOO;
+         var3_3 += var2_2;
+         block0: while (var2_2 < var3_3) {
+             if (var4_4 >= var6_6) {
+                 this.CICROIOHROROHCOCOIRCHOOOOROOHI.write(var5_5, 0, var4_4);
+                 var4_4 = 0;
+             }
+-            if ((var7_7 = var1_1.charAt(var2_2++)) >= 128) ** GOTO lbl28
++            int var7_7;
++            block1: {
++            if ((var7_7 = var1_1.charAt(var2_2++)) >= 128) break block1;
+             var5_5[var4_4++] = (byte)var7_7;
+-            var8_8 = var3_3 - var2_2;
+-            var9_9 = var6_6 - var4_4;
++            int var8_8 = var3_3 - var2_2;
++            int var9_9 = var6_6 - var4_4;
+             if (var8_8 > var9_9) {
+                 var8_8 = var9_9;
+             }
+@@ -250,9 +256,10 @@ lbl28:
+                     var5_5[var4_4++] = (byte)var7_7;
+                     continue;
+                 }
+-lbl28:
+-                // 3 sources
+-
++                break block1;
++            }
++            continue block0;
++            }
+                 if (var7_7 < 2048) {
+                     var5_5[var4_4++] = (byte)(192 | var7_7 >> 6);
+                     var5_5[var4_4++] = (byte)(128 | var7_7 & 63);
+@@ -279,7 +286,6 @@ lbl28:
+                 var5_5[var4_4++] = (byte)(128 | var7_7 >> 6 & 63);
+                 var5_5[var4_4++] = (byte)(128 | var7_7 & 63);
+                 continue block0;
+-            }
+         }
+         this.RHCOHHCORHCIHCRRHIHHORIROCOCHO = var4_4;
+     }
+@@ -314,4 +320,3 @@ lbl28:
+     static {
+     }
+ }
+-
+diff --git "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java" "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java"
+index 2aa71cb..5c4c540 100644
+--- "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java"
++++ "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java"
+@@ -918,11 +918,11 @@ implements Serializable {
+         if ((rOHRORIOICHORHHHCRCIIRRHCCCOIR = this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.RRHICHRIRRRCORIIIOICHIOIROCCRO)object, oOOIOHCCCRHHIIRHHIORRIOIRORICO, cRRRHIIOROHIIOHRHHHRHOHIHCROHC, iHRRIHORRHOCOIOROOCIHROHHCOIRH, hRIIORRRCCIIHRRIOHOHHIHROCIOHI, rOHRORIOICHORHHHCRCIIRRHCCCOIR2)) == null) {
+             Class<?> clazz = ((com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH)object).ICROHCCRRIOROOIIRIICRRIOOHOHOR();
+             if (EnumMap.class.isAssignableFrom(clazz)) {
+-                void var12_14;
++                IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH var12_14;
+                 if (clazz == EnumMap.class) {
+-                    Object object2 = null;
++                    var12_14 = null;
+                 } else {
+-                    IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH iOIHHCOIHRCIOHIHCOHIIHCRHHRCOH = this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cRIHCRIRROOHHOHCCHOCIICHHIRRHR, cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
++                    var12_14 = this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cRIHCRIRROOHHOHCCHOCIICHHIRRHR, cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+                 }
+                 if (!hCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OORIRHCCHOHHRRHCRCHROHICOHICHI()) {
+                     throw new IllegalArgumentException("Cannot construct EnumMap; generic (key) type not available");
+@@ -1574,4 +1574,3 @@ implements Serializable {
+         }
+     }
+ }
+-
+diff --git "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\HRIIORRRCCIIHRRIOHOHHIHROCIOHI\\CRHICOOOCRHRIIHHOHHCRHICHIHROC.java" "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\HRIIORRRCCIIHRRIOHOHHIHROCIOHI\\CRHICOOOCRHRIIHHOHHCRHICHIHROC.java"
+index cb1dc53..2316d11 100644
+--- "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\HRIIORRRCCIIHRRIOHOHHIHROCIOHI\\CRHICOOOCRHRIIHHOHHCRHICHIHROC.java"
++++ "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\HRIIORRRCCIIHRRIOHOHHIHROCIOHI\\CRHICOOOCRHRIIHHOHHCRHICHIHROC.java"
+@@ -80,6 +80,7 @@ extends Writer {
+      */
+     @Override
+     public void write(char[] var1_1, int var2_2, int var3_3) {
++        int var4_4;
+         if (var3_3 < 2) {
+             if (var3_3 == 1) {
+                 this.write(var1_1[var2_2]);
+@@ -92,18 +93,20 @@ extends Writer {
+             this.write(this.RIIOIRRICIHIIORRIOCRCHRIIRCRHC(var4_4));
+         }
+         var4_4 = this.RHCOHHCORHCIHCRRHIHHORIROCOCHO;
+-        var5_5 = this.OCCOOCORHROIHIICRCICICCRHIRCRC;
+-        var6_6 = this.IIHHROHRIHRIHROHRHIOIROHRIROHO;
++        byte[] var5_5 = this.OCCOOCORHROIHIICRCICICCRHIRCRC;
++        int var6_6 = this.IIHHROHRIHRIHROHRHIOIROHRIROHO;
+         var3_3 += var2_2;
+         block0: while (var2_2 < var3_3) {
+             if (var4_4 >= var6_6) {
+                 this.CICROIOHROROHCOCOIRCHOOOOROOHI.write(var5_5, 0, var4_4);
+                 var4_4 = 0;
+             }
+-            if ((var7_7 = var1_1[var2_2++]) >= 128) ** GOTO lbl28
++            int var7_7;
++            block1: {
++            if ((var7_7 = var1_1[var2_2++]) >= 128) break block1;
+             var5_5[var4_4++] = (byte)var7_7;
+-            var8_8 = var3_3 - var2_2;
+-            var9_9 = var6_6 - var4_4;
++            int var8_8 = var3_3 - var2_2;
++            int var9_9 = var6_6 - var4_4;
+             if (var8_8 > var9_9) {
+                 var8_8 = var9_9;
+             }
+@@ -113,9 +116,10 @@ extends Writer {
+                     var5_5[var4_4++] = (byte)var7_7;
+                     continue;
+                 }
+-lbl28:
+-                // 3 sources
+-
++                break block1;
++            }
++            continue block0;
++            }
+                 if (var7_7 < 2048) {
+                     var5_5[var4_4++] = (byte)(192 | var7_7 >> 6);
+                     var5_5[var4_4++] = (byte)(128 | var7_7 & 63);
+@@ -142,7 +146,6 @@ lbl28:
+                 var5_5[var4_4++] = (byte)(128 | var7_7 >> 6 & 63);
+                 var5_5[var4_4++] = (byte)(128 | var7_7 & 63);
+                 continue block0;
+-            }
+         }
+         this.RHCOHHCORHCIHCRRHIHHORIROCOCHO = var4_4;
+     }
+@@ -196,6 +199,7 @@ lbl28:
+      */
+     @Override
+     public void write(String var1_1, int var2_2, int var3_3) {
++        int var4_4;
+         if (var3_3 < 2) {
+             if (var3_3 == 1) {
+                 this.write(var1_1.charAt(var2_2));
+@@ -208,18 +212,20 @@ lbl28:
+             this.write(this.RIIOIRRICIHIIORRIOCRCHRIIRCRHC(var4_4));
+         }
+         var4_4 = this.RHCOHHCORHCIHCRRHIHHORIROCOCHO;
+-        var5_5 = this.OCCOOCORHROIHIICRCICICCRHIRCRC;
+-        var6_6 = this.IIHHROHRIHRIHROHRHIOIROHRIROHO;
++        byte[] var5_5 = this.OCCOOCORHROIHIICRCICICCRHIRCRC;
++        int var6_6 = this.IIHHROHRIHRIHROHRHIOIROHRIROHO;
+         var3_3 += var2_2;
+         block0: while (var2_2 < var3_3) {
+             if (var4_4 >= var6_6) {
+                 this.CICROIOHROROHCOCOIRCHOOOOROOHI.write(var5_5, 0, var4_4);
+                 var4_4 = 0;
+             }
+-            if ((var7_7 = var1_1.charAt(var2_2++)) >= 128) ** GOTO lbl28
++            int var7_7;
++            block1: {
++            if ((var7_7 = var1_1.charAt(var2_2++)) >= 128) break block1;
+             var5_5[var4_4++] = (byte)var7_7;
+-            var8_8 = var3_3 - var2_2;
+-            var9_9 = var6_6 - var4_4;
++            int var8_8 = var3_3 - var2_2;
++            int var9_9 = var6_6 - var4_4;
+             if (var8_8 > var9_9) {
+                 var8_8 = var9_9;
+             }
+@@ -229,9 +235,10 @@ lbl28:
+                     var5_5[var4_4++] = (byte)var7_7;
+                     continue;
+                 }
+-lbl28:
+-                // 3 sources
+-
++                break block1;
++            }
++            continue block0;
++            }
+                 if (var7_7 < 2048) {
+                     var5_5[var4_4++] = (byte)(192 | var7_7 >> 6);
+                     var5_5[var4_4++] = (byte)(128 | var7_7 & 63);
+@@ -258,7 +265,6 @@ lbl28:
+                 var5_5[var4_4++] = (byte)(128 | var7_7 >> 6 & 63);
+                 var5_5[var4_4++] = (byte)(128 | var7_7 & 63);
+                 continue block0;
+-            }
+         }
+         this.RHCOHHCORHCIHCRRHIHHORIROCOCHO = var4_4;
+     }
+@@ -294,4 +300,3 @@ lbl28:
+         return this.java_io_Writer_append(c);
+     }
+ }
+-
+diff --git "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\CICIOCIOOCROCIORCRHOHHRRIOOHHI\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java" "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\CICIOCIOOCROCIORCRHOHHRRIOOHHI\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java"
+index f156a79..56167f6 100644
+--- "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\CICIOCIOOCROCIORCRHOHHRRIOOHHI\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java"
++++ "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\CICIOCIOOCROCIORCRHOHHRRIOOHHI\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java"
+@@ -26,7 +26,4 @@ public interface CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+ 
+     public Optional<OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> resolve(CRRRHIIOROHIIOHRHHHRHOHIHCROHC var1);
+ 
+-    static {
+-    }
+ }
+-
+diff --git "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\COCIOCRRHIIRIROIHICIROOIIHCHIR\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\OIHIOOCCCHCCROOIHIRCOIIRRRHRCC.java" "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\COCIOCRRHIIRIROIHICIROOIIHCHIR\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\OIHIOOCCCHCCROOIHIRCOIIRRRHRCC.java"
+index 5b7a26b..b47aeb6 100644
+--- "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\COCIOCRRHIIRIROIHICIROOIIHCHIR\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\OIHIOOCCCHCCROOIHIRCOIIRRRHRCC.java"
++++ "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\COCIOCRRHIIRIROIHICIROOIIHCHIR\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\OIHIOOCCCHCCROOIHIRCOIIRRRHRCC.java"
+@@ -40,7 +40,6 @@ extends RRIIHIRHRCOROIRHHIRRIROHCOCRRH {
+             }
+         }
+         if (!((String)this.get()).isEmpty() && !((String)this.get()).contains("-")) {
+-            void var4_9;
+             String string;
+             object = null;
+             try {
+@@ -53,10 +52,10 @@ extends RRIIHIRHRCOROIRHHIRRIROHCOCRRH {
+                 object = "Entity";
+             }
+             if ((string = (String)this.get()).length() > 3) {
+-                String string2 = string.substring(string.length() - 3);
++                string = string.substring(string.length() - 3);
+             }
+             jsonObject = new JsonObject();
+-            jsonObject.addProperty("name", (String)object + " (" + (String)var4_9 + ")");
++            jsonObject.addProperty("name", (String)object + " (" + string + ")");
+             jsonObject.addProperty("uuid", (String)this.get());
+             jsonObject.addProperty("noAvatar", true);
+             jsonArray.add(jsonObject);
+@@ -71,4 +70,3 @@ extends RRIIHIRHRCOROIRHHIRRIROHCOCRRH {
+         return jsonObject2;
+     }
+ }
+-
+diff --git "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\IHRRIHORRHOCOIOROOCIHROHHCOIRH\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java" "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\IHRRIHORRHOCOIOROOCIHROHHCOIRH\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java"
+index 53bd04d..d5ba259 100644
+--- "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\IHRRIHORRHOCOIOROOCIHROHHCOIRH\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java"
++++ "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\IHRRIHORRHOCOIOROOCIHROHHCOIRH\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java"
+@@ -100,15 +100,15 @@ extends com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIH
+         }
+         CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC2 = cRRRHIIOROHIIOHRHHHRHOHIHCROHC = this.RIROICOHCIRCOCIRHIRCCCCRRCHRRO == null ? new CRRRHIIOROHIIOHRHHHRHOHIHCROHC() : this.RIROICOHCIRCOCIRHIRCCCCRRCHRRO;
+         if (string2.startsWith("Party Leader: ")) {
+-            void bl2;
++            String bl2;
+             object3 = string2.replace("Party Leader: ", "").split(" ");
+-            Object object2 = null;
++            bl2 = null;
+             object = object3;
+             n = ((String[])object).length;
+             for (int i = 0; i < n; ++i) {
+-                String string3 = object[i];
++                String string3 = ((String[])object)[i];
+                 if (string3.equals("\u25cf") || string3.startsWith("[")) continue;
+-                String string4 = string3;
++                bl2 = string3;
+             }
+             if (bl2 != null) {
+                 cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHIOHOHCROIOHIOROOCHCOOOICCCH.add((String)bl2);
+@@ -117,7 +117,7 @@ extends com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIH
+         }
+         if (string2.startsWith("Party Leader: ") || string2.startsWith("Party Members: ") || string2.startsWith("Party Moderators: ")) {
+             object3 = string2.replace("Party Leader: ", "").replace("Party Members: ", "").replace("Party Moderators: ", "").split(" ");
+-            String[] stringArray = object3;
++            String[] stringArray = (String[])object3;
+             int n2 = stringArray.length;
+             for (n = 0; n < n2; ++n) {
+                 String string5 = stringArray[n];
+@@ -127,13 +127,13 @@ extends com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIH
+         }
+         if (string2.startsWith("The party was transferred to ")) {
+             object3 = string2.replace("The party was transferred to ", "").split(" by ");
+-            String[] stringArray = object3[0].split(" ");
++            String[] stringArray = ((String[])object3)[0].split(" ");
+             cRRRHIIOROHIIOHRHHHRHOHIHCROHC.IIHHICORORRCHHOCICICIHCCHHIHHC = stringArray[stringArray.length - 1];
+         }
+         if (string.startsWith("\u00a7eYou have joined") && string.endsWith("'s \u00a7eparty!")) {
+             String string6;
+             object3 = string.split(" ");
+-            cRRRHIIOROHIIOHRHHHRHOHIHCROHC.IIHHICORORRCHHOCICICIHCCHHIHHC = string6 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(object3[((String[])object3).length - 2].replace("'s", ""));
++            cRRRHIIOROHIIOHRHHHRHOHIHCROHC.IIHHICORORRCHHOCICICIHCCHHIHHC = string6 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(((String[])object3)[((String[])object3).length - 2].replace("'s", ""));
+             cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHIOHOHCROIOHIOROOCHCOOOICCCH.clear();
+             cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHIOHOHCROIOHIOROOCHCOOOICCCH.add(OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH().bridge$getName());
+             cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHIOHOHCROIOHIOROOCHCOOOICCCH.add(string6);
+@@ -141,41 +141,41 @@ extends com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIH
+         }
+         if (string.startsWith("\u00a7eYou'll be partying with:")) {
+             object3 = string2.replace("You'll be partying with: ", "").split(" ");
+-            for (String string7 : object3) {
++            for (String string7 : (String[])object3) {
+                 if ((string7 = string7.replace(",", "")).equals("\u25cf") || string7.startsWith("[")) continue;
+                 cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHIOHOHCROIOHIOROOCHCOOOICCCH.add(string7);
+             }
+             return cRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+         }
+         object3 = null;
+-        boolean bl3 = false;
++        bl = false;
+         if (string.startsWith("Party Finder \u00a7r\u00a7f> ") && string.contains("\u00a7r\u00a7ejoined the ")) {
+             object = string.split(" ");
+-            object3 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(object[3]);
+-            boolean bl4 = true;
++            object3 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(((String[])object)[3]);
++            bl = true;
+         }
+         if (string.endsWith(" \u00a7ejoined the party.")) {
+             object = string.split(" \u00a7ejoined the party.");
+-            object3 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(object[0]);
+-            boolean bl5 = true;
++            object3 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(((String[])object)[0]);
++            bl = true;
+         }
+         if (string.endsWith(" \u00a7ehas left the party.")) {
+             object = string.split(" \u00a7ehas left the party.");
+-            object3 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(object[0]);
++            object3 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(((String[])object)[0]);
+             cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHIOHOHCROIOHIOROOCHCOOOICCCH.remove(object3);
+-            boolean bl6 = false;
++            bl = false;
+         }
+         if (string.endsWith(" \u00a7ehas been removed from the party.")) {
+             object = string.split(" \u00a7ehas been removed from the party.");
+-            object3 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(object[0]);
++            object3 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(((String[])object)[0]);
+             cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHIOHOHCROIOHIOROOCHCOOOICCCH.remove(object3);
+-            boolean bl7 = false;
++            bl = false;
+         }
+         if (string.endsWith(" \u00a7ewas removed from your party because they disconnected")) {
+             object = string.split(" \u00a7ewas removed from your party because they disconnected");
+-            object3 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(object[0]);
++            object3 = CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRHCHHIIRRCCCRRRHOOCCOROCOIIHI(((String[])object)[0]);
+             cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHIOHOHCROIOHIOROOCHCOOOICCCH.remove(object3);
+-            boolean bl8 = false;
++            bl = false;
+         }
+         if (object3 == null && ((Matcher)(object = RIOHIHROCROCHHORIOHRROHRHHCIRI.matcher(string2))).matches()) {
+             object3 = ((Matcher)object).group(1);
+@@ -231,4 +231,3 @@ extends com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIH
+     static {
+     }
+ }
+-
+diff --git "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\IOHORHROICOIIHOCIHCRCCIOHHIHRH\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java" "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\IOHORHROICOIIHOCIHCRCCIOHHIHRH\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+index 30c9a49..9fdea8c 100644
+--- "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\IOHORHROICOIIHOCIHCRCCIOHHIHRH\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
++++ "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\IOHORHROICOIIHOCIHCRCCIOHHIHRH\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+@@ -100,30 +100,23 @@ extends com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOO
+             if (this.CIIHIRIRRROORCHHIIHOCCOOIRIHHC == null || ((String)this.CIIHIRIRRROORCHHIIHOCCOOIRIHHC).isEmpty()) {
+                 return;
+             }
+-            var5_5 = (String)this.CIIHIRIRRROORCHHIIHOCCOOIRIHHC;
+-            var6_6 = this.IRHCIOIRCRRORHICHHIHRRRCHIRHOH.CRROCOHOCHOCHHCOCRCRHCOROOIIIR();
+-            if (var6_6) ** GOTO lbl-1000
+-            if (this.RCHHIORIOCOOCCCRRCOHCRIRHICRIO.OIOHCIOCIHIIROICHCIHRIIOIIHOHO().isConditionalOrTrue((BooleanSupplier)LambdaMetafactory.metafactory(null, null, null, ()Z, CRROCOHOCHOCHHCOCRCRHCOROOIIIR(), ()Z)((com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)this.ORRIROOHIHICIHHOHICCCCOHIHHOIC))) {
+-                v0 = true;
+-            } else lbl-1000:
+-            // 2 sources
+-
+-            {
+-                v0 = var7_7 = false;
+-            }
++            String var5_5 = (String)this.CIIHIRIRRROORCHHIIHOCCOOIRIHHC;
++            boolean var6_6 = this.IRHCIOIRCRRORHICHHIHRRRCHIRHOH.CRROCOHOCHOCHHCOCRCRHCOROOIIIR();
++            boolean var7_7 = !var6_6 && this.RCHHIORIOCOOCCCRRCOHCRIRHICRIO.OIOHCIOCIHIIROICHCIHRIIOIIHOHO().isConditionalOrTrue(this.ORRIROOHIHICIHHOHICCCCOHIHHOIC::CRROCOHOCHOCHHCOCRCRHCOROOIIIR);
+             if (var7_7) {
+                 var5_5 = "[" + (String)var5_5 + "]";
+             }
+-            var8_8 = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.this.CRHHRRHIOIHHOROHCIRHHHOOIHIRRR.CRROCOHOCHOCHHCOCRCRHCOROOIIIR();
+-            var9_9 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO().bridge$getStringWidth((String)var5_5);
++            boolean var8_8 = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.this.CRHHRRHIOIHHOROHCIRHHHOOIHIRRR.CRROCOHOCHOCHHCOCRCRHCOROOIIIR();
++            float var9_9 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO().bridge$getStringWidth((String)var5_5);
+             this.OHICCRROROHOORIOHHOIHIHHIRCOHC(var9_9 + 8.0f + (float)(var8_8 != false ? (Integer)this.RHRRHIRCOOCRIRRCOICHCICIOHHOCH.get() : 0), ((Integer)this.RHRRHIRCOOCRIRRCOICHCICIOHHOCH.get()).intValue());
+-            var10_10 = this.getWidth();
+-            var11_11 = this.getHeight();
++            float var10_10 = this.getWidth();
++            float var11_11 = this.getHeight();
+             if (var8_8) {
+                 var2_2 += var11_11;
+                 var10_10 -= var11_11;
+             }
+-            var12_12 = var1_1.OOICIOIRHOIOORIHORHORCIOOHIICR();
++            var var12_12 = var1_1.OOICIOIRHOIOORIHORHORCIOOHIICR();
++            float var13_13;
+             if (var6_6) {
+                 var13_13 = var8_8 != false ? var11_11 : 0.0f;
+                 this.OOCOOHIOOOCROCOCCRORIROOHCOHIH.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var12_12, var2_2 - var13_13, var3_3, var10_10 + var13_13, var11_11);
+@@ -132,11 +125,11 @@ extends com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOO
+                 }
+             }
+             if (var8_8) {
+-                var13_14 = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.this.RIIHOIHHICHHHOOHCIHCRCICOOIHOC == null ? CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.this.OHRIOCOIRRORCIRCOHCIIIHHRIRCRH : CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.this.RIIHOIHHICHHHOOHCIHCRCICOOIHOC;
++                HHHIHHHCCHIORIOORIHOICHOORCOOR var13_14 = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.this.RIIHOIHHICHHHOOHCIHCRCICOOIHOC == null ? CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.this.OHRIOCOIRRORCIRCOHCIIIHHRIRCRH : CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.this.RIIHOIHHICHHHOOHCIHCRCICOOIHOC;
+                 ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var12_12, var13_14, var11_11 / 2.0f, var2_2 - var11_11, var3_3, -1);
+             }
+             var13_13 = var3_3 + (var11_11 / 1.88f - (float)OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO().HRORHRCOCCRRRCOOCICOOIIHHOIORO() / 2.0f + 0.5f);
+-            var14_15 = this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var2_2, var10_10, var9_9, var6_6);
++            float var14_15 = this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var2_2, var10_10, var9_9, var6_6);
+             this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var12_12, this, var5_5, var14_15, var13_13, var7_7, this.HHIORIOCRORIROCOIIRRRICCIRICOI.CRROCOHOCHOCHHCOCRCRHCOROOIIIR(), var6_6);
+         }
+ 
+@@ -172,4 +165,3 @@ extends com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOO
+         }
+     }
+ }
+-
+diff --git "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\ROOHICICCOOOCHOHCCRCCIRHCHOHCI\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java" "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\ROOHICICCOOOCHOHCCRCCIRHCHOHCI\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java"
+index 461be76..0d1c6f2 100644
+--- "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\ROOHICICCOOOCHOHCCRCCIRHCHOHCI\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java"
++++ "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\ROOHICICCOOOCHOHCCRCCIRHCHOHCI\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java"
+@@ -481,7 +481,7 @@ implements CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+         } while (file3.exists());
+         OHICCRROROHOORIOHHOIHIHHIRCOHC.IICCHRIRRHIRRCHCOORHHICCIRIORR.mkdirs();
+         try (ZipOutputStream zipOutputStream = new ZipOutputStream((OutputStream)new FileOutputStream(file3), StandardCharsets.UTF_8);){
+-            void object;
++            int object;
+             zipOutputStream.setLevel(9);
+             CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(file, zipOutputStream, "packets.dat");
+             zipOutputStream.putNextEntry(new ZipEntry("metadata.json"));
+@@ -502,7 +502,7 @@ implements CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+                     zipOutputStream.closeEntry();
+                 }
+             }
+-            boolean i = false;
++            object = 0;
+             while (object < list2.size()) {
+                 File file5 = list2.get((int)object);
+                 zipOutputStream.putNextEntry(new ZipEntry("packs/" + (int)object));
+@@ -656,4 +656,3 @@ implements CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+     static {
+     }
+ }
+-
+diff --git "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\RRRHHRIRCHOHIRORRCRCHIROOHCHRO\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java" "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\RRRHHRIRCHOHIRORRCRCHIROOHCHRO\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java"
+index e5ff978..f21e551 100644
+--- "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\RRRHHRIRCHOHIRORRCRCHIROOHCHRO\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java"
++++ "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\RRRHHRIRCHOHIRORRCRCHIROOHCHRO\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java"
+@@ -73,25 +73,22 @@ public class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+         StringBuilder stringBuilder = new StringBuilder();
+         boolean bl = true;
+         for (String string2 : string.split(";")) {
+-            void object;
+             CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC2;
+-            void var7_10;
+             if (!bl) {
+                 stringBuilder.append(";");
+             }
+             bl = false;
+             if (!string2.contains(":")) {
+-                String string3 = string2 + ":0";
++                string2 = string2 + ":0";
+             }
+             com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC3 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH();
+-            String string4 = cRRRHIIOROHIIOHRHHHRHOHIHCROHC3.bridge$getName() + "-" + (String)var7_10;
+-            CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC4 = CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHHCRIOHIORHCORIHRORCCIOCRCICO((String)var7_10);
++            String string4 = cRRRHIIOROHIIOHRHHHRHOHIHCROHC3.bridge$getName() + "-" + string2;
++            CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC4 = CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHHCRIOHIORHCORIHRORCCIOCRCICO(string2);
+             if (cRRRHIIOROHIIOHRHHHRHOHIHCROHC4 != null && cRRRHIIOROHIIOHRHHHRHOHIHCROHC4.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cRRRHIIOROHIIOHRHHHRHOHIHCROHC).isEmpty() && (cRRRHIIOROHIIOHRHHHRHOHIHCROHC2 = CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHHCRIOHIORHCORIHRORCCIOCRCICO(string4)) != null && cRRRHIIOROHIIOHRHHHRHOHIHCROHC2.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cRRRHIIOROHIIOHRHHHRHOHIHCROHC).isPresent()) {
+-                String string5 = string4;
++                string2 = string4;
+             }
+-            stringBuilder.append((String)object);
++            stringBuilder.append(string2);
+         }
+         return stringBuilder.toString();
+     }
+ }
+-
+diff --git "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\ORHHHIOORROROCCHCIRHHCIHHHIHRC\\HRIIORRRCCIIHRRIOHOHHIHROCIOHI.java" "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\ORHHHIOORROROCCHCIRHHCIHHHIHRC\\HRIIORRRCCIIHRRIOHOHHIHROCIOHI.java"
+index 1838541..8442d7d 100644
+--- "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\ORHHHIOORROROCCHCIRHHCIHHHIHRC\\HRIIORRRCCIIHRRIOHOHHIHROCIOHI.java"
++++ "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\ORHHHIOORROROCCHCIRHHCIHHHIHRC\\HRIIORRRCCIIHRRIOHOHHIHROCIOHI.java"
+@@ -198,7 +198,7 @@ Iterable<ICOIIRIRRICCHHCCHRIHCHIROCOOHO<?>> {
+         return new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC();
+     }
+ 
+-    public static class com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
++    public static class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+         private final Int2ObjectMap<Supplier<?>> RICOCHOHCCRCRRIIHCIHCOIIRHCIOH = new Int2ObjectOpenHashMap();
+ 
+         public <T> com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHRIIIOICIOOICOHOIHHIIRORHORIR<T> rHRIIIOICIOOICOHOIHHIIRORHORIR, @Nullable Supplier<T> supplier) {
+@@ -266,7 +266,7 @@ Iterable<ICOIIRIRRICCHHCCHRIHCHIROCOOHO<?>> {
+         }
+ 
+         @Generated
+-        private cfr_renamed_0() {
++        private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() {
+             super();
+         }
+ 
+@@ -341,4 +341,3 @@ Iterable<ICOIIRIRRICCHHCCHRIHCHIROCOOHO<?>> {
+         }
+     }
+ }
+-
+diff --git "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\util\\HCOOHOOCIIIHOICIOCHCOCCOIIIIIH\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java" "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\util\\HCOOHOOCIIIHOICIOCHCOCCOIIIIIH\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java"
+index 8aa2853..6a86cc4 100644
+--- "a/decompiled\\render-complete\\readable\\com\\moonsworth\\lunar\\client\\util\\HCOOHOOCIIIHOICIOCHCOCCOIIIIIH\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java"
++++ "b/decompiled\\recovered-overlay\\com\\moonsworth\\lunar\\client\\util\\HCOOHOOCIIIHOICIOCHCOCCOIIIIIH\\ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java"
+@@ -128,7 +128,6 @@ extends CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+     private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(String[] stringArray, Set<String> set, @Nullable Predicate<String> predicate) {
+         if (stringArray != null) {
+             for (String string : stringArray) {
+-                void object;
+                 if (string == null || predicate != null && !predicate.test(string)) continue;
+                 if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 1) {
+                     HHHIHHHCCHIORIOORIHOICHOORCOOR hHHIHHHCCHIORIOORIHOICHOORCOOR = HHHIHHHCCHIORIOORIHOICHOORCOOR.create(string);
+@@ -142,17 +141,17 @@ extends CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+                     if (((String)object2).endsWith(".png")) {
+                         object2 = ((String)object2).substring(0, ((String)object2).length() - ".png".length());
+                     }
+-                    String string2 = hHHIHHHCCHIORIOORIHOICHOORCOOR.bridge$getDomain() + ":" + (String)object2;
++                    string = hHHIHHHCCHIORIOORIHOICHOORCOOR.bridge$getDomain() + ":" + (String)object2;
+                 }
+-                set.add((String)object);
++                set.add(string);
+             }
+         }
+     }
+ 
+-    public static class com.moonsworth.lunar.client.util.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.ICOIIRIRRICCHHCCHRIHCHIROCOOHO$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
++    public static class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+         private final Map<String, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> IRCCRIORRHHOCCRHCRCIORCIRORRRO = new HashMap<String, CIOOHHCHIIHOOIIRRIIHHRCOICOIOC>();
+ 
+-        public cfr_renamed_0() {
++        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() {
+             super();
+         }
+ 
+@@ -225,4 +224,3 @@ extends CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+         }
+     }
+ }
+-

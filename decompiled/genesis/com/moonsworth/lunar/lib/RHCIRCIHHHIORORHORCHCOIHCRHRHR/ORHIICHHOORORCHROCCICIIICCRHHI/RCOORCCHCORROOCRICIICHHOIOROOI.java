@@ -1,0 +1,30 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI;
+
+public abstract class RCOORCCHCORROOCRICIICHHOIOROOI
+   extends com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.OOIOHIROHHHOCIRHHIIIRROOOCHOCR {
+   private static final long OHHOOHHHIHOOROIRHHRCIHHRHCOOHI = 3L;
+
+   protected RCOORCCHCORROOCRICIICHHOIOROOI(
+      String var1, com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR var2, Throwable var3
+   ) {
+      super(var1, var2, var3);
+   }
+
+   protected RCOORCCHCORROOCRICIICHHOIOROOI(String var1) {
+      super(var1);
+   }
+
+   protected RCOORCCHCORROOCRICIICHHOIOROOI(
+      String var1, com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR var2
+   ) {
+      this(var1, var2, null);
+   }
+
+   protected RCOORCCHCORROOCRICIICHHOIOROOI(String var1, Throwable var2) {
+      this(var1, null, var2);
+   }
+
+   public abstract void CRROROCORRCIRRHIIORHICIRIHICIH(Object var1, String var2);
+
+   public abstract void HRHRHOIHHCROROIOIRHOCRRIROCIRH(Object var1, int var2);
+}

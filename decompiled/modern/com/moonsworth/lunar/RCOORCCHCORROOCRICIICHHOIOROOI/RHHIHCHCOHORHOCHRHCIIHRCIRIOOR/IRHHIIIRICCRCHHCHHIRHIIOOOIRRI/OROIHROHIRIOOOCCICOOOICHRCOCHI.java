@@ -1,0 +1,33 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI;
+
+import com.mojang.blaze3d.platform.NativeImage;
+import com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.CRRCORCHIOCRROCCCHRORCOORCCRCI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI.CRRCORCHIOCRROCCCHRORCOORCCRCI;
+
+public class OROIHROHIRIOOOCCICOOOICHRCOCHI implements CRRCORCHIOCRROCCCHRORCOORCCRCI {
+   private final byte IOOIIHCCICRCCIRRIRRRCCCOICIHIO = -1;
+   private final NativeImage ICCOOICIHRRHCHHHIHHCORHCIIROHR;
+
+   public OROIHROHIRIOOOCCICOOOICHRCOCHI(NativeImage var1) {
+      this.ICCOOICIHRRHCHHHIHHCORHCIIROHR = var1;
+   }
+
+   public int bridge$getWidth() {
+      return this.ICCOOICIHRRHCHHHIHHCORHCIIROHR.getWidth();
+   }
+
+   public int bridge$getHeight() {
+      return this.ICCOOICIHRRHCHHHIHHCORHCIIROHR.getHeight();
+   }
+
+   public boolean RORCHCRHRCIRHCHROIRCOCCICRHOIR(int var1, int var2) {
+      return this.ICCOOICIHRRHCHHHIHHCORHCIIROHR.getLuminanceOrAlpha(var1, var2) != 0;
+   }
+
+   public boolean IHCOHCICCORIIRCIRIORIICICHOIRC(int var1, int var2) {
+      return this.ICCOOICIHRRHCHHHIHHCORHCIIROHR.getLuminanceOrAlpha(var1, var2) == -1;
+   }
+
+   public void close() {
+      this.ICCOOICIHRRHCHHHIHHCORHCIIROHR.close();
+   }
+}

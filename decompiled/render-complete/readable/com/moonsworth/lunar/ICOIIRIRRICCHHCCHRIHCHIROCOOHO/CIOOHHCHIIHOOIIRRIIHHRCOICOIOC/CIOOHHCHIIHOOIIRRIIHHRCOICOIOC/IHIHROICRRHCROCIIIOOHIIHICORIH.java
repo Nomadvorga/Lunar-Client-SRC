@@ -1,0 +1,20 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+public enum IHIHROICRRHCROCIIIOOHIIHICORIH {
+    SET,
+    SKIP,
+    FAIL,
+    AS_EMPTY,
+    DEFAULT;
+
+
+    private IHIHROICRRHCROCIIIOOHIIHICORIH() {
+    }
+
+    static {
+    }
+}
+

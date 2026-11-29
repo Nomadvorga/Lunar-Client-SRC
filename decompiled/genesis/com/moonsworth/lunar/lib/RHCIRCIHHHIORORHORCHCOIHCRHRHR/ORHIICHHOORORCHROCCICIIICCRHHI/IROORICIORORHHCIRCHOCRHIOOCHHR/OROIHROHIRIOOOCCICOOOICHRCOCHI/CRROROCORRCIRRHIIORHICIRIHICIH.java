@@ -1,0 +1,172 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.OROIHROHIRIOOOCCICOOOICHRCOCHI;
+
+import java.util.Collection;
+import java.util.Iterator;
+
+public class CRROROCORRCIRRHIIORHICIRIHICIH extends OROIHROHIRIOOOCCICOOOICHRCOCHI<Collection<?>> {
+   private static final long OIHOICHCORIICORHHIIORHOHRRCROO = 1L;
+
+   public CRROROCORRCIRRHIIORHICIRIHICIH(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI var1,
+      boolean var2,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR.OCHHHRRCORHOOIICIROCOCIORICCOH var3,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH<Object> var4
+   ) {
+      super(Collection.class, var1, var2, var3, var4);
+   }
+
+   @Deprecated
+   public CRROROCORRCIRRHIIORHICIRIHICIH(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.IRHHIIIRICCRCHHCHHIRHIIOOOIRRI var1,
+      boolean var2,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR.OCHHHRRCORHOOIICIROCOCIORICCOH var3,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH var4,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH<Object> var5
+   ) {
+      this(var1, var2, var3, var5);
+   }
+
+   public CRROROCORRCIRRHIIORHICIRIHICIH(
+      CRROROCORRCIRRHIIORHICIRIHICIH var1,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH var2,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR.OCHHHRRCORHOOIICIROCOCIORICCOH var3,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH<?> var4,
+      Boolean var5
+   ) {
+      super(var1, var2, var3, var4, var5);
+   }
+
+   @Override
+   public com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.OCHHHRRCORHOOIICIROCOCIORICCOH<?> OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR.OCHHHRRCORHOOIICIROCOCIORICCOH var1
+   ) {
+      return new CRROROCORRCIRRHIIORHICIRIHICIH(
+         this, this.RHIRHHRIHRCIOOCOICHCCHIOORIRIH, var1, this.HRICHHCHIHRCORCOOOHORCHOHOORCC, this.IRRHRROCHIIOCCHOOICORHHORRHHOH
+      );
+   }
+
+   public CRROROCORRCIRRHIIORHICIRIHICIH CIHOHRHCCIIHROIICOIICCHCHRHHOH(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH var1,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR.OCHHHRRCORHOOIICIROCOCIORICCOH var2,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH<?> var3,
+      Boolean var4
+   ) {
+      return new CRROROCORRCIRRHIIORHICIRIHICIH(this, var1, var2, var3, var4);
+   }
+
+   public boolean RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OOCOCHORHCRCROHCICCHIIRCHCOIIR var1, Collection<?> var2
+   ) {
+      return var2.isEmpty();
+   }
+
+   public boolean OHRHORRHHRICOCIHCHORICOCRHRCCO(Collection<?> var1) {
+      return var1.size() == 1;
+   }
+
+   public final void ORHIICHHOORORCHROCCICIIICCRHHI(
+      Collection<?> var1,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRROROCORRCIRRHIIORHICIRIHICIH var2,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OOCOCHORHCRCROHCICCHIIRCHCOIIR var3
+   ) {
+      int var4 = var1.size();
+      if (var4 != 1
+         || (
+               this.IRRHRROCHIIOCCHOOICORHHORRHHOH != null
+                  || !var3.CRROROCORRCIRRHIIORHICIRIHICIH(
+                     com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.COIIHHICRRRHRRCHHOIIORHHICIOOO.WRITE_SINGLE_ELEM_ARRAYS_UNWRAPPED
+                  )
+            )
+            && this.IRRHRROCHIIOCCHOOICORHHORRHHOH != Boolean.TRUE) {
+         var2.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH(var1, var4);
+         this.OROIHROHIRIOOOCCICOOOICHRCOCHI(var1, var2, var3);
+         var2.HHHOIHORCIOORIHIHIHRIHICCRHOOC();
+      } else {
+         this.OROIHROHIRIOOOCCICOOOICHRCOCHI(var1, var2, var3);
+      }
+   }
+
+   public void OROIHROHIRIOOOCCICOOOICHRCOCHI(
+      Collection<?> var1,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRROROCORRCIRRHIIORHICIRIHICIH var2,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OOCOCHORHCRCROHCICCHIIRCHCOIIR var3
+   ) {
+      var2.OOHIHCORCHOOIHOOHOOHICIHORIRRC(var1);
+      if (this.HRICHHCHIHRCORCOOOHORCHOHOORCC != null) {
+         this.RHCIRCIHHHIORORHORCHCOIHCRHRHR(var1, var2, var3, this.HRICHHCHIHRCORCOOOHORCHOHOORCC);
+      } else {
+         Iterator var4 = var1.iterator();
+         if (var4.hasNext()) {
+            com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.IROORICIORORHHCIRCHOCRHIOOCHHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RORCHCRHRCIRHCHROIRCOCCICRHOIR var5 = this._dynamicSerializers;
+            com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR.OCHHHRRCORHOOIICIROCOCIORICCOH var6 = this.HOOCOIHRIRRHOIHRCIRROOOHHRRORR;
+            int var7 = 0;
+
+            try {
+               do {
+                  Object var8 = var4.next();
+                  if (var8 == null) {
+                     var3.HRHRHOIHHCROROIOIRHOCRRIROCIRH(var2);
+                  } else {
+                     Class var9 = var8.getClass();
+                     com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH var10 = var5.CCIORHHIIICOIHCICHROIRCIRICCHC(
+                        var9
+                     );
+                     if (var10 == null) {
+                        if (this.HCRHIIOIHRRCRIHOCHRCIHORROIIIO.OHIHOOIRORRCHOHIHHCHCOHHIORIIR()) {
+                           var10 = this.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+                              var5, var3.RHCIRCIHHHIORORHORCHCOIHCRHRHR(this.HCRHIIOIHRRCRIHOCHRCIHORROIIIO, var9), var3
+                           );
+                        } else {
+                           var10 = this.OROIHROHIRIOOOCCICOOOICHRCOCHI(var5, var9, var3);
+                        }
+
+                        var5 = this._dynamicSerializers;
+                     }
+
+                     if (var6 == null) {
+                        var10.serialize(var8, var2, var3);
+                     } else {
+                        var10.serializeWithType(var8, var2, var3, var6);
+                     }
+                  }
+
+                  var7++;
+               } while (var4.hasNext());
+            } catch (Exception var11) {
+               this.wrapAndThrow(var3, var11, var1, var7);
+            }
+         }
+      }
+   }
+
+   public void RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      Collection<?> var1,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRROROCORRCIRRHIIORHICIRIHICIH var2,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OOCOCHORHCRCROHCICCHIIRCHCOIIR var3,
+      com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.OHOICORIHCIHIRCCHHCIRHIIICOOIH<Object> var4
+   ) {
+      Iterator var5 = var1.iterator();
+      if (var5.hasNext()) {
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RORCHCRHRCIRHCHROIRCOCCICRHOIR.OCHHHRRCORHOOIICIROCOCIORICCOH var6 = this.HOOCOIHRIRRHOIHRCIRROOOHHRRORR;
+         int var7 = 0;
+
+         do {
+            Object var8 = var5.next();
+
+            try {
+               if (var8 == null) {
+                  var3.HRHRHOIHHCROROIOIRHOCRRIROCIRH(var2);
+               } else if (var6 == null) {
+                  var4.serialize(var8, var2, var3);
+               } else {
+                  var4.serializeWithType(var8, var2, var3, var6);
+               }
+
+               var7++;
+            } catch (Exception var10) {
+               this.wrapAndThrow(var3, var10, var1, var7);
+            }
+         } while (var5.hasNext());
+      }
+   }
+}

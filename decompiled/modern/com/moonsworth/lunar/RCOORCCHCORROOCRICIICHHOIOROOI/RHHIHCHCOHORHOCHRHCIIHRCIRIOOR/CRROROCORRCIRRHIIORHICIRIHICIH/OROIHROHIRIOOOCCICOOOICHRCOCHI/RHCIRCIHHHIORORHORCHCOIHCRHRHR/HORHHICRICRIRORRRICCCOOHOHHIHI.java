@@ -1,0 +1,49 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CRROROCORRCIRRHIIORHICIRIHICIH.OROIHROHIRIOOOCCICOOOICHRCOCHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH.CIHOHRHCCIIHROIICOIICCHCHRHHOH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.HCCOHCHROCCHIOOHCORCHCOORICRIO;
+import com.moonsworth.lunar.client.util.OHOIRHHIIHOICOHCOCICHIOHICCCOH;
+import java.util.List;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.components.PlayerTabOverlay;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.LiteralContents;
+import net.minecraft.network.protocol.game.ClientboundTabListPacket;
+import net.minecraft.network.protocol.game.GamePacketTypes;
+
+public class HORHHICRICRIRORRRICCCOOHOHHIHI
+   extends COCRRIIORICRHHIIIIORHRCHRIOCHR
+   implements com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH.CIHOHRHCCIIHROIICOIICCHCHRHHOH.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RROHRHCCHOHRRRCIOHHIICIRHRICCC {
+   public HORHHICRICRIRORRRICCCOOHOHHIHI(List<HCCOHCHROCCHIOOHCORCHCOORICRIO> var1) {
+      super(
+         ClientboundTabListPacket.class,
+         OHOIRHHIIHOICOHCOCICHIOHICCCOH(() -> OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 21 ? null : GamePacketTypes.CLIENTBOUND_TAB_LIST),
+         var1
+      );
+   }
+
+   public com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH.CIHOHRHCCIIHROIICOIICCHCHRHHOH RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.CCCRIROROCORHRRIIOCIOHRCROIOHH.OROIHROHIRIOOOCCICOOOICHRCOCHI.CIHCCCICCIHOORHHIIORCHICRIROCI var1
+   ) {
+      try {
+         Gui var2 = (Gui)var1;
+         PlayerTabOverlay var3 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION >= 39 ? var2.hud$v26_2.tabList : var2.tabList$v1_16_1;
+         Object var4 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 11 ? LiteralContents.EMPTY$v1_16_1 : Component.empty$v1_19_pre();
+         Object var5 = var3.header != null ? var3.header : var4;
+         Object var6 = var3.footer != null ? var3.footer : var4;
+         ClientboundTabListPacket var7;
+         if (OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 7) {
+            var7 = ClientboundTabListPacket.class.newInstance();
+            ((com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.OROIHROHIRIOOOCCICOOOICHRCOCHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI)var7)
+               .bridge$setHeader((Component)var5);
+            ((com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.OROIHROHIRIOOOCCICOOOICHRCOCHI.OROIHROHIRIOOOCCICOOOICHRCOCHI.ORHIICHHOORORCHROCCICIIICCRHHI)var7)
+               .bridge$setFooter((Component)var6);
+         } else {
+            var7 = new ClientboundTabListPacket((Component)var5, (Component)var6);
+         }
+
+         return (com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH.CIHOHRHCCIIHROIICOIICCHCHRHHOH)var7;
+      } catch (Exception var8) {
+         throw new RuntimeException(var8);
+      }
+   }
+}

@@ -1,0 +1,139 @@
+qn0 = (e) => {
+    const t = d01(),
+      r = n2(kt0),
+      o = n2((y) => y.uiState.sorts),
+      n = n2(Gt0),
+      s = m.useRef({ ...O2.getState().uiState.windows }),
+      l = m.useRef(new Map()),
+      a = m.useRef({}),
+      c = m.useRef(new Map()),
+      u = m.useRef(new Map());
+    m.useEffect(
+      () =>
+        O2.subscribe(() => {
+          var k;
+          const y = O2.getState().uiState.windows,
+            b = s.current;
+          for (const M of Object.keys(b)) M in y || delete b[M];
+          Object.assign(b, y);
+          for (const M of l.current.keys()) {
+            const E = rO(y, M);
+            a.current[M] !== E &&
+              ((a.current[M] = E),
+              (k = l.current.get(M)) == null ||
+                k.forEach((O) => {
+                  O();
+                }));
+          }
+        }),
+      [],
+    );
+    const d = m.useCallback((y, b) => {
+        let k = l.current.get(y);
+        return (
+          k || ((k = new Set()), l.current.set(y, k)),
+          k.add(b),
+          () => {
+            (k.delete(b), k.size === 0 && l.current.delete(y));
+          }
+        );
+      }, []),
+      C = m.useCallback((y) => rO(O2.getState().uiState.windows, y), []),
+      h = m.useCallback(
+        (y) => {
+          t(Zt0(y));
+        },
+        [t],
+      ),
+      g = m.useCallback(
+        (y) => {
+          t(Ut0(y));
+        },
+        [t],
+      ),
+      v = m.useCallback(
+        (y) => {
+          t(Kt0(y));
+        },
+        [t],
+      );
+    m.useEffect(() => {
+      var k;
+      const y = new Map();
+      for (const [M, E] of n.entries()) y.set(E, zn1(M));
+      const b = [];
+      for (const [M, E] of u.current) {
+        const j = c.current.get(M) ?? W2.windowBase,
+          O = y.get(M) ?? W2.windowBase;
+        j !== O && b.push(M);
+      }
+      c.current = y;
+      for (const M of b)
+        (k = u.current.get(M)) == null ||
+          k.forEach((E) => {
+            E();
+          });
+    }, [n]);
+    const x = m.useCallback((y) => s.current[y], []),
+      F = m.useCallback((y, b) => {
+        let k = u.current.get(y);
+        return (
+          k || ((k = new Set()), u.current.set(y, k)),
+          k.add(b),
+          () => {
+            (k.delete(b), k.size === 0 && u.current.delete(y));
+          }
+        );
+      }, []),
+      L = m.useCallback((y) => c.current.get(y) ?? W2.windowBase, []),
+      w = m.useMemo(
+        () => ({
+          window: {
+            windowStates: s.current,
+            getWindowState: x,
+            setWindowState: H.uiState.setWindowState,
+            setWindowShown: H.uiState.setWindowShown,
+            subscribeWindowVisibility: d,
+            getWindowVisibilitySnapshot: C,
+            subscribeWindowZIndex: F,
+            getWindowZIndexSnapshot: L,
+            registerWindowStack: h,
+            bringWindowToFront: g,
+            unregisterWindowStack: v,
+          },
+          sort: { sortStates: o, setSortState: H.uiState.setSortState },
+        }),
+        [o, x, d, C, F, L, h, g, v],
+      );
+    return i.jsx(or0, {
+      children: i.jsx(KF2, {
+        children: i.jsx(GF2, {
+          downscale: r,
+          children: i.jsx(aX.Provider, {
+            value: r,
+            children: i.jsxs(sn.Provider, {
+              value: w,
+              children: [
+                i.jsx(Lt0, {
+                  position: "top-right",
+                  containerClassName: "",
+                  containerStyle: {},
+                  toastOptions: {
+                    className: "",
+                    style: {
+                      background: "transparent",
+                      color: "transparent",
+                      boxShadow: "none",
+                      padding: 0,
+                      borderRadius: 0,
+                    },
+                  },
+                }),
+                i.jsxs(ar0, { children: [e.children, i.jsx(Yn0, {})] }),
+              ],
+            }),
+          }),
+        }),
+      }),
+    });
+  }

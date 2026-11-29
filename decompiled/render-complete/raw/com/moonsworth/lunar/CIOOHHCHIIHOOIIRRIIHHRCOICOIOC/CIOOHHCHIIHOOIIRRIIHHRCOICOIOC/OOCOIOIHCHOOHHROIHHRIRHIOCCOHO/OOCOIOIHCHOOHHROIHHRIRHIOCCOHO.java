@@ -1,0 +1,14 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.moonsworth.lunar.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR;
+import java.net.URI;
+import java.util.List;
+import java.util.Map;
+
+public interface OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(List<CRIHCRIRROOHHOHCCHOCIICHHIRRHR> var1, Map<String, String> var2, Map<String, String> var3, String var4, String var5, URI var6);
+}
+

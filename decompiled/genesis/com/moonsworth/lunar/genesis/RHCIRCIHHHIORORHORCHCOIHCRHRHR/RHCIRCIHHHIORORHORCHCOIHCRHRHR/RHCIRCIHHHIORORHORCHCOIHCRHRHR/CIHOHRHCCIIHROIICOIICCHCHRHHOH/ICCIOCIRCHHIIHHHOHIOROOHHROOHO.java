@@ -1,0 +1,570 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.CIHOHRHCCIIHROIICOIICCHCHRHHOH;
+
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.SortedSet;
+import java.util.Spliterator;
+import java.util.function.BinaryOperator;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.stream.Collector;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI
+public final class ICCIOCIRCHHIIHHHOHIOROOHHROOHO {
+   private static final com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<? extends Map<?, ?>, ? extends Map<?, ?>> CCCOORCRCIOIIOHOROHROOCIHIIIRO = new com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<Map<Object, Object>, Map<Object, Object>>() {
+      public Map<Object, Object> apply(Map<Object, Object> var1) {
+         return Collections.unmodifiableMap(var1);
+      }
+   };
+
+   private ICCIOCIRCHHIIHHHOHIOROOHHROOHO() {
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+   public static <T, R, C, V, I extends OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V>> Collector<T, ?, I> toTable(
+      Function<? super T, ? extends R> var0, Function<? super T, ? extends C> var1, Function<? super T, ? extends V> var2, Supplier<I> var3
+   ) {
+      return toTable(var0, var1, var2, (var0x, var1x) -> {
+         throw new IllegalStateException("Conflicting values " + var0x + " and " + var1x);
+      }, var3);
+   }
+
+   public static <T, R, C, V, I extends OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V>> Collector<T, ?, I> toTable(
+      Function<? super T, ? extends R> var0,
+      Function<? super T, ? extends C> var1,
+      Function<? super T, ? extends V> var2,
+      BinaryOperator<V> var3,
+      Supplier<I> var4
+   ) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var0
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var2
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var3
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var4
+      );
+      return (Collector<T, ?, I>)Collector.of(
+         var4, (var4x, var5) -> RHCIRCIHHHIORORHORCHCOIHCRHRHR(var4x, var0.apply(var5), var1.apply(var5), var2.apply(var5), var3), (var1x, var2x) -> {
+            for (OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR var4x : var2x.cellSet()) {
+               RHCIRCIHHHIORORHORCHCOIHCRHRHR(var1x, var4x.getRowKey(), var4x.getColumnKey(), var4x.getValue(), var3);
+            }
+
+            return var1x;
+         }
+      );
+   }
+
+   private static <R, C, V> void RHCIRCIHHHIORORHORCHCOIHCRHRHR(OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V> var0, R var1, C var2, V var3, BinaryOperator<V> var4) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var3
+      );
+      Object var5 = var0.get(var1, var2);
+      if (var5 == null) {
+         var0.put(var1, var2, var3);
+      } else {
+         Object var6 = var4.apply(var5, var3);
+         if (var6 == null) {
+            var0.remove(var1, var2);
+         } else {
+            var0.put(var1, var2, var6);
+         }
+      }
+   }
+
+   public static <R, C, V> OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V> CRROROCORRCIRRHIIORHICIRIHICIH(
+      @Nullable R var0, @Nullable C var1, @Nullable V var2
+   ) {
+      return new ICCIOCIRCHHIIHHHOHIOROOHHROOHO.OROIHROHIRIOOOCCICOOOICHRCOCHI<>((R)var0, (C)var1, (V)var2);
+   }
+
+   public static <R, C, V> OOCCHCHCHICHHCOORHRCOIRIOIORHR<C, R, V> RCOORCCHCORROOCRICIICHHOIOROOI(OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V> var0) {
+      return (OOCCHCHCHICHHCOORHRCOIRIOIORHR<C, R, V>)(var0 instanceof ICCIOCIRCHHIIHHHOHIOROOHHROOHO.CIHOHRHCCIIHROIICOIICCHCHRHHOH
+         ? ((ICCIOCIRCHHIIHHHOHIOROOHHROOHO.CIHOHRHCCIIHROIICOIICCHCHRHHOH)var0).ICRCHIIHHIHIHCCOCHROCRHRRRRRHI
+         : new ICCIOCIRCHHIIHHHOHIOROOHHROOHO.CIHOHRHCCIIHROIICOIICCHCHRHHOH<>(var0));
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+   public static <R, C, V> OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V> CCCRIROROCORHRRIIOCIOHRCROIOHH(
+      Map<R, Map<C, V>> var0,
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HIRHRIOROIICIHRHHHOOHOIOICCCOI<? extends Map<C, V>> var1
+   ) {
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkArgument(
+         var0.isEmpty()
+      );
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+         var1
+      );
+      return new HIHCCOCHOIOOHRIORIHHHCIIHRHIRH<>(var0, var1);
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+   public static <R, C, V1, V2> OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V2> RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V1> var0,
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<? super V1, V2> var1
+   ) {
+      return new ICCIOCIRCHHIIHHHOHIOROOHHROOHO.ORHIICHHOORORCHROCCICIIICCRHHI<>(var0, var1);
+   }
+
+   public static <R, C, V> OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V> RHHIHCHCOHORHOCHRHCIIHRCIRIOOR(
+      OOCCHCHCHICHHCOORHRCOIRIOIORHR<? extends R, ? extends C, ? extends V> var0
+   ) {
+      return new ICCIOCIRCHHIIHHHOHIOROOHHROOHO.RCOORCCHCORROOCRICIICHHOIOROOI<>(var0);
+   }
+
+   @com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+   public static <R, C, V> RHRCOIOIHCOCRCIORROCCOCRIRHCIH<R, C, V> RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+      RHRCOIOIHCOCRCIORROCCOCRIRHCIH<R, ? extends C, ? extends V> var0
+   ) {
+      return new ICCIOCIRCHHIIHHHOHIOROOHHROOHO.CCCRIROROCORHRRIIOCIOHRCROIOHH<>(var0);
+   }
+
+   private static <K, V> com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<Map<K, V>, Map<K, V>> RHHRCIIHOHRICORRCOIIHOCHOHIIIH() {
+      return (com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<Map<K, V>, Map<K, V>>)CCCOORCRCIOIIOHOROHROOCIHIIIRO;
+   }
+
+   public static <R, C, V> OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V> CRRCORCHIOCRROCCCHRORCOORCCRCI(OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V> var0) {
+      return CCHRIRHIHICCROIHCIROCHHHIIOOOO.RHCIRCIHHHIORORHORCHCOIHCRHRHR(var0, null);
+   }
+
+   static boolean OROIHROHIRIOOOCCICOOOICHRCOCHI(OOCCHCHCHICHHCOORHRCOIRIOIORHR<?, ?, ?> var0, @Nullable Object var1) {
+      if (var1 == var0) {
+         return true;
+      } else if (var1 instanceof OOCCHCHCHICHHCOORHRCOIRIOIORHR) {
+         OOCCHCHCHICHHCOORHRCOIRIOIORHR var2 = (OOCCHCHCHICHHCOORHRCOIRIOIORHR)var1;
+         return var0.cellSet().equals(var2.cellSet());
+      } else {
+         return false;
+      }
+   }
+
+   static final class CCCRIROROCORHRRIIOCIOHRCROIOHH<R, C, V>
+      extends ICCIOCIRCHHIIHHHOHIOROOHHROOHO.RCOORCCHCORROOCRICIICHHOIOROOI<R, C, V>
+      implements RHRCOIOIHCOCRCIORROCCOCRIRHCIH<R, C, V> {
+      private static final long IRROCRRIHIORRRHIHIRRORHCOCRCHH = 0L;
+
+      public CCCRIROROCORHRRIIOCIOHRCROIOHH(RHRCOIOIHCOCRCIORROCCOCRIRHCIH<R, ? extends C, ? extends V> var1) {
+         super(var1);
+      }
+
+      protected RHRCOIOIHCOCRCIORROCCOCRIRHCIH<R, C, V> RRHIOIRRRCORCCOORRICRROIIICHRI() {
+         return (RHRCOIOIHCOCRCIORROCCOCRIRHCIH<R, C, V>)super.OHHICCIOOOOCORRORCRIOCCOHRCIHI();
+      }
+
+      @Override
+      public SortedMap<R, Map<C, V>> rowMap() {
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH var1 = ICCIOCIRCHHIIHHHOHIOROOHHROOHO.RHHRCIIHOHRICORRCOIIHOCHOHIIIH();
+         return Collections.unmodifiableSortedMap(
+            RRIOHIIROHIROCIHCICIIHRORCCRRC.RHCIRCIHHHIORORHORCHCOIHCRHRHR(this.RRHIOIRRRCORCCOORRICRROIIICHRI().rowMap(), var1)
+         );
+      }
+
+      @Override
+      public SortedSet<R> rowKeySet() {
+         return Collections.unmodifiableSortedSet(this.RRHIOIRRRCORCCOORRICRROIIICHRI().rowKeySet());
+      }
+   }
+
+   private static class CIHOHRHCCIIHROIICOIICCHCHRHHOH<C, R, V> extends CIHCCCICCIHOORHHIIORCHICRIROCI<C, R, V> {
+      final OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V> ICRCHIIHHIHIHCCOCHROCRHRRRRRHI;
+      private static final com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<?, ?, ?>, OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<?, ?, ?>> OHCROOHCORHOICOCHOICOIROIHHCOI = new com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<?, ?, ?>, OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<?, ?, ?>>() {
+         public OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<?, ?, ?> ORHIICHHOORORCHROCCICIIICCRHHI(
+            OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<?, ?, ?> var1
+         ) {
+            return ICCIOCIRCHHIIHHHOHIOROOHHROOHO.CRROROCORRCIRRHIIORHICIRIHICIH(var1.getColumnKey(), var1.getRowKey(), var1.getValue());
+         }
+      };
+
+      CIHOHRHCCIIHROIICOIICCHCHRHHOH(OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V> var1) {
+         this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI = com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+            var1
+         );
+      }
+
+      @Override
+      public void clear() {
+         this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.clear();
+      }
+
+      @Override
+      public Map<C, V> column(R var1) {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.row((R)var1);
+      }
+
+      @Override
+      public Set<R> columnKeySet() {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.rowKeySet();
+      }
+
+      @Override
+      public Map<R, Map<C, V>> columnMap() {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.rowMap();
+      }
+
+      @Override
+      public boolean contains(@Nullable Object var1, @Nullable Object var2) {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.contains(var2, var1);
+      }
+
+      @Override
+      public boolean containsColumn(@Nullable Object var1) {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.containsRow(var1);
+      }
+
+      @Override
+      public boolean containsRow(@Nullable Object var1) {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.containsColumn(var1);
+      }
+
+      @Override
+      public boolean containsValue(@Nullable Object var1) {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.containsValue(var1);
+      }
+
+      @Override
+      public V get(@Nullable Object var1, @Nullable Object var2) {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.get(var2, var1);
+      }
+
+      @Override
+      public V put(C var1, R var2, V var3) {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.put((R)var2, (C)var1, (V)var3);
+      }
+
+      @Override
+      public void RHCIRCIHHHIORORHORCHCOIHCRHRHR(OOCCHCHCHICHHCOORHRCOIRIOIORHR<? extends C, ? extends R, ? extends V> var1) {
+         this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR(ICCIOCIRCHHIIHHHOHIOROOHHROOHO.RCOORCCHCORROOCRICIICHHOIOROOI(var1));
+      }
+
+      @Override
+      public V remove(@Nullable Object var1, @Nullable Object var2) {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.remove(var2, var1);
+      }
+
+      @Override
+      public Map<R, V> row(C var1) {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.column((C)var1);
+      }
+
+      @Override
+      public Set<C> rowKeySet() {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.columnKeySet();
+      }
+
+      @Override
+      public Map<C, Map<R, V>> rowMap() {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.columnMap();
+      }
+
+      @Override
+      public int size() {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.size();
+      }
+
+      @Override
+      public Collection<V> values() {
+         return this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.values();
+      }
+
+      @Override
+      Iterator<OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<C, R, V>> cellIterator() {
+         return CHRIIOHRRICCRRCRHHRHCHHHRRCIIH.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.cellSet().iterator(), OHCROOHCORHOICOCHOICOIROIHHCOI
+         );
+      }
+
+      @Override
+      Spliterator<OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<C, R, V>> cellSpliterator() {
+         return COCRRIIORICRHHIIIIORHRCHRIOCHR.map(this.ICRCHIIHHIHIHCCOCHROCRHRRRRRHI.cellSet().spliterator(), OHCROOHCORHOICOCHOICOIROIHHCOI);
+      }
+   }
+
+   private static class ORHIICHHOORORCHROCCICIIICCRHHI<R, C, V1, V2> extends CIHCCCICCIHOORHHIIORCHICRIROCI<R, C, V2> {
+      final OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V1> CCIHHOIIHOHOOROHHHIIOHRHCHIROR;
+      final com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<? super V1, V2> COOHCHOOIOCHCICOHHOHICRRRCORIR;
+
+      ORHIICHHOORORCHROCCICIIICCRHHI(
+         OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V1> var1,
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<? super V1, V2> var2
+      ) {
+         this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR = com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+            var1
+         );
+         this.COOHCHOOIOCHCICOHHOHICRRRCORIR = com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+            var2
+         );
+      }
+
+      @Override
+      public boolean contains(Object var1, Object var2) {
+         return this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.contains(var1, var2);
+      }
+
+      @Override
+      public V2 get(Object var1, Object var2) {
+         return this.contains(var1, var2) ? this.COOHCHOOIOCHCICOHHOHICRRRCORIR.apply(this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.get(var1, var2)) : null;
+      }
+
+      @Override
+      public int size() {
+         return this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.size();
+      }
+
+      @Override
+      public void clear() {
+         this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.clear();
+      }
+
+      @Override
+      public V2 put(R var1, C var2, V2 var3) {
+         throw new UnsupportedOperationException();
+      }
+
+      @Override
+      public void RHCIRCIHHHIORORHORCHCOIHCRHRHR(OOCCHCHCHICHHCOORHRCOIRIOIORHR<? extends R, ? extends C, ? extends V2> var1) {
+         throw new UnsupportedOperationException();
+      }
+
+      @Override
+      public V2 remove(Object var1, Object var2) {
+         return this.contains(var1, var2) ? this.COOHCHOOIOCHCICOHHOHICRRRCORIR.apply(this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.remove(var1, var2)) : null;
+      }
+
+      @Override
+      public Map<C, V2> row(R var1) {
+         return RRIOHIIROHIROCIHCICIIHRORCCRRC.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.row((R)var1), this.COOHCHOOIOCHCICOHHOHICRRRCORIR
+         );
+      }
+
+      @Override
+      public Map<R, V2> column(C var1) {
+         return RRIOHIIROHIROCIHCICIIHRORCCRRC.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.column((C)var1), this.COOHCHOOIOCHCICOHHOHICRRRCORIR
+         );
+      }
+
+      com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V1>, OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V2>> COOHORCOICCHOROCIOOOCICCIOIOOO() {
+         return new com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V1>, OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V2>>(
+            
+         ) {
+            public OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V2> ORHIICHHOORORCHROCCICIIICCRHHI(
+               OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V1> var1
+            ) {
+               return ICCIOCIRCHHIIHHHOHIOROOHHROOHO.CRROROCORRCIRRHIIORHICIRIHICIH(
+                  (R)var1.getRowKey(), (C)var1.getColumnKey(), ORHIICHHOORORCHROCCICIIICCRHHI.this.COOHCHOOIOCHCICOHHOHICRRRCORIR.apply((V1)var1.getValue())
+               );
+            }
+         };
+      }
+
+      @Override
+      Iterator<OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V2>> cellIterator() {
+         return CHRIIOHRRICCRRCRHHRHCHHHRRCIIH.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.cellSet().iterator(), this.COOHORCOICCHOROCIOOOCICCIOIOOO()
+         );
+      }
+
+      @Override
+      Spliterator<OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V2>> cellSpliterator() {
+         return COCRRIIORICRHHIIIIORHRCHRIOCHR.map(this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.cellSet().spliterator(), this.COOHORCOICCHOROCIOOOCICCIOIOOO());
+      }
+
+      @Override
+      public Set<R> rowKeySet() {
+         return this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.rowKeySet();
+      }
+
+      @Override
+      public Set<C> columnKeySet() {
+         return this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.columnKeySet();
+      }
+
+      @Override
+      Collection<V2> createValues() {
+         return HCCOHCHROCCHIOOHCORCHCOORICRIO.RHCIRCIHHHIORORHORCHCOIHCRHRHR(this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.values(), this.COOHCHOOIOCHCICOHHOHICRRRCORIR);
+      }
+
+      @Override
+      public Map<R, Map<C, V2>> rowMap() {
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH var1 = new com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<Map<C, V1>, Map<C, V2>>(
+            
+         ) {
+            public Map<C, V2> apply(Map<C, V1> var1) {
+               return RRIOHIIROHIROCIHCICIIHRORCCRRC.RHCIRCIHHHIORORHORCHCOIHCRHRHR(var1, ORHIICHHOORORCHROCCICIIICCRHHI.this.COOHCHOOIOCHCICOHHOHICRRRCORIR);
+            }
+         };
+         return RRIOHIIROHIROCIHCICIIHRORCCRRC.RHCIRCIHHHIORORHORCHCOIHCRHRHR(this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.rowMap(), var1);
+      }
+
+      @Override
+      public Map<C, Map<R, V2>> columnMap() {
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH var1 = new com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH<Map<R, V1>, Map<R, V2>>(
+            
+         ) {
+            public Map<R, V2> apply(Map<R, V1> var1) {
+               return RRIOHIIROHIROCIHCICIIHRORCCRRC.RHCIRCIHHHIORORHORCHCOIHCRHRHR(var1, ORHIICHHOORORCHROCCICIIICCRHHI.this.COOHCHOOIOCHCICOHHOHICRRRCORIR);
+            }
+         };
+         return RRIOHIIROHIROCIHCICIIHRORCCRRC.RHCIRCIHHHIORORHORCHCOIHCRHRHR(this.CCIHHOIIHOHOOROHHHIIOHRHCHIROR.columnMap(), var1);
+      }
+   }
+
+   static final class OROIHROHIRIOOOCCICOOOICHRCOCHI<R, C, V>
+      extends ICCIOCIRCHHIIHHHOHIOROOHHROOHO.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V>
+      implements Serializable {
+      @Nullable
+      private final R CCIRRRHCIICHCHRICCIHHHCHOHOHRC;
+      @Nullable
+      private final C RHIROICORRCIIRRIIHOOORIORRIHRR;
+      @Nullable
+      private final V ORROIRCHHCROCOHOIHCCIOOIHORIOR;
+      private static final long RROHHIHCOOIHICCHIORCOCOHOCHORO = 0L;
+
+      OROIHROHIRIOOOCCICOOOICHRCOCHI(@Nullable R var1, @Nullable C var2, @Nullable V var3) {
+         this.CCIRRRHCIICHCHRICCIHHHCHOHOHRC = (R)var1;
+         this.RHIROICORRCIIRRIIHOOORIORRIHRR = (C)var2;
+         this.ORROIRCHHCROCOHOIHCCIOOIHORIOR = (V)var3;
+      }
+
+      @Override
+      public R getRowKey() {
+         return this.CCIRRRHCIICHCHRICCIHHHCHOHOHRC;
+      }
+
+      @Override
+      public C getColumnKey() {
+         return this.RHIROICORRCIIRRIIHOOORIORRIHRR;
+      }
+
+      @Override
+      public V getValue() {
+         return this.ORROIRCHHCROCOHOIHCCIOOIHORIOR;
+      }
+   }
+
+   private static class RCOORCCHCORROOCRICIICHHOIOROOI<R, C, V> extends ICRRCRCOCRCICHHROOIRIIROICCRCO<R, C, V> implements Serializable {
+      final OOCCHCHCHICHHCOORHRCOIRIOIORHR<? extends R, ? extends C, ? extends V> IORHHOORHRHIHRHROIIHHHORCOHORH;
+      private static final long CIHCIRCIOCRHRHCHHCIHROIOCHOHCC = 0L;
+
+      RCOORCCHCORROOCRICIICHHOIOROOI(OOCCHCHCHICHHCOORHRCOIRIOIORHR<? extends R, ? extends C, ? extends V> var1) {
+         this.IORHHOORHRHIHRHROIIHHHORCOHORH = com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.COCRRIIORICRHHIIIIORHRCHRIOCHR.checkNotNull(
+            var1
+         );
+      }
+
+      @Override
+      protected OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V> OHHICCIOOOOCORRORCRIOCCOHRCIHI() {
+         return (OOCCHCHCHICHHCOORHRCOIRIOIORHR<R, C, V>)this.IORHHOORHRHIHRHROIIHHHORCOHORH;
+      }
+
+      @Override
+      public Set<OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V>> cellSet() {
+         return Collections.unmodifiableSet(super.cellSet());
+      }
+
+      @Override
+      public void clear() {
+         throw new UnsupportedOperationException();
+      }
+
+      @Override
+      public Map<R, V> column(@Nullable C var1) {
+         return Collections.unmodifiableMap(super.column((C)var1));
+      }
+
+      @Override
+      public Set<C> columnKeySet() {
+         return Collections.unmodifiableSet(super.columnKeySet());
+      }
+
+      @Override
+      public Map<C, Map<R, V>> columnMap() {
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH var1 = ICCIOCIRCHHIIHHHOHIOROOHHROOHO.RHHRCIIHOHRICORRCOIIHOCHOHIIIH();
+         return Collections.unmodifiableMap(RRIOHIIROHIROCIHCICIIHRORCCRRC.RHCIRCIHHHIORORHORCHCOIHCRHRHR(super.columnMap(), var1));
+      }
+
+      @Override
+      public V put(@Nullable R var1, @Nullable C var2, @Nullable V var3) {
+         throw new UnsupportedOperationException();
+      }
+
+      @Override
+      public void RHCIRCIHHHIORORHORCHCOIHCRHRHR(OOCCHCHCHICHHCOORHRCOIRIOIORHR<? extends R, ? extends C, ? extends V> var1) {
+         throw new UnsupportedOperationException();
+      }
+
+      @Override
+      public V remove(@Nullable Object var1, @Nullable Object var2) {
+         throw new UnsupportedOperationException();
+      }
+
+      @Override
+      public Map<C, V> row(@Nullable R var1) {
+         return Collections.unmodifiableMap(super.row((R)var1));
+      }
+
+      @Override
+      public Set<R> rowKeySet() {
+         return Collections.unmodifiableSet(super.rowKeySet());
+      }
+
+      @Override
+      public Map<R, Map<C, V>> rowMap() {
+         com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.HHCOIIRRIHCRORHHOIOOCHHHCHCCRH var1 = ICCIOCIRCHHIIHHHOHIOROOHHROOHO.RHHRCIIHOHRICORRCOIIHOCHOHIIIH();
+         return Collections.unmodifiableMap(RRIOHIIROHIROCIHCICIIHRORCCRRC.RHCIRCIHHHIORORHORCHCOIHCRHRHR(super.rowMap(), var1));
+      }
+
+      @Override
+      public Collection<V> values() {
+         return Collections.unmodifiableCollection(super.values());
+      }
+   }
+
+   abstract static class RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V> implements OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR<R, C, V> {
+      @Override
+      public boolean equals(Object var1) {
+         if (var1 == this) {
+            return true;
+         } else if (!(var1 instanceof OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)) {
+            return false;
+         } else {
+            OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR var2 = (OOCCHCHCHICHHCOORHRCOIRIOIORHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR)var1;
+            return com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO.equal(
+                  this.getRowKey(), var2.getRowKey()
+               )
+               && com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO.equal(
+                  this.getColumnKey(), var2.getColumnKey()
+               )
+               && com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO.equal(
+                  this.getValue(), var2.getValue()
+               );
+         }
+      }
+
+      @Override
+      public int hashCode() {
+         return com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI.CRHHIICHIHHRROHRRHCORCOHRCHCIO.hashCode(
+            this.getRowKey(), this.getColumnKey(), this.getValue()
+         );
+      }
+
+      @Override
+      public String toString() {
+         return "(" + this.getRowKey() + "," + this.getColumnKey() + ")=" + this.getValue();
+      }
+   }
+}

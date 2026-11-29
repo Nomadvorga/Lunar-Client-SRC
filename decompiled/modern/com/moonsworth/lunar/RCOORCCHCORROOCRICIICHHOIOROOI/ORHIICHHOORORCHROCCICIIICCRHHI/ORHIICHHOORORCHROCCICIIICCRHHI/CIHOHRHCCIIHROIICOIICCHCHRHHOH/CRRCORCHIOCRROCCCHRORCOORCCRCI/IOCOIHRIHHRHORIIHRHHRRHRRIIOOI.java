@@ -1,0 +1,32 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.CIHOHRHCCIIHROIICOIICCHCHRHHOH.CRRCORCHIOCRROCCCHRORCOORCCRCI;
+
+import com.moonsworth.lunar.client.util.OHOIRHHIIHOICOHCOCICHIOHICCCOH;
+import net.minecraft.client.renderer.WorldBorderRenderer;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   min = 26
+)
+@Mixin({WorldBorderRenderer.class})
+public abstract class IOCOIHRIHHRHORIIHRHHRRHRRIIOOI {
+   @Inject(
+      method = {"render$v1_21_2", "render$v1_21_9", "render$v26_1", "render$v26_3"},
+      at = {@At("HEAD")},
+      cancellable = true
+   )
+   private void lunar$rewindRenderWorldBorder(CallbackInfo var1) {
+      com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HHROIIORHHIIOIOIRCRRROCRHCHICH.ORHIICHHOORORCHROCCICIIICCRHHI.RHCIRCIHHHIORORHORCHCOIHCRHRHR var2 = OHOIRHHIIHOICOHCOCICHIOHICCCOH.CHIIHROCHRCIHHHCIOCCOCRHOICORH()
+         .OIOCROCICCICIHRCCOOOIRICRHHCRO()
+         .OCCIROIIRHHCICOOOIIHROHIHRCICI();
+      if (var2.OCRCHIOHIOHRHOCHCHIRHHRHRICCRC()) {
+         com.moonsworth.lunar.client.CRROROCORRCIRRHIIORHICIRIHICIH.CCCRIROROCORHRRIIOCIOHRCROIOHH.HHROIIORHHIIOIOIRCRRROCRHCHICH.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CCCRIROROCORHRRIIOCIOHRCROIOHH.IROORICIORORHHCIRCHOCRHIOOCHHR var3 = var2.CIRCRIROCCCOORROOHCCCOIOCOICII()
+            .OHRCHIOICIIHRHCOOICIOHOOOIIHHH();
+         if ((Boolean)var3.ORCIIHRCIRICIICHHCCHCIIHHRIOII().get() && !(Boolean)var3.CRHOOHIORCHCROIIRHCRCRHOCIHORI().get()) {
+            var1.cancel();
+         }
+      }
+   }
+}

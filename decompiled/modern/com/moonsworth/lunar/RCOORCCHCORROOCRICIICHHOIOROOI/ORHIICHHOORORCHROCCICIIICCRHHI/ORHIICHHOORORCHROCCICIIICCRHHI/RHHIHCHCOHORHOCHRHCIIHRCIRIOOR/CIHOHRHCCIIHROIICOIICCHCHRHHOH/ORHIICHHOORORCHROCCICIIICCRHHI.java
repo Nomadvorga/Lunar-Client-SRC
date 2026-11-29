@@ -1,0 +1,14 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.ORHIICHHOORORCHROCCICIIICCRHHI.ORHIICHHOORORCHROCCICIIICCRHHI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.CIHOHRHCCIIHROIICOIICCHCHRHHOH;
+
+import com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.OCHHHRRCORHOOIICIROCOCIORICCOH.CIHOHRHCCIIHROIICOIICCHCHRHHOH;
+import com.moonsworth.lunar.client.util.OHOIRHHIIHOICOHCOCICHIOHICCCOH;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.vehicle.boat.Boat;
+import org.spongepowered.asm.mixin.Mixin;
+
+@Mixin({Boat.class})
+public abstract class ORHIICHHOORORCHROCCICIIICCRHHI extends Entity implements CIHOHRHCCIIHROIICOIICCHCHRHHOH {
+   public boolean lunar$supportsTurbo() {
+      return OHOIRHHIIHOICOHCOCICHIOHICCCOH.MC_VERSION <= 32 && OHOIRHHIIHOICOHCOCICHIOHICCCOH.hasModule("sodium");
+   }
+}

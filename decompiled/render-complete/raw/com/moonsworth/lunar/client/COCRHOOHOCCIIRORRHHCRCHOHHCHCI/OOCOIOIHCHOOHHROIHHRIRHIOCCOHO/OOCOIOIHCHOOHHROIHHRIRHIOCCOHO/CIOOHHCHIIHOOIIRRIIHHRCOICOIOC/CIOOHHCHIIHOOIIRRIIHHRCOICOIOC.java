@@ -1,0 +1,378 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.google.common.collect.ImmutableSet
+ *  lombok.Generated
+ *  org.apache.commons.lang3.mutable.MutableDouble
+ */
+package com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.common.collect.ImmutableSet;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.webosr.input.Keyboard;
+import com.moonsworth.webosr.input.Modifiers;
+import com.moonsworth.webosr.input.Mouse;
+import com.moonsworth.webosr.wrappers.Browser;
+import java.util.OptionalInt;
+import java.util.Set;
+import lombok.Generated;
+import org.apache.commons.lang3.mutable.MutableDouble;
+
+public class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+extends com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> {
+    private static final Set<Byte> CCCRICROROHCRROORHCHCIIIRICHIH = ImmutableSet.of((Object)0, (Object)15);
+    protected Browser HHCOHCIIOHHCCCCCCOIIICOCOIROHH;
+    protected com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO ICICORCIOHRHCCOHROOHCIHHRIIORI;
+    private OptionalInt ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH;
+    private double IHRHOOOORCIIHIOHHRRRIICHRCHIOR;
+    private double OORHCRHCRICHHCRHIOHCHRRCHOCRRO;
+    protected com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO HCHHRHHHHHICHOCRHROHCRIRHHHRRO;
+    private boolean CRRRIOCOIIRICORORIHHCCCOHOOCHO;
+
+    public void OROIIORCRHCHCIIIRCCRRHOCHCOHIR(boolean bl) {
+        this.CRRRIOCOIIRICORORIHHCCCOHOOCHO = bl;
+    }
+
+    public void OCIRICCIIHOOCHRCCCRCCROIRRIICO() {
+        this.OROIIORCRHCHCIIIRCCRRHOCHCOHIR(true);
+    }
+
+    public boolean hasFocus() {
+        return this.CRRRIOCOIIRICORORIHHCCCOHOOCHO;
+    }
+
+    private int IOIHOROCRRRICHRCCCROHCIRCOHRRR() {
+        return (int)com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RIHCHRHCOIHIIOIRIHOROCOCCCROHH(this.IHRHOOOORCIIHIOHHRRRIICHRCHIOR - (double)this.x);
+    }
+
+    private int IOHHCRICCHCRIRORHIOHIRHCICOOOR() {
+        return (int)com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RIHCHRHCOIHIIOIRIHOROCOCCCROHH(this.OORHCRHCRICHHCRHIOHCHRRCHOCRRO - (double)this.y);
+    }
+
+    private int COCHOCCOHCCRHCHRIRICOIRICCCOCI(int n) {
+        int n2 = this.COHROOIHIIIRROOHRCOCCCCCOCCICH(n);
+        if ((n & 8) != 0) {
+            n2 |= Modifiers.SUPER.getMask();
+        }
+        if ((n & 0x10) != 0) {
+            n2 |= Modifiers.CAPS_LOCK.getMask();
+        }
+        if ((n & 0x20) != 0) {
+            n2 |= Modifiers.NUM_LOCK.getMask();
+        }
+        return n2;
+    }
+
+    private int IRHCIOORICHCIHORHRIICCOOHIRCCO(int n) {
+        int n2 = this.COHROOIHIIIRROOHRCOCCCCCOCCICH(n);
+        if (this.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH.isPresent()) {
+            int n3 = this.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH.getAsInt();
+            if (n3 == Mouse.Button.LEFT.getValue()) {
+                n2 |= Modifiers.LEFT_MOUSE_BUTTON.getMask();
+            }
+            if (n3 == Mouse.Button.RIGHT.getValue()) {
+                n2 |= Modifiers.RIGHT_MOUSE_BUTTON.getMask();
+            }
+            if (n3 == Mouse.Button.MIDDLE.getValue()) {
+                n2 |= Modifiers.MIDDLE_MOUSE_BUTTON.getMask();
+            }
+        }
+        return n2;
+    }
+
+    private int COHROOIHIIIRROOHRCOCCCCCOCCICH(int n) {
+        int n2 = 0;
+        if ((n & 1) != 0) {
+            n2 |= Modifiers.SHIFT.getMask();
+        }
+        if ((n & 2) != 0) {
+            n2 |= Modifiers.CONTROL.getMask();
+        }
+        if ((n & 4) != 0) {
+            n2 |= Modifiers.ALT.getMask();
+        }
+        return n2;
+    }
+
+    public void RCCROCHIRICOHHOIOCRCOORRIIOCIO() {
+        if (this.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH.isPresent()) {
+            this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH.getAsInt(), 0, 0, this.IHRHOOOORCIIHIOHHRRRIICHRCHIOR, this.OORHCRHCRICHHCRHIOHCHRRCHOCRRO);
+        }
+    }
+
+    @Override
+    public void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, double d, double d2) {
+        this.ICICORCIOHRHCCOHROOHCIHHRIIORI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, this.x, this.y, d, d2);
+        super.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(oCOCOCCRHCHOHCCHOROCHRHOIIIIRR, d, d2);
+    }
+
+    @Override
+    public <K extends com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<K>> void RRHIROCICOCCHRIIOHHIIIOIHIRRHC(int n, int n2) {
+        this.ICICORCIOHRHCCOHROOHCIHHRIIORI = new com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this);
+        super.RRHIROCICOCCHRIIOHHIIIOIHIRRHC(n, n2);
+    }
+
+    public static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<?, ?> OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO2) {
+        MutableDouble mutableDouble = new MutableDouble();
+        MutableDouble mutableDouble2 = new MutableDouble();
+        return (CIOOHHCHIIHOOIIRRIIHHRCOICOIOC)((OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)((OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)((OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)((OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)((OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)((OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(new OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(), oOCOIOIHCHOOHHROIHHRIRHIOCCOHO2, null).OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(OptionalInt.empty())).OORHHRRRCOCHOIRCCOOICHRCIHCOOC(true)).CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((T cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, double d, double d2) -> {
+            if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH == null) {
+                return;
+            }
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IHRHOOOORCIIHIOHHRRRIICHRCHIOR = d;
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OORHCRHCRICHHCRHIOHCHRRCHOCRRO = d2;
+            int n = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IRHCIOORICHCIHORHRIICCOOHIRCCO(0);
+            Mouse.Button button = Mouse.Button.NONE;
+            if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH.isPresent()) {
+                if ((cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH.getAsInt() & Modifiers.LEFT_MOUSE_BUTTON.getMask()) != 0) {
+                    button = Mouse.Button.LEFT;
+                } else if ((cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH.getAsInt() & Modifiers.RIGHT_MOUSE_BUTTON.getMask()) != 0) {
+                    button = Mouse.Button.RIGHT;
+                } else if ((cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH.getAsInt() & Modifiers.MIDDLE_MOUSE_BUTTON.getMask()) != 0) {
+                    button = Mouse.Button.MIDDLE;
+                }
+            }
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH.triggerMouseEvent(button, Mouse.Action.MOVED, cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IOIHOROCRRRICHRCCCROHCIRCOHRRR(), cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IOHHCRICCHCRIRORHIOHIRHCICOOOR(), n);
+        })).CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((T cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, double d, double d2) -> {
+            if (ICOIIRIRRICCHHCCHRIHCHIROCOOHO.isCtrlKeyDown()) {
+                return;
+            }
+            if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH == null) {
+                return;
+            }
+            int n = (Integer)com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC().RCORCIHOIIRIHOIROIOCCCCHHOCHHC().IHHRIHHRIROIICHHCHHRHRHCRRICIR().CRHIIOCCIICIHOIORIRRORRHIIOOHI().get();
+            int n2 = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IRHCIOORICHCIHORHRIICCOOHIRCCO(0);
+            int n3 = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IOIHOROCRRRICHRCCCROHCIRCOHRRR();
+            int n4 = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IOHHCRICCHCRIRORHIOHIRHCICOOOR();
+            mutableDouble.add((d - (double)cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.x) * (double)n);
+            mutableDouble2.add((d2 - (double)cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.y) * (double)n);
+            int n5 = mutableDouble.getValue().intValue();
+            int n6 = mutableDouble2.getValue().intValue();
+            mutableDouble.subtract((double)n5);
+            mutableDouble2.subtract((double)n6);
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH.triggerScrollEvent(n5, n6, n3, n4, n2);
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH.triggerMouseEvent(Mouse.Button.NONE, Mouse.Action.MOVED, n3, n4, n2);
+        })).CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((T cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, int n, int n2, int n3, double d, double d2) -> {
+            Mouse.Button button;
+            if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH == null) {
+                return;
+            }
+            Mouse.Action action = n2 == 0 ? Mouse.Action.UP : Mouse.Action.DOWN;
+            switch (n) {
+                case 0: {
+                    Mouse.Button button2 = Mouse.Button.LEFT;
+                    break;
+                }
+                case 1: {
+                    Mouse.Button button2 = Mouse.Button.RIGHT;
+                    break;
+                }
+                case 2: {
+                    Mouse.Button button2 = Mouse.Button.MIDDLE;
+                    break;
+                }
+                default: {
+                    Mouse.Button button2 = button = null;
+                }
+            }
+            if (button == null) {
+                return;
+            }
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH = action == Mouse.Action.DOWN ? OptionalInt.of(n) : OptionalInt.empty();
+            int n4 = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IRHCIOORICHCIHORHRIICCOOHIRCCO(n3);
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH.triggerMouseEvent(button, action, cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IOIHOROCRRRICHRCCCROHCIRCOHRRR(), cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IOHHCRICCHCRIRORHIOHIRHCICOOOR(), n4);
+        })).CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((T cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, int n, int n2, int n3, int n4) -> {
+            if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH == null) {
+                return;
+            }
+            if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO == com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_NONE) {
+                return;
+            }
+            Keyboard.Action action = switch (n3) {
+                case 1, 2 -> Keyboard.Action.RAW_DOWN;
+                case 0 -> Keyboard.Action.UP;
+                default -> null;
+            };
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH.triggerKeyEvent(null, n2, null, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getVk(), action, cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COCHOCCOHCCRHCHRIRICOIRICCCOCI(n4));
+            if (action == Keyboard.Action.RAW_DOWN && (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO == com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_RETURN || oOCOIOIHCHOOHHROIHHRIRHIOCCOHO == com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_TAB)) {
+                char c = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO == com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_RETURN ? (char)'\r' : (char)'\t';
+                cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH.triggerKeyEvent(Character.toString(c), 0, Character.toString(c), 0, action, 0);
+            }
+        })).CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((T cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, int n) -> {
+            int n2;
+            if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH == null) {
+                return;
+            }
+            Keyboard.Action action = Keyboard.Action.CHAR;
+            char[] cArray = Character.toChars(n);
+            if (com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getMinecraftVersion().OIHOHIIHIRICCOIIHICHCHRRHRCIRR() && CCCRICROROHCRROORHCHCIIIRICHIH.contains((byte)(n2 = Character.getType(cArray[0])))) {
+                return;
+            }
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH.triggerKeyEvent(Character.toString(cArray[0]), n, Character.toString(cArray[0]), n, action, 0);
+        });
+    }
+
+    @Override
+    public void RRIRRIHICRHRRHORRCIRIRRCRHHROR(int n, int n2) {
+        super.RRIRRIHICRHRRHORRCIRIRRCRHHROR(n, n2);
+    }
+
+    public Browser HORIHHOORIIHCIIOHCRRHHICORHOCR() {
+        return this.HHCOHCIIOHHCCCCCCOIIICOCOIROHH;
+    }
+
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Browser browser) {
+        this.HHCOHCIIOHHCCCCCCOIIICOCOIROHH = browser;
+    }
+
+    @Generated
+    protected CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<?, ?> cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        super(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+        this.HHCOHCIIOHHCCCCCCOIIICOCOIROHH = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHCOHCIIOHHCCCCCCOIIICOCOIROHH;
+        this.ICICORCIOHRHCCOHROOHCIHHRIIORI = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICICORCIOHRHCCOHROOHCIHHRIIORI;
+        this.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH;
+        this.IHRHOOOORCIIHIOHHRRRIICHRCHIOR = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IHRHOOOORCIIHIOHHRRRIICHRCHIOR;
+        this.OORHCRHCRICHHCRHIOHCHRRCHOCRRO = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OORHCRHCRICHHCRHIOHCHRRCHOCRRO;
+        this.HCHHRHHHHHICHOCRHROHCRIRHHHRRO = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHHRHHHHHICHOCRHROHCRIRHHHRRO;
+        this.CRRRIOCOIIRICORORIHHCCCOHOOCHO = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRIOCOIIRICORORIHHCCCOHOOCHO;
+    }
+
+    @Generated
+    public String toString() {
+        return "LBrowser()";
+    }
+
+    static {
+    }
+
+    @Generated
+    private static final class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+    extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> {
+        @Generated
+        private OOCOIOIHCHOOHHROIHHRIRHIOCCOHO() {
+            super();
+        }
+
+        @Generated
+        protected OOCOIOIHCHOOHHROIHHRIRHIOCCOHO ORCCCOOIOIIHCCRIIRHCCRICOOROOR() {
+            return this;
+        }
+
+        @Override
+        @Generated
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC OCHIOOHHCRHOROIIIHOROCCHCRCCOH() {
+            return new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this);
+        }
+
+        @Override
+        @Generated
+        protected /* synthetic */ CIOOHHCHIIHOOIIRRIIHHRCOICOIOC RRICICIRRCOHOOHRCRHCIIHOCHHCHO() {
+            return this.ORCCCOOIOIIHCCRIIRHCCRICOOROOR();
+        }
+
+        @Override
+        @Generated
+        public /* synthetic */ com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC CHIIRRIIHCCIRORCCRHOCICCCRRICH() {
+            return this.OCHIOOHHCRHOROIIIHOROCCHCRCCOH();
+        }
+
+        @Override
+        @Generated
+        protected /* synthetic */ CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC OCRCCHHIIOHROHIRIOCOHCHOCCROIC() {
+            return this.ORCCCOOIOIIHCCRIIRHCCRICOOROOR();
+        }
+    }
+
+    @Generated
+    public static abstract class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<C extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC, B extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<C, B>>
+    extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC, C, B> {
+        @Generated
+        private Browser HHCOHCIIOHHCCCCCCOIIICOCOIROHH;
+        @Generated
+        private com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO ICICORCIOHRHCCOHROOHCIHHRIIORI;
+        @Generated
+        private OptionalInt ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH;
+        @Generated
+        private double IHRHOOOORCIIHIOHHRRRIICHRCHIOR;
+        @Generated
+        private double OORHCRHCRICHHCRHIOHCHRRCHOCRRO;
+        @Generated
+        private com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO HCHHRHHHHHICHOCRHROHCRIRHHHRRO;
+        @Generated
+        private boolean CRRRIOCOIIRICORORIHHCCCOHOOCHO;
+
+        public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() {
+            super();
+        }
+
+        @Generated
+        public B OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Browser browser) {
+            this.HHCOHCIIOHHCCCCCCOIIICOCOIROHH = browser;
+            return this.RRICICIRRCOHOOHRCRHCIIHOCHHCHO();
+        }
+
+        @Generated
+        public B CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+            this.ICICORCIOHRHCCOHROOHCIHHRIIORI = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+            return this.RRICICIRRCOHOOHRCRHCIIHOCHHCHO();
+        }
+
+        @Generated
+        public B OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(OptionalInt optionalInt) {
+            this.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH = optionalInt;
+            return this.RRICICIRRCOHOOHRCRHCIIHOCHHCHO();
+        }
+
+        @Generated
+        public B RCOROIRCCIOOIOHIOICHOHIHCRIRRO(double d) {
+            this.IHRHOOOORCIIHIOHHRRRIICHRCHIOR = d;
+            return this.RRICICIRRCOHOOHRCRHCIIHOCHHCHO();
+        }
+
+        @Generated
+        public B ROOHICICCOOOCHOHCCRCCIRHCHOHCI(double d) {
+            this.OORHCRHCRICHHCRHIOHCHRRCHOCRRO = d;
+            return this.RRICICIRRCOHOOHRCRHCIIHOCHHCHO();
+        }
+
+        @Generated
+        public B CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+            this.HCHHRHHHHHICHOCRHROHCRIRHHHRRO = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+            return this.RRICICIRRCOHOOHRCRHCIIHOCHHCHO();
+        }
+
+        @Generated
+        public B OORHHRRRCOCHOIRCCOOICHRCIHCOOC(boolean bl) {
+            this.CRRRIOCOIIRICORORIHHCCCOHOOCHO = bl;
+            return this.RRICICIRRCOHOOHRCRHCIIHOCHHCHO();
+        }
+
+        @Generated
+        protected abstract B RRICICIRRCOHOOHRCRHCIIHOCHHCHO();
+
+        @Generated
+        public abstract C OCHIOOHHCRHOROIIIHOROCCHCRCCOH();
+
+        @Override
+        @Generated
+        public String toString() {
+            return "LBrowser.LBrowserBuilder(super=" + super.toString() + ", browser=" + String.valueOf(this.HHCOHCIIOHHCCCCCCOIIICOCOIROHH) + ", painter=" + String.valueOf(this.ICICORCIOHRHCCOHROOHCIHHRIIORI) + ", optMouseButtonHeld=" + String.valueOf(this.ORCOIHRIRCCRIOCOIIIIHIIHHOCRIH) + ", mouseX=" + this.IHRHOOOORCIIHIOHHRRRIICHRCHIOR + ", mouseY=" + this.OORHCRHCRICHHCRHIOHCHRRCHOCRRO + ", gameUI=" + String.valueOf(this.HCHHRHHHHHICHOCRHROHCRIRHHHRRO) + ", hasFocus=" + this.CRRRIOCOIIRICORORIHHCCCOHOOCHO + ")";
+        }
+
+        @Override
+        @Generated
+        public /* synthetic */ com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC CHIIRRIIHCCIRORCCRHOCICCCRRICH() {
+            return this.OCHIOOHHCRHOROIIIHOROCCHCRCCOH();
+        }
+
+        @Override
+        @Generated
+        protected /* synthetic */ CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC OCRCCHHIIOHROHIRIOCOHCHOCCROIC() {
+            return this.RRICICIRRCOHOOHRCRHCIIHOCHHCHO();
+        }
+    }
+}
+

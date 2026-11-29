@@ -1,0 +1,77 @@
+package com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.RCOORCCHCORROOCRICIICHHOIOROOI;
+
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Member;
+import java.util.Collections;
+
+public abstract class CRROROCORRCIRRHIIORHICIRIHICIH extends OROIHROHIRIOOOCCICOOOICHRCOCHI implements Serializable {
+   private static final long HCOIOHIOHHIHHRHCRCHIRCIIIICCCO = 1L;
+   protected final transient OOCOCHORHCRCROHCICCHIIRCHCOIIR HOORIRHHRRHCOCHCIRRROIHCCRCOOI;
+   protected final transient OHOICORIHCIHIRCCHHCIRHIIICOOIH RHRRRICIIRHCHCOOHHOCHHRRIROCOO;
+
+   protected CRROROCORRCIRRHIIORHICIRIHICIH(OOCOCHORHCRCROHCICCHIIRCHCOIIR var1, OHOICORIHCIHIRCCHHCIRHIIICOOIH var2) {
+      this.HOORIRHHRRHCOCHCIRRROIHCCRCOOI = var1;
+      this.RHRRRICIIRHCHCOOHHOCHHRRIROCOO = var2;
+   }
+
+   protected CRROROCORRCIRRHIIORHICIRIHICIH(CRROROCORRCIRRHIIORHICIRIHICIH var1) {
+      this.HOORIRHHRRHCOCHCIRRROIHCCRCOOI = var1.HOORIRHHRRHCOCHCIRRROIHCCRCOOI;
+      this.RHRRRICIIRHCHCOOHHOCHHRRIROCOO = var1.RHRRRICIIRHCHCOOHHOCHHRRIROCOO;
+   }
+
+   public abstract OROIHROHIRIOOOCCICOOOICHRCOCHI OROIHROHIRIOOOCCICOOOICHRCOCHI(OHOICORIHCIHIRCCHHCIRHIIICOOIH var1);
+
+   public abstract Class<?> getDeclaringClass();
+
+   public abstract Member RCHROOCIORIHIOCCHOHHCCRIHHHOOC();
+
+   public String getFullName() {
+      return this.getDeclaringClass().getName() + "#" + this.getName();
+   }
+
+   @Deprecated
+   public OOCOCHORHCRCROHCICCHIIRCHCOIIR HIIIRIRRIOIRRRRROCRRRIHHHIIHCI() {
+      return this.HOORIRHHRRHCOCHCIRRROIHCCRCOOI;
+   }
+
+   @Override
+   public final <A extends Annotation> A getAnnotation(Class<A> var1) {
+      return this.RHRRRICIIRHCHCOOHHOCHHRRIROCOO == null ? null : this.RHRRRICIIRHCHCOOHHOCHHRRIROCOO.RCCORIRHIRICHIORRHCCCRRRRORHHH(var1);
+   }
+
+   @Override
+   public final boolean hasAnnotation(Class<?> var1) {
+      return this.RHRRRICIIRHCHCOOHHOCHHRRIROCOO == null ? false : this.RHRRRICIIRHCHCOOHHOCHHRRIROCOO.RORCOOOHCRRHORIHOOHOOCOCROICRO(var1);
+   }
+
+   @Override
+   public boolean RCOORCCHCORROOCRICIICHHOIOROOI(Class<? extends Annotation>[] var1) {
+      return this.RHRRRICIIRHCHCOOHHOCHHRRIROCOO == null ? false : this.RHRRRICIIRHCHCOOHHOCHHRRIROCOO.RCOORCCHCORROOCRICIICHHOIOROOI(var1);
+   }
+
+   @Deprecated
+   @Override
+   public Iterable<Annotation> IRRHICOIHIOOROOCHOHOIIOOOIRCHH() {
+      return (Iterable<Annotation>)(this.RHRRRICIIRHCHCOOHHOCHHRRIROCOO == null
+         ? Collections.emptyList()
+         : this.RHRRRICIIRHCHCOOHHOCHHRRIROCOO.IRRHICOIHIOOROOCHOHOIIOOOIRCHH());
+   }
+
+   public OHOICORIHCIHIRCCHHCIRHIIICOOIH IOORIOCOIORRHCORHRCIOOOHCHCRHI() {
+      return this.RHRRRICIIRHCHCOOHHOCHHRRIROCOO;
+   }
+
+   public final void CCHCHCIOCOIIROICRHORRRIIIHIHHI(boolean var1) {
+      Member var2 = this.RCHROOCIORIHIOCCHOHHCCRIHHHOOC();
+      if (var2 != null) {
+         com.moonsworth.lunar.lib.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI.CIORRIHHOHCOOOHRIIRORCORIIOIRH.CRRCORCHIOCRROCCCHRORCOORCCRCI.RHCIRCIHHHIORORHORCHCOIHCRHRHR(
+            var2, var1
+         );
+      }
+   }
+
+   public abstract void HOHIHIIOOCICCHCHRCOIRRHIHICOHO(Object var1, Object var2);
+
+   public abstract Object getValue(Object var1);
+}

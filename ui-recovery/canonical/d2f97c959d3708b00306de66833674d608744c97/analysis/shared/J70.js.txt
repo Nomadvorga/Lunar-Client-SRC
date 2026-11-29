@@ -1,0 +1,103 @@
+class J70 extends I50 {
+  constructor() {
+    super();
+    F1(this, "accounts", new qt0());
+    F1(this, "analytics", new Xt0());
+    F1(this, "assets", new L70());
+    F1(this, "conversation", new _70());
+    F1(this, "metadata", new i70());
+    F1(this, "mods", new O70());
+    F1(this, "notification", new l70());
+    F1(this, "home", new D70());
+    F1(this, "cosmetic", new e70());
+    F1(this, "emote", new t70());
+    F1(this, "spray", new m70());
+    F1(this, "setting", new f70());
+    F1(this, "profile", new u70());
+    F1(this, "savedSkin", new C70());
+    F1(this, "waypoint", new Q70());
+    F1(this, "language", new r70());
+    F1(this, "rewind", new U70());
+    F1(this, "spiritLeap", new p70());
+    F1(this, "skyblock", new g70());
+    F1(this, "badges", new Qt0());
+    F1(this, "model", new s70());
+    F1(this, "styngr", new v70());
+    F1(this, "lunarPlus", new o70());
+    F1(this, "markers", new n70());
+    F1(this, "screenshotUpload", new h70());
+    F1(this, "player", new c70());
+    F1(this, "color", new Jt0());
+    F1(this, "promotion", new d70());
+    F1(this, "outfit", new a70());
+    F1(this, "uiState", new x70());
+    F1(this, "keybindAuthority", 0);
+    F1(this, "isCurrentlyDisabled", !1);
+    F1(this, "debouncedKeybindUpdate");
+    F1(this, "requestPayload", async (r, o) => {
+      try {
+        const n = await window.lunar.requestPayload(r.name, r.argument);
+        n == null || n.length === 0 || n == "null" || o(n);
+      } catch (n) {
+        console.error(`Failed to request payload: ${n}`);
+      }
+    });
+    F1(this, "unregisterPayload", async (r) => {
+      await window.lunar.unregisterPayload(r.name, r.argument);
+    });
+    F1(this, "invoke", (r, ...o) => window.lunarInternalInvoke(r, ...o));
+    F1(this, "subscribe", (r, o) => {
+      window.lunar.subscribe(r, o);
+    });
+    F1(this, "unsubscribe", (r, o) => {
+      window.lunar.unsubscribe(r, o);
+    });
+    F1(this, "setScreen", async (r) => {
+      await window.lunar.setScreen(r);
+    });
+    F1(this, "onClick", async (r) => {
+      await window.lunar.onClick(r);
+    });
+    F1(this, "setActiveRoute", async (r) => {
+      await window.lunar.setActiveRoute(r);
+    });
+    F1(this, "setActiveOverlay", async (r) => {
+      await window.lunar.setActiveOverlay(r);
+    });
+    F1(this, "hideOverlay", async () => {
+      await window.lunar.hideOverlay();
+    });
+    F1(this, "openUri", async (r, o) => {
+      await window.lunar.openUri(r, o);
+    });
+    F1(this, "copyToClipboard", async (r) => {
+      await window.lunar.copyToClipboard(r);
+    });
+    F1(this, "getClipboardString", async () => window.lunar.getClipboardString());
+    F1(this, "playClickSound", async () => {
+      await window.lunar.playClickSound();
+    });
+    F1(this, "setPickingColor", async (r) => {
+      await window.lunar.setPickingColor(r);
+    });
+    F1(this, "setAllowKeybinds", async (r) => {
+      (r ? this.keybindAuthority > 0 && this.keybindAuthority-- : this.keybindAuthority++,
+        this.debouncedKeybindUpdate());
+    });
+    this.debouncedKeybindUpdate = this.debounceKeybindUpdate();
+  }
+  debounceKeybindUpdate() {
+    let r = null;
+    return () => {
+      (r && clearTimeout(r),
+        (r = setTimeout(() => {
+          (this.updateKeybindState(), (r = null));
+        }, 16)));
+    };
+  }
+  async updateKeybindState() {
+    const r = this.keybindAuthority > 0;
+    r != this.isCurrentlyDisabled &&
+      (await window.lunar.setAllowKeybinds(!r), (this.isCurrentlyDisabled = r));
+  }
+}

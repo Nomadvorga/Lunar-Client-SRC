@@ -1,0 +1,37 @@
+package com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import org.checkerframework.checker.nullness.qual.Nullable;
+
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR
+@CanIgnoreReturnValue
+@com.moonsworth.lunar.genesis.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.RHCIRCIHHHIORORHORCHCOIHCRHRHR.ORHIICHHOORORCHROCCICIIICCRHHI
+public abstract class CCCRIROROCORHRRIIOCIOHRCROIOHH extends AbstractExecutorService implements CIRCCRICOROCCHOHRHCRRHOIIICIOH {
+   @Override
+   protected final <T> RunnableFuture<T> newTaskFor(Runnable var1, T var2) {
+      return IORHHOIRIROCHCOHORCOIIHIHCICCR.CCCRIROROCORHRRIIOCIOHRCROIOHH(var1, (T)var2);
+   }
+
+   @Override
+   protected final <T> RunnableFuture<T> newTaskFor(Callable<T> var1) {
+      return IORHHOIRIROCHCOHORCOIIHIHCICCR.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR(var1);
+   }
+
+   @Override
+   public CICRCCRIICCIIOHIIOHOCRRIHCOCHI<?> HOCRCRHOOOHCHHHCCROIOOCRHHOCCR(Runnable var1) {
+      return (CICRCCRIICCIIOHIIOHOCRRIHCOCHI<?>)super.submit(var1);
+   }
+
+   @Override
+   public <T> CICRCCRIICCIIOHIIOHOCRRIHCOCHI<T> ORHIICHHOORORCHROCCICIIICCRHHI(Runnable var1, @Nullable T var2) {
+      return (CICRCCRIICCIIOHIIOHOCRRIHCOCHI<T>)super.<T>submit(var1, (T)var2);
+   }
+
+   @Override
+   public <T> CICRCCRIICCIIOHIIOHOCRRIHCOCHI<T> CCCRIROROCORHRRIIOCIOHRCROIOHH(Callable<T> var1) {
+      return (CICRCCRIICCIIOHIIOHOCRRIHCOCHI<T>)super.<T>submit(var1);
+   }
+}

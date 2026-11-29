@@ -1,0 +1,26 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  org.lwjgl.opengl.GL11
+ */
+package com.moonsworth.lunar.client.util.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RHRIIIOICIOOICOHOIHHIIRORHORIR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import org.lwjgl.opengl.GL11;
+
+public class OOOIOHCCCRHHIIRHHIORRIOIRORICO {
+    static public int CCCIORIORCRICIRHHRCOHORCOOHROH = 0;
+
+    public OOOIOHCCCRHHIIRHHIORRIOIRORICO() {
+        super();
+    }
+
+    public static int IIRRORHHROCCOCHHCRIRCCRIIRORIO() {
+        return OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.GECKO_CURRENT_PROGRAM_CACHE.isEnabled() ? CCCIORIORCRICIRHHRCOHORCOOHROH : GL11.glGetInteger(35725);
+    }
+
+    static {
+    }
+}
+

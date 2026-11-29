@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "tool": "LambdaLinks",
+  "java_feature_version": 21,
+  "completed": true,
+  "input_preservation_verified": true,
+  "coverage_scope": "All observed invokedynamic rows in the supplied CSVs; not independent original-JAR coverage verification",
+  "inputs": {
+    "bootstrap-linkage.csv": {"bytes": 23291688, "sha256": "e37cca85c9235bc68e0328aa6d4bbd66dde9d26209961a7d641458c707b1d0ca"},
+    "classes.csv": {"bytes": 6758724, "sha256": "35588e3fe4a3c5f09fcb7661ec87a607161d11cdb605811a25939123d0cb3be4"},
+    "methods.csv": {"bytes": 70423713, "sha256": "c74df868cf8718d832b0651d31aa0bdc853b4686399e021bfe51a13b148420a5"},
+    "module-traces.csv": {"bytes": 75888, "sha256": "55ca54b1667eccad70bdcd8ee65e56d2a26dece9cb96517163eba1952923063e"},
+    "references.csv": {"bytes": 569468608, "sha256": "114fd44d2131c45a372fce54b5db68366723a667e517e3adfca572ff5a801d52"}
+  },
+  "outputs": {
+    "README.md": {"bytes": 5402, "sha256": "ac9eef9f4542d7e4768754df7c5e51829c55a91f698ee06e46708ae0e8c9f9b8"},
+    "bootstrap-groups.csv": {"bytes": 11566602, "sha256": "4a1ccda078f332abee9ec9e8ef96089539d573ace49d35b5ec6a15207edb2714"},
+    "invokedynamic-sites.csv": {"bytes": 20611680, "sha256": "cd82ab333db4085143bd9aa4d38d77755ea8c635745e9da22d69cea060834b09"},
+    "module-summary.csv": {"bytes": 28168, "sha256": "d172662986105f25bfe2c53ce30e45c652b9d89ae9c34d762e18660708a83147"}
+  },
+  "counters": {"bootstrap_groups": 12821, "bootstrap_groups_without_observed_invokedynamic": 0, "bootstrap_linkage_rows": 47198, "class_rows": 17432, "exact_target_declaration_sites": 9236, "kind_invoke_dynamic_rows": 14723, "malformed_bootstrap_groups": 0, "method_rows": 227207, "module_associated_sites": 1104, "module_trace_rows": 92, "module_unassigned_sites": 13619, "observed_invokedynamic_sites": 14723, "opcode_invokedynamic_rows": 14723, "reference_rows": 1139661, "retained_method_declarations": 16196, "static_implementation_handle_sites": 9619, "unresolved_target_declaration_sites": 383},
+  "invokedynamic_families": {"LAMBDA_ALT_METAFACTORY": 36, "LAMBDA_METAFACTORY": 9583, "OBJECT_METHODS": 1496, "STRING_CONCAT": 3608},
+  "linkage_statuses": {"NON_LAMBDA_BOOTSTRAP": 5104, "STATIC_IMPLEMENTATION_HANDLE": 9619},
+  "target_declaration_statuses": {"EXACT_PHYSICAL_DECLARATION": 9236, "NOT_APPLICABLE_NO_IMPLEMENTATION_HANDLE": 5104, "UNRESOLVED_OWNER_ABSENT_EXTERNAL_OR_UNINDEXED": 383},
+  "source_site_statuses": {"EXACT_SOURCE_CODE_DECLARATION": 14723},
+  "module_associations": {"BINARY_NESTED_PREFIX_OWNER_DOLLAR": 67, "EXACT_NATIVE_CANDIDATE_OWNER": 1037, "UNASSIGNED_NO_EXACT_OR_BINARY_NESTED_CANDIDATE": 13619},
+  "limits": {"csv_cell_chars": 1048576, "csv_record_chars": 4194304, "csv_columns": 64, "physical_classes": 250000, "bootstrap_groups": 250000, "bootstrap_rows": 1000000, "invokedynamic_sites": 500000, "module_rows": 10000, "retained_declarations": 1000000, "bootstrap_dynamic_depth": 0},
+  "interpretation": "Static linkage only. No invocation, execution, reachability, event registration, captured-argument values, dynamic dispatch, access/adaptation verification, or runtime ownership. altMetafactory flags/counts are redacted: only the known argument prefix is checked; extension layout and bootstrap success remain unverified. No inherited-method search, external lookup, multi-release overlay, or target-entry guessing. Module labels describe only exact source candidate owners or owner+'$' binary prefixes; inherited support classes stay unassigned. No input classes loaded, bootstrap evaluation, string/numeric literal payloads, timestamps, or host paths. Memory is proportional to bounded classes/bootstrap groups/retained sites/relevant declarations; references.csv is streamed. Headers and CSV framing/UTF-8 are strict; malformed semantic linkage is retained, structural CSV corruption is fatal. Hashes cover the five consumed CSV inputs, not unconsumed upstream reports or the original JAR. SHA256SUMS covers report.json and data/README outputs, excluding itself.",
+  "runtime_proof": {"invocation_proven": false, "execution_proven": false, "event_registration_proven": false, "captured_argument_values_proven": false, "dynamic_dispatch_resolved": false, "runtime_ownership_proven": false}
+}

@@ -1,0 +1,47 @@
+package com.moonsworth.lunar.RCOORCCHCORROOCRICIICHHOIOROOI.RHHIHCHCOHORHOCHRHCIIHRCIRIOOR.OOIOHIROHHHOCIRHHIIIRROOOCHOCR.RHCIRCIHHHIORORHORCHCOIHCRHRHR;
+
+import lombok.Generated;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+
+@com.moonsworth.lunar.ichor.RHCIRCIHHHIORORHORCHCOIHCRHRHR.OROIHROHIRIOOOCCICOOOICHRCOCHI(
+   min = 22
+)
+public class OROIHROHIRIOOOCCICOOOICHRCOCHI
+   implements com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HRHRHOIHHCROROIOIRHOCRRIROCIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR {
+   final Holder<MobEffect> RIIOOORRCOOOIHHRHHCIRIHRICIRRH;
+
+   public boolean bridge$isBadEffect() {
+      return ((com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HRHRHOIHHCROROIOIRHOCRRIROCIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this.RIIOOORRCOOOIHHRHHCIRIHRICIRRH
+            .value())
+         .bridge$isBadEffect();
+   }
+
+   public boolean bridge$hasStatusIcon() {
+      return ((com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HRHRHOIHHCROROIOIRHOCRRIROCIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this.RIIOOORRCOOOIHHRHHCIRIHRICIRRH
+            .value())
+         .bridge$hasStatusIcon();
+   }
+
+   public int bridge$getStatusIconIndex() {
+      return ((com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HRHRHOIHHCROROIOIRHOCRRIROCIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this.RIIOOORRCOOOIHHRHHCIRIHRICIRRH
+            .value())
+         .bridge$getStatusIconIndex();
+   }
+
+   public int bridge$getID() {
+      return ((com.moonsworth.lunar.ORHIICHHOORORCHROCCICIIICCRHHI.HRHRHOIHHCROROIOIRHOCRRIROCIRH.RHCIRCIHHHIORORHORCHCOIHCRHRHR)this.RIIOOORRCOOOIHHRHHCIRIHRICIRRH
+            .value())
+         .bridge$getID();
+   }
+
+   @Generated
+   public OROIHROHIRIOOOCCICOOOICHRCOCHI(Holder<MobEffect> var1) {
+      this.RIIOOORRCOOOIHHRHHCIRIHRICIRRH = var1;
+   }
+
+   @Generated
+   public Holder<MobEffect> HOHIOIROICCCCCIORCCOIORHOHIHOR() {
+      return this.RIIOOORRCOOOIHHRHHCIRIHRICIRRH;
+   }
+}
