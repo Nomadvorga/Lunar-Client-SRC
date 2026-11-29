@@ -1,0 +1,34 @@
+--- decompiled/render-complete/raw/com/moonsworth/lunar/client/util/RRIIHIRHRCOROIRHHIRRIROHCOCRRH.java
++++ decompiled/roundtrip-candidates/input-controls-v6/sources/com/moonsworth/lunar/client/util/RRIIHIRHRCOROIRHHIRRIROHCOCRRH.java
+@@ -69,12 +69,15 @@
+         }
+         String string = this.ROROOOCRIHHHCHCRCHHOICHCRCHICR();
+         String string2 = rRIIHIRHRCOROIRHHIRRIROHCOCRRH.ROROOOCRIHHHCHCRCHHOICHCRCHICR();
+-        if (string == null ? string2 != null : !string.equals(string2)) {
++        if (string == null ? string2 != null : !((Object)string).equals(string2)) {
+             return false;
+         }
+         OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = this.RHOIOCIROICIOCIROOOOIHRROOHRCO();
+         OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO2 = rRIIHIRHRCOROIRHHIRRIROHCOCRRH.RHOIOCIROICIOCIROOOOIHRROOHRCO();
+-        return !(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO == null ? oOCOIOIHCHOOHHROIHHRIRHIOCCOHO2 != null : !((Object)((Object)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO)).equals((Object)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO2));
++        if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO == null ? oOCOIOIHCHOOHHROIHHRIRHIOCCOHO2 != null : !((Object)((Object)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO)).equals((Object)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO2)) {
++            return false;
++        }
++        return true;
+     }
+ 
+     @Generated
+@@ -88,7 +91,7 @@
+         int n2 = 1;
+         n2 = n2 * 59 + this.HORIOHOICROHOOHCIOCRHHRCRRORII();
+         String string = this.ROROOOCRIHHHCHCRCHHOICHCRCHICR();
+-        n2 = n2 * 59 + (string == null ? 43 : string.hashCode());
++        n2 = n2 * 59 + (string == null ? 43 : ((Object)string).hashCode());
+         OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = this.RHOIOCIROICIOCIROOOOIHRROOHRCO();
+         n2 = n2 * 59 + (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO == null ? 43 : ((Object)((Object)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO)).hashCode());
+         return n2;
+@@ -99,4 +102,3 @@
+         return "KeyVersionPair(keyCode=" + this.ROROOOCRIHHHCHCRCHHOICHCRCHICR() + ", key=" + String.valueOf((Object)this.RHOIOCIROICIOCIROOOOIHRROOHRCO()) + ", legacyKeyCode=" + this.HORIOHOICROHOOHCIOCRHHRCRRORII() + ")";
+     }
+ }
+-

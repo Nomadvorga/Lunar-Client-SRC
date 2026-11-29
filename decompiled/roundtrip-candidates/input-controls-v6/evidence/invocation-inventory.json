@@ -1,0 +1,472 @@
+{
+  "measured_child_invocations": 19,
+  "target_source_compiler_experiments": 2,
+  "source_trial_budget": 3,
+  "optional_final_passing_subset_invocations": 0,
+  "optional_final_passing_subset_budget": 1,
+  "helper_compiler_invocations": 2,
+  "strict_oracle_invocations": 3,
+  "all_fact_exports": 3,
+  "static_javap_invocations": 4,
+  "version_invocations": 2,
+  "candidate_snapshot_invocations": 2,
+  "candidate_transform_invocations": 1,
+  "nonzero_child_exits": [
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-01-strict.json",
+        "sha256": "61b7f7d808e1c0ad9dfaa63d63c278cca46792ca4b53af8811c21ce9a14cf0ae",
+        "bytes": 2245
+      },
+      "role": "strict-oracle",
+      "exit_code": 1
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-02-candidate-snapshot.json",
+        "sha256": "df9e7ba5b3dc46b73bbef6cb9e7c4d0d0cecbd9c3f22302cb0827c65ed252a30",
+        "bytes": 3373
+      },
+      "role": "candidate-snapshot",
+      "exit_code": 2
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-02-strict.json",
+        "sha256": "0a0d70ea8cdccdcfdadcfd1727979d25a7340df04606b548b6e3a4e2c842c46b",
+        "bytes": 2245
+      },
+      "role": "strict-oracle",
+      "exit_code": 1
+    }
+  ],
+  "commands": [
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/adapted-1-javap.json",
+        "sha256": "a884064ce0e1d9c3dd3d4c006056c6beeb5ebbd649321c98974bd02c82f8206e",
+        "bytes": 23794
+      },
+      "role": "static-disassembly",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-v",
+        "-p",
+        "-c",
+        "-s",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-pruned-classes",
+        "com.moonsworth.lunar.client.util.RRIIHIRHRCOROIRHHIRRIROHCOCRRH"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/adapted-2-javap.json",
+        "sha256": "93cacd72935773fbb1948de00dee81b2725dc4f5ada652ac602ecad7aec44314",
+        "bytes": 264899
+      },
+      "role": "static-disassembly",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-v",
+        "-p",
+        "-c",
+        "-s",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-pruned-classes",
+        "com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/compile-unchanged-adaptation-and-export-tools.json",
+        "sha256": "b68207540f7d70744b3ac9d54071fcc13e3f210bcc4e80500e45e714ec965aa3",
+        "bytes": 3139
+      },
+      "role": "tool-compile",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "--release",
+        "17",
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\verified-source-bundle-v4\\dependencies\\asm-analysis-9.8.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\tools",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\PruneDeadFrameLocals.java",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\RestoreSyntheticMethodNames.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v3\\tools\\PipelineFacts.java"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/compile-unchanged-oracle.json",
+        "sha256": "5ebec829e5ed29dcb0b7902e035370213833c63ee8b25f3b58ac64df33febb4b",
+        "bytes": 1078
+      },
+      "role": "tool-compile",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "--release",
+        "17",
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\empty-sourcepath",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\tools",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\RecoveredClassVerifier.java"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/java21-version.json",
+        "sha256": "b7cd5baffd116a581fe68f0d225ab3a0309304946be357e9e8be9db6a4eb5b17",
+        "bytes": 886
+      },
+      "role": "version",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-version"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/javac17-version.json",
+        "sha256": "53aa55e2660722f96c7a5b295d83453f66fc5235c2c31586bb2b8695053aa109",
+        "bytes": 695
+      },
+      "role": "version",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-version"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/original-1-javap.json",
+        "sha256": "e590f9cf705268e0cb212963679f4ce0070258a695f2b34b432081474745cea7",
+        "bytes": 23839
+      },
+      "role": "static-disassembly",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-v",
+        "-p",
+        "-c",
+        "-s",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "com.moonsworth.lunar.client.util.RRIIHIRHRCOROIRHHIRRIROHCOCRRH"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/original-2-javap.json",
+        "sha256": "73206874d34c9ec5d409c1192542acd8d76df98da57b1a95074965ae68531b1f",
+        "bytes": 268849
+      },
+      "role": "static-disassembly",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-v",
+        "-p",
+        "-c",
+        "-s",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-01-all-facts.json",
+        "sha256": "91ba40d31932e1bd037ae50151e911c3d2f2abd5e47c3d94f2c0f3954c87bae5",
+        "bytes": 3758
+      },
+      "role": "read-only-all-fact-export",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\verified-source-bundle-v4\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-01-classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\evidence\\trial-01-all-differences.json",
+        "trial-01"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-01-compile.json",
+        "sha256": "c2844217c4713d48117774292036972cce1d1a18a2f2c2fc168720a0803d913c",
+        "bytes": 2532
+      },
+      "role": "target-source-compile",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-J-Xmx768m",
+        "--release",
+        "17",
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-encoding",
+        "UTF-8",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\dependencies\\input-annotations.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-01-classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\evidence\\source-snapshots\\trial-01\\com\\moonsworth\\lunar\\client\\util\\RRIIHIRHRCOROIRHHIRRIROHCOCRRH.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\evidence\\source-snapshots\\trial-01\\com\\moonsworth\\lunar\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\HCOOHOOCIIIHOICIOCHCOCCOIIIIIH\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-01-strict.json",
+        "sha256": "61b7f7d808e1c0ad9dfaa63d63c278cca46792ca4b53af8811c21ce9a14cf0ae",
+        "bytes": 2245
+      },
+      "role": "strict-oracle",
+      "exit_code": 1,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\tools",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-01-classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\evidence\\trial-01-strict-full.json"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-02-all-facts.json",
+        "sha256": "f23deaf0a4c4c687f47e697df915dc95d0d920ae432721725350ecd6ff4b8c6b",
+        "bytes": 3758
+      },
+      "role": "read-only-all-fact-export",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\verified-source-bundle-v4\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\evidence\\trial-02-all-differences.json",
+        "trial-02"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-02-candidate-snapshot-build-destination.json",
+        "sha256": "508a278e653583986904f70de5f36120c6eff0adf9cea3aa4cca703f65b4ffc3",
+        "bytes": 3401
+      },
+      "role": "candidate-snapshot",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\verified-source-bundle-v4\\dependencies\\asm-analysis-9.8.jar",
+        "PruneDeadFrameLocals",
+        "--snapshot",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-classes",
+        "--report",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-input-snapshot.tsv"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-02-candidate-snapshot.json",
+        "sha256": "df9e7ba5b3dc46b73bbef6cb9e7c4d0d0cecbd9c3f22302cb0827c65ed252a30",
+        "bytes": 3373
+      },
+      "role": "candidate-snapshot",
+      "exit_code": 2,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\verified-source-bundle-v4\\dependencies\\asm-analysis-9.8.jar",
+        "PruneDeadFrameLocals",
+        "--snapshot",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-classes",
+        "--report",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\evidence\\trial-02-input-snapshot.tsv"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-02-compile.json",
+        "sha256": "bd62d8054e9c4cc3ba7632d026457883424c18c9b4b31249fc791679f612dcd2",
+        "bytes": 2532
+      },
+      "role": "target-source-compile",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-J-Xmx768m",
+        "--release",
+        "17",
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-encoding",
+        "UTF-8",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\dependencies\\input-annotations.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\evidence\\source-snapshots\\trial-02\\com\\moonsworth\\lunar\\client\\util\\RRIIHIRHRCOROIRHHIRRIROHCOCRRH.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\evidence\\source-snapshots\\trial-02\\com\\moonsworth\\lunar\\CRRRHIIOROHIIOHRHHHRHOHIHCROHC\\HCOOHOOCIIIHOICIOCHCOCCOIIIIIH\\OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-02-prune.json",
+        "sha256": "15e53d68ee7f54463b2a0657005aeb1b591d3ec0b80ce7da7e7ad720876e69b1",
+        "bytes": 4058
+      },
+      "role": "candidate-only-frame-transform",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\verified-source-bundle-v4\\dependencies\\asm-analysis-9.8.jar",
+        "PruneDeadFrameLocals",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-classes",
+        "--expect-input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-input-snapshot.tsv",
+        "--source",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\PruneDeadFrameLocals.java",
+        "--encoding",
+        "compact",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-pruned-classes",
+        "--report",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-frame-pruning.json"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-02-pruned-all-facts.json",
+        "sha256": "348e1e9ca33a388ab5f4a7aa5a05260be346d0ecc19598e1109e9b84fd9e9342",
+        "bytes": 3800
+      },
+      "role": "read-only-all-fact-export",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v2\\alias-experiment\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\verified-source-bundle-v4\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-pruned-classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\evidence\\trial-02-pruned-all-differences.json",
+        "trial-02-pruned"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-02-pruned-strict.json",
+        "sha256": "44af80ab7663f8898e99b00fd429f5927edfd91ffea558f5e140d8e7ad1f0cc6",
+        "bytes": 2274
+      },
+      "role": "strict-oracle",
+      "exit_code": 0,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\tools",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-pruned-classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\evidence\\trial-02-pruned-strict-full.json"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/input-controls-v6/evidence/commands/trial-02-strict.json",
+        "sha256": "0a0d70ea8cdccdcfdadcfd1727979d25a7340df04606b548b6e3a4e2c842c46b",
+        "bytes": 2245
+      },
+      "role": "strict-oracle",
+      "exit_code": 1,
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\tools",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\input-controls-v6-proof\\trial-02-classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\input-controls-v6\\evidence\\trial-02-strict-full.json"
+      ]
+    }
+  ],
+  "orchestration_launches": [
+    {
+      "command": "py -3 -B decompiled/roundtrip-candidates/input-controls-v6/run.py setup",
+      "exit": 0
+    },
+    {
+      "command": "py -3 -B decompiled/roundtrip-candidates/input-controls-v6/run.py trial 1",
+      "exit": 0
+    },
+    {
+      "command": "py -3 -B decompiled/roundtrip-candidates/input-controls-v6/run.py trial 2",
+      "exit": 0
+    },
+    {
+      "command": "py -3 -B decompiled/roundtrip-candidates/input-controls-v6/run.py adapt",
+      "exit": 1,
+      "reason": "Unchanged snapshot helper rejects durable-evidence output path; child exit 2 retained."
+    },
+    {
+      "command": "py -3 -B decompiled/roundtrip-candidates/input-controls-v6/run.py resume-adapt",
+      "exit": 0
+    }
+  ],
+  "historical_measurements_replayed": 0,
+  "notes": "Exploratory read-only shell/tool inspections are not target compiler/oracle measurements. Orchestration exit receipts are transcribed from actual terminal results, not coordinator reports."
+}

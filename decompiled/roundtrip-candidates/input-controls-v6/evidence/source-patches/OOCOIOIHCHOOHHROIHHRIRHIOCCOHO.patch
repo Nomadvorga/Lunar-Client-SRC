@@ -1,0 +1,30 @@
+--- decompiled/render-complete/raw/com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java
++++ decompiled/roundtrip-candidates/input-controls-v6/sources/com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java
+@@ -153,9 +153,19 @@
+ 
+     @Subst(value="KEY_NAME")
+     public String getName() {
+-        String string = !this.name().contains("_") ? this.name() : this.name().split("_")[1];
+-        if ((string = string.replace("MENU", "ALT")).contains("META")) {
+-            string = System.getProperty("os.name").toLowerCase(Locale.ROOT).contains("mac") ? string.replace("META", "COMMAND") : string.replace("META", "WINDOWS");
++        String string;
++        if (!this.name().contains("_")) {
++            string = this.name();
++        } else {
++            string = this.name().split("_")[1];
++        }
++        string = string.replace("MENU", "ALT");
++        if (string.contains("META")) {
++            if (System.getProperty("os.name").toLowerCase(Locale.ROOT).contains("mac")) {
++                string = string.replace("META", "COMMAND");
++            } else {
++                string = string.replace("META", "WINDOWS");
++            }
+         }
+         return string.toUpperCase(Locale.ROOT);
+     }
+@@ -199,4 +209,3 @@
+     static {
+     }
+ }
+-
