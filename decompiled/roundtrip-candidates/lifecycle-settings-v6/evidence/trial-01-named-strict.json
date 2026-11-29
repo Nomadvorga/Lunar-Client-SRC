@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "tool": "RecoveredClassVerifier",
+  "policy": "resolved-class-structure-v1",
+  "scope": "exact relative .class entries present in recompiled directory; no multi-release overlay",
+  "target_classes_loaded_or_executed": false,
+  "selected_scope_matches": false,
+  "whole_original_jar_proven": false,
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "original_class_entries": 17432,
+  "selected": 4,
+  "matched": 3,
+  "mismatched": 1,
+  "original_missing": 0,
+  "unresolved": 0,
+  "original_only_count": 17428,
+  "errors": [],
+  "results": [
+    {
+      "status": "MATCH",
+      "reason": "",
+      "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "original_sha256": "3649194eea860f07a4b327c205f44f6cbb3de6980e7c32d2767996fcbe1fff79",
+      "recompiled_sha256": "1740194aefe63964b7f0ff2e41a3ef7c78f92dc23ad8bb940ea94e4972530c1d",
+      "differences": []
+    },
+    {
+      "status": "MISMATCH",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "original_sha256": "e3e4247a8a276f14274703727a673a212fc127e796ddd63e61d314e64097544d",
+      "recompiled_sha256": "e590865cd18c07c5ba48283a5e4640c7d0ba253dc6057be926c3d33efbeb7a51",
+      "differences": [
+        {
+          "recompiled": "[[0,9,[],[]],[1,10,[],[[1]]]]",
+          "fact": "method/[\"CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\",\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;)Ljava/lang/Boolean;\"]/Code/StackMapTable",
+          "original": "[[249,9,[],[]],[1,10,[],[[1]]]]"
+        },
+        {
+          "recompiled": "[[252,11,[[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR\"]]]],[]],[252,42,[[1]],[]]]",
+          "fact": "method/[\"CROHIIIHCIROOIIIRHORHOIIHOICHO\",\"(Z)V\"]/Code/StackMapTable",
+          "original": "[[252,11,[[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR\"]]]],[]],[248,42,[],[]]]"
+        },
+        {
+          "recompiled": "[[0,10,[],[]],[1,11,[],[[1]]]]",
+          "fact": "method/[\"IHCOHRRHORHICOHICCOHOOROCRIRIH\",\"()Ljava/lang/Boolean;\"]/Code/StackMapTable",
+          "original": "[[250,10,[],[]],[1,11,[],[[1]]]]"
+        }
+      ]
+    },
+    {
+      "status": "MATCH",
+      "reason": "",
+      "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/RHRIIIOICIOOICOHOIHHIIRORHORIR.class",
+      "original_sha256": "15fc607081d085bf388dc4e6e2f5a97070e98932dde792277bd27443e2cc3bf9",
+      "recompiled_sha256": "7292288ca09d81b2e7e8a8c0a3b20f1b1fa3bc61d2cd1e835c95c2945fc87eb4",
+      "differences": []
+    },
+    {
+      "status": "MATCH",
+      "reason": "",
+      "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/RRHICHRIRRRCORIIIOICHIOIROCCRO.class",
+      "original_sha256": "c61c09f9abf920a1d6414905b5adff878e627e7d5960089d74722b243e976b4e",
+      "recompiled_sha256": "ea167a76289b7b910981d6961d22c56ae385084e350c3d257499c146f0ea53f5",
+      "differences": []
+    }
+  ],
+  "ignored": [
+    "SourceFile",
+    "SourceDebugExtension",
+    "LineNumberTable",
+    "LocalVariableTable",
+    "LocalVariableTypeTable",
+    "unused constant-pool entries",
+    "constant-pool numbering",
+    "member declaration order",
+    "ldc versus ldc_w encoding",
+    "switch padding"
+  ],
+  "limits": [
+    "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+    "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+    "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+    "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+  ],
+  "full_report": {
+    "path": "fabric-mod/build/lifecycle-settings-v6-proof/trial-01-named-strict-full.json",
+    "sha256": "9eda8de3990742f6ff4b81d03dfd7b5bdfb2355c49f584ea9f7500b72ea1d669",
+    "bytes": 1777157
+  },
+  "every_emitted_class_selected": true
+}
