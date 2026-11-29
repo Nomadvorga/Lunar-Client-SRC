@@ -1,0 +1,19 @@
+{
+  "owner": "com/moonsworth/lunar/client/util/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+  "previous": "decompiled/roundtrip-candidates/render-resource-v7/namespace-sources/com/moonsworth/lunar/client/util/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+  "previous_sha256": "58093cb64cad8dcbe79a7eab94a9d9c4dd7bab7b91070c84a7f5817dd257cc70",
+  "source": "decompiled/roundtrip-candidates/render-resource-v7/repaired-sources/com/moonsworth/lunar/client/util/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+  "source_sha256": "2074a1aedc5d1aa5b8108acfc8754cf7b8c1ec0636d46e5e0f11ef9c61f9e16c",
+  "old": "return (int)((l += (long)(n3 - 1)) / (long)n3);",
+  "replacement": "l += (long)(n3 - 1);\n        return (int)(l / (long)n3);",
+  "bytecode_justification": {
+    "saved_comparison": "evidence/trial02-inverse-all-facts.json",
+    "method": "COCICIOHOOIIHHHIRCHORHIIHOHRIR(III)I",
+    "original_instruction_00012": "opcode 66 lstore_3",
+    "candidate_instruction_00012": "opcode 92 dup2",
+    "original_instruction_00013": "opcode 33 lload_3",
+    "candidate_instruction_00013": "opcode 66 lstore_3",
+    "prediction": "Separating the compound assignment from the return consumes the add result in lstore_3, then reloads l; removes the unnecessary duplication while keeping both statements source-derived."
+  },
+  "no_original_bytecode_or_frames_copied": true
+}
