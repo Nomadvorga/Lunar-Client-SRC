@@ -1,0 +1,7 @@
+# Development diagnostics
+
+- `python --version` exited 1: only the Microsoft Store execution alias exists. No installation or download was attempted. PowerShell/.NET performs orchestration instead.
+- Initial `select.ps1` exited 1 before selection, inspection or compilation because strict PowerShell property enumeration on an empty array failed in the new helper's `Pin` function. Changed that local helper to enumerate with `ForEach-Object`. The subsequent selection completed. No measured subprocess was replayed.
+- Preparation's console table was blank because `Select-Object` did not project ordered dictionary keys. The durable JSON scan was complete; reading that JSON as objects produced the intended table. No scan or compiler replay was needed.
+- Initial `trial01.ps1` exited 1 during dependency-view preparation when `org/lwjgl/VersionImpl.class` had versioned alternatives. No compiler or oracle ran. The partial view is retained and never used. Recovery creates a new view excluding that entire unneeded owner, while continuing to reject any admitted owner with versioned alternatives or duplicates. `dependency-view-rejection.json` retains the incomplete archive identity and inventory.
+- Dependency view02 likewise rejected `org/lwjgl/system/CheckIntrinsics.class` before any compiler. Its separate rejection receipt and partial archive are retained. View03 inventories and excludes all owners with versioned alternatives before selecting entries; no base or alternate definition of such an owner is admitted.
