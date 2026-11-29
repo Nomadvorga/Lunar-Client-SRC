@@ -1,0 +1,21 @@
+param([ValidateSet('03','04')][string]$Prefix='03')
+. (Join-Path $PSScriptRoot 'common.ps1')
+$namespaceTool=Join-Path $root 'fabric-mod/tools/deobfuscation/CompilationNamespaceView.java'
+$frameTool=Join-Path $root 'fabric-mod/tools/deobfuscation/PruneDeadFrameLocals.java'
+$raw=if($Prefix -eq '03'){Join-Path $build '03-new-scope/classes'}else{Join-Path $build '04-final-subset/classes'}
+if($Prefix -eq '03'){
+ Save (Join-Path $evidence 'frame-protected-before.json') @(@{path=Rel $frameTool;sha256=Hash $frameTool})
+ if((Run 'build-frame-tool' $javac @('-J-Xmx768m','--release','17','-proc:none','-implicit:none','-cp',($asm-join ';'),'-d',$tools,$frameTool)) -ne 0){throw 'Frame tool compile failed'}
+}
+$types=Join-Path $build "$Prefix-types"
+if((Run "$Prefix-inverse-types" $java @('-Xmx768m','-cp',$toolcp,'CompilationNamespaceView','restore','--config',(Join-Path $scope 'namespace-config.json'),'--input',$raw,'--output',$types,'--tool-source',$namespaceTool)) -ne 0){throw 'Inverse namespace rejected'}
+$audit=Join-Path $evidence "$Prefix-inverse-types";New-Item -ItemType Directory -Path $audit|Out-Null
+foreach($f in @('summary.json','artifacts.json','audit.jsonl')){Copy-Item -LiteralPath (Join-Path $types $f) -Destination (Join-Path $audit $f)}
+$classes=Join-Path $types 'classes'
+if(!(Test-Path $classes)){throw 'Inverse namespace class directory not found'}
+Compare-All "$Prefix-types" $classes
+$snapshot=Join-Path $scope "$Prefix-frame-inputs.tsv"
+if((Run "$Prefix-frame-snapshot" $java @('-Xmx768m','-cp',$toolcp,'PruneDeadFrameLocals','--snapshot','--input',$classes,'--report',$snapshot)) -ne 0){throw 'Frame snapshot failed'}
+$frames=Join-Path $build "$Prefix-frames"
+if((Run "$Prefix-frame-prune" $java @('-Xmx768m','-cp',$toolcp,'PruneDeadFrameLocals','--input',$classes,'--expect-input',$snapshot,'--source',$frameTool,'--encoding','compact','--output',$frames,'--report',(Join-Path $evidence "$Prefix-frames-report.json"))) -ne 0){throw 'Frame pass rejected; no partial output used'}
+Compare-All "$Prefix-frames" $frames

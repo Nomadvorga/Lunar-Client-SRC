@@ -1,0 +1,27 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RRHICHRIRRRCORIIIOICHIOIROCCRO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import lombok.Generated;
+
+public class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+extends OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+    final private int RHCCRHHOHRICHCOIORRROCRHRRICCH;
+
+    @Generated
+    public int IIOIOCRRHCROHHCHCIHCRIOCOORIRH() {
+        return this.RHCCRHHOHRICHCOIORRROCRHRRICCH;
+    }
+
+    @Generated
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(int n) {
+        super();
+        this.RHCCRHHOHRICHCOIORRROCRHRRICCH = n;
+    }
+}
+
