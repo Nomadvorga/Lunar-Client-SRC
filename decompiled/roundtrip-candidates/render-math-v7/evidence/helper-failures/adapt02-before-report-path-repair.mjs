@@ -1,0 +1,32 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {ROOT,OWN,EV,now,sha,rel,save,pin,walk,zipWrite,command} from './workbench.mjs';
+const selection=JSON.parse(fs.readFileSync(path.join(OWN,'selection.json'))), stack=JSON.parse(fs.readFileSync(path.join(OWN,'stack-selection.json')));
+const build=path.join(ROOT,'fabric-mod/build/render-math-v7-proof');
+if(fs.existsSync(path.join(EV,'trial-02-prune-command.json')))throw Error('adaptation already attempted; no replay');
+const before=JSON.parse(fs.readFileSync(path.join(EV,'trial-02-strict-restored.json')));
+if(before.selected!==2||before.matched!==1||before.mismatched!==1||before.unresolved!==0)throw Error('unexpected restored result');
+const bad=before.results.find(x=>x.status==='MISMATCH');
+if(bad.entry!==stack.owner+'.class'||bad.differences.length!==1||bad.differences[0].fact!=='method/["push","()V"]/Code/StackMapTable')throw Error('only predicted frame residual allowed');
+const asmBase=path.join(ROOT,'decompiled/roundtrip-candidates/compiler-namespace-view/dependencies');
+const deps=[...['asm-9.8.jar','asm-commons-9.8.jar','asm-tree-9.8.jar'].map(n=>path.join(asmBase,n)),path.join(ROOT,'decompiled/roundtrip-candidates/apollo-api-frame-v5/dependencies/asm-analysis-9.8.jar')];
+const tools=path.join(build,'adaptation-tools'),pruner=path.join(ROOT,'fabric-mod/tools/deobfuscation/PruneDeadFrameLocals.java');
+pin([pruner,...deps]);
+const source=path.join(build,'trial-02-restored/classes'),dest=path.join(build,'trial-02-pruned');
+const toolFiles=walk(tools).filter(p=>p.endsWith('.class'));
+save(path.join(EV,'trial-02-adaptation-spec.json'),{driver:rel(path.join(OWN,'adapt02.mjs')),driver_sha256:sha(path.join(OWN,'adapt02.mjs')),workbench_sha256:sha(path.join(OWN,'workbench.mjs')),input_strict_sha256:sha(path.join(EV,'trial-02-strict-restored.json')),candidate_inputs:walk(source).map(p=>({path:rel(p),sha256:sha(p)})),tools:[pruner,...toolFiles,...deps].map(p=>({path:rel(p),sha256:sha(p)})),encoding:'compact',original_code_or_frames_supplied:false,source_hypothesis_sha256:sha(path.join(OWN,'HYPOTHESIS-02.md')),time:now()});
+const cp=[tools,...deps].join(path.delimiter),java=path.join(selection.jdk21,'bin/java.exe'),snapshot=path.join(EV,'trial-02-pruner-input-snapshot.tsv');
+let r=command('trial-02-pruner-snapshot',java,['-cp',cp,'PruneDeadFrameLocals','--snapshot','--input',source,'--report',snapshot]);
+if(r.status!==0)throw Error('candidate snapshot rejected');
+r=command('trial-02-prune',java,['-cp',cp,'PruneDeadFrameLocals','--input',source,'--expect-input',snapshot,'--source',pruner,'--encoding','compact','--output',dest,'--report',path.join(EV,'trial-02-pruner-report.json')]);
+save(path.join(EV,'trial-02-pruned-archive-readback.json'),zipWrite(path.join(EV,'trial-02-pruned-stage.zip'),walk(dest).map(p=>[path.relative(dest,p).replaceAll('\\','/'),fs.readFileSync(p)])));
+if(r.status!==0)throw Error('pruner rejected; retain full failure, do not bypass');
+const strict=command('trial-02-strict-final',path.join(selection.jdk17,'bin/java.exe'),['-cp',path.join(build,'tools'),'RecoveredClassVerifier','--original',path.join(ROOT,'lunar-original.jar'),'--recompiled',dest,'--output',path.join(EV,'trial-02-strict-final.json')]);
+for(const stage of ['restored','pruned']){
+ const dir=stage==='restored'?source:dest;
+ command('trial-02-'+stage+'-javap',path.join(selection.jdk17,'bin/javap.exe'),['-v','-p','-c','-s','-classpath',dir,...stack.closure.map(c=>c.entry.slice(0,-6).replaceAll('/','.'))]);
+}
+const raw=path.join(build,'trial-02-raw');
+const chains=stack.closure.map(c=>{const rawEntry=c.entry.includes('$')?stack.owner+'$Entry.class':c.entry;const a=sha(path.join(raw,rawEntry)),b=sha(path.join(source,c.entry)),d=sha(path.join(dest,c.entry));return{entry:c.entry,original_sha256:c.sha256,source_sha256:stack.source_sha256,raw:{entry:rawEntry,sha256:a},restored:{entry:c.entry,sha256:b,byte_identical_to_previous:a===b},pruned:{entry:c.entry,sha256:d,byte_identical_to_previous:b===d},adapted:true};});
+save(path.join(EV,'trial-02-class-stage-chains.json'),{chains,all_stages_preserved_in_zip:true,including_noops:true,strict_final_exit:strict.status});
+console.log(JSON.stringify({strict_final_exit:strict.status,chains},null,2));
