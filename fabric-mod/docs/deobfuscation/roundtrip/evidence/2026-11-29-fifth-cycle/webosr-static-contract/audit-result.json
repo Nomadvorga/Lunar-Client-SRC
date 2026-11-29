@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_CONTRACT_CHECKS_AND_CONTROLS_PASS",
+  "started_utc": "2026-11-29T17:18:25.677Z",
+  "completed_utc": "2026-11-29T17:18:27.337Z",
+  "command": "node decompiled/roundtrip-candidates/webosr-contract-v5/audit.mjs audit",
+  "audit_source_sha256": "73681414a8da4e24bd7877d59f22e3548dfad4e2d0a78f8c8bcc646b65e3dd10",
+  "runtime": {
+    "name": "node",
+    "version": "v22.22.3",
+    "executable_sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b"
+  },
+  "exit_code": 0,
+  "contract_checks": [
+    {
+      "id": "C01_source_payloads_and_selection",
+      "status": "PASS"
+    },
+    {
+      "id": "C02_native_bind_unbind_boundary",
+      "status": "PASS"
+    },
+    {
+      "id": "C03_subscribe_reflection_and_type_capture",
+      "status": "PASS"
+    },
+    {
+      "id": "C04_routing_unknown_has_no_completion",
+      "status": "PASS"
+    },
+    {
+      "id": "C05_arity_before_parameter_conversion",
+      "status": "PASS"
+    },
+    {
+      "id": "C06_async_true_direct_false_queue_add",
+      "status": "PASS"
+    },
+    {
+      "id": "C07_queue_capacity_static_and_drain_order",
+      "status": "PASS"
+    },
+    {
+      "id": "C08_owner_guard_only_queue_before_native_iteration",
+      "status": "PASS"
+    },
+    {
+      "id": "C09_manual_promise_suppresses_auto_completion",
+      "status": "PASS"
+    },
+    {
+      "id": "C10_auto_null_value_void_return_paths",
+      "status": "PASS"
+    },
+    {
+      "id": "C11_exception_tables_do_not_auto_reject",
+      "status": "PASS"
+    },
+    {
+      "id": "C12_promise_handle_volatile_not_synchronized",
+      "status": "PASS"
+    },
+    {
+      "id": "C13_four_completion_state_transitions",
+      "status": "PASS"
+    },
+    {
+      "id": "C14_codec_bind_clear_and_resolution_precedence",
+      "status": "PASS"
+    },
+    {
+      "id": "C15_close_native_then_clear_only_on_success",
+      "status": "PASS"
+    }
+  ],
+  "selected_owners": 8,
+  "selected_methods": 42,
+  "exact_java_invocation_instructions": 153,
+  "positive_controls": 3,
+  "negative_controls": 12,
+  "strict_reused": {
+    "selected": 37,
+    "matched": 35,
+    "mismatched": 0,
+    "unresolved": 2,
+    "selected_scope_matches": false
+  },
+  "new_match_entries": {
+    "ordinary": [],
+    "adapted": [],
+    "main_jar": []
+  },
+  "target_execution": false,
+  "native_execution": false,
+  "browser_execution": false,
+  "sourceComplete": false,
+  "runtimeComplete": false,
+  "fullClientComplete": false,
+  "scope": "Bounded source-backed static functional slice; no semantic/runtime equivalence claim"
+}
