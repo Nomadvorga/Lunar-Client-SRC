@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lunar-recovery:compiler-namespace-view:v1",
+  "title": "Pinned compiler namespace view",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "originalJarSha256", "aliases"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "originalJarSha256": {"$ref": "#/$defs/sha256"},
+    "aliases": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["original", "temporary", "originalClassSha256"],
+        "properties": {
+          "original": {"$ref": "#/$defs/internalName"},
+          "temporary": {"$ref": "#/$defs/internalName"},
+          "originalClassSha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "visibility": {
+      "type": "array", "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["owner", "name", "descriptor", "expectedOriginalClassSha256"],
+        "properties": {
+          "owner": {"$ref": "#/$defs/internalName"},
+          "name": {"type": "string", "minLength": 1, "pattern": "^[^.;/\\[<>\\\\]+$"},
+          "descriptor": {"type": "string", "pattern": "^\\("},
+          "expectedOriginalClassSha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "classEntries": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "pattern": "\\.class$"}
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "internalName": {"type": "string", "minLength": 1, "pattern": "^[^.;\\[\\\\:]+$"}
+  },
+  "$comment": "The CLI additionally validates complete JVM method descriptors, path safety, disjoint injective aliases, hashes, existing definitions, selected scope, member collisions, and method flags. Schema alone does not assert these semantic constraints. Restore does not open the original JAR and ignores visibility and classEntries."
+}
