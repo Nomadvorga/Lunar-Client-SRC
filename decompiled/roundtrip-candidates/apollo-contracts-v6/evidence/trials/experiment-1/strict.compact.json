@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "tool": "RecoveredClassVerifier",
+  "policy": "resolved-class-structure-v1",
+  "scope": "exact relative .class entries present in recompiled directory; no multi-release overlay",
+  "target_classes_loaded_or_executed": false,
+  "selected_scope_matches": false,
+  "whole_original_jar_proven": false,
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "original_class_entries": 17432,
+  "selected": 4,
+  "matched": 0,
+  "mismatched": 4,
+  "original_missing": 0,
+  "unresolved": 0,
+  "original_only_count": 17428,
+  "errors": [],
+  "results": [
+    {
+      "original_sha256": "425edaeab446f4b74a70fdfca859df4684e20170255b97bbd5126ec626507821",
+      "entry": "com/lunarclient/apollo/module/ApolloModule.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "fact": "method/[\"definition\",\"()Lcom/lunarclient/apollo/module/ModuleDefinition;\"]/Code/StackMapTable",
+          "recompiled": "[[253,18,[[7,[7,[1,\"java/lang/Class\"]]],[7,[7,[1,\"com/lunarclient/apollo/module/ModuleDefinition\"]]]],[]],[0,35,[],[]]]",
+          "original": "[[255,18,[[0],[7,[7,[1,\"java/lang/Class\"]]],[7,[7,[1,\"com/lunarclient/apollo/module/ModuleDefinition\"]]]],[]],[255,35,[[0],[0],[7,[7,[1,\"com/lunarclient/apollo/module/ModuleDefinition\"]]]],[]]]"
+        }
+      ],
+      "recompiled_sha256": "50e4fd11f8535739b7ed2f26656f4ff915802524a3f31b3f2514f9bb18d2cfcf"
+    },
+    {
+      "original_sha256": "90b32f91818c1fbd6dfc3a2fbb62893abb3f02b8baa38bc362b9bfa94c916125",
+      "entry": "com/lunarclient/apollo/player/AbstractApolloPlayer.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "fact": "field/[\"installedMods\",\"Ljava/util/List;\"]/Deprecated",
+          "recompiled": "true",
+          "original": "<absent>"
+        },
+        {
+          "fact": "method/[\"getInstalledMods\",\"()Ljava/util/List;\"]/Deprecated",
+          "recompiled": "true",
+          "original": "<absent>"
+        },
+        {
+          "fact": "method/[\"setInstalledMods\",\"(Ljava/util/List;)V\"]/Deprecated",
+          "recompiled": "true",
+          "original": "<absent>"
+        }
+      ],
+      "recompiled_sha256": "831e4e18fb6330ea9d7861a50db41860dd2c9fb0a4cef8acde1c666eb4ff67a7"
+    },
+    {
+      "original_sha256": "bae68758131ccbb392cd8e51e6cfc5534f358fb414ba67383a4330b95445c873",
+      "entry": "com/lunarclient/apollo/stats/ApolloStatsManager.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "fact": "class/InnerClasses",
+          "recompiled": "[[\"com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder\",\"com/lunarclient/apollo/option/SimpleOption\",\"SimpleOptionBuilder\",9],[\"com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder\",\"com/lunarclient/apollo/api/request/ServerStartRequest\",\"ServerStartRequestBuild... [truncated]",
+          "original": "[[\"com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder\",\"com/lunarclient/apollo/api/request/ServerStartRequest\",\"ServerStartRequestBuilder\",9],[\"com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder\",\"com/lunarclient/apollo/option/SimpleOption\",\"SimpleOptionBuild... [truncated]"
+        },
+        {
+          "fact": "method/[\"handleServerStartStats\",\"()V\"]/Code/StackMapTable",
+          "recompiled": "[[254,14,[[7,[7,[1,\"com/lunarclient/apollo/api/request/ServerStartRequest\"]]],[7,[7,[1,\"com/lunarclient/apollo/ApolloPlatform\"]]],[7,[7,[1,\"com/lunarclient/apollo/option/Options\"]]]],[]],[254,39,[[1],[1],[1]],[]],[255,90,[[7,[7,[1,\"com/lunarclient/apollo/stats/ApolloStatsManager\"]]],[7,[7,[1,\"com/lu... [truncated]",
+          "original": "[[255,14,[[0],[5],[7,[7,[1,\"com/lunarclient/apollo/ApolloPlatform\"]]],[7,[7,[1,\"com/lunarclient/apollo/option/Options\"]]]],[]],[254,39,[[1],[1],[1]],[]],[255,90,[[0],[5],[0],[0],[0],[1],[1],[0],[7,[7,[1,\"java/lang/Runtime\"]]],[0],[7,[7,[1,\"com/lunarclient/apollo/api/request/ServerStartRequest$Server... [truncated]"
+        }
+      ],
+      "recompiled_sha256": "080538918ab19fcfcc021e898ed748de3527b44f33e86ea39a653fd0cf9cefef"
+    },
+    {
+      "original_sha256": "7f5e94ffcfc9e98ee85496b075aca08de85bb123ff9f37fb56a116d3fcd66ace",
+      "entry": "com/lunarclient/apollo/stats/ApolloStatsThread.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "fact": "method/[\"run\",\"()V\"]/Code/StackMapTable",
+          "recompiled": "[[0,0,[],[]],[255,19,[[7,[7,[1,\"com/lunarclient/apollo/stats/ApolloStatsThread\"]]],[7,[7,[1,\"com/lunarclient/apollo/api/request/heartbeat/ServerHeartbeatRequest\"]]],[7,[7,[1,\"com/lunarclient/apollo/ApolloPlatform\"]]],[7,[7,[1,\"com/lunarclient/apollo/option/Options\"]]],[7,[7,[1,\"com/lunarclient/apoll... [truncated]",
+          "original": "[[250,0,[],[]],[255,19,[[0],[5],[0],[7,[7,[1,\"com/lunarclient/apollo/option/Options\"]]],[7,[7,[1,\"com/lunarclient/apollo/stats/ApolloStats\"]]],[7,[7,[1,\"java/lang/Runtime\"]]]],[]],[254,44,[[1],[1],[1]],[]],[255,76,[[0],[5],[0],[0],[7,[7,[1,\"com/lunarclient/apollo/stats/ApolloStats\"]]],[0],[0],[1],[1... [truncated]"
+        }
+      ],
+      "recompiled_sha256": "cff7ff68e9a8bdbf9dcee450b7eb148c29917812c1d66e52111359ca714eaf51"
+    }
+  ],
+  "ignored": [
+    "SourceFile",
+    "SourceDebugExtension",
+    "LineNumberTable",
+    "LocalVariableTable",
+    "LocalVariableTypeTable",
+    "unused constant-pool entries",
+    "constant-pool numbering",
+    "member declaration order",
+    "ldc versus ldc_w encoding",
+    "switch padding"
+  ],
+  "limits": [
+    "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+    "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+    "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+    "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+  ]
+}

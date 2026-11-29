@@ -1,0 +1,17 @@
+'use strict';
+const h=require('./proof.cjs');const {fs,path,ROOT,OWN,hash,sha,write,json}=h;
+if(fs.existsSync(path.join(OWN,'evidence/initial-source-repairs.json')))throw Error('Already repaired');
+const repairs=[];
+function repair(source,replacements,basis){const p=path.join(OWN,'sources',source),old=fs.readFileSync(p,'utf8');let text=old;for(const [a,b] of replacements){if(text.split(a).length!==2)throw Error('Exact source guard '+a);text=text.replace(a,b);}write(path.join(OWN,'evidence/pre-repair-sources',source),old);write(p,text);repairs.push({source,rawSha256:sha(old),candidateSha256:hash(p),replacements:replacements.map(([from,to])=>({from,to})),basis,outputClassTransformation:false});}
+repair('com/lunarclient/apollo/module/ApolloModule.java',[
+ ['        this.id = this.definition().id();\n        return this.id;','        return this.id = this.definition().id();'],
+ ['        this.name = this.definition().name();\n        return this.name;','        return this.name = this.definition().name();'],
+ ['        this.configTarget = this.definition().configTarget();\n        return this.configTarget;','        return this.configTarget = this.definition().configTarget();']
+],'Original getId/getName/getConfigTarget each has dup_x1 then putfield/areturn. Source assignment-expression returns preserve exactly that evaluation and stack shape. New hypothesis addresses all fifteen instruction/max facts from v4, leaving definition StackMapTable measured separately.');
+repair('com/lunarclient/apollo/stats/ApolloStatsThread.java',[
+ ['                Object object;\n',''],
+ ['                    object = ApolloManager.getMetadataManager();\n                    serverHeartbeatRequestBuilder.metadata(object.extract());\n                    object.clear();','                    com.lunarclient.apollo.stats.metadata.ApolloMetadataManager metadataManager = ApolloManager.getMetadataManager();\n                    serverHeartbeatRequestBuilder.metadata(metadataManager.extract());\n                    metadataManager.clear();'],
+ ['                serverHeartbeatRequest = serverHeartbeatRequestBuilder.build();\n                object = serverHeartbeatRequest;\n                ApolloManager.getHttpManager().request(serverHeartbeatRequest).onFailure(arg_0 -> ApolloStatsThread.lambda$run$0((ServerHeartbeatRequest)object, arg_0));','                final ServerHeartbeatRequest capturedRequest = serverHeartbeatRequest = serverHeartbeatRequestBuilder.build();\n                ApolloManager.getHttpManager().request(serverHeartbeatRequest).onFailure(throwable -> ApolloHttpManager.handleError("Failed to send heartbeat!", throwable, capturedRequest));'],
+ ['    private static /* synthetic */ void lambda$run$0(ServerHeartbeatRequest serverHeartbeatRequest, Throwable throwable) {\n        ApolloHttpManager.handleError("Failed to send heartbeat!", throwable, serverHeartbeatRequest);\n    }\n\n','']
+],'Original run uses metadata manager in slot10 only in its branch, then stores the built request with dup/astore_1/astore10 and captures it in lambda$run$0. Restore typed branch-local and final assignment-expression capture; express the existing synthetic lambda body as Java lambda so javac, rather than a hand-declared pseudo-synthetic method, emits ACC_SYNTHETIC. No output member-name patch or transformed dependency view.');
+write(path.join(OWN,'evidence/initial-source-repairs.json'),repairs);console.log(JSON.stringify(repairs.map(r=>({source:r.source,sha256:r.candidateSha256}))));

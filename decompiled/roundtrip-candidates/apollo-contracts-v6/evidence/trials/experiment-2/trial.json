@@ -1,0 +1,111 @@
+{
+  "schema": "apollo-contracts-v6-manual-trial",
+  "trial": "experiment-2",
+  "compiler": {
+    "executable": "C:/Program Files/Eclipse Adoptium/jdk-8.0.492.9-hotspot/bin/javac.exe",
+    "args": [
+      "-J-Xmx768m",
+      "-source",
+      "8",
+      "-target",
+      "8",
+      "-proc:none",
+      "-implicit:none",
+      "-encoding",
+      "UTF-8",
+      "-g:none",
+      "-sourcepath",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-2\\empty-sourcepath",
+      "-classpath",
+      "D:\\projects\\Lunar-client-crack\\lunar-original.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events\\dependencies\\lombok-1.18.30.jar",
+      "-d",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-2\\classes",
+      "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\sources\\com\\lunarclient\\apollo\\stats\\ApolloStatsManager.java"
+    ],
+    "cwd": "D:\\projects\\Lunar-client-crack",
+    "start": "2026-11-29T18:37:01.515Z",
+    "end": "2026-11-29T18:37:02.241Z",
+    "exit": 0,
+    "signal": null,
+    "error": null
+  },
+  "verifier": {
+    "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+    "args": [
+      "-Xmx768m",
+      "-cp",
+      "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-contracts-v6\\tools\\unchanged-precompiled-tools.jar",
+      "RecoveredClassVerifier",
+      "--original",
+      "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+      "--recompiled",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-2\\classes",
+      "--output",
+      "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-contracts-v6-measurements\\experiment-2\\strict.full.json"
+    ],
+    "cwd": "D:\\projects\\Lunar-client-crack",
+    "start": "2026-11-29T18:37:02.248Z",
+    "end": "2026-11-29T18:37:02.935Z",
+    "exit": 1,
+    "signal": null,
+    "error": null
+  },
+  "sources": [
+    {
+      "source": "com/lunarclient/apollo/stats/ApolloStatsManager.java",
+      "sha256": "b7680e81591a4fc2bdb9a739e4def5a635ebcf70f580ba179e7fd8cfa82a7788",
+      "snapshot": "decompiled/roundtrip-candidates/apollo-contracts-v6/evidence/trials/experiment-2/sources/com/lunarclient/apollo/stats/ApolloStatsManager.java"
+    }
+  ],
+  "emitted": [
+    {
+      "entry": "com/lunarclient/apollo/stats/ApolloStatsManager.class",
+      "sha256": "080538918ab19fcfcc021e898ed748de3527b44f33e86ea39a653fd0cf9cefef",
+      "bytes": 8539
+    }
+  ],
+  "closures": [
+    {
+      "source": "com/lunarclient/apollo/stats/ApolloStatsManager.java",
+      "expected": [
+        "com/lunarclient/apollo/stats/ApolloStatsManager.class"
+      ],
+      "emitted": [
+        "com/lunarclient/apollo/stats/ApolloStatsManager.class"
+      ],
+      "missing": [],
+      "extra": [],
+      "results": [
+        {
+          "differences": [
+            {
+              "original": "[[\"com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder\",\"com/lunarclient/apollo/api/request/ServerStartRequest\",\"ServerStartRequestBuilder\",9],[\"com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder\",\"com/lunarclient/apollo/option/SimpleOption\",\"SimpleOptionBuild... [truncated]",
+              "fact": "class/InnerClasses",
+              "recompiled": "[[\"com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder\",\"com/lunarclient/apollo/option/SimpleOption\",\"SimpleOptionBuilder\",9],[\"com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder\",\"com/lunarclient/apollo/api/request/ServerStartRequest\",\"ServerStartRequestBuild... [truncated]"
+            },
+            {
+              "original": "[[255,14,[[0],[5],[7,[7,[1,\"com/lunarclient/apollo/ApolloPlatform\"]]],[7,[7,[1,\"com/lunarclient/apollo/option/Options\"]]]],[]],[254,39,[[1],[1],[1]],[]],[255,90,[[0],[5],[0],[0],[0],[1],[1],[0],[7,[7,[1,\"java/lang/Runtime\"]]],[0],[7,[7,[1,\"com/lunarclient/apollo/api/request/ServerStartRequest$Server... [truncated]",
+              "fact": "method/[\"handleServerStartStats\",\"()V\"]/Code/StackMapTable",
+              "recompiled": "[[254,14,[[7,[7,[1,\"com/lunarclient/apollo/api/request/ServerStartRequest\"]]],[7,[7,[1,\"com/lunarclient/apollo/ApolloPlatform\"]]],[7,[7,[1,\"com/lunarclient/apollo/option/Options\"]]]],[]],[254,39,[[1],[1],[1]],[]],[255,90,[[7,[7,[1,\"com/lunarclient/apollo/stats/ApolloStatsManager\"]]],[7,[7,[1,\"com/lu... [truncated]"
+            }
+          ],
+          "recompiled_sha256": "080538918ab19fcfcc021e898ed748de3527b44f33e86ea39a653fd0cf9cefef",
+          "original_sha256": "bae68758131ccbb392cd8e51e6cfc5534f358fb414ba67383a4330b95445c873",
+          "entry": "com/lunarclient/apollo/stats/ApolloStatsManager.class",
+          "reason": "canonical class structure differs (first 40 differing facts retained)",
+          "status": "MISMATCH"
+        }
+      ],
+      "completeMatch": false
+    }
+  ],
+  "strict": {
+    "selected": 1,
+    "matched": 0,
+    "mismatched": 1,
+    "unresolved": 0,
+    "original_missing": 0,
+    "selected_scope_matches": false,
+    "fullReportSha256": "2406817f8ad23c41264d7785663cb8847099f7d4cb41d4677174bce7d3e86c26"
+  }
+}

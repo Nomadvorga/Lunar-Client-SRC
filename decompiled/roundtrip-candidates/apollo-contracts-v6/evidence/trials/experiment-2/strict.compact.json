@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "tool": "RecoveredClassVerifier",
+  "policy": "resolved-class-structure-v1",
+  "scope": "exact relative .class entries present in recompiled directory; no multi-release overlay",
+  "target_classes_loaded_or_executed": false,
+  "selected_scope_matches": false,
+  "whole_original_jar_proven": false,
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "original_class_entries": 17432,
+  "selected": 1,
+  "matched": 0,
+  "mismatched": 1,
+  "original_missing": 0,
+  "unresolved": 0,
+  "original_only_count": 17431,
+  "errors": [],
+  "results": [
+    {
+      "differences": [
+        {
+          "original": "[[\"com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder\",\"com/lunarclient/apollo/api/request/ServerStartRequest\",\"ServerStartRequestBuilder\",9],[\"com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder\",\"com/lunarclient/apollo/option/SimpleOption\",\"SimpleOptionBuild... [truncated]",
+          "fact": "class/InnerClasses",
+          "recompiled": "[[\"com/lunarclient/apollo/option/SimpleOption$SimpleOptionBuilder\",\"com/lunarclient/apollo/option/SimpleOption\",\"SimpleOptionBuilder\",9],[\"com/lunarclient/apollo/api/request/ServerStartRequest$ServerStartRequestBuilder\",\"com/lunarclient/apollo/api/request/ServerStartRequest\",\"ServerStartRequestBuild... [truncated]"
+        },
+        {
+          "original": "[[255,14,[[0],[5],[7,[7,[1,\"com/lunarclient/apollo/ApolloPlatform\"]]],[7,[7,[1,\"com/lunarclient/apollo/option/Options\"]]]],[]],[254,39,[[1],[1],[1]],[]],[255,90,[[0],[5],[0],[0],[0],[1],[1],[0],[7,[7,[1,\"java/lang/Runtime\"]]],[0],[7,[7,[1,\"com/lunarclient/apollo/api/request/ServerStartRequest$Server... [truncated]",
+          "fact": "method/[\"handleServerStartStats\",\"()V\"]/Code/StackMapTable",
+          "recompiled": "[[254,14,[[7,[7,[1,\"com/lunarclient/apollo/api/request/ServerStartRequest\"]]],[7,[7,[1,\"com/lunarclient/apollo/ApolloPlatform\"]]],[7,[7,[1,\"com/lunarclient/apollo/option/Options\"]]]],[]],[254,39,[[1],[1],[1]],[]],[255,90,[[7,[7,[1,\"com/lunarclient/apollo/stats/ApolloStatsManager\"]]],[7,[7,[1,\"com/lu... [truncated]"
+        }
+      ],
+      "recompiled_sha256": "080538918ab19fcfcc021e898ed748de3527b44f33e86ea39a653fd0cf9cefef",
+      "original_sha256": "bae68758131ccbb392cd8e51e6cfc5534f358fb414ba67383a4330b95445c873",
+      "entry": "com/lunarclient/apollo/stats/ApolloStatsManager.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH"
+    }
+  ],
+  "ignored": [
+    "SourceFile",
+    "SourceDebugExtension",
+    "LineNumberTable",
+    "LocalVariableTable",
+    "LocalVariableTypeTable",
+    "unused constant-pool entries",
+    "constant-pool numbering",
+    "member declaration order",
+    "ldc versus ldc_w encoding",
+    "switch padding"
+  ],
+  "limits": [
+    "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+    "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+    "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+    "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+  ]
+}
