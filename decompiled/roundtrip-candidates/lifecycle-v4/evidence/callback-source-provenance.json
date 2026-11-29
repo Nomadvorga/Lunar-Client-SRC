@@ -1,0 +1,31 @@
+{
+  "role": "Third and final new source experiment; ordinary manifest sources stay frozen",
+  "changes": [
+    {
+      "previous": {
+        "path": "decompiled/roundtrip-candidates/lifecycle-v4/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+        "sha256": "7de51f4d24e40c0873bb5ce10d8a7265c64aef919baed4066827292e4dc6dfbf",
+        "bytes": 16986
+      },
+      "candidate": {
+        "path": "decompiled/roundtrip-candidates/lifecycle-v4/final-sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+        "sha256": "dad4cbccf92e0401c8f7e7cb3d987a2d0a82ce38638507d665c7decf02ad9e61",
+        "bytes": 17117
+      },
+      "source_diff": "--- decompiled/roundtrip-candidates/lifecycle-v4/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java\n+++ decompiled/roundtrip-candidates/lifecycle-v4/final-sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java\n@@ -164,17 +164,21 @@\n         if (this.ROCRIIOOOOIOCOCCIRCCCOHOHOHCHC.isEmpty()) {\n             this.handle(com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class, cIOOHHCHIIHOOIIRRIIHHRCOICOIOC -> {\n                 for (OOCOIOIHCHOOHHROIHHRIRHIOCCOHO command : this.ROCRIIOOOOIOCOCCIRCCCOHOHOHCHC) {\n-                    if (!command.isEnabled() || !cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOOOCICOOICIOCHCRHIICOOIRHHHI(\"/\" + command.getName())) continue;\n-                    cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OICCCICCCOIHCOHHHHCHRCROCCOCIC();\n-                    return;\n+                    if (!command.isEnabled()) continue;\n+                    if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOOOCICOOICIOCHCRHIICOOIRHHHI(\"/\" + command.getName())) {\n+                        cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OICCCICCCOIHCOHHHHCHRCROCCOCIC();\n+                        return;\n+                    }\n                 }\n             });\n             this.handle(com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class, iCOIIRIRRICCHHCCHRIHCHIROCOOHO -> {\n                 for (OOCOIOIHCHOOHHROIHHRIRHIOCCOHO command : this.ROCRIIOOOOIOCOCCIRCCCOHOHOHCHC) {\n-                    if (!command.isEnabled() || !iCOIIRIRRICCHHCCHRIHCHIROCOOHO.RIOOOCICOOICIOCHCRHIICOOIRHHHI(\"/\" + command.getName())) continue;\n-                    command.OOOIOHCCCRHHIIRHHIORRIOIRORICO(iCOIIRIRRICCHHCCHRIHCHIROCOOHO.getCommand().split(\" \"));\n-                    iCOIIRIRRICCHHCCHRIHCHIROCOOHO.cancel();\n-                    return;\n+                    if (!command.isEnabled()) continue;\n+                    if (iCOIIRIRRICCHHCCHRIHCHIROCOOHO.RIOOOCICOOICIOCHCRHIICOOIRHHHI(\"/\" + command.getName())) {\n+                        command.OOOIOHCCCRHHIIRHHIORRIOIRORICO(iCOIIRIRRICCHHCCHRIHCHIROCOOHO.getCommand().split(\" \"));\n+                        iCOIIRIRRICCHHCCHRIHCHIROCOOHO.cancel();\n+                        return;\n+                    }\n                 }\n             });\n             this.handle(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class, cIOOHHCHIIHOOIIRRIIHHRCOICOIOC -> {\n@@ -183,9 +187,10 @@\n                     if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIHRCICIOIRHICHHROIIOOOCCCIHOI() && command.getName().startsWith(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getCommand())) {\n                         cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIHCCORIIOOHOIHHICCHRRHRCHHCIH(\"/\" + command.getName());\n                     }\n-                    if (!cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOOOCICOOICIOCHCRHIICOOIRHHHI(\"/\" + command.getName())) continue;\n-                    cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI(command.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getCommand().split(\" \")));\n-                    return;\n+                    if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOOOCICOOICIOCHCRHIICOOIRHHHI(\"/\" + command.getName())) {\n+                        cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI(command.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getCommand().split(\" \")));\n+                        return;\n+                    }\n                 }\n             });\n         }\n"
+    },
+    {
+      "previous": {
+        "path": "decompiled/roundtrip-candidates/lifecycle-v4/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR.java",
+        "sha256": "639c762bb0fa8bfcbca442359d367fd9015d0b7183d0d64521edeecbae4c177d",
+        "bytes": 2397
+      },
+      "candidate": {
+        "path": "decompiled/roundtrip-candidates/lifecycle-v4/final-sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR.java",
+        "sha256": "639c762bb0fa8bfcbca442359d367fd9015d0b7183d0d64521edeecbae4c177d",
+        "bytes": 2397
+      },
+      "source_diff": ""
+    }
+  ]
+}
