@@ -1,0 +1,20 @@
+{
+  "schema": "coordinates-v6-probes-v1",
+  "probes": [
+    {
+      "command": "Get-Command python, py -ErrorAction SilentlyContinue | Select-Object Name, Source; Test-Path -LiteralPath 'decompiled/roundtrip-candidates/coordinates-v6'; Test-Path -LiteralPath 'fabric-mod/docs/deobfuscation/roundtrip/coordinates-v6.md'",
+      "exit": 0,
+      "result": "Store execution aliases found; both owned output paths absent before first write",
+      "rawExternalTranscriptRetained": false
+    },
+    {
+      "command": "python -c \"import sys; print(sys.version); print(sys.executable)\"",
+      "exit": 1,
+      "stdout": "Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.",
+      "result": "No Python execution, no installation, no target compilation; use installed PowerShell/.NET byte reader",
+      "receiptKind": "verbatim text from client tool result; no original stdout file was produced"
+    }
+  ],
+  "sourceOrToolCompilationCount": 0,
+  "networkOrInstallCount": 0
+}
