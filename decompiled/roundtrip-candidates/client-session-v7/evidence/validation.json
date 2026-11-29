@@ -1,0 +1,261 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Exact original/source/candidate SHA links for every selected stage",
+    "Full selected strict reports, including failure, retained unchanged",
+    "Exact complete passing final source closures",
+    "Full frozen 330 and historical 92 deduplication",
+    "Declared source package/top-level owner checks",
+    "Duplicate-safe ZIP CRC/size/hash readback",
+    "Dependency exact owner/donor/MR checks, no full donor on classpath",
+    "Candidate-only pruner source/input preservation and no-op links",
+    "All native inner commands completed with numeric exits"
+  ],
+  "audits": [
+    {
+      "stage": "trials/01-raw",
+      "archive": {
+        "path": "decompiled/roundtrip-candidates/client-session-v7/evidence/trials/01-raw/emitted.zip",
+        "sha256": "bda4b4ac3bd87e5ab0443b174c19836a305372e1bc938f113b0e36e982eb2f5f"
+      },
+      "report": {
+        "path": "decompiled/roundtrip-candidates/client-session-v7/evidence/trials/01-raw/strict.json",
+        "sha256": "85ddd8d049ef8b74f9b761b82f7ab3a9f60eea29f854f9195d3ccd066f61e137"
+      },
+      "selected": 3,
+      "matched": 2,
+      "mismatched": 1,
+      "checks": [
+        {
+          "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+          "status": "MISMATCH",
+          "originalSha256": "9fc3a44e254734a6fd3721d3a526b9301d738bd3deca4f8121f38fdfe624185b",
+          "candidateSha256": "219d8c998b2a18f375931a327f7cbe0d633f003a9398fce66adef6634bd43663",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+          "status": "MATCH",
+          "originalSha256": "5c67c897e7da242db380a21d4bd7c1c9c5aee44555f4bbb6a2f326d460127da9",
+          "candidateSha256": "e206d5d6c0e8a21723230190114bc6b651fcb3741237cd54a70dd23a3a237d32",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+          "status": "MATCH",
+          "originalSha256": "1b7d774a9f9e5e6a9a0a41eaa951d6bb7c313ae7ab3ccb318d386f7a329fa04b",
+          "candidateSha256": "442858cb3fa918ca64206b63d4e5ae08dda9e6b73620c26121267c2f708aa4a4",
+          "major": 61
+        }
+      ]
+    },
+    {
+      "stage": "trials/02-source-structure",
+      "archive": {
+        "path": "decompiled/roundtrip-candidates/client-session-v7/evidence/trials/02-source-structure/emitted.zip",
+        "sha256": "fcc961392318320e2bdcb7fe3e2fce4e8c3dc113a4c5c39bac1041718c2b1c72"
+      },
+      "report": {
+        "path": "decompiled/roundtrip-candidates/client-session-v7/evidence/trials/02-source-structure/strict.json",
+        "sha256": "9d34675b6a474c77c5f3c2bf195c7e636d5fdf1aac16bd9d6c7ce0b0795b4884"
+      },
+      "selected": 6,
+      "matched": 5,
+      "mismatched": 1,
+      "checks": [
+        {
+          "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+          "status": "MISMATCH",
+          "originalSha256": "9fc3a44e254734a6fd3721d3a526b9301d738bd3deca4f8121f38fdfe624185b",
+          "candidateSha256": "18870046eceedbdb5d5f06307d223298fc2f3270e0a750c827c1ef05abc3a960",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+          "status": "MATCH",
+          "originalSha256": "5c67c897e7da242db380a21d4bd7c1c9c5aee44555f4bbb6a2f326d460127da9",
+          "candidateSha256": "e206d5d6c0e8a21723230190114bc6b651fcb3741237cd54a70dd23a3a237d32",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+          "status": "MATCH",
+          "originalSha256": "1b7d774a9f9e5e6a9a0a41eaa951d6bb7c313ae7ab3ccb318d386f7a329fa04b",
+          "candidateSha256": "442858cb3fa918ca64206b63d4e5ae08dda9e6b73620c26121267c2f708aa4a4",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OHICCRROROHOORIOHHOIHIHHIRCOHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+          "status": "MATCH",
+          "originalSha256": "59ac1a79143a6551b9140658a18fe64f39ccdfc1a10159bfcc27788384871bfd",
+          "candidateSha256": "84d733544408faaec773e521b04784ffa5a539553ff2d95f6b77774ef36f6611",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/util/HHIICHROIRHHCIRCIIOCOOHICCRIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+          "status": "MATCH",
+          "originalSha256": "7384d7ae3e5366fdc6cbdf0f169a733a442b3a28c886d05ccdcd8e5d955e709d",
+          "candidateSha256": "f61f8b0af80a39d18d1022d5ae3105acbae0772fae814fa1b13bda33ab7478f9",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/util/HHIICHROIRHHCIRCIIOCOOHICCRIOC.class",
+          "status": "MATCH",
+          "originalSha256": "537fce169050c3d8f452f8fa3422de59846a06b547c38a14b301fbd96c493eea",
+          "candidateSha256": "2fb7a6c3183a3e351a8a86254713a8444771fa3ab8d663c8e399f0b027c6d53d",
+          "major": 61
+        }
+      ]
+    },
+    {
+      "stage": "adapt02",
+      "archive": {
+        "path": "decompiled/roundtrip-candidates/client-session-v7/evidence/adapt02/emitted.zip",
+        "sha256": "64b8b0c0a5a532be0a45d961bf0b5fcb4c59972217b38c5ea4ae4639170cbc8d"
+      },
+      "report": {
+        "path": "decompiled/roundtrip-candidates/client-session-v7/evidence/adapt02/strict.json",
+        "sha256": "1a63c6be17b0f9998e6320dfe337032b7f43174b908e2f14db6f8a204c1acf48"
+      },
+      "selected": 6,
+      "matched": 6,
+      "mismatched": 0,
+      "checks": [
+        {
+          "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+          "status": "MATCH",
+          "originalSha256": "9fc3a44e254734a6fd3721d3a526b9301d738bd3deca4f8121f38fdfe624185b",
+          "candidateSha256": "de2930c5678311cb32996a686757e0313e7f582ec3bcfbeb91df18d013335803",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+          "status": "MATCH",
+          "originalSha256": "5c67c897e7da242db380a21d4bd7c1c9c5aee44555f4bbb6a2f326d460127da9",
+          "candidateSha256": "e206d5d6c0e8a21723230190114bc6b651fcb3741237cd54a70dd23a3a237d32",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+          "status": "MATCH",
+          "originalSha256": "1b7d774a9f9e5e6a9a0a41eaa951d6bb7c313ae7ab3ccb318d386f7a329fa04b",
+          "candidateSha256": "442858cb3fa918ca64206b63d4e5ae08dda9e6b73620c26121267c2f708aa4a4",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OHICCRROROHOORIOHHOIHIHHIRCOHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+          "status": "MATCH",
+          "originalSha256": "59ac1a79143a6551b9140658a18fe64f39ccdfc1a10159bfcc27788384871bfd",
+          "candidateSha256": "84d733544408faaec773e521b04784ffa5a539553ff2d95f6b77774ef36f6611",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/util/HHIICHROIRHHCIRCIIOCOOHICCRIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+          "status": "MATCH",
+          "originalSha256": "7384d7ae3e5366fdc6cbdf0f169a733a442b3a28c886d05ccdcd8e5d955e709d",
+          "candidateSha256": "f61f8b0af80a39d18d1022d5ae3105acbae0772fae814fa1b13bda33ab7478f9",
+          "major": 61
+        },
+        {
+          "entry": "com/moonsworth/lunar/client/util/HHIICHROIRHHCIRCIIOCOOHICCRIOC.class",
+          "status": "MATCH",
+          "originalSha256": "537fce169050c3d8f452f8fa3422de59846a06b547c38a14b301fbd96c493eea",
+          "candidateSha256": "2fb7a6c3183a3e351a8a86254713a8444771fa3ab8d663c8e399f0b027c6d53d",
+          "major": 61
+        }
+      ]
+    }
+  ],
+  "dependencyChecks": [
+    {
+      "entry": "com/mojang/authlib/GameProfile.class",
+      "sha256": "b7290c63605940fc71e0d0c6155d572f9b1879d271b9ab20e52f88bd3f9b04e7",
+      "owner": "com/mojang/authlib/GameProfile",
+      "donor": "fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar"
+    },
+    {
+      "entry": "com/mojang/authlib/properties/PropertyMap.class",
+      "sha256": "8613e96fe96c730b7fb5189bfb7dc2ce90c45eb1931527fbc1ac393ad509d4b6",
+      "owner": "com/mojang/authlib/properties/PropertyMap",
+      "donor": "fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar"
+    },
+    {
+      "entry": "com/mojang/authlib/minecraft/MinecraftSessionService.class",
+      "sha256": "9fc430f092efd1f0ad73924b06cbfbab3220921f808a198702d29ec92682ab70",
+      "owner": "com/mojang/authlib/minecraft/MinecraftSessionService",
+      "donor": "fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar"
+    },
+    {
+      "entry": "com/mojang/authlib/ProfileLookupCallback.class",
+      "sha256": "e94bd40f2de9cddeb6662ef631c1113f80fa37b79bbea1c2b7ec51702259ede2",
+      "owner": "com/mojang/authlib/ProfileLookupCallback",
+      "donor": "fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar"
+    },
+    {
+      "entry": "com/mojang/authlib/yggdrasil/ProfileNotFoundException.class",
+      "sha256": "65c8fc9f8d82fd3cb1de9bf503631e06b2579cca3c6daa557683a39773f92fab",
+      "owner": "com/mojang/authlib/yggdrasil/ProfileNotFoundException",
+      "donor": "fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar"
+    },
+    {
+      "entry": "com/mojang/authlib/exceptions/AuthenticationException.class",
+      "sha256": "b773d5730f7b4ce863633bbc2360b75e32f0502e38815be468227f91a3ce884e",
+      "owner": "com/mojang/authlib/exceptions/AuthenticationException",
+      "donor": "fabric-mod/tools/production-smoke/libraries/com/mojang/authlib/6.0.57/authlib-6.0.57.jar"
+    },
+    {
+      "entry": "com/google/gson/JsonElement.class",
+      "sha256": "0168f0b3d7d83ed3ab7781e685f4cd53c35dbb47a977f533f080f5bd1424ff05",
+      "owner": "com/google/gson/JsonElement",
+      "donor": "lunar-original.jar"
+    },
+    {
+      "entry": "com/google/gson/JsonObject.class",
+      "sha256": "0cf963d2b079ffdf9da063fa32a047784308c44fbb6f8cca5e48fab09ecf54de",
+      "owner": "com/google/gson/JsonObject",
+      "donor": "lunar-original.jar"
+    },
+    {
+      "entry": "com/google/gson/JsonArray.class",
+      "sha256": "4e175fff02c424808b35b5fee5c6617e2b273ed2aec4d4d4d82672c83c6bc4e8",
+      "owner": "com/google/gson/JsonArray",
+      "donor": "lunar-original.jar"
+    },
+    {
+      "entry": "com/google/gson/JsonPrimitive.class",
+      "sha256": "2b025ad3941d78a5d2fee12ee4cea383548b8184c94dc6c58cc05362120c6a02",
+      "owner": "com/google/gson/JsonPrimitive",
+      "donor": "lunar-original.jar"
+    },
+    {
+      "entry": "com/google/gson/JsonNull.class",
+      "sha256": "db2e0b800ecddba72ba8ec9c291040260834a50c2c1d5e8a9d88906096b3e9bc",
+      "owner": "com/google/gson/JsonNull",
+      "donor": "lunar-original.jar"
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/CRIHCRIRROOHHOHCCHOCIICHHIRRHR.class",
+      "sha256": "8fd7cbca2a5bf873969849cfd491a2503c97a211e0a960d2de9cc7f6389673dc",
+      "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+      "donor": "lunar-original.jar"
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOOIOHCCCRHHIIRHHIORRIOIRORICO.class",
+      "sha256": "f41e18f1047fd944dab2f669caac3250d24ed1da145b701fa433c95e43fee771",
+      "owner": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOOIOHCCCRHHIIRHHIORRIOIRORICO",
+      "donor": "lunar-original.jar"
+    },
+    {
+      "entry": "lombok/Generated.class",
+      "sha256": "c06c360b68ff84263faf2108427b9a76cecac033a274fd5d5472094f32f668d9",
+      "owner": "lombok/Generated",
+      "donor": "decompiled/roundtrip-candidates/events/dependencies/lombok-1.18.30.jar"
+    }
+  ],
+  "counts": {
+    "newOrdinary": 5,
+    "newAdapted": 1,
+    "completeUnits": 5
+  },
+  "limits": "Static byte/structure evidence only. No target loading, JVM verification, authentication behavior, linkage or runtime dependency interchangeability is established."
+}
