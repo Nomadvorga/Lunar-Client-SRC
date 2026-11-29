@@ -1,0 +1,9 @@
+{
+  "command": "node decompiled/roundtrip-candidates/apollo-runtime-v7/trial.cjs",
+  "exit": 1,
+  "stderrObserved": "TypeError: Cannot read properties of undefined (reading 'gzipSync') at trial.cjs:14:391",
+  "cause": "workflow.cjs did not export zlib, used after the completed compiler and strict invocations.",
+  "failedDriverPath": "decompiled/roundtrip-candidates/apollo-runtime-v7/trial.cjs",
+  "failedDriverSha256": "c0783ad423e0a0abbdc0d3921dab4f134cb13dd570fc702a9130607441c7780d",
+  "recovery": "Use separate read-back recovery helper; preserve failed driver unchanged. Neither compiler nor strict comparison is rerun."
+}

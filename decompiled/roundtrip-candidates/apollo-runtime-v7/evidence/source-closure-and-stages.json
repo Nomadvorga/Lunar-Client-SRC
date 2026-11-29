@@ -1,0 +1,94 @@
+{
+  "source": "com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.java",
+  "entry": "com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.class",
+  "complete": true,
+  "expectedOriginalClosure": [
+    "com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.class"
+  ],
+  "allEmittedClosure": [
+    "com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.class"
+  ],
+  "nestedAnonymousSyntheticClasses": [],
+  "compilerGeneratedMethods": [
+    "lambda$registerListener$0(Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V"
+  ],
+  "qualification": "Entire implementation class with emitted synthetic lambda method; no separate nested/anonymous class. One complete adapted unit, no ordinary fragment or mixed enclosing failure.",
+  "stages": [
+    {
+      "name": "original",
+      "sha256": "d22e04a8098ec12c27cde14c2ba8a517283559f28ce3578d12e2ead22e3d8ab8",
+      "usedAsTargetReplacement": false
+    },
+    {
+      "name": "javac-hypothesis-1",
+      "sha256": "cfd2a40f400b55162f4fc2851313e71d5a116858eeae6076b9ea6a7438c62bd5",
+      "result": "MISMATCH",
+      "archive": "evidence/trials/hypothesis-1/emitted-classes.zip"
+    },
+    {
+      "name": "unchanged-generic-dead-frame-local-pruning",
+      "sha256": "459e9484755f2d60a6ee10bdd0f694b5466e611fb906e964f279cdc6aae1f6fc",
+      "byteIdentical": false,
+      "result": "MATCH",
+      "archive": "evidence/adapted/whole-stage-output.zip"
+    }
+  ],
+  "noOtherStages": true,
+  "independentNonFrameProjectionSha256": "1c2663cf505fa49b9a23bd08f4771dcd0abaf42db31ef65fed5ff08533d65b63",
+  "genericPrunerStats": {
+    "changedFrames": 4,
+    "prunedSlots": 12
+  },
+  "baselineOverlap": [],
+  "reports": [
+    {
+      "label": "trials/hypothesis-1",
+      "strictExit": 1,
+      "selected": 1,
+      "matched": 0,
+      "mismatched": 1,
+      "unresolved": 0,
+      "originalOnly": 17431,
+      "results": [
+        {
+          "status": "MISMATCH",
+          "reason": "canonical class structure differs (first 40 differing facts retained)",
+          "entry": "com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.class",
+          "original_sha256": "d22e04a8098ec12c27cde14c2ba8a517283559f28ce3578d12e2ead22e3d8ab8",
+          "recompiled_sha256": "cfd2a40f400b55162f4fc2851313e71d5a116858eeae6076b9ea6a7438c62bd5",
+          "differences": [
+            {
+              "recompiled": "[[252,12,[[7,[7,[1,\"com/lunarclient/apollo/async/future/UncertainFuture\"]]]],[]]]",
+              "fact": "method/[\"completeFuture\",\"(Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V\"]/Code/StackMapTable",
+              "original": "[[249,12,[],[]]]"
+            },
+            {
+              "recompiled": "[[0,20,[],[]],[1,21,[],[[7,[7,[1,\"java/lang/Exception\"]]]]],[0,24,[],[]]]",
+              "fact": "method/[\"lambda$registerListener$0\",\"(Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V\"]/Code/StackMapTable",
+              "original": "[[248,20,[],[]],[1,21,[],[[7,[7,[1,\"java/lang/Exception\"]]]]],[0,24,[],[]]]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "adapted",
+      "strictExit": 0,
+      "selected": 1,
+      "matched": 1,
+      "mismatched": 0,
+      "unresolved": 0,
+      "originalOnly": 17431,
+      "results": [
+        {
+          "differences": [],
+          "recompiled_sha256": "459e9484755f2d60a6ee10bdd0f694b5466e611fb906e964f279cdc6aae1f6fc",
+          "original_sha256": "d22e04a8098ec12c27cde14c2ba8a517283559f28ce3578d12e2ead22e3d8ab8",
+          "entry": "com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.class",
+          "reason": "",
+          "status": "MATCH"
+        }
+      ]
+    }
+  ]
+}

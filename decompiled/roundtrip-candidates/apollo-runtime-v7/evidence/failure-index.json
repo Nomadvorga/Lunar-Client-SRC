@@ -1,0 +1,43 @@
+{
+  "failedSelectedScopes": [
+    {
+      "scope": "hypothesis-1 raw compiler output",
+      "compilerExit": 0,
+      "strictExit": 1,
+      "selected": 1,
+      "mismatch": 1,
+      "differences": [
+        {
+          "status": "MISMATCH",
+          "reason": "canonical class structure differs (first 40 differing facts retained)",
+          "entry": "com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.class",
+          "original_sha256": "d22e04a8098ec12c27cde14c2ba8a517283559f28ce3578d12e2ead22e3d8ab8",
+          "recompiled_sha256": "cfd2a40f400b55162f4fc2851313e71d5a116858eeae6076b9ea6a7438c62bd5",
+          "differences": [
+            {
+              "recompiled": "[[252,12,[[7,[7,[1,\"com/lunarclient/apollo/async/future/UncertainFuture\"]]]],[]]]",
+              "fact": "method/[\"completeFuture\",\"(Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V\"]/Code/StackMapTable",
+              "original": "[[249,12,[],[]]]"
+            },
+            {
+              "recompiled": "[[0,20,[],[]],[1,21,[],[[7,[7,[1,\"java/lang/Exception\"]]]]],[0,24,[],[]]]",
+              "fact": "method/[\"lambda$registerListener$0\",\"(Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V\"]/Code/StackMapTable",
+              "original": "[[248,20,[],[]],[1,21,[],[[7,[7,[1,\"java/lang/Exception\"]]]]],[0,24,[],[]]]"
+            }
+          ]
+        }
+      ],
+      "qualification": "Successful compiler, no raw ordinary match; complete failure retained."
+    }
+  ],
+  "helperWrapperFailures": [
+    {
+      "command": "node decompiled/roundtrip-candidates/apollo-runtime-v7/trial.cjs",
+      "exit": 1,
+      "path": "evidence/wrapper-failure.json",
+      "continuedWithoutCompilerOrOracleReplay": true
+    }
+  ],
+  "failedCompilerScopes": [],
+  "historicalFailures": "evidence/carry-no-replay.json"
+}

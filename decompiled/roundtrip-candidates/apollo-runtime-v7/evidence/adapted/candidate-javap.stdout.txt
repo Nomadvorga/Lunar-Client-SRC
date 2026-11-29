@@ -1,0 +1,301 @@
+Classfile /D:/projects/Lunar-client-crack/fabric-mod/build/apollo-runtime-v7-measurements/adapted/pruned-classes/com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.class
+  Last modified 29.11.2026; size 3397 bytes
+  MD5 checksum b2a2a7316b8e88c13af680193f1620c3
+public final class com.lunarclient.apollo.roundtrip.ApolloRoundtripManager
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+    #1 = Methodref          #33.#56       // java/lang/Object."<init>":()V
+    #2 = Class              #57           // java/util/concurrent/ConcurrentHashMap
+    #3 = Methodref          #2.#56        // java/util/concurrent/ConcurrentHashMap."<init>":()V
+    #4 = Fieldref           #32.#58       // com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.listeners:Ljava/util/Map;
+    #5 = Class              #59           // java/util/concurrent/ScheduledThreadPoolExecutor
+    #6 = Methodref          #5.#60        // java/util/concurrent/ScheduledThreadPoolExecutor."<init>":(I)V
+    #7 = Fieldref           #32.#61       // com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.timeoutExecutor:Ljava/util/concurrent/ScheduledThreadPoolExecutor;
+    #8 = Class              #62           // com/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager
+    #9 = Methodref          #8.#63        // com/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager."<init>":(Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;)V
+   #10 = Fieldref           #32.#64       // com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.paginationManager:Lcom/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager;
+   #11 = Class              #65           // com/lunarclient/apollo/roundtrip/pagination/ApolloPaginatedResponse
+   #12 = Methodref          #8.#66        // com/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager.handlePage:(Lcom/lunarclient/apollo/roundtrip/pagination/ApolloPaginatedResponse;)V
+   #13 = Methodref          #32.#67       // com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.completeFuture:(Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V
+   #14 = Methodref          #68.#69       // com/lunarclient/apollo/roundtrip/ApolloResponse.getPacketId:()Ljava/util/UUID;
+   #15 = InterfaceMethodref #70.#71       // java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+   #16 = Class              #72           // com/lunarclient/apollo/async/future/UncertainFuture
+   #17 = Methodref          #16.#73       // com/lunarclient/apollo/async/future/UncertainFuture.handleSuccess:(Lcom/lunarclient/apollo/api/ApiResponse;)V
+   #18 = Methodref          #74.#75       // com/lunarclient/apollo/roundtrip/ApolloRequest.getRequestId:()Ljava/util/UUID;
+   #19 = InvokeDynamic      #0:#80        // #0:run:(Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)Ljava/lang/Runnable;
+   #20 = Long               5000l
+   #22 = Fieldref           #81.#82       // java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+   #23 = Methodref          #5.#83        // java/util/concurrent/ScheduledThreadPoolExecutor.schedule:(Ljava/lang/Runnable;JLjava/util/concurrent/TimeUnit;)Ljava/util/concurrent/ScheduledFuture;
+   #24 = InterfaceMethodref #70.#84       // java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #25 = Methodref          #8.#85        // com/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager.handleTimeout:(Ljava/util/UUID;)V
+   #26 = Class              #86           // java/lang/Throwable
+   #27 = String             #87           // Timeout exceeded!
+   #28 = Methodref          #26.#88       // java/lang/Throwable."<init>":(Ljava/lang/String;)V
+   #29 = Methodref          #16.#89       // com/lunarclient/apollo/async/future/UncertainFuture.handleFailure:(Ljava/lang/Throwable;)V
+   #30 = Class              #90           // java/lang/Exception
+   #31 = Methodref          #30.#91       // java/lang/Exception.printStackTrace:()V
+   #32 = Class              #92           // com/lunarclient/apollo/roundtrip/ApolloRoundtripManager
+   #33 = Class              #93           // java/lang/Object
+   #34 = Utf8               listeners
+   #35 = Utf8               Ljava/util/Map;
+   #36 = Utf8               Signature
+   #37 = Utf8               Ljava/util/Map<Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture<Lcom/lunarclient/apollo/roundtrip/ApolloResponse;>;>;
+   #38 = Utf8               timeoutExecutor
+   #39 = Utf8               Ljava/util/concurrent/ScheduledThreadPoolExecutor;
+   #40 = Utf8               paginationManager
+   #41 = Utf8               Lcom/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager;
+   #42 = Utf8               <init>
+   #43 = Utf8               ()V
+   #44 = Utf8               Code
+   #45 = Utf8               handleResponse
+   #46 = Utf8               (Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V
+   #47 = Utf8               StackMapTable
+   #48 = Utf8               completeFuture
+   #49 = Class              #72           // com/lunarclient/apollo/async/future/UncertainFuture
+   #50 = Utf8               registerListener
+   #51 = Utf8               (Lcom/lunarclient/apollo/roundtrip/ApolloRequest;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+   #52 = Utf8               <T:Lcom/lunarclient/apollo/roundtrip/ApolloResponse;>(Lcom/lunarclient/apollo/roundtrip/ApolloRequest<TT;>;Lcom/lunarclient/apollo/async/future/UncertainFuture<TT;>;)V
+   #53 = Utf8               lambda$registerListener$0
+   #54 = Utf8               (Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+   #55 = Class              #90           // java/lang/Exception
+   #56 = NameAndType        #42:#43       // "<init>":()V
+   #57 = Utf8               java/util/concurrent/ConcurrentHashMap
+   #58 = NameAndType        #34:#35       // listeners:Ljava/util/Map;
+   #59 = Utf8               java/util/concurrent/ScheduledThreadPoolExecutor
+   #60 = NameAndType        #42:#94       // "<init>":(I)V
+   #61 = NameAndType        #38:#39       // timeoutExecutor:Ljava/util/concurrent/ScheduledThreadPoolExecutor;
+   #62 = Utf8               com/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager
+   #63 = NameAndType        #42:#95       // "<init>":(Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;)V
+   #64 = NameAndType        #40:#41       // paginationManager:Lcom/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager;
+   #65 = Utf8               com/lunarclient/apollo/roundtrip/pagination/ApolloPaginatedResponse
+   #66 = NameAndType        #96:#97       // handlePage:(Lcom/lunarclient/apollo/roundtrip/pagination/ApolloPaginatedResponse;)V
+   #67 = NameAndType        #48:#46       // completeFuture:(Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V
+   #68 = Class              #98           // com/lunarclient/apollo/roundtrip/ApolloResponse
+   #69 = NameAndType        #99:#100      // getPacketId:()Ljava/util/UUID;
+   #70 = Class              #101          // java/util/Map
+   #71 = NameAndType        #102:#103     // remove:(Ljava/lang/Object;)Ljava/lang/Object;
+   #72 = Utf8               com/lunarclient/apollo/async/future/UncertainFuture
+   #73 = NameAndType        #104:#105     // handleSuccess:(Lcom/lunarclient/apollo/api/ApiResponse;)V
+   #74 = Class              #106          // com/lunarclient/apollo/roundtrip/ApolloRequest
+   #75 = NameAndType        #107:#100     // getRequestId:()Ljava/util/UUID;
+   #76 = Utf8               BootstrapMethods
+   #77 = MethodHandle       #6:#108       // invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #78 = MethodType         #43           //  ()V
+   #79 = MethodHandle       #7:#109       // invokespecial com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.lambda$registerListener$0:(Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+   #80 = NameAndType        #110:#111     // run:(Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)Ljava/lang/Runnable;
+   #81 = Class              #112          // java/util/concurrent/TimeUnit
+   #82 = NameAndType        #113:#114     // MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+   #83 = NameAndType        #115:#116     // schedule:(Ljava/lang/Runnable;JLjava/util/concurrent/TimeUnit;)Ljava/util/concurrent/ScheduledFuture;
+   #84 = NameAndType        #117:#118     // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #85 = NameAndType        #119:#120     // handleTimeout:(Ljava/util/UUID;)V
+   #86 = Utf8               java/lang/Throwable
+   #87 = Utf8               Timeout exceeded!
+   #88 = NameAndType        #42:#121      // "<init>":(Ljava/lang/String;)V
+   #89 = NameAndType        #122:#123     // handleFailure:(Ljava/lang/Throwable;)V
+   #90 = Utf8               java/lang/Exception
+   #91 = NameAndType        #124:#43      // printStackTrace:()V
+   #92 = Utf8               com/lunarclient/apollo/roundtrip/ApolloRoundtripManager
+   #93 = Utf8               java/lang/Object
+   #94 = Utf8               (I)V
+   #95 = Utf8               (Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;)V
+   #96 = Utf8               handlePage
+   #97 = Utf8               (Lcom/lunarclient/apollo/roundtrip/pagination/ApolloPaginatedResponse;)V
+   #98 = Utf8               com/lunarclient/apollo/roundtrip/ApolloResponse
+   #99 = Utf8               getPacketId
+  #100 = Utf8               ()Ljava/util/UUID;
+  #101 = Utf8               java/util/Map
+  #102 = Utf8               remove
+  #103 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #104 = Utf8               handleSuccess
+  #105 = Utf8               (Lcom/lunarclient/apollo/api/ApiResponse;)V
+  #106 = Utf8               com/lunarclient/apollo/roundtrip/ApolloRequest
+  #107 = Utf8               getRequestId
+  #108 = Methodref          #125.#126     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #109 = Methodref          #32.#127      // com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.lambda$registerListener$0:(Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+  #110 = Utf8               run
+  #111 = Utf8               (Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)Ljava/lang/Runnable;
+  #112 = Utf8               java/util/concurrent/TimeUnit
+  #113 = Utf8               MILLISECONDS
+  #114 = Utf8               Ljava/util/concurrent/TimeUnit;
+  #115 = Utf8               schedule
+  #116 = Utf8               (Ljava/lang/Runnable;JLjava/util/concurrent/TimeUnit;)Ljava/util/concurrent/ScheduledFuture;
+  #117 = Utf8               put
+  #118 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #119 = Utf8               handleTimeout
+  #120 = Utf8               (Ljava/util/UUID;)V
+  #121 = Utf8               (Ljava/lang/String;)V
+  #122 = Utf8               handleFailure
+  #123 = Utf8               (Ljava/lang/Throwable;)V
+  #124 = Utf8               printStackTrace
+  #125 = Class              #128          // java/lang/invoke/LambdaMetafactory
+  #126 = NameAndType        #129:#133     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #127 = NameAndType        #53:#54       // lambda$registerListener$0:(Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+  #128 = Utf8               java/lang/invoke/LambdaMetafactory
+  #129 = Utf8               metafactory
+  #130 = Class              #135          // java/lang/invoke/MethodHandles$Lookup
+  #131 = Utf8               Lookup
+  #132 = Utf8               InnerClasses
+  #133 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #134 = Class              #136          // java/lang/invoke/MethodHandles
+  #135 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #136 = Utf8               java/lang/invoke/MethodHandles
+{
+  private final java.util.Map<java.util.UUID, com.lunarclient.apollo.async.future.UncertainFuture<com.lunarclient.apollo.roundtrip.ApolloResponse>> listeners;
+    descriptor: Ljava/util/Map;
+    flags: ACC_PRIVATE, ACC_FINAL
+    Signature: #37                          // Ljava/util/Map<Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture<Lcom/lunarclient/apollo/roundtrip/ApolloResponse;>;>;
+
+  private final java.util.concurrent.ScheduledThreadPoolExecutor timeoutExecutor;
+    descriptor: Ljava/util/concurrent/ScheduledThreadPoolExecutor;
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  private final com.lunarclient.apollo.roundtrip.pagination.ApolloPaginationManager paginationManager;
+    descriptor: Lcom/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager;
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  public com.lunarclient.apollo.roundtrip.ApolloRoundtripManager();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=4, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #2                  // class java/util/concurrent/ConcurrentHashMap
+         8: dup
+         9: invokespecial #3                  // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+        12: putfield      #4                  // Field listeners:Ljava/util/Map;
+        15: aload_0
+        16: new           #5                  // class java/util/concurrent/ScheduledThreadPoolExecutor
+        19: dup
+        20: iconst_1
+        21: invokespecial #6                  // Method java/util/concurrent/ScheduledThreadPoolExecutor."<init>":(I)V
+        24: putfield      #7                  // Field timeoutExecutor:Ljava/util/concurrent/ScheduledThreadPoolExecutor;
+        27: aload_0
+        28: new           #8                  // class com/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager
+        31: dup
+        32: aload_0
+        33: invokespecial #9                  // Method com/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager."<init>":(Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;)V
+        36: putfield      #10                 // Field paginationManager:Lcom/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager;
+        39: return
+
+  public void handleResponse(com.lunarclient.apollo.roundtrip.ApolloResponse);
+    descriptor: (Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: instanceof    #11                 // class com/lunarclient/apollo/roundtrip/pagination/ApolloPaginatedResponse
+         4: ifeq          19
+         7: aload_0
+         8: getfield      #10                 // Field paginationManager:Lcom/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager;
+        11: aload_1
+        12: checkcast     #11                 // class com/lunarclient/apollo/roundtrip/pagination/ApolloPaginatedResponse
+        15: invokevirtual #12                 // Method com/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager.handlePage:(Lcom/lunarclient/apollo/roundtrip/pagination/ApolloPaginatedResponse;)V
+        18: return
+        19: aload_0
+        20: aload_1
+        21: invokevirtual #13                 // Method completeFuture:(Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V
+        24: return
+      StackMapTable: number_of_entries = 1
+        frame_type = 19 /* same */
+
+  public void completeFuture(com.lunarclient.apollo.roundtrip.ApolloResponse);
+    descriptor: (Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: getfield      #4                  // Field listeners:Ljava/util/Map;
+         4: aload_1
+         5: invokevirtual #14                 // Method com/lunarclient/apollo/roundtrip/ApolloResponse.getPacketId:()Ljava/util/UUID;
+         8: invokeinterface #15,  2           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+        13: checkcast     #16                 // class com/lunarclient/apollo/async/future/UncertainFuture
+        16: astore_2
+        17: aload_2
+        18: ifnull        26
+        21: aload_2
+        22: aload_1
+        23: invokevirtual #17                 // Method com/lunarclient/apollo/async/future/UncertainFuture.handleSuccess:(Lcom/lunarclient/apollo/api/ApiResponse;)V
+        26: return
+      StackMapTable: number_of_entries = 1
+        frame_type = 249 /* chop */
+          offset_delta = 26
+
+  public <T extends com.lunarclient.apollo.roundtrip.ApolloResponse> void registerListener(com.lunarclient.apollo.roundtrip.ApolloRequest<T>, com.lunarclient.apollo.async.future.UncertainFuture<T>);
+    descriptor: (Lcom/lunarclient/apollo/roundtrip/ApolloRequest;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=5, locals=4, args_size=3
+         0: aload_1
+         1: invokevirtual #18                 // Method com/lunarclient/apollo/roundtrip/ApolloRequest.getRequestId:()Ljava/util/UUID;
+         4: astore_3
+         5: aload_0
+         6: getfield      #7                  // Field timeoutExecutor:Ljava/util/concurrent/ScheduledThreadPoolExecutor;
+         9: aload_0
+        10: aload_3
+        11: aload_2
+        12: invokedynamic #19,  0             // InvokeDynamic #0:run:(Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)Ljava/lang/Runnable;
+        17: ldc2_w        #20                 // long 5000l
+        20: getstatic     #22                 // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+        23: invokevirtual #23                 // Method java/util/concurrent/ScheduledThreadPoolExecutor.schedule:(Ljava/lang/Runnable;JLjava/util/concurrent/TimeUnit;)Ljava/util/concurrent/ScheduledFuture;
+        26: pop
+        27: aload_0
+        28: getfield      #4                  // Field listeners:Ljava/util/Map;
+        31: aload_3
+        32: aload_2
+        33: invokeinterface #24,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        38: pop
+        39: return
+    Signature: #52                          // <T:Lcom/lunarclient/apollo/roundtrip/ApolloResponse;>(Lcom/lunarclient/apollo/roundtrip/ApolloRequest<TT;>;Lcom/lunarclient/apollo/async/future/UncertainFuture<TT;>;)V
+
+  private void lambda$registerListener$0(java.util.UUID, com.lunarclient.apollo.async.future.UncertainFuture);
+    descriptor: (Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+    flags: ACC_PRIVATE, ACC_SYNTHETIC
+    Code:
+      stack=3, locals=5, args_size=3
+         0: aload_0
+         1: getfield      #4                  // Field listeners:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #15,  2           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #16                 // class com/lunarclient/apollo/async/future/UncertainFuture
+        13: astore_3
+        14: aload_0
+        15: getfield      #10                 // Field paginationManager:Lcom/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager;
+        18: aload_1
+        19: invokevirtual #25                 // Method com/lunarclient/apollo/roundtrip/pagination/ApolloPaginationManager.handleTimeout:(Ljava/util/UUID;)V
+        22: aload_3
+        23: ifnull        43
+        26: new           #26                 // class java/lang/Throwable
+        29: dup
+        30: ldc           #27                 // String Timeout exceeded!
+        32: invokespecial #28                 // Method java/lang/Throwable."<init>":(Ljava/lang/String;)V
+        35: astore        4
+        37: aload_2
+        38: aload         4
+        40: invokevirtual #29                 // Method com/lunarclient/apollo/async/future/UncertainFuture.handleFailure:(Ljava/lang/Throwable;)V
+        43: goto          51
+        46: astore_3
+        47: aload_3
+        48: invokevirtual #31                 // Method java/lang/Exception.printStackTrace:()V
+        51: return
+      Exception table:
+         from    to  target type
+             0    43    46   Class java/lang/Exception
+      StackMapTable: number_of_entries = 3
+        frame_type = 248 /* chop */
+          offset_delta = 43
+        frame_type = 66 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+        frame_type = 4 /* same */
+}
+InnerClasses:
+     public static final #131= #130 of #134; //Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+BootstrapMethods:
+  0: #77 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #78 ()V
+      #79 invokespecial com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.lambda$registerListener$0:(Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V
+      #78 ()V

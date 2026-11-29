@@ -1,0 +1,31 @@
+{
+  "classification": "ADAPTED",
+  "sourceRepair": "selection.json",
+  "compilerTrial": "evidence/trials/hypothesis-1/trial.json",
+  "toolSource": {
+    "path": "decompiled/roundtrip-candidates/apollo-contracts-v6/tools/source/PruneDeadFrameLocals.java",
+    "sha256": "432f66bdacc0020f0f712e40c72fcb3b8399a9119f7d2e5d7127a6ecccca70b6"
+  },
+  "toolArchive": {
+    "path": "decompiled/roundtrip-candidates/apollo-contracts-v6/tools/unchanged-precompiled-tools.jar",
+    "sha256": "cedcab24a8c49cb9c73bff3f2e8b1bb7a3b5efe0336f24e1bfc2bc4d2d34d82a"
+  },
+  "dependencies": [
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-contracts-v6/dependencies/asm-9.8.jar",
+      "sha256": "876eab6a83daecad5ca67eb9fcabb063c97b5aeb8cf1fca7a989ecde17522051"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-contracts-v6/dependencies/asm-analysis-9.8.jar",
+      "sha256": "e640732fbcd3c6271925a504f125e38384688f4dfbbf92c8622dfcee0d09edb9"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-contracts-v6/dependencies/asm-tree-9.8.jar",
+      "sha256": "14b7880cb7c85eed101e2710432fc3ffb83275532a6a894dc4c4095d49ad59f1"
+    }
+  ],
+  "originalProvidedToTransform": false,
+  "constantPoolInsertion": false,
+  "otherTransformations": [],
+  "hypothesis": "Candidate-only existing generic dead-local pruning: raw compiler has exact code/metadata and two frame-only differences, original disassembly shows dead-local chop frames at completeFuture return and lambda timeout join. No original instruction/frame copying."
+}

@@ -1,0 +1,11 @@
+'use strict';
+const h=require('./workflow.cjs');const {path,OWN,ROOT,write,command,zipRead,JAVAP,json}=h;
+const ev=path.join(OWN,'evidence/inspection');if(h.fs.existsSync(ev))throw Error('No inspection replay');
+const entries=['com/lunarclient/apollo/roundtrip/ApolloRoundtripManager','com/lunarclient/apollo/version/ApolloVersionManager','com/lunarclient/apollo/version/ApolloVersionManager$1','com/lunarclient/apollo/ApolloManager'];
+command('original-javap',JAVAP,['-classpath',path.join(ROOT,'lunar-original.jar'),'-p','-c','-s','-verbose',...entries.map(x=>x.replaceAll('/','.'))],ev);
+command('javac-version',h.JAVAC,['-version'],ev);command('java-version',h.JAVA,['-version'],ev);
+const jar=zipRead(path.join(ROOT,'lunar-original.jar'));
+write(path.join(ev,'dependency-presence.json'),['io/leangen/geantyref/TypeToken.class','net/kyori/adventure/text/Component.class','org/spongepowered/configurate/CommentedConfigurationNode.class','com/google/gson/Gson.class'].map(entry=>({entry,present:jar.has(entry),sha256:jar.has(entry)?h.sha(jar.get(entry)):null})));
+write(path.join(ev,'tool-entry-inventory.json'),[...zipRead(path.join(ROOT,h.TOOL))].map(([entry,b])=>({entry,sha256:h.sha(b)})));
+const screen=json(path.join(OWN,'evidence/screening.json'));
+console.log(JSON.stringify({dependencyPresence:json(path.join(ev,'dependency-presence.json')),runtimeBoundary:screen.rows.filter(x=>/\/(module|player|stats|roundtrip|version)\//.test(x.source)&&!x.source.includes('/options/')).map(x=>({source:x.source,unsupported:x.classes.flatMap(c=>c.unsupported),baseline:x.classes.every(c=>c.baseline)}))},null,2));

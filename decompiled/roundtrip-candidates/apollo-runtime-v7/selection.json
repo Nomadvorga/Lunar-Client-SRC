@@ -1,0 +1,146 @@
+{
+  "schema": "apollo-runtime-v7-new-source-selection",
+  "sourceUnits": [
+    {
+      "source": "com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.java",
+      "sha256": "4d32bfaec94149a35d0ad4bb5f31caee3536ff53084a5680d871f0b9d6c29559",
+      "bytes": 2444,
+      "classes": [
+        {
+          "entry": "com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.class",
+          "baseline": false,
+          "sha256": "d22e04a8098ec12c27cde14c2ba8a517283559f28ce3578d12e2ead22e3d8ab8",
+          "bytes": 3577,
+          "major": 52,
+          "flags": 49,
+          "unsupported": [],
+          "attributes": [
+            {
+              "owner": "field:listenersLjava/util/Map;",
+              "name": "Signature"
+            },
+            {
+              "owner": "method:<init>()V",
+              "name": "Code"
+            },
+            {
+              "owner": "method:<init>()V/Code",
+              "name": "LineNumberTable"
+            },
+            {
+              "owner": "method:handleResponse(Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V",
+              "name": "Code"
+            },
+            {
+              "owner": "method:handleResponse(Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V/Code",
+              "name": "LineNumberTable"
+            },
+            {
+              "owner": "method:handleResponse(Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V/Code",
+              "name": "StackMapTable"
+            },
+            {
+              "owner": "method:completeFuture(Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V",
+              "name": "Code"
+            },
+            {
+              "owner": "method:completeFuture(Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V/Code",
+              "name": "LineNumberTable"
+            },
+            {
+              "owner": "method:completeFuture(Lcom/lunarclient/apollo/roundtrip/ApolloResponse;)V/Code",
+              "name": "StackMapTable"
+            },
+            {
+              "owner": "method:registerListener(Lcom/lunarclient/apollo/roundtrip/ApolloRequest;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V",
+              "name": "Code"
+            },
+            {
+              "owner": "method:registerListener(Lcom/lunarclient/apollo/roundtrip/ApolloRequest;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V/Code",
+              "name": "LineNumberTable"
+            },
+            {
+              "owner": "method:registerListener(Lcom/lunarclient/apollo/roundtrip/ApolloRequest;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V",
+              "name": "Signature"
+            },
+            {
+              "owner": "method:lambda$registerListener$0(Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V",
+              "name": "Code"
+            },
+            {
+              "owner": "method:lambda$registerListener$0(Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V/Code",
+              "name": "LineNumberTable"
+            },
+            {
+              "owner": "method:lambda$registerListener$0(Ljava/util/UUID;Lcom/lunarclient/apollo/async/future/UncertainFuture;)V/Code",
+              "name": "StackMapTable"
+            },
+            {
+              "owner": "class",
+              "name": "InnerClasses"
+            },
+            {
+              "owner": "class",
+              "name": "BootstrapMethods"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hypothesis": "New target closure: restore erased generic covariance with a raw UncertainFuture source cast at Map.put; original registerListener bytecode puts the parameter directly without CHECKCAST. Keep all signatures, annotations, lambda body and declarations.",
+  "sourceRepair": {
+    "source": "com/lunarclient/apollo/roundtrip/ApolloRoundtripManager.java",
+    "rawSha256": "4d32bfaec94149a35d0ad4bb5f31caee3536ff53084a5680d871f0b9d6c29559",
+    "before": "this.listeners.put(uUID, uncertainFuture);",
+    "after": "this.listeners.put(uUID, (UncertainFuture)uncertainFuture);",
+    "sourceSha256": "912b08e305b85a947c33ec9eddef85aba6830dc632a678bc596049f6d19aab54",
+    "bytecodeEvidence": "evidence/inspection/original-javap.stdout.txt lines 245-334: parameter goes directly to Map.put at bytecode 33; lambda has exact name lambda$registerListener$0, Throwable slot 4 and dead-local chop frames."
+  },
+  "baseline": {
+    "ordinary": 204,
+    "adapted": 126,
+    "total": 330,
+    "historicalHolders": 92,
+    "overlap": []
+  },
+  "excluded": [
+    {
+      "source": "com/lunarclient/apollo/version/ApolloVersionManager.java",
+      "reason": "Historical API-v5 failed closure, including matching synthetic $1 fragment. Inspection only; no materially new source hypothesis selected and no compiler/transform/oracle replay."
+    },
+    {
+      "source": "com/lunarclient/apollo/stats/ApolloStatsManager.java",
+      "reason": "Carried v6 failure: declaration relocation was byte-identical; no distinct bytecode hypothesis, no replay."
+    },
+    {
+      "source": "com/lunarclient/apollo/player/AbstractApolloPlayer.java",
+      "reason": "Carried v6 Deprecated attribute mismatch; no stripping or replay."
+    },
+    {
+      "source": "com/lunarclient/apollo/module/ApolloModule.java;com/lunarclient/apollo/stats/ApolloStatsThread.java",
+      "reason": "Frozen v6 adapted baseline; not recompiled."
+    },
+    {
+      "source": "ApolloManager.java",
+      "reason": "Not selected: configuration runtime linkage includes Configurate ABI absent from original JAR; no claim about unsearched external locations."
+    },
+    {
+      "source": "event/*;common/*;option/*;util/*;module/cosmetic/options/*;API/interface contracts;protobuf v1/*",
+      "reason": "Other assignments or prohibited known failure/value families; read-only screening only."
+    }
+  ],
+  "dependencies": {
+    "classpath": [
+      "lunar-original.jar",
+      "decompiled/roundtrip-candidates/events/dependencies/lombok-1.18.30.jar"
+    ],
+    "processing": false,
+    "boundary": "Authentic original entries supply ApolloRequest, ApolloResponse, ApolloPaginatedResponse, ApolloPaginationManager, UncertainFuture and ApiResponse ABI only. These dependency implementations are not rebuilt or newly verified."
+  },
+  "budget": {
+    "maxNewTargetHypotheses": 3,
+    "planned": 1,
+    "optionalCompleteSubset": 0
+  }
+}
