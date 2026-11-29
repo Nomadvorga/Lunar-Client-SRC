@@ -1,0 +1,114 @@
+{
+  "schema": "verified-source-bundle-tests-v4",
+  "fixtures": "SYNTHETIC METADATA ONLY; no client correctness claim",
+  "buildRoot": "fabric-mod/build/verified-source-bundle-v4-tests-d6f2423f8fca",
+  "passed": 17,
+  "failed": 0,
+  "compilation": false,
+  "oracle": false,
+  "clientExecution": false,
+  "results": [
+    {
+      "classes": 2,
+      "sourceUnits": 1,
+      "test": "multiple-classes-one-source",
+      "status": "PASS"
+    },
+    {
+      "test": "reused-destination",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: destination already exists (including empty directories)",
+      "outputCreated": false
+    },
+    {
+      "test": "empty-reused-destination",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: destination already exists (including empty directories)",
+      "outputCreated": false
+    },
+    {
+      "test": "conflicting-source-hashes",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: source-choice conflict: explicit SHA choice required",
+      "outputCreated": false
+    },
+    {
+      "test": "explicit-sha-choice",
+      "status": "PASS"
+    },
+    {
+      "test": "changed-source-hash",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: changed hash: fabric-mod/build/verified-source-bundle-v4-tests-d6f2423f8fca/fixture/p/A.java",
+      "outputCreated": false
+    },
+    {
+      "test": "changed-proof-hash",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: changed hash: fabric-mod/build/verified-source-bundle-v4-tests-d6f2423f8fca/fixture/proof.json",
+      "outputCreated": false
+    },
+    {
+      "test": "destination-traversal",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: unsafe path segment: ../escape.java",
+      "outputCreated": false
+    },
+    {
+      "test": "output-outside-build",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: outputs must be below fabric-mod/build",
+      "outputCreated": false
+    },
+    {
+      "test": "input-traversal",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: unsafe path segment: ../escape.java",
+      "outputCreated": false
+    },
+    {
+      "test": "case-insensitive-output-collision",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: colliding destination: SOURCES/ORDINARY/P/A.JAVA",
+      "outputCreated": false
+    },
+    {
+      "test": "adapted-disclosure-required",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: adapted disclosure required",
+      "outputCreated": false
+    },
+    {
+      "test": "class-byte-copy-forbidden",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: class files are never copied",
+      "outputCreated": false
+    },
+    {
+      "test": "original-jar-copy-forbidden",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: original/derived-original JAR is external only",
+      "outputCreated": false
+    },
+    {
+      "test": "junction-rejected",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: symlink/reparse point: D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\verified-source-bundle-v4-tests-d6f2423f8fca\\junction",
+      "outputCreated": false
+    },
+    {
+      "test": "guessed-package-owner-rejected",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: source owner is not explicitly declared",
+      "outputCreated": false
+    },
+    {
+      "test": "unproven-source-copy-rejected",
+      "status": "PASS",
+      "expectedFailure": "VerifiedSourceBundle: unselected/repeated source copy",
+      "outputCreated": false
+    }
+  ],
+  "inputSourceUnchanged": true,
+  "materializerSha256": "096d32667adb0921df1821141ef59f1718037a29fa146e39b2b5f90b0b9bc307"
+}
