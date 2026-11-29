@@ -1,0 +1,246 @@
+{
+  "schema": "config-v3-recovery-summary-v1",
+  "manifest": "fabric-mod/tools/deobfuscation/roundtrip-batches/config-v3.json",
+  "status": "VERIFICATION_FAILED",
+  "strictSummary": "selected=1 matched=0 mismatched=1 original_missing=0 unresolved=0 original_only=17431 errors=0 selected_scope=FAIL",
+  "successfulRawCompilationDirectory": "fabric-mod/build/deobfuscation/roundtrip-agent-config-v3/trial-01/coordinator",
+  "compiler": "Actual Temurin javac 17.0.19, --release17",
+  "launcher": "Temurin JDK21.0.11",
+  "sourceTrials": 1,
+  "maximumSourceTrials": 6,
+  "baselineCompilations": 1,
+  "chosenTrial": "trial-01",
+  "allEmittedTargetClassesStrictVerified": true,
+  "checks": {
+    "actualJdk17": true,
+    "baselineSourceByteIdenticalToV2": true,
+    "baselineClassByteIdenticalToV2": true,
+    "all100BaselineDifferenceTriplesReproduceV2": true,
+    "onlyDeclarationOrderChangedAfterLineEndingNormalization": true,
+    "contractByteIdenticalToV2": true,
+    "baseline100Final92": true,
+    "exactlyEightLoadInstructionsFixed": true,
+    "exactlyNineCandidateFactsChanged": true,
+    "all91NonLoadDifferenceTriplesUnchanged": true,
+    "strictFailureRetained": true,
+    "baselineStrictFailureRetained": true,
+    "exactlyOneEmittedClassEach": true,
+    "diagnosticHashesAgreeWithStrict": true,
+    "protectedInputsUnchangedBothRuns": true,
+    "copiedV2EvidenceByteIdentical": true
+  },
+  "sourceChange": {
+    "description": "Declare initialized String identifier before uninitialized typed JsonObject temporary in load try block.",
+    "rationale": "Original getId result astore6 at84; JSON assignments astore7 at113/136; no initializer, expression order, branch, exception region or callback changed.",
+    "sourcePatch": "source-change.patch",
+    "onlySourceModificationAfterLineEndingNormalization": true
+  },
+  "baselineDifferenceCount": 100,
+  "finalDifferenceCount": 92,
+  "fixedExactCanonicalFacts": [
+    {
+      "fact": "method/[\"load\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/instruction/00035",
+      "original": "[58,[6]]",
+      "recompiled": "[58,[7]]"
+    },
+    {
+      "fact": "method/[\"load\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/instruction/00037",
+      "original": "[25,[6]]",
+      "recompiled": "[25,[7]]"
+    },
+    {
+      "fact": "method/[\"load\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/instruction/00041",
+      "original": "[25,[6]]",
+      "recompiled": "[25,[7]]"
+    },
+    {
+      "fact": "method/[\"load\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/instruction/00046",
+      "original": "[25,[6]]",
+      "recompiled": "[25,[7]]"
+    },
+    {
+      "fact": "method/[\"load\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/instruction/00048",
+      "original": "[58,[7]]",
+      "recompiled": "[58,[6]]"
+    },
+    {
+      "fact": "method/[\"load\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/instruction/00049",
+      "original": "[25,[7]]",
+      "recompiled": "[25,[6]]"
+    },
+    {
+      "fact": "method/[\"load\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/instruction/00058",
+      "original": "[58,[7]]",
+      "recompiled": "[58,[6]]"
+    },
+    {
+      "fact": "method/[\"load\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/instruction/00060",
+      "original": "[25,[7]]",
+      "recompiled": "[25,[6]]"
+    }
+  ],
+  "changedCandidateFactCount": 9,
+  "methodMetrics": [
+    {
+      "label": "load",
+      "prefix": "method/[\"load\",\"(Lcom/google/gson/JsonObject;)V\"]/",
+      "originalInstructionCount": 78,
+      "candidateInstructionCount": 78,
+      "allInstructionsExact": true,
+      "originalLimits": "[3,8]",
+      "candidateLimits": "[3,8]",
+      "originalExceptionTable": "[[33,62,63,\"java/lang/Exception\"]]",
+      "candidateExceptionTable": "[[33,62,63,\"java/lang/Exception\"]]",
+      "remainingDifferences": [
+        {
+          "fact": "method/[\"load\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/StackMapTable",
+          "original": "[[0,9,[],[]],[1,10,[],[[1]]],[252,20,[[1]],[]],[1,21,[],[[1]]],[253,26,[[1],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[252,55,[[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\"]]]],[]],[253,59,[[0],[7,[7,[1,\"com/google/gson/JsonObject\"]]]],[]],[255,63,[[7,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]]],[7,[7,[1,\"com/google/gson/JsonObject\"]]],[1],[1],[7,[7,[1,\"java/util/Iterator\"]]],[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\"]]]],[[7,[7,[1,\"java/lang/Exception\"]]]]],[0,66,[],[]],[255,72,[[7,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]]],[0],[1]],[]],[248,77,[],[]]]",
+          "recompiled": "[[0,9,[],[]],[1,10,[],[[1]]],[252,20,[[1]],[]],[1,21,[],[[1]]],[253,26,[[1],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[253,55,[[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\"]]],[7,[7,[1,\"java/lang/String\"]]]],[]],[252,59,[[7,[7,[1,\"com/google/gson/JsonObject\"]]]],[]],[255,63,[[7,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]]],[7,[7,[1,\"com/google/gson/JsonObject\"]]],[1],[1],[7,[7,[1,\"java/util/Iterator\"]]],[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\"]]]],[[7,[7,[1,\"java/lang/Exception\"]]]]],[0,66,[],[]],[249,72,[],[]],[0,77,[],[]]]"
+        }
+      ]
+    },
+    {
+      "label": "writer",
+      "prefix": "method/[\"CRRRHIIOROHIIOHRHHHRHOHIHCROHC\",\"(Lcom/google/gson/JsonObject;)V\"]/",
+      "originalInstructionCount": 38,
+      "candidateInstructionCount": 38,
+      "allInstructionsExact": true,
+      "originalLimits": "[3,5]",
+      "candidateLimits": "[3,5]",
+      "originalExceptionTable": "[[16,32,33,\"java/lang/Exception\"]]",
+      "candidateExceptionTable": "[[16,32,33,\"java/lang/Exception\"]]",
+      "remainingDifferences": [
+        {
+          "fact": "method/[\"CRRRHIIOROHIIOHRHHHRHOHIHCROHC\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/StackMapTable",
+          "original": "[[255,9,[[0],[7,[7,[1,\"com/google/gson/JsonObject\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[0,32,[],[]],[1,33,[],[[7,[7,[1,\"java/lang/Exception\"]]]]],[0,36,[],[]],[248,37,[],[]]]",
+          "recompiled": "[[252,9,[[7,[7,[1,\"java/util/Iterator\"]]]],[]],[252,32,[[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\"]]]],[]],[1,33,[],[[7,[7,[1,\"java/lang/Exception\"]]]]],[250,36,[],[]],[250,37,[],[]]]"
+        }
+      ]
+    }
+  ],
+  "remainingCategories": {
+    "originalOnlySyntheticHelperFacts": 42,
+    "candidateOnlySyntheticHelperFacts": 42,
+    "classBootstrapFact": 1,
+    "namedInvokedynamicInstructions": 3,
+    "namedMethodStackMapTables": 4,
+    "loadLocalSlotInstructionDifferences": 0
+  },
+  "remainingNamedFacts": [
+    {
+      "fact": "class/bootstrap-methods",
+      "original": "[\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)Ljava/lang/Object;\\\"]],[15,6,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/IHRRIHORRHOCOIOROOCIHROHHCOIRH;)Ljava/lang/Boolean;\\\"]]]],[16,[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/IHRRIHORRHOCOIOROOCIHROHHCOIRH;)Ljava/lang/Boolean;\\\"]]]]\",\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)V\\\"]],[15,5,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"COCRHOOHOCCIIRORRHHCRCHOHHCHCI\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V\\\"]]]],[16,[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V\\\"]]]]\",\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)V\\\"]],[15,6,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OHICCRROROHOORIOHHOIHIHHIRCOHC;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;Ljava/lang/Boolean;)V\\\"]]]],[16,[1,\\\"(Ljava/lang/Boolean;)V\\\"]]]]\",\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)V\\\"]],[15,6,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"CRIHCRIRROOHHOHCCHOCIICHHIRRHR\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V\\\"]]]],[16,[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V\\\"]]]]\",\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)V\\\"]],[15,6,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"HRIOHIIRHHRHHCRORHHIIIICCRRICC\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V\\\"]]]],[16,[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V\\\"]]]]\",\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)Z\\\"]],[15,6,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"HHOROIOROHOCRHCRCCCHORRCIORIRI\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z\\\"]]]],[16,[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z\\\"]]]]\"]",
+      "recompiled": "[\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)Ljava/lang/Object;\\\"]],[15,6,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"lambda$ROIOOIHCHOICRHIOIICRIIHCOCCORR$0\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/IHRRIHORRHOCOIOROOCIHROHHCOIRH;)Ljava/lang/Boolean;\\\"]]]],[16,[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/IHRRIHORRHOCOIOROOCIHROHHCOIRH;)Ljava/lang/Boolean;\\\"]]]]\",\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)V\\\"]],[15,5,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"COCRHOOHOCCIIRORRHHCRCHOHHCHCI\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V\\\"]]]],[16,[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V\\\"]]]]\",\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)V\\\"]],[15,6,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"HRIOHIIRHHRHHCRORHHIIIICCRRICC\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V\\\"]]]],[16,[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V\\\"]]]]\",\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)V\\\"]],[15,6,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"lambda$HRIOHIIRHHRHHCRORHHIIIICCRRICC$3\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OHICCRROROHOORIOHHOIHIHHIRCOHC;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;Ljava/lang/Boolean;)V\\\"]]]],[16,[1,\\\"(Ljava/lang/Boolean;)V\\\"]]]]\",\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)V\\\"]],[15,6,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"lambda$IOHICCCIICRHRCRRRHROIHCOCIOICI$2\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V\\\"]]]],[16,[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V\\\"]]]]\",\"[[15,6,[10,[7,[1,\\\"java/lang/invoke/LambdaMetafactory\\\"]],[12,[1,\\\"metafactory\\\"],[1,\\\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\\\"]]]],[[16,[1,\\\"(Ljava/lang/Object;)Z\\\"]],[15,6,[10,[7,[1,\\\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\\\"]],[12,[1,\\\"lambda$ROIOOIHCHOICRHIOIICRIIHCOCCORR$1\\\"],[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z\\\"]]]],[16,[1,\\\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z\\\"]]]]\"]"
+    },
+    {
+      "fact": "method/[\"CRRRHIIOROHIIOHRHHHRHOHIHCROHC\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/StackMapTable",
+      "original": "[[255,9,[[0],[7,[7,[1,\"com/google/gson/JsonObject\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[0,32,[],[]],[1,33,[],[[7,[7,[1,\"java/lang/Exception\"]]]]],[0,36,[],[]],[248,37,[],[]]]",
+      "recompiled": "[[252,9,[[7,[7,[1,\"java/util/Iterator\"]]]],[]],[252,32,[[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\"]]]],[]],[1,33,[],[[7,[7,[1,\"java/lang/Exception\"]]]]],[250,36,[],[]],[250,37,[],[]]]"
+    },
+    {
+      "fact": "method/[\"HRIOHIIRHHRHHCRORHHIIIICCRRICC\",\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V\"]/Code/StackMapTable",
+      "original": "[[0,21,[],[]],[0,33,[],[]],[0,38,[],[]]]",
+      "recompiled": "[[252,21,[[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OHICCRROROHOORIOHHOIHIHHIRCOHC\"]]]],[]],[252,33,[[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR\"]]]],[]],[250,38,[],[]]]"
+    },
+    {
+      "fact": "method/[\"HRIOHIIRHHRHHCRORHHIIIICCRRICC\",\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V\"]/Code/instruction/00017",
+      "original": "[186,[[18,[[15,6,[10,[7,[1,\"java/lang/invoke/LambdaMetafactory\"]],[12,[1,\"metafactory\"],[1,\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\"]]]],[[16,[1,\"(Ljava/lang/Object;)V\"]],[15,6,[10,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"],[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OHICCRROROHOORIOHHOIHIHHIRCOHC;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;Ljava/lang/Boolean;)V\"]]]],[16,[1,\"(Ljava/lang/Boolean;)V\"]]]],[12,[1,\"accept\"],[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OHICCRROROHOORIOHHOIHIHHIRCOHC;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Ljava/util/function/Consumer;\"]]]]]",
+      "recompiled": "[186,[[18,[[15,6,[10,[7,[1,\"java/lang/invoke/LambdaMetafactory\"]],[12,[1,\"metafactory\"],[1,\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\"]]]],[[16,[1,\"(Ljava/lang/Object;)V\"]],[15,6,[10,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"lambda$HRIOHIIRHHRHHCRORHHIIIICCRRICC$3\"],[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OHICCRROROHOORIOHHOIHIHHIRCOHC;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;Ljava/lang/Boolean;)V\"]]]],[16,[1,\"(Ljava/lang/Boolean;)V\"]]]],[12,[1,\"accept\"],[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OHICCRROROHOORIOHHOIHIHHIRCOHC;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Ljava/util/function/Consumer;\"]]]]]"
+    },
+    {
+      "fact": "method/[\"IOHICCCIICRHRCRRRHROIHCOCIOICI\",\"()Z\"]/Code/StackMapTable",
+      "original": "[[252,4,[[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,17,[],[]],[255,24,[[0],[1],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,39,[],[]]]",
+      "recompiled": "[[252,4,[[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,17,[],[]],[253,24,[[1],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,39,[],[]]]"
+    },
+    {
+      "fact": "method/[\"IOHICCCIICRHRCRRRHROIHCOCIOICI\",\"()Z\"]/Code/instruction/00036",
+      "original": "[186,[[18,[[15,6,[10,[7,[1,\"java/lang/invoke/LambdaMetafactory\"]],[12,[1,\"metafactory\"],[1,\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\"]]]],[[16,[1,\"(Ljava/lang/Object;)V\"]],[15,6,[10,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"CRIHCRIRROOHHOHCCHOCIICHHIRRHR\"],[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V\"]]]],[16,[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V\"]]]],[12,[1,\"accept\"],[1,\"()Ljava/util/function/Consumer;\"]]]]]",
+      "recompiled": "[186,[[18,[[15,6,[10,[7,[1,\"java/lang/invoke/LambdaMetafactory\"]],[12,[1,\"metafactory\"],[1,\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\"]]]],[[16,[1,\"(Ljava/lang/Object;)V\"]],[15,6,[10,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"lambda$IOHICCCIICRHRCRRRHROIHCOCIOICI$2\"],[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V\"]]]],[16,[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V\"]]]],[12,[1,\"accept\"],[1,\"()Ljava/util/function/Consumer;\"]]]]]"
+    },
+    {
+      "fact": "method/[\"ROIOOIHCHOICRHIOIICRIIHCOCCORR\",\"()Ljava/util/Set;\"]/Code/instruction/00004",
+      "original": "[186,[[18,[[15,6,[10,[7,[1,\"java/lang/invoke/LambdaMetafactory\"]],[12,[1,\"metafactory\"],[1,\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\"]]]],[[16,[1,\"(Ljava/lang/Object;)Z\"]],[15,6,[10,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"HHOROIOROHOCRHCRCCCHORRCIORIRI\"],[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z\"]]]],[16,[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z\"]]]],[12,[1,\"test\"],[1,\"()Ljava/util/function/Predicate;\"]]]]]",
+      "recompiled": "[186,[[18,[[15,6,[10,[7,[1,\"java/lang/invoke/LambdaMetafactory\"]],[12,[1,\"metafactory\"],[1,\"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;\"]]]],[[16,[1,\"(Ljava/lang/Object;)Z\"]],[15,6,[10,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"lambda$ROIOOIHCHOICRHIOIICRIIHCOCCORR$1\"],[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z\"]]]],[16,[1,\"(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z\"]]]],[12,[1,\"test\"],[1,\"()Ljava/util/function/Predicate;\"]]]]]"
+    },
+    {
+      "fact": "method/[\"load\",\"(Lcom/google/gson/JsonObject;)V\"]/Code/StackMapTable",
+      "original": "[[0,9,[],[]],[1,10,[],[[1]]],[252,20,[[1]],[]],[1,21,[],[[1]]],[253,26,[[1],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[252,55,[[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\"]]]],[]],[253,59,[[0],[7,[7,[1,\"com/google/gson/JsonObject\"]]]],[]],[255,63,[[7,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]]],[7,[7,[1,\"com/google/gson/JsonObject\"]]],[1],[1],[7,[7,[1,\"java/util/Iterator\"]]],[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\"]]]],[[7,[7,[1,\"java/lang/Exception\"]]]]],[0,66,[],[]],[255,72,[[7,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]]],[0],[1]],[]],[248,77,[],[]]]",
+      "recompiled": "[[0,9,[],[]],[1,10,[],[[1]]],[252,20,[[1]],[]],[1,21,[],[[1]]],[253,26,[[1],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[253,55,[[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\"]]],[7,[7,[1,\"java/lang/String\"]]]],[]],[252,59,[[7,[7,[1,\"com/google/gson/JsonObject\"]]]],[]],[255,63,[[7,[7,[1,\"com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]]],[7,[7,[1,\"com/google/gson/JsonObject\"]]],[1],[1],[7,[7,[1,\"java/util/Iterator\"]]],[7,[7,[1,\"com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC\"]]]],[[7,[7,[1,\"java/lang/Exception\"]]]]],[0,66,[],[]],[249,72,[],[]],[0,77,[],[]]]"
+    }
+  ],
+  "stopReason": "All load/writer instructions, limits and exception tables now exact; remaining 92 strict facts are original/javac helper identities/linkage plus StackMap liveness/encoding. Dead receiver this cannot be lexically scoped away in source; changing return/controlflow or callbacks would introduce instruction differences. One bounded trial accepted; no artificial nulling/reassignment, helper restoration, frame pruning or class rewrite attempted.",
+  "helperHandoff": "synthetic-helper-correspondence.json: four full descriptors, exact original->javac names, bootstrap indices0/2/3/5, captures, canonical fact/code digests and full method facts. Original helper at bootstrap5 additionally has dead-parameter StackMap difference; bootstrap0 body embeds bootstrap5 helper-name difference.",
+  "diagnostic": {
+    "path": "uncapped-canonical-differences.json",
+    "status": "SUPPLEMENTAL_READ_ONLY_NOT_ORACLE_RESULT",
+    "allOriginalFacts": 341,
+    "allCandidateFacts": 341,
+    "strictPolicyUnchanged": true,
+    "allValuesUntruncated": true
+  },
+  "contract": {
+    "status": "NOT_RECOMPILED_V3; preserved v2 COMPILE_FAILED evidence",
+    "missing": [
+      "io.sentry.Attachment",
+      "io.sentry.Hint"
+    ],
+    "priorErrors": 5,
+    "priorEvidence": "provenance/config-v2/evidence/contract-result.json",
+    "excludedFromManifest": true,
+    "sourceByteUnchanged": true,
+    "stubsOrDownloads": false
+  },
+  "provenance": {
+    "sources": "baseline/sources byte-identical v2",
+    "histories": "provenance/config-v2/evidence copied byte-for-byte, retains old paths/status",
+    "guidance": "No AGENTS.md found in workspace ancestor chain or decompiled/fabric-mod descendants",
+    "protectedFileCount": 42
+  },
+  "hashes": [
+    {
+      "path": "fabric-mod/tools/deobfuscation/roundtrip-batches/config-v3.json",
+      "sha256": "54a62197b646c4c3ad8aeab489305d66821df95fd76678d31f8840f976e41a86"
+    },
+    {
+      "path": "decompiled\\roundtrip-candidates\\config-v3\\baseline\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "sha256": "f2f9eef465531062c3d102d574c6a1420f9a2ba6fddb4b9f43eb5a3a3c8c6ae3"
+    },
+    {
+      "path": "decompiled\\roundtrip-candidates\\config-v3\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "sha256": "0a4867d6da37793e584a5fbe5aeb6615eaac870b3d3e56cedb098b8af1e90d26"
+    },
+    {
+      "path": "decompiled\\roundtrip-candidates\\config-v3\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\OOOIOHCCCRHHIIRHHIORRIOIRORICO.java",
+      "sha256": "a79b831e6e399d81668738ff9b3889628bdf184a7a0cb9bdbfef63a662309e6b"
+    },
+    {
+      "path": "lunar-original.jar",
+      "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/OriginalRoundtrip.java",
+      "sha256": "63d7507081512b07ef3a75ca6e31990f6dda38d5fc3199b2fc398333a0cc6a0a"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+      "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/OriginalSourceCompiler.java",
+      "sha256": "c4a5854fe3a42fa87518b83a26be410466ac60ced9de6717852675c6ea6baa1b"
+    },
+    {
+      "path": "fabric-mod/tools/production-smoke/libraries/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar",
+      "sha256": "4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90"
+    }
+  ],
+  "originalClassSha256": "d036ab3f3cd16b04e1c72682a1cafef61dc56d7f861411615f32540145b56219",
+  "baselineClassSha256": "9e3973ce4526c35a2885cf2cfdd92bee08fbda6a7da5d18290903f978b752a70",
+  "rawCandidateClassSha256": "ad5f6417082888c555c031c54af3951d8c1052b6b1f84aeb232f7981756a7c3a",
+  "limitations": [
+    "Strict oracle remains VERIFICATION_FAILED. Supplemental fact comparison and helper correspondence do not change policy or establish parity.",
+    "No Git, nested agents, network, Gradle, target class loading/execution, runtime/whole-JAR/source-identity claim.",
+    "No original/raw/readable/overlay/prior candidate/shared tool edits. Only owned v3 files and isolated new build outputs written.",
+    "Synthetic-name restoration and frame-pruning work belong to separate agents and were not duplicated. Ordinary pipeline emitted class bytes and metadata/frames were not modified."
+  ]
+}

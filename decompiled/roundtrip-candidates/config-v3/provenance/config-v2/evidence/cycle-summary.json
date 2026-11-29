@@ -1,0 +1,312 @@
+{
+  "schema": "config-v2-recovery-summary-v1",
+  "currentManifest": "fabric-mod/tools/deobfuscation/roundtrip-batches/config-v2.json",
+  "currentStatus": "VERIFICATION_FAILED",
+  "strictSummary": "selected=1 matched=0 mismatched=1 original_missing=0 unresolved=0 original_only=17431 errors=0 selected_scope=FAIL",
+  "compiler": "Actual Temurin javac 17.0.19 --release 17",
+  "coordinator": "Temurin JDK21.0.11, unchanged OriginalRoundtrip",
+  "baselinePreservation": "Original first-cycle tree copied before editing; baseline/sources is byte-identical to first-cycle sources. Copied historical evidence retains original paths and is not current v2 evidence.",
+  "checks": {
+    "baselineClassMatchesHistoricalActualJdk17": true,
+    "baselineAll40DifferenceTriplesMatchHistorical": true,
+    "onlyExpectedSourceEditAfterLineEndingNormalization": true,
+    "contractSourceByteIdentical": true,
+    "allNonWriterDifferenceTriplesUnchanged": true,
+    "finalWriterOnlyStackMapDifference": true,
+    "fullDiagnosticOriginalHashMatchesStrict": true,
+    "fullDiagnosticFinalHashMatchesStrict": true,
+    "actualCompilerJdk17AllRuns": true,
+    "finalStrictFailureRetained": true,
+    "contractStillBlocked": true,
+    "protectedHashesUnchangedAllRuns": true
+  },
+  "sourceChange": {
+    "reason": "Replace empty-object continue with guarded nonempty add. Original ifne83 joins the try-end before goto93; continue generates ifeq74/goto22 and splits protected ranges. No nulling, local reassignment, loop rewrite, callback rewrite, dependency fabrication or bytecode patch.",
+    "patch": "source-change.patch"
+  },
+  "writer": {
+    "finalFrames": [
+      {
+        "stack": [],
+        "frame": "append",
+        "offset": 22,
+        "locals": [
+          "this",
+          "JsonObject",
+          "Iterator"
+        ]
+      },
+      {
+        "stack": [],
+        "frame": "append",
+        "offset": 83,
+        "locals": [
+          "this",
+          "JsonObject",
+          "Iterator",
+          "module-contract"
+        ]
+      },
+      {
+        "stack": [
+          "Exception"
+        ],
+        "frame": "same_locals_1_stack_item",
+        "offset": 86,
+        "locals": [
+          "this",
+          "JsonObject",
+          "Iterator",
+          "module-contract"
+        ]
+      },
+      {
+        "stack": [],
+        "frame": "chop 1",
+        "offset": 93,
+        "locals": [
+          "this",
+          "JsonObject",
+          "Iterator"
+        ]
+      },
+      {
+        "stack": [],
+        "frame": "chop 1",
+        "offset": 96,
+        "locals": [
+          "this",
+          "JsonObject"
+        ]
+      }
+    ],
+    "finalDifferingFacts": 1,
+    "originalAndFinalHandler": {
+      "target": 86,
+      "from": 41,
+      "type": "java/lang/Exception",
+      "to": 83
+    },
+    "originalFrames": [
+      {
+        "stack": [],
+        "frame": "full",
+        "offset": 22,
+        "locals": [
+          "top",
+          "JsonObject",
+          "Iterator"
+        ]
+      },
+      {
+        "stack": [],
+        "frame": "same",
+        "offset": 83,
+        "locals": [
+          "top",
+          "JsonObject",
+          "Iterator"
+        ]
+      },
+      {
+        "stack": [
+          "Exception"
+        ],
+        "frame": "same_locals_1_stack_item",
+        "offset": 86,
+        "locals": [
+          "top",
+          "JsonObject",
+          "Iterator"
+        ]
+      },
+      {
+        "stack": [],
+        "frame": "same",
+        "offset": 93,
+        "locals": [
+          "top",
+          "JsonObject",
+          "Iterator"
+        ]
+      },
+      {
+        "stack": [],
+        "frame": "chop 3",
+        "offset": 96,
+        "locals": []
+      }
+    ],
+    "baselineHandlers": [
+      {
+        "target": 89,
+        "from": 41,
+        "type": "java/lang/Exception",
+        "to": 71
+      },
+      {
+        "target": 89,
+        "from": 74,
+        "type": "java/lang/Exception",
+        "to": 86
+      }
+    ],
+    "baselineDifferingFacts": 16,
+    "baselineInstructionCount": 39,
+    "frameConclusion": "All frame offsets now coincide (22,83,86,93,96), but receiver/module liveness and full/append/same/chop forms remain different. javac retains this where original has top and retains module at83/86. No permitted source-only fix demonstrated; this is a real strict failure, not ignored metadata.",
+    "originalAndFinalLoop": "offset22 hasNext loop head; offset28 ifeq96; offset83 goto93; handler86; offset93 goto22; return96; code length97",
+    "fixedDifferingFacts": 15,
+    "limits": "Original, baseline and final max_stack=3, max_locals=5; module slot3 and JsonObject/caught Exception slot4 preserved.",
+    "fixedCanonicalInstructionIndices": [
+      11,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "originalAndFinalBranch": "offset68 ifne83",
+    "finalInstructionCount": 38,
+    "originalInstructionCount": 38,
+    "baselineLoop": "offset22 loop head; offset28 ifeq99; offset86 goto96; handler89; offset96 goto22; return99; code length100",
+    "baselineBranch": "offset68 ifeq74, offset71 goto22"
+  },
+  "uncappedDiagnostic": {
+    "baseline": 115,
+    "command": "uncapped-diagnostic-command.json",
+    "path": "uncapped-canonical-differences.json",
+    "final": 100,
+    "remainingNonWriter": 99,
+    "explanation": "Read-only reflection calls the unmodified strict parser on bytes, then compares all exact canonical keys/values without the reporting caps. Not a replacement oracle and not a pass. Full original/candidate values are retained.",
+    "oracleStatusUnchanged": true
+  },
+  "remainingFacts": {
+    "loadLocalSlotIndices": [
+      35,
+      37,
+      41,
+      46,
+      48,
+      49,
+      58,
+      60
+    ],
+    "stackMapTables": 4,
+    "namedInvokedynamicLocations": [
+      "HRIOHIIRHHRHHCRORHHIIIICCRRICC index17",
+      "IOHICCCIICRHRCRRRHROIHCOCIOICI index36",
+      "ROIOOIHCHOICRHIOIICRIIHCOCCORR index4"
+    ],
+    "candidateOnlyExactHelperFacts": 42,
+    "bootstrapMethodFact": 1,
+    "namedInvokedynamicInstructions": 3,
+    "originalOnlyExactHelperFacts": 42,
+    "stackMapMethods": [
+      "JSON writer",
+      "HRIOHIIRHHRHHCRORHHIIIICCRRICC",
+      "IOHICCCIICRHRCRRRHROIHCOCIOICI",
+      "load"
+    ],
+    "scope": "All 99 non-writer triples are unchanged from baseline. No claim that only writer frames and helper names remain.",
+    "loadLocalSlotInstructions": 8
+  },
+  "syntheticHelpers": [
+    {
+      "original": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "bootstrapIndex": 5,
+      "parameterTypes": "IHRRIHORRHOCOIOROOCIHROHHCOIRH",
+      "returnType": "java.lang.Boolean",
+      "candidate": "lambda$ROIOOIHCHOICRHIOIICRIIHCOCCORR$0"
+    },
+    {
+      "original": "HHOROIOROHOCRHCRCCCHORRCIORIRI",
+      "bootstrapIndex": 0,
+      "parameterTypes": "CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+      "returnType": "boolean",
+      "candidate": "lambda$ROIOOIHCHOICRHIOIICRIIHCOCCORR$1"
+    },
+    {
+      "original": "CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+      "bootstrapIndex": 2,
+      "parameterTypes": "HRIIORRRCCIIHRRIOHOHHIHROCIOHI",
+      "returnType": "void",
+      "candidate": "lambda$IOHICCCIICRHRCRRRHROIHCOCIOICI$2"
+    },
+    {
+      "original": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "bootstrapIndex": 3,
+      "parameterTypes": "OHICCRROROHOORIOHHOIHIHHIRCOHC, CRRRHIIOROHIIOHRHHHRHOHIHCROHC, java.lang.Boolean",
+      "returnType": "void",
+      "candidate": "lambda$HRIOHIIRHHRHHCRORHHIIIICCRRICC$3"
+    }
+  ],
+  "syntheticConclusion": "Four original obfuscated names remain different from javac lambda$ helpers; bootstrap targets differ at indices0,2,3,5. Separate authorized reobfuscation may be needed. No name alignment applied; synthetic/declaration/frame/linkage differences are failures.",
+  "contractBlocker": {
+    "manifest": "contract-blocker-manifest.json",
+    "exit": 1,
+    "dependencyDownloadsOrStubs": false,
+    "missing": [
+      "io.sentry.Attachment",
+      "io.sentry.Hint"
+    ],
+    "diagnostics": "contract-result.json",
+    "status": "COMPILE_FAILED",
+    "bodyUnchanged": true,
+    "errors": 5,
+    "furtherCompilationNotProven": true,
+    "finalManifestExcludesContract": true
+  },
+  "artifactRoot": "fabric-mod/build/deobfuscation/roundtrip-agent-config-v2",
+  "hashes": [
+    {
+      "path": "fabric-mod/tools/deobfuscation/roundtrip-batches/config-v2.json",
+      "sha256": "d28f23b4145928eaa5e83c083ad911e69137763c2c19ecc0945e60bfca6abd7c"
+    },
+    {
+      "path": "decompiled\\roundtrip-candidates\\config-v2\\baseline\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "sha256": "94291ab5dcce3d4f4dc6de6dea16fe692f48e29724f81544ef515d62a6dc9e95"
+    },
+    {
+      "path": "decompiled\\roundtrip-candidates\\config-v2\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "sha256": "f2f9eef465531062c3d102d574c6a1420f9a2ba6fddb4b9f43eb5a3a3c8c6ae3"
+    },
+    {
+      "path": "decompiled\\roundtrip-candidates\\config-v2\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\OOOIOHCCCRHHIIRHHIORRIOIRORICO.java",
+      "sha256": "a79b831e6e399d81668738ff9b3889628bdf184a7a0cb9bdbfef63a662309e6b"
+    },
+    {
+      "path": "decompiled\\roundtrip-candidates\\config-v2\\evidence\\writer.original.javap.txt",
+      "sha256": "7fcd088b372e8a7b8e9cee2e4309aa66899030eb73e9bac81b43871c11ffefbc"
+    },
+    {
+      "path": "decompiled\\roundtrip-candidates\\config-v2\\evidence\\writer.baseline.javap.txt",
+      "sha256": "e160012750e58029cced6418c42afe0d20919046ca7ff0dd7557d7482fd81620"
+    },
+    {
+      "path": "decompiled\\roundtrip-candidates\\config-v2\\evidence\\writer.final.javap.txt",
+      "sha256": "cae15a46ff3964a0fba327c4d1602f102e7b299627c39b4ce723a12908581773"
+    }
+  ],
+  "originalClassSha256": "d036ab3f3cd16b04e1c72682a1cafef61dc56d7f861411615f32540145b56219",
+  "baselineClassSha256": "0fda5e336df3c6019f6fa4699d188bfa222f32b01042ad163777e0af332fe55c",
+  "finalClassSha256": "9e3973ce4526c35a2885cf2cfdd92bee08fbda6a7da5d18290903f978b752a70",
+  "limitations": [
+    "Official strict CLI still caps differences at40 and clips long values; both exact official reports are retained. Supplemental uncapped diagnostic retains all115 baseline and100 final differences.",
+    "No target loading/execution, runtime tests, full-JAR parity, source identity, generated-bytecode changes, nested agents, Gradle or Git writes.",
+    "OriginalRoundtrip, RecoveredClassVerifier and first-cycle candidate inputs hash-identical across all three runs.",
+    "No safe source change shown to reproduce original dead-this StackMap; stopped at exact writer instructions/handler with remaining frames explicitly failing."
+  ],
+  "compilerDiagnostics": {
+    "baseline": "Note: D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-v2\\baseline\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java uses unchecked or unsafe operations.\r\nNote: Recompile with -Xlint:unchecked for details.\r\n",
+    "contract": "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-v2\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\OOOIOHCCCRHHIIRHHIORRIOIRORICO.java:12: error: package io.sentry does not exist\r\nimport io.sentry.Attachment;\r\n                ^\r\nD:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-v2\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\OOOIOHCCCRHHIIRHHIORRIOIRORICO.java:13: error: package io.sentry does not exist\r\nimport io.sentry.Hint;\r\n                ^\r\nD:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-v2\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\OOOIOHCCCRHHIIRHHIORRIOIRORICO.java:119: error: cannot find symbol\r\n        CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(exception, \"Savable\", !CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC, file == null ? null : Hint.withAttachment((Attachment)new Attachment(file.getAbsolutePath())));\r\n                                                                                                                                                                                                       ^\r\n  symbol:   class Attachment\r\n  location: interface OOOIOHCCCRHHIIRHHIORRIOIRORICO\r\nD:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-v2\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\OOOIOHCCCRHHIIRHHIORRIOIRORICO.java:119: error: cannot find symbol\r\n        CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(exception, \"Savable\", !CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC, file == null ? null : Hint.withAttachment((Attachment)new Attachment(file.getAbsolutePath())));\r\n                                                                                                                                                                                                                      ^\r\n  symbol:   class Attachment\r\n  location: interface OOOIOHCCCRHHIIRHHIORRIOIRORICO\r\nD:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-v2\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\OOOIOHCCCRHHIIRHHIORRIOIRORICO.java:119: error: cannot find symbol\r\n        CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(exception, \"Savable\", !CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC, file == null ? null : Hint.withAttachment((Attachment)new Attachment(file.getAbsolutePath())));\r\n                                                                                                                                                                                  ^\r\n  symbol:   variable Hint\r\n  location: interface OOOIOHCCCRHHIIRHHIORRIOIRORICO\r\nNote: D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-v2\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java uses unchecked or unsafe operations.\r\nNote: Recompile with -Xlint:unchecked for details.\r\n5 errors\r\n",
+    "final": "Note: D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-v2\\sources\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java uses unchecked or unsafe operations.\r\nNote: Recompile with -Xlint:unchecked for details.\r\n"
+  }
+}

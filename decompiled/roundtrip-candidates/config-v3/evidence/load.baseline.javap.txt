@@ -1,0 +1,114 @@
+  public void load(com.google.gson.JsonObject);
+    descriptor: (Lcom/google/gson/JsonObject;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=8, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #165                // Method com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/lang/Object;Lcom/google/gson/JsonObject;)Z
+         5: ifeq          19
+         8: aload_0
+         9: invokevirtual #170                // Method RIHHCOORHOIOORCHCHICRCHRCIOCIO:()Z
+        12: ifeq          19
+        15: iconst_1
+        16: goto          20
+        19: iconst_0
+        20: istore_2
+        21: aload_1
+        22: ldc           #173                // String version
+        24: invokevirtual #175                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+        27: ifeq          42
+        30: aload_1
+        31: ldc           #173                // String version
+        33: invokevirtual #181                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        36: invokevirtual #184                // Method com/google/gson/JsonElement.getAsInt:()I
+        39: goto          43
+        42: iconst_0
+        43: istore_3
+        44: aload_0
+        45: invokevirtual #65                 // Method IROOOHHROICCHORCICOCRCORHIRROH:()Ljava/util/Set;
+        48: invokeinterface #68,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        53: astore        4
+        55: aload         4
+        57: invokeinterface #72,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        62: ifeq          174
+        65: aload         4
+        67: invokeinterface #77,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        72: checkcast     #54                 // class com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC
+        75: astore        5
+        77: aload         5
+        79: invokeinterface #190,  1          // InterfaceMethod com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.getId:()Ljava/lang/String;
+        84: astore        7
+        86: aload_1
+        87: aload         7
+        89: invokevirtual #175                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+        92: ifeq          129
+        95: aload_1
+        96: aload         7
+        98: invokevirtual #181                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       101: invokevirtual #194                // Method com/google/gson/JsonElement.isJsonNull:()Z
+       104: ifne          129
+       107: aload_1
+       108: aload         7
+       110: invokevirtual #197                // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+       113: astore        6
+       115: aload         6
+       117: ldc           #173                // String version
+       119: iload_3
+       120: invokestatic  #201                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       123: invokevirtual #207                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+       126: goto          138
+       129: new           #176                // class com/google/gson/JsonObject
+       132: dup
+       133: invokespecial #211                // Method com/google/gson/JsonObject."<init>":()V
+       136: astore        6
+       138: aload         5
+       140: aload         6
+       142: invokeinterface #212,  2          // InterfaceMethod com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.load:(Lcom/google/gson/JsonObject;)V
+       147: goto          157
+       150: astore        6
+       152: aload         6
+       154: invokevirtual #218                // Method java/lang/Exception.printStackTrace:()V
+       157: aload         5
+       159: getstatic     #81                 // Field com/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/CRHICOOOCRHRIIHHOHHCRHICHIHROC.OOICCHCCOIRCIIHHHCIRIICRIROIRR:Lcom/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/RHRIIIOICIOOICOHOIHHIIRORHORIR;
+       162: getstatic     #221                // Field com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.LOADED_CONFIG:Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/COOCOOOHIOOOOCHRIRIRORHOHIOCHR;
+       165: invokeinterface #93,  3           // InterfaceMethod com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/RHRIIIOICIOOICOHOIHHIIRORHORIR;Ljava/lang/Object;)Ljava/lang/Object;
+       170: pop
+       171: goto          55
+       174: iload_2
+       175: ifeq          183
+       178: aload_0
+       179: iconst_1
+       180: invokevirtual #224                // Method RCCCHHOIROHHRCCHROIRHCOCCCOICO:(Z)V
+       183: return
+      Exception table:
+         from    to  target type
+            77   147   150   Class java/lang/Exception
+      StackMapTable: number_of_entries = 11
+        frame_type = 19 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+        frame_type = 252 /* append */
+          offset_delta = 21
+          locals = [ int ]
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+        frame_type = 253 /* append */
+          offset_delta = 11
+          locals = [ int, class java/util/Iterator ]
+        frame_type = 254 /* append */
+          offset_delta = 73
+          locals = [ class com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC, top, class java/lang/String ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 8
+          locals = [ class com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC, class com/google/gson/JsonObject, int, int, class java/util/Iterator, class com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC, class com/google/gson/JsonObject, class java/lang/String ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 11
+          locals = [ class com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC, class com/google/gson/JsonObject, int, int, class java/util/Iterator, class com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 6 /* same */
+        frame_type = 249 /* chop */
+          offset_delta = 16
+        frame_type = 8 /* same */
+

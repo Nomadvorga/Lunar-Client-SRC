@@ -1,0 +1,196 @@
+{
+  "schema": "original-roundtrip-agent-evidence-v1",
+  "id": "config",
+  "date": "2026-11-29",
+  "workspace": "D:/projects/Lunar-client-crack",
+  "status": "selected-manager-compiles-strict-verifier-mismatch",
+  "latestRun": {
+    "id": "actual-jdk17-coordinator",
+    "durableComparison": "decompiled/roundtrip-candidates/config/evidence/actual-jdk17-comparison.json",
+    "artifactRoot": "fabric-mod/build/deobfuscation/roundtrip-agent-config/actual-jdk17-coordinator",
+    "launcher": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+    "launcherActualVersion": "openjdk 21.0.11 / Temurin-21.0.11+10-LTS",
+    "compiler": "C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot/bin/javac.exe",
+    "compilerActualVersion": "javac 17.0.19",
+    "coordinatorSourceSha256": "63d7507081512b07ef3a75ca6e31990f6dda38d5fc3199b2fc398333a0cc6a0a",
+    "manifestSha256": "7d1fb2de8290b7eb81e36623037311d905b0c2150d80fffcd03f3740616791ed",
+    "compileExit": 0,
+    "verificationExit": 1,
+    "coordinatorExit": 1,
+    "coordinatorStatus": "VERIFICATION_FAILED",
+    "selected": 1,
+    "matched": 0,
+    "mismatched": 1,
+    "candidateClassSha256": "0fda5e336df3c6019f6fa4699d188bfa222f32b01042ad163777e0af332fe55c",
+    "priorJdk25AttemptPreserved": true,
+    "all40RetainedDifferenceTriplesIdenticalToPrior": true,
+    "sourcesManifestAndSharedToolsUnchanged": true,
+    "notes": "One new coordinator run, actual JDK17 compiler. Historical fields below retain the prior JDK25 --release17 attempt; latest commands, all selected differences and hashes are in the durable comparison. No normalization or parity claim."
+  },
+  "durableCompanionReports": {
+    "selectedVerification": "decompiled/roundtrip-candidates/config/evidence/selected-verification.json",
+    "compilerChecks": "decompiled/roundtrip-candidates/config/evidence/compiler-checks.json",
+    "notes": "Compact selected verification omits the original_only list but retains original counts, JAR hash, all selected results and their retained differences. Compiler commands, diagnostics, generated class entries and hashes are durable here; full reports and classes remain under build."
+  },
+  "guidance": {
+    "applicableAgentsFilesFound": [],
+    "searchedAncestorFiles": ["D:/AGENTS.md", "D:/projects/AGENTS.md", "D:/projects/Lunar-client-crack/AGENTS.md"],
+    "searchedWorkspacePattern": "**/AGENTS.md including hidden directories"
+  },
+  "originalJar": {
+    "path": "lunar-original.jar",
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+    "verifierCheckedJarUnchangedDuringVerification": true
+  },
+  "toolchain": {
+    "role": "Historical JDK25 --release17 attempt; see latestRun for the actual-JDK17 coordinator run.",
+    "javac": "C:/Program Files/Eclipse Adoptium/jdk-25.0.4.7-hotspot/bin/javac.exe",
+    "version": "javac 25.0.4; Temurin-25.0.4+7-LTS",
+    "release": 17,
+    "releaseEvidence": "Both selected original class headers have major_version 61 (Java 17), minor_version 0.",
+    "maxHeap": "768m",
+    "annotationProcessing": "disabled with -proc:none",
+    "implicitCompilation": "disabled with -implicit:none",
+    "sourcepath": "fabric-mod/build/deobfuscation/roundtrip-agent-config/empty-sourcepath (empty directory)",
+    "artifactRoot": "fabric-mod/build/deobfuscation/roundtrip-agent-config"
+  },
+  "classpath": [
+    {
+      "path": "lunar-original.jar",
+      "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+      "notes": "Contains the original Gson and OverridingMethodsMustInvokeSuper classes; dependency classes are read from the original JAR without extracting or altering them."
+    },
+    {
+      "path": "fabric-mod/tools/production-smoke/libraries/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar",
+      "sha256": "4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90",
+      "notes": "Existing real repository-local Guava dependency. No downloaded, generated, or stub dependency."
+    }
+  ],
+  "candidates": [
+    {
+      "alias": "ConfiguredModuleManager",
+      "source": "decompiled/roundtrip-candidates/config/sources/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "candidateSourceSha256": "94291ab5dcce3d4f4dc6de6dea16fe692f48e29724f81544ef515d62a6dc9e95",
+      "rawSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "rawSourceSha256": "718a6ab1a7d000ed39619fd717db09297f407d92d0db906d9c70e52ac3cad4c9",
+      "originalClassEntry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "originalClassSha256": "d036ab3f3cd16b04e1c72682a1cafef61dc56d7f861411615f32540145b56219",
+      "originalMajorVersion": 61,
+      "candidateClassSha256": "08c0d21f4bf26c7de0d2ad0687cff4df28b6fa3fc081e5dfc8765719c42455f8",
+      "candidateClassSha256Role": "Historical JDK25 --release17 output; actual JDK17 output hash is recorded under latestRun.",
+      "selectedInManifest": true,
+      "compiles": true,
+      "strictVerifierStatus": "MISMATCH",
+      "repairs": [
+        {
+          "method": "IOHICCCIICRHRCRRRHROIHCOCIOICI()Z",
+          "raw": "for (Object object : this.IROOOHHROICCHORCICOCRCORHIRROH())",
+          "candidate": "for (CRRRHIIOROHIIOHRHHHRHOHIHCROHC object : this.IROOOHHROICCHORCICOCRCORHIRROH())",
+          "reason": "The raw Object local cannot invoke the module-contract member. The original bytecode casts iterator.next() to the module contract at offset 25 and invokes that contract's CIOOHHCHIIHOOIIRRIIHHRCOICOIOC method at offset 36.",
+          "bytecodeEvidence": "fabric-mod/build/deobfuscation/roundtrip-agent-config/manager.original.javap.txt:473-518"
+        }
+      ],
+      "otherSourceEdits": ["Replaced the decompiler header comment with candidate provenance.", "Omitted two redundant imports from the same package."],
+      "preserved": "All original-name declarations, control flow, version handling, JSON operations, default-interface call, callbacks, lifecycle assignments, catch bodies, save policy, and close behavior are retained. No business-logic rewrite."
+    },
+    {
+      "alias": "JsonConfigStoreContract",
+      "source": "decompiled/roundtrip-candidates/config/sources/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO.java",
+      "candidateSourceSha256": "a79b831e6e399d81668738ff9b3889628bdf184a7a0cb9bdbfef63a662309e6b",
+      "rawSource": "decompiled/render-complete/raw/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO.java",
+      "rawSourceSha256": "18bc47150482709df478260dc5477a0c94fa1a200ce6fefd5cb8999b98824e31",
+      "originalClassEntry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO.class",
+      "originalClassSha256": "adbf87c3702861e6aab0464645cd73cfc60ca12765f88ce7f902d8945e46d37f",
+      "originalMajorVersion": 61,
+      "candidateClassSha256": null,
+      "selectedInManifest": false,
+      "compiles": false,
+      "repairs": [],
+      "otherSourceEdits": ["Replaced only the decompiler header comment with candidate provenance."],
+      "blockers": ["io.sentry.Attachment and io.sentry.Hint are absent from lunar-original.jar and no Sentry-named dependency JAR was found in the repository, including hidden caches.", "The combined compile reports five errors, all at the Sentry imports or the original attachment-reporting expression. No replacement dependency, stub, or removed error-reporting behavior was introduced."],
+      "strictVerifierStatus": "NOT_RUN_NO_GENERATED_CONTRACT_CLASS"
+    }
+  ],
+  "checks": [
+    {
+      "id": "original-bytecode-manager",
+      "command": "javap -J-Xmx768m -classpath lunar-original.jar -v -p -c com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "exitCode": 0,
+      "output": "fabric-mod/build/deobfuscation/roundtrip-agent-config/manager.original.javap.txt"
+    },
+    {
+      "id": "original-bytecode-contract",
+      "command": "javap -J-Xmx768m -classpath lunar-original.jar -v -p -c com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO",
+      "exitCode": 0,
+      "output": "fabric-mod/build/deobfuscation/roundtrip-agent-config/contract.original.javap.txt"
+    },
+    {
+      "id": "combined-manager-and-contract-compile",
+      "command": "javac -J-Xmx768m --release 17 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-config/empty-sourcepath -classpath \"lunar-original.jar;fabric-mod/tools/production-smoke/libraries/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar\" -d fabric-mod/build/deobfuscation/roundtrip-agent-config/attempt-1/classes decompiled/roundtrip-candidates/config/sources/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java decompiled/roundtrip-candidates/config/sources/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO.java",
+      "exitCode": 1,
+      "result": "5 missing-Sentry errors; no generated classes in attempt-1/classes.",
+      "commandRecord": "fabric-mod/build/deobfuscation/roundtrip-agent-config/attempt-1/command.json",
+      "output": "fabric-mod/build/deobfuscation/roundtrip-agent-config/attempt-1/javac.log"
+    },
+    {
+      "id": "manager-only-intermediate-compile",
+      "exitCode": 0,
+      "result": "One class generated; javac warns about unchecked or unsafe operations inherited from the raw source.",
+      "commandRecord": "fabric-mod/build/deobfuscation/roundtrip-agent-config/manager-only/command.json",
+      "output": "fabric-mod/build/deobfuscation/roundtrip-agent-config/manager-only/javac.log"
+    },
+    {
+      "id": "verifier-launch-argument-error",
+      "exitCode": 1,
+      "result": "A PowerShell array expression split the java.io.tmpdir option from its value, so Java treated the temporary directory as the main class. No verification occurred in this attempt. The next invocation corrected argument construction; the verifier source was not changed.",
+      "commandRecord": "fabric-mod/build/deobfuscation/roundtrip-agent-config/manager-only/verifier-command.json",
+      "output": "fabric-mod/build/deobfuscation/roundtrip-agent-config/manager-only/verifier.log"
+    },
+    {
+      "id": "manager-only-intermediate-verifier",
+      "exitCode": 1,
+      "result": "selected=1 matched=0 mismatched=1 original_missing=0 unresolved=0 original_only=17431 errors=0 selected_scope=FAIL",
+      "commandRecord": "fabric-mod/build/deobfuscation/roundtrip-agent-config/manager-only/verifier-2-command.json",
+      "output": "fabric-mod/build/deobfuscation/roundtrip-agent-config/manager-only/verifier.json"
+    },
+    {
+      "id": "final-manifest-compile",
+      "command": "javac -J-Xmx768m --release 17 -proc:none -implicit:none -sourcepath fabric-mod/build/deobfuscation/roundtrip-agent-config/empty-sourcepath -classpath \"lunar-original.jar;fabric-mod/tools/production-smoke/libraries/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar\" -d fabric-mod/build/deobfuscation/roundtrip-agent-config/classes decompiled/roundtrip-candidates/config/sources/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "exitCode": 0,
+      "result": "Manifest-selected manager compiled; one generated class; unchecked/unsafe warning only.",
+      "commandRecord": "fabric-mod/build/deobfuscation/roundtrip-agent-config/compile-command.json",
+      "output": "fabric-mod/build/deobfuscation/roundtrip-agent-config/javac.log"
+    },
+    {
+      "id": "final-manifest-verifier",
+      "command": "java -Xmx768m -Djava.io.tmpdir=D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\deobfuscation\\roundtrip-agent-config\\tmp fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java --original lunar-original.jar --recompiled fabric-mod/build/deobfuscation/roundtrip-agent-config/classes --output fabric-mod/build/deobfuscation/roundtrip-agent-config/verifier.json",
+      "verifierSource": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+      "verifierSourceSha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+      "verifierModified": false,
+      "exitCode": 1,
+      "result": "selected=1 matched=0 mismatched=1 original_missing=0 unresolved=0 original_only=17431 errors=0 selected_scope=FAIL",
+      "commandRecord": "fabric-mod/build/deobfuscation/roundtrip-agent-config/verifier-command.json",
+      "output": "fabric-mod/build/deobfuscation/roundtrip-agent-config/verifier.json"
+    },
+    {
+      "id": "candidate-bytecode-manager",
+      "command": "javap -J-Xmx768m -classpath fabric-mod/build/deobfuscation/roundtrip-agent-config/manager-only/classes -p -c com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "exitCode": 0,
+      "output": "fabric-mod/build/deobfuscation/roundtrip-agent-config/manager-only/candidate.javap.txt"
+    }
+  ],
+  "generatedClassEntries": [
+    "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class"
+  ],
+  "limitations": [
+    "Compilation is not a parity result. The strict verifier fails; there are no matching classes in this selected batch.",
+    "Reported mismatch facts include original obfuscated synthetic lambda helper names versus javac-generated lambda names, bootstrap metadata, StackMapTable encoding, and exception-table/control-flow layout in the JSON writer. The report retains only the first 40 differing facts, so this is not an exhaustive list.",
+    "No attempt was made to rename generated synthetic methods, restore bytecode metadata, weaken the verifier, or rewrite equivalent decompiled control flow to conceal differences.",
+    "The JsonConfigStoreContract candidate is intentionally excluded from the final compilable manifest because the real Sentry dependency is unavailable. It was attempted explicitly in the combined compile and is retained for follow-up.",
+    "The manager compiles against the original contract and other dependencies in lunar-original.jar. Their source recovery is not established by this compile.",
+    "No additional DTO source was selected: the full assigned manager compiles, so the conditional fallback was unnecessary; the other module-package entries are outside this agent's permitted scope.",
+    "No target classes were loaded or executed. No runtime, behavioral, migration, or whole-JAR equivalence claim is made.",
+    "A preliminary Python read-only inspection command failed because Python is not installed; subsequent inspection used PowerShell/.NET and javap. This did not change candidate content.",
+    "No original/raw/readable trees, original JAR, shared tools, Fabric runtime, or Git files were altered. No Gradle build or subagent was started."
+  ]
+}
