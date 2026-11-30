@@ -1,0 +1,52 @@
+{
+  "schema": "append-only-recovery-admission-v1",
+  "status": "ADMITTED_WITH_PRESERVED_QUALIFICATIONS",
+  "previous": {
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-012.json",
+    "sha256": "b36887906cd1b298f7bce27bb681eaf3acef9536ea5c3c2db8bfee2eab67550a",
+    "bytes": 3497,
+    "ordinary": 309,
+    "adapted": 320,
+    "union": 629
+  },
+  "contribution": {
+    "scope": "client-values-extensions-v11-retry",
+    "path": "decompiled/roundtrip-candidates/client-values-extensions-v11-retry/accepted-classes.json",
+    "sha256": "02458edd5868fc4ff553a886ad65a39f332137edca6df6e699924c37385b63c0",
+    "new_ordinary": 1,
+    "new_adapted": 0,
+    "new_union": 1,
+    "complete_source_units": 1,
+    "duplicate_identities": []
+  },
+  "coordinator_checks": {
+    "seals": [
+      {
+        "schema": "coordinator-recovery-seal-check-v1",
+        "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+        "inventory": "decompiled/roundtrip-candidates/client-values-extensions-v11-retry/inventory.json",
+        "inventory_sha256": "e6f24778837390eb2d7b3a3e08b3a845a3b4e215b5f5c3478dbc24ddc4cc37b7",
+        "owned_paths": [
+          "decompiled/roundtrip-candidates/client-values-extensions-v11-retry",
+          "fabric-mod/docs/deobfuscation/roundtrip/CLIENT-VALUES-EXTENSIONS-V11-RETRY.md"
+        ],
+        "files": 73,
+        "bytes": 3822780,
+        "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+      }
+    ],
+    "pinned_evidence_references": 10,
+    "disjoint_union": true,
+    "proof_review": "Coordinator verified the complete 73-file sealed handoff and matching document; confirmed the v11 reservation snapshot and that this exact class identity and owner root are absent from admitted entries, pending v10 proposals and reserved owner roots; checked original-JAR and current-verifier pins; rehashed the unchanged raw source and actual compiler input; verified the successful JDK 25 roundtrip receipt (compile exit 0, one emitted owner class, no rewriting or target execution); and independently checked the full unchanged strict report row against the recorded original/emitted class digests (selected 1, MATCH 1, MISMATCH 0, unresolved 0, original missing 0, errors empty). The separate enum trial's compile success and strict mismatch are retained, not admitted, and were not replayed. Coordinator performed no target compiler or oracle rerun.",
+    "native_measurements_replayed": 0
+  },
+  "current": {
+    "ordinary": 310,
+    "adapted": 320,
+    "union": 630
+  },
+  "main_jar_classes": 17432,
+  "whole_client_readiness": "UNKNOWN",
+  "qualifications": "One ordinary client utility interface source unit is admitted under resolved-class-structure-v1. The preserved enum mismatch is excluded. This does not establish source-text identity, JVM-wide verification, runtime/client behavior, dependency or resource closure, full-client compilation, native or pixel parity. Whole-client readiness remains UNKNOWN. Historical timing and environment qualifications remain those recorded in the sealed handoff.",
+  "qualification": "The sealed native/review handoffs retain all historical limits. Structural coverage does not establish complete original source text, runtime equivalence or a standalone client build."
+}

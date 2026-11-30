@@ -1,0 +1,58 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../../..'),own=path.relative(root,__dirname).replace(/\\/g,'/');
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const abs=p=>path.resolve(root,p), read=p=>fs.readFileSync(abs(p));
+const json=p=>JSON.parse(read(p).toString('utf8').replace(/^\uFEFF/,''));
+const put=(p,v)=>fs.writeFileSync(abs(p),JSON.stringify(v,null,2)+'\n',{flag:'wx'});
+const reservePath='decompiled/roundtrip-candidates/cycle-v11-coordination/reserved-inputs.json';
+const indexPath='decompiled/roundtrip-candidates/client-values-extensions-v11/evidence/source-pool-index.json';
+const oldInventoryPath='decompiled/roundtrip-candidates/client-values-extensions-v11/inventory.json';
+const rawJar='lunar-original.jar', verifier='fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java';
+const runner='fabric-mod/tools/deobfuscation/OriginalRoundtrip.java';
+const sourcePath='decompiled/render-complete/raw/com/moonsworth/lunar/client/util/CICIOCIOOCROCIORCRHOHHRRIOOHHI.java';
+const expectedReservation='546ffb162d46a0ebc34923ecadccbd43c76afbc7f8557c95ecb7492db69c98fc';
+assert.equal(sha(read(reservePath)),expectedReservation,'committed reservation snapshot changed');
+const r=json(reservePath), indexBytes=read(indexPath), oldInv=json(oldInventoryPath);
+const indexSeal=oldInv.files.find(x=>x.path===indexPath);assert(indexSeal,'source index absent from prior terminal inventory');
+assert.equal(indexSeal.sha256,sha(indexBytes),'source index differs from sealed preflight');
+const idx=JSON.parse(indexBytes.toString('utf8'));
+assert.equal(idx.count,182);assert.equal(idx.javaSourceFiles.length,182);
+assert.equal(r.baseline.union,622);assert.equal(r.admitted_entries.length,622);
+assert.equal(r.unadmitted_v10_proposal_entries.length,43);assert.equal(r.proposal_only_count,43);
+assert.equal(r.reserved_source_owner_roots.length,517);
+assert.equal(sha(read(rawJar)),r.original_jar.sha256);
+assert.equal(sha(read(verifier)),r.verifier.sha256);
+assert.equal(r.verifier.policy,'resolved-class-structure-v1');
+const identities=new Set([...r.admitted_entries,...r.unadmitted_v10_proposal_entries].map(x=>x.entry));
+const roots=new Set(r.reserved_source_owner_roots);
+function ownerFor(p){return p.replace(/^decompiled\/render-complete\/raw\//,'').replace(/\.java$/,'');}
+const screen=idx.javaSourceFiles.map(row=>{
+ const b=read(row.path);assert.equal(sha(b),row.sha256,'indexed source digest '+row.path);assert.equal(b.length,row.bytes,'indexed source size '+row.path);
+ const owner=ownerFor(row.path), binaryOwner=owner.split('$',1)[0];
+ const closure=[...identities].filter(e=>e===binaryOwner+'.class'||e.startsWith(binaryOwner+'$'));
+ const rootConflicts=[...roots].filter(x=>x===binaryOwner||x.startsWith(binaryOwner+'$')||binaryOwner.startsWith(x+'$'));
+ return {path:row.path,owner,sha256:row.sha256,bytes:row.bytes,reservedIdentityConflicts:closure,reservedOwnerRootConflicts:rootConflicts,eligible:closure.length===0&&rootConflicts.length===0};
+});
+const selected=screen.find(x=>x.path===sourcePath);assert(selected&&selected.eligible,'selected owner is reserved or absent from reused survey');
+const selectedBytes=read(sourcePath), selectedText=selectedBytes.toString('utf8');
+const decls=[...selectedText.matchAll(/^\s*(?:(?:public|protected|private|abstract|final|static|strictfp)\s+)*(class|interface|enum|record)\s+([A-Za-z_$][\w$]*)/gm)].map(m=>({kind:m[1],name:m[2]}));
+assert.deepEqual(decls,[{kind:'enum',name:'CICIOCIOOCROCIORCRHOHHRRIOOHHI'}]);
+const base=selected.owner;
+const predicted=[base+'.class',base+'$1.class'];
+for(const entry of predicted){assert(!identities.has(entry),'predicted emitted identity reserved: '+entry);assert(!roots.has(entry.slice(0,-6).split('$',1)[0]),'predicted emitted root reserved: '+entry);}
+assert.equal(sha(read(rawJar)),'6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441');
+
+for(const p of ['src/com/moonsworth/lunar/client/util','compiler-input/trial01/com/moonsworth/lunar/client/util','evidence','evidence/preflight','evidence/native-output'])fs.mkdirSync(abs(own+'/'+p),{recursive:true});
+const relSource='com/moonsworth/lunar/client/util/CICIOCIOOCROCIORCRHOHHRRIOOHHI.java';
+const srcOut=own+'/src/'+relSource, inputOut=own+'/compiler-input/trial01/'+relSource;
+fs.writeFileSync(abs(srcOut),selectedBytes,{flag:'wx'});fs.writeFileSync(abs(inputOut),selectedBytes,{flag:'wx'});
+assert.equal(sha(read(srcOut)),selected.sha256);assert.equal(sha(read(inputOut)),selected.sha256);
+const manifest={schema:'original-roundtrip-batch-v1',id:'client-values-extensions-v11-retry-trial01',release:17,sourceRoot:own+'/compiler-input/trial01',sources:[relSource],classpath:[rawJar]};
+put(own+'/trial01-manifest.json',manifest);
+put(own+'/evidence/preflight/source-bridge.json',{schema:'client-values-v11-source-bridge-v1',raw:{path:sourcePath,sha256:selected.sha256,bytes:selected.bytes},candidate:{path:srcOut,sha256:sha(read(srcOut)),bytes:read(srcOut).length},compilerInput:{path:inputOut,sha256:sha(read(inputOut)),bytes:read(inputOut).length},allRawCandidateAndCompilerInputBytesIdentical:true,toolManifest:own+'/trial01-manifest.json',toolSourceRoot:manifest.sourceRoot,toolSource:relSource});
+put(own+'/evidence/preflight/reservation-screen.json',{schema:'client-values-v11-full-reservation-screen-v1',reservation:{path:reservePath,sha256:sha(read(reservePath)),admittedIdentities:r.admitted_entries.length,proposalOnlyIdentities:r.unadmitted_v10_proposal_entries.length,ownerRoots:r.reserved_source_owner_roots.length},sourceIndex:{path:indexPath,sha256:sha(indexBytes),sources:screen.length,reusedPriorSealedIndex:true,allSourceBytesReverified:true},eligibleCount:screen.filter(x=>x.eligible).length,excludedCount:screen.filter(x=>!x.eligible).length,selectedOwner:selected.owner,selectedSource:sourcePath,selectedOwnerReservedIdentityConflicts:selected.reservedIdentityConflicts,selectedOwnerReservedRootConflicts:selected.reservedOwnerRootConflicts,predictedCompleteCompilerOwnerClosure:predicted,predictedClosureDisjoint:true,sourceDeclarations:decls,historicalEvidence:{clientValuesV9DiscoveryOnly:true,clientValuesV9SelectionContainsOwner:false,knownFailedHypothesisForExactUtilityOwner:false,qualification:'Prior discovery/static scans mentioned the source; no failed compile hypothesis for this exact utility owner was found in the sealed client-values-v9 selection/trials. A similarly named class belongs to a different package and is not this owner.'},policy:r.verifier.policy,originalJarSha256:r.original_jar.sha256,verifierSha256:r.verifier.sha256,peerTreesInspected:false});
+put(own+'/evidence/preflight/protected-input-pins.json',{schema:'client-values-v11-preflight-pins-v1',files:[reservePath,indexPath,oldInventoryPath,rawJar,verifier,runner,sourcePath].map(p=>({path:p,bytes:read(p).length,sha256:sha(read(p))})),timing:'Recorded before target compilation. Reused source pool index retains its original preflight qualification; this retry reverified all 182 current sources.'});
+const native=`param()\n$ErrorActionPreference='Continue'\n$root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\\..\\..')).Path\n$java='C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.4.7-hotspot\\bin\\java.exe'\n$javac='C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.4.7-hotspot\\bin\\javac.exe'\n$out=Join-Path $root 'fabric-mod/build/client-values-extensions-v11-retry/trial01'\nif(Test-Path -LiteralPath $out){if((Get-ChildItem -LiteralPath $out -Force | Measure-Object).Count -ne 0){throw 'Native output directory is not empty'} } else {[void](New-Item -ItemType Directory -Path $out -Force)}\n$runnerClasses=Join-Path $out 'runner-classes';[void](New-Item -ItemType Directory -Path $runnerClasses -Force)\n$runnerSource=Join-Path $root 'fabric-mod/tools/deobfuscation/OriginalRoundtrip.java'\n$manifest=Join-Path $root 'decompiled/roundtrip-candidates/client-values-extensions-v11-retry/trial01-manifest.json'\n$toolOutput=Join-Path $out 'tool-output'\n$compileLog=Join-Path $out 'runner-compile.log'\n$runnerArgs=@('-J-Xmx768m','-proc:none','-implicit:none','-encoding','UTF-8','-d',$runnerClasses,$runnerSource)\n& $javac @runnerArgs *> $compileLog\n$runnerExit=$LASTEXITCODE\n$processExit=$null\nif($runnerExit -eq 0){$launcherLog=Join-Path $out 'launcher.log';& $java '-Xmx768m' '-cp' $runnerClasses 'OriginalRoundtrip' '--workspace-root' $root '--manifest' $manifest '--output' $toolOutput '--javac' $javac '--timeout-seconds' '180' *> $launcherLog;$processExit=$LASTEXITCODE}\n$report=Join-Path $toolOutput 'report.json'\n$reportSha=$null;$reportBytes=$null;if(Test-Path -LiteralPath $report){$h=Get-FileHash -Algorithm SHA256 -LiteralPath $report;$reportSha=$h.Hash.ToLowerInvariant();$reportBytes=(Get-Item -LiteralPath $report).Length}\n$receipt=[ordered]@{schema='client-values-v11-native-invocation-receipt-v1';workingDirectory=$root;runnerCompile=@{executable=$javac;arguments=$runnerArgs;stdout='merged into runner-compile.log';stderr='merged into runner-compile.log';exitCode=$runnerExit};roundtrip=@{executable=$java;arguments=@('-Xmx768m','-cp',$runnerClasses,'OriginalRoundtrip','--workspace-root',$root,'--manifest',$manifest,'--output',$toolOutput,'--javac',$javac,'--timeout-seconds','180');stdout='merged into launcher.log';stderr='merged into launcher.log';exitCode=$processExit};outputRoot=$out;roundtripOutput=$toolOutput;report=@{path=$report;sha256=$reportSha;bytes=$reportBytes};targetCodeExecuted=$false;nativeLibraryLoaded=$false}\n[IO.File]::WriteAllText((Join-Path $PSScriptRoot 'evidence/native-invocation.json'),($receipt|ConvertTo-Json -Depth 12)+'\`n',[Text.UTF8Encoding]::new($false))\n$receipt|ConvertTo-Json -Depth 12 -Compress\n`;
+fs.writeFileSync(abs(own+'/run-native.ps1'),native,{flag:'wx'});
+console.log(JSON.stringify({status:'PREPARED',selectedOwner:selected.owner,sourceBytes:selected.bytes,eligibleOwners:screen.filter(x=>x.eligible).length,excludedOwners:screen.length-screen.filter(x=>x.eligible).length,predictedClosure:predicted,manifest:own+'/trial01-manifest.json'}));

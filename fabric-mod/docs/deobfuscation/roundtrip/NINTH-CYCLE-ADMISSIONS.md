@@ -1,11 +1,24 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth- and eleventh-campaign admissions have added **127 new classes: 30 ordinary and 97 adapted**
+Verified ninth-, tenth- and eleventh-campaign admissions have added **128 new classes: 31 ordinary and 97 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**629 classes: 309 ordinary and 320 adapted**, approximately 3.61% of the 17,432 main-JAR
+**630 classes: 310 ordinary and 320 adapted**, approximately 3.61% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
+
+## Client values: v11 retry utility interface
+
+The [thirteenth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-013.json)
+adds one ordinary interface from one complete singleton source unit. Its selected
+raw source is byte-identical to the actual JDK 25 compiler input; the unchanged
+roundtrip compiled successfully, emitted exactly the expected class, and passed
+the full strict report with 1 MATCH, 0 MISMATCH, 0 unresolved and 0 missing
+entries. The separate enum hypothesis compiled but failed strict comparison and
+remains preserved outside the admitted set. No adapter, target execution or
+coordinator native rerun was used. This scoped utility does not establish broader
+client-values behavior, dependency closure, full-client compilation or runtime
+parity; whole-client readiness remains unknown.
 
 ## Client values admitted during the tenth campaign
 
