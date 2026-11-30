@@ -1,0 +1,10 @@
+const L=require('./lib.cjs');
+const P='decompiled/roundtrip-candidates/';
+for(const p of ['cycle-v9-coordination/README.md','cycle-v9-coordination/reserved-inputs.json','acceleration-research-v1/03-declaration-order/RESULT.md','acceleration-research-v1/03-declaration-order/result.json','acceleration-research-v1/coordinator/examples/source-order-audit.json','acceleration-research-v1/coordinator/examples/portable-plan-manifest.json','acceleration-research-v1/coordinator/examples/published-byte-aliases.json']) L.pin(P+p,'coordination/research',p.endsWith('result.json')||p.endsWith('portable-plan-manifest.json')||p.endsWith('published-byte-aliases.json')?'pre-substantive-read-hash-already-observed':'late-first-read-pin-see-session-shell-observations');
+L.pin('fabric-mod/docs/deobfuscation/roundtrip/ACCELERATION-RESEARCH.md','research-synthesis','late-first-read-pin-first-hash-2026-11-30T05:22:06.2949395Z');
+const r=L.json(P+'acceleration-research-v1/03-declaration-order/result.json');
+console.log(JSON.stringify({keys:Object.keys(r),closurePlanning:r.closurePlanning,residual:r.residualNonOrderFailure,inputPins:r.inputPins},null,2));
+for(const p of ['events-payload-v8/evidence/03-inputs.json','events-payload-v8/evidence/03-compilation.json','events-payload-v8/evidence/closure-and-strict-audit.json','events-payload-v8/evidence/03-frames-bytecode.json','events-payload-v8/RESULT.md']) L.pin(P+p,'sealed-v8-read-only-input');
+const inputs=L.json(P+'events-payload-v8/evidence/03-inputs.json');
+const comp=L.json(P+'events-payload-v8/evidence/03-compilation.json');
+console.log(JSON.stringify({inputs,comp},null,2));

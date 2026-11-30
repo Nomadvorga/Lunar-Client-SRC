@@ -1,0 +1,50 @@
+{
+  "schema": "events-order-v9-setup-observations-v1",
+  "observations": [
+    {
+      "operation": "initial mandatory README read",
+      "path": "D:/projects/Lunar-client-crack/cycle-v9-coordination/README.md",
+      "result": "File not found; folder does not exist; nearest D:/projects/Lunar-client-crack",
+      "processExit": null,
+      "qualification": "Read-tool error, no process launched. Located correct mandatory path using bounded exact-pattern glob."
+    },
+    {
+      "operation": "mandatory coordination reads",
+      "paths": [
+        "decompiled/roundtrip-candidates/cycle-v9-coordination/README.md",
+        "decompiled/roundtrip-candidates/cycle-v9-coordination/reserved-inputs.json"
+      ],
+      "result": "README read completely; first reserved JSON view truncated at line 1261, then entire JSON parsed before selection.",
+      "firstSessionHashObservedAt": "2026-11-30T05:22:06.2801464Z",
+      "qualification": "Mandatory first reads preceded first hashes. Those are late first-read pins; later full parsing was pinned. Current identity does not establish earlier-read timing."
+    },
+    {
+      "operation": "read-only legacy helper-source directory lookup",
+      "path": "decompiled/roundtrip-candidates/events-payload-v7/tools",
+      "result": "PowerShell Get-ChildItem path-not-found diagnostic",
+      "wrapperNumericExit": "not exposed by shell tool result; unknown",
+      "qualification": "No old workflow, compiler, oracle, materializer or test executed. No directory created."
+    },
+    {
+      "operation": "metadata inspection output handling",
+      "result": "The harness reported retained verbose read-only shell output paths. Filesystem lookups were unavailable, so no local copies were made; those unavailable lookups remain in input-pins.jsonl.",
+      "qualification": "No hidden compiler/transform retries. Fresh JDK process stdout/stderr and all substantive experiment reports are retained directly in owned evidence."
+    },
+    {
+      "operation": "donor config exclusion inspection",
+      "result": "An inefficient callback reread and rehashed the same pinned saved target-entries.txt once per 7,627 config entries.",
+      "qualification": "All observations retained in input-pins.jsonl, rather than silently removed; this is fresh metadata inspection, not a rerun of an old hashing workflow. No source/class bytes changed."
+    },
+    {
+      "operation": "Node execution context",
+      "result": "Node executable first pin was recorded during prepare.cjs after earlier Node metadata inspections.",
+      "qualification": "Node pin is late relative to those inspections. It precedes all new javac/transform/oracle work. JDK17 installation, tool sources, original, actual compiler sources and dependency containers were pinned before that work."
+    },
+    {
+      "operation": "fresh target compilation and adapters",
+      "result": "One new target hypothesis, successful compiler; raw oracle exit1, namespace oracle exit1, final oracle exit0.",
+      "qualification": "All numeric child exits, stdout, stderr, failed intermediate strict rows and no-op audits are retained. No target code execution or background work."
+    }
+  ],
+  "retainedHarnessOutputs": []
+}
