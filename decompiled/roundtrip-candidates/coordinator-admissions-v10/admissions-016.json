@@ -1,0 +1,52 @@
+{
+  "schema": "append-only-recovery-admission-v1",
+  "status": "ADMITTED_WITH_PRESERVED_QUALIFICATIONS",
+  "previous": {
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-015.json",
+    "sha256": "0e0124eeeefe21e0a7af4bd14e2330f67db9cf079f050f861605284e3988c45b",
+    "bytes": 3945,
+    "ordinary": 326,
+    "adapted": 326,
+    "union": 652
+  },
+  "contribution": {
+    "scope": "agent45-w02-apollo-contracts",
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w02-accepted-classes.json",
+    "sha256": "b515c3ac596c1b2976772d94f9bab9c65d50f1ffa79f7ebf388c0b4f78e96348",
+    "new_ordinary": 2,
+    "new_adapted": 0,
+    "new_union": 2,
+    "complete_source_units": 2,
+    "duplicate_identities": []
+  },
+  "coordinator_checks": {
+    "seals": [
+      {
+        "schema": "coordinator-recovery-seal-check-v1",
+        "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+        "inventory": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w02-inventory.json",
+        "inventory_sha256": "f205f7fcb64ae98e12b6ead50e62495b69ba7ffc358c52dde23feb870ce8008f",
+        "owned_paths": [
+          "decompiled/roundtrip-candidates/agent45/w02",
+          "fabric-mod/docs/deobfuscation/roundtrip/agent45-w02.md"
+        ],
+        "files": 79,
+        "bytes": 5615227,
+        "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+      }
+    ],
+    "pinned_evidence_references": 14,
+    "disjoint_union": true,
+    "proof_review": "Coordinator rehashed both exact decompiler sources and the saved compiler-input identity; verified source copies and exact-source captures match byte-for-byte; checked both manifest and saved compiler argument lists use --release 8, the pinned original JAR as the only classpath, disabled annotation processing/implicit compilation and an empty sourcepath. Saved wrapper receipts record javac exit 0 and unchanged verifier exit 0. Each output tree emits exactly its selected single class. Full strict reports use resolved-class-structure-v1 and the pinned original JAR, each selected 1/MATCH 1/MISMATCH 0/unresolved 0/original missing 0/errors empty. Coordinator independently rehashed emitted class bytes and read the two original JAR members to compare exact original SHA-256 values. Reservation and shard pin checks show both owner roots are assigned to w02 and absent from the admitted set, pending proposals and reserved-owner set. All 79 branch files equal their pushed Git blobs and are inside w02 ownership. No compiler/verifier/transform was rerun. ApolloStats unresolved annotation failure is preserved but excluded.",
+    "native_measurements_replayed": 0
+  },
+  "current": {
+    "ordinary": 328,
+    "adapted": 326,
+    "union": 654
+  },
+  "main_jar_classes": 17432,
+  "whole_client_readiness": "UNKNOWN",
+  "qualifications": "Two ordinary singleton Apollo interface source units only. A third ApolloStats trial remains excluded because unchanged strict verification is unresolved for RuntimeInvisibleTypeAnnotations. Selected class structural equivalence does not establish original source-text identity, runtime/API behavior, full Apollo closure, standalone client compilation or whole-client readiness; these remain UNKNOWN/unproven.",
+  "qualification": "The sealed native/review handoffs retain all historical limits. Structural coverage does not establish complete original source text, runtime equivalence or a standalone client build."
+}

@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth- and eleventh-campaign admissions have added **150 new classes: 47 ordinary and 103 adapted**
-from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**652 classes: 326 ordinary and 326 adapted**, approximately 3.74% of the 17,432 main-JAR
+Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **152 new classes: 49 ordinary and 103 adapted**
+from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network, render/resource and Apollo contract proposals. The current disjoint total is
+**654 classes: 328 ordinary and 326 adapted**, approximately 3.75% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -545,3 +545,22 @@ repository-relative exhaustive seal check. Failed raw comparison and destination
 guard attempts remain in the package. This is a bounded utility-source increment,
 not proof of client feature behavior, dependency/runtime closure or full-client
 compilation; whole-client readiness remains unknown.
+
+## Agent45 w02: two Apollo contract interfaces
+
+The [sixteenth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-016.json)
+adds two ordinary singleton Apollo interfaces from the w02 source shard:
+`OpenGuiMessageOrBuilder` and `RemoveBeaconBeamMessageOrBuilder`. Each source
+copy and compiler input is byte-identical to the pinned raw source. The saved
+JDK 25 compiler receipts use `--release 8`, the original JAR as the only
+classpath entry, disabled annotation processing and implicit compilation, and
+an empty sourcepath; both compiler exits are 0 and each emits exactly one
+expected class. The unchanged strict reports each contain 1 MATCH, 0
+MISMATCH, 0 unresolved, 0 original-missing and no errors; the two original JAR
+members were independently read back and match their recorded hashes.
+
+The same shard's `ApolloStats` trial is preserved but excluded because strict
+verification reports an unresolved `RuntimeInvisibleTypeAnnotations` attribute.
+This admission covers only two interfaces and does not establish complete
+Apollo behavior, runtime equivalence, original source-text identity or
+whole-client readiness; readiness remains UNKNOWN.
