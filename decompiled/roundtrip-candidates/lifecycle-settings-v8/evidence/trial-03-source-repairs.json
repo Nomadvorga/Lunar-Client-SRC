@@ -1,0 +1,28 @@
+{
+  "patches": [
+    {
+      "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+      "edits": [
+        {
+          "old": "linkedHashMap.put(entry.getKey(),",
+          "new": "((Map<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>, OUT>)linkedHashMap).put(entry.getKey(),"
+        },
+        {
+          "old": "linkedList.add(this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(",
+          "new": "((List<Child>)linkedList).add(this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC("
+        }
+      ],
+      "reason": "Original javap uses invokeinterface Map.put and List.add plus HHIICH... key checkcast, while retaining concrete LinkedHashMap/LinkedList locals. Receiver upcasts preserve that source lowering.",
+      "original_disassembly": {
+        "path": "decompiled/roundtrip-candidates/lifecycle-settings-v8/evidence/commands/original-contract-2-javap.stdout.log",
+        "sha256": "1ffdcf7d449be1de23fc2f25ee9e8e8e756b56752452a51f8765e4081c93f8a7",
+        "bytes": 18517
+      }
+    }
+  ],
+  "prior_strict": {
+    "path": "decompiled/roundtrip-candidates/lifecycle-settings-v8/evidence/trial-02-restored-strict-full.json",
+    "sha256": "f7dda986fefe69ba743b8feae62b711f7e2af74c9312eb30403fb0c370939318",
+    "bytes": 1781936
+  }
+}

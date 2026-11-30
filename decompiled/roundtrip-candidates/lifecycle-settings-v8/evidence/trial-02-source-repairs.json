@@ -1,0 +1,28 @@
+{
+  "patches": [
+    {
+      "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+      "edits": [
+        {
+          "old": "((OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)entry.getValue())",
+          "new": "((IN)entry.getValue())"
+        },
+        {
+          "old": "this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO)",
+          "new": "this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((IN)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO)"
+        }
+      ],
+      "reason": "Original generic Signature uses IN and default-method descriptors erase IN to the identical recursive-node interface. The casts retain original checkcast owners at offsets 59 and 35; no fabricated exception or metadata repair.",
+      "original_disassembly": {
+        "path": "decompiled/roundtrip-candidates/lifecycle-settings-v8/evidence/commands/original-contract-2-javap.stdout.log",
+        "sha256": "1ffdcf7d449be1de23fc2f25ee9e8e8e756b56752452a51f8765e4081c93f8a7",
+        "bytes": 18517
+      }
+    }
+  ],
+  "raw_failure": {
+    "path": "decompiled/roundtrip-candidates/lifecycle-settings-v8/evidence/commands/trial-01-target-compiler.stderr.log",
+    "sha256": "e3b756b29e6303a8b4b78f2cda4a4b576a0ff17e793c5037548af083060433d0",
+    "bytes": 9600
+  }
+}
