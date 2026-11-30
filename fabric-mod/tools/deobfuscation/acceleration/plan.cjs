@@ -201,15 +201,29 @@ function analyze(manifest, data) {
   requireThat(expected.size > 0 && expected.size <= LIMITS.classes, 'Selected class bound');
   requireThat(Array.isArray(inputs.sources) && inputs.sources.length === owners.length, 'Missing source snapshots');
   const units=new Map(owners.map(owner=>[owner,{owner,entries:[],source:null}])), classOwner=new Map();
+  const ownerSet=new Set(owners);
+  const sourcesByOwner=new Map(owners.map(owner=>[owner,[]]));
+  for (const source of inputs.sources) {
+    if (typeof source.path !== 'string' || !source.path.endsWith('.java')) continue;
+    for (let slash=source.path.indexOf('/');slash>=0;slash=source.path.indexOf('/',slash+1)) {
+      const owner=source.path.slice(slash+1,-5), matches=sourcesByOwner.get(owner);
+      if (matches) matches.push(source);
+    }
+  }
   for (const entry of expected) {
-    const candidates=owners.filter(owner=>entry === owner+'.class' || entry.startsWith(owner+'$'));
+    const name=entry.slice(0,-6), candidates=[];
+    if (ownerSet.has(name)) candidates.push(name);
+    for (let delimiter=name.indexOf('$');delimiter>=0;delimiter=name.indexOf('$',delimiter+1)) {
+      const owner=name.slice(0,delimiter);
+      if (ownerSet.has(owner)) candidates.push(owner);
+    }
     requireThat(candidates.length === 1, 'Ambiguous or unowned nested class closure: '+entry);
-    units.get(candidates[0]).entries.push(entry); classOwner.set(entry.slice(0,-6), candidates[0]);
+    units.get(candidates[0]).entries.push(entry); classOwner.set(name, candidates[0]);
   }
   for (const owner of owners) {
     const unit=units.get(owner); unit.entries.sort();
     requireThat(unit.entries.includes(owner+'.class'), 'Source unit omits its outer class: '+owner);
-    const sources=inputs.sources.filter(s=>typeof s.path === 'string' && s.path.endsWith('/'+owner+'.java'));
+    const sources=sourcesByOwner.get(owner);
     requireThat(sources.length === 1 && isSha(sources[0].sha256), 'Missing/ambiguous source-input digest');
     relativePath(sources[0].path); unit.source=sources[0];
   }

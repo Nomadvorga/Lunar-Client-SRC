@@ -37,6 +37,20 @@ function fixture() {
   return {manifest,data};
 }
 
+test('optimized planning preserves the fixture plan bytes and parsed JSON semantics',()=>{
+  const {manifest,data}=fixture(), plan=analyze(manifest,data);
+  const bytes=Buffer.from(JSON.stringify(plan,null,2)+'\n');
+  const parsed=JSON.parse(bytes.toString('utf8'));
+  assert.equal(bytes.length,9642);
+  assert.equal(digest(bytes),'62777caf516baab12f306728fdd96a2da97a3ac07e010a2895622c41a44d8983');
+  assert.deepEqual(parsed,JSON.parse(JSON.stringify(plan)));
+  assert.deepEqual(parsed.proposal.owners,['example/CycleA','example/CycleB']);
+  assert.deepEqual(parsed.dependency_graph.edges.map(({from,to})=>[from,to]),[
+    ['example/Child','example/Bad'],['example/CycleA','example/CycleB'],['example/CycleB','example/CycleA']]);
+  assert.deepEqual(parsed.classifications.map(row=>row.entry),[
+    'example/Bad$Nested.class','example/Bad.class','example/Child.class','example/CycleA.class','example/CycleB.class']);
+});
+
 test('excludes a blocked parent, its nested matches and a dependent child; retains an independent cycle',()=>{
   const {manifest,data}=fixture(), plan=analyze(manifest,data);
   assert.deepEqual(plan.proposal.owners,['example/CycleA','example/CycleB']);
