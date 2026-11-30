@@ -130,7 +130,9 @@ public final class RecoveryDependencyFrontier {
         Archive(Path path, String kind) throws Exception {
             this.path = path; this.kind = kind; sha = BytecodeIndex.sha(path); zip = new ZipFile(path.toFile());
             int n = 0;
-            for (ZipEntry e : Collections.list(zip.entries())) {
+            Enumeration<? extends ZipEntry> allEntries = zip.entries();
+            while (allEntries.hasMoreElements()) {
+                ZipEntry e = allEntries.nextElement();
                 require(++n <= MAX_NAMES, "archive entry bound exceeded");
                 if (e.isDirectory() || !e.getName().endsWith(".class")) continue;
                 if (e.getName().startsWith("META-INF/versions/")) { versioned++; continue; }
@@ -151,13 +153,19 @@ public final class RecoveryDependencyFrontier {
     static final class Universe implements AutoCloseable {
         final Archive original; final List<Archive> deps = new ArrayList<>();
         final Map<String,List<String>> platform = new TreeMap<>();
+        // Archive and platform indexes are immutable for this Universe's lifetime.
+        // Resolution is requested once per edge occurrence today, so cache the exact
+        // deterministic result rather than rebuilding/scanning the archive list.
+        final Map<String,Resolved> resolutions = new HashMap<>();
         Universe(Path jar, List<Path> supplied, boolean jrt) throws Exception {
             original = new Archive(jar, "ORIGINAL");
             for (Path p : supplied) { require(!p.equals(jar), "original cannot be a supplied dependency"); deps.add(new Archive(p, "SUPPLIED")); }
             if (jrt) {
                 FileSystem fs = FileSystems.getFileSystem(URI.create("jrt:/"));
                 try (var paths = Files.walk(fs.getPath("/modules"))) {
-                    for (Path p : paths.filter(Files::isRegularFile).filter(p -> p.toString().endsWith(".class")).sorted().toList()) {
+                    // resolve() sorts the final origins. Sorting every JRT class path here
+                    // adds a large allocation and O(n log n) pass without changing output.
+                    for (Path p : paths.filter(Files::isRegularFile).filter(p -> p.toString().endsWith(".class")).toList()) {
                         String[] parts = p.toString().replace('\\','/').split("/", 4);
                         String name = parts[3].substring(0, parts[3].length() - 6);
                         platform.computeIfAbsent(name, k -> new ArrayList<>()).add("jrt:/modules/" + parts[2] + "/" + parts[3]);
@@ -166,6 +174,9 @@ public final class RecoveryDependencyFrontier {
             }
         }
         Resolved resolve(String name) {
+            return resolutions.computeIfAbsent(name, this::resolveUncached);
+        }
+        Resolved resolveUncached(String name) {
             List<String> origins = new ArrayList<>(); Archive chosen = null;
             List<Archive> all = new ArrayList<>(); all.add(original); all.addAll(deps);
             for (Archive a : all) {
@@ -206,7 +217,7 @@ public final class RecoveryDependencyFrontier {
             }
             // This scans CONSTANT_String, never all UTF8/CONSTANT_Class entries. It proves no reflection or use.
             for (int i = 1; i < cp.tags.length; i++) if (cp.tags[i] == 8) {
-                String s = cp.utf(cp.pair(i)[0]);
+                String s = cp.utf(cp.first(i));
                 if (CLASS_STRING.matcher(s).matches()) add(s.replace('.', '/'), "reflectionstring", "constant-pool-string:" + i + ":nonproven-not-use-analysis");
                 else if (s.startsWith("[")) try { BytecodeIndex.descriptor(s, false); descriptor(s, "reflectionstring", "constant-pool-array-string:" + i + ":nonproven"); } catch (IOException ignored) { }
             }
@@ -242,7 +253,7 @@ public final class RecoveryDependencyFrontier {
                     case "InnerClasses" -> {
                         int c = a.u2(); for (int j = 0; j < c; j++) { int inner = a.u2(), outer = a.u2(); a.skip(4); if (inner != 0) add(cp.cls(inner), "metadata", site + ":inner"); if (outer != 0) add(cp.cls(outer), "metadata", site + ":outer"); }
                     }
-                    case "EnclosingMethod", "NestHost" -> { add(cp.cls(a.u2()), "metadata", site); if (attr.equals("EnclosingMethod")) { int nt = a.u2(); if (nt != 0) { cp.expect(nt, 12); descriptor(cp.utf(cp.pair(nt)[1]), "metadata", site + ":descriptor"); } } }
+                    case "EnclosingMethod", "NestHost" -> { add(cp.cls(a.u2()), "metadata", site); if (attr.equals("EnclosingMethod")) { int nt = a.u2(); if (nt != 0) { cp.expect(nt, 12); descriptor(cp.utf(cp.second(nt)), "metadata", site + ":descriptor"); } } }
                     case "NestMembers", "PermittedSubclasses" -> { int c = a.u2(); for (int j = 0; j < c; j++) add(cp.cls(a.u2()), "metadata", site); }
                     case "Record" -> { int c = a.u2(); for (int j = 0; j < c; j++) { String name = cp.utf(a.u2()); descriptor(cp.utf(a.u2()), "descriptor", site + ":" + name); attributes(a, site + ":" + name, depth + 1); } }
                     default -> { if (!Set.of("BootstrapMethods", "Exceptions", "ConstantValue", "SourceFile", "LineNumberTable", "Synthetic", "Deprecated", "MethodParameters").contains(attr)) opaque.add(attr); a.skip(a.end - a.p); }
@@ -361,9 +372,14 @@ public final class RecoveryDependencyFrontier {
         final Universe u; final SortedSet<String> roots, kinds; final int maxDepth, maxClasses; final Evidence evidence;
         final List<String> sourceRoots; final SortedMap<String,Node> nodes = new TreeMap<>(); final SortedMap<String,Edge> edges = new TreeMap<>();
         final SortedSet<Path> sourceFiles = new TreeSet<>(); final SortedSet<String> opaque = new TreeSet<>();
+        final Map<Path,String> sourceHashes = new HashMap<>();
+        final Map<String,Path> resolvedSourceRoots = new HashMap<>();
         int expanded; boolean classLimit;
-        Graph(Universe u, SortedSet<String> roots, int depth, int classes, SortedSet<String> kinds, Evidence evidence, List<String> sourceRoots) {
+        Graph(Universe u, SortedSet<String> roots, int depth, int classes, SortedSet<String> kinds, Evidence evidence, List<String> sourceRoots) throws Exception {
             this.u = u; this.roots = roots; this.maxDepth = depth; maxClasses = classes; this.kinds = kinds; this.evidence = evidence; this.sourceRoots = sourceRoots;
+            for (String s : sourceRoots) {
+                resolvedSourceRoots.put(s, real(Path.of(s.substring(s.indexOf('=') + 1))));
+            }
         }
         Node node(String name) throws Exception {
             Node existing = nodes.get(name); if (existing != null) return existing;
@@ -371,7 +387,7 @@ public final class RecoveryDependencyFrontier {
             Node n = new Node(name, u.resolve(name)); nodes.put(name, n);
             if (n.resolved.kind.equals("ORIGINAL")) {
                 for (String s : sourceRoots) {
-                    String role = s.substring(0,s.indexOf('=')); Path root = real(Path.of(s.substring(s.indexOf('=') + 1)));
+                    String role = s.substring(0,s.indexOf('=')); Path root = resolvedSourceRoots.get(s);
                     Path exact = root.resolve(name + ".java");
                     if (Files.isRegularFile(exact)) { source(n, exact, role, "exact-owner-source-file"); }
                     else {
@@ -395,7 +411,10 @@ public final class RecoveryDependencyFrontier {
             return n;
         }
         void source(Node n, Path p, String role, String association) throws Exception {
-            p = p.toRealPath(); sourceFiles.add(p); n.sourceOrigins.add(obj("role", role, "path", label(p), "association", association, "sha256", BytecodeIndex.sha(p)));
+            p = p.toRealPath(); sourceFiles.add(p);
+            String hash = sourceHashes.get(p);
+            if (hash == null) { hash = BytecodeIndex.sha(p); sourceHashes.put(p, hash); }
+            n.sourceOrigins.add(obj("role", role, "path", label(p), "association", association, "sha256", hash));
         }
         void walk() throws Exception {
             ArrayDeque<Node> queue = new ArrayDeque<>();
@@ -496,6 +515,17 @@ public final class RecoveryDependencyFrontier {
         jar(dep, classes, Set.of("fixture/A", "fixture/A$Inner", "fixture/B", "fixture/Face", "fixture/Parent", "fixture/Mark", "fixture/Missing", "fixture/Ghost"));
         Files.copy(dep, dup); List<Object> checks = new ArrayList<>();
         try (Universe u = new Universe(jar, List.of(dep), true)) {
+            final int benchmarkRepetitions = 20000;
+            Resolved baselineResolution = u.resolveUncached("fixture/A");
+            long uncachedStart = System.nanoTime();
+            for (int i = 0; i < benchmarkRepetitions; i++) require(u.resolveUncached("fixture/A").equals(baselineResolution), "uncached resolution changed");
+            long uncachedNanos = System.nanoTime() - uncachedStart;
+            u.resolutions.clear();
+            long cachedStart = System.nanoTime();
+            for (int i = 0; i < benchmarkRepetitions; i++) require(u.resolve("fixture/A").equals(baselineResolution), "cached resolution changed");
+            long cachedNanos = System.nanoTime() - cachedStart;
+            check(checks, "invocation_resolution_cache_preserves_result", u.resolve("fixture/A").equals(baselineResolution));
+            System.out.println("synthetic frontier benchmark: uncached_resolve_nanos=" + uncachedNanos + " cached_resolve_nanos=" + cachedNanos + " repetitions=" + benchmarkRepetitions);
             Graph g = new Graph(u, new TreeSet<>(List.of("fixture/A")), 4, 20, new TreeSet<>(KINDS), new Evidence(), List.of("candidate=" + label(output.resolve("src")))); g.walk();
             check(checks, "cyclic_A_B_expanded_once", g.nodes.get("fixture/B").expanded && g.expanded == 6);
             check(checks, "missing_dependency_exact", g.nodes.get("fixture/Missing").resolved.kind.equals("MISSING"));

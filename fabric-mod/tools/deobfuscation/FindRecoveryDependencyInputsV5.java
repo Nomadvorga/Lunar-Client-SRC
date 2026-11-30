@@ -13,8 +13,10 @@ public class FindRecoveryDependencyInputsV5 {
     static final Path ROOT = Path.of("").toAbsolutePath().normalize();
     static final Path OUT = ROOT.resolve("decompiled/roundtrip-candidates/dependency-inputs-v5");
     static final int MAX_CLASS = 8 * 1024 * 1024, MAX_ENTRIES = 200000;
+    static final int MAX_CACHED_INDEX_ENTRIES = 1_000_000;
     static final long MAX_ARCHIVE = 256L * 1024 * 1024;
     static final String ICHOR = "com/moonsworth/lunar/ichor/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO";
+    static final Pattern DESCRIPTOR_OWNER = Pattern.compile("L([^;<]+);");
     static final List<String> TARGETS = List.of("com/mojang/authlib/minecraft/MinecraftSessionService", "com/mojang/authlib/properties/PropertyMap", ICHOR, "io/sentry/Attachment", "io/sentry/Hint");
     static final List<String> REFERRERS = List.of("com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO", "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO");
     static final Map<String,String> PROTECTED = Map.of("lunar-original.jar", "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441", "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java", "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991", "fabric-mod/tools/deobfuscation/BytecodeIndex.java", "8c92401cf9f73afc07ec8a5e5334ef75ba35c6b6bb0fa9a3f073cd95b20318df");
@@ -25,9 +27,19 @@ public class FindRecoveryDependencyInputsV5 {
     static final Map<Path,Map<String,Object>> METADATA = new HashMap<>();
     static final Map<Path,String> HASHES = new HashMap<>();
     static final Map<String,ClassInfo> CLASSES = new HashMap<>();
+    // Invocation-local archive indexes. ZipEntry instances are deliberately not
+    // retained because they belong to a particular ZipFile; only immutable entry
+    // facts needed to reproduce the later exact lookup are cached. A duplicate
+    // exact name is never read from a synthetic ZipEntry; it is rejected by the
+    // existing ambiguity branch before any byte read.
+    static final Map<Path,ArchiveIndex> ARCHIVE_INDEXES = new HashMap<>();
+    static long archiveEnumerations, archiveIndexReuses;
+    static long cachedIndexEntries;
     static int totalEntries;
     record Root(String alias, Path path, String template, int depth, int files, int archives, boolean any) {}
     record ClassInfo(BytecodeIndex.Data data, BytecodeIndex.Pool pool, Set<String> refs) {}
+    record EntrySpec(String name, long crc, long size) {}
+    record ArchiveIndex(Map<String,List<EntrySpec>> byOwner, int entries, long size, long modifiedMillis, Object fileKey, String sha256) {}
 
     public static void main(String[] args) throws Exception {
         if(Arrays.equals(args,new String[]{"--referrers-only"})){
@@ -38,7 +50,7 @@ public class FindRecoveryDependencyInputsV5 {
         if (!Arrays.equals(args, new String[]{"--measure-once"})) throw new IllegalArgumentException("only --measure-once is accepted");
         if (!Files.isDirectory(OUT) || Files.exists(OUT.resolve("supplier-catalog.json")) || Files.exists(OUT.resolve("measurement-start.json"))) throw new IOException("missing owned output or existing measurement; refuse replay");
         write("measurement-start.json", m("schema","dependency-inputs-v5-start", "args",List.of(args), "tool_sha256",sha(ROOT.resolve("fabric-mod/tools/deobfuscation/FindRecoveryDependencyInputsV5.java")), "java_runtime",System.getProperty("java.runtime.version"), "protected_before",protectedHashes()));
-        List<Object> tests = selfTest();
+            List<Object> tests = selfTest();
         Path profile = Path.of(System.getenv("USERPROFILE")), appdata = Path.of(System.getenv("APPDATA"));
         List<Root> roots = List.of(
             new Root("workspace",ROOT,"${WORKSPACE}",16,250000,3500,false),
@@ -94,10 +106,10 @@ public class FindRecoveryDependencyInputsV5 {
         Map<String,Object> after=protectedHashes();
         write("protected-hashes.json",m("schema","protected-inputs-v5","expected",PROTECTED,"after",after,"all_unchanged",true));
         write("supplier-catalog.json",m("schema","local-dependency-suppliers-v5","targets",targetRows,"support_and_depth1_symbolic_closure",closureRows,"referring_original_classes",referrers,"archive_metadata",METADATA.values().stream().sorted(Comparator.comparing(v->v.get("path").toString())).toList(),"semantics","No target loading. Base entries only are admissible candidates; duplicate exact entries and MR variants retained. No supplier version is asserted to be the original build version; no implicit classpath choice. Depth-one constant-pool class/member and declared descriptor references only; annotation/generic/debug payloads are opaque. Not full runtime or source closure."));
-        write("search-receipt.json",m("schema","bounded-local-search-v5","roots",ROOT_REPORTS,"excluded_directory_names",new TreeSet<>(EXCLUDED),"archive_max_bytes",MAX_ARCHIVE,"class_max_bytes",MAX_CLASS,"archive_entry_max",MAX_ENTRIES,"total_entry_max",8000000,"total_entries_enumerated",totalEntries,"candidate_archive_paths",PATHS.size(),"archives",ARCHIVES,"errors",ERRORS,"nested_archive_policy","No nested JAR extraction or traversal; downloadable archives count only for their own exact root class entries.","selection","Case-sensitive exact base owner.class; MR alternatives retained, never flattened; no client execution or network."));
+         write("search-receipt.json",m("schema","bounded-local-search-v5","roots",ROOT_REPORTS,"excluded_directory_names",new TreeSet<>(EXCLUDED),"archive_max_bytes",MAX_ARCHIVE,"class_max_bytes",MAX_CLASS,"archive_entry_max",MAX_ENTRIES,"total_entry_max",8000000,"total_entries_enumerated",totalEntries,"candidate_archive_paths",PATHS.size(),"archives",ARCHIVES,"errors",ERRORS,"archive_index_entries_cached",cachedIndexEntries,"archive_enumerations",archiveEnumerations,"archive_index_reuses",archiveIndexReuses,"nested_archive_policy","No nested JAR extraction or traversal; downloadable archives count only for their own exact root class entries.","selection","Case-sensitive exact base owner.class; MR alternatives retained, never flattened; no client execution or network."));
         write("validation.json",m("schema","supplier-inputs-validation-v5","passed",tests.size(),"checks",tests));
         write("measurement-exit.json",m("exit_code",0,"targets",TARGETS.size(),"archive_paths",PATHS.size(),"real_admissible_entry_observations",realValid,"errors",ERRORS.size()));
-        System.out.println("measurement complete: archives="+PATHS.size()+" entries="+totalEntries+" real admissible observations="+realValid+" checks="+tests.size()+" errors="+ERRORS.size());
+         System.out.println("measurement complete: archives="+PATHS.size()+" entries="+totalEntries+" real admissible observations="+realValid+" checks="+tests.size()+" errors="+ERRORS.size()+" archive_enumerations="+archiveEnumerations+" archive_index_reuses="+archiveIndexReuses);
     }
 
     static List<Object> referrerMembers()throws Exception{
@@ -142,19 +154,48 @@ public class FindRecoveryDependencyInputsV5 {
             Map<String,List<ZipEntry>> matches=new TreeMap<>();
             int count=0;
             if(enumerate){
+                BasicFileAttributes before=Files.readAttributes(p,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
+                Map<String,List<EntrySpec>> indexed=new TreeMap<>();
                 Enumeration<? extends ZipEntry> en=zip.entries();
                 while(en.hasMoreElements()){
                     ZipEntry e=en.nextElement();if(++count>MAX_ENTRIES||++totalEntries>8000000)throw new IOException("entry budget exceeded");
-                    String owner=logicalOwner(e.getName());if(requested.contains(owner))matches.computeIfAbsent(owner,k->new ArrayList<>()).add(e);
+                    String owner=logicalOwner(e.getName());
+                    if(!owner.isEmpty()) indexed.computeIfAbsent(owner,k->new ArrayList<>()).add(new EntrySpec(e.getName(),e.getCrc(),e.getSize()));
+                    if(requested.contains(owner))matches.computeIfAbsent(owner,k->new ArrayList<>()).add(e);
                 }
+                BasicFileAttributes after=Files.readAttributes(p,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
+                if(sameSnapshot(before,after)&&cachedIndexEntries+count<=MAX_CACHED_INDEX_ENTRIES){
+                    Map<String,List<EntrySpec>> frozen=new TreeMap<>();
+                    indexed.forEach((owner,specs)->frozen.put(owner,List.copyOf(specs)));
+                    ARCHIVE_INDEXES.put(p,new ArchiveIndex(Collections.unmodifiableMap(frozen),count,after.size(),after.lastModifiedTime().toMillis(),after.fileKey(),sha(p)));
+                    cachedIndexEntries+=count;
+                }else ARCHIVE_INDEXES.remove(p);
+                archiveEnumerations++;
                 ARCHIVES.add(m("path",label,"status","ZIP_ENUMERATED","bytes",Files.size(p),"entries",count,"matched_requested_owners",new TreeSet<>(matches.keySet())));
             }else{
-                for(String owner:requested){ZipEntry e=zip.getEntry(owner+".class");if(e!=null)matches.put(owner,new ArrayList<>(List.of(e)));}
-                // A relevant closure archive is enumerated once here to detect all duplicates/MR variants.
-                if(!matches.isEmpty()){
-                    Set<String> found=new HashSet<>(matches.keySet());matches.clear();
-                    Enumeration<? extends ZipEntry> en=zip.entries();int k=0;
-                    while(en.hasMoreElements()){ZipEntry e=en.nextElement();if(++k>MAX_ENTRIES)throw new IOException("entry budget exceeded");String owner=logicalOwner(e.getName());if(found.contains(owner))matches.computeIfAbsent(owner,x->new ArrayList<>()).add(e);}
+                ArchiveIndex cached=ARCHIVE_INDEXES.get(p);
+                if(cached!=null){
+                    BasicFileAttributes now=Files.readAttributes(p,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
+                    if(!sameSnapshot(cached,now)||!sha(p).equals(cached.sha256())){ARCHIVE_INDEXES.remove(p);cached=null;}
+                }
+                if(cached!=null){
+                    for(String owner:requested){
+                        List<EntrySpec> specs=cached.byOwner().get(owner);
+                        // The old exact-lookup gate intentionally ignored an
+                        // owner represented only by a multi-release variant.
+                        if(specs!=null&&specs.stream().anyMatch(e->e.name().equals(owner+".class")))
+                            matches.put(owner,materialize(zip,specs));
+                    }
+                    archiveIndexReuses++;
+                }else{
+                    for(String owner:requested){ZipEntry e=zip.getEntry(owner+".class");if(e!=null)matches.put(owner,new ArrayList<>(List.of(e)));}
+                    // A relevant closure archive is enumerated once here to detect all duplicates/MR variants.
+                    if(!matches.isEmpty()){
+                        Set<String> found=new HashSet<>(matches.keySet());matches.clear();
+                        Enumeration<? extends ZipEntry> en=zip.entries();int k=0;
+                        while(en.hasMoreElements()){ZipEntry e=en.nextElement();if(++k>MAX_ENTRIES)throw new IOException("entry budget exceeded");String owner=logicalOwner(e.getName());if(found.contains(owner))matches.computeIfAbsent(owner,x->new ArrayList<>()).add(e);}
+                        archiveEnumerations++;
+                    }
                 }
             }
             if(matches.isEmpty())return;
@@ -162,9 +203,12 @@ public class FindRecoveryDependencyInputsV5 {
             if(!METADATA.containsKey(p))METADATA.put(p,metadata(zip,p,label,archiveSha));
             for(var match:matches.entrySet()){
                 String owner=match.getKey();var entries=match.getValue();long base=entries.stream().filter(e->e.getName().equals(owner+".class")).count();
+                List<String> variants=entries.stream().filter(e->e.getName().startsWith("META-INF/versions/")).map(ZipEntry::getName).sorted().toList();
+                boolean explicit=!variants.isEmpty(); Map<String,Long> exactCounts=new HashMap<>();
+                for(ZipEntry e:entries)exactCounts.merge(e.getName(),1L,Long::sum);
                 for(ZipEntry entry:entries){
-                    Map<String,Object> hit=m("path",label,"archive_sha256",archiveSha,"entry",entry.getName(),"duplicate_exact_base_entries",base,"multi_release_variants",entries.stream().filter(e->e.getName().startsWith("META-INF/versions/")).map(ZipEntry::getName).sorted().toList(),"requires_explicit_release_policy",entries.stream().anyMatch(e->e.getName().startsWith("META-INF/versions/")),"zip_crc32",entry.getCrc(),"admissible_base",false);
-                    long exactCount=entries.stream().filter(e->e.getName().equals(entry.getName())).count();
+                    Map<String,Object> hit=m("path",label,"archive_sha256",archiveSha,"entry",entry.getName(),"duplicate_exact_base_entries",base,"multi_release_variants",variants,"requires_explicit_release_policy",explicit,"zip_crc32",entry.getCrc(),"admissible_base",false);
+                    long exactCount=exactCounts.get(entry.getName());
                     if(exactCount>1){hit.put("class_parse_failure","DUPLICATE_EXACT_ENTRY_BYTES_NOT_ATTRIBUTED_BY_NAME");HITS.computeIfAbsent(owner,k->new ArrayList<>()).add(hit);continue;}
                     try{
                         byte[] b=read(zip,entry,MAX_CLASS);ClassInfo ci=parse(b,entry.getName());String h=sha(b);CLASSES.putIfAbsent(h,ci);
@@ -178,18 +222,35 @@ public class FindRecoveryDependencyInputsV5 {
         catch(IOException e){ERRORS.add(m("path",label,"phase",enumerate?"initial_enumeration":"exact_closure_lookups","exception",e.getClass().getSimpleName()));}
     }
 
+    static boolean sameSnapshot(BasicFileAttributes a,BasicFileAttributes b){return a.isRegularFile()&&b.isRegularFile()&&a.size()==b.size()&&a.lastModifiedTime().equals(b.lastModifiedTime())&&Objects.equals(a.fileKey(),b.fileKey());}
+    static boolean sameSnapshot(ArchiveIndex i,BasicFileAttributes b){return b.isRegularFile()&&i.size()==b.size()&&i.modifiedMillis()==b.lastModifiedTime().toMillis()&&Objects.equals(i.fileKey(),b.fileKey());}
+
+    static List<ZipEntry> materialize(ZipFile zip,List<EntrySpec> specs)throws IOException{
+        List<ZipEntry> out=new ArrayList<>();
+        Map<String,Integer> counts=new HashMap<>();
+        for(EntrySpec spec:specs)counts.merge(spec.name(),1,Integer::sum);
+        for(EntrySpec spec:specs){
+            if(counts.get(spec.name())>1){
+                ZipEntry e=new ZipEntry(spec.name()); if(spec.crc()>=0)e.setCrc(spec.crc()); if(spec.size()>=0)e.setSize(spec.size()); out.add(e);
+            }else{
+                ZipEntry e=zip.getEntry(spec.name()); if(e==null)throw new IOException("indexed entry disappeared"); out.add(e);
+            }
+        }
+        return out;
+    }
+
     static ClassInfo parse(byte[] b,String entry)throws Exception{
         BytecodeIndex.Parser parser=new BytecodeIndex.Parser(b,entry,0);BytecodeIndex.Data d=parser.parse();
         TreeSet<String> refs=new TreeSet<>();
         for(int i=1;i<parser.cp.tags.length;i++){
             int t=parser.cp.tags[i];if(t==7)addType(refs,parser.cp.cls(i));
             if(t==9||t==10||t==11){var m=parser.cp.member(i);addType(refs,m.owner());descriptorOwners(refs,m.descriptor());}
-            if(t==16)descriptorOwners(refs,parser.cp.utf(parser.cp.pair(i)[0]));
+            if(t==16)descriptorOwners(refs,parser.cp.utf(parser.cp.first(i)));
         }
         for(String file:List.of("fields.csv","methods.csv"))for(var row:d.rows.get(file))descriptorOwners(refs,row.get(3));
         refs.remove(d.name);return new ClassInfo(d,parser.cp,refs);
     }
-    static void descriptorOwners(Set<String> refs,String text){Matcher m=Pattern.compile("L([^;<]+);").matcher(text);while(m.find())refs.add(m.group(1));}
+    static void descriptorOwners(Set<String> refs,String text){Matcher m=DESCRIPTOR_OWNER.matcher(text);while(m.find())refs.add(m.group(1));}
     static void addType(Set<String> refs,String text){if(text.startsWith("["))descriptorOwners(refs,text);else refs.add(text);}
     static String logicalOwner(String path){if(!path.endsWith(".class"))return "";if(path.startsWith("META-INF/versions/")){int slash=path.indexOf('/',18);if(slash<0)return "";try{if(Integer.parseInt(path.substring(18,slash))<9)return "";}catch(NumberFormatException e){return "";}path=path.substring(slash+1);}return path.substring(0,path.length()-6);}
     static Map<String,Object> metadata(ZipFile zip,Path p,String label,String hash)throws Exception{
@@ -231,8 +292,50 @@ public class FindRecoveryDependencyInputsV5 {
         Files.write(duplicate,db,StandardOpenOption.TRUNCATE_EXISTING);
         try(ZipFile z=new ZipFile(duplicate.toFile())){long count=Collections.list(z.entries()).stream().filter(e->e.getName().equals("a/H.class")).count();check(tests,"byte_identical_duplicate_entries_are_ambiguous",replacements==2&&count==2&&count!=1,m("fixture_sha256",sha(duplicate),"exact_occurrences",count));}
         byte[] unsupported=real.clone();unsupported[6]=0;unsupported[7]=99;rejected=false;try{parse(unsupported,"Bad.class");}catch(Exception e){rejected=true;}check(tests,"unsupported_class_major_rejected",rejected,null);
+        Path syntheticTree=Files.createTempDirectory("recovery-v5-synthetic-tree-");
+        try{
+            Path nested=syntheticTree.resolve("nested/archives"); Files.createDirectories(nested);
+            Path synthetic=nested.resolve("synthetic.jar");
+            String syntheticOwner=REFERRERS.get(0);
+            try(ZipOutputStream z=new ZipOutputStream(Files.newOutputStream(synthetic))){
+                for(int i=0;i<2048;i++){z.putNextEntry(new ZipEntry("fixture/generated/C"+i+".class"));z.write(real);z.closeEntry();}
+                for(String entry:List.of(syntheticOwner+".class","META-INF/versions/17/"+syntheticOwner+".class")){z.putNextEntry(new ZipEntry(entry));z.write(real);z.closeEntry();}
+            }
+            collect(new Root("synthetic-test",syntheticTree,"${TEMP}/recovery-v5-synthetic-tree",6,100,10,false));
+            check(tests,"synthetic_tree_archive_discovered",PATHS.containsKey(synthetic.toAbsolutePath().normalize()),m("path",synthetic.toString()));
+            int repetitions=7, beforeCount=0, afterCount=0;
+            ARCHIVE_INDEXES.remove(synthetic.toAbsolutePath().normalize());
+            long beforeStart=System.nanoTime();
+            for(int i=0;i<repetitions;i++)beforeCount+=enumerateCount(synthetic);
+            long beforeNanos=System.nanoTime()-beforeStart;
+            inspect(synthetic,"synthetic-test/nested/archives/synthetic.jar",Set.of(syntheticOwner),true);
+            long afterStart=System.nanoTime();
+            for(int i=0;i<repetitions;i++)afterCount+=cachedCount(synthetic);
+            long afterNanos=System.nanoTime()-afterStart;
+            check(tests,"synthetic_archive_index_reuses_exact_entry_set",beforeCount==afterCount&&ARCHIVE_INDEXES.containsKey(synthetic.toAbsolutePath().normalize()),m("entries_per_pass",beforeCount/repetitions,"uncached_nanos",beforeNanos,"cached_nanos",afterNanos,"repetitions",repetitions));
+            Map<String,List<ZipEntry>> beforeMatches=new TreeMap<>();
+            try(ZipFile z=new ZipFile(synthetic.toFile())){Enumeration<? extends ZipEntry> en=z.entries();while(en.hasMoreElements()){ZipEntry e=en.nextElement();String ownerName=logicalOwner(e.getName());if(ownerName.equals(syntheticOwner))beforeMatches.computeIfAbsent(ownerName,k->new ArrayList<>()).add(e);}}
+            List<String> beforeNames=beforeMatches.get(syntheticOwner).stream().map(ZipEntry::getName).toList();
+            List<String> cachedNames;
+            try(ZipFile z=new ZipFile(synthetic.toFile())){cachedNames=materialize(z,ARCHIVE_INDEXES.get(synthetic.toAbsolutePath().normalize()).byOwner().get(syntheticOwner)).stream().map(ZipEntry::getName).toList();}
+            check(tests,"synthetic_archive_order_and_mr_names_preserved",beforeNames.equals(cachedNames),m("entries",cachedNames));
+            List<Map<String,Object>> uncachedHits=List.copyOf(HITS.get(syntheticOwner)); HITS.remove(syntheticOwner);
+            inspect(synthetic,"synthetic-test/nested/archives/synthetic.jar",Set.of(syntheticOwner),false);
+            check(tests,"synthetic_cached_archive_results_identical",json(uncachedHits).equals(json(HITS.get(syntheticOwner))),null);
+            long reuseBeforeMutation=archiveIndexReuses; byte[] mutated=Files.readAllBytes(synthetic); mutated[mutated.length-1]^=1; Files.write(synthetic,mutated,StandardOpenOption.TRUNCATE_EXISTING);
+            inspect(synthetic,"synthetic-test/nested/archives/synthetic.jar",Set.of(syntheticOwner),false);
+            check(tests,"synthetic_archive_mutation_invalidates_index",archiveIndexReuses==reuseBeforeMutation,null);
+            System.out.println("synthetic archive benchmark: uncached_nanos="+beforeNanos+" cached_nanos="+afterNanos+" repetitions="+repetitions+" entries_per_pass="+(beforeCount/repetitions));
+        }finally{
+            deleteTree(syntheticTree);
+            PATHS.clear(); ROOT_REPORTS.clear(); ARCHIVES.clear(); ERRORS.clear(); HITS.clear(); METADATA.clear(); HASHES.clear(); CLASSES.clear(); ARCHIVE_INDEXES.clear();
+            archiveEnumerations=0; archiveIndexReuses=0; cachedIndexEntries=0; totalEntries=0;
+        }
         return tests;
     }
+    static int enumerateCount(Path p)throws Exception{int n=0;try(ZipFile z=new ZipFile(p.toFile())){Enumeration<? extends ZipEntry> en=z.entries();while(en.hasMoreElements())n++;}return n;}
+    static int cachedCount(Path p)throws Exception{try(ZipFile ignored=new ZipFile(p.toFile())){ArchiveIndex i=ARCHIVE_INDEXES.get(p.toAbsolutePath().normalize());if(i==null)throw new IOException("missing synthetic archive index");return i.entries();}}
+    static void deleteTree(Path root)throws Exception{if(!Files.exists(root))return;try(var st=Files.walk(root)){for(Path p:st.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
     static void check(List<Object> list,String name,boolean ok,Object evidence)throws Exception{if(!ok)throw new IOException("validation failed: "+name);list.add(m("name",name,"passed",true,"evidence",evidence));}
     static String sha(Path p)throws Exception{MessageDigest md=MessageDigest.getInstance("SHA-256");try(InputStream in=Files.newInputStream(p)){byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1)md.update(b,0,n);}return HexFormat.of().formatHex(md.digest());}
     static String sha(byte[] b)throws Exception{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b));}
