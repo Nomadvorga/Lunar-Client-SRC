@@ -7,13 +7,62 @@ class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
 
-The [fourth coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-004.json)
-preserves the baseline index reference and adds four independently reviewed
-contributions. The [first ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions.json)
+The [fifth coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-005.json)
+preserves the baseline index reference, four accepted contributions and three
+independently reviewed zero-admission findings. The [first ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions.json)
 and [second ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-002.json), together with
-the [third ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-003.json),
-remain byte-identical. The other ten source assignments await independent
+the [third ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-003.json)
+and [fourth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-004.json),
+remain byte-identical. Seven of fourteen source assignments have been reviewed;
+the other seven await independent
 review. Historical launch baselines are not used as current totals.
+
+## Three reviewed proposals with no admission
+
+The sealed [API](apollo-api-v9.md), [runtime](apollo-runtime-v9.md) and
+[session](client-session-v9.md) proposals were published together at
+`ff7949cd988fe8181078842ef90c826f8be27c9e`. Independent review admits **zero
+classes and zero complete source units** from these blocks. The total remains
+595; findings about unavailable suppliers or source representations are not
+structural matches.
+
+The API check accounts for 146 saved source owners and 201 current original
+class names using the saved source bytes, original entry hashes and conservative
+reservations. Its two offline Node attempts exited 1 and 0. No target compilation,
+JVM process, candidate or oracle report exists. The raw label for 168 reserved
+but unconfirmed entries remains preserved, with its meaning clarified: 92
+historical holders plus 76 other reservations. The launch total 453 is historical.
+
+The runtime block preserves twelve raw sources and fifteen original static
+classes. One source with two local declaration repairs remains uncompiled.
+Actual method descriptors require
+`org/spongepowered/configurate/CommentedConfigurationNode`; a genuine supplier
+was not established by six bounded filename searches. Those results are not
+an exhaustive disk search. The three JDK 8 children are version or disassembly
+observations. Two failed evidence finalizers remain failures, and seven
+unexecuted candidate stages are not transformation no-ops.
+
+The session block preserves three original profile classes with major version
+60 and parent `java.lang.Record`, but class attributes `BootstrapMethods` and
+`InnerClasses` only. All fields, methods and physical attribute bytes were
+independently checked. Four selected installed-javac source members and their
+exact witness lines support a local representation stop; they do not establish
+all-compiler impossibility or identify the original compiler. No candidate or
+actual oracle MISMATCH/UNRESOLVED result exists. The three build copies are
+originals, not compiler emissions. Only the four selected compiler-source ZIP
+payloads were expanded and CRC-checked; the complete ZIP directory and local
+headers were checked without claiming expansion of unselected payloads.
+
+The first artifact/current-only check passed for **148 unique hashes**. The
+initial protected check failed on the already identified later `.gitignore`
+change; that failure and the native receipt remain unchanged. A context-qualified
+check passed for **110 unique protected paths across 124 genuine pair rows**,
+and a separate check verified the single current context hash. Whole-context
+immutability is not claimed. Seven late first-use pair rows, one current-only
+PowerShell executable pin, early inline session observations, unavailable paths,
+reconstructed after-use driver provenance and unknown wrapper exits retain
+their qualifications. Unavailable paths and unhashed source-availability rows
+were never promoted into file-protection pins.
 
 ## Lifecycle settings closure
 
