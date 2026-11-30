@@ -1,22 +1,51 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Independent review has admitted **94 new classes: seven ordinary and 87 adapted**
-from the sealed event, mathematical, input-control, lifecycle and HUD-editor proposals. The current disjoint total is
-**596 classes: 286 ordinary and 310 adapted**, approximately 3.42% of the 17,432 main-JAR
+Independent review has admitted **95 new classes: seven ordinary and 88 adapted**
+from the sealed event, mathematical, input-control, lifecycle, HUD-editor and common proposals. The current disjoint total is
+**597 classes: 286 ordinary and 311 adapted**, approximately 3.42% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
 
-The [sixth coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-006.json)
-preserves the baseline index reference, five accepted contributions and three
+The [seventh coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-007.json)
+preserves the baseline index reference, six accepted contributions and three
 independently reviewed zero-admission findings. The [first ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions.json)
 and [second ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-002.json), together with
 the [third ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-003.json)
 and [fourth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-004.json),
-plus the [fifth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-005.json),
-remain byte-identical. Eight of fourteen source assignments have been reviewed;
-the other six await independent
+plus the [fifth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-005.json)
+and [sixth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-006.json),
+remain byte-identical. Nine of fourteen source assignments have been reviewed;
+the other five await independent
 review. Historical launch baselines are not used as current totals.
+
+## Common: one complete adapted enum
+
+The [common proposal](APOLLO-COMMON-V9.md), published at
+`3eb99ce6f86387e7be033b3ff79553db2fe36ae2`, adds one complete `MinecraftVersion`
+source unit. Its unchanged source was the actual input to one successful javac 8
+invocation, with empty explicit classpath and sourcepath. No original target
+implementation was supplied to the compiler. The original-JAR comparison failed
+for the raw class and passed for the complete adapted singleton. The separate
+raw-directory-versus-adapted-directory comparison remains a failing preservation
+diagnostic, not an original-JAR acceptance gate.
+
+Independent byte inspection checked all eight methods. Four methods are byte
+no-ops; four retain identical instructions and change only eight `StackMapTable`
+frames, removing sixteen dead local slots. Constant-pool and all other class
+bytes are preserved. Four recorded identity carries were not executable adapter
+invocations. All eleven saved JDK process records and their actual exits remain
+preserved, together with seven complete owned archives and all 42 build files.
+
+The first current-byte suites passed for **141 artifact/current-only hashes**,
+**37 genuine unchanged protected paths** and one separate current `.gitignore`
+hash. The exact later context change was qualified before these suites; no
+unqualified protected suite was run or represented as failed. Twelve JDK 8
+extension-file observations are current-only and two mandatory first reads remain
+late. The default JDK lookup and environment observations do not establish an
+exhaustive compiler access trace. The
+[common admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/apollo-common-v9/accepted-classes.json)
+and its preserved receipts keep these timing and context qualifications.
 
 ## Three reviewed proposals with no admission
 

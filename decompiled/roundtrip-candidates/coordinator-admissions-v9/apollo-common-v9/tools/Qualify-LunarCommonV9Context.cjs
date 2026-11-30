@@ -1,0 +1,19 @@
+'use strict';
+// Classify the already known context change before the first common current-byte suite.
+const fs=require('node:fs'),cp=require('node:child_process'),A=require('node:assert/strict'),crypto=require('node:crypto');
+const prefix='C:/Users/PC/AppData/Local/Temp/opencode/common-v9-main-';
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),j=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const names=['qualified-pair-projection','drift-current-projection','context-qualification'];for(const n of names)A(!fs.existsSync(prefix+n+'.json'),'Completed qualification exists; do not replay');
+const original=j(prefix+'pair-projection.json'),review=j(prefix+'review.json');A.equal(review.status,'SAVED_COMMON_VERSION1_NATIVE_BINDINGS_REVIEWED');
+const rows=original.pairs.filter(r=>/[\\/]\.gitignore$/i.test(r.path));A.equal(rows.length,1);const row=rows[0];
+const commit='ca5aa5d5e3ab3ca908e700b2ca489a3f1c090d6a',before=cp.execFileSync('git',['show',commit+'^:.gitignore']),after=cp.execFileSync('git',['show',commit+':.gitignore']);
+A.equal(sha(before),row.beforeSha256);A.equal(row.beforeSha256,row.afterSha256);A.equal(sha(after),'4dbc0deabe1ce924f9936f9ee0cd576f13da9c1919910f12d2c43214cc7a661b');A(fs.readFileSync('.gitignore').equals(after));
+const addition='!/decompiled/roundtrip-candidates/input-controls-v8/evidence/logs/\n';
+A(after.equals(Buffer.from(before.toString('utf8').replace('!/decompiled/roundtrip-candidates/input-controls-v7/evidence/logs/\n','!/decompiled/roundtrip-candidates/input-controls-v7/evidence/logs/\n'+addition))));
+const date=cp.execFileSync('git',['show','-s','--format=%cI',commit],{encoding:'utf8'}).trim(),terminal=row.nativeObservations.find(x=>x.timing==='terminal-after-check');A(terminal);A(Date.parse(date)>Date.parse(terminal.pin_utc));
+const pairs=original.pairs.filter(r=>r!==row);A.equal(pairs.length,37);
+const qualified={schema:'main-common-v9-context-qualified-current-pairs-v1',source_projection:prefix+'pair-projection.json',source_projection_sha256:sha(fs.readFileSync(prefix+'pair-projection.json')),pairs};
+const current={schema:'main-common-v9-context-drift-current-pin-v1',files:[{path:row.path,sha256:sha(after),bytes:after.length,timing:'Current bytes after the known later context commit; not a historical unchanged pair'}]};
+const report={schema:'main-common-v9-context-qualification-v1',status:'KNOWN_LATER_GITIGNORE_CONTEXT_DRIFT_PRESERVED',qualification_precedes_first_generic_common_hash_suites:true,unqualified_generic_protected_hash_check:{status:'NOT_RUN',reason:'Known context drift was classified before testing; no failed suite is invented'},native_row_preserved:row,known_change:{commit,committed_at:date,before_git_object:commit+'^:.gitignore',after_git_object:commit+':.gitignore',current_sha256:sha(after),current_bytes:after.length,exact_added_line:addition.trim(),native_terminal_before_known_commit:true},qualified_unchanged_current_pair_rows:37,context_drift_rows:1,original_current_only_environment_pins:12,qualified_late_pair_rows:pairs.filter(r=>!r.prospectiveFirstUseProtection).length,whole_context_unchanged:false,native_terminal_claim_unchanged_at_its_own_time_preserved:true,reviewer_replayed:false,successful_hash_check_replayed:false,native_evidence_edited:false,compiler_or_oracle_invoked:false,note:'The exact later context addition concerns preservation of historical v8 logs. It is separate from source/compiler/tool/class bytes. Native evidence and original independent projections remain unchanged.'};
+function write(n,v){const b=JSON.stringify(v,null,2)+'\n';fs.writeFileSync(prefix+n+'.json',b,{flag:'wx'});A.equal(fs.readFileSync(prefix+n+'.json','utf8'),b);}
+write(names[0],qualified);write(names[1],current);write(names[2],report);console.log(JSON.stringify({status:report.status,qualified_pair_rows:pairs.length,current_only_environment:12,context_drift_rows:1,unqualified_suite:'NOT_RUN',whole_context_unchanged:false}));
