@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth- and tenth-campaign admissions have added **119 new classes: 23 ordinary and 96 adapted**
+Verified ninth- and tenth-campaign admissions have added **120 new classes: 24 ordinary and 96 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**621 classes: 302 ordinary and 319 adapted**, approximately 3.56% of the 17,432 main-JAR
+**622 classes: 303 ordinary and 319 adapted**, approximately 3.57% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -117,6 +117,22 @@ Color Saturation remains blocked by the genuine checked-exception bridge conflic
 Fog stopped at unsupported type-annotation metadata. Failed hypotheses, missing
 historical wrapper logs, and after-first-read timing qualifications are retained.
 Runtime behavior and whole-client readiness remain unknown.
+
+## HUD editor v10: one ordinary generic value component
+
+The [eighth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-008.json)
+adds one complete ordinary source unit: the editor's abstract generic value
+component base. Its unchanged 860-byte source is byte-identical to the actual
+JDK 17 compiler input. The complete emitted owner closure contains exactly the
+one selected class; untouched javac output is retained byte-for-byte, and the
+saved full strict report has 1 MATCH with no mismatch, unresolved, missing,
+errors or differences. The exact three-entry genuine declaration archive omits
+the selected implementations, and native/behavioral execution was not attempted.
+
+This is an editor helper only, not a complete editor or HUD feature. Historical
+pin timing qualifications remain; compile-time inheritance/annotation suppliers
+do not establish runtime dependency closure. Original source text, runtime
+behavior and whole-client readiness remain unproven.
 
 ## Configuration: one complete adapted source unit
 

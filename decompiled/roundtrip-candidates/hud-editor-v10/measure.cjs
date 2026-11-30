@@ -1,0 +1,25 @@
+'use strict';
+const w=require('./proof.cjs'),s=w.load(w.own+'/evidence/selection.json'),dep=w.load(w.own+'/evidence/dependency-selection.json');
+if(w.fs.existsSync(w.abs(w.build)))throw Error('Fresh build required');
+const dest=w.build+'/trial-01';for(const d of ['empty-sourcepath','empty-classpath','raw'])w.fs.mkdirSync(w.abs(dest+'/'+d),{recursive:true});
+const oracle='fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java';
+w.run('01-compile-frozen-oracle',w.javac,['-J-Xmx256m','--release','17','-proc:none','-implicit:none','-g:none','-encoding','UTF-8','-sourcepath',w.abs(dest+'/empty-sourcepath'),'-classpath',w.abs(dest+'/empty-classpath'),'-d',w.abs(w.build+'/tools'),w.abs(oracle)],[oracle]);
+w.json(w.own+'/evidence/oracle-archive.json',w.zipStage('frozen-oracle',w.build+'/tools'));
+w.run('02-java-version',w.java,['-Xmx256m','-version']);w.run('03-javac-version',w.javac,['-J-Xmx256m','-version']);
+w.run('04-original-disassembly',w.javap,['-J-Xmx256m','-v','-p','-c','-s','-classpath',w.abs('lunar-original.jar'),s.owner.replaceAll('/','.')],['lunar-original.jar']);
+w.write(w.own+'/evidence/trial-01/compiler-input/'+s.owner+'.java',w.read(s.source.observation));
+const argv=['-J-Xmx512m','--release','17','-proc:none','-implicit:none','-g:none','-encoding','UTF-8','-verbose','-sourcepath',w.abs(dest+'/empty-sourcepath'),'-classpath',dep.orderedClasspath.map(w.abs).join(w.path.delimiter),'-d',w.abs(dest+'/raw'),w.abs(s.source.observation)];
+w.json(w.own+'/evidence/trial-01/hypothesis-before-compile.json',{registeredUtc:new Date().toISOString(),number:1,selection:w.pin(w.own+'/evidence/selection.json'),source:w.pin(s.source.observation),argv,orderedClasspath:dep.orderedClasspath.map(p=>w.pin(p)),expected:s.expectedEmitted,optionalSubset:null,allInputsFrozen:true});
+const compilerExit=w.run('05-target-compile',w.javac,argv,[s.source.observation,...dep.orderedClasspath],[0,1]);
+const archive=w.zipStage('trial-01-raw',dest+'/raw'),emitted=archive.entries.map(e=>e.entry).sort();
+w.json(w.own+'/evidence/trial-01/compiler-summary.json',{exit:compilerExit,source:w.pin(s.source.observation),archive,emitted,expected:s.expectedEmitted,complete:JSON.stringify(emitted)===JSON.stringify(s.expectedEmitted),allOutputsPreserved:true});
+if(!emitted.length){w.json(w.own+'/evidence/measurement-complete.json',{compilerExit,emitted:[],accepted:[],targetHypotheses:1,strictInvocations:0,reason:'No emitted class; strict status is not invented.'});process.exit(0);}
+const report=w.build+'/trial-01-raw.strict.json';
+const strictExit=w.run('06-raw-strict',w.java,['-Xmx512m','-cp',w.abs(w.build+'/tools'),'RecoveredClassVerifier','--original',w.abs('lunar-original.jar'),'--recompiled',w.abs(dest+'/raw'),'--output',w.abs(report)],['lunar-original.jar',oracle,...w.files(dest+'/raw'),...w.files(w.build+'/tools')],[0,1]);
+w.write(w.own+'/evidence/trial-01/full.strict.json',w.read(report));const strict=w.load(report);
+w.json(w.own+'/evidence/trial-01/selected.strict.json',{...Object.fromEntries(Object.entries(strict).filter(([k])=>k!=='original_only')),fullReport:w.pin(w.own+'/evidence/trial-01/full.strict.json'),originalOnlyRetained:true});
+w.run('07-candidate-disassembly',w.javap,['-J-Xmx256m','-v','-p','-c','-s','-classpath',w.abs(dest+'/raw'),s.owner.replaceAll('/','.')],w.files(dest+'/raw'));
+w.json(w.own+'/evidence/trial-01/transformation-ledger.json',{nativeAdapters:0,classes:emitted.map(entry=>({entry,rawSha256:archive.entries.find(x=>x.entry===entry).sha256,finalSha256:archive.entries.find(x=>x.entry===entry).sha256,classification:'ordinary-untouched-javac',orderedStages:[],noopStages:[]})),flagsPatched:false,metadataStripped:false,codeOrFramesGrafted:false});
+const accepted=compilerExit===0&&strictExit===0&&strict.selected_scope_matches===true&&strict.selected===emitted.length&&strict.matched===emitted.length&&strict.unresolved===0&&strict.mismatched===0&&strict.original_missing===0&&strict.errors.length===0&&JSON.stringify(emitted)===JSON.stringify(s.expectedEmitted)?emitted:[];
+w.json(w.own+'/evidence/measurement-complete.json',{finishedUtc:new Date().toISOString(),targetHypotheses:1,optionalSubsetCompilations:0,compilerExit,emitted,strictExit,policy:'resolved-class-structure-v1',matched:strict.matched,mismatched:strict.mismatched,unresolved:strict.unresolved,missing:strict.original_missing,errors:strict.errors,accepted,ordinary:accepted.length,adapted:0,completeSourceUnits:accepted.length?1:0,partialUnits:0,mixedUnits:0,rawArchive:archive});
+console.log(JSON.stringify({compilerExit,strictExit,emitted:emitted.length,matched:strict.matched,mismatched:strict.mismatched,accepted:accepted.length}));

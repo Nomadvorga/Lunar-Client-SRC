@@ -13,17 +13,20 @@ for (let i = 0; i < args.length; i++) {
     excludedPrefixes.push(args[++i].replace(/\\/g, '/'));
   } else {
     const p = args[i];
-  const b = fs.readFileSync(p);
-  for (const r of [...JSON.parse(b.toString('utf8').replace(/^\uFEFF/, '')).files,
-    {path: p, bytes: b.length, sha256: sha(b)}]) {
-    const byteLength = r.bytes === undefined ? r.length : r.bytes;
-    assert(Number.isSafeInteger(byteLength) && byteLength >= 0);
-    if (r.bytes !== undefined && r.length !== undefined) assert.equal(r.bytes, r.length);
-    const normalized = {path: r.path, bytes: byteLength, sha256: r.sha256};
-    if (excludedPrefixes.some(prefix => normalized.path.replace(/\\/g, '/').startsWith(prefix))) continue;
-    if (rows.has(normalized.path)) assert.deepEqual(rows.get(normalized.path), normalized);
-    rows.set(normalized.path, normalized);
-  }
+    const b = fs.readFileSync(p);
+    const inventory = JSON.parse(b.toString('utf8').replace(/^\uFEFF/, ''));
+    const listed = inventory.files ?? inventory.rows;
+    assert(Array.isArray(listed), 'inventory must contain files or rows');
+    if (inventory.files !== undefined && inventory.rows !== undefined) assert.deepEqual(inventory.files, inventory.rows);
+    for (const r of [...listed, {path: p, bytes: b.length, sha256: sha(b)}]) {
+      const byteLength = r.bytes === undefined ? r.length : r.bytes;
+      assert(Number.isSafeInteger(byteLength) && byteLength >= 0);
+      if (r.bytes !== undefined && r.length !== undefined) assert.equal(r.bytes, r.length);
+      const normalized = {path: r.path, bytes: byteLength, sha256: r.sha256};
+      if (excludedPrefixes.some(prefix => normalized.path.replace(/\\/g, '/').startsWith(prefix))) continue;
+      if (rows.has(normalized.path)) assert.deepEqual(rows.get(normalized.path), normalized);
+      rows.set(normalized.path, normalized);
+    }
   }
 }
 assert(rows.size > 0);

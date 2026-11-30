@@ -1,0 +1,16 @@
+'use strict';
+const w=require('./proof.cjs');
+const readFirst=['decompiled/roundtrip-candidates/cycle-v10-coordination/README.md','decompiled/roundtrip-candidates/cycle-v9-coordination/reserved-inputs.json','decompiled/roundtrip-candidates/hud-editor-v9/RESULT.md','decompiled/roundtrip-candidates/hud-editor-v8/RESULT.md','fabric-mod/docs/deobfuscation/roundtrip/ACCELERATION-RESEARCH.md','fabric-mod/docs/deobfuscation/HUD-EDITOR.md','fabric-mod/docs/deobfuscation/HUD-PLACEMENT.md','decompiled/roundtrip-candidates/hud-editor-v9/evidence/contract-frontier.json','decompiled/roundtrip-candidates/cycle-index-v8/class-index.json','decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-008.json'];
+for(const p of readFirst)w.pin(p,'coordination-or-prior-evidence','after-first-read-before-discovery-use');
+for(const p of ['lunar-original.jar','fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java',process.execPath])w.pin(p,'before-new-discovery');
+if(w.hash('lunar-original.jar')!=='6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441')throw Error('original drift');
+const reserved=new Set(w.load(readFirst[1]).reserved_entries.map(x=>typeof x==='string'?x:x.entry));
+const addEntries=(x)=>{if(!x||typeof x!=='object')return;if(typeof x.entry==='string'&&x.entry.endsWith('.class'))reserved.add(x.entry);for(const v of Object.values(x))if(v&&typeof v==='object')Array.isArray(v)?v.forEach(addEntries):addEntries(v);};
+addEntries(w.load(readFirst[8]));const a=w.load(readFirst[9]);for(const c of a.contributions){w.pin(c.path,'admitted-ninth-cycle-reservations');addEntries(w.load(c.path));}
+const pending=['client-values-v9','network-rules-v9','hud-modules-v9','render-resource-v9'];
+for(const scope of pending){const p='decompiled/roundtrip-candidates/'+scope+'/accepted-classes.json';if(w.fs.existsSync(w.abs(p))){w.pin(p,'sealed-pending-selection');addEntries(w.load(p));}else{const dir='decompiled/roundtrip-candidates/'+scope;for(const f of w.files(dir).filter(p=>/accepted.*\.json$/.test(p))){w.pin(f,'sealed-pending-selection');addEntries(w.load(f));}}}
+const jar=w.zipRead('lunar-original.jar'),H='com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO',rows=[];
+for(const [entry,f]of jar){if(!entry.startsWith(H+'/')||!entry.endsWith('.class')||entry.includes('$'))continue;const owner=entry.slice(0,-6),closure=[...jar.keys()].filter(e=>e===entry||e.startsWith(owner+'$')&&e.endsWith('.class')).sort(),b=f(),c=w.info(b),source='decompiled/render-complete/raw/'+owner+'.java';rows.push({entry,sha256:w.sha(b),closure,reserved:closure.filter(e=>reserved.has(e)),source,sourceExists:w.fs.existsSync(w.abs(source)),...c});}
+const frontier=w.load(readFirst[7]).rows.filter(r=>r.reserved?.length===0||!reserved.has(r.entry)).map(r=>({entry:r.entry,methods:r.methods.map(m=>m.name),refs:r.declarationReferences,unsupported:r.unsupported,closure:r.closure}));
+w.json(w.own+'/evidence/discovery.json',{observedUtc:new Date().toISOString(),baseline:598,reserved:[...reserved].sort(),hudPlacementRows:rows,priorInterfaceFrontier:frontier});
+console.log(JSON.stringify({placement:rows.filter(r=>!r.reserved.length).map(r=>({entry:r.entry,methods:r.methods.length,fields:r.fields.length,closure:r.closure.length,attributes:r.attributes})),frontier},null,2));
