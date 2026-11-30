@@ -101,14 +101,28 @@ function reorder(bytes, order, expected={}) {
     exact_block_multiset_preserved:true,external_bytes_preserved:true,compiled:false,strict_compared:false,accepted:false}};
 }
 
+function indexProposals(proposed) {
+  const byOwner=new Map();
+  for(const row of proposed) {
+    // Preserve legacy .find() failure timing for malformed JSON null entries by
+    // letting the caller use the original scan path for this array.
+    if(row===null) return null;
+    if(!byOwner.has(row.owner)) byOwner.set(row.owner,row);
+  }
+  return byOwner;
+}
+
 function run(root, manifestPin, outputDirectory) {
   const reader=pinnedReader(root), manifest=reader.json(manifestPin);
   check(manifest.schema==='source-declaration-order-input-v1'&&Array.isArray(manifest.selections)&&manifest.selections.length>0&&manifest.selections.length<=64,'Source order manifest schema/bounds');
   const research=reader.json(manifest.proposal_file), sourcePins=new Map(), outputs=[], identities=new Set();
   check(research.schema==='declaration-order-research-v1'&&research.status==='RESEARCH_ONLY_NO_PROMOTION'&&Array.isArray(research.proposed),'Pinned proposal schema');
+  // Keep the cheaper original path for tiny manifests; avoid repeated full scans once
+  // the proposal pool is materially larger than the selected ordering hypotheses.
+  const proposalByOwner=research.proposed.length>manifest.selections.length*2 ? indexProposals(research.proposed) : null;
   const rootReal=fs.realpathSync(root), sourceRecords=[];
   for(const selection of manifest.selections) {
-    const proposal=research.proposed.find(r=>r.owner===selection.owner);
+    const proposal=proposalByOwner ? proposalByOwner.get(selection.owner) : research.proposed.find(r=>r.owner===selection.owner);
     check(proposal&&!identities.has(selection.owner),'Missing/duplicate owner proposal'); identities.add(selection.owner);
     const pin=selection.source;
     check(pin&&typeof pin.path==='string'&&!/[\\:\x00-\x1f]/.test(pin.path)&&!pin.path.split('/').some(s=>!s||s==='.'||s==='..')&&hashPattern.test(pin.sha256||''),'Unsafe source pin');
@@ -143,7 +157,7 @@ function run(root, manifestPin, outputDirectory) {
   return {outputDirectory:rel,source_count:sourceRecords.length,block_count:sourceRecords.reduce((n,s)=>n+s.members.length,0),new_accepted_classes:0,audit_sha256:digest(outputs.at(-1).bytes)};
 }
 
-module.exports={mask,inspect,reorder,run};
+module.exports={mask,inspect,reorder,indexProposals,run};
 if(require.main===module) {
   try { check(process.argv.length===4,'Usage: node order-source.cjs <pinned-manifest.json> <new-output-directory>'); const name=process.argv[2]; console.log(JSON.stringify(run(process.cwd(),{path:name,sha256:digest(fs.readFileSync(name))},process.argv[3]))); }
   catch(error) { console.error(error.stack); process.exitCode=1; }

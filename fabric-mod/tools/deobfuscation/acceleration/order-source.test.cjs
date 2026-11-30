@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'), assert=require('node:assert/strict');
-const {inspect,reorder}=require('./order-source.cjs');
+const {inspect,reorder,indexProposals}=require('./order-source.cjs');
 const {digest}=require('./plan.cjs');
 const source=(extra='',gap='\n\n')=>Buffer.from('/* outer retained */\npackage example;\npublic class Parent {\n  private int outer;\n'+extra+'  public static class Left extends Parent {\n    private String text = "} class not-a-declaration";\n  }'+gap+'  public static class Right extends Parent {\n    int value;\n  }\n}\n');
 test('moves exact declarations while preserving prefix suffix and slot gaps',()=>{
@@ -31,6 +31,19 @@ test('rejects missing duplicated foreign and no-op permutation members',()=>{
  for(const order of [['Left'],['Left','Left'],['Right','Foreign'],['Left','Right']]) assert.throws(()=>reorder(source(),order));
 });
 test('rejects owner or source hash drift',()=>{
- assert.throws(()=>reorder(source(),['Right','Left'],{owner:'example/Other'}));
- assert.throws(()=>reorder(source(),['Right','Left'],{sha256:'0'.repeat(64)}));
+  assert.throws(()=>reorder(source(),['Right','Left'],{owner:'example/Other'}));
+  assert.throws(()=>reorder(source(),['Right','Left'],{sha256:'0'.repeat(64)}));
+});
+test('proposal index is equivalent to first-match ordering lookup',()=>{
+  const proposed=Array.from({length:100000},(_,i)=>({owner:'unused/'+i,marker:i}));
+  proposed.push({owner:'selected/duplicate',marker:'first'});
+  proposed.push({owner:'selected/duplicate',marker:'later'});
+  const selections=['selected/duplicate','unused/99999','missing/owner'];
+  const expected=selections.map(owner=>proposed.find(row=>row.owner===owner));
+  const byOwner=indexProposals(proposed);
+  const actual=selections.map(owner=>byOwner.get(owner));
+  assert.deepEqual(actual,expected);
+  assert.equal(byOwner.get('selected/duplicate').marker,'first');
+  assert.equal(byOwner.get('missing/owner'),undefined);
+  assert.equal(indexProposals([{owner:'before-null'},null,{owner:'after-null'}]),null);
 });
