@@ -1,0 +1,193 @@
+Classfile jar:file:/D:/projects/Lunar-client-crack/lunar-original.jar!/com/lunarclient/apollo/util/Ranges.class
+  Last modified 01.01.1980; size 1064 bytes
+  MD5 checksum ef51f2002abe04fd6f0509cb8b3280f1
+public final class com.lunarclient.apollo.util.Ranges
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+   #1 = String             #21            //  and
+   #2 = String             #22            //  must be between
+   #3 = String             #23            //  must be greater than 0
+   #4 = String             #24            //  must be positive
+   #5 = Class              #41            // com/lunarclient/apollo/util/Ranges
+   #6 = Class              #42            // java/lang/IllegalArgumentException
+   #7 = Class              #43            // java/lang/Object
+   #8 = Class              #44            // java/lang/String
+   #9 = Class              #45            // java/lang/StringBuilder
+  #10 = Methodref          #6.#17         // java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+  #11 = Methodref          #7.#16         // java/lang/Object."<init>":()V
+  #12 = Methodref          #9.#16         // java/lang/StringBuilder."<init>":()V
+  #13 = Methodref          #9.#18         // java/lang/StringBuilder.append:(F)Ljava/lang/StringBuilder;
+  #14 = Methodref          #9.#19         // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #15 = Methodref          #9.#20         // java/lang/StringBuilder.toString:()Ljava/lang/String;
+  #16 = NameAndType        #33:#26        // "<init>":()V
+  #17 = NameAndType        #33:#32        // "<init>":(Ljava/lang/String;)V
+  #18 = NameAndType        #37:#27        // append:(F)Ljava/lang/StringBuilder;
+  #19 = NameAndType        #37:#31        // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #20 = NameAndType        #46:#25        // toString:()Ljava/lang/String;
+  #21 = Utf8                and
+  #22 = Utf8                must be between
+  #23 = Utf8                must be greater than 0
+  #24 = Utf8                must be positive
+  #25 = Utf8               ()Ljava/lang/String;
+  #26 = Utf8               ()V
+  #27 = Utf8               (F)Ljava/lang/StringBuilder;
+  #28 = Utf8               (FFFLjava/lang/String;)F
+  #29 = Utf8               (FLjava/lang/String;)F
+  #30 = Utf8               (ILjava/lang/String;)I
+  #31 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #32 = Utf8               (Ljava/lang/String;)V
+  #33 = Utf8               <init>
+  #34 = Utf8               Code
+  #35 = Utf8               LineNumberTable
+  #36 = Utf8               StackMapTable
+  #37 = Utf8               append
+  #38 = Utf8               checkPositive
+  #39 = Utf8               checkRange
+  #40 = Utf8               checkStrictlyPositive
+  #41 = Utf8               com/lunarclient/apollo/util/Ranges
+  #42 = Utf8               java/lang/IllegalArgumentException
+  #43 = Utf8               java/lang/Object
+  #44 = Utf8               java/lang/String
+  #45 = Utf8               java/lang/StringBuilder
+  #46 = Utf8               toString
+{
+  public static float checkRange(float, float, float, java.lang.String);
+    descriptor: (FFFLjava/lang/String;)F
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=4, args_size=4
+         0: fload_0
+         1: fload_1
+         2: fcmpg
+         3: ifge          52
+         6: fload_0
+         7: fload_2
+         8: fcmpl
+         9: iflt          52
+        12: new           #6                  // class java/lang/IllegalArgumentException
+        15: dup
+        16: new           #9                  // class java/lang/StringBuilder
+        19: dup
+        20: invokespecial #12                 // Method java/lang/StringBuilder."<init>":()V
+        23: aload_3
+        24: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        27: ldc           #2                  // String  must be between
+        29: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        32: fload_1
+        33: invokevirtual #13                 // Method java/lang/StringBuilder.append:(F)Ljava/lang/StringBuilder;
+        36: ldc           #1                  // String  and
+        38: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        41: fload_2
+        42: invokevirtual #13                 // Method java/lang/StringBuilder.append:(F)Ljava/lang/StringBuilder;
+        45: invokevirtual #15                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        48: invokespecial #10                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        51: athrow
+        52: fload_0
+        53: freturn
+      LineNumberTable:
+        line 46: 0
+        line 47: 52
+      StackMapTable: number_of_entries = 1
+        frame_type = 248 /* chop */
+          offset_delta = 52
+
+  public static int checkPositive(int, java.lang.String);
+    descriptor: (ILjava/lang/String;)I
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=2, args_size=2
+         0: iload_0
+         1: ifge          31
+         4: new           #6                  // class java/lang/IllegalArgumentException
+         7: dup
+         8: new           #9                  // class java/lang/StringBuilder
+        11: dup
+        12: invokespecial #12                 // Method java/lang/StringBuilder."<init>":()V
+        15: aload_1
+        16: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        19: ldc           #4                  // String  must be positive
+        21: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        24: invokevirtual #15                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        27: invokespecial #10                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        30: athrow
+        31: iload_0
+        32: ireturn
+      LineNumberTable:
+        line 61: 0
+        line 62: 31
+      StackMapTable: number_of_entries = 1
+        frame_type = 250 /* chop */
+          offset_delta = 31
+
+  public static int checkStrictlyPositive(int, java.lang.String);
+    descriptor: (ILjava/lang/String;)I
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=2, args_size=2
+         0: iload_0
+         1: ifgt          31
+         4: new           #6                  // class java/lang/IllegalArgumentException
+         7: dup
+         8: new           #9                  // class java/lang/StringBuilder
+        11: dup
+        12: invokespecial #12                 // Method java/lang/StringBuilder."<init>":()V
+        15: aload_1
+        16: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        19: ldc           #3                  // String  must be greater than 0
+        21: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        24: invokevirtual #15                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        27: invokespecial #10                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        30: athrow
+        31: iload_0
+        32: ireturn
+      LineNumberTable:
+        line 76: 0
+        line 77: 31
+      StackMapTable: number_of_entries = 1
+        frame_type = 250 /* chop */
+          offset_delta = 31
+
+  public static float checkPositive(float, java.lang.String);
+    descriptor: (FLjava/lang/String;)F
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=2, args_size=2
+         0: fload_0
+         1: fconst_0
+         2: fcmpg
+         3: ifge          33
+         6: new           #6                  // class java/lang/IllegalArgumentException
+         9: dup
+        10: new           #9                  // class java/lang/StringBuilder
+        13: dup
+        14: invokespecial #12                 // Method java/lang/StringBuilder."<init>":()V
+        17: aload_1
+        18: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        21: ldc           #4                  // String  must be positive
+        23: invokevirtual #14                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        26: invokevirtual #15                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        29: invokespecial #10                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        32: athrow
+        33: fload_0
+        34: freturn
+      LineNumberTable:
+        line 91: 0
+        line 92: 33
+      StackMapTable: number_of_entries = 1
+        frame_type = 250 /* chop */
+          offset_delta = 33
+
+  private com.lunarclient.apollo.util.Ranges();
+    descriptor: ()V
+    flags: ACC_PRIVATE
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #11                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 95: 0
+        line 96: 4
+}

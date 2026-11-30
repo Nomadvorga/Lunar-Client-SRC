@@ -1,0 +1,12 @@
+{
+  "kind": "read-only-inline-helper-failure",
+  "executable": "C:/Program Files/nodejs/node.exe",
+  "exit": 1,
+  "cwd": "D:/projects/Lunar-client-crack",
+  "timing": "before target selection or any target/tool JVM invocation; external shell transcript has observation time",
+  "argv": ["-e", "const p=require(\"./decompiled/roundtrip-candidates/apollo-common-v8/tools/proof.cjs\"); const d=\"decompiled/roundtrip-candidates/\"; for(const file of [\"apollo-public-v3/evidence/artifact-hashes.json\",\"apollo-public-v3/evidence/trial-index.json\",\"apollo-public-v4/evidence/source-dispositions.json\"]){if(p.fs.existsSync(d+file))p.pin(d+file,\"sealed-prior-failure-evidence\");} for(const s of [\"apollo-public-v3/evidence/trials/raw-values\",\"apollo-api-v5/evidence\"]){console.log(s+\": \"+p.fs.readdirSync(d+s).join(\", \"));} const rows=p.json(d+\"apollo-public-v4/evidence/source-dispositions.json\"); console.log(JSON.stringify(rows.filter(x=>/MinecraftVersion|Ranges/.test(JSON.stringify(x))),null,2)); console.log(p.read(d+\"apollo-public-v3/evidence/artifact-hashes.json\").toString().slice(0,9000));"],
+  "stdout": "apollo-public-v3/evidence/trials/raw-values: candidate-jdk8-verbose.txt, class-equivalence.log, compile.log, compiler.args, javac-version.log, manifest.json, report.json, runner.log, sources, strict.compact.json, trial.json, verifier-compile.log\napollo-api-v5/evidence: evidence-readback.json, evidence.json, original-attribute-boundaries.json, original-inspection.json, original-jdk8-verbose.txt, original-jdk8-verbose.txt.receipt.json, preparation.json, source-dispositions.json, trials\n",
+  "stderr_summary": "TypeError: rows.filter is not a function at [eval]:1:626; Node.js v22.22.3. The exact inline source and the complete runtime stack are retained in the external shell transcript; no target operation had started.",
+  "writes_completed": "protected SHA receipts only",
+  "recovery": "inspect.cjs reads the object schema before using it; no compiler or measurement was replayed"
+}
