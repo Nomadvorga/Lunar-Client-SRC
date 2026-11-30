@@ -80,15 +80,15 @@ and whole-client parity. UI byte checks are documented in
 Current acceleration tooling and the correction of earlier unsupported readiness
 estimates are documented in
 `fabric-mod/docs/deobfuscation/roundtrip/ACCELERATION-RESEARCH.md`. The current
-independently committed confirmation covers 453 of 17,432 original classes
-(approximately 2.60%); whole-client readiness remains unknown.
+independently committed confirmation covers 502 of 17,432 original classes
+(approximately 2.88%); whole-client readiness remains unknown.
 The latest sealed fifteen-workstream checkpoint and deduplicated progress ledger are
-indexed in `fabric-mod/docs/deobfuscation/roundtrip/SEVENTH-CYCLE.md`. Ordinary
+indexed in `fabric-mod/docs/deobfuscation/roundtrip/EIGHTH-CYCLE.md`. Ordinary
 compilation, adapted class proofs and the separate WebOSR archive retain distinct
 evidence. The durable source selection under
-`decompiled/roundtrip-candidates/verified-source-bundle-v7/` covers the
-preceding 204 ordinary plus 126 adapted identities, with 264 lexical source units
-and explicit historical source-version qualifications. New seventh-cycle additions
+`decompiled/roundtrip-candidates/verified-source-bundle-v8/` covers the
+preceding 251 ordinary plus 198 adapted identities, with 363 lexical source units
+and explicit historical source-version qualifications. New eighth-cycle additions
 remain in their separate candidate scopes. The earlier
 `decompiled/verified-source-bundles/fourth-cycle-baseline/` archive and all earlier
 checkpoints are preserved.
