@@ -43,6 +43,11 @@ const accepted = json(spec.accepted);
 assert.equal(accepted.policy ?? spec.policy, 'resolved-class-structure-v1');
 assert.equal(accepted.original_jar_sha256 ?? spec.original_jar_sha256, '6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441');
 assert.equal(accepted.oracle_source_sha256 ?? spec.oracle_source_sha256, 'cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991');
+if (spec.verifier_source_sha256 !== undefined) {
+  assert.match(spec.verifier_source_sha256, /^[0-9a-f]{64}$/);
+  assert.equal(sha(read('fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java')), spec.verifier_source_sha256);
+  if (accepted.verifier_source_sha256 !== undefined) assert.equal(accepted.verifier_source_sha256, spec.verifier_source_sha256);
+}
 const classes = rows(accepted);
 assert(Array.isArray(classes));
 let ordinary = 0, adapted = 0;
@@ -69,6 +74,13 @@ function inspect(v) {
   for (const child of Object.values(v)) if (child && typeof child === 'object') inspect(child);
 }
 inspect(accepted);
+for (const pin of spec.reviewed_evidence ?? []) {
+  assert(pin && typeof pin.path === 'string' && /^[0-9a-f]{64}$/.test(pin.sha256 || ''));
+  const b = read(pin.path);
+  assert.equal(sha(b), pin.sha256, pin.path);
+  if (pin.bytes !== undefined) assert.equal(b.length, pin.bytes, pin.path);
+  checked.add(pin.path + ':' + pin.sha256);
+}
 add(classes);
 const current = {ordinary: before.ordinary + ordinary, adapted: before.adapted + adapted, union: seen.size};
 assert.equal(current.ordinary + current.adapted, current.union);

@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth- and tenth-campaign admissions have added **121 new classes: 24 ordinary and 97 adapted**
+Verified ninth-, tenth- and eleventh-campaign admissions have added **125 new classes: 28 ordinary and 97 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**623 classes: 303 ordinary and 320 adapted**, approximately 3.57% of the 17,432 main-JAR
+**627 classes: 307 ordinary and 320 adapted**, approximately 3.60% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -148,6 +148,20 @@ The selected implementation is excluded from the 674-entry genuine declaration
 supplier archive. Historical driver-custody and wrapper-stream qualifications
 remain; runtime/dependency behavior, full Apollo source closure and whole-client
 readiness are not established.
+
+## Websocket protocol interfaces: v11 retry
+
+The [tenth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-010.json)
+adds four ordinary singleton interfaces from the websocket emote protocol.
+The first Java 17-release trial compiled but its strict report found four class
+version-only differences; that complete failed trial remains preserved. The
+second trial used `--release 8`, with otherwise unchanged sources and classpath,
+and produced four complete outer-class emissions. The unchanged full strict
+report has 4 MATCH, 0 MISMATCH, 0 unresolved, 0 missing and no errors. Sources
+were byte-identical to compiler inputs, and no adapter or classfile rewriting
+was applied. The inventory includes all durable evidence and explicitly listed
+build outputs. This is a scoped interface set, not a complete websocket or
+runtime/client proof; whole-client readiness remains unknown.
 
 ## Configuration: one complete adapted source unit
 
