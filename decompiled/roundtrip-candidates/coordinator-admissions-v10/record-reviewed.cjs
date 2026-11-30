@@ -5,12 +5,12 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const {verifySeal} = require('../../../fabric-mod/tools/deobfuscation/VerifyRecoverySeal.cjs');
+const admissionRows = require('./admission-rows.cjs');
 const root = path.resolve(__dirname, '../../..');
 const read = p => fs.readFileSync(path.resolve(root, p));
 const json = p => JSON.parse(read(p).toString('utf8').replace(/^\uFEFF/, ''));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const ref = p => ({path: p, sha256: sha(read(p)), bytes: read(p).length});
-const rows = a => Array.isArray(a.classes) ? a.classes : (Array.isArray(a.accepted) ? a.accepted : a.entries);
 const spec = json(process.argv[2]);
 assert(spec.proof_review && spec.qualifications && spec.output && spec.previous);
 assert(!fs.existsSync(path.resolve(root, spec.output)), 'Append-only output already exists');
@@ -28,11 +28,11 @@ function chain(p) {
     assert.equal(sha(read(a.previous.path)), a.previous.sha256);
     chain(a.previous.path);
     assert.equal(sha(read(a.contribution.path)), a.contribution.sha256);
-    add(rows(json(a.contribution.path)));
+    add(admissionRows(json(a.contribution.path)));
   } else {
     assert.equal(sha(read(a.baseline.path)), a.baseline.sha256);
     add(json(a.baseline.path).classes);
-    for (const c of a.contributions) add(rows(json(c.path)));
+    for (const c of a.contributions) add(admissionRows(json(c.path)));
   }
   assert.equal(seen.size, a.current.union);
   return a.current;
@@ -48,7 +48,7 @@ if (spec.verifier_source_sha256 !== undefined) {
   assert.equal(sha(read('fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java')), spec.verifier_source_sha256);
   if (accepted.verifier_source_sha256 !== undefined) assert.equal(accepted.verifier_source_sha256, spec.verifier_source_sha256);
 }
-const classes = rows(accepted);
+const classes = admissionRows(accepted);
 assert(Array.isArray(classes));
 let ordinary = 0, adapted = 0;
 for (const c of classes) {
