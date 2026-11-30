@@ -95,7 +95,40 @@ deterministic generation, hash/evidence failures, changed-output protection,
 duplicate records, path escape, unrepaired syntax, explicit unresolved state,
 failed-decompiler-body recovery, rejection of the wrong repair kind, and a
 missing dependency that intentionally remains outside parser-only checks.
-The same self-test is wired into Gradle `sourceRecoveryChecks` and `check`.
+The source candidate index is also asserted by its sorted relative-path keys;
+no candidate is discarded based on source contents. The same self-test is
+wired into Gradle `sourceRecoveryChecks` and `check`.
+
+## Source indexing latency check
+
+`sources(Path)` uses a streaming `Files.walkFileTree` visitor rather than
+materializing every visited path with `Files.walk(...).toList()`. It still
+visits every directory entry, rejects symbolic links, validates every selected
+relative path, and retains every `.java` candidate in the same sorted
+`TreeMap`; this is an indexing implementation change, not a heuristic
+candidate filter.
+
+For an isolated synthetic tree containing 25,200 files (1,200 Java
+candidates and 24,000 non-Java noise files), 15 warmed samples on JDK 25 gave:
+
+| implementation | median indexing time |
+| --- | ---: |
+| previous `Files.walk(...).toList()` traversal | 589.781 ms |
+| streaming `walkFileTree` traversal | 322.324 ms |
+
+That is a 267.457 ms / 45.35% median reduction for this noise-heavy fixture.
+The benchmark compared the complete sorted candidate maps and the recovery
+metadata/materialized bytes from baseline and optimized class copies; all were
+identical for the synthetic three-source recovery fixture. The built-in
+self-test passed with 23 assertions.
+
+The measurement is not a project-wide runtime promise: filesystem cache,
+directory shape, Java version, storage, and the ratio of non-Java entries can
+change the result. The correctness bound is structural: traversal still
+examines every entry and keeps the existing `.java` suffix rule, symlink
+rejection, relative-path validation, sorted ordering, evidence association,
+parser diagnostics, hashes, and output metadata. No uncertain source-content
+heuristic is used, and no candidate or evidence row is pruned.
 
 Bytecode round-trip comparison is a separate check. Passing syntax checks does
 not establish that the source compiles, that a recompiled class matches the

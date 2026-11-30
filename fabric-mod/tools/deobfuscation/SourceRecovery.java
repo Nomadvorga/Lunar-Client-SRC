@@ -13,9 +13,12 @@ import com.sun.source.util.TreeScanner;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -223,16 +226,24 @@ public final class SourceRecovery {
     private static TreeMap<String, Path> sources(Path root) throws IOException {
         require(Files.isDirectory(root), "source root is not a directory: " + root);
         TreeMap<String, Path> result = new TreeMap<>();
-        try (var paths = Files.walk(root)) {
-            for (Path file : paths.toList()) {
+        Files.walkFileTree(root, new SimpleFileVisitor<>() {
+            @Override public FileVisitResult preVisitDirectory(Path directory, BasicFileAttributes attributes) {
+                require(!Files.isSymbolicLink(directory), "symbolic link in input: " + directory);
+                return FileVisitResult.CONTINUE;
+            }
+            @Override public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) {
                 require(!Files.isSymbolicLink(file), "symbolic link in input: " + file);
-                if (Files.isRegularFile(file) && file.toString().endsWith(".java")) {
+                if (attributes.isRegularFile() && file.toString().endsWith(".java")) {
                     String relative = root.relativize(file).toString().replace('\\', '/');
                     safeRelative(relative);
                     result.put(relative, file);
                 }
+                return FileVisitResult.CONTINUE;
             }
-        }
+            @Override public FileVisitResult visitFileFailed(Path file, IOException failure) throws IOException {
+                throw failure;
+            }
+        });
         return result;
     }
 
@@ -445,6 +456,8 @@ public final class SourceRecovery {
             Files.writeString(original, "package p; class A { Object f() { return true ? String.class : void; } }");
             Files.writeString(replacement, "package p; class A { Object f() { return true ? String.class : void.class; } }");
             Files.writeString(source.resolve("p/B.java"), "package p; class B { MissingDependency value; }");
+            require(sources(source).keySet().equals(Set.of("p/A.java", "p/B.java")), "source candidate index changed");
+            assertions++;
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("source", "p/A.java");
             row.put("originalSha256", sha(original));
