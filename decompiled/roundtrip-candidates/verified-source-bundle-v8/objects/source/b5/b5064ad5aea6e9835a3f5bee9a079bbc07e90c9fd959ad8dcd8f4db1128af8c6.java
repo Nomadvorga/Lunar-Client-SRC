@@ -1,0 +1,38 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RRHICHRIRRRCORIIIOICHIOIROCCRO;
+
+public class OHICCRROROHOORIOHHOIHIHHIRCOHC
+extends RRHICHRIRRRCORIIIOICHIOIROCCRO {
+    private boolean IOHRIOIIORRCHRHHCIOHOIRHOORIIH;
+
+    public OHICCRROROHOORIOHHOIHIHHIRCOHC(long l) {
+        super(l, 1.0f);
+    }
+
+    public OHICCRROROHOORIOHHOIHIHHIRCOHC(long l, float f) {
+        super(l, f);
+    }
+
+    public float HRIIHIRIRHRHCRRHOIIRRRRCIRHRHH(boolean bl) {
+        this.HROOHCOIOIOCOHHHCIOHHOOCRHROOR(bl);
+        if (this.RCCRRIHCCIOHICHCOCIICIRORORIHR()) {
+            return super.RRCCOOCROOIICIIHROCRHCOHHCCOIR();
+        }
+        return bl ? 1.0f : 0.0f;
+    }
+
+    private void HROOHCOIOIOCOHHHCIOHHOOCRHROOR(boolean bl) {
+        if (bl && !this.IOHRIOIIORRCHRHHCIOHOIRHOORIIH) {
+            this.IOHRIOIIORRCHRHHCIOHOIRHOORIIH = true;
+            this.start();
+        } else if (this.IOHRIOIIORRCHRHHCIOHOIRHOORIIH && !bl) {
+            this.IOHRIOIIORRCHRHHCIOHOIRHOORIIH = false;
+            this.start();
+        }
+    }
+}
+

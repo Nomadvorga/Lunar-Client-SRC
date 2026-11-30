@@ -1,0 +1,355 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OHICCRROROHOORIOHHOIHIHHIRCOHC;
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RRHICHRIRRRCORIIIOICHIOIROCCRO;
+import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+    public Map<String, OHICCRROROHOORIOHHOIHIHHIRCOHC> IICRIIOHRCCIRHCCRCOCHCOIRORROO = new HashMap<String, OHICCRROROHOORIOHHOIHIHHIRCOHC>();
+    public Map<String, Class<? extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC>> RRRCICHOICOORHORROOIRRHIRHOCCI = new HashMap<String, Class<? extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC>>();
+    protected boolean strict = true;
+
+    public CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC() {
+        super();
+        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(new OHICCRROROHOORIOHHOIHIHHIRCOHC("PI", Math.PI));
+        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(new OHICCRROROHOORIOHHOIHIHHIRCOHC("E", Math.E));
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("floor", OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("round", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("ceil", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("trunc", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("clamp", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("max", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("min", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("abs", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("cos", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("sin", OOOIOHCCCRHHIIRHHIORRIOIRORICO.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("exp", CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("ln", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("sqrt", CRIHCRIRROOHHOHCCHOCIICHHIRRHR.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("mod", ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("pow", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("lerp", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("lerprotate", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("random", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class);
+        this.RRRCICHOICOORHORROOIRRHIRHOCCI.put("hermite_blend", com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class);
+    }
+
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OHICCRROROHOORIOHHOIHIHHIRCOHC oHICCRROROHOORIOHHOIHIHHIRCOHC) {
+        this.IICRIIOHRCCIRHCCRCOCHCOIRORROO.put(oHICCRROROHOORIOHHOIHIHHIRCOHC.getName(), oHICCRROROHOORIOHHOIHIHHIRCOHC);
+    }
+
+    public com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC IOCRRCHHOOIHHCROCOOCIIOHCICOOO(String string) {
+        return this.RIIICORIRHHHRIRCROICROOIIORCOI(this.CICIOCIOOCROCIORCRHOHHRRIOOHHI(this.HHHRRCOCIOCHCOCOIORCIOOHOIHCHI(string)));
+    }
+
+    public String[] HHHRRCOCIOCHCOCOIORCIOOHOIHCHI(String string) {
+        if (this.strict && !string.matches("^[\\w\\d\\s_+-/*%^&|<>=!?:.,()\"'@~\\[\\]]+$")) {
+            throw new Exception("Given expression '" + string + "' contains illegal characters!");
+        }
+        String[] stringArray = string.split("(?!^)");
+        int n = 0;
+        int n2 = 0;
+        for (String string2 : stringArray) {
+            if (string2.equals("(")) {
+                ++n;
+                continue;
+            }
+            if (!string2.equals(")")) continue;
+            ++n2;
+        }
+        if (n != n2) {
+            throw new Exception("Given expression '" + string + "' has more uneven amount of parenthesis, there are " + n + " open and " + n2 + " closed!");
+        }
+        return stringArray;
+    }
+
+    public List<Object> CICIOCIOOCROCIORCRHOHHRRIOOHHI(String[] stringArray) {
+        ArrayList<Object> arrayList = new ArrayList<Object>();
+        Object object = "";
+        int n = stringArray.length;
+        boolean bl = false;
+        block0: for (int i = 0; i < n; ++i) {
+            int n2;
+            int n3;
+            boolean bl2;
+            String string = stringArray[i];
+            boolean bl3 = bl2 = i < stringArray.length - 1 && this.RCOHHRRICHRCHIHOCOHOROIOHHRIRC(string + stringArray[i + 1]);
+            if (string.equals("\"")) {
+                boolean bl4 = bl = !bl;
+            }
+            if (bl) {
+                object = (String)object + string;
+                continue;
+            }
+            if (this.RCOHHRRICHRCHIHOCOHOROIOHHRIRC(string) || bl2 || string.equals(",")) {
+                if (string.equals("-")) {
+                    boolean bl5;
+                    n3 = arrayList.size();
+                    n2 = ((String)object).trim().isEmpty();
+                    boolean bl6 = n3 == 0 && n2 != 0;
+                    boolean bl7 = bl5 = n3 > 0 && (this.IHRHHOICCIRIRICIORCICOICIRIORH(arrayList.get(n3 - 1)) || arrayList.get(n3 - 1).equals(",")) && n2 != 0;
+                    if (bl6 || bl5) {
+                        object = (String)object + string;
+                        continue;
+                    }
+                }
+                if (!((String)object).isEmpty()) {
+                    arrayList.add(object);
+                    object = "";
+                }
+                if (bl2) {
+                    arrayList.add(string + stringArray[i + 1]);
+                    ++i;
+                    continue;
+                }
+                arrayList.add(string);
+                continue;
+            }
+            if (string.equals("(")) {
+                if (!((String)object).isEmpty()) {
+                    arrayList.add(object);
+                    object = "";
+                }
+                n3 = 1;
+                for (n2 = i + 1; n2 < n; ++n2) {
+                    String string2 = stringArray[n2];
+                    if (string2.equals("(")) {
+                        ++n3;
+                    } else if (string2.equals(")")) {
+                        --n3;
+                    }
+                    if (n3 == 0) {
+                        arrayList.add(this.CICIOCIOOCROCIORCRHOHHRRIOOHHI(((String)object).split("(?!^)")));
+                        i = n2;
+                        object = "";
+                        continue block0;
+                    }
+                    object = (String)object + string2;
+                }
+                continue;
+            }
+            object = (String)object + string;
+        }
+        if (!((String)object).isEmpty()) {
+            arrayList.add(object);
+        }
+        return this.OIRHRIHCRIIIROHRCHRHRHHICCRCIR(arrayList);
+    }
+
+    private List<Object> OIRHRIHCRIIIROHRCHRHRHHICCRCIR(List<Object> list) {
+        ArrayList<Object> arrayList = new ArrayList<Object>();
+        for (int i = 0; i < list.size(); ++i) {
+            Object object = list.get(i);
+            if (object instanceof String) {
+                String string = ((String)object).trim();
+                if (string.isEmpty()) continue;
+                arrayList.add(string);
+                continue;
+            }
+            arrayList.add(this.OIRHRIHCRIIIROHRCHRHRHHICCRCIR((List)object));
+        }
+        return arrayList;
+    }
+
+    public com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC RIIICORIRHHHRIRCROICROOIIORCOI(List<Object> list) {
+        int n;
+        com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC = this.CCCIIHRCCROORCCCRCRICHICOIOHHH(list);
+        if (cRRRHIIOROHIIOHRHHHRHOHIHCROHC != null) {
+            return cRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        }
+        int n2 = list.size();
+        if (n2 == 1) {
+            return this.HCIOHOHIHCHRRCORCCHRICCRRHICII(list.get(0));
+        }
+        if (n2 == 2) {
+            Object object = list.get(0);
+            Object object2 = list.get(1);
+            if ((this.RRHIROCICOCCHRIIOHHIIIOIHIRRHC(object) || object.equals("-")) && object2 instanceof List) {
+                return this.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC((String)object, (List)object2);
+            }
+        }
+        int n3 = n = this.HCIOROHIIHHIRCIRCRIHCROICOOOCR(list);
+        while (n3 != -1) {
+            int n4 = this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(list, n3 - 1);
+            if (n4 != -1) {
+                com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO oOOIOHCCCRHHIIRHHIORRIOIRORICO = this.ICROOCHCCIRIRCCCICRCOHCIHIHRRI((String)list.get(n4));
+                com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO oOOIOHCCCRHHIIRHHIORRIOIRORICO2 = this.ICROOCHCCIRIRCCCICRCOHCIHIHRRI((String)list.get(n3));
+                if (oOOIOHCCCRHHIIRHHIORRIOIRORICO2.value > oOOIOHCCCRHHIIRHHIORRIOIRORICO.value) {
+                    com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC2 = this.RIIICORIRHHHRIRCROICROOIIORCOI(list.subList(0, n4));
+                    com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC3 = this.RIIICORIRHHHRIRCROICROOIIORCOI(list.subList(n4 + 1, n2));
+                    return new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(oOOIOHCCCRHHIIRHHIORRIOIRORICO, cRRRHIIOROHIIOHRHHHRHOHIHCROHC2, cRRRHIIOROHIIOHRHHHRHOHIHCROHC3);
+                }
+                if (oOOIOHCCCRHHIIRHHIORRIOIRORICO.value > oOOIOHCCCRHHIIRHHIORRIOIRORICO2.value) {
+                    com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO oOOIOHCCCRHHIIRHHIORRIOIRORICO3 = this.ICROOCHCCIRIRCCCICRCOHCIHIHRRI((String)list.get(n));
+                    if (oOOIOHCCCRHHIIRHHIORRIOIRORICO3.value < oOOIOHCCCRHHIIRHHIORRIOIRORICO.value) {
+                        com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC4 = this.RIIICORIRHHHRIRCROICROOIIORCOI(list.subList(0, n));
+                        com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC5 = this.RIIICORIRHHHRIRCROICROOIIORCOI(list.subList(n + 1, n2));
+                        return new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(oOOIOHCCCRHHIIRHHIORRIOIRORICO3, cRRRHIIOROHIIOHRHHHRHOHIHCROHC4, cRRRHIIOROHIIOHRHHHRHOHIHCROHC5);
+                    }
+                    com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC6 = this.RIIICORIRHHHRIRCROICROOIIORCOI(list.subList(0, n3));
+                    com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC7 = this.RIIICORIRHHHRIRCROICROOIIORCOI(list.subList(n3 + 1, n2));
+                    return new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(oOOIOHCCCRHHIIRHHIORRIOIRORICO2, cRRRHIIOROHIIOHRHHHRHOHIHCROHC6, cRRRHIIOROHIIOHRHHHRHOHIHCROHC7);
+                }
+            }
+            n3 = n4;
+        }
+        com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO oOOIOHCCCRHHIIRHHIORRIOIRORICO = this.ICROOCHCCIRIRCCCICRCOHCIHIHRRI((String)list.get(n));
+        return new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(oOOIOHCCCRHHIIRHHIORRIOIRORICO, this.RIIICORIRHHHRIRCROICROOIIORCOI(list.subList(0, n)), this.RIIICORIRHHHRIRCROICROOIIORCOI(list.subList(n + 1, n2)));
+    }
+
+    protected int HCIOROHIIHHIRCIRCRIHCROICOOOCR(List<Object> list) {
+        return this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(list, list.size() - 1);
+    }
+
+    protected int CRRRHIIOROHIIOHRHHHRHOHIHCROHC(List<Object> list, int n) {
+        for (int i = n; i >= 0; --i) {
+            Object object = list.get(i);
+            if (!this.IHRHHOICCIRIRICIORCICOICIRIORH(object)) continue;
+            if (object.equals("-")) {
+                Object object2;
+                Object object3 = i < list.size() - 1 ? list.get(i + 1) : null;
+                Object object4 = object2 = i > 0 ? list.get(i - 1) : null;
+                if (object3 instanceof List && (this.IHRHHOICCIRIRICIORCICOICIRIORH(object2) || object2 == null)) continue;
+            }
+            return i;
+        }
+        return -1;
+    }
+
+    protected com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC CCCIIHRCCROORCCCRCRICHICOIOHHH(List<Object> list) {
+        int n = -1;
+        int n2 = 0;
+        int n3 = -1;
+        int n4 = 0;
+        int n5 = list.size();
+        for (int i = 0; i < n5; ++i) {
+            Object object = list.get(i);
+            if (!(object instanceof String)) continue;
+            if (object.equals("?")) {
+                if (n == -1) {
+                    n = i;
+                }
+                ++n2;
+                continue;
+            }
+            if (!object.equals(":")) continue;
+            if (n4 + 1 == n2 && n3 == -1) {
+                n3 = i;
+            }
+            ++n4;
+        }
+        if (n2 == n4 && n > 0 && n + 1 < n3 && n3 < n5 - 1) {
+            return new RRHICHRIRRRCORIIIOICHIOIROCCRO(this.RIIICORIRHHHRIRCROICROOIIORCOI(list.subList(0, n)), this.RIIICORIRHHHRIRCROICROOIIORCOI(list.subList(n + 1, n3)), this.RIIICORIRHHHRIRCROICROOIIORCOI(list.subList(n3 + 1, n5)));
+        }
+        return null;
+    }
+
+    protected com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(String string, List<Object> list) {
+        if (string.equals("!")) {
+            return new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(this.RIIICORIRHHHRIRCROICROOIIORCOI(list));
+        }
+        if (string.startsWith("!") && string.length() > 1) {
+            return new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(this.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(string.substring(1), list));
+        }
+        if (string.equals("-")) {
+            return new HRIIORRRCCIIHRRIOHOHHIHROCIOHI(new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this.RIIICORIRHHHRIRCROICROOIIORCOI(list)));
+        }
+        if (string.startsWith("-") && string.length() > 1) {
+            return new HRIIORRRCCIIHRRIOHOHHIHROCIOHI(this.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(string.substring(1), list));
+        }
+        if (!this.RRRCICHOICOORHORROOIRRHIRHOCCI.containsKey(string)) {
+            throw new Exception("Function '" + string + "' couldn't be found!");
+        }
+        ArrayList<com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC> arrayList = new ArrayList<com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC>();
+        ArrayList<Object> arrayList2 = new ArrayList<Object>();
+        for (Object constructor2 : list) {
+            if (constructor2.equals(",")) {
+                arrayList.add(this.RIIICORIRHHHRIRCROICROOIIORCOI(arrayList2));
+                arrayList2.clear();
+                continue;
+            }
+            arrayList2.add(constructor2);
+        }
+        if (!arrayList2.isEmpty()) {
+            arrayList.add(this.RIIICORIRHHHRIRCROICROOIIORCOI(arrayList2));
+        }
+        Class<? extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> clazz = this.RRRCICHOICOORHORROOIRRHIRHOCCI.get(string);
+        Constructor constructor = clazz.getConstructor(com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC[].class, String.class);
+        CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = (CIOOHHCHIIHOOIIRRIIHHRCOICOIOC)constructor.newInstance(arrayList.toArray(new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC[arrayList.size()]), string);
+        return cIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+    }
+
+    public com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC HCIOHOHIHCHRRCORCCHRICCRRHICII(Object object) {
+        if (object instanceof String) {
+            String string = (String)object;
+            if (string.startsWith("!")) {
+                return new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(this.HCIOHOHIHCHRRCORCCHRICCRRHICII(string.substring(1)));
+            }
+            if (string.startsWith("\"") && string.endsWith("\"")) {
+                return new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(string.substring(1, string.length() - 1));
+            }
+            if (this.RRCHRCOICIIHCCICCRHHCHRHOHHHCH(string)) {
+                return new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Double.parseDouble(string));
+            }
+            if (this.RRHIROCICOCCHRIIOHHIIIOIHIRRHC(string)) {
+                if (string.startsWith("-")) {
+                    OHICCRROROHOORIOHHOIHIHHIRCOHC oHICCRROROHOORIOHHOIHIHHIRCOHC = this.OOHOCIIRRCCRIHCHOOCICORIHICICR(string = string.substring(1));
+                    if (oHICCRROROHOORIOHHOIHIHHIRCOHC != null) {
+                        return new HRIIORRRCCIIHRRIOHOHHIHROCIOHI(oHICCRROROHOORIOHHOIHIHHIRCOHC);
+                    }
+                } else {
+                    OHICCRROROHOORIOHHOIHIHHIRCOHC oHICCRROROHOORIOHHOIHIHHIRCOHC = this.OOHOCIIRRCCRIHCHOOCICORIHICICR(string);
+                    if (oHICCRROROHOORIOHHOIHIHHIRCOHC != null) {
+                        return oHICCRROROHOORIOHHOIHIHHIRCOHC;
+                    }
+                }
+            }
+        } else if (object instanceof List) {
+            return new com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this.RIIICORIRHHHRIRCROICROOIIORCOI((List)object));
+        }
+        throw new Exception("Given object couldn't be converted to value! " + String.valueOf(object));
+    }
+
+    protected OHICCRROROHOORIOHHOIHIHHIRCOHC OOHOCIIRRCCRIHCHOOCICORIHICICR(String string) {
+        return this.IICRIIOHRCCIRHCCRCOCHCOIRORROO.get(string);
+    }
+
+    protected com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO ICROOCHCCIRIRCCCICRCOHCIHIHRRI(String string) {
+        for (com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO oOOIOHCCCRHHIIRHHIORRIOIRORICO : com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.values()) {
+            if (!oOOIOHCCCRHHIIRHHIORRIOIRORICO.sign.equals(string)) continue;
+            return oOOIOHCCCRHHIIRHHIORRIOIRORICO;
+        }
+        throw new Exception("There is no such operator '" + string + "'!");
+    }
+
+    protected boolean RRHIROCICOCCHRIIOHHIIIOIHIRRHC(Object object) {
+        return object instanceof String && !this.RRCHRCOICIIHCCICCRHHCHRHOHHHCH((String)object) && !this.RCOHHRRICHRCHIHOCOHOROIOHHRIRC((String)object);
+    }
+
+    protected boolean IHRHHOICCIRIRICIORCICOICIRIORH(Object object) {
+        return object instanceof String && this.RCOHHRRICHRCHIHOCOHOROIOHHRIRC((String)object);
+    }
+
+    protected boolean RCOHHRRICHRCHIHOCOHOROIOHHRIRC(String string) {
+        return com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OPERATORS.contains(string) || string.equals("?") || string.equals(":");
+    }
+
+    protected boolean RRCHRCOICIIHCCICCRHHCHRHOHHHCH(String string) {
+        return string.matches("^-?\\d+(\\.\\d+)?$");
+    }
+}
+

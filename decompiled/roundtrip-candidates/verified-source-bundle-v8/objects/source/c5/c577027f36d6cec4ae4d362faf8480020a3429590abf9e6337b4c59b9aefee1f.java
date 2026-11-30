@@ -1,0 +1,149 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OHICCRROROHOORIOHHOIHIHHIRCOHC;
+
+import com.google.gson.JsonObject;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR;
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.util.COIRICIRIIORIRCORHOHICHOHHHRHO;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+import org.jetbrains.annotations.Nullable;
+
+public class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+implements HRIIORRRCCIIHRRIOHOHHIHROCIOHI {
+    public static final String OIRCCCRHHHROHRHRORROIOROHOORIC = "lunar-shaders";
+    public static final String HIHIORRCIOIHCROCOCCCRCIOOCROOO = "lunar/shader-inject/";
+    private final Map<String, CRRRHIIOROHIIOHRHHHRHOHIHCROHC> CIIIORCIROOOCICIIIOCIIIHORIRCO = new HashMap<String, CRRRHIIOROHIIOHRHHHRHOHIHCROHC>();
+
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() {
+        super();
+    }
+
+    @Nullable
+    public CRRRHIIOROHIIOHRHHHRHOHIHCROHC CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(String string, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        if (this.CIIIORCIROOOCICIIIOCIIIHORIRCO.containsKey(string)) {
+            return null;
+        }
+        CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC = CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(string, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+        this.CIIIORCIROOOCICIIIOCIIIHORIRCO.put(string, cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+        cRRRHIIOROHIIOHRHHHRHOHIHCROHC.HRHIRRRICOCIIHIRIORHCHOHHIHOCC();
+        return cRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+    }
+
+    public void RRHRRCRHIHCROCICOCICOHIHRORHHR(String string) {
+        this.CIIIORCIROOOCICIIIOCIIIHORIRCO.remove(string);
+    }
+
+    public CRRRHIIOROHIIOHRHHHRHOHIHCROHC HOOROOHOIOHRCHOORCRRICRCIRRCOC(String string) {
+        return this.CIIIORCIROOOCICIIIOCIIIHORIRCO.get(string);
+    }
+
+    @Override
+    public void close() {
+    }
+
+    @Override
+    public void init() {
+    }
+
+    public String COCOIIIHIRCIHIRRROHHRIRIHHOOCR(HHHIHHHCCHIORIOORIHOICHOORCOOR hHHIHHHCCHIORIOORIHOICHOORCOOR) {
+        if (!CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI(hHHIHHHCCHIORIOORIHOICHOORCOOR)) {
+            return null;
+        }
+        String string = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CHCOCIOCIHCHRIIHIOIHCRCCCIIOCH(hHHIHHHCCHIORIOORIHOICHOORCOOR.bridge$getPath());
+        if (string == null) {
+            return null;
+        }
+        boolean bl = string.startsWith("vsh/");
+        String string2 = string.substring(4);
+        CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC = this.HOOROOHOIOHRCHOORCRRICRCIRRCOC(string2);
+        if (cRRRHIIOROHIIOHRHHHRHOHIHCROHC == null) {
+            return null;
+        }
+        return cRRRHIIOROHIIOHRHHHRHOHIHCROHC.IOORCIHOHCHHHIIIIHHIHRHORICOCR(bl);
+    }
+
+    public void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        for (CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC : this.CIIIORCIROOOCICIIIOCIIIHORIRCO.values()) {
+            cRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+        }
+    }
+
+    public static boolean RCOROIRCCIOOIOHIOICHOHIHCRIRRO(HHHIHHHCCHIORIOORIHOICHOORCOOR hHHIHHHCCHIORIOORIHOICHOORCOOR) {
+        return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICCRHICROOCCCOROOCOROCOHCRIOIC(hHHIHHHCCHIORIOORIHOICHOORCOOR.bridge$getPath());
+    }
+
+    public static boolean ICCRHICROOCCCOROOCOROCOHCRIOIC(String string) {
+        return string.startsWith("lunar/shader-inject/");
+    }
+
+    public static boolean ROOHICICCOOOCHOHCCRCCIRHCHOHCI(HHHIHHHCCHIORIOORIHOICHOORCOOR hHHIHHHCCHIORIOORIHOICHOORCOOR) {
+        return "lunar-shaders".equals(hHHIHHHCCHIORIOORIHOICHOORCOOR.bridge$getDomain());
+    }
+
+    public static JsonObject CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(HHHIHHHCCHIORIOORIHOICHOORCOOR hHHIHHHCCHIORIOORIHOICHOORCOOR, boolean bl) {
+        CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        String string = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CHCOCIOCIHCHRIIHIOIHCRCCCIIOCH(hHHIHHHCCHIORIOORIHOICHOORCOOR.bridge$getPath());
+        if (string == null) {
+            return null;
+        }
+        boolean bl2 = string.endsWith(".json");
+        if (!bl2 && !bl) {
+            return null;
+        }
+        String string2 = string;
+        if (bl2) {
+            string2 = string2.substring(0, string2.length() - 5);
+        }
+        if ((cRRRHIIOROHIIOHRHHHRHOHIHCROHC = OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC().IRRIICRIRCORCHHRICCHRHHCCRIRCH().HOOROOHOIOHRCHOORCRRICRCIRRCOC(string2)) != null) {
+            return cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CROHCCIRIIOORRCCOIROCHOORCCCHR();
+        }
+        return null;
+    }
+
+    public static Supplier<InputStream> RRIRRIHICRHRRHORRCIRIRRCRHHROR(HHHIHHHCCHIORIOORIHOICHOORCOOR hHHIHHHCCHIORIOORIHOICHOORCOOR) {
+        return () -> {
+            if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC() == null) {
+                return InputStream.nullInputStream();
+            }
+            JsonObject jsonObject = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(hHHIHHHCCHIORIOORIHOICHOORCOOR, false);
+            if (jsonObject != null) {
+                return new ByteArrayInputStream(COIRICIRIIORIRCORHOHICHOHHHRHO.HHRIOCCICHIOHOHCRRCIOOCCHCOICI.toJson(jsonObject).getBytes(StandardCharsets.UTF_8));
+            }
+            String string = hHHIHHHCCHIORIOORIHOICHOORCOOR.bridge$getPath();
+            if (!string.endsWith(".vsh") && !string.endsWith(".fsh")) {
+                return InputStream.nullInputStream();
+            }
+            boolean bl = string.endsWith(".vsh");
+            String string2 = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CHCOCIOCIHCHRIIHIOIHCRCCCIIOCH(string);
+            if (string2 == null) {
+                return InputStream.nullInputStream();
+            }
+            string2 = string2.substring(4, string2.length() - 4);
+            CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC = OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC().IRRIICRIRCORCHHRICCHRHHCCRIRCH().HOOROOHOIOHRCHOORCRRICRCIRRCOC(string2);
+            if (cRRRHIIOROHIIOHRHHHRHOHIHCROHC != null) {
+                return new ByteArrayInputStream(cRRRHIIOROHIIOHRHHHRHOHIHCROHC.IOORCIHOHCHHHIIIIHHIHRHORICOCR(bl).getBytes(StandardCharsets.UTF_8));
+            }
+            return InputStream.nullInputStream();
+        };
+    }
+
+    private static String CHCOCIOCIHCHRIIHIOIHCRCCCIIOCH(String string) {
+        int n = string.lastIndexOf("lunar/shader-inject/");
+        if (n == -1) {
+            return null;
+        }
+        return string.substring(n + "lunar/shader-inject/".length());
+    }
+}
+

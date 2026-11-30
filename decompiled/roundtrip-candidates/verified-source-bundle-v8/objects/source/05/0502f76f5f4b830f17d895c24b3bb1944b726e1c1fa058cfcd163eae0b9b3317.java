@@ -1,0 +1,23 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.moonsworth.lunar.ichor.util.RRHICHRIRRRCORIIIOICHIOIROCCRO
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.RRHICHRIRRRCORIIIOICHIOIROCCRO.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.ichor.util.RRHICHRIRRRCORIIIOICHIOIROCCRO;
+import java.util.Set;
+import org.jetbrains.annotations.Nullable;
+
+@RRHICHRIRRRCORIIIOICHIOIROCCRO
+public record CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(String id, String title, @Nullable Set<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> exclusivelyOn) {
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(String string, String string2, @Nullable Set<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> set) {
+        super();
+        this.id = string;
+        this.title = string2;
+        this.exclusivelyOn = set;
+    }
+}
+

@@ -1,0 +1,78 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.util.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+
+import com.moonsworth.lunar.client.util.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+public class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+    private static final String HCRIIIROCRHRCOCHCIRHIOORRHIICH = "    ";
+    private final Path RHHORRIRRRCRHROOHIOHICORIOOHRI;
+    private final List<CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC> IICHCIHIHCRRICOHRHROCHRIHOIRHR = new ArrayList<CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC>();
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Path path) {
+        super();
+        this.RHHORRIRRRCRHROOHIOHICORIOOHRI = path;
+    }
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC) {
+        this.IICHCIHIHCRRICOHRHROCHRIHOIRHR.add(cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC);
+        return this;
+    }
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC ... cIOIIIIRCOOIHOIRHHHHIIIIIOIIHCArray) {
+        this.IICHCIHIHCRRICOHRHROCHRIHOIRHR.addAll(List.of(cIOIIIIRCOOIHOIRHHHHIIIIIOIIHCArray));
+        return this;
+    }
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        this.IICHCIHIHCRRICOHRHROCHRIHOIRHR.add(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OCRICRHHRHOCHIOOOCHRIROOOHROHI());
+        return this;
+    }
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC ... cIOOHHCHIIHOOIIRRIIHHRCOICOIOCArray) {
+        for (CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC : cIOOHHCHIIHOOIIRRIIHHRCOICOIOCArray) {
+            this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+        }
+        return this;
+    }
+
+    public void IRRHCRRRCHCORCCCIOROHHCCRRRROI() {
+        for (CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC : this.IICHCIHIHCRRICOHRHROCHRIHOIRHR) {
+            try {
+                this.ROHRORIOICHORHHHCRCIIRRHCCCOIR(cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.getPackageName(), cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.getClassName(), cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HHIIROHHHRORHCHHIHRIIRIOCRCCIC(0));
+            }
+            catch (IOException iOException) {
+                throw new RuntimeException(iOException);
+            }
+        }
+    }
+
+    private void ROHRORIOICHORHHHCRCIIRRHCCCOIR(String string, String string2, String string3) {
+        Path path = this.RHHORRIRRRCRHROOHIOHICORIOOHRI;
+        for (String string4 : string.split("\\.")) {
+            path = path.resolve(string4);
+        }
+        path = path.resolve(string2 + ".java");
+        File file = new File(path.toUri());
+        file.getParentFile().mkdirs();
+        FileWriter fileWriter = new FileWriter(file, false);
+        fileWriter.write(string3);
+        fileWriter.close();
+    }
+
+    public static String RIICCOOIHHCICCHOOIHRRCOHIROOHC(int n) {
+        return "    ".repeat(n);
+    }
+
+    public static String OICHIRCRICRRCCOCCIRIIOCOOHOHCR(String string, int n) {
+        return "    ".repeat(n) + string;
+    }
+}
+

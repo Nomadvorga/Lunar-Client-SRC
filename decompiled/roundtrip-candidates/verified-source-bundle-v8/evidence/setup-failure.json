@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-30",
+  "type": "new-metadata-helper-setup-failure",
+  "outerShellReportedNumericExitCode": 1,
+  "individualExitAndOutputChannelQualification": "Both commands reported the Windows Python launcher-alias failure. The tool returned one outer shell exit code, 1. Individual native exit codes and stdout/stderr separation were not captured and are not inferred.",
+  "invocations": [
+    {
+      "argv": ["python", "decompiled/roundtrip-candidates/verified-source-bundle-v8/freeze.py", "pin", "lunar-original.jar", "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java"],
+      "exitCode": null,
+      "stdout": null,
+      "stderr": null,
+      "combinedToolOutput": "Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.\n",
+      "limitation": "Windows application-execution alias failed before running the new helper; no protected source read or compilation occurred."
+    },
+    {
+      "argv": ["python", "decompiled/roundtrip-candidates/verified-source-bundle-v8/freeze.py", "inspect", "decompiled/roundtrip-candidates/cycle-index-v7/class-index.json", "decompiled/roundtrip-candidates/verified-source-bundle-v7/selection.json", "decompiled/roundtrip-candidates/verified-source-bundle-v7/freeze-result.json", "decompiled/roundtrip-candidates/cycle-index-v7/RESULT.json"],
+      "exitCode": null,
+      "stdout": null,
+      "stderr": null,
+      "combinedToolOutput": "Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.\n",
+      "limitation": "Second application-execution alias failure; none of the inspect arguments were opened by the helper."
+    }
+  ],
+  "recovery": "Use a separately owned new Node.js metadata-only implementation. No old script is executed."
+}

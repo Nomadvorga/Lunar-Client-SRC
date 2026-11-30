@@ -1,0 +1,60 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.protobuf.Message;
+import com.lunarclient.apollo.common.ApolloEntity;
+import com.lunarclient.apollo.module.tntcountdown.TntCountdownModule;
+import com.lunarclient.apollo.network.NetworkTypes;
+import com.lunarclient.apollo.option.Option;
+import com.lunarclient.apollo.tntcountdown.v1.SetTntCountdownMessage;
+import com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import java.util.Collection;
+import java.util.List;
+import java.util.Set;
+
+public class ORRHOCCIOCCOHRHRRCRHRCROROCIOI
+extends com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    public ORRHOCCIOCCOHRHRRCRHRCROROCIOI() {
+        super(TntCountdownModule.class);
+        this.handle(com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class, this::CIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+    }
+
+    @Override
+    public Collection<Option<?, ?, ?>> RCCICCOIIHRHROCOOCHCRIIHHORIRC() {
+        return List.of(TntCountdownModule.TNT_TICKS);
+    }
+
+    @Override
+    public Set<Class<? extends Message>> HCHHOIIRCOHHCCRRICOCOIROCOIHCR() {
+        return Set.of(SetTntCountdownMessage.class);
+    }
+
+    @Override
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RHOOIOOIORIIOOICHOOIICOHORIIHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI().RRHCCRHOOOOIOOCOIRHHRRRICCOHIO();
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(SetTntCountdownMessage.class).ifPresent(setTntCountdownMessage -> {
+            if (!setTntCountdownMessage.hasEntityId()) {
+                return;
+            }
+            ApolloEntity apolloEntity = NetworkTypes.fromProtobuf(setTntCountdownMessage.getEntityId());
+            int n = setTntCountdownMessage.getDurationTicks();
+            if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 5) {
+                cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(apolloEntity.getEntityUuid(), n);
+            } else {
+                cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RCOOHCHOIROIOIOHIOHIHIOOIRHOOR(apolloEntity.getEntityId(), n);
+            }
+        });
+    }
+
+    private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RHOOIOOIORIIOOICHOOIICOHORIIHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC2 = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI().RRHCCRHOOOOIOOCOIRHHRRRICCOHIO();
+        if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getOption().equals(TntCountdownModule.TNT_TICKS)) {
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC2.CRHOIHOICCCHCRHCCCOOCCRRIICCRC(((Number)cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getValue()).intValue());
+        }
+    }
+}
+

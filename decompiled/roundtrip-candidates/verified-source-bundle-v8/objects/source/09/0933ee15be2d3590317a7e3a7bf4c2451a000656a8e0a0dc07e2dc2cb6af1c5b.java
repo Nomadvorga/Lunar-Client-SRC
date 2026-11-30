@@ -1,0 +1,92 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OHICCRROROHOORIOHHOIHIHHIRCOHC;
+import java.util.Optional;
+import lombok.Generated;
+import org.jetbrains.annotations.NotNull;
+
+public class HRIIORRRCCIIHRRIOHOHHIHROCIOHI
+implements OHICCRROROHOORIOHHOIHIHHIRCOHC {
+    protected final CIOOHHCHIIHOOIIRRIIHHRCOICOIOC OHCOORHRICRHOICOHIRRHCCCOHIHHH;
+    @NotNull
+    protected final OOCOIOIHCHOOHHROIHHRIRHIOCCOHO[] HOIHRRIRIOHCRCOIHCOCCRHCOIRROH;
+    private boolean ICHHCOOHCHCOIHOCCIHHHCRIRIRHHR = false;
+
+    public HRIIORRRCCIIHRRIOHOHHIHROCIOHI(@NotNull CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO ... oOCOIOIHCHOOHHROIHHRIRHIOCCOHOArray) {
+        super();
+        this.OHCOORHRICRHOICOHIRRHCCCOHIHHH = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        this.HOIHRRIRIOHCRCOIHCOCCRHCOIRROH = oOCOIOIHCHOOHHROIHHRIRHIOCCOHOArray;
+    }
+
+    @Override
+    @NotNull
+    public Optional<OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> CIRHCRCOOHRICHHIIRRRICIRRRICHH() {
+        return Optional.empty();
+    }
+
+    @Override
+    public void ROIOIOOIHROROHHCHRHROHROIROIRO() {
+    }
+
+    @Override
+    public boolean isEnabled() {
+        if (this.OHCOORHRICRHOICOHIRRHCCCOHIHHH == CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OR) {
+            for (OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO : this.HOIHRRIRIOHCRCOIHCOCCRHCOIRROH) {
+                if (!oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRROCOHOCHOCHHCOCRCRHCOROOIIIR().booleanValue()) continue;
+                return true;
+            }
+        } else if (this.OHCOORHRICRHOICOHIRRHCCCOHIHHH == CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.AND) {
+            for (OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO : this.HOIHRRIRIOHCRCOIHCOCCRHCOIRROH) {
+                if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRROCOHOCHOCHHCOCRCRHCOROOIIIR().booleanValue()) continue;
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void setEnabled(boolean bl) {
+    }
+
+    @Override
+    public boolean HHHRICCRHRHHOHIHRIIHOOHICRRHRR() {
+        return this.ICHHCOOHCHCOIHOCCIHHHCRIRIRHHR;
+    }
+
+    @Override
+    public void RRIIHIRHRCOROIRHHIRRIROHCOCRRH(boolean bl) {
+        this.ICHHCOOHCHCOIHOCCIHHHCRIRIRHHR = bl;
+    }
+
+    @Generated
+    public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC IRIROHCOHRIHHOHIRIROICOOIRRHIC() {
+        return this.OHCOORHRICRHOICOHIRRHCCCOHIHHH;
+    }
+
+    @NotNull
+    @Generated
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO[] IHICIIRRCCOIHIOIHIHCRRRHRHIOCI() {
+        return this.HOIHRRIRIOHCRCOIHCOCCRHCOIRROH;
+    }
+
+    public static enum CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+        AND,
+        OR;
+
+
+        private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() {
+        }
+
+        static {
+        }
+    }
+}
+

@@ -1,0 +1,251 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.protobuf.Message;
+import com.lunarclient.apollo.module.stopwatch.StopwatchModule;
+import com.lunarclient.apollo.network.NetworkTypes;
+import com.lunarclient.apollo.stopwatch.v1.AddStopwatchMessage;
+import com.lunarclient.apollo.stopwatch.v1.AddTimerMessage;
+import com.lunarclient.apollo.stopwatch.v1.RemoveStopwatchMessage;
+import com.lunarclient.apollo.stopwatch.v1.RemoveTimerMessage;
+import com.lunarclient.apollo.stopwatch.v1.ResetStopwatchMessage;
+import com.lunarclient.apollo.stopwatch.v1.ResetStopwatchesMessage;
+import com.lunarclient.apollo.stopwatch.v1.ResetTimerMessage;
+import com.lunarclient.apollo.stopwatch.v1.ResetTimersMessage;
+import com.lunarclient.apollo.stopwatch.v1.StartStopwatchMessage;
+import com.lunarclient.apollo.stopwatch.v1.StartTimerMessage;
+import com.lunarclient.apollo.stopwatch.v1.StopStopwatchMessage;
+import com.lunarclient.apollo.stopwatch.v1.StopTimerMessage;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.IIHCHIIHCOIICRRCIOCOIRHHHHHRHR.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.IIHCHIIHCOIICRRCIOCOIRHHHHHRHR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OHICCRROROHOORIOHHOIHIHHIRCOHC;
+import com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.CRHICOOOCRHRIIHHOHHCRHICHIHROC;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Consumer;
+import net.kyori.adventure.text.Component;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+public class IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH
+extends com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    private static final String HHCICRIICOCCROCOHOICIIRIHCIRIH = "STOPWATCH_APOLLO";
+    private final Map<String, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> HOIRORHHRRIRRHCCRHCOOHRCRRORHC = new LinkedHashMap<String, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO>();
+    private final Map<String, CRRRHIIOROHIIOHRHHHRHOHIHCROHC> RCOIHIOIHCCOIRHRRIRRHIIICOHHHO = new LinkedHashMap<String, CRRRHIIOROHIIOHRHHHRHOHIHCROHC>();
+
+    public IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH() {
+        super(StopwatchModule.class);
+    }
+
+    @Override
+    public Set<Class<? extends Message>> HCHHOIIRCOHHCCRRICOCOIROCOIHCR() {
+        return Set.of(AddStopwatchMessage.class, RemoveStopwatchMessage.class, StartStopwatchMessage.class, StopStopwatchMessage.class, ResetStopwatchMessage.class, ResetStopwatchesMessage.class, AddTimerMessage.class, RemoveTimerMessage.class, StartTimerMessage.class, StopTimerMessage.class, ResetTimerMessage.class, ResetTimersMessage.class);
+    }
+
+    @Override
+    protected void onEnable() {
+        CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI().HCIROIRHHHOHROROOOCRIHIORHCRIC().CCIHRCIHIIRIRCCRORROORHRRRICCC(this::IRHRCOIIIHOHRIRHCHCCRHHROCHORI);
+    }
+
+    @Override
+    protected void onDisable() {
+        this.CIIICOROHRHIRHHHHCICCIRCCCIRHH();
+        this.RIRIOHCIIORIIIORCHRCRHRCIRROCR();
+        CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI().HCIROIRHHHOHROROOOCRIHIORHCRIC().CCIHRCIHIIRIRCCRORROORHRRRICCC(null);
+    }
+
+    @Override
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(AddStopwatchMessage.class).ifPresent(addStopwatchMessage -> this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(addStopwatchMessage.getId(), addStopwatchMessage.getName(), addStopwatchMessage.getResetOnStart(), addStopwatchMessage.getDisplayFormat().isEmpty() ? null : addStopwatchMessage.getDisplayFormat(), addStopwatchMessage.hasTextColor() ? Integer.valueOf(addStopwatchMessage.getTextColor().getColor()) : null, addStopwatchMessage.getPreventModification(), addStopwatchMessage.getHideWhenStopped(), addStopwatchMessage.hasHudPosition() ? Float.valueOf(addStopwatchMessage.getHudPosition().getX()) : null, addStopwatchMessage.hasHudPosition() ? Float.valueOf(addStopwatchMessage.getHudPosition().getY()) : null));
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(RemoveStopwatchMessage.class).ifPresent(removeStopwatchMessage -> this.CCRHRCHCHRROCRRCRIICHCHRRHRRRH(removeStopwatchMessage.getId()));
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(StartStopwatchMessage.class).ifPresent(startStopwatchMessage -> {
+            String string = startStopwatchMessage.getId();
+            if (string.isEmpty()) {
+                this.CICCCHHCOCHCHOCIHOIHCCCRIRRROC();
+            } else {
+                this.HIROCRRRRIOROOOCOHRIHICHCIRRIC(string);
+            }
+        });
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(StopStopwatchMessage.class).ifPresent(stopStopwatchMessage -> {
+            String string = stopStopwatchMessage.getId();
+            if (string.isEmpty()) {
+                this.IICOHORCIRIIICIIHOIRROOROCOROC();
+            } else {
+                this.HRRIOCCRRHOHIRHCIHIRHHHRIORRCR(string);
+            }
+        });
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(ResetStopwatchMessage.class).ifPresent(resetStopwatchMessage -> {
+            String string = resetStopwatchMessage.getId();
+            if (string.isEmpty()) {
+                this.OICHHOOOOICRHRCOCRCOORHCRRHIIR();
+            } else {
+                this.IIROHCHIHCHRRIHCCHHHRIHIHICRII(string);
+            }
+        });
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(ResetStopwatchesMessage.class).ifPresent(resetStopwatchesMessage -> this.CIIICOROHRHIRHHHHCICCIRCCCIRHH());
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(AddTimerMessage.class).ifPresent(addTimerMessage -> this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(addTimerMessage.getId(), addTimerMessage.getName(), NetworkTypes.fromProtobuf(addTimerMessage.getDuration()), addTimerMessage.getLoop(), addTimerMessage.getDisplayFormat().isEmpty() ? null : addTimerMessage.getDisplayFormat(), this.CIROCHRHRCOOIIRIOROIOICOOHHORH(addTimerMessage.getTitleTextAdventureJsonLines()), addTimerMessage.getInGameNotification(), addTimerMessage.hasTextColor() ? Integer.valueOf(addTimerMessage.getTextColor().getColor()) : null, addTimerMessage.getPreventModification(), addTimerMessage.getHideWhenStopped(), addTimerMessage.hasHudPosition() ? Float.valueOf(addTimerMessage.getHudPosition().getX()) : null, addTimerMessage.hasHudPosition() ? Float.valueOf(addTimerMessage.getHudPosition().getY()) : null));
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(RemoveTimerMessage.class).ifPresent(removeTimerMessage -> this.IICRCIROHRRHRCCHOOOCCRHCRRRCRH(removeTimerMessage.getId()));
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(StartTimerMessage.class).ifPresent(startTimerMessage -> this.COIHOHIIRHHRROORIIRORHIOHHRCRO(startTimerMessage.getId()));
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(StopTimerMessage.class).ifPresent(stopTimerMessage -> this.OOICCIORCRIRCCCHICHOOCHIOOORIC(stopTimerMessage.getId()));
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(ResetTimerMessage.class).ifPresent(resetTimerMessage -> this.OOHOHORRHICIRHROHCORROIIOIRICO(resetTimerMessage.getId()));
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.unpack(ResetTimersMessage.class).ifPresent(resetTimersMessage -> this.RIRIOHCIIORIIIORCHRCRHRCIRROCR());
+    }
+
+    private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(@NotNull String string, @NotNull String string2, boolean bl, @Nullable String string3, @Nullable Integer n, boolean bl2, boolean bl3, @Nullable Float f, @Nullable Float f2) {
+        if (this.HOIRORHHRRIRRHCCRHCOOHRCRRORHC.containsKey(string)) {
+            return;
+        }
+        com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.IIHCHIIHCOIICRRCIOCOIRHHHHHRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI().HCIROIRHHHOHROROOOCRIHIORHCRIC();
+        OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, true, false, true, "APOLLO_STOPWATCH_" + string);
+        oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(string2, bl, string3, bl2, bl3);
+        IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, n);
+        IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, f, f2);
+        this.HOIRORHHRRIRRHCCRHCOOHRCRRORHC.put(string, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+        cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+    }
+
+    private void CCRHRCHCHRROCRRCRIICHCHRRHRRRH(String string) {
+        OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = this.HOIRORHHRRIRRHCCRHCOOHRCRRORHC.remove(string);
+        if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO != null) {
+            CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI().HCIROIRHHHOHROROOOCRIHIORHCRIC().OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+        }
+    }
+
+    private void CIIICOROHRHIRHHHHCICCIRCCCIRHH() {
+        new ArrayList<String>(this.HOIRORHHRRIRRHCCRHCOOHRCRRORHC.keySet()).forEach(this::CCRHRCHCHRROCRRCRIICHCHRRHRRRH);
+    }
+
+    private void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(String string, Consumer<OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> consumer) {
+        OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = this.HOIRORHHRRIRRHCCRHCOOHRCRRORHC.get(string);
+        if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO != null) {
+            consumer.accept(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+        }
+    }
+
+    private void HIROCRRRRIOROOOCOHRIHICHCIRRIC(String string) {
+        this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(string, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO::OIOOOIRCICCIIRHHOORROHRCORCOOR);
+    }
+
+    private void HRRIOCCRRHOHIRHCIHIRHHHRIORRCR(String string) {
+        this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(string, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO::CHCIOOHIRHCIRCOIOIHCORRCHCRIHR);
+    }
+
+    private void IIROHCHIHCHRRIHCCHHHRIHIHICRII(String string) {
+        this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(string, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO::IICOHICOORCRHHHHCHHROCICCHIRRH);
+    }
+
+    private void CICCCHHCOCHCHOCIHOIHCCCRIRRROC() {
+        this.OCOOCRROHCHOICRIRHOIRHRROHIOOI();
+        this.HIROCRRRRIOROOOCOHRIHICHCIRRIC("STOPWATCH_APOLLO");
+    }
+
+    private void IICOHORCIRIIICIIHOIRROOROCOROC() {
+        this.OCOOCRROHCHOICRIRHOIRHRROHIOOI();
+        this.HRRIOCCRRHOHIRHCIHIRHHHRIORRCR("STOPWATCH_APOLLO");
+    }
+
+    private void OICHHOOOOICRHRCOCRCOORHCRRHIIR() {
+        this.OCOOCRROHCHOICRIRHOIRHRROHIOOI();
+        this.IIROHCHIHCHRRIHCCHHHRIHIHICRII("STOPWATCH_APOLLO");
+    }
+
+    private void OCOOCRROHCHOICRIRHOIRHRROHIOOI() {
+        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC("STOPWATCH_APOLLO", "Server Stopwatch", true, null, null, false, false, null, null);
+    }
+
+    private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(@NotNull String string, @NotNull String string2, @NotNull Duration duration, boolean bl, @Nullable String string3, @Nullable String string4, boolean bl2, @Nullable Integer n, boolean bl3, boolean bl4, @Nullable Float f, @Nullable Float f2) {
+        if (this.RCOIHIOIHCCOIRHRRIRRHIIICOHHHO.containsKey(string)) {
+            return;
+        }
+        long l = duration.getSeconds();
+        int n2 = (int)Math.min(l / 3600L, 23L);
+        int n3 = (int)Math.min(l % 3600L / 60L, 59L);
+        int n4 = (int)(l % 60L);
+        com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.IIHCHIIHCOIICRRCIOCOIRHHHHHRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI().HCIROIRHHHOHROROOOCRIHIORHCRIC();
+        CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC = CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, true, false, true, "APOLLO_TIMER_" + string);
+        cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(string2, n2, n3, n4, bl, string3, string4, bl2, bl3, bl4);
+        IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cRRRHIIOROHIIOHRHHHRHOHIHCROHC, n);
+        IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cRRRHIIOROHIIOHRHHHRHOHIHCROHC, f, f2);
+        this.RCOIHIOIHCCOIRHRRIRRHIIICOHHHO.put(string, cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+        cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+    }
+
+    private void IICRCIROHRRHRCCHOOOCCRHCRRRCRH(String string) {
+        CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC = this.RCOIHIOIHCCOIRHRRIRRHIIICOHHHO.remove(string);
+        if (cRRRHIIOROHIIOHRHHHRHOHIHCROHC != null) {
+            CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI().HCIROIRHHHOHROROOOCRIHIORHCRIC().OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+        }
+    }
+
+    private void RIRIOHCIIORIIIORCHRCRHRCIRROCR() {
+        new ArrayList<String>(this.RCOIHIOIHCCOIRHRRIRRHIIICOHHHO.keySet()).forEach(this::IICRCIROHRRHRCCHOOOCCRHCRRRCRH);
+    }
+
+    private void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(String string, Consumer<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> consumer) {
+        CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC = this.RCOIHIOIHCCOIRHRRIRRHIIICOHHHO.get(string);
+        if (cRRRHIIOROHIIOHRHHHRHOHIHCROHC != null) {
+            consumer.accept(cRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+        }
+    }
+
+    private void COIHOHIIRHHRROORIIRORHIOHHRCRO(String string) {
+        this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(string, CRRRHIIOROHIIOHRHHHRHOHIHCROHC::ORCRHRIHRHRHHHCHHIHHOHOROOOICC);
+    }
+
+    private void OOICCIORCRIRCCCHICHOOCHIOOORIC(String string) {
+        this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(string, CRRRHIIOROHIIOHRHHHRHOHIHCROHC::RHOIOOCHCHRHHRHCOOHROIHRCCCOHH);
+    }
+
+    private void OOHOHORRHICIRHROHCORROIIOIRICO(String string) {
+        this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(string, CRRRHIIOROHIIOHRHHHRHOHIHCROHC::CIOIRRIHHHHIHCROORRCRCROOOOHCH);
+    }
+
+    private void IRHRCOIIIHOHRIRHCHCCRHHROCHORI() {
+        com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.IIHCHIIHCOIICRRCIOCOIRHHHHHRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI().HCIROIRHHHOHROROOOCRIHIORHCRIC();
+        this.HOIRORHHRRIRRHCCRHCOOHRCRRORHC.values().forEach(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC::CIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+        this.RCOIHIOIHCCOIRHRRIRRHIIICOHHHO.values().forEach(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC::CIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+    }
+
+    @Nullable
+    private String CIROCHRHRCOOIIRIOROIOICOOHHORH(String string) {
+        if (string.isEmpty()) {
+            return null;
+        }
+        Component component = com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RCROIRIHIHHHRCHROCHRCCCICCROHR(string);
+        if (component == null) {
+            return null;
+        }
+        return ICOIIRIRRICCHHCCHRIHCHIROCOOHO.asLegacyString(component);
+    }
+
+    private static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, @Nullable Integer n) {
+        if (n == null) {
+            return;
+        }
+        HRIIORRRCCIIHRRIOHOHHIHROCIOHI hRIIORRRCCIIHRRIOHOHHIHROCIOHI = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(CRHICOOOCRHRIIHHOHHCRHICHIHROC.OIRHRHHCOOIOCRHOOCIHOOOROCHOIO);
+        if (hRIIORRRCCIIHRRIOHOHHIHROCIOHI instanceof OHICCRROROHOORIOHHOIHIHHIRCOHC) {
+            OHICCRROROHOORIOHHOIHIHHIRCOHC oHICCRROROHOORIOHHOIHIHHIRCOHC = (OHICCRROROHOORIOHHOIHIHHIRCOHC)hRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+            oHICCRROROHOORIOHHOIHIHHIRCOHC.OIOCCIROHIORCHHRRCOROORIIIHRRR().ORHHHIOORROROCCHCIRHHCIHHHIHRC(n);
+        }
+    }
+
+    private static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, @Nullable Float f, @Nullable Float f2) {
+        if (f == null && f2 == null) {
+            return;
+        }
+        HRIIORRRCCIIHRRIOHOHHIHROCIOHI hRIIORRRCCIIHRRIOHOHHIHROCIOHI = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(CRHICOOOCRHRIIHHOHHCRHICHIHROC.OIRHRHHCOOIOCRHOOCIHOOOROCHOIO);
+        if (hRIIORRRCCIIHRRIOHOHHIHROCIOHI instanceof com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+            com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC2 = (com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC)hRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC2.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(f != null ? f.floatValue() : cIOOHHCHIIHOOIIRRIIHHRCOICOIOC2.getX(), f2 != null ? f2.floatValue() : cIOOHHCHIIHOOIIRRIIHHRCOICOIOC2.getY());
+        }
+    }
+}
+

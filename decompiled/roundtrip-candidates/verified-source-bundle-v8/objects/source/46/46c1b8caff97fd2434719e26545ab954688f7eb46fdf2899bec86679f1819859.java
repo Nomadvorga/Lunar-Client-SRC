@@ -1,0 +1,44 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.lunarclient.apollo.mods.impl;
+
+import com.lunarclient.apollo.option.NumberOption;
+import com.lunarclient.apollo.option.SimpleOption;
+import io.leangen.geantyref.TypeToken;
+import java.awt.Color;
+
+public final class ModWaila {
+    public static final SimpleOption<Boolean> ENABLED = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "enabled")).type(TypeToken.get(Boolean.class))).defaultValue(false)).notifyClient()).build();
+    public static final NumberOption<Float> SCALE = ((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)NumberOption.number().node("waila", "scale")).type(TypeToken.get(Float.class))).min(Float.valueOf(0.25f)).max(Float.valueOf(5.0f)).defaultValue(Float.valueOf(1.0f))).notifyClient()).build();
+    public static final SimpleOption<Boolean> ALWAYS_SHOW = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "always-show")).type(TypeToken.get(Boolean.class))).defaultValue(false)).notifyClient()).build();
+    public static final SimpleOption<Boolean> SHOW_ENTITIES = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "show-entities")).type(TypeToken.get(Boolean.class))).defaultValue(true)).notifyClient()).build();
+    public static final SimpleOption<Boolean> SHOW_COSMETICS = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "show-cosmetics")).type(TypeToken.get(Boolean.class))).defaultValue(true)).notifyClient()).build();
+    public static final SimpleOption<Boolean> SHOW_SPRAYS = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "show-sprays")).type(TypeToken.get(Boolean.class))).defaultValue(true)).notifyClient()).build();
+    public static final SimpleOption<Boolean> SHOW_COMPANIONS = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "show-companions")).type(TypeToken.get(Boolean.class))).defaultValue(true)).notifyClient()).build();
+    public static final SimpleOption<Boolean> TEXT_SHADOW = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().comment("Adds a shadow to text")).node("waila", "text-shadow")).type(TypeToken.get(Boolean.class))).defaultValue(true)).notifyClient()).build();
+    public static final SimpleOption<Boolean> BACKGROUND = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "background")).type(TypeToken.get(Boolean.class))).defaultValue(true)).notifyClient()).build();
+    public static final SimpleOption<Boolean> BORDER = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "border")).type(TypeToken.get(Boolean.class))).defaultValue(false)).notifyClient()).build();
+    public static final NumberOption<Float> BORDER_THICKNESS = ((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)NumberOption.number().node("waila", "border-thickness")).type(TypeToken.get(Float.class))).min(Float.valueOf(0.5f)).max(Float.valueOf(3.0f)).defaultValue(Float.valueOf(0.5f))).notifyClient()).build();
+    public static final SimpleOption<Boolean> SHOW_BLOCK_COORDS = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "show-block-coords")).type(TypeToken.get(Boolean.class))).defaultValue(true)).notifyClient()).build();
+    public static final SimpleOption<Color> BLOCK_COORDS_COLOR = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "block-coords-color")).type(TypeToken.get(Color.class))).defaultValue(new Color(255, 255, 255))).notifyClient()).build();
+    public static final SimpleOption<Boolean> SHOW_CORRECT_TOOL = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "show-correct-tool")).type(TypeToken.get(Boolean.class))).defaultValue(true)).notifyClient()).build();
+    public static final SimpleOption<Color> CORRECT_TOOL_COLOR = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "correct-tool-color")).type(TypeToken.get(Color.class))).defaultValue(new Color(255, 255, 255))).notifyClient()).build();
+    public static final SimpleOption<Boolean> SHOW_BREAK_TIME = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "show-break-time")).type(TypeToken.get(Boolean.class))).defaultValue(false)).notifyClient()).build();
+    public static final SimpleOption<Color> BREAK_TIME_COLOR = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "break-time-color")).type(TypeToken.get(Color.class))).defaultValue(new Color(255, 255, 255))).notifyClient()).build();
+    public static final SimpleOption<Boolean> SHOW_LIGHT_LEVEL = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "show-light-level")).type(TypeToken.get(Boolean.class))).defaultValue(false)).notifyClient()).build();
+    public static final SimpleOption<Color> LIGHT_LEVEL_COLOR = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "light-level-color")).type(TypeToken.get(Color.class))).defaultValue(new Color(255, 255, 255))).notifyClient()).build();
+    public static final SimpleOption<Color> TEXT_COLOR = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "text-color")).type(TypeToken.get(Color.class))).defaultValue(new Color(255, 255, 255))).notifyClient()).build();
+    public static final SimpleOption<Color> BACKGROUND_COLOR = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "background-color")).type(TypeToken.get(Color.class))).defaultValue(new Color(0, 0, 0, 128))).notifyClient()).build();
+    public static final SimpleOption<Color> BORDER_COLOR = ((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)((SimpleOption.SimpleOptionBuilder)SimpleOption.builder().node("waila", "border-color")).type(TypeToken.get(Color.class))).defaultValue(new Color(0, 0, 0, 159))).notifyClient()).build();
+    public static final NumberOption<Integer> VERTICAL_SPACING = ((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)NumberOption.number().node("waila", "vertical-spacing")).type(TypeToken.get(Integer.class))).min(1).max(10).defaultValue(3)).notifyClient()).build();
+    public static final NumberOption<Integer> HORIZONTAL_SPACING = ((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)((NumberOption.NumberOptionBuilder)NumberOption.number().node("waila", "horizontal-spacing")).type(TypeToken.get(Integer.class))).min(1).max(10).defaultValue(3)).notifyClient()).build();
+
+    private ModWaila() {
+        super();
+    }
+
+    static {
+    }
+}
+

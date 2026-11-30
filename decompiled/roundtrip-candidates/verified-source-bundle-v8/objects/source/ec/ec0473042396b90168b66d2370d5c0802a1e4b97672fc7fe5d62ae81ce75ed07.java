@@ -1,0 +1,192 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ *  org.jspecify.annotations.Nullable
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.moonsworth.lunar.client.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CRIHCRIRROOHHOHCCHOCIICHHIRRHR;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.HHIICHROIRHHCIRCIIOCOOHICCRIOC;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.RRHICHRIRRRCORIIIOICHIOIROCCRO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.RHRIIIOICIOOICOHOIHHIIRORHORIR;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Predicate;
+import lombok.Generated;
+import org.jetbrains.annotations.Contract;
+import org.jspecify.annotations.Nullable;
+
+public class ROHRORIOICHORHHHCRCIIRRHCCCOIR
+implements CRIHCRIRROOHHOHCCHOCIICHHIRRHR,
+RHRIIIOICIOOICOHOIHHIIRORHORIR {
+    protected final Predicate<String> HHOIIOHHOOHRICICCHRIHHOIHCRHRC;
+    protected final LinkedHashSet<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>> CCIOIROCRCRHHHCHROIRRCCOCRRRII = new LinkedHashSet();
+    protected final Set<String> CCIOHHIOIRHORORRCHHCIHICCCHHOC = ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HRRORHCICICCIOHRCCHHOOOIHOHOCI == null ? new HashSet() : null;
+    protected @Nullable Set<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>> IOIORIRIHHHIOHOHOHHHHCCOOOHHHI = ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HRRORHCICICCIOHRCCHHOOOIHOHOCI == null ? new HashSet() : null;
+    protected JsonObject CCIHCCIOHRHHIRHOOCRCICORCCCCRR = null;
+    private final boolean HHOIIIRHRHRHHRORRIIRHHROIICIIH;
+
+    @Override
+    public Set<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>> ORICCRCHRIRHCOCHIRCHHHCOHRRORC() {
+        return this.CCIOIROCRCRHHHCHROIRRCCOCRRRII;
+    }
+
+    @Override
+    @Contract(value="-> new")
+    public Set<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>> RRRIIIRIORHCIHRRORIRCOCHOCHRHC() {
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        for (HHIICHROIRHHCIRCIIOCOOHICCRIOC hHIICHROIRHHCIRCIIOCOOHICCRIOC2 : this.CCIOIROCRCRHHHCHROIRRCCOCRRRII) {
+            linkedHashSet.add(hHIICHROIRHHCIRCIIOCOOHICCRIOC2);
+            this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(hHIICHROIRHHCIRCIIOCOOHICCRIOC2, (HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> hHIICHROIRHHCIRCIIOCOOHICCRIOC) -> {
+                linkedHashSet.add((HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>)hHIICHROIRHHCIRCIIOCOOHICCRIOC);
+                return false;
+            });
+        }
+        return linkedHashSet;
+    }
+
+    @Override
+    @Contract(value="-> new")
+    public Set<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>> OIHRRRIICIHICCIICCICRICOCRIOOC() {
+        Set<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>> set = this.RRRIIIRIORHCIHRRORIRCOCHOCHRHC();
+        if (this.IOIORIRIHHHIOHOHOHHHHCCOOOHHHI != null) {
+            set.addAll(this.IOIORIRIHHHIOHOHOHHHHCCOOOHHHI);
+        }
+        return set;
+    }
+
+    @Override
+    public void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(Predicate<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>> predicate) {
+        for (HHIICHROIRHHCIRCIIOCOOHICCRIOC hHIICHROIRHHCIRCIIOCOOHICCRIOC : this.CCIOIROCRCRHHHCHROIRRCCOCRRRII) {
+            if (predicate.test(hHIICHROIRHHCIRCIIOCOOHICCRIOC)) {
+                return;
+            }
+            this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(hHIICHROIRHHCIRCIIOCOOHICCRIOC, predicate);
+        }
+    }
+
+    private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> hHIICHROIRHHCIRCIIOCOOHICCRIOC, Predicate<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>> predicate) {
+        for (HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> hHIICHROIRHHCIRCIIOCOOHICCRIOC2 : hHIICHROIRHHCIRCIIOCOOHICCRIOC.getChildren()) {
+            if (predicate.test(hHIICHROIRHHCIRCIIOCOOHICCRIOC2)) {
+                return;
+            }
+            this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(hHIICHROIRHHCIRCIIOCOOHICCRIOC2, predicate);
+        }
+    }
+
+    @Override
+    public void HCOOHOOCIIIHOICIOCHCOCCOIIIIIH(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {
+        this.CCIOIROCRCRHHHCHROIRRCCOCRRRII.clear();
+        this.CCIOIROCRCRHHHCHROIRRCCOCRRRII.addAll(this.COIRICIRIIORIRCORHOHICHOHHHRHO(cRRRHIIOROHIIOHRHHHRHOHIHCROHC));
+    }
+
+    protected OOCOIOIHCHOOHHROIHHRIRHIOCCOHO HIOIRORHRCRCCRCROCIHOHOHROIIHC() {
+        return new OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC::new);
+    }
+
+    protected Set<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>> COIRICIRIIORIRCORHOHICHOHHHRHO(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {
+        OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = this.HIOIRORHRCRCCRCROCIHOHOHROIIHC();
+        cRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cRRRHIIOROHIIOHRHHHRHOHIHCROHC, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+        return CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ORICOCHHIOCOICHORCIOHRIICOCCRC(), oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI(cRRRHIIOROHIIOHRHHHRHOHIHCROHC.getId(), CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC), ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HRRORHCICICCIOHRCCHHOOOIHOHOCI == null, hHIICHROIRHHCIRCIIOCOOHICCRIOC -> {
+            this.CCIOHHIOIRHORORRCHHCIHICCCHHOC.add(hHIICHROIRHHCIRCIIOCOOHICCRIOC.getId());
+            if (this.IOIORIRIHHHIOHOHOHHHHCCOOOHHHI != null) {
+                this.IOIORIRIHHHIOHOHOHHHHCCOOOHHHI.add((HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>)hHIICHROIRHHCIRCIIOCOOHICCRIOC);
+            }
+        });
+    }
+
+    private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        for (Object obj : cRRRHIIOROHIIOHRHHHRHOHIHCROHC.RRHOIIORCCIIIOHRICCCOIRCCORIII().values()) {
+            if (!(obj instanceof com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC)) continue;
+            com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = (com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC)obj;
+            cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+        }
+    }
+
+    @Override
+    public void load(JsonObject jsonObject) {
+        JsonElement jsonElement = jsonObject.get("options");
+        JsonObject jsonObject2 = jsonElement != null && !jsonElement.isJsonNull() ? jsonElement.getAsJsonObject() : new JsonObject();
+        Set<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>> set = this.RRRIIIRIORHCIHRRORIRCOCHOCHRHC();
+        HashSet<String> hashSet = new HashSet<String>();
+        for (HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> object2 : this.RRRIIIRIORHCIHRRORIRCOCHOCHRHC()) {
+            try {
+                object2.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(jsonObject2, this.HHOIIIRHRHRHHRORRIIRHHROIICIIH);
+                hashSet.add(object2.getId());
+            }
+            catch (Exception exception) {
+                exception.printStackTrace();
+            }
+        }
+        Set<HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>> set2 = this.RRRIIIRIORHCIHRRORIRCOCHOCHRHC();
+        Iterator iterator = set2.iterator();
+        while (iterator.hasNext()) {
+            HHIICHROIRHHCIRCIIOCOOHICCRIOC hHIICHROIRHHCIRCIIOCOOHICCRIOC = (HHIICHROIRHHCIRCIIOCOOHICCRIOC)iterator.next();
+            if (set.contains(hHIICHROIRHHCIRCIIOCOOHICCRIOC)) continue;
+            try {
+                hHIICHROIRHHCIRCIIOCOOHICCRIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(jsonObject2, this.HHOIIIRHRHRHHRORRIIRHHROIICIIH);
+                hashSet.add(hHIICHROIRHHCIRCIIOCOOHICCRIOC.getId());
+            }
+            catch (Exception exception) {
+                exception.printStackTrace();
+            }
+        }
+        JsonObject jsonObject3 = new JsonObject();
+        for (String string : jsonObject2.keySet()) {
+            if (hashSet.contains(string) || !this.CCIOHHIOIRHORORRCHHCIHICCCHHOC.contains(string) && !this.HHOIIOHHOOHRICICCHRIHHOIHCRHRC.test(string)) continue;
+            jsonObject3.add(string, jsonObject2.get(string));
+        }
+        if (!jsonObject3.isEmpty()) {
+            this.CCIHCCIOHRHHIRHOOCRCICORCCCCRR = jsonObject3;
+        }
+        if (this.IOIORIRIHHHIOHOHOHHHHCCOOOHHHI != null) {
+            this.IOIORIRIHHHIOHOHOHHHHCCOOOHHHI.clear();
+            this.IOIORIRIHHHIOHOHOHHHHCCOOOHHHI = null;
+        }
+    }
+
+    @Override
+    public void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(JsonObject jsonObject) {
+        JsonObject jsonObject2 = new JsonObject();
+        HashSet<String> hashSet = this.CCIHCCIOHRHHIRHOOCRCICORCCCCRR == null ? null : new HashSet<String>();
+        for (HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> object : this.RRRIIIRIORHCIHRRORIRCOCHOCHRHC()) {
+            object.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(jsonObject2);
+            if (hashSet == null) continue;
+            hashSet.add(object.getId());
+        }
+        if (this.CCIHCCIOHRHHIRHOOCRCICORCCCCRR != null) {
+            for (Map.Entry entry : this.CCIHCCIOHRHHIRHOOCRCICORCCCCRR.entrySet()) {
+                if (hashSet != null && hashSet.contains(entry.getKey())) continue;
+                jsonObject2.add((String)entry.getKey(), (JsonElement)entry.getValue());
+            }
+        }
+        if (!jsonObject2.entrySet().isEmpty()) {
+            jsonObject.add("options", jsonObject2);
+        }
+    }
+
+    @Override
+    public int priority() {
+        return 200;
+    }
+
+    @Generated
+    public ROHRORIOICHORHHHCRCIIRRHCCCOIR(Predicate<String> predicate, boolean bl) {
+        super();
+        this.HHOIIOHHOOHRICICCHRIHHOIHCRHRC = predicate;
+        this.HHOIIIRHRHRHHRORRIIRHHROIICIIH = bl;
+    }
+}
+

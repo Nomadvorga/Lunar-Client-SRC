@@ -1,0 +1,28 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.lunarclient.apollo.module.combat.CombatModule;
+import com.lunarclient.apollo.option.Option;
+import com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import java.util.Collection;
+import java.util.List;
+
+public class HRIIORRRCCIIHRRIOHOHHIHROCIOHI
+extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    public HRIIORRRCCIIHRRIOHOHHIHROCIOHI() {
+        super(CombatModule.class);
+    }
+
+    @Override
+    public Collection<Option<?, ?, ?>> RCCICCOIIHRHROCOOCHCRIIHHORIRC() {
+        return List.of(CombatModule.DISABLE_MISS_PENALTY);
+    }
+
+    @Override
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+    }
+}
+

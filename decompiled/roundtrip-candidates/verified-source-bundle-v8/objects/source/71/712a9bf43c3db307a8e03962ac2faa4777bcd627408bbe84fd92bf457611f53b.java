@@ -1,0 +1,108 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HHRORCOIORCORROCIRORIIOROOCOHC;
+
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HHRORCOIORCORROCIRORIIOROOCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HHRORCOIORCORROCIRORIIOROOCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.OICHIRCRICRRCCOCCIRIIOCOOHOHCR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import toxi.math.noise.PerlinNoise;
+
+class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+extends CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+    private final String HRROROOHHOIHROIOHROROHIIRHHCOO;
+    private final int OCCIOCOCCOOCRCRCIIORHCROHCHCOI;
+    private final boolean CHOHHHRHRICCRCCIIOCOCRCIRHHORH;
+    private final boolean HCCOHRROOOHOOOCHHROCHHORICIHII;
+    private final boolean OICHRROIICIHIOHIHHRCRIHROORROI;
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC, com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, String string, int n, boolean bl) {
+        super(cRRRHIIOROHIIOHRHHHRHOHIHCROHC, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, "block/" + string);
+        this.HRROROOHHOIHROIOHROROHIIRHHCOO = string;
+        this.OCCIOCOCCOOCRCRCIIORHCROHCHCOI = n;
+        this.CHOHHHRHRICCRCCIIOCOCRCIRHHORH = bl;
+        this.HCCOHRROOOHOOOCHHROCHHORICIHII = string.startsWith("nether_") || string.equals("quartz") || string.startsWith("ancient_debris");
+        this.OICHRROIICIHIOHIHHRCRIHROORROI = string.equals("coal_ore");
+    }
+
+    @Override
+    public void updateState() {
+        super.updateState();
+        if (this.RIHRHOHHHCRIHOCRHIRHRRCRHIROHC()) {
+            if (this.CHOHHHRHRICCRCCIIOCOCRCIRHHORH && OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 8) {
+                this.CIOHHIHIRCRCCRIOIIHRHOOCCIIHHH.HCIHIHRIHCHHHICHRHCROHRHICIOHR().CIOOHHCHIIHOOIIRRIIHHRCOICOIOC("block/deepslate_" + this.HRROROOHHOIHROIOHROROHIIRHHCOO, this, true);
+            }
+            if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 6 && this.HRROROOHHOIHROIOHROROHIIRHHCOO.equals("ancient_debris_side")) {
+                this.CIOHHIHIRCRCCRIOIIHRHOOCCIIHHH.HCIHIHRIHCHHHICHRHCROHRHICIOHR().CIOOHHCHIIHOOIIRRIIHHRCOICOIOC("block/ancient_debris_top", this, true);
+            }
+        }
+    }
+
+    @Override
+    protected boolean RIHRHOHHHCRIHOCRHIRHRRCRHIROHC() {
+        return super.RIHRHOHHHCRIHOCRHIRHRRCRHIROHC() && this.CIOHHIHIRCRCCRIOIIHRHOOCCIIHHH.HHIROCOIIOHIORORHHOIHCIOCORHCC.CRROCOHOCHOCHHCOCRCRHCOROOIIIR() != false;
+    }
+
+    @Override
+    public void process(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+        int n = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IHICCIOHICICOHCCRIOIIRCHIROICR();
+        if (n <= 4) {
+            CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC((Object)"[Overlay] Skipping ore texture %s, size <=4", cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CHIIIOOCORIHIHRHHHOROCIIHHIHOR());
+            return;
+        }
+        int n2 = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIORROCHCICHCHCIRHRIRHCCCCOII();
+        if (n != n2 && n2 % n != 0) {
+            CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC((Object)"[Overlay] Skipping ore texture %s, invalid size %dx%d", cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CHIIIOOCORIHIHRHHHOROCIIHHIHOR(), n, n2);
+            return;
+        }
+        int n3 = (Integer)this.CIOHHIHIRCRCCRIOIIHRHOOCCIIHHH.ROCOHHORCCROIIRROHCOOIRORICHRC.get();
+        boolean bl = this.CIOHHIHIRCRCCRIOIIHRHOOCCIIHHH.IOHIOORCRCHRCIOCCCCRIRIOCRORRH.CRROCOHOCHOCHHCOCRCRHCOROOIIIR();
+        if (!this.CIOHHIHIRCRCCRIOIIHRHOOCCIIHHH.RIRCICCIOHHORIRHICHROHIRORIHOR.CRROCOHOCHOCHHCOCRCRHCOROOIIIR().booleanValue()) {
+            CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, n3, this.OCCIOCOCCOOCRCRCIIORHCROHCHCOI, bl);
+        } else {
+            PerlinNoise perlinNoise = bl ? CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) : null;
+            boolean bl2 = this.HCCOHRROOOHOOOCHHROCHHORICIHII;
+            int n4 = n2 / n;
+            do {
+                int n5;
+                int n6 = 0;
+                int n7 = 0;
+                int n8 = 0;
+                int n9 = 0;
+                int n10 = (n4 - 1) * n;
+                for (n5 = 0; n5 < n * n; ++n5) {
+                    boolean bl3;
+                    int n11;
+                    int n12;
+                    int n13 = n5 % n;
+                    int n14 = n5 / n + n10;
+                    int n15 = cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RCIHRICOHHRRCHICIICHOHCCIROROH(n13, n14);
+                    int n16 = n15 >> 16 & 0xFF;
+                    int n17 = ((bl2 ? n16 / 2 : n16) + (n12 = n15 >> 8 & 0xFF) + (n11 = n15 & 0xFF)) / 3;
+                    boolean bl4 = n17 <= 165 && Math.abs((bl2 ? n16 / 2 : n16) - n17) <= 15 && Math.abs(n12 - n17) <= 15 && Math.abs(n11 - n17) <= 15 ? true : (bl3 = false);
+                    if (bl3) continue;
+                    n6 += OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH(n16);
+                    n7 += OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH(n12);
+                    n8 += OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH(n11);
+                    ++n9;
+                }
+                if (n9 == 0) {
+                    if (this.OICHRROIICIHIOHIHHRCRIHROORROI) {
+                        n8 = 32;
+                        n7 = 32;
+                        n6 = 32;
+                    }
+                } else {
+                    n6 = OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH(n6 / n9);
+                    n7 = OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH(n7 / n9);
+                    n8 = OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH(n8 / n9);
+                }
+                n5 = 0xFF000000 | (n6 & 0xFF) << 16 | (n7 & 0xFF) << 8 | n8 & 0xFF;
+                CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC, n4 - 1, n, n3, n5, perlinNoise);
+            } while (--n4 > 0);
+        }
+    }
+}
+

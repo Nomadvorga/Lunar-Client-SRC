@@ -1,0 +1,128 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  lombok.Generated
+ */
+package com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH;
+
+import com.lunarclient.dfu.datafixers.kinds.Applicative;
+import com.lunarclient.dfu.serialization.Codec;
+import com.lunarclient.dfu.serialization.MapCodec;
+import com.lunarclient.dfu.serialization.codecs.RecordCodecBuilder;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.util.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import lombok.Generated;
+
+public class HCOOHOOCIIIHOICIOCHCOCCOIIIIIH {
+    public static final Codec<HCOOHOOCIIIHOICIOCHCOCCOIIIIIH> HRICRRRHHOHRIHRRICOCOHHHHOCHHO = RecordCodecBuilder.create(instance -> instance.group(Codec.BOOL.optionalFieldOf("alt", false).forGetter(HCOOHOOCIIIHOICIOCHCOCCOIIIIIH::HHOIHOHCROHOCIHORICHHCOCRCROII), Codec.BOOL.optionalFieldOf("shift", false).forGetter(HCOOHOOCIIIHOICIOCHCOCCOIIIIIH::CRHCRRIIIRIIIRORCIRRRROCHHRRRO), Codec.BOOL.optionalFieldOf("control", false).forGetter(HCOOHOOCIIIHOICIOCHCOCCOIIIIIH::RHCRIIICHRROORIIHROROORORCHROI), ((MapCodec)CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO::values).fieldOf("value")).forGetter(HCOOHOOCIIIHOICIOCHCOCCOIIIIIH::ORHHCRHCCHCRRCCCOHHHRCRHHOCRCR)).apply((Applicative<HCOOHOOCIIIHOICIOCHCOCCOIIIIIH, ?>)instance, HCOOHOOCIIIHOICIOCHCOCCOIIIIIH::new));
+    private boolean CHCRIOHIRICOCROOICCRHCIIHHROIR;
+    private boolean HCRHCIIHCHRRHOCOIORHCOORRORRIO;
+    private boolean OCCCCOOOOHOHORIOICHIICCRHOHRRR;
+    private OOCOIOIHCHOOHHROIHHRIRHIOCCOHO RRCHCOOCIIOIOIRRHICHOCRCIOCHCI;
+
+    public boolean hasModifiers() {
+        return this.CHCRIOHIRICOCROOICCRHCIIHHROIR || this.HCRHCIIHCHRRHOCOIORHCOORRORRIO || this.OCCCCOOOOHOHORIOICHIICCRHOHRRR;
+    }
+
+    @Generated
+    public boolean HHOIHOHCROHOCIHORICHHCOCRCROII() {
+        return this.CHCRIOHIRICOCROOICCRHCIIHHROIR;
+    }
+
+    @Generated
+    public boolean CRHCRRIIIRIIIRORCIRRRROCHHRRRO() {
+        return this.HCRHCIIHCHRRHOCOIORHCOORRORRIO;
+    }
+
+    @Generated
+    public boolean RHCRIIICHRROORIIHROROORORCHROI() {
+        return this.OCCCCOOOOHOHORIOICHIICCRHOHRRR;
+    }
+
+    @Generated
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO ORHHCRHCCHCRRCCCOHHHRCRHHOCRCR() {
+        return this.RRCHCOOCIIOIOIRRHICHOCRCIOCHCI;
+    }
+
+    @Generated
+    public void RHCCHHOHOIRRORIHCOOCHOCORRCHIO(boolean bl) {
+        this.CHCRIOHIRICOCROOICCRHCIIHHROIR = bl;
+    }
+
+    @Generated
+    public void OHICIIOCRCHRIHIICOHHRRRHRICCHO(boolean bl) {
+        this.HCRHCIIHCHRRHOCOIORHCOORRORRIO = bl;
+    }
+
+    @Generated
+    public void HOOHCIRIHIHIHRHOROHORROHCOROOC(boolean bl) {
+        this.OCCCCOOOOHOHORIOICHIICCRHOHRRR = bl;
+    }
+
+    @Generated
+    public void COCIOCRRHIIRIROIHICIROOIIHCHIR(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        this.RRCHCOOCIIOIOIRRHICHOCRCIOCHCI = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+    }
+
+    @Generated
+    public boolean equals(Object object) {
+        if (object == this) {
+            return true;
+        }
+        if (!(object instanceof HCOOHOOCIIIHOICIOCHCOCCOIIIIIH)) {
+            return false;
+        }
+        HCOOHOOCIIIHOICIOCHCOCCOIIIIIH hCOOHOOCIIIHOICIOCHCOCCOIIIIIH = (HCOOHOOCIIIHOICIOCHCOCCOIIIIIH)object;
+        if (!hCOOHOOCIIIHOICIOCHCOCCOIIIIIH.canEqual(this)) {
+            return false;
+        }
+        if (this.HHOIHOHCROHOCIHORICHHCOCRCROII() != hCOOHOOCIIIHOICIOCHCOCCOIIIIIH.HHOIHOHCROHOCIHORICHHCOCRCROII()) {
+            return false;
+        }
+        if (this.CRHCRRIIIRIIIRORCIRRRROCHHRRRO() != hCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CRHCRRIIIRIIIRORCIRRRROCHHRRRO()) {
+            return false;
+        }
+        if (this.RHCRIIICHRROORIIHROROORORCHROI() != hCOOHOOCIIIHOICIOCHCOCCOIIIIIH.RHCRIIICHRROORIIHROROORORCHROI()) {
+            return false;
+        }
+        OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = this.ORHHCRHCCHCRRCCCOHHHRCRHHOCRCR();
+        OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO2 = hCOOHOOCIIIHOICIOCHCOCCOIIIIIH.ORHHCRHCCHCRRCCCOHHHRCRHHOCRCR();
+        return !(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO == null ? oOCOIOIHCHOOHHROIHHRIRHIOCCOHO2 != null : !((Object)((Object)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO)).equals((Object)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO2));
+    }
+
+    @Generated
+    protected boolean canEqual(Object object) {
+        return object instanceof HCOOHOOCIIIHOICIOCHCOCCOIIIIIH;
+    }
+
+    @Generated
+    public int hashCode() {
+        int n = 59;
+        int n2 = 1;
+        n2 = n2 * 59 + (this.HHOIHOHCROHOCIHORICHHCOCRCROII() ? 79 : 97);
+        n2 = n2 * 59 + (this.CRHCRRIIIRIIIRORCIRRRROCHHRRRO() ? 79 : 97);
+        n2 = n2 * 59 + (this.RHCRIIICHRROORIIHROROORORCHROI() ? 79 : 97);
+        OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = this.ORHHCRHCCHCRRCCCOHHHRCRHHOCRCR();
+        n2 = n2 * 59 + (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO == null ? 43 : ((Object)((Object)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO)).hashCode());
+        return n2;
+    }
+
+    @Generated
+    public String toString() {
+        return "KeyBind(alt=" + this.HHOIHOHCROHOCIHORICHHCOCRCROII() + ", shift=" + this.CRHCRRIIIRIIIRORCIRRRROCHHRRRO() + ", control=" + this.RHCRIIICHRROORIIHROROORORCHROI() + ", value=" + String.valueOf((Object)this.ORHHCRHCCHCRRCCCOHHHRCRHHOCRCR()) + ")";
+    }
+
+    @Generated
+    public HCOOHOOCIIIHOICIOCHCOCCOIIIIIH(boolean bl, boolean bl2, boolean bl3, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+        super();
+        this.CHCRIOHIRICOCROOICCRHCIIHHROIR = bl;
+        this.HCRHCIIHCHRRHOCOIORHCOORRORRIO = bl2;
+        this.OCCCCOOOOHOHORIOICHIICCRHOHRRR = bl3;
+        this.RRCHCOOCIIOIOIRRHICHOCRCIOCHCI = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+    }
+
+    static {
+    }
+}
+

@@ -1,0 +1,37 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RHRIIIOICIOOICOHOIHHIIRORHORIR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RHRIIIOICIOOICOHOIHHIIRORHORIR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import java.util.Arrays;
+import java.util.List;
+
+public enum CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+    ENTITY(33),
+    BLOCK_ENTITY(33),
+    LEVEL(35);
+
+    private final int minVersion;
+
+    private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(int n2) {
+        this.minVersion = n2;
+    }
+
+    public static List<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> valuesOnVersion() {
+        return Arrays.stream(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.values()).filter(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC -> cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.minVersion <= OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION).toList();
+    }
+
+    public boolean shouldRender() {
+        return CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this);
+    }
+
+    public boolean shouldCancel() {
+        return !this.shouldRender();
+    }
+
+    static {
+    }
+}
+

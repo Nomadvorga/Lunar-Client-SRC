@@ -1,0 +1,56 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.client.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+
+public class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+implements CRRRHIIOROHIIOHRHHHRHOHIHCROHC {
+    private CRRRHIIOROHIIOHRHHHRHOHIHCROHC IIOIRICHHHROICICHROOOIRICRCOII;
+
+    public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {
+        super();
+        this.IIOIRICHHHROICICHROOOIRICRCOII = cRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+    }
+
+    @Override
+    public CRRRHIIOROHIIOHRHHHRHOHIHCROHC IROCHHOICROCCOCCHOICOICOOORRIH() {
+        return this.IIOIRICHHHROICICHROOOIRICRCOII.IROCHHOICROCCOCCHOICOICOOORRIH();
+    }
+
+    @Override
+    public boolean isNumber() {
+        return this.IIOIRICHHHROICICHROOOIRICRCOII.isNumber();
+    }
+
+    @Override
+    public void set(double d) {
+        this.IIOIRICHHHROICICHROOOIRICRCOII.set(d);
+    }
+
+    @Override
+    public void set(String string) {
+        this.IIOIRICHHHROICICHROOOIRICRCOII.set(string);
+    }
+
+    @Override
+    public double doubleValue() {
+        return this.IIOIRICHHHROICICHROOOIRICRCOII.doubleValue();
+    }
+
+    @Override
+    public boolean HHHOCOOCICHICIHOORCHOHCCICCRRH() {
+        return this.IIOIRICHHHROICICHROOOIRICRCOII.HHHOCOOCICHICIHOORCHOHCCICCRRH();
+    }
+
+    @Override
+    public String stringValue() {
+        return this.IIOIRICHHHROICICHROOOIRICRCOII.stringValue();
+    }
+
+    public String toString() {
+        return "(" + this.IIOIRICHHHROICICHROOOIRICRCOII.toString() + ")";
+    }
+}
+
