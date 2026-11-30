@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth- and eleventh-campaign admissions have added **126 new classes: 29 ordinary and 97 adapted**
+Verified ninth-, tenth- and eleventh-campaign admissions have added **127 new classes: 30 ordinary and 97 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**628 classes: 308 ordinary and 320 adapted**, approximately 3.60% of the 17,432 main-JAR
+**629 classes: 309 ordinary and 320 adapted**, approximately 3.61% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -179,6 +179,22 @@ record, not a complete keybinding or input-support implementation. Its earlier
 failed enum trial remains preserved but excluded. No adapter, classfile
 rewriting or target execution was used; source-text identity, runtime/input
 behavior, full-client compilation and whole-client readiness remain unproven.
+
+## Render/resource: v11 retry shader-uniform bridge
+
+The [twelfth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-012.json)
+adds one ordinary shader-uniform bridge from one complete singleton source unit.
+The raw CFR source is byte-identical to the actual JDK 17 compiler input. The
+unchanged roundtrip compiler exited 0 and emitted exactly one outer class with
+no nested closure; the complete strict report has 1 MATCH, 0 MISMATCH,
+0 unresolved, 0 original-missing and 0 errors. The accepted class archive and
+the original-JAR member were independently read back and matched their pinned
+hashes. No namespace, name or frame transformation was invoked.
+
+This is a scoped render/resource helper, not proof of shader or render runtime
+behavior, transitive runtime closure, native/GL behavior, pixel parity or a
+complete rendering implementation. Source-text identity, runtime behavior,
+full-client compilation and whole-client readiness remain unproven.
 
 ## Configuration: one complete adapted source unit
 
