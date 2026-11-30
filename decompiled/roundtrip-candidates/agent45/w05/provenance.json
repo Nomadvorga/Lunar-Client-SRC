@@ -1,0 +1,343 @@
+{
+  "schema": "agent45-roundtrip-provenance-v1",
+  "worker": "w05",
+  "status": "SEALED",
+  "policy": "resolved-class-structure-v1",
+  "original_jar": {
+    "path": "lunar-original.jar",
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "verifier": {
+    "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+    "sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87"
+  },
+  "reservation_snapshot": {
+    "path": "C:/Users/PC/AppData/Local/Temp/opencode/agent45-coordination-final2/reservations.json",
+    "sha256": "af37d322c8a5b8e2261497c0d062dde77fb491685804393e9dd592e066bee288",
+    "admitted_count": 652
+  },
+  "target_execution": false,
+  "claim_result": "OWNERS_CLAIMED",
+  "units": [
+    {
+      "source": {
+        "path": "decompiled/render-complete/raw/com/lunarclient/common/v1/InboundSinglePlayerOrBuilder.java",
+        "sha256": "42437433ae5e218f3b31e6ae5752c7156e4ccad136c3e75eb9c92e1082455b98",
+        "bytes": 195,
+        "copied_compiler_input": "sources/com/lunarclient/common/v1/InboundSinglePlayerOrBuilder.java",
+        "compiler_input_sha256": "42437433ae5e218f3b31e6ae5752c7156e4ccad136c3e75eb9c92e1082455b98",
+        "compiler_input_bytes": 195
+      },
+      "owner": {
+        "root": "com/lunarclient/common/v1/InboundSinglePlayerOrBuilder",
+        "claimed": true,
+        "original_owner_entry_list": "evidence/original-owner-entries.txt",
+        "original_closure_entries": [
+          "com/lunarclient/common/v1/InboundSinglePlayerOrBuilder.class"
+        ],
+        "emitted_closure_entries": [
+          "com/lunarclient/common/v1/InboundSinglePlayerOrBuilder.class"
+        ]
+      },
+      "trials": [
+        {
+          "jdk": "Temurin JDK 17.0.19",
+          "invocation": {
+            "schema": "agent45-compile-invocation-v1",
+            "worker": "w05",
+            "cwd": ".",
+            "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+            "executable_sha256": "988446ceec6e33ce0420ddf2489bb13d3a2278b4c8745309123dfa8f2c0dd0ce",
+            "arguments": [
+              "-verbose",
+              "-proc:none",
+              "-classpath",
+              "lunar-original.jar",
+              "-d",
+              "recovery-45/w05/classes/inbound-single-player",
+              "recovery-45/w05/sources\\com\\lunarclient\\common\\v1\\InboundSinglePlayerOrBuilder.java"
+            ],
+            "source_relative": "decompiled/render-complete/raw/com/lunarclient/common/v1/InboundSinglePlayerOrBuilder.java",
+            "source_sha256": "42437433ae5e218f3b31e6ae5752c7156e4ccad136c3e75eb9c92e1082455b98",
+            "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+          },
+          "exit_code": 0,
+          "emitted_class_sha256": "208ba75ae5fb4aaa353a02945452efcc5d80070529858ee62c324f1253c93e6e",
+          "jar_supplied_class_dependencies": [
+            "com/google/protobuf/MessageLiteOrBuilder.class",
+            "com/google/protobuf/MessageOrBuilder.class"
+          ],
+          "strict_report": "evidence/strict-reports/inbound-single-player.strict-full.json",
+          "strict_exit_code": 1,
+          "strict_report_sha256": "363f54768e9b0d1401de7d927ab289e08f86c33b395dd1bef2b6f9854cc1f69c"
+        },
+        {
+          "jdk": "Temurin JDK 8.0.492",
+          "invocation": {
+            "schema": "agent45-compile-invocation-v1",
+            "worker": "w05",
+            "trial": "jdk8",
+            "cwd": ".",
+            "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\bin\\javac.exe",
+            "executable_sha256": "37bd5f9042329bf7f4e8988f44c8b24dc1902d4f3799b9cd7638691fc7773a30",
+            "arguments": [
+              "-verbose",
+              "-proc:none",
+              "-classpath",
+              "lunar-original.jar",
+              "-d",
+              "recovery-45\\w05\\classes\\jdk8-inbound-single-player",
+              "recovery-45/w05/sources\\com\\lunarclient\\common\\v1\\InboundSinglePlayerOrBuilder.java"
+            ],
+            "source_relative": "decompiled/render-complete/raw/com/lunarclient/common/v1/InboundSinglePlayerOrBuilder.java",
+            "source_sha256": "42437433ae5e218f3b31e6ae5752c7156e4ccad136c3e75eb9c92e1082455b98",
+            "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+          },
+          "exit_code": 0,
+          "emitted_class_sha256": "13a6915d478656db565da88efbdd45b180d0275b116e0cdcb4bc535f6f212b0d",
+          "jar_supplied_class_dependencies": [],
+          "strict_report": "evidence/strict-reports/jdk8-inbound-single-player.strict-full.json",
+          "strict_exit_code": 0,
+          "strict_report_sha256": "dd42ac77ca8f35e0ebe1604a0d828196f2333c4201921822eb0b1b582e7dd89f"
+        }
+      ],
+      "dependencies_and_exclusions": {
+        "class_path": "lunar-original.jar; no additional dependency artifacts",
+        "processor_discovery": "disabled with -proc:none",
+        "additional_source_units": 0,
+        "sourcepath_argument": "none",
+        "target_execution": false,
+        "jar_supplied_class_dependencies_by_trial": {
+          "jdk17": [
+            "com/google/protobuf/MessageLiteOrBuilder.class",
+            "com/google/protobuf/MessageOrBuilder.class"
+          ],
+          "jdk8": []
+        },
+        "complete_compiler_logs": {
+          "jdk17": "evidence/logs/inbound-single-player.javac.log",
+          "jdk8": "evidence/logs/jdk8-inbound-single-player.javac.log"
+        },
+        "exclusion_provenance": "Only the single claimed source owner was supplied to javac. Every generated class is retained. No other source owner was compiled or emitted; JDK and JAR resolution are documented by the complete -verbose compiler logs. The strict report retains the full unchanged original-only inventory."
+      }
+    },
+    {
+      "source": {
+        "path": "decompiled/render-complete/raw/com/lunarclient/apollo/waypoint/v1/RemoveWaypointMessageOrBuilder.java",
+        "sha256": "695f3e2201faf6df4b224090830641a019dce700c22aa7a6f0272123a15a0d83",
+        "bytes": 313,
+        "copied_compiler_input": "sources/com/lunarclient/apollo/waypoint/v1/RemoveWaypointMessageOrBuilder.java",
+        "compiler_input_sha256": "695f3e2201faf6df4b224090830641a019dce700c22aa7a6f0272123a15a0d83",
+        "compiler_input_bytes": 313
+      },
+      "owner": {
+        "root": "com/lunarclient/apollo/waypoint/v1/RemoveWaypointMessageOrBuilder",
+        "claimed": true,
+        "original_owner_entry_list": "evidence/original-owner-entries.txt",
+        "original_closure_entries": [
+          "com/lunarclient/apollo/waypoint/v1/RemoveWaypointMessageOrBuilder.class"
+        ],
+        "emitted_closure_entries": [
+          "com/lunarclient/apollo/waypoint/v1/RemoveWaypointMessageOrBuilder.class"
+        ]
+      },
+      "trials": [
+        {
+          "jdk": "Temurin JDK 17.0.19",
+          "invocation": {
+            "schema": "agent45-compile-invocation-v1",
+            "worker": "w05",
+            "cwd": ".",
+            "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+            "executable_sha256": "988446ceec6e33ce0420ddf2489bb13d3a2278b4c8745309123dfa8f2c0dd0ce",
+            "arguments": [
+              "-verbose",
+              "-proc:none",
+              "-classpath",
+              "lunar-original.jar",
+              "-d",
+              "recovery-45/w05/classes/remove-waypoint",
+              "recovery-45/w05/sources\\com\\lunarclient\\apollo\\waypoint\\v1\\RemoveWaypointMessageOrBuilder.java"
+            ],
+            "source_relative": "decompiled/render-complete/raw/com/lunarclient/apollo/waypoint/v1/RemoveWaypointMessageOrBuilder.java",
+            "source_sha256": "695f3e2201faf6df4b224090830641a019dce700c22aa7a6f0272123a15a0d83",
+            "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+          },
+          "exit_code": 0,
+          "emitted_class_sha256": "1e0fa0c34fee2e7c401a2180ae22c7333d97362680017561d9ecc398e885eecd",
+          "jar_supplied_class_dependencies": [
+            "com/google/protobuf/ByteString.class",
+            "com/google/protobuf/MessageLiteOrBuilder.class",
+            "com/google/protobuf/MessageOrBuilder.class"
+          ],
+          "strict_report": "evidence/strict-reports/remove-waypoint.strict-full.json",
+          "strict_exit_code": 1,
+          "strict_report_sha256": "e0176030380507b6710c5ba3c9aae9cc3ac9e9d46d57122ac0c2aa89477814c8"
+        },
+        {
+          "jdk": "Temurin JDK 8.0.492",
+          "invocation": {
+            "schema": "agent45-compile-invocation-v1",
+            "worker": "w05",
+            "trial": "jdk8",
+            "cwd": ".",
+            "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\bin\\javac.exe",
+            "executable_sha256": "37bd5f9042329bf7f4e8988f44c8b24dc1902d4f3799b9cd7638691fc7773a30",
+            "arguments": [
+              "-verbose",
+              "-proc:none",
+              "-classpath",
+              "lunar-original.jar",
+              "-d",
+              "recovery-45\\w05\\classes\\jdk8-remove-waypoint",
+              "recovery-45/w05/sources\\com\\lunarclient\\apollo\\waypoint\\v1\\RemoveWaypointMessageOrBuilder.java"
+            ],
+            "source_relative": "decompiled/render-complete/raw/com/lunarclient/apollo/waypoint/v1/RemoveWaypointMessageOrBuilder.java",
+            "source_sha256": "695f3e2201faf6df4b224090830641a019dce700c22aa7a6f0272123a15a0d83",
+            "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+          },
+          "exit_code": 0,
+          "emitted_class_sha256": "7bd901278204427b7138c94ca741d3efdc31687df69f2a7d78d4539bdaa8f1e4",
+          "jar_supplied_class_dependencies": [],
+          "strict_report": "evidence/strict-reports/jdk8-remove-waypoint.strict-full.json",
+          "strict_exit_code": 0,
+          "strict_report_sha256": "117edb2253d3dd0ef9485941c9b710d1bcf366add851e9f0653db6989afbe033"
+        }
+      ],
+      "dependencies_and_exclusions": {
+        "class_path": "lunar-original.jar; no additional dependency artifacts",
+        "processor_discovery": "disabled with -proc:none",
+        "additional_source_units": 0,
+        "sourcepath_argument": "none",
+        "target_execution": false,
+        "jar_supplied_class_dependencies_by_trial": {
+          "jdk17": [
+            "com/google/protobuf/ByteString.class",
+            "com/google/protobuf/MessageLiteOrBuilder.class",
+            "com/google/protobuf/MessageOrBuilder.class"
+          ],
+          "jdk8": []
+        },
+        "complete_compiler_logs": {
+          "jdk17": "evidence/logs/remove-waypoint.javac.log",
+          "jdk8": "evidence/logs/jdk8-remove-waypoint.javac.log"
+        },
+        "exclusion_provenance": "Only the single claimed source owner was supplied to javac. Every generated class is retained. No other source owner was compiled or emitted; JDK and JAR resolution are documented by the complete -verbose compiler logs. The strict report retains the full unchanged original-only inventory."
+      }
+    },
+    {
+      "source": {
+        "path": "decompiled/render-complete/raw/com/lunarclient/websocket/cosmetic/v2/BiomeTemperatureConditionOrBuilder.java",
+        "sha256": "8a4e997e2592ab007e9137f29e393dbec18f4ed87d23ff6b8dd515d91dd33f70",
+        "bytes": 391,
+        "copied_compiler_input": "sources/com/lunarclient/websocket/cosmetic/v2/BiomeTemperatureConditionOrBuilder.java",
+        "compiler_input_sha256": "8a4e997e2592ab007e9137f29e393dbec18f4ed87d23ff6b8dd515d91dd33f70",
+        "compiler_input_bytes": 391
+      },
+      "owner": {
+        "root": "com/lunarclient/websocket/cosmetic/v2/BiomeTemperatureConditionOrBuilder",
+        "claimed": true,
+        "original_owner_entry_list": "evidence/original-owner-entries.txt",
+        "original_closure_entries": [
+          "com/lunarclient/websocket/cosmetic/v2/BiomeTemperatureConditionOrBuilder.class"
+        ],
+        "emitted_closure_entries": [
+          "com/lunarclient/websocket/cosmetic/v2/BiomeTemperatureConditionOrBuilder.class"
+        ]
+      },
+      "trials": [
+        {
+          "jdk": "Temurin JDK 17.0.19",
+          "invocation": {
+            "schema": "agent45-compile-invocation-v1",
+            "worker": "w05",
+            "cwd": ".",
+            "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+            "executable_sha256": "988446ceec6e33ce0420ddf2489bb13d3a2278b4c8745309123dfa8f2c0dd0ce",
+            "arguments": [
+              "-verbose",
+              "-proc:none",
+              "-classpath",
+              "lunar-original.jar",
+              "-d",
+              "recovery-45/w05/classes/biome-temperature-condition",
+              "recovery-45/w05/sources\\com\\lunarclient\\websocket\\cosmetic\\v2\\BiomeTemperatureConditionOrBuilder.java"
+            ],
+            "source_relative": "decompiled/render-complete/raw/com/lunarclient/websocket/cosmetic/v2/BiomeTemperatureConditionOrBuilder.java",
+            "source_sha256": "8a4e997e2592ab007e9137f29e393dbec18f4ed87d23ff6b8dd515d91dd33f70",
+            "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+          },
+          "exit_code": 0,
+          "emitted_class_sha256": "6c3402944534c6f26ff0ec6487cd45f7a4a95b440c81e5fe62d187c5188bfe37",
+          "jar_supplied_class_dependencies": [
+            "com/google/protobuf/MessageLiteOrBuilder.class",
+            "com/google/protobuf/MessageOrBuilder.class",
+            "com/lunarclient/websocket/cosmetic/v2/BiomeTemperatureCondition$Temperature.class",
+            "com/lunarclient/websocket/cosmetic/v2/BiomeTemperatureCondition.class"
+          ],
+          "strict_report": "evidence/strict-reports/biome-temperature-condition.strict-full.json",
+          "strict_exit_code": 1,
+          "strict_report_sha256": "28766977c31ead3dffd66ece8486f605999df37fa0f30fe3768326f3b82a85a2"
+        },
+        {
+          "jdk": "Temurin JDK 8.0.492",
+          "invocation": {
+            "schema": "agent45-compile-invocation-v1",
+            "worker": "w05",
+            "trial": "jdk8",
+            "cwd": ".",
+            "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\bin\\javac.exe",
+            "executable_sha256": "37bd5f9042329bf7f4e8988f44c8b24dc1902d4f3799b9cd7638691fc7773a30",
+            "arguments": [
+              "-verbose",
+              "-proc:none",
+              "-classpath",
+              "lunar-original.jar",
+              "-d",
+              "recovery-45\\w05\\classes\\jdk8-biome-temperature-condition",
+              "recovery-45/w05/sources\\com\\lunarclient\\websocket\\cosmetic\\v2\\BiomeTemperatureConditionOrBuilder.java"
+            ],
+            "source_relative": "decompiled/render-complete/raw/com/lunarclient/websocket/cosmetic/v2/BiomeTemperatureConditionOrBuilder.java",
+            "source_sha256": "8a4e997e2592ab007e9137f29e393dbec18f4ed87d23ff6b8dd515d91dd33f70",
+            "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+          },
+          "exit_code": 0,
+          "emitted_class_sha256": "f390bed84abaa195f207387ecc473eca970e288cd8c05c82f93344c5d5c36bdc",
+          "jar_supplied_class_dependencies": [],
+          "strict_report": "evidence/strict-reports/jdk8-biome-temperature-condition.strict-full.json",
+          "strict_exit_code": 0,
+          "strict_report_sha256": "f7643a4fe4308be775cce5bed8d0f7c4dbc6802e0a0096bbf6dd1e11d171727b"
+        }
+      ],
+      "dependencies_and_exclusions": {
+        "class_path": "lunar-original.jar; no additional dependency artifacts",
+        "processor_discovery": "disabled with -proc:none",
+        "additional_source_units": 0,
+        "sourcepath_argument": "none",
+        "target_execution": false,
+        "jar_supplied_class_dependencies_by_trial": {
+          "jdk17": [
+            "com/google/protobuf/MessageLiteOrBuilder.class",
+            "com/google/protobuf/MessageOrBuilder.class",
+            "com/lunarclient/websocket/cosmetic/v2/BiomeTemperatureCondition$Temperature.class",
+            "com/lunarclient/websocket/cosmetic/v2/BiomeTemperatureCondition.class"
+          ],
+          "jdk8": []
+        },
+        "complete_compiler_logs": {
+          "jdk17": "evidence/logs/biome-temperature-condition.javac.log",
+          "jdk8": "evidence/logs/jdk8-biome-temperature-condition.javac.log"
+        },
+        "exclusion_provenance": "Only the single claimed source owner was supplied to javac. Every generated class is retained. No other source owner was compiled or emitted; JDK and JAR resolution are documented by the complete -verbose compiler logs. The strict report retains the full unchanged original-only inventory."
+      }
+    }
+  ],
+  "qualification": {
+    "ordinary_compilation_units": 0,
+    "adapted_complete_source_units": 3,
+    "whole_client_parity": false,
+    "whole_original_jar_proven": false,
+    "strict_reports_are_complete_and_unchanged": true,
+    "only_jdk8_trial_results_match": true
+  }
+}
