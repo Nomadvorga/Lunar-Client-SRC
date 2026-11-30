@@ -1,0 +1,37 @@
+--- decompiled/roundtrip-candidates/config-values-v8/sources-trial01/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java
++++ decompiled/roundtrip-candidates/config-values-v8/sources-trial02/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java
+@@ -26,22 +26,23 @@
+     }
+ 
+     public static void registerFromJson(JsonObject jsonObject) {
+-        String string;
+         OOCOIOIHCHOOHHROIHHRIRHIOCCOHO[] oOCOIOIHCHOOHHROIHHRIRHIOCCOHOArray = OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.values();
+-        block0: for (JsonElement jsonElement : jsonObject.get("enabled").getAsJsonArray().asList()) {
+-            string = jsonElement.getAsString().toLowerCase();
++        for (JsonElement jsonElement : jsonObject.get("enabled").getAsJsonArray().asList()) {
++            String string = jsonElement.getAsString().toLowerCase();
+             for (OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO : oOCOIOIHCHOOHHROIHHRIRHIOCCOHOArray) {
+-                if (!string.equals(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getIdentifier())) continue;
+-                oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.setValue(true);
+-                continue block0;
++                if (string.equals(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getIdentifier())) {
++                    oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.setValue(true);
++                    break;
++                }
+             }
+         }
+-        block2: for (JsonElement jsonElement : jsonObject.get("disabled").getAsJsonArray().asList()) {
+-            string = jsonElement.getAsString().toLowerCase();
++        for (JsonElement jsonElement : jsonObject.get("disabled").getAsJsonArray().asList()) {
++            String string = jsonElement.getAsString().toLowerCase();
+             for (OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO : oOCOIOIHCHOOHHROIHHRIRHIOCCOHOArray) {
+-                if (!string.equals(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getIdentifier())) continue;
+-                oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.setValue(false);
+-                continue block2;
++                if (string.equals(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getIdentifier())) {
++                    oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.setValue(false);
++                    break;
++                }
+             }
+         }
+     }
