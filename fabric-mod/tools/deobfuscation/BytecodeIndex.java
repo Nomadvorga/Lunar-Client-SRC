@@ -268,7 +268,11 @@ public class BytecodeIndex {
                 writers.put(e.getKey(), w); w.write(e.getValue()); w.write('\n');
             }
         }
-        void row(String file, Object... cells) throws IOException { row(file, Arrays.stream(cells).map(String::valueOf).toList()); }
+        void row(String file, Object... cells) throws IOException {
+            ArrayList<String> values = new ArrayList<>(cells.length);
+            for (Object cell : cells) values.add(String.valueOf(cell));
+            row(file, values);
+        }
         void row(String file, List<String> cells) throws IOException {
             BufferedWriter w = writers.get(file);
             for (int i = 0; i < cells.size(); i++) {
@@ -291,7 +295,11 @@ public class BytecodeIndex {
             this.bytes = bytes; this.entry = entry; this.release = release;
             for (String file : HEADERS.keySet()) rows.put(file, new ArrayList<>());
         }
-        void row(String file, Object... cells) { rows.get(file).add(Arrays.stream(cells).map(String::valueOf).toList()); }
+        void row(String file, Object... cells) {
+            ArrayList<String> values = new ArrayList<>(cells.length);
+            for (Object cell : cells) values.add(String.valueOf(cell));
+            rows.get(file).add(values);
+        }
         void validateExport() throws Problem {
             for (var table : rows.values()) for (var row : table) for (String cell : row) {
                 for (int i = 0; i < cell.length(); i++) if (Character.isSurrogate(cell.charAt(i))) {
@@ -375,20 +383,20 @@ public class BytecodeIndex {
 
     record Member(String owner, String name, String descriptor) {}
     static final class Pool {
-        final int[] tags; final Object[] values; final int major;
+        final int[] tags, links; final Object[] values; final int major;
         Pool(Reader in, int major) throws Problem {
             this.major = major;
             int count = in.u2(); require(count > 0, "empty constant pool");
-            tags = new int[count]; values = new Object[count];
+            tags = new int[count]; links = new int[count]; values = new Object[count];
             for (int i = 1; i < count; i++) {
                 int tag = tags[i] = in.u1();
                 switch (tag) {
                     case 1 -> values[i] = in.utf();
                     case 3, 4 -> in.skip(4);
                     case 5, 6 -> { in.skip(8); require(i + 1 < count, "wide constant at final pool slot"); tags[++i] = -1; }
-                    case 7, 8, 16, 19, 20 -> values[i] = new int[]{in.u2()};
-                    case 9, 10, 11, 12, 17, 18 -> values[i] = new int[]{in.u2(), in.u2()};
-                    case 15 -> values[i] = new int[]{in.u1(), in.u2()};
+                    case 7, 8, 16, 19, 20 -> links[i] = in.u2() << 16;
+                    case 9, 10, 11, 12, 17, 18 -> links[i] = (in.u2() << 16) | in.u2();
+                    case 15 -> links[i] = (in.u1() << 16) | in.u2();
                     default -> throw new Problem("unsupported constant pool tag " + tag);
                 }
                 if (tag == 15 || tag == 16 || tag == 18) require(major >= 51, "constant pool tag requires major 51");
@@ -398,48 +406,55 @@ public class BytecodeIndex {
             for (int i = 1; i < count; i++) validate(i);
         }
         int tag(int i) throws Problem { require(i > 0 && i < tags.length && tags[i] > 0, "invalid constant pool index " + i); return tags[i]; }
-        void expect(int i, int... allowed) throws Problem {
-            int t = tag(i); for (int a : allowed) if (t == a) return;
-            throw new Problem("constant pool type mismatch at index " + i);
+        void expect(int i, int a) throws Problem { if (tag(i) != a) throw new Problem("constant pool type mismatch at index " + i); }
+        void expect(int i, int a, int b) throws Problem { int t = tag(i); if (t != a && t != b) throw new Problem("constant pool type mismatch at index " + i); }
+        void expect(int i, int a, int b, int c) throws Problem { int t = tag(i); if (t != a && t != b && t != c) throw new Problem("constant pool type mismatch at index " + i); }
+        void expect(int i, int a, int b, int c, int d, int e) throws Problem {
+            int t = tag(i); if (t != a && t != b && t != c && t != d && t != e) throw new Problem("constant pool type mismatch at index " + i);
         }
-        int[] pair(int i) { return (int[])values[i]; }
+        void expect(int i, int a, int b, int c, int d, int e, int f, int g, int h, int j) throws Problem {
+            int t = tag(i); if (t != a && t != b && t != c && t != d && t != e && t != f && t != g && t != h && t != j)
+                throw new Problem("constant pool type mismatch at index " + i);
+        }
         String utf(int i) throws Problem { expect(i, 1); return (String)values[i]; }
-        String cls(int i) throws Problem { expect(i, 7); return utf(pair(i)[0]); }
+        String cls(int i) throws Problem { expect(i, 7); return utf(first(i)); }
         Member member(int i) throws Problem {
-            expect(i, 9, 10, 11); int[] ref = pair(i), nt = pair(ref[1]);
-            return new Member(cls(ref[0]), utf(nt[0]), utf(nt[1]));
+            expect(i, 9, 10, 11); int nt = second(i);
+            return new Member(cls(first(i)), utf(first(nt)), utf(second(nt)));
         }
         Member dynamic(int i) throws Problem {
-            expect(i, 17, 18); int[] nt = pair(pair(i)[1]);
-            return new Member("", utf(nt[0]), utf(nt[1]));
+            expect(i, 17, 18); int nt = second(i);
+            return new Member("", utf(first(nt)), utf(second(nt)));
         }
+        int first(int i) { return links[i] >>> 16; }
+        int second(int i) { return links[i] & 0xffff; }
         void validate(int i) throws Problem {
             int t = tags[i];
             switch (t) {
                 case -1, 1, 3, 4, 5, 6 -> { }
-                case 7 -> className(utf(pair(i)[0]), true);
-                case 8, 19, 20 -> utf(pair(i)[0]);
-                case 12 -> { utf(pair(i)[0]); utf(pair(i)[1]); }
+                case 7 -> className(utf(first(i)), true);
+                case 8, 19, 20 -> utf(first(i));
+                case 12 -> { utf(first(i)); utf(second(i)); }
                 case 9, 10, 11 -> {
-                    expect(pair(i)[0], 7); expect(pair(i)[1], 12);
+                    expect(first(i), 7); expect(second(i), 12);
                     Member m = member(i); memberName(m.name, t != 9); descriptor(m.descriptor, t != 9);
                 }
                 case 15 -> {
-                    int k = pair(i)[0], ref = pair(i)[1];
+                    int k = first(i), ref = second(i);
                     require(k >= 1 && k <= 9, "invalid MethodHandle reference kind");
                     if (k <= 4) expect(ref, 9);
                     else if (k == 9) expect(ref, 11);
                     else if ((k == 6 || k == 7) && major >= 52) expect(ref, 10, 11);
                     else expect(ref, 10);
                     // The referenced entry may occur later; validate its name-and-type before reading it.
-                    expect(pair(ref)[0], 7); expect(pair(ref)[1], 12);
+                    expect(first(ref), 7); expect(second(ref), 12);
                     Member m = member(ref);
                     if (k == 8) require(m.name.equals("<init>"), "newInvokeSpecial handle must name constructor");
                     else require(!m.name.equals("<init>") && !m.name.equals("<clinit>"), "invalid MethodHandle special name");
                 }
-                case 16 -> descriptor(utf(pair(i)[0]), true);
+                case 16 -> descriptor(utf(first(i)), true);
                 case 17, 18 -> {
-                    expect(pair(i)[1], 12); Member m = dynamic(i);
+                    expect(second(i), 12); Member m = dynamic(i);
                     memberName(m.name, t == 18); descriptor(m.descriptor, t == 18);
                     require(!m.name.equals("<init>") && !m.name.equals("<clinit>"), "invalid dynamic special name");
                 }
@@ -521,7 +536,7 @@ public class BytecodeIndex {
             attributes(in, "class", null);
             in.done();
             for (int i = 1; i < cp.tags.length; i++) if (cp.tags[i] == 17 || cp.tags[i] == 18)
-                require(cp.pair(i)[0] < bootstraps.size(), "dynamic entry has missing bootstrap index");
+                require(cp.first(i) < bootstraps.size(), "dynamic entry has missing bootstrap index");
             emitBootstraps();
             for (Pending p : pending) {
                 var line = p.lines.floorEntry(p.offset);
@@ -572,7 +587,7 @@ public class BytecodeIndex {
                     hasBootstraps = true; int size = r.u2();
                     for (int j = 0; j < size; j++) {
                         int handle = r.u2(); cp.expect(handle, 15);
-                        require(cp.pair(handle)[0] == 6 || cp.pair(handle)[0] == 8, "invalid bootstrap MethodHandle kind");
+                        require(cp.first(handle) == 6 || cp.first(handle) == 8, "invalid bootstrap MethodHandle kind");
                         int[] arguments = new int[r.u2()];
                         for (int k = 0; k < arguments.length; k++) { arguments[k] = r.u2(); cp.expect(arguments[k], 3, 4, 5, 6, 7, 8, 15, 16, 17); }
                         bootstraps.add(new Bootstrap(handle, arguments));
@@ -600,10 +615,10 @@ public class BytecodeIndex {
         void linkage(int bsm, String role, Object argument, int index) throws Problem {
             int t = cp.tag(index); String kind = constantKind(t), handle = "", nested = "";
             Member target = new Member("", "", "");
-            if (t == 15) { int[] h = cp.pair(index); target = cp.member(h[1]); handle = handleName(h[0]); }
+            if (t == 15) { target = cp.member(cp.second(index)); handle = handleName(cp.first(index)); }
             else if (t == 7) target = typeTarget(cp.cls(index));
-            else if (t == 16) target = new Member("", "", cp.utf(cp.pair(index)[0]));
-            else if (t == 17) { target = cp.dynamic(index); nested = String.valueOf(cp.pair(index)[0]); }
+            else if (t == 16) target = new Member("", "", cp.utf(cp.first(index)));
+            else if (t == 17) { target = cp.dynamic(index); nested = String.valueOf(cp.first(index)); }
             d.row("bootstrap-linkage.csv", d.entry, d.name, bsm, role, argument, index, kind, handle,
                     target.owner, target.name, target.descriptor, nested);
         }
@@ -629,10 +644,9 @@ public class BytecodeIndex {
                         require(wide == (op == 20), "ldc category mismatch");
                         if (t == 7) ref(m, pc, opcode, "class_literal", index, typeTarget(cp.cls(index)), "", "", "");
                         else if (t == 15) {
-                            int[] h = cp.pair(index);
-                            ref(m, pc, opcode, "method_handle_literal", index, cp.member(h[1]), "", handleName(h[0]), "");
-                        } else if (t == 16) ref(m, pc, opcode, "method_type_literal", index, new Member("", "", cp.utf(cp.pair(index)[0])), "", "", "");
-                        else if (t == 17) ref(m, pc, opcode, "dynamic_constant", index, cp.dynamic(index), String.valueOf(cp.pair(index)[0]), "", "");
+                            ref(m, pc, opcode, "method_handle_literal", index, cp.member(cp.second(index)), "", handleName(cp.first(index)), "");
+                        } else if (t == 16) ref(m, pc, opcode, "method_type_literal", index, new Member("", "", cp.utf(cp.first(index))), "", "", "");
+                        else if (t == 17) ref(m, pc, opcode, "dynamic_constant", index, cp.dynamic(index), String.valueOf(cp.first(index)), "", "");
                     }
                     case 178, 179, 180, 181 -> {
                         int index = code.u2(); cp.expect(index, 9);
@@ -655,7 +669,7 @@ public class BytecodeIndex {
                         require(major >= 51, "invokedynamic requires major 51");
                         int index = code.u2(); cp.expect(index, 18);
                         require(code.u2() == 0, "nonzero invokedynamic reserved operands");
-                        ref(m, pc, opcode, "invoke_dynamic", index, cp.dynamic(index), String.valueOf(cp.pair(index)[0]), "", "");
+                        ref(m, pc, opcode, "invoke_dynamic", index, cp.dynamic(index), String.valueOf(cp.first(index)), "", "");
                     }
                     case 187, 189, 192, 193, 197 -> {
                         int index = code.u2(); String owner = cp.cls(index), dimensions = "";
@@ -887,7 +901,7 @@ public class BytecodeIndex {
         Pool probePool = new Pool(probeReader, 65);
         for (int i = 1; i < probePool.tags.length; i++) {
             if (probePool.tags[i] > 0) tags.add(probePool.tags[i]);
-            if (probePool.tags[i] == 8) check(probePool.utf(probePool.pair(i)[0]).equals("PRIVATE_SENTINEL_4e8a\u0000\ud83d\ude80"), "modified UTF-8 NUL/surrogate decoding");
+            if (probePool.tags[i] == 8) check(probePool.utf(probePool.first(i)).equals("PRIVATE_SENTINEL_4e8a\u0000\ud83d\ude80"), "modified UTF-8 NUL/surrogate decoding");
         }
         check(tags.equals(Set.of(1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20)), "all Java 21 CP tags");
         Data probeData = new Parser(probe.bytes, "Probe.class", 0).parse();
