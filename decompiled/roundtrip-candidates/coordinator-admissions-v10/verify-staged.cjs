@@ -16,9 +16,13 @@ for (let i = 0; i < args.length; i++) {
   const b = fs.readFileSync(p);
   for (const r of [...JSON.parse(b.toString('utf8').replace(/^\uFEFF/, '')).files,
     {path: p, bytes: b.length, sha256: sha(b)}]) {
-    if (excludedPrefixes.some(prefix => r.path.replace(/\\/g, '/').startsWith(prefix))) continue;
-    if (rows.has(r.path)) assert.deepEqual(rows.get(r.path), r);
-    rows.set(r.path, r);
+    const byteLength = r.bytes === undefined ? r.length : r.bytes;
+    assert(Number.isSafeInteger(byteLength) && byteLength >= 0);
+    if (r.bytes !== undefined && r.length !== undefined) assert.equal(r.bytes, r.length);
+    const normalized = {path: r.path, bytes: byteLength, sha256: r.sha256};
+    if (excludedPrefixes.some(prefix => normalized.path.replace(/\\/g, '/').startsWith(prefix))) continue;
+    if (rows.has(normalized.path)) assert.deepEqual(rows.get(normalized.path), normalized);
+    rows.set(normalized.path, normalized);
   }
   }
 }

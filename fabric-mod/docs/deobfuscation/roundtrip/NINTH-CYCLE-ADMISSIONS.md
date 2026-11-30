@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Independent review has admitted **118 new classes: 23 ordinary and 95 adapted**
+Verified ninth- and tenth-campaign admissions have added **119 new classes: 23 ordinary and 96 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**620 classes: 302 ordinary and 318 adapted**, approximately 3.56% of the 17,432 main-JAR
+**621 classes: 302 ordinary and 319 adapted**, approximately 3.56% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -103,6 +103,20 @@ dead-local-frame adaptation yields 2 MATCH with no unresolved or missing entries
 The rejected generic dropdown remains excluded, as do its failed partial emissions.
 Frame-snapshot destination failure, timing qualifications and non-runtime supplier
 scope remain explicit; whole-client readiness remains unknown.
+
+## HUD modules: Pack Organizer complete source unit
+
+The [seventh coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-007.json)
+adds one adapted Pack Organizer class from one complete singleton source unit.
+Coordinator checks bind the raw-CFR source byte-for-byte to the actual successful
+JDK 17 compiler input, verify the complete emitted closure and compiler dependency
+exclusions, and recheck the unchanged full strict reports. Raw compilation has one
+mismatch; the existing namespace inverse has one MATCH with no unresolved or missing
+classes. The accepted archive is byte-identical to the passing inverse archive.
+Color Saturation remains blocked by the genuine checked-exception bridge conflict;
+Fog stopped at unsupported type-annotation metadata. Failed hypotheses, missing
+historical wrapper logs, and after-first-read timing qualifications are retained.
+Runtime behavior and whole-client readiness remain unknown.
 
 ## Configuration: one complete adapted source unit
 
