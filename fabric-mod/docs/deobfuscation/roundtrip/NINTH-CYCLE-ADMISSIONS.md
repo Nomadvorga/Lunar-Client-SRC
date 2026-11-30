@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **152 new classes: 49 ordinary and 103 adapted**
+Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **155 new classes: 52 ordinary and 103 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network, render/resource and Apollo contract proposals. The current disjoint total is
-**654 classes: 328 ordinary and 326 adapted**, approximately 3.75% of the 17,432 main-JAR
+**657 classes: 331 ordinary and 326 adapted**, approximately 3.77% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -564,3 +564,18 @@ verification reports an unresolved `RuntimeInvisibleTypeAnnotations` attribute.
 This admission covers only two interfaces and does not establish complete
 Apollo behavior, runtime equivalence, original source-text identity or
 whole-client readiness; readiness remains UNKNOWN.
+
+## Agent45 w33: three ordinary Java8 interface units
+
+The [seventeenth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-017.json)
+adds three ordinary singleton units: `EnableStaffModsMessageOrBuilder`,
+`EquippedCosmeticOrBuilder` and `ChatProto`. Their source copies and compiler
+inputs match the pinned raw source bytes. The saved Java8 compiler receipts
+have exit 0, the unchanged strict verifier has exit 0 with one selected
+`MATCH` per unit, and each complete emission contains exactly its selected
+class. The earlier Java17 version trials failed strict comparison and remain
+preserved but excluded.
+
+This is a structural source-recovery increment only. It does not establish
+source-text identity, runtime behavior, dependency/runtime closure, standalone
+client compilation or whole-client readiness; readiness remains UNKNOWN.
