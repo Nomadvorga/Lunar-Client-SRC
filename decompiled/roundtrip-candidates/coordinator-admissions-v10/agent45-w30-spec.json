@@ -1,0 +1,33 @@
+{
+  "scope": "agent45-w30-three-ordinary-apollo-mods",
+  "previous": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-020.json",
+  "accepted": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w30-accepted-classes.json",
+  "output": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-021.json",
+  "counts": [3, 0, 3],
+  "policy": "resolved-class-structure-v1",
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "oracle_source_sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+  "verifier_source_sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87",
+  "seals": [
+    {
+      "inventory": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w30-normalized-inventory.json",
+      "owned": [
+        "decompiled/roundtrip-candidates/agent45/w30",
+        "fabric-mod/docs/deobfuscation/roundtrip/agent45-w30.md"
+      ]
+    }
+  ],
+  "reviewed_evidence": [
+    {"path":"decompiled/roundtrip-candidates/agent45/w30/inventory.json","sha256":"5f857488890f365ceb31efe4e0ef2dad0f7027f5c033e4094ff209c5e0d6aa65","bytes":30130},
+    {"path":"decompiled/roundtrip-candidates/agent45/w30/seal.json","sha256":"801aa5195faefc8bf4f5e6d83129d129f2e3aa7046e3288120bce0f5063badc2","bytes":333},
+    {"path":"decompiled/roundtrip-candidates/agent45/w30/result.json","sha256":"cc8e16dbaec303d3641e919b4411c4ff6c5a5c88ab8aac206bc38418b63fc203","bytes":4145},
+    {"path":"decompiled/roundtrip-candidates/agent45/w30/selection.json","sha256":"7916a3fad7701331fd3e1aecc2964b2fe294a79c07553b5431c1b2f628e7736b","bytes":4395},
+    {"path":"decompiled/roundtrip-candidates/agent45/w30/evidence/strict-results.json","sha256":"a31d13984b9df3e302d35224fbd2c8e82bdb842bc5bcf1577ffb2da43579319c","bytes":9958},
+    {"path":"decompiled/roundtrip-candidates/agent45/w30/evidence/emitted-classes.json","sha256":"2eeb5b36fd3851eed2956ddd38687fd31da8bb1c227a79a404410943a563b266","bytes":1870},
+    {"path":"decompiled/roundtrip-candidates/agent45/w30/evidence/original-entry-inventory.json","sha256":"6de6f81c483bd9928297cee5d1a3f82f5bfcd873bcf29fe2dc8185008ab83ea7","bytes":777},
+    {"path":"decompiled/roundtrip-candidates/agent45/w30/evidence/roundtrip-attempts.json","sha256":"5804a1ea1133341d7e977ee908b32cdd4c73d430c035a757f18c14cfd754fb97","bytes":849},
+    {"path":"decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w30-normalized-inventory.json","sha256":"f74dee134075a78988ec2f49c4ed2f70df54da53d29a09991960f2aea251aeb2","bytes":36207}
+  ],
+  "proof_review": "Coordinator independently rehashed all 143 worker inventory rows and confirmed the only worker inventory omissions are inventory.json and seal.json; the normalized exhaustive seal covers all 145 package files plus the handoff document. Source snapshots and source-original copies match the pinned raw source bytes. All three owner claims belong to w30, and current append-only disjointness is checked against admissions-020 rather than the frozen checkpoint652 selection. The saved JDK8 reports, compiler/verifier exits, exact singleton closures, strict MATCH counters, source/compiler input hashes, emitted hashes and original JAR entry hashes were checked. The original JAR and verifier pins are unchanged; no compiler, verifier, transformation or target execution was rerun.",
+  "qualifications": "Three ordinary singleton Apollo mod source units only. The compiler used lookup-only exclusions for the three selected binary names while retaining the byte-exact original JAR as dependency supplier and strict oracle. Structural matches do not establish original source-text identity, runtime behavior, external linkage, dependency/runtime closure, standalone client compilation, whole-JAR parity or whole-client readiness; readiness remains UNKNOWN."
+}

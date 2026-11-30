@@ -1,0 +1,52 @@
+{
+  "schema": "append-only-recovery-admission-v1",
+  "status": "ADMITTED_WITH_PRESERVED_QUALIFICATIONS",
+  "previous": {
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-020.json",
+    "sha256": "c5c33fdc3be6e05f85853ca6749133170da988951af5d307d4d2f446d2397189",
+    "bytes": 3212,
+    "ordinary": 338,
+    "adapted": 326,
+    "union": 664
+  },
+  "contribution": {
+    "scope": "agent45-w30-three-ordinary-apollo-mods",
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w30-accepted-classes.json",
+    "sha256": "9da4cb7d9674e1503695283af80b848e1e77dac5e87298f582da61badde07d2e",
+    "new_ordinary": 3,
+    "new_adapted": 0,
+    "new_union": 3,
+    "complete_source_units": 3,
+    "duplicate_identities": []
+  },
+  "coordinator_checks": {
+    "seals": [
+      {
+        "schema": "coordinator-recovery-seal-check-v1",
+        "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+        "inventory": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w30-normalized-inventory.json",
+        "inventory_sha256": "f74dee134075a78988ec2f49c4ed2f70df54da53d29a09991960f2aea251aeb2",
+        "owned_paths": [
+          "decompiled/roundtrip-candidates/agent45/w30",
+          "fabric-mod/docs/deobfuscation/roundtrip/agent45-w30.md"
+        ],
+        "files": 146,
+        "bytes": 85832392,
+        "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+      }
+    ],
+    "pinned_evidence_references": 15,
+    "disjoint_union": true,
+    "proof_review": "Coordinator independently rehashed all 143 worker inventory rows and confirmed the only worker inventory omissions are inventory.json and seal.json; the normalized exhaustive seal covers all 145 package files plus the handoff document. Source snapshots and source-original copies match the pinned raw source bytes. All three owner claims belong to w30, and current append-only disjointness is checked against admissions-020 rather than the frozen checkpoint652 selection. The saved JDK8 reports, compiler/verifier exits, exact singleton closures, strict MATCH counters, source/compiler input hashes, emitted hashes and original JAR entry hashes were checked. The original JAR and verifier pins are unchanged; no compiler, verifier, transformation or target execution was rerun.",
+    "native_measurements_replayed": 0
+  },
+  "current": {
+    "ordinary": 341,
+    "adapted": 326,
+    "union": 667
+  },
+  "main_jar_classes": 17432,
+  "whole_client_readiness": "UNKNOWN",
+  "qualifications": "Three ordinary singleton Apollo mod source units only. The compiler used lookup-only exclusions for the three selected binary names while retaining the byte-exact original JAR as dependency supplier and strict oracle. Structural matches do not establish original source-text identity, runtime behavior, external linkage, dependency/runtime closure, standalone client compilation, whole-JAR parity or whole-client readiness; readiness remains UNKNOWN.",
+  "qualification": "The sealed native/review handoffs retain all historical limits. Structural coverage does not establish complete original source text, runtime equivalence or a standalone client build."
+}

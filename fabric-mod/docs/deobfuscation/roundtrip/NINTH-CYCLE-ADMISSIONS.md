@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **162 new classes: 59 ordinary and 103 adapted**
+Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **165 new classes: 62 ordinary and 103 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network, render/resource and Apollo contract proposals. The current disjoint total is
-**664 classes: 338 ordinary and 326 adapted**, approximately 3.81% of the 17,432 main-JAR
+**667 classes: 341 ordinary and 326 adapted**, approximately 3.83% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -628,3 +628,19 @@ The result is scoped to those three classes. Original-only classes were not
 verified, output bytes are not claimed identical to the originals, and no
 runtime, external linkage, dependency/runtime closure, standalone client
 build or whole-client readiness is established; readiness remains UNKNOWN.
+
+## Agent45 w30: three ordinary Apollo mod units
+
+The [twenty-first coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-021.json)
+adds `ModQuickplay`, `ModSaturation` and `ModShields` as ordinary singleton
+source units. Each source snapshot matches its pinned raw source and compiler
+input. The saved Temurin JDK 8 compiler receipts exited 0, and the unchanged
+strict verifier reported one selected `MATCH` for each unit with no mismatch,
+unresolved or missing rows and no errors. Each measured emission contains only
+its selected class; the compiler used lookup-only exclusions for the three
+selected binary names while preserving the byte-exact original JAR supplier.
+
+This structural admission does not establish source-text identity, runtime
+behavior, external linkage, dependency/runtime closure, standalone client
+compilation, whole-JAR parity or whole-client readiness; readiness remains
+UNKNOWN.
