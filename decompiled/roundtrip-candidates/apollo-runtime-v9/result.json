@@ -1,0 +1,128 @@
+{
+  "schema": "apollo-runtime-v9-terminal-result-v1",
+  "assignmentDate": "2026-11-30",
+  "actualFinalizedAtUtc": "2026-11-30T05:36:13.176698+00:00",
+  "status": "BOUNDED_STOP_NO_GENUINE_CONFIGURATE_SUPPLIER",
+  "baseline": {
+    "ordinary": 254,
+    "adapted": 199,
+    "union": 453,
+    "readiness": "UNKNOWN"
+  },
+  "accepted": {
+    "ordinary": 0,
+    "adapted": 0,
+    "distinctClasses": 0,
+    "completeSourceUnits": 0,
+    "mixedSourceUnits": 0,
+    "partialSourceUnits": 0,
+    "entries": [],
+    "sourceUnits": []
+  },
+  "screened": {
+    "runtimeOwners": 9,
+    "runtimeOriginalClasses": 10,
+    "additionalDependencySourceOwners": 3,
+    "additionalDependencyOriginalClasses": 5,
+    "totalRawSourceSnapshots": 12,
+    "totalOriginalClassSnapshots": 15
+  },
+  "hypotheses": {
+    "prepared": 1,
+    "executed": 0,
+    "limit": 3,
+    "optionalPreregisteredSubsets": 0
+  },
+  "actualInvocations": {
+    "targetCompiler": 0,
+    "helperCompiler": 0,
+    "oracle": 0,
+    "adapter": 0,
+    "fixture": 0,
+    "javap": 1,
+    "version": 2,
+    "nativeMeasurementChildren": 3,
+    "pythonWrappersIncludingFinalizer": 6,
+    "topLevelShellToolsIncludingFinalizer": 15,
+    "failedEvidenceAssemblyWrappers": 2
+  },
+  "sourceProposal": {
+    "source": "com/lunarclient/apollo/ApolloManager.java",
+    "status": "PREPARED_UNCOMPILED_NOT_ACCEPTED",
+    "rawSha256": "6c9e9bf914ffc7425251f1fd13c1efc6191b4c48e7376a23820a31d723740d8f",
+    "rawBytes": 5429,
+    "preparedSource": {
+      "path": "decompiled/roundtrip-candidates/apollo-runtime-v9/sources/com/lunarclient/apollo/ApolloManager.java",
+      "sha256": "f34afa6771083c7920e31b2b4d68c74951b0b0dd134ca1162cc1b67c1ee80692",
+      "bytes": 5406
+    },
+    "actualCompilerInputs": [],
+    "originalClosure": [
+      {
+        "entry": "com/lunarclient/apollo/ApolloManager.class",
+        "sha256": "94d9ec1b490a3b269a441cf1aa3313e33d1f4d9af5cbc303024cc1f85298b072",
+        "bytes": 6053
+      }
+    ],
+    "emittedClosure": [],
+    "emittedClassArchives": [],
+    "sourceIdentifierBridge": null,
+    "sourceRepair": {
+      "changes": [
+        {
+          "before": "        ApolloConfig apolloConfig2;\n        for (ApolloConfig apolloConfig2 : ApolloConfig.configs()) {",
+          "after": "        for (ApolloConfig apolloConfig2 : ApolloConfig.configs()) {"
+        },
+        {
+          "before": "        apolloConfig2 = ApolloConfig.compute(configPath, ConfigTarget.GENERAL_SETTINGS);",
+          "after": "        ApolloConfig apolloConfig2 = ApolloConfig.compute(configPath, ConfigTarget.GENERAL_SETTINGS);"
+        }
+      ],
+      "witness": "evidence/inspection/original-javap.stdout.log:450-497: iterator in slot 0; loop value in slot 1; after loop collection in slot 0 and new config in slot 1.",
+      "claim": "Local declaration scope only. Proposed JDK8 lowering is unmeasured. No compiler or strict equality claim.",
+      "rawCRLF": 0,
+      "candidateCRLF": 0,
+      "rawLF": 153,
+      "candidateLF": 152,
+      "normalizedTextCheck": "exactly two asserted replacements; all other normalized source text unchanged"
+    },
+    "candidateStageChain": [
+      {
+        "stage": "source-local-scope-repair",
+        "inputSha256": "6c9e9bf914ffc7425251f1fd13c1efc6191b4c48e7376a23820a31d723740d8f",
+        "outputSha256": "f34afa6771083c7920e31b2b4d68c74951b0b0dd134ca1162cc1b67c1ee80692",
+        "classification": "source proposal; not emitted class adaptation"
+      }
+    ],
+    "compilerHypothesesExecuted": 0,
+    "compilerHypothesesPrepared": 1,
+    "wholeClosureAccepted": false
+  },
+  "protectedExternalUniquePaths": 70,
+  "originalArchiveSha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "oracleSha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+  "policy": "resolved-class-structure-v1",
+  "limitations": [
+    "No target compilation or strict comparison; prepared source is not recovered/accepted.",
+    "Supplier search is bounded, name-based, and not exhaustive over local content.",
+    "Early setup wrapper output/timing preservation is partial; exact known shell exit is retained.",
+    "No JVM verification, dependency/runtime closure, behavior, scheduler timing, native/network/pixel parity or whole-client readiness established."
+  ],
+  "durableRoot": "decompiled/roundtrip-candidates/apollo-runtime-v9",
+  "fabricDocument": "fabric-mod/docs/deobfuscation/roundtrip/apollo-runtime-v9.md",
+  "ordinaryManifest": null,
+  "ignoredBuildDirectory": null,
+  "invariants": {
+    "noGit": true,
+    "noDelegation": true,
+    "noDownloads": true,
+    "noTargetLoading": true,
+    "noPeerActiveTreeContentRead": true,
+    "noSharedOrSealedMutation": true,
+    "noAttributeStripping": true,
+    "noCodeOrFrameGraft": true,
+    "noCpInsertion": true,
+    "noBackgroundWrites": true
+  },
+  "terminalInventory": "inventory.json; excludes itself only; SHA supplied in final handoff"
+}

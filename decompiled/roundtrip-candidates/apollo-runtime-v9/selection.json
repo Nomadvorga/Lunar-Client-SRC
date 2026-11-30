@@ -1,0 +1,85 @@
+{
+  "schema": "apollo-runtime-v9-bounded-source-selection-v1",
+  "assignment": 3,
+  "group": 15,
+  "assignmentDate": "2026-11-30",
+  "frozenLaunchCommit": "798a2808ebbf164e74173faac38a36effdab06e8",
+  "baseline": {
+    "ordinary": 254,
+    "adapted": 199,
+    "union": 453,
+    "readiness": "UNKNOWN",
+    "pendingV8IsReservationNotAcceptance": true
+  },
+  "budget": {
+    "maxTargetCompilerHypotheses": 3,
+    "prepared": 1,
+    "executed": 0,
+    "optionalPreregisteredSubsetCompiles": 0
+  },
+  "preparedSourceUnits": [
+    {
+      "source": "com/lunarclient/apollo/ApolloManager.java",
+      "status": "PREPARED_UNCOMPILED_NOT_ACCEPTED",
+      "rawSha256": "6c9e9bf914ffc7425251f1fd13c1efc6191b4c48e7376a23820a31d723740d8f",
+      "rawBytes": 5429,
+      "preparedSource": {
+        "path": "decompiled/roundtrip-candidates/apollo-runtime-v9/sources/com/lunarclient/apollo/ApolloManager.java",
+        "sha256": "f34afa6771083c7920e31b2b4d68c74951b0b0dd134ca1162cc1b67c1ee80692",
+        "bytes": 5406
+      },
+      "actualCompilerInputs": [],
+      "originalClosure": [
+        {
+          "entry": "com/lunarclient/apollo/ApolloManager.class",
+          "sha256": "94d9ec1b490a3b269a441cf1aa3313e33d1f4d9af5cbc303024cc1f85298b072",
+          "bytes": 6053
+        }
+      ],
+      "emittedClosure": [],
+      "emittedClassArchives": [],
+      "sourceIdentifierBridge": null,
+      "sourceRepair": {
+        "changes": [
+          {
+            "before": "        ApolloConfig apolloConfig2;\n        for (ApolloConfig apolloConfig2 : ApolloConfig.configs()) {",
+            "after": "        for (ApolloConfig apolloConfig2 : ApolloConfig.configs()) {"
+          },
+          {
+            "before": "        apolloConfig2 = ApolloConfig.compute(configPath, ConfigTarget.GENERAL_SETTINGS);",
+            "after": "        ApolloConfig apolloConfig2 = ApolloConfig.compute(configPath, ConfigTarget.GENERAL_SETTINGS);"
+          }
+        ],
+        "witness": "evidence/inspection/original-javap.stdout.log:450-497: iterator in slot 0; loop value in slot 1; after loop collection in slot 0 and new config in slot 1.",
+        "claim": "Local declaration scope only. Proposed JDK8 lowering is unmeasured. No compiler or strict equality claim.",
+        "rawCRLF": 0,
+        "candidateCRLF": 0,
+        "rawLF": 153,
+        "candidateLF": 152,
+        "normalizedTextCheck": "exactly two asserted replacements; all other normalized source text unchanged"
+      },
+      "candidateStageChain": [
+        {
+          "stage": "source-local-scope-repair",
+          "inputSha256": "6c9e9bf914ffc7425251f1fd13c1efc6191b4c48e7376a23820a31d723740d8f",
+          "outputSha256": "f34afa6771083c7920e31b2b4d68c74951b0b0dd134ca1162cc1b67c1ee80692",
+          "classification": "source proposal; not emitted class adaptation"
+        }
+      ],
+      "compilerHypothesesExecuted": 0,
+      "compilerHypothesesPrepared": 1,
+      "wholeClosureAccepted": false
+    }
+  ],
+  "selectedCompilerSourceUnits": [],
+  "acceptedSourceUnits": [],
+  "novelty": "ApolloManager was previously explicitly unattempted in sealed Apollo API v8; raw source local-scope defect newly repaired, but no complete genuine Configurate supplier established.",
+  "frozenOracle": {
+    "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+    "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+    "policy": "resolved-class-structure-v1",
+    "invocations": 0
+  },
+  "dependencyFrontier": "evidence/dependency-frontier.json",
+  "status": "BOUNDED_STOP_NO_GENUINE_CONFIGURATE_SUPPLIER"
+}

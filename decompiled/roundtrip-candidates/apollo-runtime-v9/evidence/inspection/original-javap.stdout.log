@@ -1,0 +1,1361 @@
+Classfile jar:file:/D:/projects/Lunar-client-crack/lunar-original.jar!/com/lunarclient/apollo/ApolloManager.class
+  Last modified 01.01.1980; size 6053 bytes
+  MD5 checksum 4e6fe3481a98a6b138a8c50f23860633
+public final class com.lunarclient.apollo.ApolloManager
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+    #1 = String             #142          // Cannot bootstrap Apollo more than once!
+    #2 = String             #166          // Unable to bootstrap Apollo!
+    #3 = String             #169          // apollo
+    #4 = String             #219          // lunar:apollo
+    #5 = Class              #168          // "[Lcom/lunarclient/apollo/option/Option;"
+    #6 = Class              #172          // com/google/gson/GsonBuilder
+    #7 = Class              #173          // com/lunarclient/apollo/Apollo
+    #8 = Class              #174          // com/lunarclient/apollo/ApolloConfig
+    #9 = Class              #175          // com/lunarclient/apollo/ApolloManager
+   #10 = Class              #176          // com/lunarclient/apollo/ApolloPlatform
+   #11 = Class              #177          // com/lunarclient/apollo/api/ApolloHttpManager
+   #12 = Class              #178          // com/lunarclient/apollo/mods/ApolloModsManager
+   #13 = Class              #179          // com/lunarclient/apollo/module/ApolloModuleManagerImpl
+   #14 = Class              #180          // com/lunarclient/apollo/network/ApolloNetworkManager
+   #15 = Class              #181          // com/lunarclient/apollo/option/ConfigOptions
+   #16 = Class              #182          // com/lunarclient/apollo/option/Options
+   #17 = Class              #183          // com/lunarclient/apollo/option/config/CommonSerializers
+   #18 = Class              #184          // com/lunarclient/apollo/player/ApolloPlayerManagerImpl
+   #19 = Class              #185          // com/lunarclient/apollo/roundtrip/ApolloRoundtripManager
+   #20 = Class              #186          // com/lunarclient/apollo/stats/ApolloStatsManager
+   #21 = Class              #187          // com/lunarclient/apollo/util/ConfigTarget
+   #22 = Class              #188          // com/lunarclient/apollo/version/ApolloVersionManager
+   #23 = Class              #189          // com/lunarclient/apollo/world/ApolloWorldManagerImpl
+   #24 = Class              #210          // java/lang/IllegalStateException
+   #25 = Class              #211          // java/lang/Object
+   #26 = Class              #212          // java/lang/RuntimeException
+   #27 = Class              #213          // java/lang/Throwable
+   #28 = Class              #214          // java/util/Collection
+   #29 = Class              #215          // java/util/Iterator
+   #30 = Class              #216          // java/util/Map
+   #31 = Fieldref           #9.#80        // com/lunarclient/apollo/ApolloManager.GSON:Lcom/google/gson/Gson;
+   #32 = Fieldref           #9.#81        // com/lunarclient/apollo/ApolloManager.bootstrapped:Z
+   #33 = Fieldref           #9.#83        // com/lunarclient/apollo/ApolloManager.configPath:Ljava/nio/file/Path;
+   #34 = Fieldref           #9.#91        // com/lunarclient/apollo/ApolloManager.httpManager:Lcom/lunarclient/apollo/api/ApolloHttpManager;
+   #35 = Fieldref           #9.#95        // com/lunarclient/apollo/ApolloManager.metadataManager:Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+   #36 = Fieldref           #9.#96        // com/lunarclient/apollo/ApolloManager.modsManager:Lcom/lunarclient/apollo/mods/ApolloModsManager;
+   #37 = Fieldref           #9.#97        // com/lunarclient/apollo/ApolloManager.networkManager:Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+   #38 = Fieldref           #9.#100       // com/lunarclient/apollo/ApolloManager.platform:Lcom/lunarclient/apollo/ApolloPlatform;
+   #39 = Fieldref           #9.#103       // com/lunarclient/apollo/ApolloManager.roundtripManager:Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+   #40 = Fieldref           #9.#107       // com/lunarclient/apollo/ApolloManager.statsManager:Lcom/lunarclient/apollo/stats/ApolloStatsManager;
+   #41 = Fieldref           #9.#109       // com/lunarclient/apollo/ApolloManager.versionManager:Lcom/lunarclient/apollo/version/ApolloVersionManager;
+   #42 = Fieldref           #21.#79       // com/lunarclient/apollo/util/ConfigTarget.GENERAL_SETTINGS:Lcom/lunarclient/apollo/util/ConfigTarget;
+   #43 = Methodref          #6.#76        // com/google/gson/GsonBuilder."<init>":()V
+   #44 = Methodref          #6.#85        // com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+   #45 = Methodref          #7.#86        // com/lunarclient/apollo/Apollo.getModuleManager:()Lcom/lunarclient/apollo/module/ApolloModuleManager;
+   #46 = Methodref          #7.#88        // com/lunarclient/apollo/Apollo.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+   #47 = Methodref          #7.#92        // com/lunarclient/apollo/Apollo.initialize:(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/module/ApolloModuleManager;Lcom/lunarclient/apollo/world/ApolloWorldManager;Lcom/lunarclient/apollo/player/ApolloPlayerManager;)V
+   #48 = Methodref          #8.#82        // com/lunarclient/apollo/ApolloConfig.compute:(Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+   #49 = Methodref          #8.#84        // com/lunarclient/apollo/ApolloConfig.configs:()Ljava/util/Collection;
+   #50 = Methodref          #8.#99        // com/lunarclient/apollo/ApolloConfig.node:()Lorg/spongepowered/configurate/CommentedConfigurationNode;
+   #51 = Methodref          #8.#102       // com/lunarclient/apollo/ApolloConfig.reset:()V
+   #52 = Methodref          #8.#104       // com/lunarclient/apollo/ApolloConfig.save:()V
+   #53 = Methodref          #11.#76       // com/lunarclient/apollo/api/ApolloHttpManager."<init>":()V
+   #54 = Methodref          #12.#76       // com/lunarclient/apollo/mods/ApolloModsManager."<init>":()V
+   #55 = Methodref          #13.#76       // com/lunarclient/apollo/module/ApolloModuleManagerImpl."<init>":()V
+   #56 = Methodref          #13.#105      // com/lunarclient/apollo/module/ApolloModuleManagerImpl.saveConfiguration:()V
+   #57 = Methodref          #14.#76       // com/lunarclient/apollo/network/ApolloNetworkManager."<init>":()V
+   #58 = Methodref          #15.#94       // com/lunarclient/apollo/option/ConfigOptions.loadOptions:(Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection;)V
+   #59 = Methodref          #15.#106      // com/lunarclient/apollo/option/ConfigOptions.saveOptions:(Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection;)V
+   #60 = Methodref          #17.#76       // com/lunarclient/apollo/option/config/CommonSerializers."<init>":()V
+   #61 = Methodref          #18.#76       // com/lunarclient/apollo/player/ApolloPlayerManagerImpl."<init>":()V
+   #62 = Methodref          #19.#76       // com/lunarclient/apollo/roundtrip/ApolloRoundtripManager."<init>":()V
+   #63 = Methodref          #20.#76       // com/lunarclient/apollo/stats/ApolloStatsManager."<init>":()V
+   #64 = Methodref          #22.#76       // com/lunarclient/apollo/version/ApolloVersionManager."<init>":()V
+   #65 = Methodref          #23.#76       // com/lunarclient/apollo/world/ApolloWorldManagerImpl."<init>":()V
+   #66 = Methodref          #24.#77       // java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+   #67 = Methodref          #25.#76       // java/lang/Object."<init>":()V
+   #68 = Methodref          #26.#78       // java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #69 = InterfaceMethodref #10.#87       // com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+   #70 = InterfaceMethodref #16.#89       // com/lunarclient/apollo/option/Options.getRegistry:()Ljava/util/Map;
+   #71 = InterfaceMethodref #16.#101      // com/lunarclient/apollo/option/Options.register:(Lcom/lunarclient/apollo/option/Option;)V
+   #72 = InterfaceMethodref #28.#93       // java/util/Collection.iterator:()Ljava/util/Iterator;
+   #73 = InterfaceMethodref #29.#90       // java/util/Iterator.hasNext:()Z
+   #74 = InterfaceMethodref #29.#98       // java/util/Iterator.next:()Ljava/lang/Object;
+   #75 = InterfaceMethodref #30.#108      // java/util/Map.values:()Ljava/util/Collection;
+   #76 = NameAndType        #141:#127     // "<init>":()V
+   #77 = NameAndType        #141:#134     // "<init>":(Ljava/lang/String;)V
+   #78 = NameAndType        #141:#135     // "<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #79 = NameAndType        #145:#155     // GENERAL_SETTINGS:Lcom/lunarclient/apollo/util/ConfigTarget;
+   #80 = NameAndType        #146:#147     // GSON:Lcom/google/gson/Gson;
+   #81 = NameAndType        #171:#167     // bootstrapped:Z
+   #82 = NameAndType        #190:#137     // compute:(Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+   #83 = NameAndType        #191:#159     // configPath:Ljava/nio/file/Path;
+   #84 = NameAndType        #192:#123     // configs:()Ljava/util/Collection;
+   #85 = NameAndType        #193:#110     // create:()Lcom/google/gson/Gson;
+   #86 = NameAndType        #198:#114     // getModuleManager:()Lcom/lunarclient/apollo/module/ApolloModuleManager;
+   #87 = NameAndType        #200:#116     // getOptions:()Lcom/lunarclient/apollo/option/Options;
+   #88 = NameAndType        #201:#111     // getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+   #89 = NameAndType        #202:#125     // getRegistry:()Ljava/util/Map;
+   #90 = NameAndType        #206:#128     // hasNext:()Z
+   #91 = NameAndType        #207:#149     // httpManager:Lcom/lunarclient/apollo/api/ApolloHttpManager;
+   #92 = NameAndType        #208:#130     // initialize:(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/module/ApolloModuleManager;Lcom/lunarclient/apollo/world/ApolloWorldManager;Lcom/lunarclient/apollo/player/ApolloPlayerManager;)V
+   #93 = NameAndType        #209:#124     // iterator:()Ljava/util/Iterator;
+   #94 = NameAndType        #218:#132     // loadOptions:(Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection;)V
+   #95 = NameAndType        #220:#154     // metadataManager:Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+   #96 = NameAndType        #221:#150     // modsManager:Lcom/lunarclient/apollo/mods/ApolloModsManager;
+   #97 = NameAndType        #222:#151     // networkManager:Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+   #98 = NameAndType        #223:#121     // next:()Ljava/lang/Object;
+   #99 = NameAndType        #224:#126     // node:()Lorg/spongepowered/configurate/CommentedConfigurationNode;
+  #100 = NameAndType        #225:#148     // platform:Lcom/lunarclient/apollo/ApolloPlatform;
+  #101 = NameAndType        #226:#131     // register:(Lcom/lunarclient/apollo/option/Option;)V
+  #102 = NameAndType        #228:#127     // reset:()V
+  #103 = NameAndType        #229:#152     // roundtripManager:Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+  #104 = NameAndType        #230:#127     // save:()V
+  #105 = NameAndType        #231:#127     // saveConfiguration:()V
+  #106 = NameAndType        #232:#132     // saveOptions:(Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection;)V
+  #107 = NameAndType        #235:#153     // statsManager:Lcom/lunarclient/apollo/stats/ApolloStatsManager;
+  #108 = NameAndType        #236:#123     // values:()Ljava/util/Collection;
+  #109 = NameAndType        #237:#156     // versionManager:Lcom/lunarclient/apollo/version/ApolloVersionManager;
+  #110 = Utf8               ()Lcom/google/gson/Gson;
+  #111 = Utf8               ()Lcom/lunarclient/apollo/ApolloPlatform;
+  #112 = Utf8               ()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+  #113 = Utf8               ()Lcom/lunarclient/apollo/mods/ApolloModsManager;
+  #114 = Utf8               ()Lcom/lunarclient/apollo/module/ApolloModuleManager;
+  #115 = Utf8               ()Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+  #116 = Utf8               ()Lcom/lunarclient/apollo/option/Options;
+  #117 = Utf8               ()Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+  #118 = Utf8               ()Lcom/lunarclient/apollo/stats/ApolloStatsManager;
+  #119 = Utf8               ()Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+  #120 = Utf8               ()Lcom/lunarclient/apollo/version/ApolloVersionManager;
+  #121 = Utf8               ()Ljava/lang/Object;
+  #122 = Utf8               ()Ljava/nio/file/Path;
+  #123 = Utf8               ()Ljava/util/Collection;
+  #124 = Utf8               ()Ljava/util/Iterator;
+  #125 = Utf8               ()Ljava/util/Map;
+  #126 = Utf8               ()Lorg/spongepowered/configurate/CommentedConfigurationNode;
+  #127 = Utf8               ()V
+  #128 = Utf8               ()Z
+  #129 = Utf8               (Lcom/lunarclient/apollo/ApolloPlatform;)V
+  #130 = Utf8               (Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/module/ApolloModuleManager;Lcom/lunarclient/apollo/world/ApolloWorldManager;Lcom/lunarclient/apollo/player/ApolloPlayerManager;)V
+  #131 = Utf8               (Lcom/lunarclient/apollo/option/Option;)V
+  #132 = Utf8               (Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection;)V
+  #133 = Utf8               (Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;)V
+  #134 = Utf8               (Ljava/lang/String;)V
+  #135 = Utf8               (Ljava/lang/String;Ljava/lang/Throwable;)V
+  #136 = Utf8               (Ljava/nio/file/Path;)V
+  #137 = Utf8               (Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+  #138 = Utf8               ([Lcom/lunarclient/apollo/option/Option;)V
+  #139 = Utf8               ([Lcom/lunarclient/apollo/option/Option<***>;)V
+  #140 = Utf8               <clinit>
+  #141 = Utf8               <init>
+  #142 = Utf8               Cannot bootstrap Apollo more than once!
+  #143 = Utf8               Code
+  #144 = Utf8               ConstantValue
+  #145 = Utf8               GENERAL_SETTINGS
+  #146 = Utf8               GSON
+  #147 = Utf8               Lcom/google/gson/Gson;
+  #148 = Utf8               Lcom/lunarclient/apollo/ApolloPlatform;
+  #149 = Utf8               Lcom/lunarclient/apollo/api/ApolloHttpManager;
+  #150 = Utf8               Lcom/lunarclient/apollo/mods/ApolloModsManager;
+  #151 = Utf8               Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+  #152 = Utf8               Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+  #153 = Utf8               Lcom/lunarclient/apollo/stats/ApolloStatsManager;
+  #154 = Utf8               Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+  #155 = Utf8               Lcom/lunarclient/apollo/util/ConfigTarget;
+  #156 = Utf8               Lcom/lunarclient/apollo/version/ApolloVersionManager;
+  #157 = Utf8               LineNumberTable
+  #158 = Utf8               Ljava/lang/String;
+  #159 = Utf8               Ljava/nio/file/Path;
+  #160 = Utf8               Llombok/Generated;
+  #161 = Utf8               PLUGIN_MESSAGE_CHANNEL
+  #162 = Utf8               PLUGIN_ROOT_MODULE
+  #163 = Utf8               RuntimeInvisibleAnnotations
+  #164 = Utf8               Signature
+  #165 = Utf8               StackMapTable
+  #166 = Utf8               Unable to bootstrap Apollo!
+  #167 = Utf8               Z
+  #168 = Utf8               [Lcom/lunarclient/apollo/option/Option;
+  #169 = Utf8               apollo
+  #170 = Utf8               bootstrap
+  #171 = Utf8               bootstrapped
+  #172 = Utf8               com/google/gson/GsonBuilder
+  #173 = Utf8               com/lunarclient/apollo/Apollo
+  #174 = Utf8               com/lunarclient/apollo/ApolloConfig
+  #175 = Utf8               com/lunarclient/apollo/ApolloManager
+  #176 = Utf8               com/lunarclient/apollo/ApolloPlatform
+  #177 = Utf8               com/lunarclient/apollo/api/ApolloHttpManager
+  #178 = Utf8               com/lunarclient/apollo/mods/ApolloModsManager
+  #179 = Utf8               com/lunarclient/apollo/module/ApolloModuleManagerImpl
+  #180 = Utf8               com/lunarclient/apollo/network/ApolloNetworkManager
+  #181 = Utf8               com/lunarclient/apollo/option/ConfigOptions
+  #182 = Utf8               com/lunarclient/apollo/option/Options
+  #183 = Utf8               com/lunarclient/apollo/option/config/CommonSerializers
+  #184 = Utf8               com/lunarclient/apollo/player/ApolloPlayerManagerImpl
+  #185 = Utf8               com/lunarclient/apollo/roundtrip/ApolloRoundtripManager
+  #186 = Utf8               com/lunarclient/apollo/stats/ApolloStatsManager
+  #187 = Utf8               com/lunarclient/apollo/util/ConfigTarget
+  #188 = Utf8               com/lunarclient/apollo/version/ApolloVersionManager
+  #189 = Utf8               com/lunarclient/apollo/world/ApolloWorldManagerImpl
+  #190 = Utf8               compute
+  #191 = Utf8               configPath
+  #192 = Utf8               configs
+  #193 = Utf8               create
+  #194 = Utf8               getConfigPath
+  #195 = Utf8               getHttpManager
+  #196 = Utf8               getMetadataManager
+  #197 = Utf8               getModsManager
+  #198 = Utf8               getModuleManager
+  #199 = Utf8               getNetworkManager
+  #200 = Utf8               getOptions
+  #201 = Utf8               getPlatform
+  #202 = Utf8               getRegistry
+  #203 = Utf8               getRoundtripManager
+  #204 = Utf8               getStatsManager
+  #205 = Utf8               getVersionManager
+  #206 = Utf8               hasNext
+  #207 = Utf8               httpManager
+  #208 = Utf8               initialize
+  #209 = Utf8               iterator
+  #210 = Utf8               java/lang/IllegalStateException
+  #211 = Utf8               java/lang/Object
+  #212 = Utf8               java/lang/RuntimeException
+  #213 = Utf8               java/lang/Throwable
+  #214 = Utf8               java/util/Collection
+  #215 = Utf8               java/util/Iterator
+  #216 = Utf8               java/util/Map
+  #217 = Utf8               loadConfiguration
+  #218 = Utf8               loadOptions
+  #219 = Utf8               lunar:apollo
+  #220 = Utf8               metadataManager
+  #221 = Utf8               modsManager
+  #222 = Utf8               networkManager
+  #223 = Utf8               next
+  #224 = Utf8               node
+  #225 = Utf8               platform
+  #226 = Utf8               register
+  #227 = Utf8               registerOptions
+  #228 = Utf8               reset
+  #229 = Utf8               roundtripManager
+  #230 = Utf8               save
+  #231 = Utf8               saveConfiguration
+  #232 = Utf8               saveOptions
+  #233 = Utf8               setConfigPath
+  #234 = Utf8               setMetadataManager
+  #235 = Utf8               statsManager
+  #236 = Utf8               values
+  #237 = Utf8               versionManager
+{
+  public static final java.lang.String PLUGIN_MESSAGE_CHANNEL;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String lunar:apollo
+
+  public static final java.lang.String PLUGIN_ROOT_MODULE;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String apollo
+
+  public static final com.google.gson.Gson GSON;
+    descriptor: Lcom/google/gson/Gson;
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  private static com.lunarclient.apollo.ApolloPlatform platform;
+    descriptor: Lcom/lunarclient/apollo/ApolloPlatform;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  private static com.lunarclient.apollo.roundtrip.ApolloRoundtripManager roundtripManager;
+    descriptor: Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  private static com.lunarclient.apollo.api.ApolloHttpManager httpManager;
+    descriptor: Lcom/lunarclient/apollo/api/ApolloHttpManager;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  private static com.lunarclient.apollo.network.ApolloNetworkManager networkManager;
+    descriptor: Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  private static com.lunarclient.apollo.version.ApolloVersionManager versionManager;
+    descriptor: Lcom/lunarclient/apollo/version/ApolloVersionManager;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  private static com.lunarclient.apollo.stats.ApolloStatsManager statsManager;
+    descriptor: Lcom/lunarclient/apollo/stats/ApolloStatsManager;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  private static com.lunarclient.apollo.mods.ApolloModsManager modsManager;
+    descriptor: Lcom/lunarclient/apollo/mods/ApolloModsManager;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  private static com.lunarclient.apollo.stats.metadata.ApolloMetadataManager metadataManager;
+    descriptor: Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  private static java.nio.file.Path configPath;
+    descriptor: Ljava/nio/file/Path;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  private static boolean bootstrapped;
+    descriptor: Z
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  public static void bootstrap(com.lunarclient.apollo.ApolloPlatform);
+    descriptor: (Lcom/lunarclient/apollo/ApolloPlatform;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=5, locals=2, args_size=1
+         0: getstatic     #32                 // Field bootstrapped:Z
+         3: ifeq          16
+         6: new           #24                 // class java/lang/IllegalStateException
+         9: dup
+        10: ldc           #1                  // String Cannot bootstrap Apollo more than once!
+        12: invokespecial #66                 // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        15: athrow
+        16: aload_0
+        17: new           #13                 // class com/lunarclient/apollo/module/ApolloModuleManagerImpl
+        20: dup
+        21: invokespecial #55                 // Method com/lunarclient/apollo/module/ApolloModuleManagerImpl."<init>":()V
+        24: new           #23                 // class com/lunarclient/apollo/world/ApolloWorldManagerImpl
+        27: dup
+        28: invokespecial #65                 // Method com/lunarclient/apollo/world/ApolloWorldManagerImpl."<init>":()V
+        31: new           #18                 // class com/lunarclient/apollo/player/ApolloPlayerManagerImpl
+        34: dup
+        35: invokespecial #61                 // Method com/lunarclient/apollo/player/ApolloPlayerManagerImpl."<init>":()V
+        38: invokestatic  #47                 // Method com/lunarclient/apollo/Apollo.initialize:(Lcom/lunarclient/apollo/ApolloPlatform;Lcom/lunarclient/apollo/module/ApolloModuleManager;Lcom/lunarclient/apollo/world/ApolloWorldManager;Lcom/lunarclient/apollo/player/ApolloPlayerManager;)V
+        41: new           #19                 // class com/lunarclient/apollo/roundtrip/ApolloRoundtripManager
+        44: dup
+        45: invokespecial #62                 // Method com/lunarclient/apollo/roundtrip/ApolloRoundtripManager."<init>":()V
+        48: putstatic     #39                 // Field roundtripManager:Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+        51: new           #11                 // class com/lunarclient/apollo/api/ApolloHttpManager
+        54: dup
+        55: invokespecial #53                 // Method com/lunarclient/apollo/api/ApolloHttpManager."<init>":()V
+        58: putstatic     #34                 // Field httpManager:Lcom/lunarclient/apollo/api/ApolloHttpManager;
+        61: new           #14                 // class com/lunarclient/apollo/network/ApolloNetworkManager
+        64: dup
+        65: invokespecial #57                 // Method com/lunarclient/apollo/network/ApolloNetworkManager."<init>":()V
+        68: putstatic     #37                 // Field networkManager:Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+        71: new           #22                 // class com/lunarclient/apollo/version/ApolloVersionManager
+        74: dup
+        75: invokespecial #64                 // Method com/lunarclient/apollo/version/ApolloVersionManager."<init>":()V
+        78: putstatic     #41                 // Field versionManager:Lcom/lunarclient/apollo/version/ApolloVersionManager;
+        81: new           #20                 // class com/lunarclient/apollo/stats/ApolloStatsManager
+        84: dup
+        85: invokespecial #63                 // Method com/lunarclient/apollo/stats/ApolloStatsManager."<init>":()V
+        88: putstatic     #40                 // Field statsManager:Lcom/lunarclient/apollo/stats/ApolloStatsManager;
+        91: new           #12                 // class com/lunarclient/apollo/mods/ApolloModsManager
+        94: dup
+        95: invokespecial #54                 // Method com/lunarclient/apollo/mods/ApolloModsManager."<init>":()V
+        98: putstatic     #36                 // Field modsManager:Lcom/lunarclient/apollo/mods/ApolloModsManager;
+       101: new           #17                 // class com/lunarclient/apollo/option/config/CommonSerializers
+       104: dup
+       105: invokespecial #60                 // Method com/lunarclient/apollo/option/config/CommonSerializers."<init>":()V
+       108: pop
+       109: aload_0
+       110: putstatic     #38                 // Field platform:Lcom/lunarclient/apollo/ApolloPlatform;
+       113: goto          128
+       116: astore_1
+       117: new           #26                 // class java/lang/RuntimeException
+       120: dup
+       121: ldc           #2                  // String Unable to bootstrap Apollo!
+       123: aload_1
+       124: invokespecial #68                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       127: athrow
+       128: iconst_1
+       129: putstatic     #32                 // Field bootstrapped:Z
+       132: return
+      Exception table:
+         from    to  target type
+            16   113   116   Class java/lang/Throwable
+      LineNumberTable:
+        line 91: 0
+        line 92: 6
+        line 96: 16
+        line 103: 41
+        line 104: 51
+        line 105: 61
+        line 106: 71
+        line 107: 81
+        line 108: 91
+        line 110: 101
+        line 112: 109
+        line 115: 113
+        line 113: 116
+        line 114: 117
+        line 117: 128
+        line 118: 132
+      StackMapTable: number_of_entries = 3
+        frame_type = 16 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 99
+          locals = []
+          stack = [ class java/lang/Throwable ]
+        frame_type = 11 /* same */
+
+  public static void registerOptions(com.lunarclient.apollo.option.Option<?, ?, ?>...);
+    descriptor: ([Lcom/lunarclient/apollo/option/Option;)V
+    flags: ACC_PUBLIC, ACC_STATIC, ACC_VARARGS
+    Code:
+      stack=2, locals=6, args_size=1
+         0: invokestatic  #46                 // Method com/lunarclient/apollo/Apollo.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+         3: invokeinterface #69,  1           // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+         8: astore_1
+         9: aload_0
+        10: astore_2
+        11: aload_2
+        12: arraylength
+        13: istore_3
+        14: iconst_0
+        15: istore        4
+        17: iload         4
+        19: iload_3
+        20: if_icmpge     43
+        23: aload_2
+        24: iload         4
+        26: aaload
+        27: astore        5
+        29: aload_1
+        30: aload         5
+        32: invokeinterface #71,  2           // InterfaceMethod com/lunarclient/apollo/option/Options.register:(Lcom/lunarclient/apollo/option/Option;)V
+        37: iinc          4, 1
+        40: goto          17
+        43: return
+      LineNumberTable:
+        line 127: 0
+        line 128: 9
+        line 129: 29
+        line 128: 37
+        line 131: 43
+      StackMapTable: number_of_entries = 2
+        frame_type = 255 /* full_frame */
+          offset_delta = 17
+          locals = [ top, class com/lunarclient/apollo/option/Options, class "[Lcom/lunarclient/apollo/option/Option;", int, int ]
+          stack = []
+        frame_type = 255 /* full_frame */
+          offset_delta = 25
+          locals = []
+          stack = []
+    Signature: #139                         // ([Lcom/lunarclient/apollo/option/Option<***>;)V
+
+  public static void setConfigPath(java.nio.file.Path);
+    descriptor: (Ljava/nio/file/Path;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: putstatic     #33                 // Field configPath:Ljava/nio/file/Path;
+         4: return
+      LineNumberTable:
+        line 140: 0
+        line 141: 4
+
+  public static void loadConfiguration();
+    descriptor: ()V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=0
+         0: invokestatic  #49                 // Method com/lunarclient/apollo/ApolloConfig.configs:()Ljava/util/Collection;
+         3: invokeinterface #72,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+         8: astore_0
+         9: aload_0
+        10: invokeinterface #73,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          35
+        18: aload_0
+        19: invokeinterface #74,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #8                  // class com/lunarclient/apollo/ApolloConfig
+        27: astore_1
+        28: aload_1
+        29: invokevirtual #51                 // Method com/lunarclient/apollo/ApolloConfig.reset:()V
+        32: goto          9
+        35: invokestatic  #46                 // Method com/lunarclient/apollo/Apollo.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+        38: invokeinterface #69,  1           // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+        43: invokeinterface #70,  1           // InterfaceMethod com/lunarclient/apollo/option/Options.getRegistry:()Ljava/util/Map;
+        48: invokeinterface #75,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        53: astore_0
+        54: getstatic     #33                 // Field configPath:Ljava/nio/file/Path;
+        57: getstatic     #42                 // Field com/lunarclient/apollo/util/ConfigTarget.GENERAL_SETTINGS:Lcom/lunarclient/apollo/util/ConfigTarget;
+        60: invokestatic  #48                 // Method com/lunarclient/apollo/ApolloConfig.compute:(Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+        63: astore_1
+        64: getstatic     #38                 // Field platform:Lcom/lunarclient/apollo/ApolloPlatform;
+        67: invokeinterface #69,  1           // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+        72: aload_1
+        73: invokevirtual #50                 // Method com/lunarclient/apollo/ApolloConfig.node:()Lorg/spongepowered/configurate/CommentedConfigurationNode;
+        76: aload_0
+        77: invokestatic  #58                 // Method com/lunarclient/apollo/option/ConfigOptions.loadOptions:(Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection;)V
+        80: return
+      LineNumberTable:
+        line 149: 0
+        line 150: 28
+        line 151: 32
+        line 153: 35
+        line 154: 54
+        line 155: 64
+        line 156: 80
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 9
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 25
+
+  public static void saveConfiguration();
+    descriptor: ()V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=4, args_size=0
+         0: invokestatic  #46                 // Method com/lunarclient/apollo/Apollo.getPlatform:()Lcom/lunarclient/apollo/ApolloPlatform;
+         3: invokeinterface #69,  1           // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+         8: invokeinterface #70,  1           // InterfaceMethod com/lunarclient/apollo/option/Options.getRegistry:()Ljava/util/Map;
+        13: invokeinterface #75,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        18: astore_0
+        19: getstatic     #33                 // Field configPath:Ljava/nio/file/Path;
+        22: getstatic     #42                 // Field com/lunarclient/apollo/util/ConfigTarget.GENERAL_SETTINGS:Lcom/lunarclient/apollo/util/ConfigTarget;
+        25: invokestatic  #48                 // Method com/lunarclient/apollo/ApolloConfig.compute:(Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+        28: astore_1
+        29: getstatic     #38                 // Field platform:Lcom/lunarclient/apollo/ApolloPlatform;
+        32: invokeinterface #69,  1           // InterfaceMethod com/lunarclient/apollo/ApolloPlatform.getOptions:()Lcom/lunarclient/apollo/option/Options;
+        37: aload_1
+        38: invokevirtual #50                 // Method com/lunarclient/apollo/ApolloConfig.node:()Lorg/spongepowered/configurate/CommentedConfigurationNode;
+        41: aload_0
+        42: invokestatic  #59                 // Method com/lunarclient/apollo/option/ConfigOptions.saveOptions:(Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection;)V
+        45: invokestatic  #45                 // Method com/lunarclient/apollo/Apollo.getModuleManager:()Lcom/lunarclient/apollo/module/ApolloModuleManager;
+        48: checkcast     #13                 // class com/lunarclient/apollo/module/ApolloModuleManagerImpl
+        51: invokevirtual #56                 // Method com/lunarclient/apollo/module/ApolloModuleManagerImpl.saveConfiguration:()V
+        54: invokestatic  #49                 // Method com/lunarclient/apollo/ApolloConfig.configs:()Ljava/util/Collection;
+        57: invokeinterface #72,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        62: astore_2
+        63: aload_2
+        64: invokeinterface #73,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        69: ifeq          89
+        72: aload_2
+        73: invokeinterface #74,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        78: checkcast     #8                  // class com/lunarclient/apollo/ApolloConfig
+        81: astore_3
+        82: aload_3
+        83: invokevirtual #52                 // Method com/lunarclient/apollo/ApolloConfig.save:()V
+        86: goto          63
+        89: return
+      LineNumberTable:
+        line 164: 0
+        line 165: 19
+        line 166: 29
+        line 168: 45
+        line 170: 54
+        line 171: 82
+        line 172: 86
+        line 173: 89
+      StackMapTable: number_of_entries = 2
+        frame_type = 254 /* append */
+          offset_delta = 63
+          locals = [ top, top, class java/util/Iterator ]
+        frame_type = 248 /* chop */
+          offset_delta = 25
+
+  private com.lunarclient.apollo.ApolloManager();
+    descriptor: ()V
+    flags: ACC_PRIVATE
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #67                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 175: 0
+        line 176: 4
+
+  public static com.lunarclient.apollo.roundtrip.ApolloRoundtripManager getRoundtripManager();
+    descriptor: ()Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #39                 // Field roundtripManager:Lcom/lunarclient/apollo/roundtrip/ApolloRoundtripManager;
+         3: areturn
+      LineNumberTable:
+        line 72: 0
+    RuntimeInvisibleAnnotations:
+      0: #160()
+
+  public static com.lunarclient.apollo.api.ApolloHttpManager getHttpManager();
+    descriptor: ()Lcom/lunarclient/apollo/api/ApolloHttpManager;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #34                 // Field httpManager:Lcom/lunarclient/apollo/api/ApolloHttpManager;
+         3: areturn
+      LineNumberTable:
+        line 73: 0
+    RuntimeInvisibleAnnotations:
+      0: #160()
+
+  public static com.lunarclient.apollo.network.ApolloNetworkManager getNetworkManager();
+    descriptor: ()Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #37                 // Field networkManager:Lcom/lunarclient/apollo/network/ApolloNetworkManager;
+         3: areturn
+      LineNumberTable:
+        line 74: 0
+    RuntimeInvisibleAnnotations:
+      0: #160()
+
+  public static com.lunarclient.apollo.version.ApolloVersionManager getVersionManager();
+    descriptor: ()Lcom/lunarclient/apollo/version/ApolloVersionManager;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #41                 // Field versionManager:Lcom/lunarclient/apollo/version/ApolloVersionManager;
+         3: areturn
+      LineNumberTable:
+        line 75: 0
+    RuntimeInvisibleAnnotations:
+      0: #160()
+
+  public static com.lunarclient.apollo.stats.ApolloStatsManager getStatsManager();
+    descriptor: ()Lcom/lunarclient/apollo/stats/ApolloStatsManager;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #40                 // Field statsManager:Lcom/lunarclient/apollo/stats/ApolloStatsManager;
+         3: areturn
+      LineNumberTable:
+        line 76: 0
+    RuntimeInvisibleAnnotations:
+      0: #160()
+
+  public static com.lunarclient.apollo.mods.ApolloModsManager getModsManager();
+    descriptor: ()Lcom/lunarclient/apollo/mods/ApolloModsManager;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #36                 // Field modsManager:Lcom/lunarclient/apollo/mods/ApolloModsManager;
+         3: areturn
+      LineNumberTable:
+        line 77: 0
+    RuntimeInvisibleAnnotations:
+      0: #160()
+
+  public static com.lunarclient.apollo.stats.metadata.ApolloMetadataManager getMetadataManager();
+    descriptor: ()Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #35                 // Field metadataManager:Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+         3: areturn
+      LineNumberTable:
+        line 78: 0
+    RuntimeInvisibleAnnotations:
+      0: #160()
+
+  public static void setMetadataManager(com.lunarclient.apollo.stats.metadata.ApolloMetadataManager);
+    descriptor: (Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: putstatic     #35                 // Field metadataManager:Lcom/lunarclient/apollo/stats/metadata/ApolloMetadataManager;
+         4: return
+      LineNumberTable:
+        line 78: 0
+    RuntimeInvisibleAnnotations:
+      0: #160()
+
+  public static java.nio.file.Path getConfigPath();
+    descriptor: ()Ljava/nio/file/Path;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #33                 // Field configPath:Ljava/nio/file/Path;
+         3: areturn
+      LineNumberTable:
+        line 80: 0
+    RuntimeInvisibleAnnotations:
+      0: #160()
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: new           #6                  // class com/google/gson/GsonBuilder
+         3: dup
+         4: invokespecial #43                 // Method com/google/gson/GsonBuilder."<init>":()V
+         7: invokevirtual #44                 // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+        10: putstatic     #31                 // Field GSON:Lcom/google/gson/Gson;
+        13: iconst_0
+        14: putstatic     #32                 // Field bootstrapped:Z
+        17: return
+      LineNumberTable:
+        line 68: 0
+        line 82: 13
+}
+Classfile jar:file:/D:/projects/Lunar-client-crack/lunar-original.jar!/com/lunarclient/apollo/ApolloConfig.class
+  Last modified 01.01.1980; size 5419 bytes
+  MD5 checksum 1ae55d474104ba32e8ab29cf801d4bc5
+public final class com.lunarclient.apollo.ApolloConfig
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+    #1 = Class              #150          // com/lunarclient/apollo/ApolloConfig
+    #2 = Class              #151          // com/lunarclient/apollo/option/config/Serializers
+    #3 = Class              #152          // com/lunarclient/apollo/util/ConfigTarget
+    #4 = Class              #162          // java/lang/Object
+    #5 = Class              #163          // java/lang/invoke/LambdaMetafactory
+    #6 = Class              #164          // java/lang/invoke/MethodHandles
+    #7 = Class              #165          // java/lang/invoke/MethodHandles$Lookup
+    #8 = Class              #166          // java/nio/file/Path
+    #9 = Class              #167          // java/util/EnumMap
+   #10 = Class              #176          // org/spongepowered/configurate/CommentedConfigurationNode
+   #11 = Class              #177          // org/spongepowered/configurate/ConfigurationOptions
+   #12 = Class              #178          // org/spongepowered/configurate/loader/AbstractConfigurationLoader
+   #13 = Class              #179          // org/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder
+   #14 = Class              #180          // org/spongepowered/configurate/loader/HeaderMode
+   #15 = Class              #181          // org/spongepowered/configurate/serialize/TypeSerializerCollection
+   #16 = Class              #182          // org/spongepowered/configurate/serialize/TypeSerializerCollection$Builder
+   #17 = Class              #183          // org/spongepowered/configurate/yaml/NodeStyle
+   #18 = Class              #184          // org/spongepowered/configurate/yaml/YamlConfigurationLoader
+   #19 = Class              #185          // org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder
+   #20 = Fieldref           #1.#61        // com/lunarclient/apollo/ApolloConfig.CONFIGS:Ljava/util/EnumMap;
+   #21 = Fieldref           #1.#79        // com/lunarclient/apollo/ApolloConfig.loader:Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader;
+   #22 = Fieldref           #1.#81        // com/lunarclient/apollo/ApolloConfig.node:Lorg/spongepowered/configurate/CommentedConfigurationNode;
+   #23 = Fieldref           #14.#62       // org/spongepowered/configurate/loader/HeaderMode.PRESET:Lorg/spongepowered/configurate/loader/HeaderMode;
+   #24 = Fieldref           #17.#60       // org/spongepowered/configurate/yaml/NodeStyle.BLOCK:Lorg/spongepowered/configurate/yaml/NodeStyle;
+   #25 = Methodref          #1.#59        // com/lunarclient/apollo/ApolloConfig."<init>":(Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)V
+   #26 = Methodref          #1.#75        // com/lunarclient/apollo/ApolloConfig.lambda$compute$0:(Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+   #27 = Methodref          #1.#76        // com/lunarclient/apollo/ApolloConfig.lambda$new$2:(Lcom/lunarclient/apollo/util/ConfigTarget;Lorg/spongepowered/configurate/ConfigurationOptions;)Lorg/spongepowered/configurate/ConfigurationOptions;
+   #28 = Methodref          #1.#77        // com/lunarclient/apollo/ApolloConfig.lambda$null$1:(Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;)V
+   #29 = Methodref          #2.#87        // com/lunarclient/apollo/option/config/Serializers.serializers:()Lorg/spongepowered/configurate/serialize/TypeSerializerCollection;
+   #30 = Methodref          #3.#71        // com/lunarclient/apollo/util/ConfigTarget.getFileName:()Ljava/lang/String;
+   #31 = Methodref          #3.#72        // com/lunarclient/apollo/util/ConfigTarget.getHeaderComment:()Ljava/lang/String;
+   #32 = Methodref          #4.#57        // java/lang/Object."<init>":()V
+   #33 = Methodref          #5.#80        // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #34 = Methodref          #9.#58        // java/util/EnumMap."<init>":(Ljava/lang/Class;)V
+   #35 = Methodref          #9.#68        // java/util/EnumMap.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+   #36 = Methodref          #9.#70        // java/util/EnumMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #37 = Methodref          #9.#89        // java/util/EnumMap.values:()Ljava/util/Collection;
+   #38 = Methodref          #11.#73       // org/spongepowered/configurate/ConfigurationOptions.header:(Ljava/lang/String;)Lorg/spongepowered/configurate/ConfigurationOptions;
+   #39 = Methodref          #11.#88       // org/spongepowered/configurate/ConfigurationOptions.serializers:(Ljava/util/function/Consumer;)Lorg/spongepowered/configurate/ConfigurationOptions;
+   #40 = Methodref          #16.#84       // org/spongepowered/configurate/serialize/TypeSerializerCollection$Builder.registerAll:(Lorg/spongepowered/configurate/serialize/TypeSerializerCollection;)Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;
+   #41 = Methodref          #18.#67       // org/spongepowered/configurate/yaml/YamlConfigurationLoader.builder:()Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder;
+   #42 = Methodref          #18.#78       // org/spongepowered/configurate/yaml/YamlConfigurationLoader.load:()Lorg/spongepowered/configurate/ConfigurationNode;
+   #43 = Methodref          #18.#86       // org/spongepowered/configurate/yaml/YamlConfigurationLoader.save:(Lorg/spongepowered/configurate/ConfigurationNode;)V
+   #44 = Methodref          #19.#66       // org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder.build:()Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader;
+   #45 = Methodref          #19.#69       // org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder.defaultOptions:(Ljava/util/function/UnaryOperator;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+   #46 = Methodref          #19.#74       // org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder.headerMode:(Lorg/spongepowered/configurate/loader/HeaderMode;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+   #47 = Methodref          #19.#82       // org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder.nodeStyle:(Lorg/spongepowered/configurate/yaml/NodeStyle;)Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder;
+   #48 = Methodref          #19.#83       // org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder.path:(Ljava/nio/file/Path;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+   #49 = InterfaceMethodref #8.#85        // java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+   #50 = InvokeDynamic      #0:#65        // #0:apply:(Ljava/nio/file/Path;)Ljava/util/function/Function;
+   #51 = InvokeDynamic      #1:#64        // #1:apply:(Lcom/lunarclient/apollo/util/ConfigTarget;)Ljava/util/function/UnaryOperator;
+   #52 = InvokeDynamic      #2:#63        // #2:accept:()Ljava/util/function/Consumer;
+   #53 = MethodHandle       #6:#26        // invokestatic com/lunarclient/apollo/ApolloConfig.lambda$compute$0:(Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+   #54 = MethodHandle       #6:#27        // invokestatic com/lunarclient/apollo/ApolloConfig.lambda$new$2:(Lcom/lunarclient/apollo/util/ConfigTarget;Lorg/spongepowered/configurate/ConfigurationOptions;)Lorg/spongepowered/configurate/ConfigurationOptions;
+   #55 = MethodHandle       #6:#28        // invokestatic com/lunarclient/apollo/ApolloConfig.lambda$null$1:(Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;)V
+   #56 = MethodHandle       #6:#33        // invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #57 = NameAndType        #128:#104     // "<init>":()V
+   #58 = NameAndType        #128:#108     // "<init>":(Ljava/lang/Class;)V
+   #59 = NameAndType        #128:#118     // "<init>":(Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)V
+   #60 = NameAndType        #129:#141     // BLOCK:Lorg/spongepowered/configurate/yaml/NodeStyle;
+   #61 = NameAndType        #132:#136     // CONFIGS:Ljava/util/EnumMap;
+   #62 = NameAndType        #143:#140     // PRESET:Lorg/spongepowered/configurate/loader/HeaderMode;
+   #63 = NameAndType        #146:#98      // accept:()Ljava/util/function/Consumer;
+   #64 = NameAndType        #147:#106     // apply:(Lcom/lunarclient/apollo/util/ConfigTarget;)Ljava/util/function/UnaryOperator;
+   #65 = NameAndType        #147:#115     // apply:(Ljava/nio/file/Path;)Ljava/util/function/Function;
+   #66 = NameAndType        #148:#103     // build:()Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader;
+   #67 = NameAndType        #149:#102     // builder:()Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder;
+   #68 = NameAndType        #154:#111     // computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+   #69 = NameAndType        #156:#120     // defaultOptions:(Ljava/util/function/UnaryOperator;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+   #70 = NameAndType        #157:#109     // get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #71 = NameAndType        #158:#95      // getFileName:()Ljava/lang/String;
+   #72 = NameAndType        #159:#95      // getHeaderComment:()Ljava/lang/String;
+   #73 = NameAndType        #160:#113     // header:(Ljava/lang/String;)Lorg/spongepowered/configurate/ConfigurationOptions;
+   #74 = NameAndType        #161:#123     // headerMode:(Lorg/spongepowered/configurate/loader/HeaderMode;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+   #75 = NameAndType        #168:#117     // lambda$compute$0:(Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+   #76 = NameAndType        #169:#107     // lambda$new$2:(Lcom/lunarclient/apollo/util/ConfigTarget;Lorg/spongepowered/configurate/ConfigurationOptions;)Lorg/spongepowered/configurate/ConfigurationOptions;
+   #77 = NameAndType        #170:#124     // lambda$null$1:(Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;)V
+   #78 = NameAndType        #171:#100     // load:()Lorg/spongepowered/configurate/ConfigurationNode;
+   #79 = NameAndType        #172:#142     // loader:Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader;
+   #80 = NameAndType        #173:#114     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #81 = NameAndType        #174:#139     // node:Lorg/spongepowered/configurate/CommentedConfigurationNode;
+   #82 = NameAndType        #175:#126     // nodeStyle:(Lorg/spongepowered/configurate/yaml/NodeStyle;)Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder;
+   #83 = NameAndType        #186:#116     // path:(Ljava/nio/file/Path;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+   #84 = NameAndType        #187:#125     // registerAll:(Lorg/spongepowered/configurate/serialize/TypeSerializerCollection;)Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;
+   #85 = NameAndType        #189:#112     // resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+   #86 = NameAndType        #190:#121     // save:(Lorg/spongepowered/configurate/ConfigurationNode;)V
+   #87 = NameAndType        #191:#101     // serializers:()Lorg/spongepowered/configurate/serialize/TypeSerializerCollection;
+   #88 = NameAndType        #191:#119     // serializers:(Ljava/util/function/Consumer;)Lorg/spongepowered/configurate/ConfigurationOptions;
+   #89 = NameAndType        #192:#96      // values:()Ljava/util/Collection;
+   #90 = MethodType         #105          //  (Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+   #91 = MethodType         #109          //  (Ljava/lang/Object;)Ljava/lang/Object;
+   #92 = MethodType         #110          //  (Ljava/lang/Object;)V
+   #93 = MethodType         #122          //  (Lorg/spongepowered/configurate/ConfigurationOptions;)Lorg/spongepowered/configurate/ConfigurationOptions;
+   #94 = MethodType         #124          //  (Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;)V
+   #95 = Utf8               ()Ljava/lang/String;
+   #96 = Utf8               ()Ljava/util/Collection;
+   #97 = Utf8               ()Ljava/util/Collection<Lcom/lunarclient/apollo/ApolloConfig;>;
+   #98 = Utf8               ()Ljava/util/function/Consumer;
+   #99 = Utf8               ()Lorg/spongepowered/configurate/CommentedConfigurationNode;
+  #100 = Utf8               ()Lorg/spongepowered/configurate/ConfigurationNode;
+  #101 = Utf8               ()Lorg/spongepowered/configurate/serialize/TypeSerializerCollection;
+  #102 = Utf8               ()Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder;
+  #103 = Utf8               ()Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader;
+  #104 = Utf8               ()V
+  #105 = Utf8               (Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+  #106 = Utf8               (Lcom/lunarclient/apollo/util/ConfigTarget;)Ljava/util/function/UnaryOperator;
+  #107 = Utf8               (Lcom/lunarclient/apollo/util/ConfigTarget;Lorg/spongepowered/configurate/ConfigurationOptions;)Lorg/spongepowered/configurate/ConfigurationOptions;
+  #108 = Utf8               (Ljava/lang/Class;)V
+  #109 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #110 = Utf8               (Ljava/lang/Object;)V
+  #111 = Utf8               (Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+  #112 = Utf8               (Ljava/lang/String;)Ljava/nio/file/Path;
+  #113 = Utf8               (Ljava/lang/String;)Lorg/spongepowered/configurate/ConfigurationOptions;
+  #114 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #115 = Utf8               (Ljava/nio/file/Path;)Ljava/util/function/Function;
+  #116 = Utf8               (Ljava/nio/file/Path;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+  #117 = Utf8               (Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+  #118 = Utf8               (Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)V
+  #119 = Utf8               (Ljava/util/function/Consumer;)Lorg/spongepowered/configurate/ConfigurationOptions;
+  #120 = Utf8               (Ljava/util/function/UnaryOperator;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+  #121 = Utf8               (Lorg/spongepowered/configurate/ConfigurationNode;)V
+  #122 = Utf8               (Lorg/spongepowered/configurate/ConfigurationOptions;)Lorg/spongepowered/configurate/ConfigurationOptions;
+  #123 = Utf8               (Lorg/spongepowered/configurate/loader/HeaderMode;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+  #124 = Utf8               (Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;)V
+  #125 = Utf8               (Lorg/spongepowered/configurate/serialize/TypeSerializerCollection;)Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;
+  #126 = Utf8               (Lorg/spongepowered/configurate/yaml/NodeStyle;)Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder;
+  #127 = Utf8               <clinit>
+  #128 = Utf8               <init>
+  #129 = Utf8               BLOCK
+  #130 = Utf8               BootstrapMethods
+  #131 = Utf8               Builder
+  #132 = Utf8               CONFIGS
+  #133 = Utf8               Code
+  #134 = Utf8               InnerClasses
+  #135 = Utf8               LineNumberTable
+  #136 = Utf8               Ljava/util/EnumMap;
+  #137 = Utf8               Ljava/util/EnumMap<Lcom/lunarclient/apollo/util/ConfigTarget;Lcom/lunarclient/apollo/ApolloConfig;>;
+  #138 = Utf8               Lookup
+  #139 = Utf8               Lorg/spongepowered/configurate/CommentedConfigurationNode;
+  #140 = Utf8               Lorg/spongepowered/configurate/loader/HeaderMode;
+  #141 = Utf8               Lorg/spongepowered/configurate/yaml/NodeStyle;
+  #142 = Utf8               Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader;
+  #143 = Utf8               PRESET
+  #144 = Utf8               Signature
+  #145 = Utf8               StackMapTable
+  #146 = Utf8               accept
+  #147 = Utf8               apply
+  #148 = Utf8               build
+  #149 = Utf8               builder
+  #150 = Utf8               com/lunarclient/apollo/ApolloConfig
+  #151 = Utf8               com/lunarclient/apollo/option/config/Serializers
+  #152 = Utf8               com/lunarclient/apollo/util/ConfigTarget
+  #153 = Utf8               compute
+  #154 = Utf8               computeIfAbsent
+  #155 = Utf8               configs
+  #156 = Utf8               defaultOptions
+  #157 = Utf8               get
+  #158 = Utf8               getFileName
+  #159 = Utf8               getHeaderComment
+  #160 = Utf8               header
+  #161 = Utf8               headerMode
+  #162 = Utf8               java/lang/Object
+  #163 = Utf8               java/lang/invoke/LambdaMetafactory
+  #164 = Utf8               java/lang/invoke/MethodHandles
+  #165 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #166 = Utf8               java/nio/file/Path
+  #167 = Utf8               java/util/EnumMap
+  #168 = Utf8               lambda$compute$0
+  #169 = Utf8               lambda$new$2
+  #170 = Utf8               lambda$null$1
+  #171 = Utf8               load
+  #172 = Utf8               loader
+  #173 = Utf8               metafactory
+  #174 = Utf8               node
+  #175 = Utf8               nodeStyle
+  #176 = Utf8               org/spongepowered/configurate/CommentedConfigurationNode
+  #177 = Utf8               org/spongepowered/configurate/ConfigurationOptions
+  #178 = Utf8               org/spongepowered/configurate/loader/AbstractConfigurationLoader
+  #179 = Utf8               org/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder
+  #180 = Utf8               org/spongepowered/configurate/loader/HeaderMode
+  #181 = Utf8               org/spongepowered/configurate/serialize/TypeSerializerCollection
+  #182 = Utf8               org/spongepowered/configurate/serialize/TypeSerializerCollection$Builder
+  #183 = Utf8               org/spongepowered/configurate/yaml/NodeStyle
+  #184 = Utf8               org/spongepowered/configurate/yaml/YamlConfigurationLoader
+  #185 = Utf8               org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder
+  #186 = Utf8               path
+  #187 = Utf8               registerAll
+  #188 = Utf8               reset
+  #189 = Utf8               resolve
+  #190 = Utf8               save
+  #191 = Utf8               serializers
+  #192 = Utf8               values
+{
+  private static final java.util.EnumMap<com.lunarclient.apollo.util.ConfigTarget, com.lunarclient.apollo.ApolloConfig> CONFIGS;
+    descriptor: Ljava/util/EnumMap;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Signature: #137                         // Ljava/util/EnumMap<Lcom/lunarclient/apollo/util/ConfigTarget;Lcom/lunarclient/apollo/ApolloConfig;>;
+
+  private final org.spongepowered.configurate.yaml.YamlConfigurationLoader loader;
+    descriptor: Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader;
+    flags: ACC_PRIVATE, ACC_FINAL
+
+  private org.spongepowered.configurate.CommentedConfigurationNode node;
+    descriptor: Lorg/spongepowered/configurate/CommentedConfigurationNode;
+    flags: ACC_PRIVATE
+
+  public static com.lunarclient.apollo.ApolloConfig compute(java.nio.file.Path, com.lunarclient.apollo.util.ConfigTarget);
+    descriptor: (Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: getstatic     #20                 // Field CONFIGS:Ljava/util/EnumMap;
+         3: aload_1
+         4: aload_0
+         5: invokedynamic #50,  0             // InvokeDynamic #0:apply:(Ljava/nio/file/Path;)Ljava/util/function/Function;
+        10: invokevirtual #35                 // Method java/util/EnumMap.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+        13: checkcast     #1                  // class com/lunarclient/apollo/ApolloConfig
+        16: areturn
+      LineNumberTable:
+        line 54: 0
+
+  public static com.lunarclient.apollo.ApolloConfig get(com.lunarclient.apollo.util.ConfigTarget);
+    descriptor: (Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: getstatic     #20                 // Field CONFIGS:Ljava/util/EnumMap;
+         3: aload_0
+         4: invokevirtual #36                 // Method java/util/EnumMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #1                  // class com/lunarclient/apollo/ApolloConfig
+        10: areturn
+      LineNumberTable:
+        line 65: 0
+
+  public static java.util.Collection<com.lunarclient.apollo.ApolloConfig> configs();
+    descriptor: ()Ljava/util/Collection;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #20                 // Field CONFIGS:Ljava/util/EnumMap;
+         3: invokevirtual #37                 // Method java/util/EnumMap.values:()Ljava/util/Collection;
+         6: areturn
+      LineNumberTable:
+        line 75: 0
+    Signature: #97                          // ()Ljava/util/Collection<Lcom/lunarclient/apollo/ApolloConfig;>;
+
+  com.lunarclient.apollo.ApolloConfig(java.nio.file.Path, com.lunarclient.apollo.util.ConfigTarget);
+    descriptor: (Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)V
+    flags:
+    Code:
+      stack=4, locals=3, args_size=3
+         0: aload_0
+         1: invokespecial #32                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokestatic  #41                 // Method org/spongepowered/configurate/yaml/YamlConfigurationLoader.builder:()Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder;
+         8: getstatic     #24                 // Field org/spongepowered/configurate/yaml/NodeStyle.BLOCK:Lorg/spongepowered/configurate/yaml/NodeStyle;
+        11: invokevirtual #47                 // Method org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder.nodeStyle:(Lorg/spongepowered/configurate/yaml/NodeStyle;)Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder;
+        14: aload_1
+        15: aload_2
+        16: invokevirtual #30                 // Method com/lunarclient/apollo/util/ConfigTarget.getFileName:()Ljava/lang/String;
+        19: invokeinterface #49,  2           // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+        24: invokevirtual #48                 // Method org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder.path:(Ljava/nio/file/Path;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+        27: checkcast     #19                 // class org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder
+        30: getstatic     #23                 // Field org/spongepowered/configurate/loader/HeaderMode.PRESET:Lorg/spongepowered/configurate/loader/HeaderMode;
+        33: invokevirtual #46                 // Method org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder.headerMode:(Lorg/spongepowered/configurate/loader/HeaderMode;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+        36: checkcast     #19                 // class org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder
+        39: aload_2
+        40: invokedynamic #51,  0             // InvokeDynamic #1:apply:(Lcom/lunarclient/apollo/util/ConfigTarget;)Ljava/util/function/UnaryOperator;
+        45: invokevirtual #45                 // Method org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder.defaultOptions:(Ljava/util/function/UnaryOperator;)Lorg/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder;
+        48: checkcast     #19                 // class org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder
+        51: invokevirtual #44                 // Method org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder.build:()Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader;
+        54: putfield      #21                 // Field loader:Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader;
+        57: return
+      LineNumberTable:
+        line 89: 0
+        line 90: 4
+        line 91: 11
+        line 92: 16
+        line 93: 33
+        line 94: 45
+        line 98: 51
+        line 99: 57
+
+  public org.spongepowered.configurate.CommentedConfigurationNode node();
+    descriptor: ()Lorg/spongepowered/configurate/CommentedConfigurationNode;
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #22                 // Field node:Lorg/spongepowered/configurate/CommentedConfigurationNode;
+         4: ifnull        12
+         7: aload_0
+         8: getfield      #22                 // Field node:Lorg/spongepowered/configurate/CommentedConfigurationNode;
+        11: areturn
+        12: aload_0
+        13: aload_0
+        14: getfield      #21                 // Field loader:Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader;
+        17: invokevirtual #42                 // Method org/spongepowered/configurate/yaml/YamlConfigurationLoader.load:()Lorg/spongepowered/configurate/ConfigurationNode;
+        20: checkcast     #10                 // class org/spongepowered/configurate/CommentedConfigurationNode
+        23: dup_x1
+        24: putfield      #22                 // Field node:Lorg/spongepowered/configurate/CommentedConfigurationNode;
+        27: areturn
+      LineNumberTable:
+        line 109: 0
+        line 110: 7
+        line 113: 12
+      StackMapTable: number_of_entries = 1
+        frame_type = 12 /* same */
+
+  public void save();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #21                 // Field loader:Lorg/spongepowered/configurate/yaml/YamlConfigurationLoader;
+         4: aload_0
+         5: getfield      #22                 // Field node:Lorg/spongepowered/configurate/CommentedConfigurationNode;
+         8: invokevirtual #43                 // Method org/spongepowered/configurate/yaml/YamlConfigurationLoader.save:(Lorg/spongepowered/configurate/ConfigurationNode;)V
+        11: return
+      LineNumberTable:
+        line 123: 0
+        line 124: 11
+
+  public void reset();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: aconst_null
+         2: putfield      #22                 // Field node:Lorg/spongepowered/configurate/CommentedConfigurationNode;
+         5: return
+      LineNumberTable:
+        line 133: 0
+        line 134: 5
+
+  private static org.spongepowered.configurate.ConfigurationOptions lambda$new$2(com.lunarclient.apollo.util.ConfigTarget, org.spongepowered.configurate.ConfigurationOptions);
+    descriptor: (Lcom/lunarclient/apollo/util/ConfigTarget;Lorg/spongepowered/configurate/ConfigurationOptions;)Lorg/spongepowered/configurate/ConfigurationOptions;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: invokedynamic #52,  0             // InvokeDynamic #2:accept:()Ljava/util/function/Consumer;
+         6: invokevirtual #39                 // Method org/spongepowered/configurate/ConfigurationOptions.serializers:(Ljava/util/function/Consumer;)Lorg/spongepowered/configurate/ConfigurationOptions;
+         9: aload_0
+        10: invokevirtual #31                 // Method com/lunarclient/apollo/util/ConfigTarget.getHeaderComment:()Ljava/lang/String;
+        13: invokevirtual #38                 // Method org/spongepowered/configurate/ConfigurationOptions.header:(Ljava/lang/String;)Lorg/spongepowered/configurate/ConfigurationOptions;
+        16: areturn
+      LineNumberTable:
+        line 94: 0
+        line 95: 6
+        line 96: 10
+        line 94: 16
+
+  private static void lambda$null$1(org.spongepowered.configurate.serialize.TypeSerializerCollection$Builder);
+    descriptor: (Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;)V
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokestatic  #29                 // Method com/lunarclient/apollo/option/config/Serializers.serializers:()Lorg/spongepowered/configurate/serialize/TypeSerializerCollection;
+         4: invokevirtual #40                 // Method org/spongepowered/configurate/serialize/TypeSerializerCollection$Builder.registerAll:(Lorg/spongepowered/configurate/serialize/TypeSerializerCollection;)Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;
+         7: pop
+         8: return
+      LineNumberTable:
+        line 95: 0
+
+  private static com.lunarclient.apollo.ApolloConfig lambda$compute$0(java.nio.file.Path, com.lunarclient.apollo.util.ConfigTarget);
+    descriptor: (Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=2, args_size=2
+         0: new           #1                  // class com/lunarclient/apollo/ApolloConfig
+         3: dup
+         4: aload_0
+         5: aload_1
+         6: invokespecial #25                 // Method "<init>":(Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)V
+         9: areturn
+      LineNumberTable:
+        line 54: 0
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=3, locals=0, args_size=0
+         0: new           #9                  // class java/util/EnumMap
+         3: dup
+         4: ldc           #3                  // class com/lunarclient/apollo/util/ConfigTarget
+         6: invokespecial #34                 // Method java/util/EnumMap."<init>":(Ljava/lang/Class;)V
+         9: putstatic     #20                 // Field CONFIGS:Ljava/util/EnumMap;
+        12: return
+      LineNumberTable:
+        line 43: 0
+}
+InnerClasses:
+     public static #131= #16 of #15; //Builder=class org/spongepowered/configurate/serialize/TypeSerializerCollection$Builder of class org/spongepowered/configurate/serialize/TypeSerializerCollection
+     public static final #131= #19 of #18; //Builder=class org/spongepowered/configurate/yaml/YamlConfigurationLoader$Builder of class org/spongepowered/configurate/yaml/YamlConfigurationLoader
+     public static abstract #131= #13 of #12; //Builder=class org/spongepowered/configurate/loader/AbstractConfigurationLoader$Builder of class org/spongepowered/configurate/loader/AbstractConfigurationLoader
+     public static final #138= #7 of #6; //Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+BootstrapMethods:
+  0: #56 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #91 (Ljava/lang/Object;)Ljava/lang/Object;
+      #53 invokestatic com/lunarclient/apollo/ApolloConfig.lambda$compute$0:(Ljava/nio/file/Path;Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+      #90 (Lcom/lunarclient/apollo/util/ConfigTarget;)Lcom/lunarclient/apollo/ApolloConfig;
+  1: #56 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #91 (Ljava/lang/Object;)Ljava/lang/Object;
+      #54 invokestatic com/lunarclient/apollo/ApolloConfig.lambda$new$2:(Lcom/lunarclient/apollo/util/ConfigTarget;Lorg/spongepowered/configurate/ConfigurationOptions;)Lorg/spongepowered/configurate/ConfigurationOptions;
+      #93 (Lorg/spongepowered/configurate/ConfigurationOptions;)Lorg/spongepowered/configurate/ConfigurationOptions;
+  2: #56 invokestatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #92 (Ljava/lang/Object;)V
+      #55 invokestatic com/lunarclient/apollo/ApolloConfig.lambda$null$1:(Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;)V
+      #94 (Lorg/spongepowered/configurate/serialize/TypeSerializerCollection$Builder;)V
+Classfile jar:file:/D:/projects/Lunar-client-crack/lunar-original.jar!/com/lunarclient/apollo/option/ConfigOptions.class
+  Last modified 01.01.1980; size 2123 bytes
+  MD5 checksum b961793a94ca2e5e3608eb716697e574
+public final class com.lunarclient.apollo.option.ConfigOptions
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+Constant pool:
+   #1 = Class              #60            // "[Ljava/lang/Object;"
+   #2 = Class              #61            // com/lunarclient/apollo/option/ConfigOptions
+   #3 = Class              #62            // com/lunarclient/apollo/option/Option
+   #4 = Class              #63            // com/lunarclient/apollo/option/Options
+   #5 = Class              #71            // java/lang/Object
+   #6 = Class              #72            // java/lang/Throwable
+   #7 = Class              #73            // java/util/Collection
+   #8 = Class              #74            // java/util/Iterator
+   #9 = Class              #78            // org/spongepowered/configurate/CommentedConfigurationNode
+  #10 = Methodref          #3.#29         // com/lunarclient/apollo/option/Option.getComment:()Ljava/lang/String;
+  #11 = Methodref          #3.#30         // com/lunarclient/apollo/option/Option.getPath:()[Ljava/lang/String;
+  #12 = Methodref          #3.#31         // com/lunarclient/apollo/option/Option.getTypeToken:()Lio/leangen/geantyref/TypeToken;
+  #13 = Methodref          #5.#25         // java/lang/Object."<init>":()V
+  #14 = Methodref          #6.#36         // java/lang/Throwable.printStackTrace:()V
+  #15 = InterfaceMethodref #4.#27         // com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+  #16 = InterfaceMethodref #4.#37         // com/lunarclient/apollo/option/Options.set:(Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+  #17 = InterfaceMethodref #7.#33         // java/util/Collection.iterator:()Ljava/util/Iterator;
+  #18 = InterfaceMethodref #8.#32         // java/util/Iterator.hasNext:()Z
+  #19 = InterfaceMethodref #8.#34         // java/util/Iterator.next:()Ljava/lang/Object;
+  #20 = InterfaceMethodref #9.#26         // org/spongepowered/configurate/CommentedConfigurationNode.comment:(Ljava/lang/String;)Lorg/spongepowered/configurate/CommentedConfigurationNodeIntermediary;
+  #21 = InterfaceMethodref #9.#28         // org/spongepowered/configurate/CommentedConfigurationNode.get:(Lio/leangen/geantyref/TypeToken;)Ljava/lang/Object;
+  #22 = InterfaceMethodref #9.#35         // org/spongepowered/configurate/CommentedConfigurationNode.node:([Ljava/lang/Object;)Lorg/spongepowered/configurate/ScopedConfigurationNode;
+  #23 = InterfaceMethodref #9.#38         // org/spongepowered/configurate/CommentedConfigurationNode.set:(Lio/leangen/geantyref/TypeToken;Ljava/lang/Object;)Lorg/spongepowered/configurate/ScopedConfigurationNode;
+  #24 = InterfaceMethodref #9.#39         // org/spongepowered/configurate/CommentedConfigurationNode.virtual:()Z
+  #25 = NameAndType        #55:#44        // "<init>":()V
+  #26 = NameAndType        #64:#53        // comment:(Ljava/lang/String;)Lorg/spongepowered/configurate/CommentedConfigurationNodeIntermediary;
+  #27 = NameAndType        #65:#47        // get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+  #28 = NameAndType        #65:#51        // get:(Lio/leangen/geantyref/TypeToken;)Ljava/lang/Object;
+  #29 = NameAndType        #66:#42        // getComment:()Ljava/lang/String;
+  #30 = NameAndType        #67:#46        // getPath:()[Ljava/lang/String;
+  #31 = NameAndType        #68:#40        // getTypeToken:()Lio/leangen/geantyref/TypeToken;
+  #32 = NameAndType        #69:#45        // hasNext:()Z
+  #33 = NameAndType        #70:#43        // iterator:()Ljava/util/Iterator;
+  #34 = NameAndType        #76:#41        // next:()Ljava/lang/Object;
+  #35 = NameAndType        #77:#54        // node:([Ljava/lang/Object;)Lorg/spongepowered/configurate/ScopedConfigurationNode;
+  #36 = NameAndType        #79:#44        // printStackTrace:()V
+  #37 = NameAndType        #81:#48        // set:(Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+  #38 = NameAndType        #81:#52        // set:(Lio/leangen/geantyref/TypeToken;Ljava/lang/Object;)Lorg/spongepowered/configurate/ScopedConfigurationNode;
+  #39 = NameAndType        #82:#45        // virtual:()Z
+  #40 = Utf8               ()Lio/leangen/geantyref/TypeToken;
+  #41 = Utf8               ()Ljava/lang/Object;
+  #42 = Utf8               ()Ljava/lang/String;
+  #43 = Utf8               ()Ljava/util/Iterator;
+  #44 = Utf8               ()V
+  #45 = Utf8               ()Z
+  #46 = Utf8               ()[Ljava/lang/String;
+  #47 = Utf8               (Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+  #48 = Utf8               (Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+  #49 = Utf8               (Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection;)V
+  #50 = Utf8               (Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection<Lcom/lunarclient/apollo/option/Option<***>;>;)V
+  #51 = Utf8               (Lio/leangen/geantyref/TypeToken;)Ljava/lang/Object;
+  #52 = Utf8               (Lio/leangen/geantyref/TypeToken;Ljava/lang/Object;)Lorg/spongepowered/configurate/ScopedConfigurationNode;
+  #53 = Utf8               (Ljava/lang/String;)Lorg/spongepowered/configurate/CommentedConfigurationNodeIntermediary;
+  #54 = Utf8               ([Ljava/lang/Object;)Lorg/spongepowered/configurate/ScopedConfigurationNode;
+  #55 = Utf8               <init>
+  #56 = Utf8               Code
+  #57 = Utf8               LineNumberTable
+  #58 = Utf8               Signature
+  #59 = Utf8               StackMapTable
+  #60 = Utf8               [Ljava/lang/Object;
+  #61 = Utf8               com/lunarclient/apollo/option/ConfigOptions
+  #62 = Utf8               com/lunarclient/apollo/option/Option
+  #63 = Utf8               com/lunarclient/apollo/option/Options
+  #64 = Utf8               comment
+  #65 = Utf8               get
+  #66 = Utf8               getComment
+  #67 = Utf8               getPath
+  #68 = Utf8               getTypeToken
+  #69 = Utf8               hasNext
+  #70 = Utf8               iterator
+  #71 = Utf8               java/lang/Object
+  #72 = Utf8               java/lang/Throwable
+  #73 = Utf8               java/util/Collection
+  #74 = Utf8               java/util/Iterator
+  #75 = Utf8               loadOptions
+  #76 = Utf8               next
+  #77 = Utf8               node
+  #78 = Utf8               org/spongepowered/configurate/CommentedConfigurationNode
+  #79 = Utf8               printStackTrace
+  #80 = Utf8               saveOptions
+  #81 = Utf8               set
+  #82 = Utf8               virtual
+{
+  public static void loadOptions(com.lunarclient.apollo.option.Options, org.spongepowered.configurate.CommentedConfigurationNode, java.util.Collection<com.lunarclient.apollo.option.Option<?, ?, ?>>);
+    descriptor: (Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=7, args_size=3
+         0: aload_2
+         1: invokeinterface #17,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+         6: astore_3
+         7: aload_3
+         8: invokeinterface #18,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        13: ifeq          96
+        16: aload_3
+        17: invokeinterface #19,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        22: checkcast     #3                  // class com/lunarclient/apollo/option/Option
+        25: astore        4
+        27: aload_1
+        28: aload         4
+        30: invokevirtual #11                 // Method com/lunarclient/apollo/option/Option.getPath:()[Ljava/lang/String;
+        33: checkcast     #1                  // class "[Ljava/lang/Object;"
+        36: invokeinterface #22,  2           // InterfaceMethod org/spongepowered/configurate/CommentedConfigurationNode.node:([Ljava/lang/Object;)Lorg/spongepowered/configurate/ScopedConfigurationNode;
+        41: checkcast     #9                  // class org/spongepowered/configurate/CommentedConfigurationNode
+        44: astore        5
+        46: aload         5
+        48: invokeinterface #24,  1           // InterfaceMethod org/spongepowered/configurate/CommentedConfigurationNode.virtual:()Z
+        53: ifeq          59
+        56: goto          7
+        59: aload         5
+        61: aload         4
+        63: invokevirtual #12                 // Method com/lunarclient/apollo/option/Option.getTypeToken:()Lio/leangen/geantyref/TypeToken;
+        66: invokeinterface #21,  2           // InterfaceMethod org/spongepowered/configurate/CommentedConfigurationNode.get:(Lio/leangen/geantyref/TypeToken;)Ljava/lang/Object;
+        71: astore        6
+        73: aload_0
+        74: aload         4
+        76: aload         6
+        78: invokeinterface #16,  3           // InterfaceMethod com/lunarclient/apollo/option/Options.set:(Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+        83: goto          93
+        86: astore        6
+        88: aload         6
+        90: invokevirtual #14                 // Method java/lang/Throwable.printStackTrace:()V
+        93: goto          7
+        96: return
+      Exception table:
+         from    to  target type
+            59    83    86   Class java/lang/Throwable
+      LineNumberTable:
+        line 47: 0
+        line 48: 27
+        line 49: 46
+        line 50: 56
+        line 54: 59
+        line 55: 73
+        line 58: 83
+        line 56: 86
+        line 57: 88
+        line 59: 93
+        line 60: 96
+      StackMapTable: number_of_entries = 5
+        frame_type = 255 /* full_frame */
+          offset_delta = 7
+          locals = [ class com/lunarclient/apollo/option/Options, class org/spongepowered/configurate/CommentedConfigurationNode, top, class java/util/Iterator ]
+          stack = []
+        frame_type = 253 /* append */
+          offset_delta = 51
+          locals = [ class com/lunarclient/apollo/option/Option, class org/spongepowered/configurate/CommentedConfigurationNode ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 26
+          locals = [ class com/lunarclient/apollo/option/Options, class org/spongepowered/configurate/CommentedConfigurationNode, top, class java/util/Iterator ]
+          stack = [ class java/lang/Throwable ]
+        frame_type = 6 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 2
+          locals = []
+          stack = []
+    Signature: #50                          // (Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection<Lcom/lunarclient/apollo/option/Option<***>;>;)V
+
+  public static void saveOptions(com.lunarclient.apollo.option.Options, org.spongepowered.configurate.CommentedConfigurationNode, java.util.Collection<com.lunarclient.apollo.option.Option<?, ?, ?>>);
+    descriptor: (Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=7, args_size=3
+         0: aload_2
+         1: invokeinterface #17,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+         6: astore_3
+         7: aload_3
+         8: invokeinterface #18,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        13: ifeq          93
+        16: aload_3
+        17: invokeinterface #19,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        22: checkcast     #3                  // class com/lunarclient/apollo/option/Option
+        25: astore        4
+        27: aload_1
+        28: aload         4
+        30: invokevirtual #11                 // Method com/lunarclient/apollo/option/Option.getPath:()[Ljava/lang/String;
+        33: checkcast     #1                  // class "[Ljava/lang/Object;"
+        36: invokeinterface #22,  2           // InterfaceMethod org/spongepowered/configurate/CommentedConfigurationNode.node:([Ljava/lang/Object;)Lorg/spongepowered/configurate/ScopedConfigurationNode;
+        41: checkcast     #9                  // class org/spongepowered/configurate/CommentedConfigurationNode
+        44: astore        5
+        46: aload         5
+        48: aload         4
+        50: invokevirtual #10                 // Method com/lunarclient/apollo/option/Option.getComment:()Ljava/lang/String;
+        53: invokeinterface #20,  2           // InterfaceMethod org/spongepowered/configurate/CommentedConfigurationNode.comment:(Ljava/lang/String;)Lorg/spongepowered/configurate/CommentedConfigurationNodeIntermediary;
+        58: pop
+        59: aload         5
+        61: aload         4
+        63: invokevirtual #12                 // Method com/lunarclient/apollo/option/Option.getTypeToken:()Lio/leangen/geantyref/TypeToken;
+        66: aload_0
+        67: aload         4
+        69: invokeinterface #15,  2           // InterfaceMethod com/lunarclient/apollo/option/Options.get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+        74: invokeinterface #23,  3           // InterfaceMethod org/spongepowered/configurate/CommentedConfigurationNode.set:(Lio/leangen/geantyref/TypeToken;Ljava/lang/Object;)Lorg/spongepowered/configurate/ScopedConfigurationNode;
+        79: pop
+        80: goto          90
+        83: astore        6
+        85: aload         6
+        87: invokevirtual #14                 // Method java/lang/Throwable.printStackTrace:()V
+        90: goto          7
+        93: return
+      Exception table:
+         from    to  target type
+            46    80    83   Class java/lang/Throwable
+      LineNumberTable:
+        line 72: 0
+        line 73: 27
+        line 76: 46
+        line 77: 59
+        line 80: 80
+        line 78: 83
+        line 79: 85
+        line 81: 90
+        line 82: 93
+      StackMapTable: number_of_entries = 4
+        frame_type = 255 /* full_frame */
+          offset_delta = 7
+          locals = [ class com/lunarclient/apollo/option/Options, class org/spongepowered/configurate/CommentedConfigurationNode, top, class java/util/Iterator ]
+          stack = []
+        frame_type = 247 /* same_locals_1_stack_item_frame_extended */
+          offset_delta = 75
+          stack = [ class java/lang/Throwable ]
+        frame_type = 6 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 2
+          locals = []
+          stack = []
+    Signature: #50                          // (Lcom/lunarclient/apollo/option/Options;Lorg/spongepowered/configurate/CommentedConfigurationNode;Ljava/util/Collection<Lcom/lunarclient/apollo/option/Option<***>;>;)V
+
+  private com.lunarclient.apollo.option.ConfigOptions();
+    descriptor: ()V
+    flags: ACC_PRIVATE
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #13                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 84: 0
+        line 85: 4
+}

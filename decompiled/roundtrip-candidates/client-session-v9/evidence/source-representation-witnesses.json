@@ -1,0 +1,35 @@
+{
+  "createdAtUtc": "2026-11-30T05:36:38.557Z",
+  "compilerVersionQualification": "Pinned installed JDK 17.0.19 source and implementation identities; no claim identifying original major-60 compiler or proving all-compiler impossibility.",
+  "witnesses": [
+    {
+      "path": "decompiled/roundtrip-candidates/client-session-v9/evidence/compiler-source/jdk.compiler/com/sun/tools/javac/comp/TypeEnter.java",
+      "sha256": "fb73b5709ed28c38c044ffdd5b927c4ac60525fe0ef58f6960979c3ef7795939",
+      "firstLine": 680,
+      "lastLine": 701,
+      "text": "            // Determine supertype.\n            Type supertype;\n            JCExpression extending;\n\n            if (tree.extending != null) {\n                extending = clearTypeParams(tree.extending);\n                supertype = attr.attribBase(extending, baseEnv, true, false, true);\n                if (supertype == syms.recordType) {\n                    log.error(tree, Errors.InvalidSupertypeRecord(supertype.tsym));\n                }\n            } else {\n                extending = null;\n                supertype = ((tree.mods.flags & Flags.ENUM) != 0)\n                ? attr.attribBase(enumBase(tree.pos, sym), baseEnv,\n                                  true, false, false)\n                : (sym.fullname == names.java_lang_Object)\n                ? Type.noType\n                : sym.isRecord() ? syms.recordType : syms.objectType;\n            }\n            ct.supertype_field = modelMissingTypes(baseEnv, supertype, extending, false);\n\n            // Determine interfaces."
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/client-session-v9/evidence/compiler-source/jdk.compiler/com/sun/tools/javac/jvm/ClassWriter.java",
+      "sha256": "fbe487ffdefab06005d35a26e5c9592607e40c523ea454cd03d686e834029b2c",
+      "firstLine": 846,
+      "lastLine": 860,
+      "text": "    int writeRecordAttribute(ClassSymbol csym) {\n        int alenIdx = writeAttr(names.Record);\n        Scope s = csym.members();\n        databuf.appendChar(csym.getRecordComponents().size());\n        for (VarSymbol v: csym.getRecordComponents()) {\n            //databuf.appendChar(poolWriter.putMember(v.accessor.head.snd));\n            databuf.appendChar(poolWriter.putName(v.name));\n            databuf.appendChar(poolWriter.putDescriptor(v));\n            int acountIdx = beginAttrs();\n            int acount = 0;\n            acount += writeMemberAttrs(v, true);\n            endAttrs(acountIdx, acount);\n        }\n        endAttr(alenIdx);\n        return 1;"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/client-session-v9/evidence/compiler-source/jdk.compiler/com/sun/tools/javac/jvm/ClassWriter.java",
+      "sha256": "fbe487ffdefab06005d35a26e5c9592607e40c523ea454cd03d686e834029b2c",
+      "firstLine": 1644,
+      "lastLine": 1656,
+      "text": "            if (target.hasNestmateAccess()) {\n                acount += writeNestMembersIfNeeded(c);\n                acount += writeNestHostIfNeeded(c);\n            }\n        }\n\n        if (c.isRecord()) {\n            acount += writeRecordAttribute(c);\n        }\n\n        if (target.hasSealedClasses()) {\n            acount += writePermittedSubclassesIfNeeded(c);\n        }"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+      "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+      "firstLine": 1143,
+      "lastLine": 1149,
+      "text": "        });\n        test(\"exception handler precedence preserved\", differences(new Parser(ordered).parse(), new Parser(swapped).parse()).stream()\n                .anyMatch(d -> d.get(\"fact\").toString().endsWith(\"/Code/exception-table\")));\n        Path record = compile(work, \"record\", \"package fixture; public record Sample(int x) {}\", \"17\", \"-g:none\");\n        refused(\"record attribute refused\", Files.readAllBytes(record.resolve(\"fixture/Sample.class\")), \"unsupported class attribute Record\");\n        Verification match = verify(base, debug);\n        test(\"directory CLI engine match\", match.success() && match.count(\"MATCH\") == 1);"
+    }
+  ],
+  "conclusion": "STOP_SOURCE_REPRESENTATION for selected original record-shaped/no-Record-attribute owners. Explicit class extends Record is rejected by this installed compiler; legal record declarations emit Record metadata. Attribute stripping, code/frame grafting, oracle extension and compiler-version sweeps are not authorized. No candidate was generated, so there is no actual MISMATCH or UNRESOLVED row."
+}

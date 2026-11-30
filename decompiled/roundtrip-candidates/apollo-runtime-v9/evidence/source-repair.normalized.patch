@@ -1,0 +1,16 @@
+--- raw/ApolloManager.java
++++ prepared/ApolloManager.java
+@@ -78,12 +78,11 @@
+     }
+ 
+     public static void loadConfiguration() {
+-        ApolloConfig apolloConfig2;
+         for (ApolloConfig apolloConfig2 : ApolloConfig.configs()) {
+             apolloConfig2.reset();
+         }
+         Collection<Option<?, ?, ?>> collection = Apollo.getPlatform().getOptions().getRegistry().values();
+-        apolloConfig2 = ApolloConfig.compute(configPath, ConfigTarget.GENERAL_SETTINGS);
++        ApolloConfig apolloConfig2 = ApolloConfig.compute(configPath, ConfigTarget.GENERAL_SETTINGS);
+         ConfigOptions.loadOptions(platform.getOptions(), apolloConfig2.node(), collection);
+     }
+ 

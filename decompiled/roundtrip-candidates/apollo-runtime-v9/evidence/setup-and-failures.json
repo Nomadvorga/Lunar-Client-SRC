@@ -1,0 +1,60 @@
+{
+  "schema": "setup-observations-v1",
+  "shellDiscoveryFailure": {
+    "exit": 1,
+    "stage": "optional path discovery",
+    "exactPowerShellCommand": "$ErrorActionPreference='Stop'\n$o='decompiled/roundtrip-candidates/apollo-runtime-v9'\n$rels=@('ApolloManager.java','Apollo.java','world/ApolloWorldManagerImpl.java','player/ApolloPlayerManagerImpl.java','player/ApolloPlayerManager.java','recipients/ForwardingRecipients.java','stats/ApolloStatsManager.java','version/ApolloVersionManager.java','command/AbstractApolloCommand.java')\n$paths=@($rels|ForEach-Object{'decompiled/render-complete/raw/com/lunarclient/apollo/'+$_})\n$paths+=@('decompiled/roundtrip-candidates/acceleration-research-v1/10-compiler-hypothesis-selection/RESULT.md','lunar-original.jar')\n$pins=foreach($p in $paths){$i=Get-Item -LiteralPath $p;[ordered]@{path=$i.FullName;sha256=(Get-FileHash -LiteralPath $p).Hash.ToLowerInvariant();length=$i.Length;observedUtc=[DateTime]::UtcNow.ToString('o');timing='before-substantive-read';role='source-screen/archive'}}\n$pins|ConvertTo-Json -Depth 6|Set-Content \"$o/pins-04.json\" -Encoding utf8\nforeach($p in $paths|Where-Object{$_ -like '*.java'}){Write-Output \"SOURCE $p\";Get-Content -LiteralPath $p}\nGet-Command py -ErrorAction SilentlyContinue|Select-Object Name,Source\nGet-ChildItem 'C:/Users/PC/AppData/Local/Python' -ErrorAction SilentlyContinue -Name\nGet-ChildItem 'C:/Python314' -ErrorAction SilentlyContinue -Name",
+    "toolWorkdir": "D:/projects/Lunar-client-crack",
+    "toolTimeoutMilliseconds": 10000,
+    "commandTail": "Get-ChildItem 'C:/Users/PC/AppData/Local/Python' -ErrorAction SilentlyContinue -Name\nGet-ChildItem 'C:/Python314' -ErrorAction SilentlyContinue -Name",
+    "missingPath": "C:/Python314",
+    "explanation": "The optional final absent-directory probe left PowerShell exit 1; preceding source reads and pins succeeded. No child compiler was invoked.",
+    "timestamp": null,
+    "childExit": null,
+    "stdout": "Tool returned full raw-source/discovery text; standalone contemporaneous stdout file not available.",
+    "stderr": "Final optional probe explicitly suppressed diagnostics; no extra stderr was observed.",
+    "preservation": "Exact failed command suffix and numeric shell exit retained; no diagnostic or timing reconstructed."
+  },
+  "globFailure": {
+    "root": "C:/Users/PC/.m2/repository",
+    "pattern": "**/*configurate*.jar",
+    "toolError": {
+      "type": "tool.execution",
+      "message": "Search path does not exist: C:/Users/PC/.m2/repository"
+    },
+    "processExit": null,
+    "explanation": "Read-only tool error, not a native child invocation."
+  },
+  "wrapperFailures": [
+    {
+      "stage": "two terminal evidence assembly attempts",
+      "exits": [
+        1,
+        1
+      ],
+      "receipts": [
+        "evidence/finalizer-recovery-receipt.json",
+        "evidence/finalizer-recovery-02.json"
+      ],
+      "tracebacks": [
+        "decompiled/roundtrip-candidates/apollo-runtime-v9/evidence/finalizer-failure-20261130T083318278252.json",
+        "decompiled/roundtrip-candidates/apollo-runtime-v9/evidence/finalizer-failure-20261130T083458164714.json"
+      ],
+      "exactFailedDrivers": [
+        "evidence/driver-versions/finalize-failed-v1.py",
+        "evidence/driver-versions/finalize-failed-v2.py"
+      ],
+      "exactFailedSource": "evidence/driver-versions/ApolloManager-before-eof-repair.java",
+      "reason": "Patch tool removed one terminal blank line; exact source-change assertion failed before RESULT/doc/inventory writes.",
+      "recovery": "First patch-tool attempt again normalized the terminal blank line. Then read back exact state and append exactly one LF with a guarded .NET write; full normalized source equality verified. Rerun evidence assembly only."
+    }
+  ],
+  "targetFailures": [],
+  "strictFailures": [],
+  "transformFailures": [],
+  "logsDirectoryObservation": "A read of the shell output directory returned filenames only. No unassigned transcript contents were read or used.",
+  "limitations": [
+    "Early read-only PowerShell wrappers lack independently captured timestamps and complete durable stdout/stderr. Their tool exits are known; unknown child exits remain null.",
+    "No compiler, oracle, adapter, fixture or historical hashing job was rerun merely to retrieve a result."
+  ]
+}

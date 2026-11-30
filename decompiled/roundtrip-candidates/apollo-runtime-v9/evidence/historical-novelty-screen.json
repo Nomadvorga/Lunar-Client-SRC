@@ -1,0 +1,74 @@
+{
+  "files": [
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-api-frame-v5.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-api-v5.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-api-v7.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-api-v8.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-common-v6.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-common-v7.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-common-v8.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-contracts-v6.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-options-v5.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-protobuf-v6.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-public-v2.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-public-v3.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-public-v4.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-public.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-runtime-v7.md",
+    "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-runtime-v8.md"
+  ],
+  "matchedRows": [
+    {
+      "path": "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-api-v8.md",
+      "matches": [
+        {
+          "line": 30,
+          "text": "`ApolloManager` were the only previously unattempted supported owners found;"
+        },
+        {
+          "line": 35,
+          "text": "`ForwardingRecipients`, plus the known `StopwatchModule` and"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-public-v2.md",
+      "matches": [
+        {
+          "line": 77,
+          "text": "| `recipients/ForwardingRecipients.java` | Excluded: MISMATCH | 1 |"
+        },
+        {
+          "line": 80,
+          "text": "| `player/ApolloPlayerManager.java` | Excluded: UNRESOLVED | 1 |"
+        },
+        {
+          "line": 117,
+          "text": "- `ForwardingRecipients`: `forEach(Consumer)` has an exact `Code/StackMapTable` mismatch. The original frames are `[[255,4,[[0],[7,[7,[1,\"java/util/function/Consumer\"]]],[7,[7,[1,\"java/util/Iterator\"]]]],[]],[248,15,[],[]]]`; JDK 8 recompilation emits `[[252,4,[[7,[7,[1,\"java/util/Iterator\"]]]],[]],[250,15,[],[]]]`. No repair or metadata manipulation was attempted."
+        },
+        {
+          "line": 118,
+          "text": "- `Options`, `ApolloPlayer`, `ApolloPlayerManager`, and `ApolloStats`: the unchanged verifier returns `UNRESOLVED: unsupported method attribute RuntimeInvisibleTypeAnnotations`. Their original annotations and sources are retained; no parity claim is made for these classes, and the verifier was not relaxed."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-public-v4.md",
+      "matches": [
+        {
+          "line": 156,
+          "text": "world/ApolloWorldManagerImpl.java"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod\\docs\\deobfuscation\\roundtrip\\apollo-runtime-v7.md",
+      "matches": [
+        {
+          "line": 24,
+          "text": "Protected ApolloModule and ApolloStatsThread were already adapted MATCH in v6 and were not recompiled. StatsManager's byte-identical declaration-order failure and AbstractApolloPlayer's Deprecated mismatch are carried without retry or metadata stripping. VersionManager was inspected as bytes, then excluded after discovering its historical v5 failure, including the synthetic switch-class fragment. Its old output was not compiled, transformed, compared or counted. All nonbaseline player/module implementation closures screened with unsupported type annotations stay UNRESOLVED without a trial. API/interface contracts, common/options/util values, event payloads, configuration targets and protobuf failures belong outside this selection. ApolloManager is not selected: Configurate ABI is absent from the original archive; external locations were not exhaustively searched."
+        }
+      ]
+    }
+  ]
+}

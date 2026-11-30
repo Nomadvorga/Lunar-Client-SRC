@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const root=process.cwd();
+const scope=path.join(root,'decompiled/roundtrip-candidates/client-session-v9');
+const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const prior=path.join(root,'decompiled/roundtrip-candidates/client-session-v8');
+fs.mkdirSync(path.join(scope,'evidence'),{recursive:true});
+const pins=[];
+function pin(p,role,observedAtUtc){p=path.resolve(root,p);const i=fs.statSync(p);pins.push({path:path.relative(root,p).replaceAll('\\','/'),absolutePath:p,sha256:sha(p),bytes:i.size,observedAtUtc:observedAtUtc||new Date().toISOString(),role});}
+pin('decompiled/roundtrip-candidates/cycle-v9-coordination/README.md','late-first-read-pin; mandatory initial read preceded first hash');
+pin('decompiled/roundtrip-candidates/cycle-v9-coordination/reserved-inputs.json','late-first-read-pin; mandatory initial read preceded first hash');
+for(const p of ['fabric-mod/docs/deobfuscation/roundtrip/ACCELERATION-RESEARCH.md',...['RESULT.md','selection.json','accepted-entries.json','workflow.mjs','prepare.mjs','trial.mjs','dependencies.mjs','adapt.mjs'].map(p=>'decompiled/roundtrip-candidates/client-session-v8/'+p),...['10-compiler-hypothesis-selection','04-source-frame-patterns'].map(p=>'decompiled/roundtrip-candidates/acceleration-research-v1/'+p+'/RESULT.md')])pin(p,'reconnaissance pin already shown before substantive read; this durable observation is later');
+pin('C:/Program Files/nodejs/node.exe','before-first-owned-Node-execution pin recorded by bootstrap; bootstrap itself already executing');
+let workflow=fs.readFileSync(path.join(prior,'workflow.mjs'),'utf8').replaceAll('client-session-v8','client-session-v9').replaceAll('cycle-v8-coordination','cycle-v9-coordination');
+fs.writeFileSync(path.join(scope,'workflow.mjs'),workflow);
+const prepare=fs.readFileSync(path.join(prior,'prepare.mjs'),'utf8');
+const library="import fs from 'node:fs';\nimport zlib from 'node:zlib';\n"+prepare.slice(prepare.indexOf('function crc32'),prepare.indexOf("if (process.argv[2] === 'inspect')"));
+fs.writeFileSync(path.join(scope,'classfiles.mjs'),library);
+fs.writeFileSync(path.join(scope,'evidence/protected-before.json'),JSON.stringify(pins,null,2)+'\n');
+fs.writeFileSync(path.join(scope,'evidence/bootstrap-receipt.json'),JSON.stringify({utc:new Date().toISOString(),sourceCopies:[{source:path.join(prior,'workflow.mjs'),sourceSha256:sha(path.join(prior,'workflow.mjs')),outputSha256:sha(path.join(scope,'workflow.mjs')),changes:'scope/document/coordination identifiers v8 to v9 only; seal function will be replaced before use'},{source:path.join(prior,'prepare.mjs'),sourceSha256:sha(path.join(prior,'prepare.mjs')),outputSha256:sha(path.join(scope,'classfiles.mjs')),changes:'copy only pure CRC32/ZIP parser/classInfo functions and required imports; no original trial driver'}],earlyReadFailures:[{operation:'Get-ChildItem client-session-v8/tools',result:'nonexistent path; stderr retained in reconnaissance transcript; enclosing PowerShell exit 0',numericExit:0}],mandatoryReadPinQualification:'README and reserved inputs read before first hash at 2026-11-30T05:23:04.8928580Z and 2026-11-30T05:23:04.9022478Z respectively; current-only durable bootstrap hashes do not prove historical execution timing'},null,2)+'\n');
+console.log(JSON.stringify({scope,pins:pins.length,workflow:sha(path.join(scope,'workflow.mjs')),classfiles:sha(path.join(scope,'classfiles.mjs'))}));

@@ -1,0 +1,52 @@
+{
+  "source": "com/lunarclient/apollo/ApolloManager.java",
+  "status": "PREPARED_UNCOMPILED_NOT_ACCEPTED",
+  "rawSha256": "6c9e9bf914ffc7425251f1fd13c1efc6191b4c48e7376a23820a31d723740d8f",
+  "rawBytes": 5429,
+  "preparedSource": {
+    "path": "decompiled/roundtrip-candidates/apollo-runtime-v9/sources/com/lunarclient/apollo/ApolloManager.java",
+    "sha256": "f34afa6771083c7920e31b2b4d68c74951b0b0dd134ca1162cc1b67c1ee80692",
+    "bytes": 5406
+  },
+  "actualCompilerInputs": [],
+  "originalClosure": [
+    {
+      "entry": "com/lunarclient/apollo/ApolloManager.class",
+      "sha256": "94d9ec1b490a3b269a441cf1aa3313e33d1f4d9af5cbc303024cc1f85298b072",
+      "bytes": 6053
+    }
+  ],
+  "emittedClosure": [],
+  "emittedClassArchives": [],
+  "sourceIdentifierBridge": null,
+  "sourceRepair": {
+    "changes": [
+      {
+        "before": "        ApolloConfig apolloConfig2;\n        for (ApolloConfig apolloConfig2 : ApolloConfig.configs()) {",
+        "after": "        for (ApolloConfig apolloConfig2 : ApolloConfig.configs()) {"
+      },
+      {
+        "before": "        apolloConfig2 = ApolloConfig.compute(configPath, ConfigTarget.GENERAL_SETTINGS);",
+        "after": "        ApolloConfig apolloConfig2 = ApolloConfig.compute(configPath, ConfigTarget.GENERAL_SETTINGS);"
+      }
+    ],
+    "witness": "evidence/inspection/original-javap.stdout.log:450-497: iterator in slot 0; loop value in slot 1; after loop collection in slot 0 and new config in slot 1.",
+    "claim": "Local declaration scope only. Proposed JDK8 lowering is unmeasured. No compiler or strict equality claim.",
+    "rawCRLF": 0,
+    "candidateCRLF": 0,
+    "rawLF": 153,
+    "candidateLF": 152,
+    "normalizedTextCheck": "exactly two asserted replacements; all other normalized source text unchanged"
+  },
+  "candidateStageChain": [
+    {
+      "stage": "source-local-scope-repair",
+      "inputSha256": "6c9e9bf914ffc7425251f1fd13c1efc6191b4c48e7376a23820a31d723740d8f",
+      "outputSha256": "f34afa6771083c7920e31b2b4d68c74951b0b0dd134ca1162cc1b67c1ee80692",
+      "classification": "source proposal; not emitted class adaptation"
+    }
+  ],
+  "compilerHypothesesExecuted": 0,
+  "compilerHypothesesPrepared": 1,
+  "wholeClosureAccepted": false
+}
