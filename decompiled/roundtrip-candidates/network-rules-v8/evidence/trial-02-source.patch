@@ -1,0 +1,48 @@
+--- decompiled/roundtrip-candidates/network-rules-v8/sources-trial-01/com/moonsworth/lunar/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRIHCRIRROOHHOHCCHOCIICHHIRRHR.java
++++ decompiled/roundtrip-candidates/network-rules-v8/sources-trial-02/com/moonsworth/lunar/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRIHCRIRROOHHOHCCHOCIICHHIRRHR.java
+@@ -36,7 +36,10 @@
+     }
+ 
+     private boolean COIRICIRIIORIRCORHOHICHOHHHRHO(String string) {
+-        return string != null;
++        if (string == null) {
++            return false;
++        }
++        return true;
+     }
+ }
+ 
+--- decompiled/roundtrip-candidates/network-rules-v8/sources-trial-01/com/moonsworth/lunar/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java
++++ decompiled/roundtrip-candidates/network-rules-v8/sources-trial-02/com/moonsworth/lunar/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java
+@@ -33,7 +33,7 @@
+     }
+ 
+     public CRRRHIIOROHIIOHRHHHRHOHIHCROHC(String string, int n, Map<String, List<String>> map, String string2) {
+-        this(string, null, n, map, string2);
++        this(string, (Throwable)null, n, map, string2);
+     }
+ 
+     public CRRRHIIOROHIIOHRHHHRHOHIHCROHC(String string, Throwable throwable, int n, Map<String, List<String>> map) {
+@@ -41,7 +41,7 @@
+     }
+ 
+     public CRRRHIIOROHIIOHRHHHRHOHIHCROHC(int n, Map<String, List<String>> map, String string) {
+-        this("Response Code: " + n + " Response Body: " + string, null, n, map, string);
++        this("Response Code: " + n + " Response Body: " + string, (Throwable)null, n, map, string);
+     }
+ 
+     public CRRRHIIOROHIIOHRHHHRHOHIHCROHC(int n, String string) {
+--- decompiled/roundtrip-candidates/network-rules-v8/sources-trial-01/com/moonsworth/lunar/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.java
++++ decompiled/roundtrip-candidates/network-rules-v8/sources-trial-02/com/moonsworth/lunar/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.java
+@@ -16,8 +16,9 @@
+             if (string == null && string2 == null) {
+                 return true;
+             }
+-            if (string == null || !string.equalsIgnoreCase(string2)) continue;
+-            return true;
++            if (string != null && string.equalsIgnoreCase(string2)) {
++                return true;
++            }
+         }
+         return false;
+     }

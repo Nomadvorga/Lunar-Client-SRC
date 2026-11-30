@@ -1,0 +1,53 @@
+{
+  "recordingCategory": "transcribed after completed invocations from this session's exact shell tool arguments; no replay",
+  "cwd": "D:\\projects\\Lunar-client-crack",
+  "nativeChildReceipts": "evidence/commands/*.json",
+  "outerStartEndTimes": "not exposed by shell result and not invented",
+  "invocations": [
+    {
+      "label": "discover",
+      "argv": ["C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe", "-B", "decompiled/roundtrip-candidates/network-rules-v8/work.py", "discover"],
+      "observedCompletion": "successful synchronous shell result"
+    },
+    {
+      "label": "adjacent-source-inspection",
+      "argv": ["C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe", "-B", "-c", "import sys;sys.path.insert(0,'decompiled/roundtrip-candidates/network-rules-v8');import work as w; d=w.SOURCE_ROOT/'com/moonsworth/lunar/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC'; paths=list(d.glob('*.java'))+list((d/'OOCOIOIHCHOOHHROIHHRIRHIOCCOHO').glob('*.java'));w.pin(paths,'adjacent request contract source before inspection');[(print(len(p.read_text().splitlines()),w.rel(p))) for p in paths]; m=w.parser();w.save(w.EV/'oracle-source-inspection.json',{'path':w.rel(w.TOOLS/'RecoveredClassVerifier.java'),'sha256':w.sha(w.TOOLS/'RecoveredClassVerifier.java')})"],
+      "observedCompletion": "successful synchronous shell result"
+    },
+    {
+      "label": "trial-01-wrapper",
+      "argv": ["C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe", "-B", "decompiled/roundtrip-candidates/network-rules-v8/trial01.py"],
+      "observedCompletion": "successful synchronous shell result; native strict child exit 1 retained"
+    },
+    {
+      "label": "pruner-input-pinning",
+      "argv": ["C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe", "-B", "-c", "import sys;sys.path.insert(0,'decompiled/roundtrip-candidates/network-rules-v8');import work as w; ps=[w.TOOLS/'PruneDeadFrameLocals.java']+[w.ROOT/'decompiled/roundtrip-candidates/hud-editor-v5/dependencies'/n for n in ['asm-9.8.jar','asm-tree-9.8.jar','asm-commons-9.8.jar','asm-analysis-9.8.jar']]; w.pin(ps,'unchanged dead-local tool and actual ASM jars'); print('\n'.join(w.rel(p)+' '+w.sha(p) for p in ps))"],
+      "observedCompletion": "successful synchronous shell result"
+    },
+    {
+      "label": "trial-02-wrapper",
+      "argv": ["C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe", "-B", "decompiled/roundtrip-candidates/network-rules-v8/trial02.py"],
+      "observedCompletion": "successful synchronous shell result; native raw strict exit 1 and final strict exit 0 retained"
+    },
+    {
+      "label": "saved-result-inspection-and-optional-subset-feasibility",
+      "argv": ["C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe", "-B", "-c", "import sys,json;sys.path.insert(0,'decompiled/roundtrip-candidates/network-rules-v8');import work as w; p=w.EV/'trial-02-raw-strict-selected.json';d=json.loads(p.read_text());[(print(r['entry'].split('/')[-1],r['status'],json.dumps(r['differences']))) for r in d['results']]; q=json.loads((w.EV/'trial-02-prune-audit.json').read_text());print('AUDIT KEYS',list(q));print(json.dumps(q)[:2000]); paths=[w.TOOLS/'OriginalRoundtrip.java',w.TOOLS/'OriginalSourceCompiler.java'];w.pin(paths,'registered-subset feasibility inspection');print('pinned coordinator/compiler')"],
+      "observedCompletion": "successful synchronous shell result"
+    },
+    {
+      "label": "facts-wrapper",
+      "argv": ["C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe", "-B", "decompiled/roundtrip-candidates/network-rules-v8/facts.py"],
+      "observedCompletion": "successful synchronous shell result"
+    },
+    {
+      "label": "seal-wrapper",
+      "argv": ["C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe", "-B", "decompiled/roundtrip-candidates/network-rules-v8/seal.py"],
+      "observedCompletion": "terminal result is authoritative; entry recorded before sealing"
+    }
+  ],
+  "readOnlySavedReportInspectionOmittedFromTargetCounts": {
+    "argv": ["C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe", "-B", "-c", "import json,pathlib;d=json.loads(pathlib.Path('decompiled/roundtrip-candidates/network-rules-v8/evidence/trial-01-raw-strict-selected.json').read_text());print(list(d));print(json.dumps({k:v for k,v in d.items() if k not in ('original_only','results','classes')},indent=2)[:3000]);[(print(json.dumps(r,indent=2))) for r in d.get('results',d.get('classes',[]))]"],
+    "observedCompletion": "successful synchronous shell result",
+    "noWrites": true
+  }
+}
