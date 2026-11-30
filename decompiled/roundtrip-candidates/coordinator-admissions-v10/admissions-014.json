@@ -1,0 +1,52 @@
+{
+  "schema": "append-only-recovery-admission-v1",
+  "status": "ADMITTED_WITH_PRESERVED_QUALIFICATIONS",
+  "previous": {
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-013.json",
+    "sha256": "89898dfcb36489d58ed7c75a553b08c782fc3e822e95401b6559ab0a858a2b4c",
+    "bytes": 3389,
+    "ordinary": 310,
+    "adapted": 320,
+    "union": 630
+  },
+  "contribution": {
+    "scope": "client-values-v10",
+    "path": "decompiled/roundtrip-candidates/client-values-v10/accepted-classes.json",
+    "sha256": "f2dc6fc6c6f271ccb3fa799933d5eb0d7afbaf3ec54a416e1a3bfc6e286817e0",
+    "new_ordinary": 4,
+    "new_adapted": 1,
+    "new_union": 5,
+    "complete_source_units": 4,
+    "duplicate_identities": []
+  },
+  "coordinator_checks": {
+    "seals": [
+      {
+        "schema": "coordinator-recovery-seal-check-v1",
+        "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+        "inventory": "decompiled/roundtrip-candidates/coordinator-admissions-v10/client-values-v10-normalized-inventory.json",
+        "inventory_sha256": "6c8469be4925d6555d9f8ad2d890728f961ca74cebdba6b822d0f1cec5069786",
+        "owned_paths": [
+          "decompiled/roundtrip-candidates/client-values-v10",
+          "fabric-mod/docs/deobfuscation/roundtrip/client-values-v10.md"
+        ],
+        "files": 144,
+        "bytes": 7310527,
+        "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+      }
+    ],
+    "pinned_evidence_references": 20,
+    "disjoint_union": true,
+    "proof_review": "Coordinator normalized only the worker inventory absolute paths into a separate coordinator-owned listing; the original sealed inventory and all 143 listed artifacts plus its own inventory file were rehashed, and the integrity/completeness checker passed all 144 owned files including the matching document. Coordinator checked the accepted manifest five unique identities and four complete source units with exact nested emission closures; verified both successful JDK 17 compiler receipts and byte-identical raw sources/compiler inputs; directly opened each accepted class archive and verified exact membership and candidate hashes, and opened the original lunar-original.jar to verify every selected member against the manifest. Independently rechecked the unchanged full canonical strict report: selected 5, MATCH 5, MISMATCH 0, unresolved 0, original missing 0, no errors, with every result entry and original/recompiled digest matching the accepted rows. The adapted checksum helper saved frame audit is limited to two dead local slots in two StackMap frames; the other four class outputs are unchanged. The failed raw mismatch, earlier destination guard rejection and corrected evidence are preserved. No native compiler, transformer or oracle was rerun by the coordinator.",
+    "native_measurements_replayed": 0
+  },
+  "current": {
+    "ordinary": 314,
+    "adapted": 321,
+    "union": 635
+  },
+  "main_jar_classes": 17432,
+  "whole_client_readiness": "UNKNOWN",
+  "qualifications": "Five client utility classes across four complete source units: four ordinary and one adapted. Adaptation uses the existing candidate-only dead-local frame policy and changes two StackMap frames/two dead local slots; non-StackMap bytes are independently hashed unchanged. This is a bounded utility-source contribution only, not client feature behavior or runtime closure. The saved run used JDK 17 and historical verifier snapshot cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991; current verifier differential tests do not retroactively alter or replay that evidence. Historical timing/tooling limitations and the failed trial remain in the sealed package. Whole-client readiness remains UNKNOWN.",
+  "qualification": "The sealed native/review handoffs retain all historical limits. Structural coverage does not establish complete original source text, runtime equivalence or a standalone client build."
+}

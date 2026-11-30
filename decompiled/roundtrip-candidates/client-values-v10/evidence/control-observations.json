@@ -1,0 +1,20 @@
+{
+  "initialToolReads": "Required README, client-values-v9/v8 RESULT, acceleration synthesis were read with tools before owned observations began.",
+  "shellDiscovery": {
+    "command": "rg --files -g '*ACCELERATION*' -g '*client-values*' -g '*reserved-inputs*' -g '*class-index*' -g '*admissions-008*' -g '*AGENTS.md'",
+    "exit": 1,
+    "reason": "rg unavailable; used dedicated read/glob and Node static discovery."
+  },
+  "driverCommands": [
+    "node decompiled/roundtrip-candidates/client-values-v10/discover.mjs",
+    "node decompiled/roundtrip-candidates/client-values-v10/screen.mjs",
+    "node decompiled/roundtrip-candidates/client-values-v10/prepare.mjs",
+    "node decompiled/roundtrip-candidates/client-values-v10/pipeline.mjs compile",
+    "node decompiled/roundtrip-candidates/client-values-v10/adapt.mjs",
+    "node decompiled/roundtrip-candidates/client-values-v10/continue-adapt.mjs",
+    "node decompiled/roundtrip-candidates/client-values-v10/canonical-gate.mjs",
+    "node decompiled/roundtrip-candidates/client-values-v10/finalize.mjs"
+  ],
+  "nativeCommands": "Every actual child executable/argv/exit/stdout/stderr is preserved in invocations.jsonl and evidence/native.",
+  "outerWrapperLimit": "Outer shell timing/output resides in harness; wrappers themselves are preserved. No retrospective native receipt for shell discovery is invented."
+}

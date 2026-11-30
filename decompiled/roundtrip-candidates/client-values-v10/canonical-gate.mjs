@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import {root,own,build,pin,json,run,sha} from './evidence-lib.mjs';
+const ctx=JSON.parse(fs.readFileSync(own+'/evidence/tool-context.json','utf8'));
+const prior=JSON.parse(fs.readFileSync(own+'/evidence/combined/result-corrected.json','utf8'));if(prior.frameExit!==0||prior.finalStrictExit!==0)throw Error('Cannot canonical-gate incomplete/rejected final output');
+pin(root+'/lunar-original.jar','canonical unchanged original archive before whole-container selected-class gate');
+pin(root+'/fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java','frozen strict source before whole-container gate');
+json(own+'/evidence/combined/canonical-gate-registration.json',{reason:'Additional independently scoped gate uses the full canonical original JAR rather than selected extraction, verifies canonical lookup and preserves complete original-only identities. Not a rerun to recover lost output; earlier complete reports remain unchanged.',original:root+'/lunar-original.jar',selected:5,expectedOriginalOnly:17427});
+const output=own+'/evidence/combined/strict-canonical-final.json';
+const r=run('combined-strict-canonical-final',ctx.jdk+'/bin/java.exe',['-Xmx512m','-cp',build+'/tools','RecoveredClassVerifier','--original',root+'/lunar-original.jar','--recompiled',prior.final.classRoot,'--output',output],'strict-oracle-canonical-container');
+const report=JSON.parse(fs.readFileSync(output,'utf8'));
+console.log(JSON.stringify({exit:r.exitCode,selected:report.selected,matched:report.matched,mismatched:report.mismatched,unresolved:report.unresolved,originalMissing:report.original_missing,originalOnly:report.original_only_count,errors:report.errors,sha256:sha(fs.readFileSync(output))},null,2));

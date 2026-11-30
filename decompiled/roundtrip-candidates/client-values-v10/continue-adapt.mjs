@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {root,own,build,pin,json,write,run,sha} from './evidence-lib.mjs';
+import {stage} from './pipeline.mjs';
+const ctx=JSON.parse(fs.readFileSync(own+'/evidence/tool-context.json','utf8'));const cp=[build+'/tools',...ctx.orderedClasspath].join(path.delimiter);
+json(own+'/evidence/combined/path-guard-correction.json',{failedInvocation:'combined-prune-frames',actualExit:2,reason:'Existing helper requires both output and report destinations below fabric-mod/build. First invocation rejected durable evidence report path before transforming any class.',correction:'Use NEW owned build report path and copy exact bytes to durable evidence after completion. No helper/policy/input changes; no successful measurement replay.'});
+const out=build+'/combined/frames-corrected',report=build+'/combined/frame-report-corrected.json';
+pin(root+'/fabric-mod/tools/deobfuscation/PruneDeadFrameLocals.java','unchanged pruner before corrected destination invocation');
+const pr=run('combined-prune-frames-corrected',ctx.jdk+'/bin/java.exe',['-Xmx512m','-cp',cp,'PruneDeadFrameLocals','--input',build+'/combined/raw','--expect-input',build+'/combined/frame-input.tsv','--source',root+'/fabric-mod/tools/deobfuscation/PruneDeadFrameLocals.java','--encoding','compact','--output',out,'--report',report],'candidate-only-frame-pruner');
+if(fs.existsSync(report))write(own+'/evidence/combined/frame-report-corrected.json',fs.readFileSync(report));
+const final=stage('combined','frames-corrected',out);
+const strictPath=own+'/evidence/combined/strict-final-corrected.json';pin(root+'/fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java','frozen policy before full strict gate');
+const gate=final.inventory.length?run('combined-strict-final-corrected',ctx.jdk+'/bin/java.exe',['-Xmx512m','-cp',build+'/tools','RecoveredClassVerifier','--original',own+'/evidence/original-all-selected.jar','--recompiled',out,'--output',strictPath],'strict-oracle'):null;
+json(own+'/evidence/combined/result-corrected.json',{final,frameExit:pr.exitCode,finalStrictExit:gate?.exitCode,finalStrictPath:strictPath,reportSha256:fs.existsSync(strictPath)?sha(fs.readFileSync(strictPath)):null});
+console.log(JSON.stringify({frameExit:pr.exitCode,frameReport:fs.existsSync(report)?JSON.parse(fs.readFileSync(report,'utf8')):null,strict:fs.existsSync(strictPath)?JSON.parse(fs.readFileSync(strictPath,'utf8')):null},null,2));

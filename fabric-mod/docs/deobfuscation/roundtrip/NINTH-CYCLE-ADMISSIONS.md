@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth- and eleventh-campaign admissions have added **128 new classes: 31 ordinary and 97 adapted**
+Verified ninth-, tenth- and eleventh-campaign admissions have added **133 new classes: 35 ordinary and 98 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**630 classes: 310 ordinary and 320 adapted**, approximately 3.61% of the 17,432 main-JAR
+**635 classes: 314 ordinary and 321 adapted**, approximately 3.64% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -505,3 +505,26 @@ identities. Neither this admission nor structural agreement proves a complete
 client build, JVM verification, behavior, native/network operation, visual
 fidelity or original source text. No target execution, new compiler/oracle run,
 transformation or control replay occurred during independent admission.
+
+## Client utility values: five v10 classes
+
+The [fourteenth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-014.json)
+adds five classes from four complete client-utility source units: four ordinary
+and one adapted. The units are a CRC-32 helper, a string-rendering interface, a
+translation-key annotation with its nested category enum, and an access-visibility
+enum. Two saved JDK 17 compiler trials exited successfully with complete expected
+emissions. Source bytes match actual compiler inputs. The unchanged full strict
+report records **5 MATCH / 0 MISMATCH / 0 UNRESOLVED / 0 missing**, retaining all
+17,427 unselected original-class entries.
+
+The CRC-32 helper's saved candidate-only dead-local policy changes two StackMap
+frames and prunes two dead local slots; its non-StackMap bytes are independently
+preserved. The other four class outputs are byte-identical compiler results. The
+coordinator checked all 144 sealed files, including the matching document and
+worker inventory, and separately rechecked the source, compiler, strict-report,
+archive and original-class bindings. The worker's original absolute-path inventory
+was not modified; a separate coordinator-owned normalized listing enabled the
+repository-relative exhaustive seal check. Failed raw comparison and destination
+guard attempts remain in the package. This is a bounded utility-source increment,
+not proof of client feature behavior, dependency/runtime closure or full-client
+compilation; whole-client readiness remains unknown.
