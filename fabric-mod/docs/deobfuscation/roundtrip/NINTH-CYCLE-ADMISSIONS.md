@@ -1,20 +1,21 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Independent review has admitted **93 new classes: six ordinary and 87 adapted**
-from the sealed event, mathematical, input-control and lifecycle proposals. The current disjoint total is
-**595 classes: 285 ordinary and 310 adapted**, approximately 3.41% of the 17,432 main-JAR
+Independent review has admitted **94 new classes: seven ordinary and 87 adapted**
+from the sealed event, mathematical, input-control, lifecycle and HUD-editor proposals. The current disjoint total is
+**596 classes: 286 ordinary and 310 adapted**, approximately 3.42% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
 
-The [fifth coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-005.json)
-preserves the baseline index reference, four accepted contributions and three
+The [sixth coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-006.json)
+preserves the baseline index reference, five accepted contributions and three
 independently reviewed zero-admission findings. The [first ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions.json)
 and [second ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-002.json), together with
 the [third ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-003.json)
 and [fourth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-004.json),
-remain byte-identical. Seven of fourteen source assignments have been reviewed;
-the other seven await independent
+plus the [fifth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-005.json),
+remain byte-identical. Eight of fourteen source assignments have been reviewed;
+the other six await independent
 review. Historical launch baselines are not used as current totals.
 
 ## Three reviewed proposals with no admission
@@ -22,7 +23,7 @@ review. Historical launch baselines are not used as current totals.
 The sealed [API](apollo-api-v9.md), [runtime](apollo-runtime-v9.md) and
 [session](client-session-v9.md) proposals were published together at
 `ff7949cd988fe8181078842ef90c826f8be27c9e`. Independent review admits **zero
-classes and zero complete source units** from these blocks. The total remains
+classes and zero complete source units** from these blocks. The total after their review was
 595; findings about unavailable suppliers or source representations are not
 structural matches.
 
@@ -212,6 +213,34 @@ shell observation records exit 1. Both are preserved with their own provenance;
 no equivalence is inferred, and the unavailable Windows Store alias was not
 opened. Neither setup observation changes the eleven successful proof-process
 exits.
+
+## One ordinary HUD-editor contract
+
+Independent review of the sealed [HUD-editor proposal](hud-editor-v9.md) admits
+one complete ordinary interface, bringing the total to **596: 286 ordinary and
+310 adapted**. Its five abstract float-returning methods compile from unchanged
+source with an empty classpath and sourcepath. The actual javac input is the
+selected source file; the separate compiler-source copy is a byte-identical
+preserved snapshot. The original implementor is a static usage witness, not an
+additional admitted class.
+
+The sole target compiler exited zero and emitted exactly one class. The complete
+unchanged-policy strict report records **1 MATCH / 0 MISMATCH / 0 UNRESOLVED**,
+with all 17,431 unselected original entries retained. Raw compiler bytes are final
+bytes. Namespace, name, frame and metadata adapters were not invoked. Seven
+native proof processes and four evidence wrappers have recorded zero exits;
+three exploratory child exits remain unknown. Two archived class sets and a
+saved report account for every one of the seventeen temporary build files.
+
+The first independent current-byte checks passed for **86 artifact hashes and
+1,038 genuine protected paths**. Forty-one owned source, orchestration and build
+artifacts were excluded from external protection pairs, including sixteen
+generated classes labelled external by the native receipt. Four first-use paths
+retain late timing; the early exploratory Node calls precede its first durable
+pin. The unavailable setup paths were not opened. Evidence was published at
+`f842ced344d541922566286da7a81a5f148a0f9d`; the
+[coordinator record](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/hud-editor-v9/accepted-classes.json)
+preserves the source, compiler and full-closure bindings.
 
 The verified source package continues to freeze **449** preceding-checkpoint
 identities. Neither this admission nor structural agreement proves a complete
