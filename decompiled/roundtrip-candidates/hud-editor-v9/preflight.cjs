@@ -1,0 +1,10 @@
+'use strict';
+const w=require('./proof.cjs');
+const coord='decompiled/roundtrip-candidates/cycle-v9-coordination/';
+for(const p of [coord+'README.md',coord+'reserved-inputs.json','fabric-mod/docs/deobfuscation/roundtrip/ACCELERATION-RESEARCH.md'])w.pin(p,'mandatory-coordination','after-first-read-before-target-work');
+w.pin('lunar-original.jar','original-before-entry-read');
+if(w.hash('lunar-original.jar')!=='6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441')throw Error('Original SHA');
+const r=w.load(coord+'reserved-inputs.json'),reserved=new Set(r.reserved_entries.map(x=>typeof x==='string'?x:x.entry)),jar=w.zipRead('lunar-original.jar');
+const sources=w.files(w.raw+w.H).map(p=>{w.pin(p,'raw-source-before-content-read');const owner=p.substring(w.raw.length,p.length-5),closure=[...jar.keys()].filter(e=>e===owner+'.class'||e.startsWith(owner+'$')&&e.endsWith('.class')).sort();const classes=closure.map(entry=>{const b=jar.get(entry)();return {entry,sha256:w.sha(b),reserved:reserved.has(entry),...w.info(b)};});return {path:p,owner,sourceBytes:w.read(p).length,classes,blocked:classes.some(c=>[c,...c.fields,...c.methods].some(m=>m.attributes.some(a=>/TypeAnnotations|Record/.test(a.name)))),overlap:classes.filter(c=>c.reserved).map(c=>c.entry)};});
+w.json(w.own+'/evidence/preflight.json',{observedUtc:new Date().toISOString(),reservation:w.pin(coord+'reserved-inputs.json'),reservedEntries:reserved.size,confirmed:r.confirmed,sources});
+console.log(JSON.stringify(sources.filter(s=>!s.overlap.length).map(s=>({owner:s.owner,bytes:s.sourceBytes,closure:s.classes.length,blocked:s.blocked,synthetic:s.classes.reduce((n,c)=>n+c.methods.filter(m=>m.flags&4096).length,0),methods:s.classes.reduce((n,c)=>n+c.methods.length,0)})),null,2));
