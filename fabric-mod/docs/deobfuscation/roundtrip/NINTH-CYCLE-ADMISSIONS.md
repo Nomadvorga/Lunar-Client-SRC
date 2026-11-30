@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Independent review has admitted **114 new classes: twenty ordinary and 94 adapted**
+Independent review has admitted **116 new classes: 22 ordinary and 94 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**616 classes: 299 ordinary and 317 adapted**, approximately 3.53% of the 17,432 main-JAR
+**618 classes: 301 ordinary and 317 adapted**, approximately 3.54% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -77,6 +77,19 @@ Six frames lose eleven independently verified dead local slots, with all other
 classfile bytes preserved. The interface remains byte-identical. Historical ignore
 drift, late observations, proposal failures and corrected review-helper failures
 remain explicit. No native proof was replayed; full-client readiness remains unknown.
+
+## Input controls added during the tenth campaign
+
+The [fifth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-005.json)
+adds two ordinary input-contract classes in two complete singleton source units.
+Both unchanged source/compiler-input pairs produced untouched javac classfiles,
+and both individual rows in the complete strict report are MATCH with no differences.
+The sealed proof includes ten successful process receipts, nine exact genuine
+compile-only dependency entries, complete original/emitted closures and archive
+readback. The mouse wrapper whose original flags are synthetic but not bridge is
+explicitly deferred; no unsupported flag repair was attempted. Initial source-read
+timing and setup/discovery failures remain qualified; whole-client readiness remains
+unknown.
 
 ## Configuration: one complete adapted source unit
 
