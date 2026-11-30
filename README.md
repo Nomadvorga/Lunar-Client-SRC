@@ -80,8 +80,8 @@ and whole-client parity. UI byte checks are documented in
 Current acceleration tooling and the correction of earlier unsupported readiness
 estimates are documented in
 `fabric-mod/docs/deobfuscation/roundtrip/ACCELERATION-RESEARCH.md`. The current
-independently reviewed confirmation covers 589 of 17,432 original classes
-(approximately 3.38%); whole-client readiness remains unknown. Incremental
+independently reviewed confirmation covers 592 of 17,432 original classes
+(approximately 3.40%); whole-client readiness remains unknown. Incremental
 ninth-cycle admissions are recorded in
 `fabric-mod/docs/deobfuscation/roundtrip/NINTH-CYCLE-ADMISSIONS.md`.
 The latest sealed fifteen-workstream checkpoint and deduplicated progress ledger are
