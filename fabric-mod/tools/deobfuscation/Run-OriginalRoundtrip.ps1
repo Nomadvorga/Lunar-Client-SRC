@@ -16,6 +16,21 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $PSNativeCommandUseErrorActionPreference = $false
+
+function Get-Sha256([string]$Path) {
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($Path)
+        try {
+            return ([BitConverter]::ToString($sha256.ComputeHash($stream))).Replace('-', '').ToLowerInvariant()
+        } finally {
+            $stream.Dispose()
+        }
+    } finally {
+        $sha256.Dispose()
+    }
+}
+
 $workspace = (Resolve-Path -LiteralPath $WorkspaceRoot).Path
 $javaExecutable = (Resolve-Path -LiteralPath $Java).Path
 $compilerExecutable = (Resolve-Path -LiteralPath $Javac).Path
@@ -41,13 +56,13 @@ $toolClasses = Join-Path $runDirectory 'runner-classes'
 $runnerCompiler = Join-Path (Split-Path -Parent $javaExecutable) ('javac' + [IO.Path]::GetExtension($javaExecutable))
 if (-not (Test-Path -LiteralPath $runnerCompiler -PathType Leaf)) { throw 'Java must point to a full JDK 17+; javac is missing beside java.' }
 $runnerSource = Join-Path $workspace 'fabric-mod/tools/deobfuscation/OriginalRoundtrip.java'
-$runnerSourceHash = (Get-FileHash -LiteralPath $runnerSource -Algorithm SHA256).Hash.ToLowerInvariant()
-$runnerScriptHash = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant()
+$runnerSourceHash = Get-Sha256 $runnerSource
+$runnerScriptHash = Get-Sha256 $PSCommandPath
 $sourceSnapshot = Join-Path $runDirectory 'runner-source'
 [void](New-Item -ItemType Directory -Path $sourceSnapshot)
 $sourceSnapshotFile = Join-Path $sourceSnapshot 'OriginalRoundtrip.java'
 [IO.File]::Copy($runnerSource, $sourceSnapshotFile, $false)
-if ((Get-FileHash -LiteralPath $sourceSnapshotFile -Algorithm SHA256).Hash.ToLowerInvariant() -ne $runnerSourceHash) { throw 'Runner source changed while snapshotting.' }
+if ((Get-Sha256 $sourceSnapshotFile) -ne $runnerSourceHash) { throw 'Runner source changed while snapshotting.' }
 & $runnerCompiler -J-Xmx768m -proc:none -implicit:none -encoding UTF-8 -d $toolClasses $sourceSnapshotFile *> (Join-Path $runDirectory 'runner-compile.log')
 if ($LASTEXITCODE -ne 0) { throw "Cannot compile runner; see $runDirectory/runner-compile.log" }
 $toolchain = [ordered]@{
@@ -56,10 +71,10 @@ $toolchain = [ordered]@{
     coordinator_source_sha256 = $runnerSourceHash
     coordinator_source_snapshot = 'runner-source/OriginalRoundtrip.java'
     runner_script_sha256 = $runnerScriptHash
-    java_launcher_sha256 = (Get-FileHash -LiteralPath $javaExecutable -Algorithm SHA256).Hash.ToLowerInvariant()
-    runner_javac_launcher_sha256 = (Get-FileHash -LiteralPath $runnerCompiler -Algorithm SHA256).Hash.ToLowerInvariant()
+    java_launcher_sha256 = Get-Sha256 $javaExecutable
+    runner_javac_launcher_sha256 = Get-Sha256 $runnerCompiler
     coordinator_classes = @(Get-ChildItem -LiteralPath $toolClasses -Recurse -File -Filter '*.class' | Sort-Object FullName | ForEach-Object {
-        [pscustomobject]@{ path = [IO.Path]::GetRelativePath($runDirectory, $_.FullName).Replace('\', '/'); sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+        [pscustomobject]@{ path = [IO.Path]::GetRelativePath($runDirectory, $_.FullName).Replace('\', '/'); sha256 = Get-Sha256 $_.FullName }
     })
     whole_client_parity = $false
 }
@@ -71,7 +86,7 @@ $originalHashes = [Collections.Generic.HashSet[string]]::new([StringComparer]::O
 $failed = $false
 foreach ($manifest in $manifests) {
     $name = $manifest.BaseName
-    $batchManifest = Get-Content -LiteralPath $manifest.FullName -Raw | ConvertFrom-Json
+    $batchManifest = ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($manifest.FullName))
     $selectedCompiler = $compilerExecutable
     if ($releaseCompilers.ContainsKey([int]$batchManifest.release)) { $selectedCompiler = $releaseCompilers[[int]$batchManifest.release] }
     $directory = Join-Path $runDirectory $name
@@ -81,7 +96,7 @@ foreach ($manifest in $manifests) {
     $reportPath = Join-Path $directory 'report.json'
     $row = [ordered]@{ batch = $name; status = 'TOOL_ERROR'; process_exit = $processExit; report = "$name/report.json" }
     if (Test-Path -LiteralPath $reportPath -PathType Leaf) {
-        $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
+        $report = ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($reportPath))
         if ($report.schema -ne 'original-roundtrip-result-v1' -or $report.batch -ne $name) { throw "Unexpected report identity: $name" }
         $row.status = $report.status
         foreach ($property in @('compile_exit', 'verification_exit', 'selected', 'matched', 'mismatched', 'unresolved', 'original_missing', 'error')) {
@@ -92,7 +107,7 @@ foreach ($manifest in $manifests) {
         $comparisonPath = Join-Path $directory 'class-equivalence.json'
         # Count only complete successful batches; partial verifier results remain in their reports.
         if ($report.status -eq 'STRUCTURAL_MATCH' -and $processExit -eq 0) {
-            $comparison = Get-Content -LiteralPath $comparisonPath -Raw | ConvertFrom-Json
+            $comparison = ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($comparisonPath))
             foreach ($entry in $comparison.results) {
                 if ($entry.status -eq 'MATCH') { [void]$matchedEntries.Add($entry.entry) }
             }
@@ -105,7 +120,7 @@ foreach ($manifest in $manifests) {
     Write-Output "$name`: $($row.status)"
 }
 if ($originalHashes.Count -ne 1) { $failed = $true }
-$toolSourcesUnchanged = ((Get-FileHash -LiteralPath $runnerSource -Algorithm SHA256).Hash.ToLowerInvariant() -eq $runnerSourceHash -and (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant() -eq $runnerScriptHash)
+$toolSourcesUnchanged = (((Get-Sha256 $runnerSource) -eq $runnerSourceHash) -and ((Get-Sha256 $PSCommandPath) -eq $runnerScriptHash))
 if (-not $toolSourcesUnchanged) { $failed = $true }
 $summary = [ordered]@{
     schema = 'original-roundtrip-run-v1'
