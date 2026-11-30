@@ -1,0 +1,40 @@
+{
+  "schema": "lifecycle-settings-v9-explicit-native-stage-execution-v1",
+  "actual_native_target_compiler_invocations": 2,
+  "actual_native_oracle_invocations": 1,
+  "actual_transformer_invocations": 0,
+  "ordered_stages": [
+    {
+      "stage": "raw-javac",
+      "execution": "ACTUAL_NATIVE_COMPILATION",
+      "failed_scope": "hypothesis-01: numeric exit 1; zero emitted classes; checked empty archive",
+      "passing_scope": "hypothesis-02: numeric exit 0; exactly three emitted classes",
+      "native_receipt": "invocations/hypothesis-02-target-compiler/invocation.json"
+    },
+    {
+      "stage": "namespace",
+      "execution": "NOT_INVOKED",
+      "operation": "NOOP identity link to exact native javac output; no separate transformed payload"
+    },
+    {
+      "stage": "synthetic-name",
+      "execution": "NOT_INVOKED",
+      "operation": "NOOP identity link to exact native javac output; no separate transformed payload"
+    },
+    {
+      "stage": "frame",
+      "execution": "NOT_INVOKED",
+      "operation": "NOOP identity link to exact native javac output; no separate transformed payload"
+    },
+    {
+      "stage": "final-candidate",
+      "execution": "EXACT_RAW_OUTPUT_COMPARED_ONCE",
+      "native_receipt": "invocations/hypothesis-02-raw-strict/invocation.json",
+      "report": "reports/hypothesis-02-raw-strict-full.json"
+    }
+  ],
+  "per_class_native_hash_and_noop_links": "stage-links/hypothesis-02.json",
+  "per_source_original_compiler_and_candidate_bindings": "source-unit-stage-bindings.json",
+  "no_unexecuted_transform_or_stage_comparison_claimed": true,
+  "no_failed_compiler_output_promoted": true
+}
