@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **158 new classes: 55 ordinary and 103 adapted**
+Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **159 new classes: 56 ordinary and 103 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network, render/resource and Apollo contract proposals. The current disjoint total is
-**660 classes: 334 ordinary and 326 adapted**, approximately 3.79% of the 17,432 main-JAR
+**661 classes: 335 ordinary and 326 adapted**, approximately 3.79% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -591,6 +591,22 @@ strict verification completed successfully with exactly one selected
 emission contains only the selected class. The normalized coordinator seal
 covers the complete worker package and handoff document; the three failed
 `RawAnimation` trials are retained but excluded.
+
+This structural admission does not establish source-text identity, runtime
+behavior, dependency/runtime closure, standalone client compilation or
+whole-client readiness; readiness remains UNKNOWN.
+
+## Agent45 w22: one ordinary structural match
+
+The [nineteenth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-019.json)
+adds one ordinary singleton source unit under the obfuscated
+`com/moonsworth/lunar` namespace. The selected source snapshot is byte-identical
+to the pinned raw source. The saved JDK 17.0.19 compilation used `--release 17`,
+disabled annotation processing and implicit compilation, an empty sourcepath and
+only the original JAR on the classpath; it exited 0 and emitted exactly one
+class. The unchanged strict verifier reported one selected `MATCH`, with no
+mismatch, unresolved or missing entries and no errors. The separate bridge-style
+owner failed both retained compile attempts and remains excluded.
 
 This structural admission does not establish source-text identity, runtime
 behavior, dependency/runtime closure, standalone client compilation or

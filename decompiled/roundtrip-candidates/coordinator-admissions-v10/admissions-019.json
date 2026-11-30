@@ -1,0 +1,52 @@
+{
+  "schema": "append-only-recovery-admission-v1",
+  "status": "ADMITTED_WITH_PRESERVED_QUALIFICATIONS",
+  "previous": {
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-018.json",
+    "sha256": "f72a2a86a80fafbf418cd724cf7838304ea46174093707218a4861b1785589ba",
+    "bytes": 2799,
+    "ordinary": 334,
+    "adapted": 326,
+    "union": 660
+  },
+  "contribution": {
+    "scope": "agent45-w22-one-ordinary-structural-match",
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w22-accepted-classes.json",
+    "sha256": "364f94d264406bc6b37ebf95e9bbe0d93f3a308d68d97e48dccdb8af2cde7861",
+    "new_ordinary": 1,
+    "new_adapted": 0,
+    "new_union": 1,
+    "complete_source_units": 1,
+    "duplicate_identities": []
+  },
+  "coordinator_checks": {
+    "seals": [
+      {
+        "schema": "coordinator-recovery-seal-check-v1",
+        "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+        "inventory": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w22-normalized-inventory.json",
+        "inventory_sha256": "aadd411fd0153fb4019c58a9d1d7d3a62c7b0da9b7b31b1f6d73dc39176251ed",
+        "owned_paths": [
+          "decompiled/roundtrip-candidates/agent45/w22",
+          "fabric-mod/docs/deobfuscation/roundtrip/agent45-w22.md"
+        ],
+        "files": 107,
+        "bytes": 3989742,
+        "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+      }
+    ],
+    "pinned_evidence_references": 14,
+    "disjoint_union": true,
+    "proof_review": "Coordinator verified the complete w22 package and coordinator handoff through the normalized 107-file seal, rechecked the worker inventory and owner claims, compared the accepted source byte-for-byte with the raw source pool, independently read the original JAR member, and checked the saved manifest, compiler arguments, report, strict report, exact singleton closure, exits and hashes. Current append-only disjointness was checked against admissions-018. The two bridge-style compile failures remain preserved and excluded. No compiler, verifier or transform was rerun.",
+    "native_measurements_replayed": 0
+  },
+  "current": {
+    "ordinary": 335,
+    "adapted": 326,
+    "union": 661
+  },
+  "main_jar_classes": 17432,
+  "whole_client_readiness": "UNKNOWN",
+  "qualifications": "One ordinary singleton structural match only. The bridge-style owner remains excluded after two retained compile failures. Structural equality does not establish source-text identity, runtime behavior, dependency/runtime closure, standalone client compilation or whole-client readiness; readiness remains UNKNOWN. The worker baseline of 652 is historical; this admission is based on the current 660-class ledger.",
+  "qualification": "The sealed native/review handoffs retain all historical limits. Structural coverage does not establish complete original source text, runtime equivalence or a standalone client build."
+}

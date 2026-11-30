@@ -1,0 +1,87 @@
+{
+  "schema": "agent45-worker-result-v1",
+  "worker": "w22",
+  "baseline_admitted_class_count": 652,
+  "status": "PARTIAL_SUCCESS",
+  "accepted_class_count": 1,
+  "attempted_class_count": 2,
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "verifier_source_sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87",
+  "verifier_policy": "resolved-class-structure-v1",
+  "runtime_or_target_execution_performed": false,
+  "downloads_performed": false,
+  "shared_tool_edits_performed": false,
+  "attempts": [
+    {
+      "id": "w22-bridge-style-unfiltered",
+      "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "status": "COMPILE_FAILED",
+      "helper_exit_code": 1,
+      "compile_exit": 1,
+      "verification_exit": null,
+      "generated_class_entries": [],
+      "input_manifest_sha256": "66b5939ea12a917f0eae929f01f04c30f1f9866a41c101c29d9a0a3529a87f5f",
+      "input_manifest_bytes_preserved": true,
+      "reason": "javac package/class clash and unresolved bridge return type",
+      "evidence": "evidence/trials/01-bridge-style-unfiltered"
+    },
+    {
+      "id": "w22-bridge-style-hidden-classpath",
+      "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "status": "COMPILE_FAILED",
+      "helper_exit_code": 1,
+      "compile_exit": 1,
+      "verification_exit": null,
+      "generated_class_entries": [],
+      "input_manifest_sha256": "a5b4b07aa9d1f1342139feae5331b7731e22bd86b1fc79e9232ffa72c127368f",
+      "input_manifest_bytes_preserved": true,
+      "hidden_classpath_classes": [
+        "com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+      ],
+      "reason": "existing compiler worker observed the requested exclusion, but compile still failed without the authentic bridge return-type source",
+      "evidence": "evidence/trials/02-bridge-style-hidden-classpath"
+    },
+    {
+      "id": "w22-bridge-size",
+      "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RHRIIIOICIOOICOHOIHHIIRORHORIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "status": "STRUCTURAL_MATCH",
+      "helper_exit_code": 0,
+      "compile_exit": 0,
+      "verification_exit": 0,
+      "generated_class_entries": [
+        "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RHRIIIOICIOOICOHOIHHIIRORHORIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class"
+      ],
+      "strict_selected": 1,
+      "strict_matched": 1,
+      "strict_mismatched": 0,
+      "strict_unresolved": 0,
+      "strict_original_missing": 0,
+      "strict_policy": "resolved-class-structure-v1",
+      "input_manifest_sha256": "f0c5aa0a91f29d5b89a1060f05829a7d9d339492223a4f3a242abb20c41b7723",
+      "source_sha256": "1bf8e6a435214e990f6e505e36cf0d7d0d01b270c257097a2b1713b9389b8e5b",
+      "owner_closure_complete": true,
+      "evidence": "evidence/trials/03-bridge-size"
+    }
+  ],
+  "toolchain": {
+    "compiler": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+    "compiler_version": "javac 17.0.19",
+    "compiler_launcher_sha256": "988446ceec6e33ce0420ddf2489bb13d3a2278b4c8745309123dfa8f2c0dd0ce",
+    "compiler_command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+      "-J-Xmx768m",
+      "@C:\\Users\\PC\\AppData\\Local\\Temp\\opencode\\Lunar-client-crack-45\\fabric-mod\\build\\deobfuscation\\agent45-w22\\w22-bridge-size\\compiler.args"
+    ],
+    "compiler_arguments_file": "evidence/trials/03-bridge-size/compiler.args",
+    "runner_source_sha256": "63d7507081512b07ef3a75ca6e31990f6dda38d5fc3199b2fc398333a0cc6a0a",
+    "compiler_worker_source_sha256": "b5570cceed5760e6ad32ab914e955ce8cf11da2c5de4074baa6955427b98f21b",
+    "strict_verifier_source_sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87",
+    "helper_control": "agent45-control.cjs",
+    "compile_slot_enforced": true
+  },
+  "notes": [
+    "Initial manifest bytes were reconstructed from the preserved tool-reported SHA-256 and confirmed byte-identical.",
+    "The size interface is the only accepted identity; the bridge-style interface remains unaccepted.",
+    "Structural match does not prove source-text identity, behavioral equivalence, or whole-client parity."
+  ]
+}
