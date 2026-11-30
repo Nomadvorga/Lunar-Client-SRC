@@ -1,18 +1,53 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Independent review has admitted **90 new classes: three ordinary and 87 adapted**
-from the sealed event, mathematical and input-control proposals. The current disjoint total is
-**592 classes: 282 ordinary and 310 adapted**, approximately 3.40% of the 17,432 main-JAR
+Independent review has admitted **93 new classes: six ordinary and 87 adapted**
+from the sealed event, mathematical, input-control and lifecycle proposals. The current disjoint total is
+**595 classes: 285 ordinary and 310 adapted**, approximately 3.41% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
 
-The [third coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-003.json)
-preserves the baseline index reference and adds three independently reviewed
+The [fourth coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-004.json)
+preserves the baseline index reference and adds four independently reviewed
 contributions. The [first ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions.json)
-and [second ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-002.json)
-remain byte-identical. The other eleven source assignments await independent
+and [second ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-002.json), together with
+the [third ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-003.json),
+remain byte-identical. The other ten source assignments await independent
 review. Historical launch baselines are not used as current totals.
+
+## Lifecycle settings closure
+
+The [sealed native proof](lifecycle-settings-v9.md), published at
+`6f76b61096c1b8de7ceb4db224646b09af7db95c`, contributes **three ordinary classes
+from three complete singleton source units**. Two renderer-context parameter
+qualifications and one enum intersection bound are supported by unchanged
+original-class bytes and saved original disassembly. Both compiler attempts use
+the same prepared source bytes; the actual compiler inputs are byte-identical
+to those sources.
+
+The first compiler exited 1, emitted no classes and did not invoke the oracle.
+Its two errors and one warning remain preserved. A second compiler with genuine
+declarations exited 0 and emitted exactly three classes. The unchanged oracle
+returned **3 MATCH / 0 MISMATCH / 0 UNRESOLVED**, with all 17,429 unselected
+original-class rows retained. Final ordinary bytes are the raw compiler bytes.
+Namespace, synthetic-name and frame transformations were not invoked; twelve
+explicit later identity links are saved observations, not extra tool executions.
+
+Independent review checked all fourteen native process receipts, ten owned
+archives, 39 preserved build files and the actual supplier set of 71 unchanged
+original classes plus one genuine Lombok annotation. Twenty-six verbose compiler
+load records join those suppliers. The initial unused dependency-discovery file
+is preserved in full: 84,289,052 expanded bytes. It is not a compiler-input or
+acceptance certificate, and no runtime dependency closure is claimed.
+
+The first separate current-byte checks passed **123 artifact/current-only hashes
+and 41 genuine protected paths**. Twelve owned protection groups remain separate.
+The launcher wrapper is current-only and distinct from the Python runtime.
+Three first-read qualifications remain explicit: the two mandatory coordination
+files and the runtime pin taken after earlier Python work. The unavailable
+WindowsApps alias was never opened. Numeric exits for all fourteen native
+children remain distinct from successful shell-wrapper exits, which were not
+retained. No completed proof or review job was replayed for this admission.
 
 ## Event source-order closure
 
