@@ -1,0 +1,51 @@
+{
+  "schema": "append-only-recovery-admission-v1",
+  "status": "ADMITTED_WITH_PRESERVED_QUALIFICATIONS",
+  "previous": {
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-010.json",
+    "sha256": "f2df1c5b372d7c6fd89a53a50225ad9906b4fdbdeb0c9554542a68b8786c1720",
+    "bytes": 3355,
+    "ordinary": 307,
+    "adapted": 320,
+    "union": 627
+  },
+  "contribution": {
+    "scope": "input-controls-extensions-v11-retry",
+    "path": "decompiled/roundtrip-candidates/input-controls-extensions-v11-retry/accepted-classes.json",
+    "sha256": "8b26fe05e08a21c3e9344c6182a485ca5655ffc0163cd1f6be93fa55c373e415",
+    "new_ordinary": 1,
+    "new_adapted": 0,
+    "new_union": 1,
+    "complete_source_units": 1,
+    "duplicate_identities": []
+  },
+  "coordinator_checks": {
+    "seals": [
+      {
+        "schema": "coordinator-recovery-seal-check-v1",
+        "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+        "inventory": "decompiled/roundtrip-candidates/input-controls-extensions-v11-retry/inventory.json",
+        "inventory_sha256": "ac94cc35f422e236da1665b11dbf536084069c234badd01930226c21d7e3b7b2",
+        "owned_paths": [
+          "decompiled/roundtrip-candidates/input-controls-extensions-v11-retry"
+        ],
+        "files": 38,
+        "bytes": 2607558,
+        "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+      }
+    ],
+    "pinned_evidence_references": 10,
+    "disjoint_union": true,
+    "proof_review": "Coordinator independently verified the 38-file terminal seal and explicit ownership, current reservation snapshot reference and disjointness, original JAR pin, current verifier pin, source/compiler-input identity, the unchanged Temurin javac 17 roundtrip receipt with compile exit 0, exact one-entry expected/emitted closure, complete archive readback, and the full unchanged strict report: selected 1, MATCH 1, MISMATCH 0, UNRESOLVED 0, original missing 0 and errors 0. The emitted archive was read independently with .NET ZipFile; its sole class member has 1,342 bytes and SHA-256 904b4721bcbb8e4b6c8ad8e937b28b6b74a7f5dd548d7c937476a1bfec41faf4. The handoff records no adapters, class rewriting or target execution; no native compiler or oracle was replayed by the coordinator.",
+    "native_measurements_replayed": 0
+  },
+  "current": {
+    "ordinary": 308,
+    "adapted": 320,
+    "union": 628
+  },
+  "main_jar_classes": 17432,
+  "whole_client_readiness": "UNKNOWN",
+  "qualifications": "One ordinary standalone key-source enum is admitted as one complete singleton source unit. It is not a complete keybinding or input-support implementation. Source-text identity, JVM/runtime behavior, input delivery, full-client compilation and whole-client readiness remain unproven. The worker's earlier failed enum trial remains preserved separately and is not admitted. Historical timing and protected-input qualifications remain those recorded in the sealed handoff. Whole-client readiness remains UNKNOWN.",
+  "qualification": "The sealed native/review handoffs retain all historical limits. Structural coverage does not establish complete original source text, runtime equivalence or a standalone client build."
+}

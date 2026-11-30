@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth- and eleventh-campaign admissions have added **125 new classes: 28 ordinary and 97 adapted**
+Verified ninth-, tenth- and eleventh-campaign admissions have added **126 new classes: 29 ordinary and 97 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**627 classes: 307 ordinary and 320 adapted**, approximately 3.60% of the 17,432 main-JAR
+**628 classes: 308 ordinary and 320 adapted**, approximately 3.60% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -162,6 +162,23 @@ were byte-identical to compiler inputs, and no adapter or classfile rewriting
 was applied. The inventory includes all durable evidence and explicitly listed
 build outputs. This is a scoped interface set, not a complete websocket or
 runtime/client proof; whole-client readiness remains unknown.
+
+## Input controls: v11 retry key-source enum
+
+The [eleventh coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-011.json)
+adds one ordinary standalone enum from one complete singleton source unit. The
+unchanged source is byte-identical to the actual Temurin JDK 17 compiler input;
+the successful roundtrip emitted exactly the one expected class, with compile
+and strict-verifier exits both zero. The complete unchanged strict report has
+1 MATCH, 0 MISMATCH, 0 unresolved, 0 original-missing and 0 errors. The emitted
+archive was independently read back and its sole class member matched the
+recorded candidate hash.
+
+The selected enum is a narrow key-source dependency adjacent to an input
+record, not a complete keybinding or input-support implementation. Its earlier
+failed enum trial remains preserved but excluded. No adapter, classfile
+rewriting or target execution was used; source-text identity, runtime/input
+behavior, full-client compilation and whole-client readiness remain unproven.
 
 ## Configuration: one complete adapted source unit
 
