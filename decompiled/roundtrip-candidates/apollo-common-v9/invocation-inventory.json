@@ -1,0 +1,331 @@
+{
+  "counts": {
+    "target_compiler_invocations": 1,
+    "delegations": 0,
+    "explicit_generic_tool_compilations": 2,
+    "downloads": 0,
+    "independent_byte_audit_invocations": 1,
+    "unchanged_strict_comparisons": 3,
+    "setup_shell_failures": 3,
+    "source_mode_tool_launches": 0,
+    "prepare_wrapper_attempts": 2,
+    "total_jdk_tool_processes": 11,
+    "git_operations": 0,
+    "optional_closed_subset_compilations": 0,
+    "native_snapshot_invocations": 1,
+    "javap_static_inspections": 1,
+    "client_class_executions": 0,
+    "compiler_version_queries": 1,
+    "new_material_target_hypotheses": 1,
+    "adapt_wrapper_attempts": 1,
+    "native_pruner_invocations": 1
+  },
+  "schema": "apollo-common-v9-invocation-inventory-v1",
+  "notes": [
+    "The initial python Store alias setup failed before a Python interpreter started; its child exit was not separately captured. Parent shell numeric exit is 1.",
+    "Setup failures are tool-transcript-derived summaries, explicitly distinct from native process streams captured by Invoke-Proof.",
+    "All eleven JDK subprocesses ran synchronously with exact argv, actual numeric exits and native stdout/stderr retained.",
+    "Native pruner internal idempotence evaluates the candidate twice within one invocation; this is not a second scheduled compiler/oracle/transform job."
+  ],
+  "remaining_background_writes": false,
+  "jdk_tool_processes": [
+    {
+      "name": "01-original-enum-javap",
+      "role": "original enum static inspection only",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\bin\\javap.exe",
+      "argv": [
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "-p",
+        "-v",
+        "-c",
+        "com.lunarclient.apollo.client.version.MinecraftVersion"
+      ],
+      "working_directory": "D:\\projects\\Lunar-client-crack",
+      "start_utc": "2026-11-30T05:23:26.2507396Z",
+      "removed_environment_keys": [
+        "JAVA_TOOL_OPTIONS",
+        "_JAVA_OPTIONS",
+        "JDK_JAVA_OPTIONS",
+        "CLASSPATH"
+      ],
+      "numeric_exit": 0,
+      "end_utc": "2026-11-30T05:23:27.4233061Z",
+      "stdout_sha256": "66a24effb1993d35e8ee3fb04a7209d75b00dd376a841edb4e45aca674a2df72",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "02-javac8-version",
+      "role": "compiler version query",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\bin\\javac.exe",
+      "argv": [
+        "-version"
+      ],
+      "working_directory": "D:\\projects\\Lunar-client-crack",
+      "start_utc": "2026-11-30T05:27:05.9246777Z",
+      "removed_environment_keys": [
+        "JAVA_TOOL_OPTIONS",
+        "_JAVA_OPTIONS",
+        "JDK_JAVA_OPTIONS",
+        "CLASSPATH"
+      ],
+      "numeric_exit": 0,
+      "end_utc": "2026-11-30T05:27:06.0837823Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "feb306f6919eee6f1e3e724e6b460c26fa58ce3f56f73d646e9c06d14425b350"
+    },
+    {
+      "name": "03-h1-target-compile",
+      "role": "H1 sole target compiler invocation",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\bin\\javac.exe",
+      "argv": [
+        "@D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-common-v9\\evidence\\h1-compiler.args"
+      ],
+      "working_directory": "D:\\projects\\Lunar-client-crack",
+      "start_utc": "2026-11-30T05:27:06.1269178Z",
+      "removed_environment_keys": [
+        "JAVA_TOOL_OPTIONS",
+        "_JAVA_OPTIONS",
+        "JDK_JAVA_OPTIONS",
+        "CLASSPATH"
+      ],
+      "numeric_exit": 0,
+      "end_utc": "2026-11-30T05:27:06.5226559Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "04-strict-tool-compile",
+      "role": "unchanged strict verifier tool compilation, not target compilation",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\javac.exe",
+      "argv": [
+        "-proc:none",
+        "-implicit:none",
+        "-encoding",
+        "UTF-8",
+        "-g:none",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\empty-path",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\empty-path",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\strict-verifier-tool-classes",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\RecoveredClassVerifier.java"
+      ],
+      "working_directory": "D:\\projects\\Lunar-client-crack",
+      "start_utc": "2026-11-30T05:27:06.5652801Z",
+      "removed_environment_keys": [
+        "JAVA_TOOL_OPTIONS",
+        "_JAVA_OPTIONS",
+        "JDK_JAVA_OPTIONS",
+        "CLASSPATH"
+      ],
+      "numeric_exit": 0,
+      "end_utc": "2026-11-30T05:27:07.690979Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "05-h1-ordinary-strict",
+      "role": "full selected unchanged strict comparison of untouched javac output",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+      "argv": [
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\strict-verifier-tool-classes",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\h1-javac8-classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-common-v9\\evidence\\h1-ordinary-full-strict.json"
+      ],
+      "working_directory": "D:\\projects\\Lunar-client-crack",
+      "start_utc": "2026-11-30T05:27:08.0080278Z",
+      "removed_environment_keys": [
+        "JAVA_TOOL_OPTIONS",
+        "_JAVA_OPTIONS",
+        "JDK_JAVA_OPTIONS",
+        "CLASSPATH"
+      ],
+      "numeric_exit": 1,
+      "end_utc": "2026-11-30T05:27:08.5604099Z",
+      "stdout_sha256": "f35de28a3f1488295179ff65be197596983c1e622cbef3b4a56dfaf4a90922bf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "06-frame-tools-compile",
+      "role": "unchanged pruner plus independent byte audit tool compilation",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\javac.exe",
+      "argv": [
+        "-proc:none",
+        "-implicit:none",
+        "-encoding",
+        "UTF-8",
+        "-g:none",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\empty-path",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events-dependency-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events-dependency-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events-dependency-v5\\dependencies\\asm-analysis-9.8.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\frame-tool-classes",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\PruneDeadFrameLocals.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-common-v9\\AuditFrameBytes.java"
+      ],
+      "working_directory": "D:\\projects\\Lunar-client-crack",
+      "start_utc": "2026-11-30T05:30:16.5187769Z",
+      "removed_environment_keys": [
+        "JAVA_TOOL_OPTIONS",
+        "_JAVA_OPTIONS",
+        "JDK_JAVA_OPTIONS",
+        "CLASSPATH"
+      ],
+      "numeric_exit": 0,
+      "end_utc": "2026-11-30T05:30:17.5453024Z",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "07-frame-input-snapshot",
+      "role": "native candidate-only input SHA snapshot",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+      "argv": [
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\frame-tool-classes;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events-dependency-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events-dependency-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events-dependency-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PruneDeadFrameLocals",
+        "--snapshot",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\h1-javac8-classes",
+        "--report",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\frame-input.tsv"
+      ],
+      "working_directory": "D:\\projects\\Lunar-client-crack",
+      "start_utc": "2026-11-30T05:30:17.7803137Z",
+      "removed_environment_keys": [
+        "JAVA_TOOL_OPTIONS",
+        "_JAVA_OPTIONS",
+        "JDK_JAVA_OPTIONS",
+        "CLASSPATH"
+      ],
+      "numeric_exit": 0,
+      "end_utc": "2026-11-30T05:30:17.9032452Z",
+      "stdout_sha256": "d145ef37a7bb60a0e53d46de282c4342457f502a52556053cab5f58422aff0f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "08-native-candidate-prune",
+      "role": "native candidate-only compact liveness adaptation; no original input",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+      "argv": [
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\frame-tool-classes;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events-dependency-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events-dependency-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\events-dependency-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PruneDeadFrameLocals",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\h1-javac8-classes",
+        "--expect-input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\frame-input.tsv",
+        "--source",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\PruneDeadFrameLocals.java",
+        "--encoding",
+        "compact",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\h1-pruned-classes",
+        "--report",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\h1-native-prune-report.json"
+      ],
+      "working_directory": "D:\\projects\\Lunar-client-crack",
+      "start_utc": "2026-11-30T05:30:17.931546Z",
+      "removed_environment_keys": [
+        "JAVA_TOOL_OPTIONS",
+        "_JAVA_OPTIONS",
+        "JDK_JAVA_OPTIONS",
+        "CLASSPATH"
+      ],
+      "numeric_exit": 0,
+      "end_utc": "2026-11-30T05:30:18.1240471Z",
+      "stdout_sha256": "51fbe78a179e27d1fbb98461fbf24a4004b3ed59fccd72396decdf0d8154aefe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "09-independent-byte-preservation",
+      "role": "independent static CP/instruction/nonframe/method NOOP byte audit",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+      "argv": [
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\frame-tool-classes",
+        "AuditFrameBytes",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\h1-javac8-classes\\com\\lunarclient\\apollo\\client\\version\\MinecraftVersion.class",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\h1-pruned-classes\\com\\lunarclient\\apollo\\client\\version\\MinecraftVersion.class",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-common-v9\\evidence\\h1-independent-byte-audit.json"
+      ],
+      "working_directory": "D:\\projects\\Lunar-client-crack",
+      "start_utc": "2026-11-30T05:30:18.1676477Z",
+      "removed_environment_keys": [
+        "JAVA_TOOL_OPTIONS",
+        "_JAVA_OPTIONS",
+        "JDK_JAVA_OPTIONS",
+        "CLASSPATH"
+      ],
+      "numeric_exit": 0,
+      "end_utc": "2026-11-30T05:30:18.2635804Z",
+      "stdout_sha256": "8120a46ca2941befcb726bb88fc2032aea88275a8b3d44dde0bcef0c70b74486",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "10-adapted-original-full-strict",
+      "role": "full original/adapted selected scope unchanged strict gate",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+      "argv": [
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\strict-verifier-tool-classes",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\h1-pruned-classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-common-v9\\evidence\\h1-adapted-full-strict.json"
+      ],
+      "working_directory": "D:\\projects\\Lunar-client-crack",
+      "start_utc": "2026-11-30T05:30:18.2754954Z",
+      "removed_environment_keys": [
+        "JAVA_TOOL_OPTIONS",
+        "_JAVA_OPTIONS",
+        "JDK_JAVA_OPTIONS",
+        "CLASSPATH"
+      ],
+      "numeric_exit": 0,
+      "end_utc": "2026-11-30T05:30:18.6905724Z",
+      "stdout_sha256": "00cb0865ece0507928ebbafa9f3cf833f4d74d1560c9e229f3585c25c608acfb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "11-before-after-preservation-full-strict",
+      "role": "unchanged strict before/after difference isolation; expected exit1",
+      "executable": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+      "argv": [
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\strict-verifier-tool-classes",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\h1-javac8-classes",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\apollo-common-v9\\h1-pruned-classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\apollo-common-v9\\evidence\\h1-preservation-full-strict.json"
+      ],
+      "working_directory": "D:\\projects\\Lunar-client-crack",
+      "start_utc": "2026-11-30T05:30:18.7030834Z",
+      "removed_environment_keys": [
+        "JAVA_TOOL_OPTIONS",
+        "_JAVA_OPTIONS",
+        "JDK_JAVA_OPTIONS",
+        "CLASSPATH"
+      ],
+      "numeric_exit": 1,
+      "end_utc": "2026-11-30T05:30:18.8745796Z",
+      "stdout_sha256": "2d5c9edec0e0ffcfe7c9a70750c19c87889138bbd518f11de6ac652fa7aebdf9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

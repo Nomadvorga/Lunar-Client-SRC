@@ -1,0 +1,42 @@
+{
+  "schema": "setup-failures-v1",
+  "failures": [
+    {
+      "sequence": 1,
+      "operation": "Bootstrap evidence helper with python read from PowerShell stdin",
+      "actual_command_tail": "'@ | python -",
+      "complete_command_snapshot": "evidence/failed-bootstrap-command.ps1",
+      "numeric_shell_exit": 1,
+      "diagnostic": "Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.",
+      "target_compiler_invocations": 0,
+      "child_python_started": false,
+      "store_alias_child_numeric_exit": null,
+      "timestamps": "Not captured in this failed setup invocation; no earlier timing claim.",
+      "resolution": "Use native PowerShell evidence helper. Retain unexecuted evidence.py."
+    },
+    {
+      "sequence": 2,
+      "operation": "Post-inspection environment probe Get-Command rg",
+      "complete_command_snapshot": "evidence/failed-rg-wrapper-command.ps1",
+      "numeric_shell_exit": 1,
+      "diagnostic": "Get-Command: rg was not recognized in this PowerShell environment.",
+      "diagnostic_representation": "English summary of tool transcript; not a native stderr capture. Original localized text is in the external-client tool transcript.",
+      "preceding_child": "evidence/processes/01-original-enum-javap/invocation.json",
+      "preceding_child_numeric_exit": 0,
+      "target_compiler_invocations": 0,
+      "resolution": "Use bounded native PowerShell file enumeration and Select-String. Do not repeat successful javap."
+    },
+    {
+      "sequence": 3,
+      "operation": "First prepare-and-measure.ps1 attempt before target javac",
+      "complete_wrapper_command": "& './decompiled/roundtrip-candidates/apollo-common-v9/prepare-and-measure.ps1'",
+      "numeric_shell_exit": 1,
+      "diagnostic": "Original duplicate entries",
+      "script_snapshot": "evidence/prepare-first-failed-version.ps1",
+      "diagnostic_representation": "Tool transcript error, not native stderr capture",
+      "target_compiler_invocations": 0,
+      "partial_writes": "Raw and compiler-input snapshots and genuine JDK pins completed before guard.",
+      "resolution": "Exact case-sensitive archive inspection found zero exact duplicate entries and zero exact class duplicates. The single case-insensitive collision was META-INF/LICENSE.txt versus META-INF/license.txt. Correct only the wrapper duplicate-name comparison, preserve the immutable snapshots, and continue the unexecuted H1. No oracle or target compiler replay."
+    }
+  ]
+}
