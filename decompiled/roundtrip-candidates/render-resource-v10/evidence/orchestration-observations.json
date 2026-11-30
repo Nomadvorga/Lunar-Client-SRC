@@ -1,0 +1,20 @@
+{
+  "schema": "render-resource-v10-orchestration-observations-v1",
+  "qualification": "JDK native subprocess argv, logs and numeric exits are independently preserved in commands/. These are harness-observed Node orchestration results; they are not additional compiler hypotheses. Read-only diagnostic Node invocations were not assigned measurement receipts. No historical job was replayed.",
+  "working_directory": "D:/projects/Lunar-client-crack",
+  "runs": [
+    {"command": "node decompiled/roundtrip-candidates/render-resource-v10/discover.cjs", "harness_result": "completed successfully; source candidate JSON returned", "numeric_wrapper_exit_recorded_separately": false},
+    {"command": "node decompiled/roundtrip-candidates/render-resource-v10/materialize.cjs", "stdout": "materialized 17 NEW units\n", "harness_result": "completed successfully", "numeric_wrapper_exit_recorded_separately": false},
+    {"command": "node decompiled/roundtrip-candidates/render-resource-v10/prepare.cjs", "stdout": "{\"units\":17,\"classes\":17,\"namespace_entries\":17415,\"external_entries\":2954,\"identifier_changes\":6}\n", "harness_result": "completed successfully", "numeric_wrapper_exit_recorded_separately": false},
+    {"command": "node decompiled/roundtrip-candidates/render-resource-v10/h1.cjs", "stdout": "javac-version exit=0\njava-version exit=0\nh1-compile exit=0\nh1-raw-strict exit=1\n{\"compile_exit\":0,\"emitted_classes\":17,\"strict\":{\"selected\":17,\"matched\":12,\"mismatched\":5,\"unresolved\":0}}\n", "harness_result": "completed successfully", "numeric_wrapper_exit_recorded_separately": false},
+    {"command": "node decompiled/roundtrip-candidates/render-resource-v10/inverse.cjs", "stdout": "h1-inverse-types exit=0\nh1-inverse-strict exit=0\n{\"selected\":17,\"matched\":17,\"mismatched\":0,\"unresolved\":0}\n", "harness_result": "completed successfully", "numeric_wrapper_exit_recorded_separately": false},
+    {"command": "node decompiled/roundtrip-candidates/render-resource-v10/validate.cjs", "stdout": "{\"validation\":\"PASS\",\"checks\":20621,\"units\":17,\"ordinary\":12,\"adapted\":5,\"accepted_archive_sha256\":\"a9ab8aea259500463d5c20656dbcafe0d2cf007dcf18c3fcf4c2ed4fe62173de\",\"build_archive_sha256\":\"c260b85f479490ab4d85f61d7f94cf1460a8a7bb02a09b78135670a1ae8553b7\"}\n", "harness_result": "completed successfully", "numeric_wrapper_exit_recorded_separately": false}
+  ],
+  "observed_target_compiler_failures": 0,
+  "retained_expected_strict_failures": [{"id": "h1-raw-strict", "native_exit": 1, "matched": 12, "mismatched": 5, "unresolved": 0, "reason": "inherited namespace spellings; fixed by audited candidate-only inverse type mapping"}],
+  "observed_setup_or_development_failures": [],
+  "target_execution": false,
+  "git_invocations": 0,
+  "delegation_invocations": 0,
+  "downloads": 0
+}

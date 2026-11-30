@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth- and eleventh-campaign admissions have added **133 new classes: 35 ordinary and 98 adapted**
+Verified ninth-, tenth- and eleventh-campaign admissions have added **150 new classes: 47 ordinary and 103 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**635 classes: 314 ordinary and 321 adapted**, approximately 3.64% of the 17,432 main-JAR
+**652 classes: 326 ordinary and 326 adapted**, approximately 3.74% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -78,6 +78,23 @@ all eight classfile byte streams, including seven zero-visit type-identity cases
 Historical timing and heap qualifications remain preserved. The nearby NBT owner
 with unsupported type annotations remains excluded, and whole-client readiness
 remains unknown.
+
+## Render/resource admitted during the tenth campaign
+
+The [fifteenth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-015.json)
+adds seventeen complete render/resource singleton source units: twelve ordinary
+compiler outputs and five namespace-adapted outputs. Independent saved-evidence
+review passed 357,570 assertions, including compiler inputs, genuine suppliers,
+selected implementation exclusions, archive CRC/member hashes and namespace gates.
+The coordinator rechecked the complete 199-file seal, all 47 audit pins, source and
+compiler input hashes, closures and strict rows. Raw strict results are 12 MATCH /
+5 MISMATCH; inverse results are 17 MATCH with no unresolved or missing entries.
+The accepted archive selects twelve raw outputs and five inverse outputs, each
+bound to its passing strict row. All inverse outputs were reserialized, including
+zero-type-visit cases. The independently checked admission chain confirms no
+overlap with the previous 635 identities. Historical timing, wrapper-receipt and
+tooling limits remain preserved. Worker PENDING labels describe the sealed
+handoff and are superseded by admission-015; whole-client readiness stays unknown.
 
 ## Network rules admitted during the tenth campaign
 

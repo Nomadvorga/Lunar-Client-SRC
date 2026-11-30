@@ -1,0 +1,681 @@
+{
+  "schema": "render-resource-v10-independent-audit-v1",
+  "status": "QUALIFIED_PASS",
+  "audit_mode": "saved evidence only; read-only historical package audit",
+  "writes": [
+    "decompiled/roundtrip-candidates/review-render-resource-v10-independent/audit-report-v4.json"
+  ],
+  "no_replay": true,
+  "package": {
+    "path": "decompiled/roundtrip-candidates/render-resource-v10",
+    "document": "fabric-mod/docs/deobfuscation/roundtrip/render-resource-v10.md",
+    "claimed_units": 17,
+    "ordinary": 12,
+    "adapted": 5,
+    "baseline_union": 598,
+    "coordinator_seal_claim": "PASS / 199 files / 199837390 bytes",
+    "inventory_sha256": "4561a16b00e6832a71cd2302bc2cfa4fbabb90839267eecf8b517e9c1b577620"
+  },
+  "summary": {
+    "checks": 357570,
+    "failures": 0,
+    "sections": [
+      {
+        "name": "package summary and sealed inventory",
+        "status": "PASS",
+        "failures": 0
+      },
+      {
+        "name": "selection, reservations, and complete-unit closure",
+        "status": "PASS",
+        "failures": 0
+      },
+      {
+        "name": "compiler receipt arguments, exits, logs, and source snapshots",
+        "status": "PASS",
+        "failures": 0
+      },
+      {
+        "name": "source bridge witnesses and actual compiler input identity",
+        "status": "PASS",
+        "failures": 0
+      },
+      {
+        "name": "dependency classpath, genuine donors, exclusions, and namespace lineage",
+        "status": "PASS",
+        "failures": 0
+      },
+      {
+        "name": "original JAR and stage/archive complete closures",
+        "status": "PASS",
+        "failures": 0
+      },
+      {
+        "name": "raw/inverse reports, selected row digests, and accepted byte gating",
+        "status": "PASS",
+        "failures": 0
+      },
+      {
+        "name": "accepted and complete-build archive bindings",
+        "status": "PASS",
+        "failures": 0
+      },
+      {
+        "name": "namespace restoration identity gates and provenance",
+        "status": "PASS",
+        "failures": 0
+      },
+      {
+        "name": "oracle identity and source differential qualification",
+        "status": "PASS",
+        "failures": 0
+      },
+      {
+        "name": "historical timing, no-runtime, and coordinator qualification witnesses",
+        "status": "PASS",
+        "failures": 0
+      }
+    ],
+    "retained_expected_failure": {
+      "id": "h1-raw-strict",
+      "native_exit": 1,
+      "matched": 12,
+      "mismatched": 5,
+      "unresolved": 0,
+      "interpretation": "expected inherited-namespace mismatch; accepted ordinary rows use raw javac bytes and five adapted rows use inverse bytes"
+    },
+    "passing_inverse": {
+      "native_exit": 0,
+      "matched": 17,
+      "mismatched": 0,
+      "unresolved": 0
+    }
+  },
+  "facts": {
+    "inventorySha256": "4561a16b00e6832a71cd2302bc2cfa4fbabb90839267eecf8b517e9c1b577620",
+    "inventoryFileCount": 199,
+    "inventoryBytes": 199837390,
+    "selectedOwners": [
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/HRIIORRRCCIIHRRIOHOHHIHROCIOHI",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/OOOIOHCCCRHHIIRHHIORRIOIRORICO",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OICHIRCRICRRCCOCCIRIIOCOOHOHCR",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/ORRHOCCIOCCOHRHRRCRHRCROROCIOI",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI"
+    ],
+    "receipts": [
+      {
+        "id": "h1-compile",
+        "kind": "target-compiler",
+        "exit": 0
+      },
+      {
+        "id": "h1-inverse-strict",
+        "kind": "strict-oracle",
+        "exit": 0
+      },
+      {
+        "id": "h1-inverse-types",
+        "kind": "candidate-namespace-restoration",
+        "exit": 0
+      },
+      {
+        "id": "h1-raw-strict",
+        "kind": "strict-oracle",
+        "exit": 1
+      },
+      {
+        "id": "java-version",
+        "kind": "toolchain-version",
+        "exit": 0
+      },
+      {
+        "id": "javac-version",
+        "kind": "toolchain-version",
+        "exit": 0
+      }
+    ],
+    "identifierChanges": 6,
+    "classpathEntries": 20369,
+    "externalEntries": 2954,
+    "namespaceEntries": 17415,
+    "classArchives": [
+      {
+        "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/classes/accepted-complete-scope.zip",
+        "sha256": "a9ab8aea259500463d5c20656dbcafe0d2cf007dcf18c3fcf4c2ed4fe62173de",
+        "entries": 17,
+        "crcChecked": 17,
+        "memberSha256Checked": 17
+      },
+      {
+        "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/classes/complete-build-snapshot.zip",
+        "sha256": "c260b85f479490ab4d85f61d7f94cf1460a8a7bb02a09b78135670a1ae8553b7",
+        "entries": 79,
+        "crcChecked": 79,
+        "memberSha256Checked": 79
+      },
+      {
+        "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/classes/h1-inverse.zip",
+        "sha256": "454b35bf0604c9bb9f03bad82147265d589cea2a93d108a0b4a05eaaec0dc38b",
+        "entries": 17,
+        "crcChecked": 17,
+        "memberSha256Checked": 17
+      },
+      {
+        "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/classes/h1-raw.zip",
+        "sha256": "144e61b3cbe57d8b9326bf72b61920d6ebe37fcc68db6b97f94c2ebedf602f38",
+        "entries": 17,
+        "crcChecked": 17,
+        "memberSha256Checked": 17
+      },
+      {
+        "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/classes/original-selected.zip",
+        "sha256": "c5dca6bcceaeabb169e7602986e0158c10cbac7abf0378cecd111881ad0b6aa0",
+        "entries": 17,
+        "crcChecked": 17,
+        "memberSha256Checked": 17
+      }
+    ],
+    "selectedDigestRows": [
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+        "classification": "ordinary",
+        "original_sha256": "edca112ab19af43da97d06cae1f9409987e3a1cac19992330c58f484c9255c59",
+        "raw_sha256": "dc0bb6dba1326bd2313f6b29b51710ffa53dbc0c721052020c8ce74ce1aa00b5",
+        "inverse_sha256": "ef4cce45812c824f6a0fb88ecccb43adf3b3104cc7a770f3ca152a299b303b4e",
+        "accepted_sha256": "dc0bb6dba1326bd2313f6b29b51710ffa53dbc0c721052020c8ce74ce1aa00b5",
+        "accepted_stage": "h1-raw"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CRIHCRIRROOHHOHCCHOCIICHHIRRHR.class",
+        "classification": "ordinary",
+        "original_sha256": "495b932ea61774d8730ce45632fe2f40d765197e18618e58d46b40889b8ffc37",
+        "raw_sha256": "1f7415d9d54d23343a8010e125a8e9abe086463c6d55c9a678cc21571b37757a",
+        "inverse_sha256": "c491f16941847d22cb52285978b754c19c8a743d7dab6411aa4bdb99ce91793d",
+        "accepted_sha256": "1f7415d9d54d23343a8010e125a8e9abe086463c6d55c9a678cc21571b37757a",
+        "accepted_stage": "h1-raw"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+        "classification": "adapted",
+        "original_sha256": "994b09ce15531163bfc92c99d47f069a4b482abba3161fb7d310aa7febf7e26d",
+        "raw_sha256": "8f31f6882f00bf9cf0c9e06e6089ac3a23575c1b7dbb0a241af010bae48fce2c",
+        "inverse_sha256": "07a882b0b28c1d5b72f566695d153007efe134dffef2c82c69bde2983a9e7be0",
+        "accepted_sha256": "07a882b0b28c1d5b72f566695d153007efe134dffef2c82c69bde2983a9e7be0",
+        "accepted_stage": "h1-inverse"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/HRIIORRRCCIIHRRIOHOHHIHROCIOHI.class",
+        "classification": "ordinary",
+        "original_sha256": "a23401aa8a076e605cf8f062dc885998f0235cc92c5b53d6969383751a74f367",
+        "raw_sha256": "8154002454bc895e250653826145efdcaa01d2e8735f2101c42a56018e33e42d",
+        "inverse_sha256": "129d4fc70d1a7e76c1f647a458ebfd45152ba15f6e44e885888385f41acdbb0e",
+        "accepted_sha256": "8154002454bc895e250653826145efdcaa01d2e8735f2101c42a56018e33e42d",
+        "accepted_stage": "h1-raw"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+        "classification": "ordinary",
+        "original_sha256": "df19deeb71a0ba2007bac66eb3e96ff1cb25d3ba24005122ad7e9ae68e521adc",
+        "raw_sha256": "61a5d889a9a9f46ea368af8f73e1f30c8bdce1aa80e520d9faabd9b4eeaf431b",
+        "inverse_sha256": "976ebc268096d93c6afb8c96853227febdc1735ef1d14b1dabfc2025877d6ee7",
+        "accepted_sha256": "61a5d889a9a9f46ea368af8f73e1f30c8bdce1aa80e520d9faabd9b4eeaf431b",
+        "accepted_stage": "h1-raw"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+        "classification": "ordinary",
+        "original_sha256": "7484234951f29370d6cd1ccb19cc4ccd2e64de95aa04c2c902058a01f0099c99",
+        "raw_sha256": "3c30c09add3ff157aac1f0db966cfaf01461e99e6300bc25b6c97661b1cfab44",
+        "inverse_sha256": "864eb3350593ad0299530fafed5512e754cf4bbbf6a9eeb50dcca0cc2a84209f",
+        "accepted_sha256": "3c30c09add3ff157aac1f0db966cfaf01461e99e6300bc25b6c97661b1cfab44",
+        "accepted_stage": "h1-raw"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/OOOIOHCCCRHHIIRHHIORRIOIRORICO.class",
+        "classification": "ordinary",
+        "original_sha256": "169c43c39dbd59e931528c4a6f5563c28fc2d73a23e5d9eeec7a5c1d3faa0844",
+        "raw_sha256": "0f21cbc22bb2b6a09dcc0563bfa4dbb1c567a731dec269c9d81056e2c1aa4fa6",
+        "inverse_sha256": "ac645b1ceeaac8cfce082a75eff8664b74c0faa365d0d9e8ab2810b1276f9c5e",
+        "accepted_sha256": "0f21cbc22bb2b6a09dcc0563bfa4dbb1c567a731dec269c9d81056e2c1aa4fa6",
+        "accepted_stage": "h1-raw"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/RRHICHRIRRRCORIIIOICHIOIROCCRO.class",
+        "classification": "adapted",
+        "original_sha256": "5a5be71a72f52a5e838d0c7b924de6b12255a53fb96476865ad44dd6db73ab94",
+        "raw_sha256": "13c6fa3e2e3d452193612d8354e18e3ae3103e907a53ed5d4c212a348710209a",
+        "inverse_sha256": "65077014454c4c1dcacd416a1e47675a50c97adbe7c2a1685a681b1b2c98c1dc",
+        "accepted_sha256": "65077014454c4c1dcacd416a1e47675a50c97adbe7c2a1685a681b1b2c98c1dc",
+        "accepted_stage": "h1-inverse"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+        "classification": "adapted",
+        "original_sha256": "c7636f126a1a282fb46950aa4abc365256811f8307a91118fdccb2a5575fa86e",
+        "raw_sha256": "612200e5773c7353edc83e3c39d444fb9a06293ce2ded0966406b092c69ea736",
+        "inverse_sha256": "78ab83e70da5be7cda20ec200ed44b6a0ace9c7c696cea8a24cf298e1d2fb21b",
+        "accepted_sha256": "78ab83e70da5be7cda20ec200ed44b6a0ace9c7c696cea8a24cf298e1d2fb21b",
+        "accepted_stage": "h1-inverse"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OICHIRCRICRRCCOCCIRIIOCOOHOHCR.class",
+        "classification": "ordinary",
+        "original_sha256": "3d8d7814b5c0c2c58975983b25109cc9ac93990b7bf31e0c0bb2dea416c9927d",
+        "raw_sha256": "e0c43cf2e1c505eca412497c6ca4c7905707be5e6e576a9812d94081dae2a1a3",
+        "inverse_sha256": "444854e37ee28e33df0ab6dd03d640905c5f626d5959b6274c35b8d8e2ba565d",
+        "accepted_sha256": "e0c43cf2e1c505eca412497c6ca4c7905707be5e6e576a9812d94081dae2a1a3",
+        "accepted_stage": "h1-raw"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+        "classification": "adapted",
+        "original_sha256": "a738f280cd7bc1006a73b7d4a0693b6d72afb237c8823652a98be4f8b18f5fa9",
+        "raw_sha256": "68990da0b9e53ca2930d729709000091bbd8b94a3d7708b4fc454e2ed6c811f6",
+        "inverse_sha256": "67457c61a08b7542c7b763af4313b031b2c507c724271f0113070127a4f5b6d1",
+        "accepted_sha256": "67457c61a08b7542c7b763af4313b031b2c507c724271f0113070127a4f5b6d1",
+        "accepted_stage": "h1-inverse"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/ORRHOCCIOCCOHRHRRCRHRCROROCIOI.class",
+        "classification": "adapted",
+        "original_sha256": "727cab2691e0c51d84c093ee2af990527ef023f003469975ef19f62ae5f32a57",
+        "raw_sha256": "abdf6cacf305d24e90cc9e424bc778691fb6ff09f9c494ceac2e708c7a119d50",
+        "inverse_sha256": "a19186406b680ebec44854c80d64668c34f923644b27b8bd7bbced55a944abe0",
+        "accepted_sha256": "a19186406b680ebec44854c80d64668c34f923644b27b8bd7bbced55a944abe0",
+        "accepted_stage": "h1-inverse"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.class",
+        "classification": "ordinary",
+        "original_sha256": "786a5a1d782f36026f61ee257727185c4a7fdd07143cc73b4c24cf369bd331cb",
+        "raw_sha256": "c8b365de80bf078726b107f23fce9f38ee9cb5ed41e7cbe1423ac582024e0173",
+        "inverse_sha256": "2b08e846f055aeaa44d2208640bc70d29eaa87a0509f5cae125a454314d2ce28",
+        "accepted_sha256": "c8b365de80bf078726b107f23fce9f38ee9cb5ed41e7cbe1423ac582024e0173",
+        "accepted_stage": "h1-raw"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+        "classification": "ordinary",
+        "original_sha256": "0accbb2f2896608c4ae310ba6b37927beafea60cebf112749d09405fddf741b7",
+        "raw_sha256": "4bbb4ca3c56dcaa06751a4c627759cfcab5f84006012249e210f9c411eca86ac",
+        "inverse_sha256": "49ff8a46e1bfacac073bb0821a915c8bc07d7c9e2ac5adc501cc644827c8ffcc",
+        "accepted_sha256": "4bbb4ca3c56dcaa06751a4c627759cfcab5f84006012249e210f9c411eca86ac",
+        "accepted_stage": "h1-raw"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+        "classification": "ordinary",
+        "original_sha256": "1840af8265a0a40150208254bf5eef4c3df7c6920361fb7300f3ac074f47fd13",
+        "raw_sha256": "1db63f5f71270a9eff14b19f9fcffaaa70d96540e7bee84e4b6aa55f48858ddc",
+        "inverse_sha256": "3c810349a0bfc0a91a3d0b6d22a57011947a582de9890ea7a5e44e2f69c21a12",
+        "accepted_sha256": "1db63f5f71270a9eff14b19f9fcffaaa70d96540e7bee84e4b6aa55f48858ddc",
+        "accepted_stage": "h1-raw"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO.class",
+        "classification": "ordinary",
+        "original_sha256": "aef9eeb9e9b7a03c1550c35b4392a095578658bfe4450e7fd5c1e660c8196825",
+        "raw_sha256": "71fec59cad5f51148d322600e04fc8a1e68426eba726744e32ac0686991bb04f",
+        "inverse_sha256": "2eddab7316ab26a15b95c307984cff064ac554aa4c86f94ec1194fe984ca4eec",
+        "accepted_sha256": "71fec59cad5f51148d322600e04fc8a1e68426eba726744e32ac0686991bb04f",
+        "accepted_stage": "h1-raw"
+      },
+      {
+        "entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI.class",
+        "classification": "ordinary",
+        "original_sha256": "c2a9b3528aa7b8a0057388c0f75315afd83900033d8c711ebac80b16b9f641af",
+        "raw_sha256": "09fddd8832046370e0ad6e0a7cfc2fc1fa9af2c7327322dfb80cd12241087eef",
+        "inverse_sha256": "8d77dea7ccc1627797023cd6b8a70dd302a99c7fe147a2998dad0c3e79782bdb",
+        "accepted_sha256": "09fddd8832046370e0ad6e0a7cfc2fc1fa9af2c7327322dfb80cd12241087eef",
+        "accepted_stage": "h1-raw"
+      }
+    ],
+    "rawMismatchEntries": [
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/ORRHOCCIOCCOHRHRRCRHRCROROCIOI.class",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+      "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/RRHICHRIRRRCORIIIOICHIOIROCCRO.class"
+    ],
+    "acceptedArchive": {
+      "sha256": "a9ab8aea259500463d5c20656dbcafe0d2cf007dcf18c3fcf4c2ed4fe62173de",
+      "entries": 17
+    },
+    "completeBuildArchive": {
+      "sha256": "c260b85f479490ab4d85f61d7f94cf1460a8a7bb02a09b78135670a1ae8553b7",
+      "entries": 79
+    },
+    "namespaceIdentity": {
+      "inverseRows": 17,
+      "inverseTypeMapVisits": 10,
+      "inverseCanonicalGates": 17,
+      "historicalClassEntries": 17432
+    },
+    "oracle": {
+      "historicalSha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+      "currentSha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87",
+      "differential": "escaping-equivalent only",
+      "diffBlocks": 1170
+    },
+    "qualifications": [
+      "Historical package evidence has current equality pins but cannot retroactively prove before-first-read timing; package itself records that qualification.",
+      "Node wrapper numeric exits were not separately captured; managed JDK child exits and logs are exact.",
+      "The saved structural report does not claim source-text identity, runtime/Fabric closure, JVM verification, native/GL behavior, pixel parity, or whole-client readiness.",
+      "Historical oracle source cc5ece... was used by the saved run; current oracle 89cd... differs only by escaping-equivalent JSON serialization code and was not rerun here.",
+      "The package baseline is 598 and is not self-admitted; a separate coordinator context is currently 635 from another contribution."
+    ]
+  },
+  "exact_reviewed_evidence": [
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-014.json",
+      "bytes": 4035,
+      "sha256": "39ac0a9de7de4b2ac46aaf901894912c7cf7a17593fb490ba71b54262cb2a6fd",
+      "role": "current coordinator admission context"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/accepted-classes.json",
+      "bytes": 59595,
+      "sha256": "ef5f71aff02ef2d08430b94b8327b9bc1190b81c6494a0a600bacd8eafd01422",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/classes/accepted-complete-scope.zip",
+      "bytes": 23355,
+      "sha256": "a9ab8aea259500463d5c20656dbcafe0d2cf007dcf18c3fcf4c2ed4fe62173de",
+      "role": "central pinned archive"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/classes/complete-build-snapshot.zip",
+      "bytes": 32987153,
+      "sha256": "c260b85f479490ab4d85f61d7f94cf1460a8a7bb02a09b78135670a1ae8553b7",
+      "role": "central pinned archive"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/classes/h1-inverse.zip",
+      "bytes": 23355,
+      "sha256": "454b35bf0604c9bb9f03bad82147265d589cea2a93d108a0b4a05eaaec0dc38b",
+      "role": "central pinned archive"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/classes/h1-raw.zip",
+      "bytes": 22678,
+      "sha256": "144e61b3cbe57d8b9326bf72b61920d6ebe37fcc68db6b97f94c2ebedf602f38",
+      "role": "central pinned archive"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/classes/original-selected.zip",
+      "bytes": 23581,
+      "sha256": "c5dca6bcceaeabb169e7602986e0158c10cbac7abf0378cecd111881ad0b6aa0",
+      "role": "selected original archive"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/h1-compile.command.json",
+      "bytes": 16289,
+      "sha256": "c5051cf3a381c769b1c1268568b1bd4f7f46a09bb5d823cb5676aebb5b4267ab",
+      "role": "native command receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/h1-compile.result.json",
+      "bytes": 410,
+      "sha256": "9215586cd948deb1e0652923b5c9ccf4955b2106d3ebb3e91e3ad4ab95b70e0b",
+      "role": "native result receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/h1-inverse-strict.command.json",
+      "bytes": 10085,
+      "sha256": "b153bd74f7a2d06cba39168ec27603648cc44dccdc3514f94c3094c3d0df32d9",
+      "role": "native command receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/h1-inverse-strict.result.json",
+      "bytes": 415,
+      "sha256": "98e05bc4a4137c2051eaab1fa1fd6f1454eb44a2ef436dd063bb557697028cb8",
+      "role": "native result receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/h1-inverse-types.command.json",
+      "bytes": 10227,
+      "sha256": "80d6ba608705741bf8e048b00c13d97f6d79a746c48fca4b6590d0e694e72ca0",
+      "role": "native command receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/h1-inverse-types.result.json",
+      "bytes": 432,
+      "sha256": "22c025d991bbe3211bae10d7fd740b6ea9c5511af20e14839ae212067ef490ef",
+      "role": "native result receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/h1-raw-strict.command.json",
+      "bytes": 9921,
+      "sha256": "f05941f445b372d848399a6ba8e1e2f5e658dca00fc2b47de1fa27c668b0fed0",
+      "role": "native command receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/h1-raw-strict.result.json",
+      "bytes": 411,
+      "sha256": "b5dc5023fee76538424ffb217c85845006330f3c3ab02ac33d17fb5a3205c9e0",
+      "role": "native result receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/java-version.command.json",
+      "bytes": 796,
+      "sha256": "49ddfb709d254a40803f23e0dffef2e956cfb0ae7986e9e12ef8d7315aa5ec8b",
+      "role": "native command receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/java-version.result.json",
+      "bytes": 414,
+      "sha256": "3be0525210d42f4157bf01506b6d5eed5b4879668e3a76531e74515d8505c477",
+      "role": "native result receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/javac-version.command.json",
+      "bytes": 798,
+      "sha256": "59ef906f736a8e4fdab105c301e38ee3e7a480d433ac8bebe52e3727070ad811",
+      "role": "native command receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/commands/javac-version.result.json",
+      "bytes": 415,
+      "sha256": "be6d90dea1353eb72b0ae66f06509d0a8449118f1c92231dbb13e443f1f1588c",
+      "role": "native result receipt"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/complete-build-snapshot.json",
+      "bytes": 43627,
+      "sha256": "c6d304b699bd97cc4840afb8ee65b693e564badf244170fe715b20d1eaf75e6d",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/dependencies/exact-external-inputs.zip",
+      "bytes": 13742492,
+      "sha256": "55e8d1dd91826f78b33064f5d0de24f8e9931b92b98075fdeee5a9d6a54b09a7",
+      "role": "central pinned archive"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/dependencies/nonselected-namespace-inputs.zip",
+      "bytes": 87135310,
+      "sha256": "96f32333ca20b6993c201a9516c861d4c4c9568a069c2ea03db3b7d82002d9f1",
+      "role": "central pinned archive"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/dependency-inputs.json",
+      "bytes": 6147482,
+      "sha256": "bf8ad94bf48ce948dde77eca332a78b8f6869fece4e3d2f5c94e834f8cdef9ce",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/h1-inverse-inventory.json",
+      "bytes": 87315,
+      "sha256": "a620ff1acc76d86cc40a9f8f5aef2e92e5c55876d8c2351d534c81092f9ec0a7",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/h1-inverse-native/audit.jsonl",
+      "bytes": 13298,
+      "sha256": "049bf542612f32c66d18e09873407b075aa588ef4ccb0cc7715cd6d796cef796",
+      "role": "candidate inverse namespace audit"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/h1-inverse-native/summary.json",
+      "bytes": 10004,
+      "sha256": "e51f0564ff707c63528fdf91077db0b914451129b2a89272e822aaf47d9ead94",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/h1-inverse-strict-full.json",
+      "bytes": 1779190,
+      "sha256": "b04f72515d8fa45114d2783b9a1d3c74ca4e0c2bf9bc11885afae52e18ad6525",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/h1-raw-inventory.json",
+      "bytes": 86378,
+      "sha256": "abbdde65999fd24cbce977d8a442dff2ab2ef0900e2448d4a6e4ea1f55aa48ef",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/h1-raw-strict-full.json",
+      "bytes": 1787285,
+      "sha256": "2ba9e4383b57e7d400fa2dd2ad8d0aa4159634b209c3c622db4a1dde019f1734",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/h1-source-archive.json",
+      "bytes": 4955,
+      "sha256": "340fa3061749e2ab7acdc56ed4bb0a0e088b570e689710c8b7792b486bf2d74b",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/orchestration-observations.json",
+      "bytes": 2836,
+      "sha256": "8801fe7468e07abba807d1b17141350d1e26f3f4c0d35c10cf5ccf09a6fd3c41",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/ordered-adaptations.json",
+      "bytes": 17368,
+      "sha256": "c27734707a116d0a6355ec14f4c14f1910f7f2fdff7ee712a219bf2ffe2a53e7",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/original-selected-archive.json",
+      "bytes": 4963,
+      "sha256": "49864e728577fce50a05298494e6fa3dddba9c8b7aaad1f6fcb31ca9bd056e76",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/reservations.json",
+      "bytes": 67511,
+      "sha256": "a8b4cca51c410069b090cdcee90875ad620d36d231841765c16059df106b3608",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/reused-namespace-audit/audit.jsonl",
+      "bytes": 12590055,
+      "sha256": "8f5d5918769c8ebdc3d700e8854f6675698511d44ce2e7779875b33a9d1a3819",
+      "role": "historical namespace-view audit"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/reused-namespace-audit/summary.json",
+      "bytes": 4776,
+      "sha256": "b94eaa7d90ca5aa20777868e79da222d911a1fdf8e88ec4ddd1f55975d3ed7c4",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/reused-offline-tools.json",
+      "bytes": 7856,
+      "sha256": "590175e1bb5df51a1a824c8206525334974234ba22684609352ee57a0b4430b2",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/selection.json",
+      "bytes": 60243,
+      "sha256": "2e8e3dbb0a9020680922cd3c48df17311c1426fce90306071874f66a038653ee",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/evidence/source-identifier-bridges.json",
+      "bytes": 22892,
+      "sha256": "4155d955066e25beb8a9207818cb44f45513a117cf8c1d8dbecdd779fcc1e8f0",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/inventory.json",
+      "bytes": 100409,
+      "sha256": "4561a16b00e6832a71cd2302bc2cfa4fbabb90839267eecf8b517e9c1b577620",
+      "role": "sealed inventory"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/ledger.json",
+      "bytes": 55322,
+      "sha256": "7ef36943272616aa8a2ef5871c9fd077108dbb5b6c055b2127c1833810df2dae",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/result.json",
+      "bytes": 111395,
+      "sha256": "71bdfed1727154d166912b5828997241f37a6c587da7945f45a4709b238821c3",
+      "role": "reviewed JSON evidence"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v8/evidence/namespace-config.json",
+      "bytes": 237673,
+      "sha256": "2e9eebb5d5cce64cef82cede547c138f624848eea49e7173e83c4c774eca5f90",
+      "role": "historical namespace config"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/verified-source-bundle-v6/payload/evidence/cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991/RecoveredClassVerifier.java",
+      "bytes": 73086,
+      "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+      "role": "historical oracle source"
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/render-resource-v10.md",
+      "bytes": 8546,
+      "sha256": "aea617524d73853eea1f17675f1839379fd840b4b1d7dcbb116944e670b73d85",
+      "role": "matching sealed document"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+      "bytes": 73393,
+      "sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87",
+      "role": "current oracle source"
+    },
+    {
+      "path": "lunar-original.jar",
+      "bytes": 58984756,
+      "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+      "role": "central pinned archive"
+    }
+  ],
+  "findings": [],
+  "qualifications": [
+    "Historical package evidence has current equality pins but cannot retroactively prove before-first-read timing; package itself records that qualification.",
+    "Node wrapper numeric exits were not separately captured; managed JDK child exits and logs are exact.",
+    "The saved structural report does not claim source-text identity, runtime/Fabric closure, JVM verification, native/GL behavior, pixel parity, or whole-client readiness.",
+    "Historical oracle source cc5ece... was used by the saved run; current oracle 89cd... differs only by escaping-equivalent JSON serialization code and was not rerun here.",
+    "The package baseline is 598 and is not self-admitted; a separate coordinator context is currently 635 from another contribution."
+  ],
+  "reviewed_paths_discovered": {
+    "command_receipts": "evidence/commands/*.command.json with paired *.result.json and stdout/stderr logs",
+    "absent_guessed_names": [
+      "evidence/archives.json",
+      "evidence/stages.json",
+      "evidence/command-receipts.json"
+    ]
+  },
+  "generated_utc": "2026-11-30T16:50:38.706Z"
+}
