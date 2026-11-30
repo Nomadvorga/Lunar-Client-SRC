@@ -1,11 +1,31 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Independent review has admitted **96 new classes: seven ordinary and 89 adapted**
-from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common and configuration proposals. The current disjoint total is
-**598 classes: 286 ordinary and 312 adapted**, approximately 3.43% of the 17,432 main-JAR
+Independent review has admitted **102 new classes: twelve ordinary and 90 adapted**
+from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration and client-value proposals. The current disjoint total is
+**604 classes: 291 ordinary and 313 adapted**, approximately 3.46% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
+
+## Client values admitted during the tenth campaign
+
+The append-only [coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-001.json)
+admits six complete singleton source units: five ordinary and one adapted.
+The independent review checks 3,594 saved-evidence assertions against the
+598-class baseline, with no overlap. Coordinator checks passed for the complete
+197-file proposal seal (including its matching document), nine-file review seal,
+and read-only terminal validator with 49 distinct evidence references.
+The complete successful compiler emits six classes; raw strict results are
+5 MATCH / 1 MISMATCH, and final results are 6 MATCH. Only one class changes,
+with two dead-local frame changes and four removed slots. Non-StackMap bytes
+are independently preserved. The seven-member original comparison archive is
+joined exactly to canonical original JAR members; its unselected ring-buffer
+member and the unsupported tri-state owner are not admitted.
+Historical 768 MiB heaps exceed current campaign limits and remain qualified,
+as do late/corrected pins, reconstructed ignore-before evidence and the known
+nonsemantic ignore-policy drift. No native compiler, adapter or oracle was
+replayed. The immutable source-bundle task still targets its 598-class launch
+baseline. Full-client readiness remains unknown.
 
 The [eighth coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-008.json)
 preserves the baseline index reference, seven accepted contributions and three
@@ -16,8 +36,9 @@ and [fourth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admi
 plus the [fifth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-005.json)
 and [sixth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-006.json),
 plus the [seventh ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-007.json),
-remain byte-identical. Ten of fourteen source assignments have been reviewed;
-the other four await independent
+remain byte-identical. That historical ledger covers ten of fourteen source
+assignments; the later client-values admission raises the reviewed count to
+eleven. The other three await independent
 review. Historical launch baselines are not used as current totals.
 
 ## Configuration: one complete adapted source unit

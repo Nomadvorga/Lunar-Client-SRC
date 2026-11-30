@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {root,own,build,pin,json,write,walk,run,sha} from './evidence-lib.mjs';
+import {archive} from './archive.mjs';
+import {inventory,strict,jdk} from './pipeline.mjs';
+const id='subset01',tb=build+'/'+id,ev=own+'/evidence/'+id;
+const c=JSON.parse(fs.readFileSync(ev+'/compile-result.json','utf8'));if(c.compileReceipt.exitCode!==0||c.closure.missing.length||c.closure.unexpected.length)throw Error('Subset did not compile complete');
+const tool=own+'/tools/NativeNoopAudit.java';pin(tool,'new identity-only audit helper source','before-execution');fs.mkdirSync(build+'/noop-tools',{recursive:true});
+const tc=run('noop-helper-compile',jdk+'/bin/javac.exe',['--release','17','-proc:none','-implicit:none','-g:none','-encoding','UTF-8','-classpath',build+'/empty-sourcepath','-sourcepath',build+'/empty-sourcepath','-d',build+'/noop-tools',tool],'helper-compiler');
+archive(own+'/evidence/noop-helper-classes.jar',walk(build+'/noop-tools').filter(p=>p.endsWith('.class')).map(p=>({name:path.relative(build+'/noop-tools',p).replaceAll('\\','/'),bytes:fs.readFileSync(p)})));if(tc.exitCode!==0)throw Error('Noop helper compile failed');
+json(ev+'/native-noop-derivation.json',{reason:'The unchanged synthetic-method restorer rejects no method rules. No selected raw class has any synthetic member and no alias/capture bridge was used. NativeNoopAudit performs exact byte copies and reads each back, verifies all class framing and zero applicable synthetic members, and never parses an original.',failedToolReceipt:own+'/evidence/native/subset01-synthetic-names.receipt.json',failedToolExit:1,failedStageOutputAbsent:!fs.existsSync(tb+'/names'),noFailedTransformPromoted:true,originalSelectedOutputFallback:false});
+function save(name,dir,status,audit){const inv=inventory(dir),a=archive(ev+'/'+name+'.jar',inv.map(r=>({name:r.entry,bytes:fs.readFileSync(dir+'/'+r.entry)})));json(ev+'/'+name+'-classes.json',{completeEmittedClasses:inv,archive:a});return {name,status,classRoot:dir,inventory:inv,archive:a,audit};}
+let input=tb+'/raw';const stages=[{order:0,...c.stages[0],status:'SUCCESSFUL_JAVAC_OUTPUT'}];
+for(const [i,name]of ['namespace','synthetic-names','captured-fields'].entries()){
+  const output=tb+'/noop-'+name,audit=ev+'/'+name+'-native-noop-audit.json';const r=run(id+'-noop-'+name,jdk+'/bin/java.exe',['-Xmx512m','-cp',build+'/noop-tools','NativeNoopAudit',name,input,output,audit],'native-identity-stage');if(r.exitCode!==0)throw Error('Native no-op rejected');stages.push({order:i+1,...save('noop-'+name,output,'NOOP_NATIVE_AUDITED',audit),nativeExit:r.exitCode});input=output;
+}
+const context=JSON.parse(fs.readFileSync(own+'/evidence/helper-context.json','utf8')),toolsCp=[build+'/tools',...context.orderedClasspath].join(path.delimiter);
+const sr=run(id+'-frame-snapshot',jdk+'/bin/java.exe',['-Xmx768m','-cp',toolsCp,'PruneDeadFrameLocals','--snapshot','--input',input,'--report',tb+'/frame-input.tsv'],'transform-snapshot');if(sr.exitCode!==0)throw Error('Frame snapshot failure');write(ev+'/frame-input.tsv',fs.readFileSync(tb+'/frame-input.tsv'));
+pin(root+'/fabric-mod/tools/deobfuscation/PruneDeadFrameLocals.java','unchanged candidate-only frame pruner','before-execution');
+const pr=run(id+'-prune-frames',jdk+'/bin/java.exe',['-Xmx768m','-cp',toolsCp,'PruneDeadFrameLocals','--input',input,'--expect-input',tb+'/frame-input.tsv','--source',root+'/fabric-mod/tools/deobfuscation/PruneDeadFrameLocals.java','--encoding','compact','--output',tb+'/frames','--report',tb+'/frame-report.json'],'transform-frame-pruner');if(fs.existsSync(tb+'/frame-report.json'))write(ev+'/frame-report.json',fs.readFileSync(tb+'/frame-report.json'));
+const frame=save('frames',tb+'/frames',pr.exitCode===0?'NATIVE_AUDITED':'REJECTED',ev+'/frame-report.json');stages.push({order:4,...frame,nativeExit:pr.exitCode});
+const finalStrict=frame.inventory.length?strict(id,'final',tb+'/frames'):null;
+const result={id,compilerExit:c.compileReceipt.exitCode,stages,frameExit:pr.exitCode,finalStrict,allClassesAccounted:frame.inventory.length===c.closure.actual.length,earlierFailedStage:{name:'RestoreSyntheticMethodNames-empty-mapping',exitCode:1,accepted:false}};json(ev+'/adapted-result.json',result);json(ev+'/ordered-stages.json',{compilerExit:c.compileReceipt.exitCode,stageOrder:['raw','namespace','synthetic-names','captured-fields','frames','strict-final'],stages:stages.map(s=>({order:s.order,name:s.name,status:s.status,nativeExit:s.nativeExit??null,classCount:s.inventory.length,archive:s.archive,audit:s.audit??null})),finalStrict:finalStrict?{path:finalStrict.path,sha256:finalStrict.sha256,exitCode:finalStrict.exitCode}:null});
+console.log(JSON.stringify({frameExit:pr.exitCode,final:finalStrict?.report.results.map(r=>({entry:r.entry,status:r.status,differences:r.differences})),allClassesAccounted:result.allClassesAccounted},null,2));

@@ -1,0 +1,27 @@
+{
+  "failures": [
+    {
+      "command": [
+        "python",
+        "--version"
+      ],
+      "exitCode": 1,
+      "phase": "environment discovery",
+      "reason": "WindowsApps Python execution alias has no installed Python; no target invocation."
+    },
+    {
+      "command": [
+        "node",
+        "decompiled/roundtrip-candidates/client-values-v9/prepare.mjs"
+      ],
+      "exitCode": 1,
+      "phase": "dependency preparation",
+      "reason": "The annotation-only declaration guard rejected the genuinely required javax/annotation/meta/When enum. No compiler, oracle, or transform had run. The original-selected archive, selection and sources were already written and are preserved.",
+      "stderr": "Error: Nonannotation dependency javax/annotation/meta/When.class at prepare.mjs:31:241",
+      "recovery": "Continue from existing selected scope; permit the exact required enum as a genuine declaration supplier, without target implementations."
+    }
+  ],
+  "limitations": [
+    "Initial tool read failures are preserved in initial-pins.json. Shell tool calls before the native ledger have numeric exits from tool results, but their start/finish timestamps were not captured. No timings are invented."
+  ]
+}

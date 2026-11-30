@@ -1,0 +1,55 @@
+# Local agent state.
+/.mlai/
+/.omnirush/
+/.opencode/
+
+# Dependencies, build products, and local runtime state.
+**/node_modules/
+**/.gradle/
+**/.gradle-user/
+**/build/
+**/run/
+**/logs/
+**/.browser/
+**/.idea/
+**/.vscode/
+*.iml
+*.log
+!/decompiled/roundtrip-candidates/*/evidence/**/*.log
+!/decompiled/roundtrip-candidates/input-controls-v7/evidence/logs/
+!/decompiled/roundtrip-candidates/input-controls-v8/evidence/logs/
+!/decompiled/roundtrip-candidates/verified-source-bundle-v7/payload/**/*.log
+!/decompiled/roundtrip-candidates/dependency-inputs-v5/*.log
+!/decompiled/roundtrip-candidates/verified-source-bundle-v5/payload/**/
+!/decompiled/roundtrip-candidates/verified-source-bundle-v5/payload/**/*.log
+!/decompiled/roundtrip-candidates/adapted-ledger-v5/**/*.log
+!/decompiled/roundtrip-candidates/fps-v2/alias-experiment/evidence/**/*.log
+*.class
+hs_err_pid*
+replay_pid*
+.DS_Store
+Thumbs.db
+
+# Downloaded test dependencies are restored by ProductionSmoke.java.
+/fabric-mod/tools/production-smoke/libraries/
+
+# Local credentials must never be part of the source backup.
+.env
+.env.*
+!.env.example
+!.env.sample
+*.jks
+*.keystore
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Accidental shell output, unrelated to the project.
+/ui-recovery/({text
+
+# Byte-pinned source bundles may preserve historical build-path evidence.
+!/decompiled/verified-source-bundles/**/
+!/decompiled/verified-source-bundles/**/*.log
+!/decompiled/roundtrip-candidates/verified-source-bundle-v6/payload/**/*.log
+!/decompiled/roundtrip-candidates/verified-source-bundle-v6/payload-addendum/**/*.log
