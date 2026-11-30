@@ -1,0 +1,98 @@
+{
+  "scope": "agent45-w06-three-ordinary-apollo-interfaces",
+  "previous": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-019.json",
+  "accepted": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w06-accepted-classes.json",
+  "output": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-020.json",
+  "counts": [
+    3,
+    0,
+    3
+  ],
+  "policy": "resolved-class-structure-v1",
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "oracle_source_sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+  "verifier_source_sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87",
+  "seals": [
+    {
+      "inventory": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w06-normalized-inventory.json",
+      "owned": [
+        "decompiled/roundtrip-candidates/agent45/w06",
+        "fabric-mod/docs/deobfuscation/roundtrip/agent45-w06.md"
+      ]
+    }
+  ],
+  "reviewed_evidence": [
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/inventory.json",
+      "sha256": "786a9135968a35020d68b68c0c0f4557e3422a93e9ef1a554e746e981897269c",
+      "bytes": 5895
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/README.md",
+      "sha256": "ac7f6523b6668b08f8220507016df924213b67462bbfc85dc6847d770bdabf03",
+      "bytes": 806
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/evidence/roundtrip-summary.json",
+      "sha256": "fcad51a36a1685d3b4859bc62340239dfad6aec7ecf8f968e7da1d2b49accaca",
+      "bytes": 6055
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/evidence/strict-report.json",
+      "sha256": "10ce6e4d1472713a9d7adcdbe63b04b512584e10bdaa78f03a34477f6fcf4750",
+      "bytes": 1775996
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/evidence/controlled-run-record.json",
+      "sha256": "5cb3ad4a141330eb23f52f31dbb1b4d160032db620b12755414b3cd56461d599",
+      "bytes": 5286
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/evidence/compile-plan.json",
+      "sha256": "4cc1e6551d6f385b12b53e834900786f2d8e13002ddb0600c4ccf7a55d8802d8",
+      "bytes": 2814
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/evidence/verification-plan.json",
+      "sha256": "a92692f5815202ce521891800d2fd3d7af7d8a7c4e8e4d7f10dcf161f52c523e",
+      "bytes": 1794
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/evidence/javac-sources.args",
+      "sha256": "1d9c594da7a78b139672254bbed639fea4079e7681f97c4fc16cb8122edb469d",
+      "bytes": 557
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/evidence/javac-command.cmd",
+      "sha256": "c1f68a1418c7e97fdad6e2f154db88888df747fb70fefa6c7b906b545064b6de",
+      "bytes": 874
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/evidence/java-version.txt",
+      "sha256": "a8c394dbf6548b7aeccd160b5bb15abf9c9df86e969234a0deafe7c9ebf4e567",
+      "bytes": 193
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/evidence/compile-attempt-001.json",
+      "sha256": "a86b4cb9ecc55184c30a7f73db59e647ca8af664551dec4a182fab6cba23c616",
+      "bytes": 585
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/agent45/w06/evidence/compile-attempt-001.stderr.txt",
+      "sha256": "8557f029ad06e3eddefb058e29cfcf0e389e811bb51a7f19ebc7e03ffca6602e",
+      "bytes": 270
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w06-normalized-inventory.json",
+      "sha256": "63f3b33617752cb59b353e87de2395a253e8bd4ec79ae618698bd493ed492b68",
+      "bytes": 6441
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+      "sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87",
+      "bytes": 73393
+    }
+  ],
+  "proof_review": "Coordinator verified every worker inventory row and current package file, adding the worker inventory itself and this handoff to a normalized exhaustive seal. The three source snapshots were byte-compared to raw sources; saved compiler receipts, full strict report counters and rows, complete singleton emissions, original/recompiled hashes, and independently extracted original JAR entries were checked. The worker shard snapshot places each owner in w06 and has no admitted, pending, or reserved collision at its frozen checkpoint652. Append-only current-ledger disjointness is enforced against admissions-019. No compiler, verifier, transformation or target execution was rerun.",
+  "qualifications": "Three ordinary singleton Apollo contract interfaces only. The first compiler attempt failed because Windows backslash paths were interpreted as escapes; the retained forward-slash retry succeeded. Original-only classes were not verified, output bytes are not claimed identical to the original classfiles, and no runtime, external linkage, dependency/runtime closure, standalone client build or whole-client readiness is established; readiness remains UNKNOWN."
+}

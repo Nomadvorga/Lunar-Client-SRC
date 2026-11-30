@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **159 new classes: 56 ordinary and 103 adapted**
+Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **162 new classes: 59 ordinary and 103 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network, render/resource and Apollo contract proposals. The current disjoint total is
-**661 classes: 335 ordinary and 326 adapted**, approximately 3.79% of the 17,432 main-JAR
+**664 classes: 338 ordinary and 326 adapted**, approximately 3.81% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -611,3 +611,20 @@ owner failed both retained compile attempts and remains excluded.
 This structural admission does not establish source-text identity, runtime
 behavior, dependency/runtime closure, standalone client compilation or
 whole-client readiness; readiness remains UNKNOWN.
+
+## Agent45 w06: three ordinary Apollo contract interfaces
+
+The [twentieth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-020.json)
+adds `ResetNametagMessageOrBuilder`, `ResetStopwatchMessageOrBuilder` and
+`TransferResponseOrBuilder` as ordinary singleton source units. Each candidate
+source copy matches its pinned raw source and compiler input. The retained
+Java 8 retry compiled all three classes with exit 0; the unchanged strict
+verifier exited 0 with three selected matches, no mismatch, unresolved or
+missing rows, and no errors. The initial compiler attempt failed because
+Windows backslash paths were interpreted as escapes; its receipt and
+diagnostics remain preserved.
+
+The result is scoped to those three classes. Original-only classes were not
+verified, output bytes are not claimed identical to the originals, and no
+runtime, external linkage, dependency/runtime closure, standalone client
+build or whole-client readiness is established; readiness remains UNKNOWN.

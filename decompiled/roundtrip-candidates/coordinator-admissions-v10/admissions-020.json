@@ -1,0 +1,52 @@
+{
+  "schema": "append-only-recovery-admission-v1",
+  "status": "ADMITTED_WITH_PRESERVED_QUALIFICATIONS",
+  "previous": {
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-019.json",
+    "sha256": "bb7f6a77416c22c2e8e301076039d2f3c53f1df9adb6ae6f4fd16be354a82507",
+    "bytes": 3053,
+    "ordinary": 335,
+    "adapted": 326,
+    "union": 661
+  },
+  "contribution": {
+    "scope": "agent45-w06-three-ordinary-apollo-interfaces",
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w06-accepted-classes.json",
+    "sha256": "1a559de2ae23c71a2e9ca1e1c681a29beec98a81a5cf4d7bb299a3efa215181a",
+    "new_ordinary": 3,
+    "new_adapted": 0,
+    "new_union": 3,
+    "complete_source_units": 3,
+    "duplicate_identities": []
+  },
+  "coordinator_checks": {
+    "seals": [
+      {
+        "schema": "coordinator-recovery-seal-check-v1",
+        "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+        "inventory": "decompiled/roundtrip-candidates/coordinator-admissions-v10/agent45-w06-normalized-inventory.json",
+        "inventory_sha256": "63f3b33617752cb59b353e87de2395a253e8bd4ec79ae618698bd493ed492b68",
+        "owned_paths": [
+          "decompiled/roundtrip-candidates/agent45/w06",
+          "fabric-mod/docs/deobfuscation/roundtrip/agent45-w06.md"
+        ],
+        "files": 27,
+        "bytes": 1806172,
+        "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+      }
+    ],
+    "pinned_evidence_references": 26,
+    "disjoint_union": true,
+    "proof_review": "Coordinator verified every worker inventory row and current package file, adding the worker inventory itself and this handoff to a normalized exhaustive seal. The three source snapshots were byte-compared to raw sources; saved compiler receipts, full strict report counters and rows, complete singleton emissions, original/recompiled hashes, and independently extracted original JAR entries were checked. The worker shard snapshot places each owner in w06 and has no admitted, pending, or reserved collision at its frozen checkpoint652. Append-only current-ledger disjointness is enforced against admissions-019. No compiler, verifier, transformation or target execution was rerun.",
+    "native_measurements_replayed": 0
+  },
+  "current": {
+    "ordinary": 338,
+    "adapted": 326,
+    "union": 664
+  },
+  "main_jar_classes": 17432,
+  "whole_client_readiness": "UNKNOWN",
+  "qualifications": "Three ordinary singleton Apollo contract interfaces only. The first compiler attempt failed because Windows backslash paths were interpreted as escapes; the retained forward-slash retry succeeded. Original-only classes were not verified, output bytes are not claimed identical to the original classfiles, and no runtime, external linkage, dependency/runtime closure, standalone client build or whole-client readiness is established; readiness remains UNKNOWN.",
+  "qualification": "The sealed native/review handoffs retain all historical limits. Structural coverage does not establish complete original source text, runtime equivalence or a standalone client build."
+}
