@@ -10,7 +10,7 @@ const read = p => fs.readFileSync(path.resolve(root, p));
 const json = p => JSON.parse(read(p).toString('utf8').replace(/^\uFEFF/, ''));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const ref = p => ({path: p, sha256: sha(read(p)), bytes: read(p).length});
-const rows = a => Array.isArray(a.classes) ? a.classes : a.accepted;
+const rows = a => Array.isArray(a.classes) ? a.classes : (Array.isArray(a.accepted) ? a.accepted : a.entries);
 const spec = json(process.argv[2]);
 assert(spec.proof_review && spec.qualifications && spec.output && spec.previous);
 assert(!fs.existsSync(path.resolve(root, spec.output)), 'Append-only output already exists');
