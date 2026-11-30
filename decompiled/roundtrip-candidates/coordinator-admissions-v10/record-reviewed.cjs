@@ -51,7 +51,7 @@ for (const c of classes) {
   if (pipeline === 'ordinary') ordinary++;
   else { assert.equal(pipeline, 'adapted'); adapted++; }
 }
-const sourceUnits = accepted.new_complete_source_units ?? accepted.sourceUnits ?? accepted.completeSourceUnits;
+const sourceUnits = accepted.new_complete_source_units ?? accepted.sourceUnits ?? accepted.completeSourceUnits ?? accepted.complete_source_units;
 assert.deepEqual([ordinary, adapted, sourceUnits], spec.counts);
 // Rehash all explicit pinned evidence references in the accepted handoff.
 const checked = new Set();

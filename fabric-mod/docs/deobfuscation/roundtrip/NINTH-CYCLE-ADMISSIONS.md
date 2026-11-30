@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth- and tenth-campaign admissions have added **120 new classes: 24 ordinary and 96 adapted**
+Verified ninth- and tenth-campaign admissions have added **121 new classes: 24 ordinary and 97 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**622 classes: 303 ordinary and 319 adapted**, approximately 3.57% of the 17,432 main-JAR
+**623 classes: 303 ordinary and 320 adapted**, approximately 3.57% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -133,6 +133,21 @@ This is an editor helper only, not a complete editor or HUD feature. Historical
 pin timing qualifications remain; compile-time inheritance/annotation suppliers
 do not establish runtime dependency closure. Original source text, runtime
 behavior and whole-client readiness remain unproven.
+
+## Apollo runtime: NetworkTypes codec helper
+
+The [ninth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-009.json)
+adds one adapted `NetworkTypes` codec source unit. The saved JDK 8 compiler
+receipt reports exit 0 and a complete one-class emission. The raw full strict
+comparison retains one StackMap-only mismatch; the existing candidate-only
+dead-local/frame adapter changed ten frames and pruned ten slots, and the
+unchanged adapted full report has 1 MATCH with no mismatch, unresolved, missing
+or error results. Independent byte-preservation evidence records the constant
+pool, instructions, maxima, exception tables and non-StackMap bytes unchanged.
+The selected implementation is excluded from the 674-entry genuine declaration
+supplier archive. Historical driver-custody and wrapper-stream qualifications
+remain; runtime/dependency behavior, full Apollo source closure and whole-client
+readiness are not established.
 
 ## Configuration: one complete adapted source unit
 

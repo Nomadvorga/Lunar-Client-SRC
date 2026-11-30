@@ -80,10 +80,10 @@ and whole-client parity. UI byte checks are documented in
 Current acceleration tooling and the correction of earlier unsupported readiness
 estimates are documented in
 `fabric-mod/docs/deobfuscation/roundtrip/ACCELERATION-RESEARCH.md`. The current
-coordinator-verified structural confirmation covers 622 of 17,432 original classes
+coordinator-verified structural confirmation covers 623 of 17,432 original classes
 (approximately 3.57%); whole-client readiness remains unknown. The latest
 append-only admission is
-`decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-008.json`.
+`decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-009.json`.
 Incremental
 ninth-cycle admissions are recorded in
 `fabric-mod/docs/deobfuscation/roundtrip/NINTH-CYCLE-ADMISSIONS.md`.

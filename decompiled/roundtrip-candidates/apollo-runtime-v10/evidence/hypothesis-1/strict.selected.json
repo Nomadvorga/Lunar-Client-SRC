@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "tool": "RecoveredClassVerifier",
+  "policy": "resolved-class-structure-v1",
+  "scope": "exact relative .class entries present in recompiled directory; no multi-release overlay",
+  "target_classes_loaded_or_executed": false,
+  "selected_scope_matches": false,
+  "whole_original_jar_proven": false,
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "original_class_entries": 17432,
+  "selected": 1,
+  "matched": 0,
+  "mismatched": 1,
+  "original_missing": 0,
+  "unresolved": 0,
+  "original_only_count": 17431,
+  "errors": [],
+  "results": [
+    {
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "original": "[[0,7,[],[]],[0,14,[],[]],[0,21,[],[]],[250,28,[],[]]]",
+          "fact": "method/[\"fromProtobuf\",\"(Lcom/lunarclient/apollo/common/v1/Icon;)Lcom/lunarclient/apollo/common/icon/Icon;\"]/Code/StackMapTable",
+          "recompiled": "[[0,7,[],[]],[0,14,[],[]],[0,21,[],[]],[0,28,[],[]]]"
+        },
+        {
+          "original": "[[255,20,[[0],[7,[7,[1,\"com/lunarclient/apollo/common/icon/ItemStackIcon$ItemStackIconBuilder\"]]]],[]]]",
+          "fact": "method/[\"fromProtobuf\",\"(Lcom/lunarclient/apollo/common/v1/ItemStackIcon;)Lcom/lunarclient/apollo/common/icon/ItemStackIcon;\"]/Code/StackMapTable",
+          "recompiled": "[[252,20,[[7,[7,[1,\"com/lunarclient/apollo/common/icon/ItemStackIcon$ItemStackIconBuilder\"]]]],[]]]"
+        },
+        {
+          "original": "[[255,17,[[0],[7,[7,[1,\"com/lunarclient/apollo/common/profile/Profile$ProfileBuilder\"]]]],[]]]",
+          "fact": "method/[\"fromProtobuf\",\"(Lcom/lunarclient/apollo/common/v1/Profile;)Lcom/lunarclient/apollo/common/profile/Profile;\"]/Code/StackMapTable",
+          "recompiled": "[[252,17,[[7,[7,[1,\"com/lunarclient/apollo/common/profile/Profile$ProfileBuilder\"]]]],[]]]"
+        },
+        {
+          "original": "[[0,24,[],[]],[250,41,[],[]]]",
+          "fact": "method/[\"fromProtobuf\",\"(Lcom/lunarclient/apollo/packetenrichment/v1/RayTraceResult;)Lcom/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult;\"]/Code/StackMapTable",
+          "recompiled": "[[0,24,[],[]],[0,41,[],[]]]"
+        },
+        {
+          "original": "[[252,12,[[7,[7,[1,\"com/lunarclient/apollo/common/v1/Icon$Builder\"]]]],[]],[0,22,[],[]],[0,32,[],[]],[250,42,[],[]],[255,56,[[0],[7,[7,[1,\"com/lunarclient/apollo/common/v1/Icon$Builder\"]]]],[]]]",
+          "fact": "method/[\"toProtobuf\",\"(Lcom/lunarclient/apollo/common/icon/Icon;)Lcom/lunarclient/apollo/common/v1/Icon;\"]/Code/StackMapTable",
+          "recompiled": "[[252,12,[[7,[7,[1,\"com/lunarclient/apollo/common/v1/Icon$Builder\"]]]],[]],[0,22,[],[]],[0,32,[],[]],[0,42,[],[]],[0,56,[],[]]]"
+        },
+        {
+          "original": "[[252,16,[[7,[7,[1,\"com/lunarclient/apollo/common/v1/ItemStackIcon$Builder\"]]]],[]],[255,25,[[0],[7,[7,[1,\"com/lunarclient/apollo/common/v1/ItemStackIcon$Builder\"]]]],[]]]",
+          "fact": "method/[\"toProtobuf\",\"(Lcom/lunarclient/apollo/common/icon/ItemStackIcon;)Lcom/lunarclient/apollo/common/v1/ItemStackIcon;\"]/Code/StackMapTable",
+          "recompiled": "[[252,16,[[7,[7,[1,\"com/lunarclient/apollo/common/v1/ItemStackIcon$Builder\"]]]],[]],[0,25,[],[]]]"
+        },
+        {
+          "original": "[[255,17,[[0],[7,[7,[1,\"com/lunarclient/apollo/common/v1/Profile$Builder\"]]]],[]]]",
+          "fact": "method/[\"toProtobuf\",\"(Lcom/lunarclient/apollo/common/profile/Profile;)Lcom/lunarclient/apollo/common/v1/Profile;\"]/Code/StackMapTable",
+          "recompiled": "[[252,17,[[7,[7,[1,\"com/lunarclient/apollo/common/v1/Profile$Builder\"]]]],[]]]"
+        },
+        {
+          "original": "[[252,28,[[7,[7,[1,\"com/lunarclient/apollo/packetenrichment/v1/RayTraceResult$Builder\"]]]],[]],[255,50,[[0],[7,[7,[1,\"com/lunarclient/apollo/packetenrichment/v1/RayTraceResult$Builder\"]]]],[]],[0,54,[],[]]]",
+          "fact": "method/[\"toProtobuf\",\"(Lcom/lunarclient/apollo/module/packetenrichment/raytrace/RayTraceResult;)Lcom/lunarclient/apollo/packetenrichment/v1/RayTraceResult;\"]/Code/StackMapTable",
+          "recompiled": "[[252,28,[[7,[7,[1,\"com/lunarclient/apollo/packetenrichment/v1/RayTraceResult$Builder\"]]]],[]],[0,50,[],[]],[0,54,[],[]]]"
+        }
+      ],
+      "recompiled_sha256": "2e4bd90904ba1fcbc925783709ef1595f6be9daf72749ecf2c99e30e3096c38e",
+      "original_sha256": "7b014c49a2c20d9fcf2385bc7b53477b8e3edc23532b362da7b35ee53c9c2493",
+      "entry": "com/lunarclient/apollo/network/NetworkTypes.class"
+    }
+  ],
+  "ignored": [
+    "SourceFile",
+    "SourceDebugExtension",
+    "LineNumberTable",
+    "LocalVariableTable",
+    "LocalVariableTypeTable",
+    "unused constant-pool entries",
+    "constant-pool numbering",
+    "member declaration order",
+    "ldc versus ldc_w encoding",
+    "switch padding"
+  ],
+  "limits": [
+    "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+    "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+    "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+    "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+  ],
+  "originalOnlyOmission": {
+    "count": 17431,
+    "fullReport": "decompiled/roundtrip-candidates/apollo-runtime-v10/evidence/hypothesis-1/strict.full.json.gz",
+    "sha256": "284ee4f321841565b0a6fa006d189e09068ebb6333921ab5892075f3c17176a4"
+  }
+}

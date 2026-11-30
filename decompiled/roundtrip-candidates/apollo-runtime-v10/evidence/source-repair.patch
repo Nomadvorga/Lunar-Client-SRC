@@ -1,0 +1,58 @@
+--- decompiled/render-complete/raw/com/lunarclient/apollo/network/NetworkTypes.java
++++ decompiled/roundtrip-candidates/apollo-runtime-v10/sources/com/lunarclient/apollo/network/NetworkTypes.java
+@@ -8,7 +8,6 @@
+ import com.lunarclient.apollo.common.ApolloEntity;
+ import com.lunarclient.apollo.common.cuboid.Cuboid3D;
+ import com.lunarclient.apollo.common.icon.AdvancedResourceLocationIcon;
+-import com.lunarclient.apollo.common.icon.ItemStackIcon;
+ import com.lunarclient.apollo.common.location.ApolloBlockLocation;
+ import com.lunarclient.apollo.common.location.ApolloLocation;
+ import com.lunarclient.apollo.common.location.ApolloPlayerLocation;
+@@ -22,7 +21,6 @@
+ import com.lunarclient.apollo.common.v1.ItemStackIcon;
+ import com.lunarclient.apollo.common.v1.Location;
+ import com.lunarclient.apollo.common.v1.PlayerLocation;
+-import com.lunarclient.apollo.common.v1.Profile;
+ import com.lunarclient.apollo.common.v1.ResourceLocationIcon;
+ import com.lunarclient.apollo.common.v1.SimpleResourceLocationIcon;
+ import com.lunarclient.apollo.common.v1.Uuid;
+@@ -35,7 +33,6 @@
+ import com.lunarclient.apollo.packetenrichment.v1.BlockHit;
+ import com.lunarclient.apollo.packetenrichment.v1.EntityHit;
+ import com.lunarclient.apollo.packetenrichment.v1.Miss;
+-import com.lunarclient.apollo.packetenrichment.v1.RayTraceResult;
+ import com.lunarclient.apollo.util.Ranges;
+ import java.util.UUID;
+ 
+@@ -97,7 +94,7 @@
+     }
+ 
+     public static com.lunarclient.apollo.packetenrichment.v1.RayTraceResult toProtobuf(RayTraceResult rayTraceResult) {
+-        RayTraceResult.Builder builder = com.lunarclient.apollo.packetenrichment.v1.RayTraceResult.newBuilder();
++        com.lunarclient.apollo.packetenrichment.v1.RayTraceResult.Builder builder = com.lunarclient.apollo.packetenrichment.v1.RayTraceResult.newBuilder();
+         if (rayTraceResult instanceof BlockHitResult) {
+             BlockHitResult blockHitResult = (BlockHitResult)rayTraceResult;
+             BlockHit blockHit = BlockHit.newBuilder().setHitLocation(NetworkTypes.toProtobuf(blockHitResult.getHitLocation())).setBlockLocation(NetworkTypes.toProtobuf(blockHitResult.getBlockLocation())).setDirection(NetworkTypes.toProtobuf(blockHitResult.getDirection())).build();
+@@ -212,7 +209,7 @@
+     }
+ 
+     public static com.lunarclient.apollo.common.icon.ItemStackIcon fromProtobuf(ItemStackIcon itemStackIcon) {
+-        ItemStackIcon.ItemStackIconBuilder itemStackIconBuilder = com.lunarclient.apollo.common.icon.ItemStackIcon.builder().itemName(itemStackIcon.getItemName()).itemId(itemStackIcon.getItemId()).customModelData(itemStackIcon.getCustomModelData());
++        com.lunarclient.apollo.common.icon.ItemStackIcon.ItemStackIconBuilder itemStackIconBuilder = com.lunarclient.apollo.common.icon.ItemStackIcon.builder().itemName(itemStackIcon.getItemName()).itemId(itemStackIcon.getItemId()).customModelData(itemStackIcon.getCustomModelData());
+         if (itemStackIcon.hasProfile()) {
+             itemStackIconBuilder.profile(NetworkTypes.fromProtobuf(itemStackIcon.getProfile()));
+         }
+@@ -220,7 +217,7 @@
+     }
+ 
+     public static com.lunarclient.apollo.common.v1.Profile toProtobuf(Profile profile) {
+-        Profile.Builder builder = com.lunarclient.apollo.common.v1.Profile.newBuilder().setTexture(profile.getTexture()).setSignature(profile.getSignature());
++        com.lunarclient.apollo.common.v1.Profile.Builder builder = com.lunarclient.apollo.common.v1.Profile.newBuilder().setTexture(profile.getTexture()).setSignature(profile.getSignature());
+         if (profile.getId() != null) {
+             builder.setId(NetworkTypes.toProtobuf(profile.getId()));
+         }
+@@ -263,4 +260,3 @@
+         super();
+     }
+ }
+-
