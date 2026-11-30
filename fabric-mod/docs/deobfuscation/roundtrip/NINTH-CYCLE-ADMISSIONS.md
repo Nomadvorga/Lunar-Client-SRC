@@ -1,23 +1,63 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Independent review has admitted **95 new classes: seven ordinary and 88 adapted**
-from the sealed event, mathematical, input-control, lifecycle, HUD-editor and common proposals. The current disjoint total is
-**597 classes: 286 ordinary and 311 adapted**, approximately 3.42% of the 17,432 main-JAR
+Independent review has admitted **96 new classes: seven ordinary and 89 adapted**
+from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common and configuration proposals. The current disjoint total is
+**598 classes: 286 ordinary and 312 adapted**, approximately 3.43% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
 
-The [seventh coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-007.json)
-preserves the baseline index reference, six accepted contributions and three
+The [eighth coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-008.json)
+preserves the baseline index reference, seven accepted contributions and three
 independently reviewed zero-admission findings. The [first ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions.json)
 and [second ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-002.json), together with
 the [third ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-003.json)
 and [fourth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-004.json),
 plus the [fifth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-005.json)
 and [sixth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-006.json),
-remain byte-identical. Nine of fourteen source assignments have been reviewed;
-the other five await independent
+plus the [seventh ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-007.json),
+remain byte-identical. Ten of fourteen source assignments have been reviewed;
+the other four await independent
 review. Historical launch baselines are not used as current totals.
+
+## Configuration: one complete adapted source unit
+
+The [configuration proposal](config-values-v9.md), published at
+`88f244d99783770353d99a40988652e2083fb429`, adds one complete adapted singleton.
+Three exact source repairs remove an extra generic local alias and restore two
+remove/else/add control-flow joins witnessed in the original disassembly. The
+selected source is byte-identical to the actual compiler input. One successful
+preregistered javac 17 invocation used ten unchanged genuine declarations: two
+Guava classes, six annotations and two original client declarations. These
+declarations establish the bounded compilation supply, not runtime closure.
+
+The complete raw original-JAR scope failed with three `StackMapTable` differences;
+the complete adapted scope passed with one MATCH, no mismatches, unresolved
+entries or errors. Candidate-only pruning changed sixteen frames and twenty-three
+slots in three methods. Seven methods remain byte-identical. Independent binary
+inspection verified the constant pool, instructions and all non-StackMap bytes.
+Six recorded framing controls were inspected without replay. All fourteen native
+pipeline processes, both full strict reports and all thirty build files remain
+preserved. Identity carries are distinguished from executable adapter calls.
+
+The first current-byte suites passed for **118 artifact/current-context hashes**
+and **70 genuine unchanged protected paths**. The native proof already recorded
+the changed `.gitignore` context; it was kept outside the unchanged pairs and its
+current bytes were checked separately. The exact later Git change adds only the
+historical v8 input-log preservation exception. Whole-context equality is not
+claimed. The native first seal review failure and subsequent metadata-only
+recovery remain intact; no completed compiler, comparison, transformation or
+control was replayed. Four early discovery runner byte versions remain
+unavailable, while the target compiler, strict and adapter runner versions are
+retained. Two mandatory instruction pins remain late, and four historical
+configuration inverse-audit streams remain unavailable and unverified.
+
+The [coordinator record](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/config-values-v9/accepted-classes.json)
+preserves the native class, actual source/input and complete-closure records.
+Its [completed checks](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/config-values-v9/completed-checks.json)
+and [context qualification](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/config-values-v9/context-qualification.json)
+retain those timing and context distinctions. Overall client readiness remains
+unknown; the stable source package still freezes 449 identities.
 
 ## Common: one complete adapted enum
 
