@@ -40,6 +40,14 @@ test('accepts the existing length spelling and rejects conflicting byte counts',
   assert.throws(f.verify, /Invalid byte length/);
 });
 
+test('accepts terminal inventories that name their exhaustive entries rows', t => {
+  const f = fixture(t);
+  fs.writeFileSync(path.join(f.root, 'owned', 'inventory.json'), JSON.stringify({rows: [f.row]}));
+  assert.equal(f.verify().files, 1);
+  fs.writeFileSync(path.join(f.root, 'owned', 'inventory.json'), JSON.stringify({files: [], rows: [f.row]}));
+  assert.throws(f.verify, /Conflicting files and rows arrays/);
+});
+
 test('rejects changed bytes even when the byte length is unchanged', t => {
   const f = fixture(t);
   fs.writeFileSync(path.join(f.root, 'owned', 'proof.json'), Buffer.alloc(f.row.bytes, 65));

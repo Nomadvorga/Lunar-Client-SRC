@@ -35,7 +35,12 @@ function verifySeal(root, inventoryName, ownedNames) {
   const inventoryPath = resolve(inventoryName);
   const inventoryBytes = fs.readFileSync(inventoryPath);
   const inventory = parse(inventoryBytes);
-  if (!Array.isArray(inventory.files)) throw Error('Inventory must contain a files array');
+  const inventoryRows = inventory.files === undefined ? inventory.rows : inventory.files;
+  if (!Array.isArray(inventoryRows)) throw Error('Inventory must contain a files or rows array');
+  if (inventory.files !== undefined && inventory.rows !== undefined
+    && JSON.stringify(inventory.files) !== JSON.stringify(inventory.rows)) {
+    throw Error('Conflicting files and rows arrays');
+  }
   const expected = new Map();
   function visit(name) {
     const absolute = resolve(name);
@@ -51,7 +56,7 @@ function verifySeal(root, inventoryName, ownedNames) {
   for (const owned of ownedNames) visit(owned);
   const seen = new Set();
   let totalBytes = 0;
-  for (const row of inventory.files) {
+  for (const row of inventoryRows) {
     if (!row || typeof row !== 'object') throw Error('Invalid inventory row');
     const name = row.path;
     const absolute = resolve(name);
