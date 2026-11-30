@@ -197,5 +197,21 @@ test('fresh output publication is read back and cannot overwrite a previous plan
   const result=run(options),saved=JSON.parse(fs.readFileSync(path.join(repo.root,options.outputDirectory,'plan.json')));
   assert.equal(result.proposal_source_units,2);assert.equal(saved.execution.new_accepted_classes,0);
   assert.throws(()=>run(options),/fresh direct child/);
-  assert.throws(()=>run({...options,outputDirectory:'unrelated/new-output'}),/acceleration build/);
+   assert.throws(()=>run({...options,outputDirectory:'unrelated/new-output'}),/acceleration build/);
+});
+
+test('published plan bytes exclude run-dependent timing metadata',()=>{
+  const repo=repository(),{manifest,data}=fixture();
+  for(const [role,value] of Object.entries(data)) manifest.evidence[role]=repo.write('inputs/'+role+'.json',value);
+  repo.write('inputs/manifest.json',manifest);
+  const first=run({root:repo.root,manifestPath:'inputs/manifest.json',outputDirectory:'fabric-mod/build/deobfuscation/acceleration/stable-one'});
+  const second=run({root:repo.root,manifestPath:'inputs/manifest.json',outputDirectory:'fabric-mod/build/deobfuscation/acceleration/stable-two'});
+  const readPlan=dir=>fs.readFileSync(path.join(repo.root,dir,'plan.json'));
+  const firstBytes=readPlan('fabric-mod/build/deobfuscation/acceleration/stable-one');
+  const secondBytes=readPlan('fabric-mod/build/deobfuscation/acceleration/stable-two');
+  assert.deepEqual(firstBytes,secondBytes);
+  assert.equal(first.plan_sha256,second.plan_sha256);
+  const firstReceipt=JSON.parse(fs.readFileSync(path.join(repo.root,'fabric-mod/build/deobfuscation/acceleration/stable-one/receipt.json')));
+  assert.equal(typeof firstReceipt.elapsed_metadata_milliseconds,'number');
+  assert.match(firstReceipt.timing_scope,/not compiler/);
 });

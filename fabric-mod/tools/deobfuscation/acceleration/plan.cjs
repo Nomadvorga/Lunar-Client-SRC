@@ -404,9 +404,9 @@ function run({root,manifestPath,outputDirectory}) {
   const plan=analyze(manifest,data), inputRows=reader.verifyUnchanged();
   requireThat(digest(fs.readFileSync(manifestAbsolute)) === digest(manifestBytes), 'Manifest changed during planning');
    const toolBytes=fs.readFileSync(__filename), jsonToolBytes=fs.readFileSync(require.resolve('./strict-json.cjs'));
-  plan.provenance={manifest:{path:manifestPath,sha256:digest(manifestBytes)},inputs:inputRows,
-     planner:{sha256:digest(toolBytes),strict_json_sha256:digest(jsonToolBytes),node:process.version},elapsed_metadata_milliseconds:Number(process.hrtime.bigint()-start)/1e6,
-    elapsed_is_not_compiler_or_source_recovery_throughput:true};
+   plan.provenance={manifest:{path:manifestPath,sha256:digest(manifestBytes)},inputs:inputRows,
+      planner:{sha256:digest(toolBytes),strict_json_sha256:digest(jsonToolBytes),node:process.version},
+     elapsed_is_not_compiler_or_source_recovery_throughput:true};
   const destination=path.resolve(root,relativePath(outputDirectory));
   const allowed=path.resolve(root,'fabric-mod/build/deobfuscation/acceleration');
   requireThat(destination.startsWith(allowed+path.sep), 'Output must be a new acceleration build subdirectory');
@@ -418,8 +418,10 @@ function run({root,manifestPath,outputDirectory}) {
   const bytes=jsonBytes(plan), output=path.join(destination,'plan.json');
   fs.writeFileSync(output,bytes,{flag:'wx'});
   requireThat(fs.readFileSync(output).equals(bytes), 'Plan output readback differs');
-  const receipt={schema:'source-recovery-plan-publication-v1',manifest_sha256:digest(manifestBytes),
-    plan_sha256:digest(bytes),plan_bytes:bytes.length,compiler_or_oracle_executed:false,new_accepted_classes:0};
+   const receipt={schema:'source-recovery-plan-publication-v1',manifest_sha256:digest(manifestBytes),
+     plan_sha256:digest(bytes),plan_bytes:bytes.length,compiler_or_oracle_executed:false,new_accepted_classes:0,
+     elapsed_metadata_milliseconds:Number(process.hrtime.bigint()-start),
+     timing_scope:'Coordinator metadata planning only; this is not compiler, oracle, or source-recovery throughput.'};
   const receiptBytes=jsonBytes(receipt), receiptPath=path.join(destination,'receipt.json');
   fs.writeFileSync(receiptPath,receiptBytes,{flag:'wx'});
   requireThat(fs.readFileSync(receiptPath).equals(receiptBytes), 'Publication receipt readback differs');
