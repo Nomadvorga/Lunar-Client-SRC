@@ -1,0 +1,13 @@
+{
+  "name": "Existing candidate-only uniform compact frame-local liveness policy",
+  "input": "Complete six-class successful trial01 compiler output",
+  "tool": "fabric-mod/tools/deobfuscation/PruneDeadFrameLocals.java",
+  "encoding": "compact",
+  "scope": "Every selected emitted class, including byte-identical no-ops",
+  "rationale": "The only trial01 differing fact is the exception-consumer catch frame. Both original and candidate instruction streams match. The existing generic tool derives local liveness only from candidate bytes; original instructions and frames are never supplied to it.",
+  "newTransformationImplementation": false,
+  "arbitraryAttributeStripping": false,
+  "constantPoolInsertion": false,
+  "sourceCompilerHypothesesConsumed": 1,
+  "externalUnchangedStrictGateRequired": true
+}

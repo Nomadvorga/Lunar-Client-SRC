@@ -1,0 +1,30 @@
+{
+  "kind": "observed-non-Java-closeout-failure",
+  "command": "py -3.14 decompiled/roundtrip-candidates/client-values-v8/closeout.py",
+  "lexicalExecutable": "py",
+  "argv": ["-3.14", "decompiled/roundtrip-candidates/client-values-v8/closeout.py"],
+  "cwd": "D:/projects/Lunar-client-crack",
+  "numericClientShellExit": 1,
+  "stdout": "",
+  "stderr": "decompiled/roundtrip-candidates/client-values-v8/evidence/closeout-attempt01.stderr.log",
+  "driverSnapshot": "decompiled/roundtrip-candidates/client-values-v8/evidence/closeout-attempt01-driver.py",
+  "partialGeneratedArtifacts": "decompiled/roundtrip-candidates/client-values-v8/evidence/closeout-attempt01-generated/",
+  "failure": "Late optional launcher-hash observation attempted ordinary byte reading of the Windows py application-execution alias, raising OSError 22.",
+  "measurementReplays": 0,
+  "targetCompilerOrOracleInvocationsDuringAttempt": 0,
+  "verifiedRecoveryState": {
+    "inventoryExists": false,
+    "resultExists": false,
+    "protectedHashesExists": false,
+    "matchingDocumentExists": false,
+    "generatedFilesPreserved": 6
+  },
+  "recoveryPatchValidation": {
+    "rejectedAttempts": 1,
+    "diagnostic": "patch verification failed: Failed to find expected lines in closeout.py; the supplied old-text context incorrectly contained leading plus signs.",
+    "changesApplied": false,
+    "verification": "Targeted grep confirmed all old closeout lines remained; glob confirmed neither added receipt nor stderr file existed."
+  },
+  "timingLimitation": "Numeric exit and exact diagnostic observed from client shell. No prior process boundary timestamps or readable launcher executable hash were captured; none are invented.",
+  "recovery": "After inspecting partial state, preserve the failed driver and all six generated artifacts; record unavailable launcher hash explicitly as a late after-only observation. Re-run only readback/sealing, with no target/tool measurement replay."
+}
