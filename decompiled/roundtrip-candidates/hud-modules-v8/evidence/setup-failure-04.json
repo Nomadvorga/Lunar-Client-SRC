@@ -1,0 +1,17 @@
+{
+  "kind": "failed-dependency-view-preparation",
+  "executable": "C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+  "argv": [
+    "-B",
+    "decompiled/roundtrip-candidates/hud-modules-v8/prepare_second.py"
+  ],
+  "exitCode": 1,
+  "error": "AssertionError at namespace ownership/collision guard",
+  "sourceSnapshot": "decompiled/roundtrip-candidates/hud-modules-v8/evidence/driver-revisions/1b7779e258842fed57c5e820c42023c6f2a9d02ab5ffb16dedb49966081fbd3f.py",
+  "sourceSha256": "1b7779e258842fed57c5e820c42023c6f2a9d02ab5ffb16dedb49966081fbd3f",
+  "timingQualification": "Transcribed after harness result; no invented execution timestamps.",
+  "partialOutput": "evidence/missing-supplier-observations.json only",
+  "targetCompilerCalls": 0,
+  "reason": "Declaration closure reached Gson outside the restricted donor namespace. Guard rejected before any dependency/source output.",
+  "correction": "Keep donor namespace restricted and treat declarations already owned by the genuine original namespace view as resolved external boundaries. Do not select duplicate donor Gson classes."
+}
