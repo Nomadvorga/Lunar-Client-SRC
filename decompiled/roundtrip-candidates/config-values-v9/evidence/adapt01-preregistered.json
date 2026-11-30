@@ -1,0 +1,92 @@
+{
+  "registeredUtc": "2026-11-30T05:35:13.759597+00:00",
+  "previousStrict": {
+    "path": "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-values-v9\\evidence\\trial01-strict-full.json",
+    "sha256": "61694120dfd82fb7497b03ac4c38067f48a014ce697483c6cc06ec355ed0c061",
+    "bytes": 1777609
+  },
+  "adapter": {
+    "path": "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\PruneDeadFrameLocals.java",
+    "sha256": "432f66bdacc0020f0f712e40c72fcb3b8399a9119f7d2e5d7127a6ecccca70b6",
+    "bytes": 52618
+  },
+  "dependencies": [
+    {
+      "path": "D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.7.1\\f0ed132a49244b042cd0e15702ab9f2ce3cc8436\\asm-9.7.1.jar",
+      "sha256": "8cadd43ac5eb6d09de05faecca38b917a040bb9139c7edeb4cc81c740b713281",
+      "bytes": 126093
+    },
+    {
+      "path": "D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.7.1\\3a53139787663b139de76b627fca0084ab60d32c\\asm-tree-9.7.1.jar",
+      "sha256": "9929881f59eb6b840e86d54570c77b59ce721d104e6dfd7a40978991c2d3b41f",
+      "bytes": 51939
+    },
+    {
+      "path": "D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.7.1\\f97a3b319f0ed6a8cd944dc79060d3912a28985f\\asm-analysis-9.7.1.jar",
+      "sha256": "85b29371884ba31bb76edf22323c2c24e172c3267a67152eba3d1ccc2e041ef2",
+      "bytes": 35126
+    }
+  ],
+  "actualAsmVersion": "9.7.1",
+  "hypothesis": "The sole raw mismatch contains exactly three StackMapTable facts. Apply unchanged candidate-only liveness pruning with uniform compact encoding; no original input is passed to adapter.",
+  "targetCompilerInvocations": 0,
+  "noConstantPoolInsertion": true,
+  "rejectionPolicy": "Preserve native rejection/partials; no modified adapter or bypass",
+  "sourceCompilerBridge": {
+    "registeredUtc": "2026-11-30T05:32:54.213826+00:00",
+    "owner": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+    "rawSource": {
+      "path": "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-values-v9\\sources-raw\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\RRHICHRIRRRCORIIIOICHIOIROCCRO\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "sha256": "5f9ba75e713ea2c4298aa62fbc6eda58c7a08bf5c554220049a31feacfba9e18",
+      "bytes": 4237
+    },
+    "source": {
+      "path": "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-values-v9\\sources-trial01\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\RRHICHRIRRRCORIIIOICHIOIROCCRO\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "sha256": "6b41912280604688131b64603340feda5afc26c123d3d81fe12903e29a516266",
+      "bytes": 4193
+    },
+    "compilerSource": {
+      "path": "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-values-v9\\sources-trial01\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\RRHICHRIRRRCORIIIOICHIOIROCCRO\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "sha256": "6b41912280604688131b64603340feda5afc26c123d3d81fe12903e29a516266",
+      "bytes": 4193
+    },
+    "completeClosure": [
+      "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class"
+    ],
+    "hypothesis": "Genuine JDK17 release17, remove CFR extra alias/incorrect generic local and restore witnessed if/else loop joins. Predict original instructions/maxima; remaining dead-local frame differences may require candidate-only existing pruner.",
+    "bytecodeWitness": {
+      "path": "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-values-v9\\evidence\\commands\\original-value-javap.stdout.log",
+      "sha256": "d666b1606e250b356b0dabfbcb49081ae69ed8f37bfcfddc1565f96b9f6228bf",
+      "bytes": 30562
+    },
+    "witnesses": [
+      {
+        "lines": [
+          331,
+          427
+        ],
+        "fact": "Generic helper Signature returns ImmutableSet<T>, local slot2 stores selected Set directly with no DUP/extra local; locals=5."
+      },
+      {
+        "lines": [
+          228,
+          293
+        ],
+        "fact": "Category loop ifeq 78; remove jumps to join87, add branch falls through; no direct continue jump29."
+      },
+      {
+        "lines": [
+          359,
+          385
+        ],
+        "fact": "Generic loop slot4 Object, remove goto95 and add fallthrough; join95 loops to46."
+      }
+    ],
+    "identifiersRenamed": [],
+    "selectedToCompilerSourceByteIdentity": true,
+    "sourceParentDependency": "java/lang/Object only",
+    "notKnownStoreFrame": "Different owner and no LinkedHashSet/Set retag hypothesis",
+    "optionalSubsetUsed": false
+  },
+  "externalGate": "unchanged resolved-class-structure-v1"
+}

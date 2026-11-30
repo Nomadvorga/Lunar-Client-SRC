@@ -1,0 +1,35 @@
+--- D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\config-values-v9\sources-raw\com\moonsworth\lunar\client\OCOIRIOIHHHOOIRICRIOCRORIIOROI\RRHICHRIRRRCORIIIOICHIOIROCCRO\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java
++++ D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\config-values-v9\sources-trial01\com\moonsworth\lunar\client\OCOIRIOIHHHOOIRICRIOCRORIIOROI\RRHICHRIRRRCORIIIOICHIOIROCCRO\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java
+@@ -35,9 +35,9 @@
+                 com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC = com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(string, false);
+                 if (set.contains(cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC)) {
+                     set.remove(cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC);
+-                    continue;
++                } else {
++                    set.add(cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC);
+                 }
+-                set.add(cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC);
+             }
+         }
+         return ImmutableSet.copyOf(set);
+@@ -53,17 +53,16 @@
+ 
+     private static <T> ImmutableSet<T> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(@Nullable Set<T> set, @Nullable Set<T> set2) {
+         if (set2 != null && !set2.isEmpty()) {
+-            Set<Object> set3;
+-            Set<Object> set4 = set3 = set == null ? Set.of() : set;
++            Set<T> set3 = set == null ? Set.of() : set;
+             if (set3.isEmpty()) {
+                 return ImmutableSet.copyOf(set2);
+             }
+             for (T t2 : set2) {
+                 if (set3.contains(t2)) {
+                     set3.remove(t2);
+-                    continue;
++                } else {
++                    set3.add(t2);
+                 }
+-                set3.add(t2);
+             }
+             return ImmutableSet.copyOf(set3);
+         }

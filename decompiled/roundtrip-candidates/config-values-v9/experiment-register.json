@@ -1,0 +1,320 @@
+{
+  "schema": "config-values-v9-experiments-v1",
+  "counts": {
+    "javap": 5,
+    "prunerTransform": 1,
+    "prunerSnapshot": 1,
+    "strictOracle": 2,
+    "helperCompiler": 2,
+    "toolchainVersion": 2,
+    "targetCompiler": 1
+  },
+  "totalPipelineChildCommands": 14,
+  "commands": [
+    {
+      "label": "adapt01-candidate-javap",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-v",
+        "-p",
+        "-c",
+        "-s",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\adapt01\\classes",
+        "com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/adapt01-candidate-javap.json",
+        "sha256": "18215834a51a088225b500173bb4a3de007d56f7167908f5cb0b2961e9936e93",
+        "bytes": 1115
+      }
+    },
+    {
+      "label": "adapt01-pruner",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\pruner-helper;D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.7.1\\f0ed132a49244b042cd0e15702ab9f2ce3cc8436\\asm-9.7.1.jar;D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.7.1\\3a53139787663b139de76b627fca0084ab60d32c\\asm-tree-9.7.1.jar;D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.7.1\\f97a3b319f0ed6a8cd944dc79060d3912a28985f\\asm-analysis-9.7.1.jar",
+        "PruneDeadFrameLocals",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\trial01\\classes",
+        "--expect-input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\adapt01-input.tsv",
+        "--source",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\PruneDeadFrameLocals.java",
+        "--encoding",
+        "compact",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\adapt01\\classes",
+        "--report",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\adapt01-native-audit.json"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/adapt01-pruner.json",
+        "sha256": "4f765390e5599bfa59e6af2e226ae2b07ab39b72543fbff44f1973298a9a9016",
+        "bytes": 2126
+      }
+    },
+    {
+      "label": "adapt01-snapshot",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\pruner-helper;D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.7.1\\f0ed132a49244b042cd0e15702ab9f2ce3cc8436\\asm-9.7.1.jar;D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.7.1\\3a53139787663b139de76b627fca0084ab60d32c\\asm-tree-9.7.1.jar;D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.7.1\\f97a3b319f0ed6a8cd944dc79060d3912a28985f\\asm-analysis-9.7.1.jar",
+        "PruneDeadFrameLocals",
+        "--snapshot",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\trial01\\classes",
+        "--report",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\adapt01-input.tsv"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/adapt01-snapshot.json",
+        "sha256": "c13072179c60eb98e494023dfd2a47e06c7b0a696e60e33590490c32e87b4bf1",
+        "bytes": 1742
+      }
+    },
+    {
+      "label": "adapt01-strict",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\oracle-helper",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\adapt01\\classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-values-v9\\evidence\\adapt01-strict-full.json"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/adapt01-strict.json",
+        "sha256": "126150ab082788016bb9703f1ebd521317beb8e00705f7df2def3ae35ade2b0f",
+        "bytes": 1308
+      }
+    },
+    {
+      "label": "compile-oracle-helper",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-proc:none",
+        "-g:none",
+        "--release",
+        "17",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\oracle-helper",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\RecoveredClassVerifier.java"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/compile-oracle-helper.json",
+        "sha256": "0730cdc9361174d6fb659c861ba780acf1566666ad3b19b73aabbdecb8c07912",
+        "bytes": 1091
+      }
+    },
+    {
+      "label": "compile-pruner-helper",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-proc:none",
+        "-g:none",
+        "--release",
+        "17",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.7.1\\f0ed132a49244b042cd0e15702ab9f2ce3cc8436\\asm-9.7.1.jar;D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.7.1\\3a53139787663b139de76b627fca0084ab60d32c\\asm-tree-9.7.1.jar;D:\\projects\\Lunar-client-crack\\fabric-mod\\.gradle-user\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.7.1\\f97a3b319f0ed6a8cd944dc79060d3912a28985f\\asm-analysis-9.7.1.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\pruner-helper",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\PruneDeadFrameLocals.java"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/compile-pruner-helper.json",
+        "sha256": "634f91b7fcde6e6bd229cb3667f6fd77a49abca1b5de6da6ec7231aa857b4052",
+        "bytes": 1650
+      }
+    },
+    {
+      "label": "guava-supplier-javap",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-v",
+        "-p",
+        "-s",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-values-v9\\dependencies\\exact-suppliers.jar",
+        "com.google.common.collect.ImmutableSet"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/guava-supplier-javap.json",
+        "sha256": "d292802940bf09a7610eac599bcced7a83304f3a3a275b186a4d534f416fcf57",
+        "bytes": 1042
+      }
+    },
+    {
+      "label": "java-version",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe",
+        "-version"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/java-version.json",
+        "sha256": "168257ed2e690f0ee18191d0f86aa7dc1ac8b4439d27ee3752b12ce624b9f2d1",
+        "bytes": 813
+      }
+    },
+    {
+      "label": "javac-version",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-version"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/javac-version.json",
+        "sha256": "029b679d68aeff7385e337958fb6c445d9689bbb2487f6503390627fae93304d",
+        "bytes": 815
+      }
+    },
+    {
+      "label": "original-category-supplier-javap",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-v",
+        "-p",
+        "-s",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/original-category-supplier-javap.json",
+        "sha256": "f7eaf0b1fa3da38606a5f3b1e86efe46ba2e4e936ff6913482c46b81e6c45e37",
+        "bytes": 1050
+      }
+    },
+    {
+      "label": "original-value-javap",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-v",
+        "-p",
+        "-c",
+        "-s",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/original-value-javap.json",
+        "sha256": "ae42986d1f81215714489b17660f55585b17efb6c2d122cc9af7e854d0a5dfb8",
+        "bytes": 1068
+      }
+    },
+    {
+      "label": "trial01-candidate-javap",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-v",
+        "-p",
+        "-c",
+        "-s",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\trial01\\classes",
+        "com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/trial01-candidate-javap.json",
+        "sha256": "a60c8610b1028bd53b5d0d68c7a9c42d0aa2cd70e687e5536939eac269bd1d46",
+        "bytes": 1115
+      }
+    },
+    {
+      "label": "trial01-strict",
+      "exit": 1,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\oracle-helper",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\trial01\\classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-values-v9\\evidence\\trial01-strict-full.json"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/trial01-strict.json",
+        "sha256": "f20edb40b3eebbfb954e4a4438562b61e222e3f2873a53a2cc46d5e5bafcf170",
+        "bytes": 1308
+      }
+    },
+    {
+      "label": "trial01-target-javac",
+      "exit": 0,
+      "argv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-proc:none",
+        "-implicit:none",
+        "-encoding",
+        "UTF-8",
+        "-g:none",
+        "--release",
+        "17",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-values-v9\\dependencies\\exact-suppliers.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\config-values-v9-proof\\trial01\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\config-values-v9\\sources-trial01\\com\\moonsworth\\lunar\\client\\OCOIRIOIHHHOOIRICRIOCRORIIOROI\\RRHICHRIRRRCORIIIOICHIOIROCCRO\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java"
+      ],
+      "receipt": {
+        "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/commands/trial01-target-javac.json",
+        "sha256": "35ef3a34542d74573c6492aa2f7281213c44dee448f494bd91005cfa123a6aaa",
+        "bytes": 1555
+      }
+    }
+  ],
+  "materiallyNewTargetCompilerHypotheses": 1,
+  "maximum": 3,
+  "optionalSubsetUsed": false,
+  "wrappersKnownFromHarness": [
+    "run.py inspect",
+    "run.py witnesses",
+    "run.py declarations",
+    "run.py prepare",
+    "run.py dependencies",
+    "run.py trial01",
+    "run.py inspect_adapter",
+    "run.py adapt01"
+  ],
+  "retainedFailure": {
+    "stage": "trial01-strict",
+    "exit": 1,
+    "report": {
+      "path": "decompiled/roundtrip-candidates/config-values-v9/evidence/trial01-strict-full.json",
+      "sha256": "61694120dfd82fb7497b03ac4c38067f48a014ce697483c6cc06ec355ed0c061",
+      "bytes": 1777609
+    },
+    "compilerExit": 0,
+    "selected": 1,
+    "matched": 0,
+    "mismatched": 1,
+    "unresolved": 0
+  },
+  "failedCompilerPromotion": false,
+  "replayedCompletedPipelineJobs": false
+}
