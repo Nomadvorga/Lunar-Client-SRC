@@ -32,6 +32,14 @@ test('checks exact bytes and all explicit owned files, excluding the inventory i
   assert.match(result.inventory_sha256, /^[a-f0-9]{64}$/);
 });
 
+test('accepts the existing length spelling and rejects conflicting byte counts', t => {
+  const f = fixture(t);
+  f.write([{path: f.row.path, length: f.row.bytes, sha256: f.row.sha256}]);
+  assert.equal(f.verify().bytes, f.row.bytes);
+  f.write([{...f.row, length: f.row.bytes + 1}]);
+  assert.throws(f.verify, /Invalid byte length/);
+});
+
 test('rejects changed bytes even when the byte length is unchanged', t => {
   const f = fixture(t);
   fs.writeFileSync(path.join(f.root, 'owned', 'proof.json'), Buffer.alloc(f.row.bytes, 65));

@@ -8,8 +8,9 @@ node fabric-mod/tools/deobfuscation/VerifyRecoverySeal.cjs . decompiled/roundtri
 
 Pass the exact owned directory and any matching external document explicitly.
 The input inventory must have `files` rows containing repository-relative slash
-`path`, `bytes` and lowercase `sha256`. Other inventory schemas need an explicit,
-reviewed conversion; the checker does not infer path bases or field meanings.
+`path`, a nonnegative exact byte count (`bytes` or the existing equivalent
+`length` spelling), and lowercase `sha256`. If both count fields appear, they
+must agree. The checker does not infer path bases or other field meanings.
 
 The checker reads current bytes, validates strict JSON, rejects duplicate paths,
 noncanonical paths and symbolic links, checks every hash and length, and verifies
@@ -28,6 +29,7 @@ publication. Any subsequent byte changes require another integrity check.
 node --test fabric-mod/tools/deobfuscation/VerifyRecoverySeal.test.cjs
 ```
 
-The six controls cover successful exact-byte sealing, equal-length corruption,
-omitted/outside files, duplicate/self paths and counts, traversal and duplicate
-decoded JSON keys, and symbolic links (directory junctions on Windows).
+The seven tests cover successful exact-byte sealing, the alternate byte-length
+spelling and conflicting counts, equal-length corruption, omitted/outside files,
+duplicate/self paths and counts, traversal and duplicate decoded JSON keys, and
+symbolic links (directory junctions on Windows).

@@ -59,10 +59,16 @@ function verifySeal(root, inventoryName, ownedNames) {
     if (seen.has(key(name))) throw Error('Duplicate inventory path: ' + name);
     if (!expected.has(key(name))) throw Error('Inventory path outside explicit ownership: ' + name);
     seen.add(key(name));
-    if (!Number.isSafeInteger(row.bytes) || row.bytes < 0) throw Error('Invalid byte length: ' + name);
+    // Existing terminal inventories use either `bytes` or `length` for the same
+    // exact file-byte count. Accept both spellings, but never guess if they conflict.
+    const byteLength = row.bytes === undefined ? row.length : row.bytes;
+    if (!Number.isSafeInteger(byteLength) || byteLength < 0
+      || row.bytes !== undefined && row.length !== undefined && row.bytes !== row.length) {
+      throw Error('Invalid byte length: ' + name);
+    }
     if (typeof row.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(row.sha256)) throw Error('Invalid SHA-256: ' + name);
     const bytes = fs.readFileSync(absolute);
-    if (bytes.length !== row.bytes) throw Error('Byte length mismatch: ' + name);
+    if (bytes.length !== byteLength) throw Error('Byte length mismatch: ' + name);
     if (sha256(bytes) !== row.sha256) throw Error('SHA-256 mismatch: ' + name);
     totalBytes += bytes.length;
   }
