@@ -1,0 +1,15 @@
+const c=require('./compile.cjs'),a=require('./adapt.cjs');const{fs,path,OWN,BUILD,EVIDENCE,JDK,abs,rel,hash,json,write,run,compile}=c;
+const units=json(path.join(EVIDENCE,'selection.json')).selected,unit=units.find(u=>u.owner.endsWith('/OHICCRROROHOORIOHHOIHIHHIRCOHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO'));
+if(!unit)throw Error('Decoded texture data owner missing');
+run('inspect-h2-original',JDK+'/bin/javap.exe',['-classpath',abs('lunar-original.jar'),'-c','-p','-s','-v',unit.owner.replaceAll('/','.')],['lunar-original.jar']);
+run('inspect-h2-h1-candidate',JDK+'/bin/javap.exe',['-classpath',path.join(BUILD,'h1-inverse/classes'),'-c','-p','-s','-v',unit.owner.replaceAll('/','.')],[path.join(BUILD,'h1-inverse/classes',unit.owner+'.class')]);
+const before='        return Arrays.equals(this.CRICHOIIRORRHOOOICROHIIHRHCCRC(), iCOIIRIRRICCHHCCHRIHCHIROCOOHO.CRICHOIIRORRHOOOICROHIIHRHCCRC());';
+const after='        if (!Arrays.equals(this.CRICHOIIRORRHOOOICROHIIHRHCCRC(), iCOIIRIRRICCHHCCHRIHCHIROCOOHO.CRICHOIIRORRHOOOICROHIIHRHCCRC())) {\n            return false;\n        }\n        return true;';
+const raw=fs.readFileSync(abs(unit.source),'utf8');if(raw.split(before).length!==2)throw Error('Unique equality repair target');
+const source=path.join(OWN,'repaired-sources/h2',unit.owner+'.java');fs.mkdirSync(path.dirname(source),{recursive:true});fs.writeFileSync(source,raw.replace(before,after));
+const bridge=json(path.join(EVIDENCE,'namespace-source-provenance.json')).units.find(u=>u.owner===unit.owner);if(bridge.identifier_changes.length)throw Error('Additional namespace repair needed');
+write(path.join(EVIDENCE,'h2-source-repair.json'),{owner:unit.owner,raw:unit.raw,raw_sha256:unit.raw_sha256,prior_source:unit.source,prior_source_sha256:hash(unit.source),source:rel(source),source_sha256:hash(source),compiler_input:rel(source),compiler_input_sha256:hash(source),namespace_identifier_changes:[],before,after,bytecode_justification:'Saved original equals instructions 00110..00114 branch on Arrays.equals, return false on failure, then true; H1 directly returns the array comparison and lacks those four branch/return instructions. Original/candidate full javap and all full H1 fact differences retained.',original_code_frames_or_metadata_grafted:false});
+const selected=[{...unit,source:rel(source)}];compile('h2',selected,'Source-derived explicit false/true tail after Arrays.equals in DecodedTextureData.equals; all surrounding Java preserved');
+const output=a.inverse('h2',selected),facts=path.join(EVIDENCE,'h2-inverse-all-facts.json');
+if(json(facts).results.every(r=>r.differences.every(d=>d.key.endsWith('/Code/StackMapTable'))))a.prune('h2',output,selected,facts);
+else write(path.join(EVIDENCE,'h2-prune-not-attempted.json'),{reason:'Residual non-frame facts; no frame-only adaptation admission',facts:rel(facts),sha256:hash(facts)});

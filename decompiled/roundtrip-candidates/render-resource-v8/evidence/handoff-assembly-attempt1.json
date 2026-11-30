@@ -1,0 +1,18 @@
+{
+  "schema": "observed-static-assembly-failure-v1",
+  "command": "node decompiled/roundtrip-candidates/render-resource-v8/finish-evidence.cjs",
+  "numeric_exit": 1,
+  "observed_after_failure_utc": "2026-11-29T21:36:58.955Z",
+  "error_excerpt": "Error: Twelve strict and twelve supplemental comparisons, no replays",
+  "cause": "endsWith(-strict) included bootstrap-strict, which is a tool compiler process, not an oracle comparison",
+  "completed_outputs": [
+    "evidence/classes/complete-build-snapshot.zip",
+    "evidence/build-archive.json",
+    "evidence/stage-lineage.json"
+  ],
+  "acceptance_created": false,
+  "failed_helper": "decompiled/roundtrip-candidates/render-resource-v8/evidence/helper-attempts/finish-evidence-before-process-counter-fix.cjs.txt",
+  "failed_helper_sha256": "0b847748cfb0db2311a3d43de2a6d9eca9c832c7e42611327609a5381ba211b5",
+  "recovery": "Exclude bootstrap-strict from comparison count; verify and reuse the existing archive; resume static assembly with a distinct command flag",
+  "target_compiler_or_oracle_or_transform_invocations_in_failed_assembly": 0
+}
