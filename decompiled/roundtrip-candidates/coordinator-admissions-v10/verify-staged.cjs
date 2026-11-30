@@ -15,10 +15,12 @@ for (let i = 0; i < args.length; i++) {
     const p = args[i];
     const b = fs.readFileSync(p);
     const inventory = JSON.parse(b.toString('utf8').replace(/^\uFEFF/, ''));
-    const listed = inventory.files ?? inventory.rows;
-    assert(Array.isArray(listed), 'inventory must contain files or rows');
+    const listed = inventory.files ?? inventory.rows ?? inventory.durable_files;
+    assert(Array.isArray(listed), 'inventory must contain files, rows or durable_files');
     if (inventory.files !== undefined && inventory.rows !== undefined) assert.deepEqual(inventory.files, inventory.rows);
-    for (const r of [...listed, {path: p, bytes: b.length, sha256: sha(b)}]) {
+    const ignored = inventory.ignored_build_files ?? [];
+    assert(Array.isArray(ignored), 'ignored_build_files must be an array');
+    for (const r of [...listed, ...ignored, {path: p, bytes: b.length, sha256: sha(b)}]) {
       const byteLength = r.bytes === undefined ? r.length : r.bytes;
       assert(Number.isSafeInteger(byteLength) && byteLength >= 0);
       if (r.bytes !== undefined && r.length !== undefined) assert.equal(r.bytes, r.length);

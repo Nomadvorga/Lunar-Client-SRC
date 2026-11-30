@@ -48,6 +48,12 @@ test('accepts terminal inventories that name their exhaustive entries rows', t =
   assert.throws(f.verify, /Conflicting files and rows arrays/);
 });
 
+test('accepts durable_files with separately enumerated ignored build files', t => {
+  const f = fixture(t);
+  fs.writeFileSync(path.join(f.root, 'owned', 'inventory.json'), JSON.stringify({durable_files: [f.row], ignored_build_files: []}));
+  assert.equal(f.verify().files, 1);
+});
+
 test('rejects changed bytes even when the byte length is unchanged', t => {
   const f = fixture(t);
   fs.writeFileSync(path.join(f.root, 'owned', 'proof.json'), Buffer.alloc(f.row.bytes, 65));

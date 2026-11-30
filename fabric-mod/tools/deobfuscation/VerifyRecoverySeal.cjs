@@ -35,12 +35,16 @@ function verifySeal(root, inventoryName, ownedNames) {
   const inventoryPath = resolve(inventoryName);
   const inventoryBytes = fs.readFileSync(inventoryPath);
   const inventory = parse(inventoryBytes);
-  const inventoryRows = inventory.files === undefined ? inventory.rows : inventory.files;
-  if (!Array.isArray(inventoryRows)) throw Error('Inventory must contain a files or rows array');
+  const primaryRows = inventory.files !== undefined ? inventory.files
+    : inventory.rows !== undefined ? inventory.rows : inventory.durable_files;
+  if (!Array.isArray(primaryRows)) throw Error('Inventory must contain a files, rows or durable_files array');
   if (inventory.files !== undefined && inventory.rows !== undefined
     && JSON.stringify(inventory.files) !== JSON.stringify(inventory.rows)) {
     throw Error('Conflicting files and rows arrays');
   }
+  const ignoredRows = inventory.ignored_build_files === undefined ? [] : inventory.ignored_build_files;
+  if (!Array.isArray(ignoredRows)) throw Error('ignored_build_files must be an array');
+  const inventoryRows = [...primaryRows, ...ignoredRows];
   const expected = new Map();
   function visit(name) {
     const absolute = resolve(name);
