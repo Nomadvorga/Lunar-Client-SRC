@@ -1,0 +1,753 @@
+{
+  "registeredAt": "2026-11-30T05:38:48.533Z",
+  "material": "Separate original-witnessed stores from expressions in sixteen float/double methods of eight failed nested classes. No arithmetic operands reordered or constants changed.",
+  "previousSourceSha256": "b68d8297f163cda9ca11ec0e430a62112e8c3a8aa7a76f3043ea4a9e69200474",
+  "sourceSha256": "fe0b463f5dc93bfca265235d85ecc4882b3fb86f7889d1845fd1c718fe52e3fc",
+  "previousCompilerInputSha256": "05e8ef02bd982272e65aa1a7e0dd146705bf8cb9dc697d5c149b3cd526b1a662",
+  "compilerInputSha256": "2fd5c417eb580deb66414cae15d7dfa054c9949b8d67bc48624f294104da8148",
+  "patches": [
+    {
+      "oldText": "            return (f -= 1.0f) * f * ",
+      "newText": "            f -= 1.0f;\n            return f * f * ",
+      "count": 2,
+      "reason": "Original anonymous $3 and named HRIIORRR... store subtraction before return expression; preserve multiplication grouping."
+    },
+    {
+      "oldText": "            return (float)Math.sqrt(1.0f - (f -= 1.0f) * f);",
+      "newText": "            f -= 1.0f;\n            return (float)Math.sqrt(1.0f - f * f);",
+      "count": 1,
+      "reason": "Original anonymous $13 stores subtraction before loading sqrt operands."
+    },
+    {
+      "oldText": "            if ((f *= 2.0f) <= 1.0f) {",
+      "newText": "            f *= 2.0f;\n            if (f <= 1.0f) {",
+      "count": 2,
+      "reason": "Original anonymous $14/$17 and named CIOIIIIR... store doubling and reload before comparison, without DUP."
+    },
+    {
+      "oldText": "            if ((f *= 2.0f) < 1.0f) {",
+      "newText": "            f *= 2.0f;\n            if (f < 1.0f) {",
+      "count": 1,
+      "reason": "Original anonymous $14/$17 and named CIOIIIIR... store doubling and reload before comparison, without DUP."
+    },
+    {
+      "oldText": "            return ((float)Math.sqrt(1.0f - (f -= 2.0f) * f) + 1.0f) * 0.5f;",
+      "newText": "            f -= 2.0f;\n            return ((float)Math.sqrt(1.0f - f * f) + 1.0f) * 0.5f;",
+      "count": 1,
+      "reason": "Original anonymous $14 stores branch subtraction before sqrt operands."
+    },
+    {
+      "oldText": "            return ((f -= 2.0f) * f * ",
+      "newText": "            f -= 2.0f;\n            return (f * f * ",
+      "count": 1,
+      "reason": "Original anonymous $17 stores second-branch subtraction before polynomial."
+    },
+    {
+      "oldText": "            return (f -= 2.0f) * f * ",
+      "newText": "            f -= 2.0f;\n            return f * f * ",
+      "count": 1,
+      "reason": "Original named CIOIIIIR... stores second-branch subtraction before polynomial."
+    },
+    {
+      "oldText": "            return 1.0f + 2.70158f * ((f -= 1.0f) * f * f) + 1.70158f * (f * f);",
+      "newText": "            f -= 1.0f;\n            return 1.0f + 2.70158f * (f * f * f) + 1.70158f * (f * f);",
+      "count": 1,
+      "reason": "Original anonymous $16 stores subtraction before loading constants and polynomial operands."
+    },
+    {
+      "oldText": "                return (float)Math.pow(this.IIOIOCCIRRCHIROHRICROIIROIICRR, this.ROHHIHOHIHOCHHHCIOCHHHCROORCHH * ((f *= 2.0f) - 1.0f)) * MathUtils.sin(f * this.HIICHHOOIIOHHRRHORRRIOCHICRORR) * this.CIRHICRHICICIIHHHOOOIIIRORCHHI * 0.5f;",
+      "newText": "                f *= 2.0f;\n                return (float)Math.pow(this.IIOIOCCIRRCHIROHRICROIIROIICRR, this.ROHHIHOHIHOCHHHCIOCHHHCROORCHH * (f - 1.0f)) * MathUtils.sin(f * this.HIICHHOOIIOHHRRHORRRIOCHICRORR) * this.CIRHICRHICICIIHHHOOOIIIRORCHHI * 0.5f;",
+      "count": 1,
+      "reason": "Original named CIOOHHCH... doubles parameter at branch entry before pow base/exponent field loads."
+    },
+    {
+      "oldText": "            return 1.0f - (float)Math.pow(this.IIOIOCCIRRCHIROHRICROIIROIICRR, this.ROHHIHOHIHOCHHHCIOCHHHCROORCHH * ((f *= 2.0f) - 1.0f)) * MathUtils.sin(f * this.HIICHHOOIIOHHRRHORRRIOCHICRORR) * this.CIRHICRHICICIIHHHOOOIIIRORCHHI * 0.5f;",
+      "newText": "            f *= 2.0f;\n            return 1.0f - (float)Math.pow(this.IIOIOCCIRRCHIROHRICROIIROIICRR, this.ROHHIHOHIHOCHHHCIOCHHHCROORCHH * (f - 1.0f)) * MathUtils.sin(f * this.HIICHHOOIIOHHRRHORRRIOCHICRORR) * this.CIRHICRHICICIIHHHOOOIIIRORCHHI * 0.5f;",
+      "count": 1,
+      "reason": "Original named CIOOHHCH... doubles parameter at branch entry before pow base/exponent field loads."
+    },
+    {
+      "oldText": "            return (d -= 1.0) * d * ",
+      "newText": "            d -= 1.0;\n            return d * d * ",
+      "count": 2,
+      "reason": "Original anonymous $3 and named HRIIORRR... store subtraction before return expression; preserve multiplication grouping."
+    },
+    {
+      "oldText": "            return Math.sqrt(1.0 - (d -= 1.0) * d);",
+      "newText": "            d -= 1.0;\n            return Math.sqrt(1.0 - d * d);",
+      "count": 1,
+      "reason": "Original anonymous $13 stores subtraction before loading sqrt operands."
+    },
+    {
+      "oldText": "            if ((d *= 2.0) <= 1.0) {",
+      "newText": "            d *= 2.0;\n            if (d <= 1.0) {",
+      "count": 2,
+      "reason": "Original anonymous $14/$17 and named CIOIIIIR... store doubling and reload before comparison, without DUP."
+    },
+    {
+      "oldText": "            if ((d *= 2.0) < 1.0) {",
+      "newText": "            d *= 2.0;\n            if (d < 1.0) {",
+      "count": 1,
+      "reason": "Original anonymous $14/$17 and named CIOIIIIR... store doubling and reload before comparison, without DUP."
+    },
+    {
+      "oldText": "            return (Math.sqrt(1.0 - (d -= 2.0) * d) + 1.0) * 0.5;",
+      "newText": "            d -= 2.0;\n            return (Math.sqrt(1.0 - d * d) + 1.0) * 0.5;",
+      "count": 1,
+      "reason": "Original anonymous $14 stores branch subtraction before sqrt operands."
+    },
+    {
+      "oldText": "            return ((d -= 2.0) * d * ",
+      "newText": "            d -= 2.0;\n            return (d * d * ",
+      "count": 1,
+      "reason": "Original anonymous $17 stores second-branch subtraction before polynomial."
+    },
+    {
+      "oldText": "            return (d -= 2.0) * d * ",
+      "newText": "            d -= 2.0;\n            return d * d * ",
+      "count": 1,
+      "reason": "Original named CIOIIIIR... stores second-branch subtraction before polynomial."
+    },
+    {
+      "oldText": "            return 1.0 + 2.70158 * ((d -= 1.0) * d * d) + 1.70158 * (d * d);",
+      "newText": "            d -= 1.0;\n            return 1.0 + 2.70158 * (d * d * d) + 1.70158 * (d * d);",
+      "count": 1,
+      "reason": "Original anonymous $16 stores subtraction before loading constants and polynomial operands."
+    },
+    {
+      "oldText": "                return Math.pow(this.IIOIOCCIRRCHIROHRICROIIROIICRR, (double)this.ROHHIHOHIHOCHHHCIOCHHHCROORCHH * ((d *= 2.0) - 1.0)) * MathUtils.sin(d * (double)this.HIICHHOOIIOHHRRHORRRIOCHICRORR) * (double)this.CIRHICRHICICIIHHHOOOIIIRORCHHI * 0.5;",
+      "newText": "                d *= 2.0;\n                return Math.pow(this.IIOIOCCIRRCHIROHRICROIIROIICRR, (double)this.ROHHIHOHIHOCHHHCIOCHHHCROORCHH * (d - 1.0)) * MathUtils.sin(d * (double)this.HIICHHOOIIOHHRRHORRRIOCHICRORR) * (double)this.CIRHICRHICICIIHHHOOOIIIRORCHHI * 0.5;",
+      "count": 1,
+      "reason": "Original named CIOOHHCH... doubles parameter at branch entry before pow base/exponent field loads."
+    },
+    {
+      "oldText": "            return 1.0 - Math.pow(this.IIOIOCCIRRCHIROHRICROIIROIICRR, (double)this.ROHHIHOHIHOCHHHCIOCHHHCROORCHH * ((d *= 2.0) - 1.0)) * MathUtils.sin(d * (double)this.HIICHHOOIIOHHRRHORRRIOCHICRORR) * (double)this.CIRHICRHICICIIHHHOOOIIIRORCHHI * 0.5;",
+      "newText": "            d *= 2.0;\n            return 1.0 - Math.pow(this.IIOIOCCIRRCHIROHRICROIIROIICRR, (double)this.ROHHIHOHIHOCHHHCIOCHHHCROORCHH * (d - 1.0)) * MathUtils.sin(d * (double)this.HIICHHOOIIOHHRRHORRRIOCHICRORR) * (double)this.CIRHICRHICICIIHHHOOOIIIRORCHHI * 0.5;",
+      "count": 1,
+      "reason": "Original named CIOOHHCH... doubles parameter at branch entry before pow base/exponent field loads."
+    }
+  ],
+  "witnesses": [
+    {
+      "entry": "com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$13.class",
+      "originalSha256": "526fe025242cf496314b2bb97dd3c1e30dbd16f879a088b42c783028bc8feb6e",
+      "priorCandidateSha256": "6be8aec34a026c5f4376a6dc4f79b834b4b962b5b1bc7e38cf752f9cba65a62f",
+      "differences": [
+        {
+          "recompiled": "[12,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00000"
+        },
+        {
+          "recompiled": "[35,[]]",
+          "original": "[12,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00001"
+        },
+        {
+          "recompiled": "[12,[]]",
+          "original": "[102,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00002"
+        },
+        {
+          "recompiled": "[102,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[89,[]]",
+          "original": "[12,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00005"
+        },
+        {
+          "recompiled": "[15,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00000"
+        },
+        {
+          "recompiled": "[39,[]]",
+          "original": "[15,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00001"
+        },
+        {
+          "recompiled": "[15,[]]",
+          "original": "[103,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00002"
+        },
+        {
+          "recompiled": "[103,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[92,[]]",
+          "original": "[15,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[72,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00005"
+        }
+      ],
+      "originalMethods": [
+        "  public float CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC(float);\r\n         0: fload_1\r\n         1: fconst_1\r\n         2: fsub\r\n         3: fstore_1\r\n         4: fconst_1\r\n         5: fload_1\r\n         6: fload_1\r\n         7: fmul\r\n         8: fsub\r\n         9: f2d\r\n        10: invokestatic  #7                  // Method java/lang/Math.sqrt:(D)D\r\n        13: d2f\r\n        14: freturn\r",
+        "  public double OICHOCHRCHHIOORCOHIOROOROHOIOO(double);\r\n         0: dload_1\r\n         1: dconst_1\r\n         2: dsub\r\n         3: dstore_1\r\n         4: dconst_1\r\n         5: dload_1\r\n         6: dload_1\r\n         7: dmul\r\n         8: dsub\r\n         9: invokestatic  #7                  // Method java/lang/Math.sqrt:(D)D\r\n        12: dreturn\r"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$14.class",
+      "originalSha256": "477ebaadb385af2a3940c48ad8b5b53252d0c79d6532ae3d9479dc6cd6ca054d",
+      "priorCandidateSha256": "a701d3672e270f07a0ef8602c4c5deb4984f5207ee331cab9caf7fd672a96acb",
+      "differences": [
+        {
+          "recompiled": "[89,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[12,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00021"
+        },
+        {
+          "recompiled": "[35,[]]",
+          "original": "[13,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00022"
+        },
+        {
+          "recompiled": "[13,[]]",
+          "original": "[102,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00023"
+        },
+        {
+          "recompiled": "[102,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00024"
+        },
+        {
+          "recompiled": "[89,[]]",
+          "original": "[12,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00025"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00026"
+        },
+        {
+          "recompiled": "[92,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[72,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[15,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00019"
+        },
+        {
+          "recompiled": "[39,[]]",
+          "original": "[20,[[6,\"4000000000000000\"]]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00020"
+        },
+        {
+          "recompiled": "[20,[[6,\"4000000000000000\"]]]",
+          "original": "[103,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00021"
+        },
+        {
+          "recompiled": "[103,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00022"
+        },
+        {
+          "recompiled": "[92,[]]",
+          "original": "[15,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00023"
+        },
+        {
+          "recompiled": "[72,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00024"
+        }
+      ],
+      "originalMethods": [
+        "  public float CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC(float);\r\n         0: fload_1\r\n         1: fconst_2\r\n         2: fmul\r\n         3: fstore_1\r\n         4: fload_1\r\n         5: fconst_1\r\n         6: fcmpg\r\n         7: ifgt          26\r\n        10: fconst_1\r\n        11: fconst_1\r\n        12: fload_1\r\n        13: fload_1\r\n        14: fmul\r\n        15: fsub\r\n        16: f2d\r\n        17: invokestatic  #10                 // Method java/lang/Math.sqrt:(D)D\r\n        20: d2f\r\n        21: fsub\r\n        22: ldc           #1                  // float 0.5f\r\n        24: fmul\r\n        25: freturn\r\n        26: fload_1\r\n        27: fconst_2\r\n        28: fsub\r\n        29: fstore_1\r\n        30: fconst_1\r\n        31: fload_1\r\n        32: fload_1\r\n        33: fmul\r\n        34: fsub\r\n        35: f2d\r\n        36: invokestatic  #10                 // Method java/lang/Math.sqrt:(D)D\r\n        39: d2f\r\n        40: fconst_1\r\n        41: fadd\r\n        42: ldc           #1                  // float 0.5f\r\n        44: fmul\r\n        45: freturn\r",
+        "  public double OICHOCHRCHHIOORCOHIOROOROHOIOO(double);\r\n         0: dload_1\r\n         1: ldc2_w        #7                  // double 2.0d\r\n         4: dmul\r\n         5: dstore_1\r\n         6: dload_1\r\n         7: dconst_1\r\n         8: dcmpg\r\n         9: ifgt          27\r\n        12: dconst_1\r\n        13: dconst_1\r\n        14: dload_1\r\n        15: dload_1\r\n        16: dmul\r\n        17: dsub\r\n        18: invokestatic  #10                 // Method java/lang/Math.sqrt:(D)D\r\n        21: dsub\r\n        22: ldc2_w        #5                  // double 0.5d\r\n        25: dmul\r\n        26: dreturn\r\n        27: dload_1\r\n        28: ldc2_w        #7                  // double 2.0d\r\n        31: dsub\r\n        32: dstore_1\r\n        33: dconst_1\r\n        34: dload_1\r\n        35: dload_1\r\n        36: dmul\r\n        37: dsub\r\n        38: invokestatic  #10                 // Method java/lang/Math.sqrt:(D)D\r\n        41: dconst_1\r\n        42: dadd\r\n        43: ldc2_w        #5                  // double 0.5d\r\n        46: dmul\r\n        47: dreturn\r"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$16.class",
+      "originalSha256": "0e951476e18bea447391e8fa0dfbf6a3b612d20c56df03fea8f01b39413d408a",
+      "priorCandidateSha256": "120d7a9ccbb39aff6057f699532e8b8f396096db382127bb2ecaaa57888963a8",
+      "differences": [
+        {
+          "recompiled": "[12,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00000"
+        },
+        {
+          "recompiled": "[18,[[4,\"402ce6b0\"]]]",
+          "original": "[12,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00001"
+        },
+        {
+          "recompiled": "[35,[]]",
+          "original": "[102,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00002"
+        },
+        {
+          "recompiled": "[12,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[102,[]]",
+          "original": "[12,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[89,[]]",
+          "original": "[18,[[4,\"402ce6b0\"]]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00005"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00006"
+        },
+        {
+          "recompiled": "[15,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00000"
+        },
+        {
+          "recompiled": "[20,[[6,\"40059cd5f99c38b0\"]]]",
+          "original": "[15,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00001"
+        },
+        {
+          "recompiled": "[39,[]]",
+          "original": "[103,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00002"
+        },
+        {
+          "recompiled": "[15,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[103,[]]",
+          "original": "[15,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[92,[]]",
+          "original": "[20,[[6,\"40059cd5f99c38b0\"]]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00005"
+        },
+        {
+          "recompiled": "[72,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00006"
+        }
+      ],
+      "originalMethods": [
+        "  public float CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC(float);\r\n         0: fload_1\r\n         1: fconst_1\r\n         2: fsub\r\n         3: fstore_1\r\n         4: fconst_1\r\n         5: ldc           #2                  // float 2.70158f\r\n         7: fload_1\r\n         8: fload_1\r\n         9: fmul\r\n        10: fload_1\r\n        11: fmul\r\n        12: fmul\r\n        13: fadd\r\n        14: ldc           #1                  // float 1.70158f\r\n        16: fload_1\r\n        17: fload_1\r\n        18: fmul\r\n        19: fmul\r\n        20: fadd\r\n        21: freturn\r",
+        "  public double OICHOCHRCHHIOORCOHIOROOROHOIOO(double);\r\n         0: dload_1\r\n         1: dconst_1\r\n         2: dsub\r\n         3: dstore_1\r\n         4: dconst_1\r\n         5: ldc2_w        #9                  // double 2.70158d\r\n         8: dload_1\r\n         9: dload_1\r\n        10: dmul\r\n        11: dload_1\r\n        12: dmul\r\n        13: dmul\r\n        14: dadd\r\n        15: ldc2_w        #7                  // double 1.70158d\r\n        18: dload_1\r\n        19: dload_1\r\n        20: dmul\r\n        21: dmul\r\n        22: dadd\r\n        23: dreturn\r"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$17.class",
+      "originalSha256": "97bc97f4b1c979ce792b507c0c4f70522f7075f18080460a805d4166d373f978",
+      "priorCandidateSha256": "39ea91e5c550d6251a376f36820ba56e20181b00e069379d9d352f72a10ed3a9",
+      "differences": [
+        {
+          "recompiled": "[89,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[89,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00023"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00024"
+        },
+        {
+          "recompiled": "[92,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[72,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[92,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00023"
+        },
+        {
+          "recompiled": "[72,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00024"
+        }
+      ],
+      "originalMethods": [
+        "  public float CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC(float);\r\n         0: fload_1\r\n         1: fconst_2\r\n         2: fmul\r\n         3: fstore_1\r\n         4: fload_1\r\n         5: fconst_1\r\n         6: fcmpg\r\n         7: ifge          25\r\n        10: fload_1\r\n        11: fload_1\r\n        12: fmul\r\n        13: ldc           #3                  // float 3.5949094f\r\n        15: fload_1\r\n        16: fmul\r\n        17: ldc           #2                  // float 2.5949094f\r\n        19: fsub\r\n        20: fmul\r\n        21: ldc           #1                  // float 0.5f\r\n        23: fmul\r\n        24: freturn\r\n        25: fload_1\r\n        26: fconst_2\r\n        27: fsub\r\n        28: fstore_1\r\n        29: fload_1\r\n        30: fload_1\r\n        31: fmul\r\n        32: ldc           #3                  // float 3.5949094f\r\n        34: fload_1\r\n        35: fmul\r\n        36: ldc           #2                  // float 2.5949094f\r\n        38: fadd\r\n        39: fmul\r\n        40: fconst_2\r\n        41: fadd\r\n        42: ldc           #1                  // float 0.5f\r\n        44: fmul\r\n        45: freturn\r",
+        "  public double OICHOCHRCHHIOORCOHIOROOROHOIOO(double);\r\n         0: dload_1\r\n         1: ldc2_w        #8                  // double 2.0d\r\n         4: dmul\r\n         5: dstore_1\r\n         6: dload_1\r\n         7: dconst_1\r\n         8: dcmpg\r\n         9: ifge          30\r\n        12: dload_1\r\n        13: dload_1\r\n        14: dmul\r\n        15: ldc2_w        #12                 // double 3.5949095d\r\n        18: dload_1\r\n        19: dmul\r\n        20: ldc2_w        #10                 // double 2.5949095d\r\n        23: dsub\r\n        24: dmul\r\n        25: ldc2_w        #6                  // double 0.5d\r\n        28: dmul\r\n        29: dreturn\r\n        30: dload_1\r\n        31: ldc2_w        #8                  // double 2.0d\r\n        34: dsub\r\n        35: dstore_1\r\n        36: dload_1\r\n        37: dload_1\r\n        38: dmul\r\n        39: ldc2_w        #12                 // double 3.5949095d\r\n        42: dload_1\r\n        43: dmul\r\n        44: ldc2_w        #10                 // double 2.5949095d\r\n        47: dadd\r\n        48: dmul\r\n        49: ldc2_w        #8                  // double 2.0d\r\n        52: dadd\r\n        53: ldc2_w        #6                  // double 0.5d\r\n        56: dmul\r\n        57: dreturn\r"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$3.class",
+      "originalSha256": "da562b7712e8baf01e9f1257d830dc914044b2ba0e3ffb6b268962c56a085303",
+      "priorCandidateSha256": "2d09e80ebad7b55d50ebfd38cf7d200e3aa08dbca2699dd8bc4436a42ba17cc2",
+      "differences": [
+        {
+          "recompiled": "[89,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[92,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[72,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00004"
+        }
+      ],
+      "originalMethods": [
+        "  public float CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC(float);\r\n         0: fload_1\r\n         1: fconst_1\r\n         2: fsub\r\n         3: fstore_1\r\n         4: fload_1\r\n         5: fload_1\r\n         6: fmul\r\n         7: fload_1\r\n         8: fmul\r\n         9: fconst_1\r\n        10: fadd\r\n        11: freturn\r",
+        "  public double OICHOCHRCHHIOORCOHIOROOROHOIOO(double);\r\n         0: dload_1\r\n         1: dconst_1\r\n         2: dsub\r\n         3: dstore_1\r\n         4: dload_1\r\n         5: dload_1\r\n         6: dmul\r\n         7: dload_1\r\n         8: dmul\r\n         9: dconst_1\r\n        10: dadd\r\n        11: dreturn\r"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+      "originalSha256": "6dd548b994057cb636791bcc60d9e73cafb9e11fdc3f82f757b8afea44fa7d5a",
+      "priorCandidateSha256": "6679c5efb1ce7a875ee15722c9bfb511ea45c1cbdc9e1f1a67ea7a94884b81d0",
+      "differences": [
+        {
+          "recompiled": "[89,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[89,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00027"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00028"
+        },
+        {
+          "recompiled": "[92,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[72,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[92,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00029"
+        },
+        {
+          "recompiled": "[72,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00030"
+        }
+      ],
+      "originalMethods": [
+        "  public float CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC(float);\r\n         0: fload_1\r\n         1: fconst_2\r\n         2: fmul\r\n         3: fstore_1\r\n         4: fload_1\r\n         5: fconst_1\r\n         6: fcmpg\r\n         7: ifgt          31\r\n        10: fload_1\r\n        11: fload_1\r\n        12: fmul\r\n        13: aload_0\r\n        14: getfield      #8                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        17: fconst_1\r\n        18: fadd\r\n        19: fload_1\r\n        20: fmul\r\n        21: aload_0\r\n        22: getfield      #8                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        25: fsub\r\n        26: fmul\r\n        27: ldc           #1                  // float 0.5f\r\n        29: fmul\r\n        30: freturn\r\n        31: fload_1\r\n        32: fconst_2\r\n        33: fsub\r\n        34: fstore_1\r\n        35: fload_1\r\n        36: fload_1\r\n        37: fmul\r\n        38: aload_0\r\n        39: getfield      #8                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        42: fconst_1\r\n        43: fadd\r\n        44: fload_1\r\n        45: fmul\r\n        46: aload_0\r\n        47: getfield      #8                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        50: fadd\r\n        51: fmul\r\n        52: ldc           #1                  // float 0.5f\r\n        54: fmul\r\n        55: fconst_1\r\n        56: fadd\r\n        57: freturn\r",
+        "  public double OICHOCHRCHHIOORCOHIOROOROHOIOO(double);\r\n         0: dload_1\r\n         1: ldc2_w        #6                  // double 2.0d\r\n         4: dmul\r\n         5: dstore_1\r\n         6: dload_1\r\n         7: dconst_1\r\n         8: dcmpg\r\n         9: ifgt          36\r\n        12: dload_1\r\n        13: dload_1\r\n        14: dmul\r\n        15: aload_0\r\n        16: getfield      #8                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        19: fconst_1\r\n        20: fadd\r\n        21: f2d\r\n        22: dload_1\r\n        23: dmul\r\n        24: aload_0\r\n        25: getfield      #8                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        28: f2d\r\n        29: dsub\r\n        30: dmul\r\n        31: ldc2_w        #4                  // double 0.5d\r\n        34: dmul\r\n        35: dreturn\r\n        36: dload_1\r\n        37: ldc2_w        #6                  // double 2.0d\r\n        40: dsub\r\n        41: dstore_1\r\n        42: dload_1\r\n        43: dload_1\r\n        44: dmul\r\n        45: aload_0\r\n        46: getfield      #8                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        49: fconst_1\r\n        50: fadd\r\n        51: f2d\r\n        52: dload_1\r\n        53: dmul\r\n        54: aload_0\r\n        55: getfield      #8                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        58: f2d\r\n        59: dadd\r\n        60: dmul\r\n        61: ldc2_w        #4                  // double 0.5d\r\n        64: dmul\r\n        65: dconst_1\r\n        66: dadd\r\n        67: dreturn\r"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "originalSha256": "f9bfd3474174bd78d38156fa5504c495139f8a688372060d00fac271f24f7bb4",
+      "priorCandidateSha256": "4236f30015c14a39f57444caf5d411804a0d9c4ef7e1ca6e36f44c918556c278",
+      "differences": [
+        {
+          "recompiled": "[42,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"IIOIOCCIRRCHIROHRICROIIROIICRR\"],[1,\"F\"]]]]]",
+          "original": "[13,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00005"
+        },
+        {
+          "recompiled": "[141,[]]",
+          "original": "[106,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00006"
+        },
+        {
+          "recompiled": "[42,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00007"
+        },
+        {
+          "recompiled": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"ROHHIHOHIHOCHHHCIOCHHHCROORCHH\"],[1,\"F\"]]]]]",
+          "original": "[42,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00008"
+        },
+        {
+          "recompiled": "[35,[]]",
+          "original": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"IIOIOCCIRRCHIROHRICROIIROIICRR\"],[1,\"F\"]]]]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00009"
+        },
+        {
+          "recompiled": "[13,[]]",
+          "original": "[141,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00010"
+        },
+        {
+          "recompiled": "[106,[]]",
+          "original": "[42,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00011"
+        },
+        {
+          "recompiled": "[89,[]]",
+          "original": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"ROHHIHOHIHOCHHHCIOCHHHCROORCHH\"],[1,\"F\"]]]]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00012"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00013"
+        },
+        {
+          "recompiled": "[12,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00036"
+        },
+        {
+          "recompiled": "[42,[]]",
+          "original": "[13,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00037"
+        },
+        {
+          "recompiled": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"IIOIOCCIRRCHIROHRICROIIROIICRR\"],[1,\"F\"]]]]]",
+          "original": "[106,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00038"
+        },
+        {
+          "recompiled": "[141,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00039"
+        },
+        {
+          "recompiled": "[42,[]]",
+          "original": "[12,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00040"
+        },
+        {
+          "recompiled": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"ROHHIHOHIHOCHHHCIOCHHHCROORCHH\"],[1,\"F\"]]]]]",
+          "original": "[42,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00041"
+        },
+        {
+          "recompiled": "[35,[]]",
+          "original": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"IIOIOCCIRRCHIROHRICROIIROIICRR\"],[1,\"F\"]]]]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00042"
+        },
+        {
+          "recompiled": "[13,[]]",
+          "original": "[141,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00043"
+        },
+        {
+          "recompiled": "[106,[]]",
+          "original": "[42,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00044"
+        },
+        {
+          "recompiled": "[89,[]]",
+          "original": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"ROHHIHOHIHOCHHHCIOCHHHCROORCHH\"],[1,\"F\"]]]]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00045"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00046"
+        },
+        {
+          "recompiled": "[42,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"IIOIOCCIRRCHIROHRICROIIROIICRR\"],[1,\"F\"]]]]]",
+          "original": "[20,[[6,\"4000000000000000\"]]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00005"
+        },
+        {
+          "recompiled": "[141,[]]",
+          "original": "[107,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00006"
+        },
+        {
+          "recompiled": "[42,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00007"
+        },
+        {
+          "recompiled": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"ROHHIHOHIHOCHHHCIOCHHHCROORCHH\"],[1,\"F\"]]]]]",
+          "original": "[42,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00008"
+        },
+        {
+          "recompiled": "[141,[]]",
+          "original": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"IIOIOCCIRRCHIROHRICROIIROIICRR\"],[1,\"F\"]]]]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00009"
+        },
+        {
+          "recompiled": "[39,[]]",
+          "original": "[141,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00010"
+        },
+        {
+          "recompiled": "[20,[[6,\"4000000000000000\"]]]",
+          "original": "[42,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00011"
+        },
+        {
+          "recompiled": "[107,[]]",
+          "original": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"ROHHIHOHIHOCHHHCIOCHHHCROORCHH\"],[1,\"F\"]]]]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00012"
+        },
+        {
+          "recompiled": "[92,[]]",
+          "original": "[141,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00013"
+        },
+        {
+          "recompiled": "[72,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00014"
+        },
+        {
+          "recompiled": "[15,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00037"
+        },
+        {
+          "recompiled": "[42,[]]",
+          "original": "[20,[[6,\"4000000000000000\"]]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00038"
+        },
+        {
+          "recompiled": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"IIOIOCCIRRCHIROHRICROIIROIICRR\"],[1,\"F\"]]]]]",
+          "original": "[107,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00039"
+        },
+        {
+          "recompiled": "[141,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00040"
+        },
+        {
+          "recompiled": "[42,[]]",
+          "original": "[15,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00041"
+        },
+        {
+          "recompiled": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"ROHHIHOHIHOCHHHCIOCHHHCROORCHH\"],[1,\"F\"]]]]]",
+          "original": "[42,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00042"
+        },
+        {
+          "recompiled": "[141,[]]",
+          "original": "[180,[[9,[7,[1,\"com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC\"]],[12,[1,\"IIOIOCCIRRCHIROHRICROIIROIICRR\"],[1,\"F\"]]]]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00043"
+        },
+        {
+          "recompiled": "[39,[]]",
+          "original": "[141,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00044"
+        }
+      ],
+      "originalMethods": [
+        "  public float CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC(float);\r\n         0: fload_1\r\n         1: ldc           #1                  // float 0.5f\r\n         3: fcmpg\r\n         4: ifgt          48\r\n         7: fload_1\r\n         8: fconst_2\r\n         9: fmul\r\n        10: fstore_1\r\n        11: aload_0\r\n        12: getfield      #14                 // Field IIOIOCCIRRCHIROHRICROIIROIICRR:F\r\n        15: f2d\r\n        16: aload_0\r\n        17: getfield      #15                 // Field ROHHIHOHIHOCHHHCIOCHHHCROORCHH:F\r\n        20: fload_1\r\n        21: fconst_1\r\n        22: fsub\r\n        23: fmul\r\n        24: f2d\r\n        25: invokestatic  #17                 // Method java/lang/Math.pow:(DD)D\r\n        28: d2f\r\n        29: fload_1\r\n        30: aload_0\r\n        31: getfield      #13                 // Field HIICHHOOIIOHHRRHORRRIOCHICRORR:F\r\n        34: fmul\r\n        35: invokestatic  #19                 // Method toxi/math/MathUtils.sin:(F)F\r\n        38: fmul\r\n        39: aload_0\r\n        40: getfield      #12                 // Field CIRHICRHICICIIHHHOOOIIIRORCHHI:F\r\n        43: fmul\r\n        44: ldc           #1                  // float 0.5f\r\n        46: fmul\r\n        47: freturn\r\n        48: fconst_1\r\n        49: fload_1\r\n        50: fsub\r\n        51: fstore_1\r\n        52: fload_1\r\n        53: fconst_2\r\n        54: fmul\r\n        55: fstore_1\r\n        56: fconst_1\r\n        57: aload_0\r\n        58: getfield      #14                 // Field IIOIOCCIRRCHIROHRICROIIROIICRR:F\r\n        61: f2d\r\n        62: aload_0\r\n        63: getfield      #15                 // Field ROHHIHOHIHOCHHHCIOCHHHCROORCHH:F\r\n        66: fload_1\r\n        67: fconst_1\r\n        68: fsub\r\n        69: fmul\r\n        70: f2d\r\n        71: invokestatic  #17                 // Method java/lang/Math.pow:(DD)D\r\n        74: d2f\r\n        75: fload_1\r\n        76: aload_0\r\n        77: getfield      #13                 // Field HIICHHOOIIOHHRRHORRRIOCHICRORR:F\r\n        80: fmul\r\n        81: invokestatic  #19                 // Method toxi/math/MathUtils.sin:(F)F\r\n        84: fmul\r\n        85: aload_0\r\n        86: getfield      #12                 // Field CIRHICRHICICIIHHHOOOIIIRORCHHI:F\r\n        89: fmul\r\n        90: ldc           #1                  // float 0.5f\r\n        92: fmul\r\n        93: fsub\r\n        94: freturn\r",
+        "  public double OICHOCHRCHHIOORCOHIOROOROHOIOO(double);\r\n         0: dload_1\r\n         1: ldc2_w        #6                  // double 0.5d\r\n         4: dcmpg\r\n         5: ifgt          53\r\n         8: dload_1\r\n         9: ldc2_w        #8                  // double 2.0d\r\n        12: dmul\r\n        13: dstore_1\r\n        14: aload_0\r\n        15: getfield      #14                 // Field IIOIOCCIRRCHIROHRICROIIROIICRR:F\r\n        18: f2d\r\n        19: aload_0\r\n        20: getfield      #15                 // Field ROHHIHOHIHOCHHHCIOCHHHCROORCHH:F\r\n        23: f2d\r\n        24: dload_1\r\n        25: dconst_1\r\n        26: dsub\r\n        27: dmul\r\n        28: invokestatic  #17                 // Method java/lang/Math.pow:(DD)D\r\n        31: dload_1\r\n        32: aload_0\r\n        33: getfield      #13                 // Field HIICHHOOIIOHHRRHORRRIOCHICRORR:F\r\n        36: f2d\r\n        37: dmul\r\n        38: invokestatic  #18                 // Method toxi/math/MathUtils.sin:(D)D\r\n        41: dmul\r\n        42: aload_0\r\n        43: getfield      #12                 // Field CIRHICRHICICIIHHHOOOIIIRORCHHI:F\r\n        46: f2d\r\n        47: dmul\r\n        48: ldc2_w        #6                  // double 0.5d\r\n        51: dmul\r\n        52: dreturn\r\n        53: dconst_1\r\n        54: dload_1\r\n        55: dsub\r\n        56: dstore_1\r\n        57: dload_1\r\n        58: ldc2_w        #8                  // double 2.0d\r\n        61: dmul\r\n        62: dstore_1\r\n        63: dconst_1\r\n        64: aload_0\r\n        65: getfield      #14                 // Field IIOIOCCIRRCHIROHRICROIIROIICRR:F\r\n        68: f2d\r\n        69: aload_0\r\n        70: getfield      #15                 // Field ROHHIHOHIHOCHHHCIOCHHHCROORCHH:F\r\n        73: f2d\r\n        74: dload_1\r\n        75: dconst_1\r\n        76: dsub\r\n        77: dmul\r\n        78: invokestatic  #17                 // Method java/lang/Math.pow:(DD)D\r\n        81: dload_1\r\n        82: aload_0\r\n        83: getfield      #13                 // Field HIICHHOOIIOHHRRHORRRIOCHICRORR:F\r\n        86: f2d\r\n        87: dmul\r\n        88: invokestatic  #18                 // Method toxi/math/MathUtils.sin:(D)D\r\n        91: dmul\r\n        92: aload_0\r\n        93: getfield      #12                 // Field CIRHICRHICICIIHHHOOOIIIRORCHHI:F\r\n        96: f2d\r\n        97: dmul\r\n        98: ldc2_w        #6                  // double 0.5d\r\n       101: dmul\r\n       102: dsub\r\n       103: dreturn\r"
+      ]
+    },
+    {
+      "entry": "com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR$HRIIORRRCCIIHRRIOHOHHIHROCIOHI.class",
+      "originalSha256": "f8646065bf0c3232bcc74218008e91b02b2529c7402f12a7c2ff12e42586c2d9",
+      "priorCandidateSha256": "eb150e10ebebff97a95685fe9b66f07f27b31157495d95ffcf1c4634b0d82adc",
+      "differences": [
+        {
+          "recompiled": "[89,[]]",
+          "original": "[68,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[68,[]]",
+          "original": "[35,[]]",
+          "fact": "method/[\"CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC\",\"(F)F\"]/Code/instruction/00004"
+        },
+        {
+          "recompiled": "[92,[]]",
+          "original": "[72,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00003"
+        },
+        {
+          "recompiled": "[72,[]]",
+          "original": "[39,[]]",
+          "fact": "method/[\"OICHOCHRCHHIOORCOHIOROOROHOIOO\",\"(D)D\"]/Code/instruction/00004"
+        }
+      ],
+      "originalMethods": [
+        "  public float CIOCIOHIRRRHHHIHCOHRCOIHHCOHHC(float);\r\n         0: fload_1\r\n         1: fconst_1\r\n         2: fsub\r\n         3: fstore_1\r\n         4: fload_1\r\n         5: fload_1\r\n         6: fmul\r\n         7: aload_0\r\n         8: getfield      #6                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        11: fconst_1\r\n        12: fadd\r\n        13: fload_1\r\n        14: fmul\r\n        15: aload_0\r\n        16: getfield      #6                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        19: fadd\r\n        20: fmul\r\n        21: fconst_1\r\n        22: fadd\r\n        23: freturn\r",
+        "  public double OICHOCHRCHHIOORCOHIOROOROHOIOO(double);\r\n         0: dload_1\r\n         1: dconst_1\r\n         2: dsub\r\n         3: dstore_1\r\n         4: dload_1\r\n         5: dload_1\r\n         6: dmul\r\n         7: aload_0\r\n         8: getfield      #6                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        11: fconst_1\r\n        12: fadd\r\n        13: f2d\r\n        14: dload_1\r\n        15: dmul\r\n        16: aload_0\r\n        17: getfield      #6                  // Field OHCHRRRRHHIOIOHOIIOHCIRCORORIH:F\r\n        20: f2d\r\n        21: dadd\r\n        22: dmul\r\n        23: dconst_1\r\n        24: dadd\r\n        25: dreturn\r"
+      ]
+    }
+  ],
+  "unchangedClassClosure": 32,
+  "sourceToCompilerBridge": "Same H2 bijective temporary outer/nested identifier mapping; no new mapping.",
+  "h2FailuresRetained": true
+}

@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import {root,own,build,pin,read,sha,write,invoke,now} from './evidence-lib.mjs';
+import {Zip,info,pack} from './class-bytes.mjs';
+for(const p of ['evidence-lib.mjs','class-bytes.mjs','preflight.mjs'])pin(own+'/'+p,'current helper source before preflight body');
+pin(process.execPath,'Node runtime','late-first-read-pin after previous discovery script executions');
+const jdk='C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot';
+for(const rel of ['release','lib/modules','lib/ct.sym','bin/java.exe','bin/javac.exe','bin/javap.exe','bin/java.dll','bin/jli.dll','bin/zip.dll','bin/nio.dll','bin/net.dll','bin/jimage.dll','bin/server/jvm.dll'])pin(jdk+'/'+rel,'actual JDK17 compiler/runtime/platform context');
+const originalBytes=pin('lunar-original.jar','original structural archive and genuine library supplier');if(sha(originalBytes)!=='6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441')throw Error('Original drift');
+const original=new Zip(originalBytes);
+const reservations=JSON.parse(read('decompiled/roundtrip-candidates/cycle-v9-coordination/reserved-inputs.json','fresh preflight selection exclusion'));
+const selected=['com/moonsworth/lunar/client/util/HRHHIHCRCCIORIOOIIHROOIIRHIOHH','com/moonsworth/lunar/client/util/HIHIOORROORIICRIHCRIIHRRHIRHOR'];
+const closures=[];
+for(const owner of selected){const names=[...original.entries.keys()].filter(x=>x===owner+'.class'||x.startsWith(owner+'$')&&x.endsWith('.class')).sort();if(!names.length)throw Error('Missing owner');if(reservations.reserved_owners.includes(owner)||names.some(x=>reservations.reserved_entries.includes(x)))throw Error('Reserved selection');const rows=names.map(name=>{const bytes=original.get(name);const parsed=info(bytes);if(parsed.owner+'.class'!==name)throw Error('Mislabeled target');return {entry:name,bytes:bytes.length,sha256:sha(bytes),info:parsed};});closures.push({owner,originalClosure:rows,reservedOverlap:[],source:'decompiled/render-complete/raw/'+owner+'.java'});write('sources/raw/'+owner+'.java',read('decompiled/render-complete/raw/'+owner+'.java','raw source snapshot'));
+}
+write('evidence/selected-original-closure.json',{observedAt:now(),closures});
+write('evidence/original-selected.zip',pack(closures.flatMap(c=>c.originalClosure.map(x=>({name:x.entry,bytes:original.get(x.entry)})))));
+fs.mkdirSync(build+'/empty-sourcepath',{recursive:true});
+const version=invoke('jdk17-javac-version',jdk+'/bin/javac.exe',['-version'],'compiler-version');if(version.numericExit!==0)throw Error('Compiler version failed');
+const dis=invoke('original-selected-javap',jdk+'/bin/javap.exe',['-v','-p','-c','-classpath',root+'/lunar-original.jar',...closures.flatMap(c=>c.originalClosure.map(x=>x.info.owner.replaceAll('/','.')))],'original-byte-disassembly');if(dis.numericExit!==0)throw Error('Original javap failed');
+const oraclePath='fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java';const oracle=pin(oraclePath,'unchanged strict oracle source');if(sha(oracle)!=='cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991')throw Error('Oracle drift');
+fs.mkdirSync(build+'/oracle',{recursive:true});const tool=invoke('oracle-tool-javac',jdk+'/bin/javac.exe',['--release','17','-proc:none','-g:none','-encoding','UTF-8','-d',build+'/oracle',root+'/'+oraclePath],'oracle-tool-compiler');if(tool.numericExit!==0)throw Error('Oracle compile failed');
+write('evidence/preflight.json',{completedUtc:now(),jdk,owners:selected,classes:closures.reduce((a,c)=>a+c.originalClosure.length,0),toolCompilerExit:tool.numericExit,versionExit:version.numericExit,originalJavapExit:dis.numericExit,libraryCandidates:[...original.entries.keys()].filter(x=>x.startsWith('toxi/')&&x.endsWith('.class')).length});
+console.log(JSON.stringify({classes:closures.map(c=>({owner:c.owner,classes:c.originalClosure.length,major:c.originalClosure[0].info.major})),toxiSuppliers:[...original.entries.keys()].filter(x=>x.startsWith('toxi/math/')&&x.endsWith('.class')).length},null,2));
