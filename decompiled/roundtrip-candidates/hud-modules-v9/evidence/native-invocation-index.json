@@ -1,0 +1,1333 @@
+{
+  "recordedNativeChildInvocations": 35,
+  "counts": {
+    "tool-version": 2,
+    "helper-compiler": 1,
+    "javap-disassembly": 3,
+    "namespace-view": 2,
+    "material-target-compiler": 3,
+    "facts-export": 9,
+    "strict-oracle": 8,
+    "namespace-inverse": 2,
+    "synthetic-names": 2,
+    "frame-prune": 2,
+    "optional-subset-compiler": 1
+  },
+  "nonzeroNativeExits": [
+    {
+      "label": "trial-01-compile",
+      "exitCode": 1
+    },
+    {
+      "label": "trial-02-compile",
+      "exitCode": 1
+    },
+    {
+      "label": "trial-03-inverse-strict",
+      "exitCode": 1
+    },
+    {
+      "label": "trial-03-named-strict",
+      "exitCode": 1
+    },
+    {
+      "label": "trial-03-pruned-strict",
+      "exitCode": 1
+    },
+    {
+      "label": "trial-03-raw-facts",
+      "exitCode": 1
+    },
+    {
+      "label": "trial-03-raw-strict",
+      "exitCode": 1
+    },
+    {
+      "label": "trial-04-final-inverse-strict",
+      "exitCode": 1
+    },
+    {
+      "label": "trial-04-final-raw-strict",
+      "exitCode": 1
+    }
+  ],
+  "commands": [
+    {
+      "label": "01-java-version",
+      "category": "tool-version",
+      "exitCode": 0,
+      "elapsedSeconds": 0.21999819999996362,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/01-java-version.json",
+        "sha256": "bb7d10d0ff13620ebb534ff886f2aff6a1780c11e6a10a14b1bcbe67494af70b",
+        "bytes": 808
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/01-java-version.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/01-java-version.stderr.txt",
+        "sha256": "53c2870a74e9837e002cdbba23e0de460dd6d8ba78aa567ae5d1857cd6ad5ff2",
+        "bytes": 202
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-version"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "1c45e3320e6fd070dad628a11719fb5d717d2f7e8b88abcefcc259c713c1c12f"
+    },
+    {
+      "label": "02-javac-version",
+      "category": "tool-version",
+      "exitCode": 0,
+      "elapsedSeconds": 0.15128459999993993,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/02-javac-version.json",
+        "sha256": "43395b80695faa2bc94766093d6f76105fbcb78381a16b57d56b4ca5458983dc",
+        "bytes": 814
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/02-javac-version.stdout.txt",
+        "sha256": "dd21a3232c96fddd01e3f24154d34d3ed2de76ffaa2ff99f29330b254a6741cf",
+        "bytes": 15
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/02-javac-version.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-version"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "1c45e3320e6fd070dad628a11719fb5d717d2f7e8b88abcefcc259c713c1c12f"
+    },
+    {
+      "label": "03-tools-compile",
+      "category": "helper-compiler",
+      "exitCode": 0,
+      "elapsedSeconds": 1.4084622000000309,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/03-tools-compile.json",
+        "sha256": "b30cac9f61c315cec5cab0697689d45789e12fd797dc71b2405eab5879afab14",
+        "bytes": 2017
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/03-tools-compile.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/03-tools-compile.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "--release",
+        "17",
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-encoding",
+        "UTF-8",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\CompilationNamespaceView.java",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\RecoveredClassVerifier.java",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\RestoreSyntheticMethodNames.java",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\PruneDeadFrameLocals.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\fps-v3\\tools\\PipelineFacts.java"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "1c45e3320e6fd070dad628a11719fb5d717d2f7e8b88abcefcc259c713c1c12f"
+    },
+    {
+      "label": "04-original-selected-javap",
+      "category": "javap-disassembly",
+      "exitCode": 0,
+      "elapsedSeconds": 0.6496899999999641,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/04-original-selected-javap.json",
+        "sha256": "e8a204a7d031db8b78a3a9779a8c3f9e2010a071a74817e120328d7af7424fd0",
+        "bytes": 1832
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/04-original-selected-javap.stdout.txt",
+        "sha256": "64cd6179052b29746ce1463eb1ab265ea0f54144ce92aefc4f7e6fa2a1ccfb8c",
+        "bytes": 281099
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/04-original-selected-javap.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-p",
+        "-c",
+        "-s",
+        "-v",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ORROHCOIIRHIHRRRICICIHOOCIOIRO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ORROHCOIIRHIHRRRICICIHOOCIOIRO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OCHHHHHRIHRHHOORORCIHOOOIOHIRC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OCHHHHHRIHRHHOORORCIHOOOIOHIRC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OCHHHHHRIHRHHOORORCIHOOOIOHIRC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "1c45e3320e6fd070dad628a11719fb5d717d2f7e8b88abcefcc259c713c1c12f"
+    },
+    {
+      "label": "05-original-bossbar-and-native-javap",
+      "category": "javap-disassembly",
+      "exitCode": 0,
+      "elapsedSeconds": 0.5725575999999819,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/05-original-bossbar-and-native-javap.json",
+        "sha256": "fb0191641120fd46700aee71dda5b84e01e531eee1f57599797ba8721f1f04d6",
+        "bytes": 1415
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/05-original-bossbar-and-native-javap.stdout.txt",
+        "sha256": "44b6272ec07bfcded35f26f47d212156d6857973d70040ccc12e1dd09b875fc1",
+        "bytes": 508063
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/05-original-bossbar-and-native-javap.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-p",
+        "-c",
+        "-s",
+        "-v",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "313ad7cc97b881f7b7eec191d799b7710ca52cade0774fcb020261f134d5bb4e"
+    },
+    {
+      "label": "06-dependency-namespace-view",
+      "category": "namespace-view",
+      "exitCode": 0,
+      "elapsedSeconds": 17.748131300000068,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/06-dependency-namespace-view.json",
+        "sha256": "745be2c5ca0db3fdf17f075ecea8f83676e98991d769b8089eb684359e958a86",
+        "bytes": 1877
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/06-dependency-namespace-view.stdout.txt",
+        "sha256": "3c4abbf23b8a0fb201317a9386c45b5caafd340d546399eb5cd99b656fb17c1e",
+        "bytes": 291
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/06-dependency-namespace-view.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx1024m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "CompilationNamespaceView",
+        "build-view",
+        "--config",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependency-namespace.json",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\namespace",
+        "--tool-source",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\CompilationNamespaceView.java"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "313ad7cc97b881f7b7eec191d799b7710ca52cade0774fcb020261f134d5bb4e"
+    },
+    {
+      "label": "07-dependency-namespace-view-02",
+      "category": "namespace-view",
+      "exitCode": 0,
+      "elapsedSeconds": 17.937721799999963,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/07-dependency-namespace-view-02.json",
+        "sha256": "765f11d0262600d73b7d091d0bc96c62cc7198638e235c7c6ef413895e9c39ae",
+        "bytes": 1919
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/07-dependency-namespace-view-02.stdout.txt",
+        "sha256": "81212629c3fe26736f3d78819c456f8deb8548bde67490d8f6d09f0a27094c28",
+        "bytes": 294
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/07-dependency-namespace-view-02.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx1024m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "CompilationNamespaceView",
+        "build-view",
+        "--config",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependency-namespace-02.json",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\namespace-02",
+        "--tool-source",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\CompilationNamespaceView.java"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "98ca509cc5c24caef37dbdff543996c12d45b37314776db904ddc9e3fb760532"
+    },
+    {
+      "label": "08-original-overload-types-javap",
+      "category": "javap-disassembly",
+      "exitCode": 0,
+      "elapsedSeconds": 0.5112461000001076,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/08-original-overload-types-javap.json",
+        "sha256": "cab5eb8e4ab5e9e3769a4cd5455dc1d72a5066438463a10e978acd0823dcd471",
+        "bytes": 1163
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/08-original-overload-types-javap.stdout.txt",
+        "sha256": "cbe22b8165a265e1a0c1b927c8cfac3fefe05bb8a0bb930596f67b325d08745f",
+        "bytes": 96191
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/08-original-overload-types-javap.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javap.exe",
+        "-p",
+        "-s",
+        "-v",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.CRHICOOOCRHRIIHHOHHCRHICHIHROC",
+        "com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "98ca509cc5c24caef37dbdff543996c12d45b37314776db904ddc9e3fb760532"
+    },
+    {
+      "label": "trial-01-compile",
+      "category": "material-target-compiler",
+      "exitCode": 1,
+      "elapsedSeconds": 0.7638967000000321,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-01-compile.json",
+        "sha256": "80e6ea4b0e6c37f5cc9dd86044b7544b1c32d1c14561777d3154c8997780d175",
+        "bytes": 2022
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-01-compile.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-01-compile.stderr.txt",
+        "sha256": "b0c816c64cec2aaa04b21f51ce5ecac5031b6274960638cb6644252d53b21ad9",
+        "bytes": 5216
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-J-Xmx768m",
+        "--release",
+        "17",
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-encoding",
+        "UTF-8",
+        "-XDdeduplicateLambdas=false",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-01\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependencies\\original-dependency-view.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependencies\\external-declarations.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-01\\raw",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\sources-01\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\ORROHCOIIRHIHRRRICICIHOOCIOIRO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\sources-01\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "93d8a0848bed5ba541202f4f86648816d3271084b2c238e030c257e003ed257b"
+    },
+    {
+      "label": "trial-02-compile",
+      "category": "material-target-compiler",
+      "exitCode": 1,
+      "elapsedSeconds": 0.9505558999999266,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-02-compile.json",
+        "sha256": "4f7d83ff5f33b581cc31efbc0ab77fa0213eb2f0b40507882b47343b461b802e",
+        "bytes": 2156
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-02-compile.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-02-compile.stderr.txt",
+        "sha256": "570461b9a84bf383cba14eb15606410db0c64bee89630b256533bc10377641da",
+        "bytes": 3162
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-J-Xmx768m",
+        "--release",
+        "17",
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-encoding",
+        "UTF-8",
+        "-XDdeduplicateLambdas=false",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-02\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependencies\\original-dependency-view-02.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependencies\\external-declarations.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependencies\\joml-quaternion-declarations.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-02\\raw",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\sources-02\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\ORROHCOIIRHIHRRRICICIHOOCIOIRO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\sources-02\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "98ca509cc5c24caef37dbdff543996c12d45b37314776db904ddc9e3fb760532"
+    },
+    {
+      "label": "trial-03-compile",
+      "category": "material-target-compiler",
+      "exitCode": 0,
+      "elapsedSeconds": 0.9547719999998208,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-compile.json",
+        "sha256": "47e95b2e0a513bcdda2f9a0c951c1fd7ae506964732ac8574b4e566a334b9b88",
+        "bytes": 2156
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-compile.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-compile.stderr.txt",
+        "sha256": "aff7032d20d81c6819762d318d0cfed7a55af9ca70afff0ed5f5db5a100126b3",
+        "bytes": 343
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-J-Xmx768m",
+        "--release",
+        "17",
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-encoding",
+        "UTF-8",
+        "-XDdeduplicateLambdas=false",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependencies\\original-dependency-view-02.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependencies\\external-declarations.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependencies\\joml-quaternion-declarations.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\raw",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\sources-03\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\ORROHCOIIRHIHRRRICICIHOOCIOIRO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\sources-03\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "0b115278a09883b1648c1df991554f5af2e6809a72161a7784d6afee440ae362"
+    },
+    {
+      "label": "trial-03-inverse-facts",
+      "category": "facts-export",
+      "exitCode": 0,
+      "elapsedSeconds": 0.2750479000001178,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-inverse-facts.json",
+        "sha256": "956b29ca37d05eeb5c232b83bc5fb7e4b7350374d13b226e1014105a6eeba87c",
+        "bytes": 1736
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-inverse-facts.stdout.txt",
+        "sha256": "71b1e60e0f58e51f0bd03a139ce7a22355d67a07984c95962bc3dc4f7a99dc1f",
+        "bytes": 80
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-inverse-facts.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\inverse\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-03-inverse.facts.json",
+        "trial-03-inverse"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "626bc7bb6fecf520ff2d39fb26ce2552c9f07a22412ef47ae242460833ca445a"
+    },
+    {
+      "label": "trial-03-inverse-strict",
+      "category": "strict-oracle",
+      "exitCode": 1,
+      "elapsedSeconds": 0.4776927999998861,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-inverse-strict.json",
+        "sha256": "022c0a0321475ca1f1ac52bab8d3aad0a91c371c8f615f133982b8fe92aed8b5",
+        "bytes": 1313
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-inverse-strict.stdout.txt",
+        "sha256": "1bd34cc52641eadc7bd42e3525352f4c125c9fdc08fb4ef5b8d3c7bb51fb0f69",
+        "bytes": 116
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-inverse-strict.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\inverse\\classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-03-inverse.strict-full.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "626bc7bb6fecf520ff2d39fb26ce2552c9f07a22412ef47ae242460833ca445a"
+    },
+    {
+      "label": "trial-03-inverse",
+      "category": "namespace-inverse",
+      "exitCode": 0,
+      "elapsedSeconds": 0.33394479999992654,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-inverse.json",
+        "sha256": "cbfbc0941439bfcc41bc644fa5063b10e208e33179ff21662e763a6de9dc6a32",
+        "bytes": 1908
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-inverse.stdout.txt",
+        "sha256": "44cf11c990307bb1a701aa391dcc7e6e8d44d0128177f1a0730dbaac1eced0bc",
+        "bytes": 308
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-inverse.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "CompilationNamespaceView",
+        "restore",
+        "--config",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\candidate-namespace-02.json",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\raw",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\inverse",
+        "--tool-source",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\CompilationNamespaceView.java"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "626bc7bb6fecf520ff2d39fb26ce2552c9f07a22412ef47ae242460833ca445a"
+    },
+    {
+      "label": "trial-03-named-facts",
+      "category": "facts-export",
+      "exitCode": 0,
+      "elapsedSeconds": 0.24084700000003068,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-named-facts.json",
+        "sha256": "cb769e7792a8292a1af32c6e5a2daa73de219d61d737dda5d5dafa0925120d23",
+        "bytes": 1720
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-named-facts.stdout.txt",
+        "sha256": "b96c0a10134603c2616391647eb10f121956d9fa294487f13dcd801c5f69d397",
+        "bytes": 78
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-named-facts.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\named",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-03-named.facts.json",
+        "trial-03-named"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "8cb3ddc1e8791e7b54365b2e3ec3d7b000645cc0e4cfe5a97168aa7712f668bd"
+    },
+    {
+      "label": "trial-03-named-strict",
+      "category": "strict-oracle",
+      "exitCode": 1,
+      "elapsedSeconds": 0.5218844999999419,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-named-strict.json",
+        "sha256": "6ed1e3cfc9db0551aac443f8fb46147d71e8e67804b6aeaeab4d7f30baaaad76",
+        "bytes": 1298
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-named-strict.stdout.txt",
+        "sha256": "9f16a85ce992b1531e3ad22db00b35ab02e96ccd107848d3e73dda2dc72c7e6f",
+        "bytes": 116
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-named-strict.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\named",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-03-named.strict-full.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "8cb3ddc1e8791e7b54365b2e3ec3d7b000645cc0e4cfe5a97168aa7712f668bd"
+    },
+    {
+      "label": "trial-03-names",
+      "category": "synthetic-names",
+      "exitCode": 0,
+      "elapsedSeconds": 0.21986700000002202,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-names.json",
+        "sha256": "09b7f3e51a795a973fd0b8ab14919e7f07ac246eb6a2e4e3311546c2ceeae73f",
+        "bytes": 1859
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-names.stdout.txt",
+        "sha256": "9d5179a50e3f7742f911a90b4c68f0285b2ca0c3fef112586ff5370122a59820",
+        "bytes": 111
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-names.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "RestoreSyntheticMethodNames",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\inverse\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\method-names-03.tsv",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\named",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-03-names.audit.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "8cb3ddc1e8791e7b54365b2e3ec3d7b000645cc0e4cfe5a97168aa7712f668bd"
+    },
+    {
+      "label": "trial-03-prune-preservation",
+      "category": "facts-export",
+      "exitCode": 0,
+      "elapsedSeconds": 0.2645416000000296,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-prune-preservation.json",
+        "sha256": "ac8f2bad0750eb0d9851fe85bd4328bb39da277e5616c26e51d2eb8507e8e939",
+        "bytes": 1785
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-prune-preservation.stdout.txt",
+        "sha256": "9c6a78e8adb844ca8f5d5f0d2fb1cadbfe79edfc1ac7a48c7b4bd88029aba29f",
+        "bytes": 92
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-prune-preservation.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\named",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\pruned",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-03-prune-preservation.facts.json",
+        "candidate-frame-preservation"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "8cb3ddc1e8791e7b54365b2e3ec3d7b000645cc0e4cfe5a97168aa7712f668bd"
+    },
+    {
+      "label": "trial-03-prune",
+      "category": "frame-prune",
+      "exitCode": 0,
+      "elapsedSeconds": 0.2643587000000025,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-prune.json",
+        "sha256": "aeb59460019008603f3e6e1425009ed95e971464e96cc913cb5c44383d211bb3",
+        "bytes": 2042
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-prune.stdout.txt",
+        "sha256": "96f3051e5b8b902b860063b9fdc95c8a398e4f6d8ed93dbcac86f476b8f50740",
+        "bytes": 145
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-prune.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PruneDeadFrameLocals",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\named",
+        "--expect-input",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\prune-input-03.tsv",
+        "--source",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\PruneDeadFrameLocals.java",
+        "--encoding",
+        "compact",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\pruned",
+        "--report",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\prune.audit.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "8cb3ddc1e8791e7b54365b2e3ec3d7b000645cc0e4cfe5a97168aa7712f668bd"
+    },
+    {
+      "label": "trial-03-pruned-facts",
+      "category": "facts-export",
+      "exitCode": 0,
+      "elapsedSeconds": 0.26916719999985617,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-pruned-facts.json",
+        "sha256": "5d61a3bd67ed1d7664e44d3cd2f8ce8aa1a90f63ca87f9dcc9dc355f928f9e98",
+        "bytes": 1724
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-pruned-facts.stdout.txt",
+        "sha256": "431ed066bc17e7aa69f3fcf11b0ddc1074ff79fe5db1985f0f3f717384f4c3a2",
+        "bytes": 79
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-pruned-facts.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\pruned",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-03-pruned.facts.json",
+        "trial-03-pruned"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "8cb3ddc1e8791e7b54365b2e3ec3d7b000645cc0e4cfe5a97168aa7712f668bd"
+    },
+    {
+      "label": "trial-03-pruned-strict",
+      "category": "strict-oracle",
+      "exitCode": 1,
+      "elapsedSeconds": 0.5461941000000934,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-pruned-strict.json",
+        "sha256": "b6ed31e29485eec4d891da5915af9ffeee0356f0c6cd27dc761e875c85f42db2",
+        "bytes": 1301
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-pruned-strict.stdout.txt",
+        "sha256": "9f16a85ce992b1531e3ad22db00b35ab02e96ccd107848d3e73dda2dc72c7e6f",
+        "bytes": 116
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-pruned-strict.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\pruned",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-03-pruned.strict-full.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "8cb3ddc1e8791e7b54365b2e3ec3d7b000645cc0e4cfe5a97168aa7712f668bd"
+    },
+    {
+      "label": "trial-03-raw-facts",
+      "category": "facts-export",
+      "exitCode": 1,
+      "elapsedSeconds": 0.08100209999997787,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-raw-facts.json",
+        "sha256": "3ae344554a5433831d89574124b5be04d6c7080a9c85550245a027a99dc30ff3",
+        "bytes": 1712
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-raw-facts.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-raw-facts.stderr.txt",
+        "sha256": "49ae719daeb09a82452a13031daba0d6b61a8dc419f5873e63de8cc3cceea4fc",
+        "bytes": 165
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\raw",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-03-raw.facts.json",
+        "trial-03-raw"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "0b115278a09883b1648c1df991554f5af2e6809a72161a7784d6afee440ae362"
+    },
+    {
+      "label": "trial-03-raw-strict",
+      "category": "strict-oracle",
+      "exitCode": 1,
+      "elapsedSeconds": 0.4984598000000915,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-raw-strict.json",
+        "sha256": "de49fc20de98c18acccaeb81b4721e48d47782a8b6de25742b367c9806a35605",
+        "bytes": 1292
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-raw-strict.stdout.txt",
+        "sha256": "fc165ed0ee0da816d8313137446c148d6925724c2a9ebac7d1c55240a7ac9864",
+        "bytes": 116
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-03-raw-strict.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-03\\raw",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-03-raw.strict-full.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "0b115278a09883b1648c1df991554f5af2e6809a72161a7784d6afee440ae362"
+    },
+    {
+      "label": "trial-04-final-compile",
+      "category": "optional-subset-compiler",
+      "exitCode": 0,
+      "elapsedSeconds": 0.7956136000000242,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-compile.json",
+        "sha256": "d955c2a70da64742ecd9d86871abb4d8eb3d6f616c3e3a96e22218916dd01914",
+        "bytes": 1906
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-compile.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-compile.stderr.txt",
+        "sha256": "aff7032d20d81c6819762d318d0cfed7a55af9ca70afff0ed5f5db5a100126b3",
+        "bytes": 343
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\javac.exe",
+        "-J-Xmx768m",
+        "--release",
+        "17",
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-encoding",
+        "UTF-8",
+        "-XDdeduplicateLambdas=false",
+        "-sourcepath",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\empty-sourcepath",
+        "-classpath",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependencies\\original-dependency-view-02.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependencies\\external-declarations.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\dependencies\\joml-quaternion-declarations.jar",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\raw",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\sources-03\\com\\moonsworth\\lunar\\client\\OHICCRROROHOORIOHHOIHIHHIRCOHC\\CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC\\ORROHCOIIRHIHRRRICICIHOOCIOIRO\\CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    },
+    {
+      "label": "trial-04-final-inverse-facts",
+      "category": "facts-export",
+      "exitCode": 0,
+      "elapsedSeconds": 0.21070669999994607,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-inverse-facts.json",
+        "sha256": "47cd6c4ab9b1f8336f1d4d01537d98a73a9437a7beae3f362c891501625b7696",
+        "bytes": 1761
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-inverse-facts.stdout.txt",
+        "sha256": "7d71c1cb3640a82003109328bc884b51e7c224bb11f9d332f015991dadb20c0b",
+        "bytes": 86
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-inverse-facts.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\inverse\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-04-final-inverse.facts.json",
+        "trial-04-final-inverse"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    },
+    {
+      "label": "trial-04-final-inverse-strict",
+      "category": "strict-oracle",
+      "exitCode": 1,
+      "elapsedSeconds": 0.45544509999990623,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-inverse-strict.json",
+        "sha256": "222761605fc12e05cb7232381839553651bc9507bb66e0cf977dc8f1bd094c90",
+        "bytes": 1332
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-inverse-strict.stdout.txt",
+        "sha256": "d199b248eefb4329a3edd2156f2b76baf9217846f71725c5ee0711e411d4ca6c",
+        "bytes": 116
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-inverse-strict.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\inverse\\classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-04-final-inverse.strict-full.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    },
+    {
+      "label": "trial-04-final-inverse",
+      "category": "namespace-inverse",
+      "exitCode": 0,
+      "elapsedSeconds": 0.29030120000015813,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-inverse.json",
+        "sha256": "ea4d70fb608af66c6220a6d3f06df72d4eec2483457bb1d6f42f715bf69b86b8",
+        "bytes": 1926
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-inverse.stdout.txt",
+        "sha256": "d02e6ffbd71cb945bd4b637c9c798aef4425d36eb86446cfc2a2fcc19cb67e83",
+        "bytes": 314
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-inverse.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "CompilationNamespaceView",
+        "restore",
+        "--config",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\candidate-namespace-02.json",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\raw",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\inverse",
+        "--tool-source",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\CompilationNamespaceView.java"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    },
+    {
+      "label": "trial-04-final-named-facts",
+      "category": "facts-export",
+      "exitCode": 0,
+      "elapsedSeconds": 0.20828380000011748,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-named-facts.json",
+        "sha256": "93d6fb91cbe8d99e67542201263c3e6d8fde63f64bf71afdf21a5b72dbb5093e",
+        "bytes": 1744
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-named-facts.stdout.txt",
+        "sha256": "7e25e52ce4d97dada88916eb80a556df494527b8292bcce34e23875ddcbb180e",
+        "bytes": 84
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-named-facts.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\named",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-04-final-named.facts.json",
+        "trial-04-final-named"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    },
+    {
+      "label": "trial-04-final-named-strict",
+      "category": "strict-oracle",
+      "exitCode": 0,
+      "elapsedSeconds": 0.45382649999987734,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-named-strict.json",
+        "sha256": "b7e956bcded124b5f34c99b6b618de1c6a94f7bd266150ff823a47260d427273",
+        "bytes": 1317
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-named-strict.stdout.txt",
+        "sha256": "701f6f420a0d97c3a5949197a80c1205326729400339cb1c08762501e29dfe64",
+        "bytes": 117
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-named-strict.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\named",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-04-final-named.strict-full.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    },
+    {
+      "label": "trial-04-final-names",
+      "category": "synthetic-names",
+      "exitCode": 0,
+      "elapsedSeconds": 0.1990969999999379,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-names.json",
+        "sha256": "e85b4f654408f9bb6d9defa9f167beb980f86324dc9eb08e1aa5948f106213ee",
+        "bytes": 1888
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-names.stdout.txt",
+        "sha256": "64ef6290f8faa13e1dc584dcbe6334bde94bd909fdfdbdadaf47a53328bd3a7c",
+        "bytes": 111
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-names.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "RestoreSyntheticMethodNames",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\inverse\\classes",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\method-names-04-final.tsv",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\named",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-04-final-names.audit.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    },
+    {
+      "label": "trial-04-final-prune-preservation",
+      "category": "facts-export",
+      "exitCode": 0,
+      "elapsedSeconds": 0.19509979999997995,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-prune-preservation.json",
+        "sha256": "199e45dd0dd80bc68fee900461709c2b529137443f6692519135d78e9af1db9e",
+        "bytes": 1810
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-prune-preservation.stdout.txt",
+        "sha256": "e604738bb582a873c12961a188c99676071b9ccb1a04a89547051597c87a8943",
+        "bytes": 92
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-prune-preservation.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\named",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\pruned",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-04-final-prune-preservation.facts.json",
+        "candidate-frame-preservation"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    },
+    {
+      "label": "trial-04-final-prune",
+      "category": "frame-prune",
+      "exitCode": 0,
+      "elapsedSeconds": 0.21596009999984744,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-prune.json",
+        "sha256": "81724eef6bc5c261d75d9d485f3b093046df4ef3c0c2647fb669891ab5e4d64d",
+        "bytes": 2073
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-prune.stdout.txt",
+        "sha256": "312d61d4153791e5e1eb6cec71ee29ad028f5b15eda5973fa1985c92917c0a38",
+        "bytes": 151
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-prune.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PruneDeadFrameLocals",
+        "--input",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\named",
+        "--expect-input",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\prune-input-04-final.tsv",
+        "--source",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\PruneDeadFrameLocals.java",
+        "--encoding",
+        "compact",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\pruned",
+        "--report",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\prune.audit.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    },
+    {
+      "label": "trial-04-final-pruned-facts",
+      "category": "facts-export",
+      "exitCode": 0,
+      "elapsedSeconds": 0.19572790000006535,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-pruned-facts.json",
+        "sha256": "715e75453487658fcbf9f7f6a493bcbc82d56c59aa171c6c34f292cee6667c00",
+        "bytes": 1748
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-pruned-facts.stdout.txt",
+        "sha256": "a74dfa1e39e3df45c7c0bbf8f7a111b0f2f3890d10c99dd8b6bd88d39426197b",
+        "bytes": 85
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-pruned-facts.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-commons-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-tree-9.8.jar;D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-editor-v5\\dependencies\\asm-analysis-9.8.jar",
+        "PipelineFacts",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\pruned",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-04-final-pruned.facts.json",
+        "trial-04-final-pruned"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    },
+    {
+      "label": "trial-04-final-pruned-strict",
+      "category": "strict-oracle",
+      "exitCode": 0,
+      "elapsedSeconds": 0.41926300000000083,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-pruned-strict.json",
+        "sha256": "deade292770c10d4a2206c49fc5559b8d1ed80c7dc8a4f023ab795476311345d",
+        "bytes": 1320
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-pruned-strict.stdout.txt",
+        "sha256": "701f6f420a0d97c3a5949197a80c1205326729400339cb1c08762501e29dfe64",
+        "bytes": 117
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-pruned-strict.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\pruned",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-04-final-pruned.strict-full.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    },
+    {
+      "label": "trial-04-final-raw-strict",
+      "category": "strict-oracle",
+      "exitCode": 1,
+      "elapsedSeconds": 0.45456530000001294,
+      "command": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-raw-strict.json",
+        "sha256": "0ac7e8a2173a04fc07f808bc4d37ed34b56b877cca825abc6ac9f20e9444ec36",
+        "bytes": 1311
+      },
+      "stdout": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-raw-strict.stdout.txt",
+        "sha256": "c917e960be60a9d6894f4dd6c1ccb41bf27a326682db1b1129277ae5b0e59c38",
+        "bytes": 116
+      },
+      "stderr": {
+        "path": "decompiled/roundtrip-candidates/hud-modules-v9/evidence/commands/trial-04-final-raw-strict.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "actualArgv": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\tools",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\hud-modules-v9\\trial-04-final\\raw",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\roundtrip-candidates\\hud-modules-v9\\evidence\\trial-04-final-raw.strict-full.json"
+      ],
+      "expandedArgfiles": [],
+      "driverSha256": "9bf8430239e69fbb075bf378aab9c637ad1df6864e6dae249949c6fb2b260f73"
+    }
+  ],
+  "completedCallsReplayed": false,
+  "roleCorrection": "The shared trial helper retained its generic material-target role string in trial-04-final-compile.json. The label, preregistration and hypothesis identify the one optional subset. Three material hypotheses plus one optional subset were actually run.",
+  "wrapperAccounting": "These 35 are recorded Java/javac/javap child invocations, not a fabricated count of all interactive PowerShell/Python read and orchestration wrappers. Tool-call wrappers are retained in conversation history; known failures are separately preserved."
+}

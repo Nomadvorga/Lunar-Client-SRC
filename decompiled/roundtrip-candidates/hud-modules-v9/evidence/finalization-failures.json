@@ -1,0 +1,47 @@
+{
+  "label": "finalizer-initial-protection-stop",
+  "exitCode": 1,
+  "childExitKnown": true,
+  "recordedUtc": "2026-11-30T05:46:46.367169+00:00",
+  "actualExecutionTimestamps": "not durably recorded; not reconstructed",
+  "executable": "C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+  "argv": [
+    "C:/Users/PC/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+    "decompiled/roundtrip-candidates/hud-modules-v9/finalize.py"
+  ],
+  "observedException": "AssertionError: ([{'path': '.gitignore', 'sha256': '4dbc0deabe1ce924f9936f9ee0cd576f13da9c1919910f12d2c43214cc7a661b', 'bytes': 1558}], [])",
+  "tracebackWitness": [
+    "finalize.py:346 main()",
+    "finalize.py:257 protection=protect()",
+    "finalize.py:105 assert not changed and not missing,(changed,missing)"
+  ],
+  "firstObservedDrift": {
+    "path": ".gitignore",
+    "sha256": "4dbc0deabe1ce924f9936f9ee0cd576f13da9c1919910f12d2c43214cc7a661b",
+    "bytes": 1558,
+    "attribution": "unknown"
+  },
+  "reconstructedSource": {
+    "path": "evidence/finalizer-revisions/be3eb32328fc3d6c540853a16c177a177583c2a18c934145f50f6fd87f078b0e.py",
+    "sha256": "be3eb32328fc3d6c540853a16c177a177583c2a18c934145f50f6fd87f078b0e",
+    "bytes": 31533,
+    "timingCategory": "after-only reconstruction from exact session patch delta; no execution-time SHA pin",
+    "lineChecks": "346 lines; traceback lines 105/257/346 agree. Source bytes reconstructed by reversing the only subsequent patch."
+  },
+  "completedPhasesNotReplayed": [
+    "source/compiler bridges",
+    "admission joins",
+    "accepted archive",
+    "native invocation index",
+    "full build archive and expanded readback",
+    "cache cleanup"
+  ],
+  "remainingPhases": [
+    "new terminal protected-input observation",
+    "result documents",
+    "inventory"
+  ],
+  "nativeJavaChildCountUnchanged": 35,
+  "noRootFileRepaired": true,
+  "noGit": true
+}

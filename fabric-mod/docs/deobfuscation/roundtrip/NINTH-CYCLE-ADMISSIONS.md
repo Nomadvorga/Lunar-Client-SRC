@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Independent review has admitted **102 new classes: twelve ordinary and 90 adapted**
+Independent review has admitted **104 new classes: twelve ordinary and 92 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration and client-value proposals. The current disjoint total is
-**604 classes: 291 ordinary and 313 adapted**, approximately 3.46% of the 17,432 main-JAR
+**606 classes: 291 ordinary and 315 adapted**, approximately 3.48% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -26,6 +26,14 @@ as do late/corrected pins, reconstructed ignore-before evidence and the known
 nonsemantic ignore-policy drift. No native compiler, adapter or oracle was
 replayed. The immutable source-bundle task still targets its 598-class launch
 baseline. Full-client readiness remains unknown.
+
+The next [coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-002.json)
+adds the complete two-class 2D Items source unit as adapted. The independent
+review binds 35 native receipts, eight full strict reports, all source/compiler
+bridges, the namespace/name mappings and genuine dependency lineage. Final
+named and pruned scopes both have 2 MATCH; frame pruning changes no bytes.
+Bossbar remains excluded in full. Historical timing, ignore drift, stale
+generic receipt labels and prior 768 MiB compiler heaps remain qualified.
 
 The [eighth coordinator admission ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-008.json)
 preserves the baseline index reference, seven accepted contributions and three
