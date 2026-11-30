@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Independent review has admitted **112 new classes: nineteen ordinary and 93 adapted**
-from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module and render/resource proposals. The current disjoint total is
-**614 classes: 298 ordinary and 316 adapted**, approximately 3.52% of the 17,432 main-JAR
+Independent review has admitted **114 new classes: twenty ordinary and 94 adapted**
+from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
+**616 classes: 299 ordinary and 317 adapted**, approximately 3.53% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -44,10 +44,10 @@ and [fourth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admi
 plus the [fifth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-005.json)
 and [sixth ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-006.json),
 plus the [seventh ledger](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-007.json),
-remain byte-identical. That historical ledger covers ten of fourteen source
-assignments; the later client-values admission raises the reviewed count to
-eleven. The other three await independent
-review. Historical launch baselines are not used as current totals.
+remain byte-identical. That historical ledger covers ten of fourteen v9 source
+assignments. Subsequent independent reviews cover the four previously pending v9
+proposals; all fourteen v9 assignments have now been reviewed. Historical launch
+baselines are not used as current totals.
 
 ## Render/resource utilities admitted during the tenth campaign
 
@@ -65,6 +65,18 @@ all eight classfile byte streams, including seven zero-visit type-identity cases
 Historical timing and heap qualifications remain preserved. The nearby NBT owner
 with unsupported type annotations remains excluded, and whole-client readiness
 remains unknown.
+
+## Network rules admitted during the tenth campaign
+
+The [fourth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-004.json)
+adds two complete singleton units: one ordinary manual interface and one adapted
+schema value. The independent review checks all 108 proposal artifacts, six native
+receipts, three complete archives, genuine supplier declarations and original/emitted
+closures. Raw strict results remain 1 MATCH / 1 MISMATCH; final results are 2 MATCH.
+Six frames lose eleven independently verified dead local slots, with all other
+classfile bytes preserved. The interface remains byte-identical. Historical ignore
+drift, late observations, proposal failures and corrected review-helper failures
+remain explicit. No native proof was replayed; full-client readiness remains unknown.
 
 ## Configuration: one complete adapted source unit
 

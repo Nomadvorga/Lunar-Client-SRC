@@ -1,0 +1,33 @@
+{
+  "schema": "independent-review-execution-attempts-v1",
+  "source": "Current session native tool output; review helper attempts only",
+  "attempts": [
+    {
+      "command": "python - via Windows execution alias",
+      "exit": 1,
+      "error": "Python was not found",
+      "target_started": false
+    },
+    {
+      "command": "py -3 decompiled/roundtrip-candidates/review-network-rules-v9/review.py",
+      "exit": 1,
+      "error": "TypeError: string indices must be integers, not 'str'",
+      "location": "Original-only membership check treated saved native original_only string entries as objects",
+      "correction": "Use set(fr['original_only']) to compare actual string entries with original JAR membership",
+      "target_started": false,
+      "new_review_result_files_written": false
+    },
+    {
+      "command": "py -3 decompiled/roundtrip-candidates/review-network-rules-v9/review.py",
+      "exit": 0,
+      "ordinary": 1,
+      "adapted": 1,
+      "complete_source_units": 2,
+      "independent_check_groups": 7,
+      "current_vs_historical_context_drift": [],
+      "preliminary_inventory_sha256": "3e66f05be101b081fc2499b65ae06d046a1ac4bed60e965c9755667506d65079"
+    }
+  ],
+  "finalization": "Append this review-only execution history and regenerate the terminal review inventory. The earlier inventory is retained as evidence/preliminary-inventory.json. No historical compiler, oracle, adapter or exporter measurement was replayed.",
+  "timing": "Tool-reported exits; no fabricated invocation timestamps or stderr byte hashes."
+}

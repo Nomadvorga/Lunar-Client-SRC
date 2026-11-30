@@ -1,0 +1,16 @@
+{
+  "path": "decompiled/roundtrip-candidates/network-rules-v9/work.py",
+  "initialVersion": {
+    "path": "decompiled/roundtrip-candidates/network-rules-v9/evidence/script-history/work-discovery.py",
+    "sha256": "9a992f6d79d7f310712ba7ac4d84bf0ac19622a9b480e4e7e757fb125c9e0b49",
+    "role": "Discovery and shortlist only, no native target measurement"
+  },
+  "nativeVersion": {
+    "path": "decompiled/roundtrip-candidates/network-rules-v9/evidence/script-history/work-native.py",
+    "sha256": "ffbd0ecf531c85e6b50ad63fa2427e7db5e5b5e0ec3b7c19a8f94c9fc2f11697",
+    "role": "All six native measurement child receipts bind this exact helper hash after child execution"
+  },
+  "change": "Added inert ABI metadata extraction before target trial. No target source or frozen oracle edit.",
+  "timingQualification": "Initial helper version was pinned before discovery consumption. Updated helper hash is present in after-child native receipts; no before-target-consumption hash for that updated version is claimed.",
+  "patch": "--- work-discovery.py\n+++ work-native.py\n@@ -110,16 +110,28 @@\n             name=utf(u2());n=u4();data=b[pos:pos+n];pos+=n\n             result.append((name,data))\n         return result\n+    abi_references=set([owner,parent]+interfaces)-{None}\n+    def types(text):\n+        return set(re.findall(r'L([^;<:]+)',text))\n+    def attribute_refs(at):\n+        for name,data in at:\n+            if name=='Signature':abi_references.update(types(utf(struct.unpack('>H',data)[0])))\n+            elif name=='Exceptions':\n+                count=struct.unpack_from('>H',data)[0]\n+                abi_references.update(cls(struct.unpack_from('>H',data,2+j*2)[0]) for j in range(count))\n     fields=[];methods=[]\n     for target in (fields, methods):\n         for _ in range(u2()):\n             a=u2();n=utf(u2());d=utf(u2());at=attrs()\n+            abi_references.update(types(d));attribute_refs(at)\n             target.append(dict(access=a,name=n,descriptor=d,attributeNames=[x[0] for x in at]))\n     at=attrs(); assert pos==len(b)\n+    attribute_refs(at)\n     return dict(owner=owner,major=struct.unpack_from('>H',b,6)[0],minor=struct.unpack_from('>H',b,4)[0],\n                 access=access,parent=parent,interfaces=interfaces,fields=fields,methods=methods,\n                 sourceFile=next((utf(struct.unpack('>H',x[1])[0]) for x in at if x[0]=='SourceFile'),None),\n-                attributeNames=[x[0] for x in at],classReferences=sorted({cls(i) for i,x in enumerate(cp) if x and x[0]==7}))\n+                attributeNames=[x[0] for x in at],abiReferences=sorted(abi_references),\n+                classReferences=sorted({cls(i) for i,x in enumerate(cp) if x and x[0]==7}))\n \n def discover():\n     pin([sys.executable, __file__, ORIGINAL, RESERVATIONS, JAVA, JAVAC, JDK/'lib/modules',JDK/'lib/ct.sym',JDK/'release',\n"
+}
