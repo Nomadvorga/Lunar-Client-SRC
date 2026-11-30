@@ -1,0 +1,54 @@
+{
+  "schema": "render-resource-v9-development-observations-v1",
+  "scope": "Exploratory observations retained separately from target compiler/oracle/transform receipts.",
+  "observations": [
+    {
+      "id": "initial-coordination-glob",
+      "kind": "tool-discovery",
+      "pattern": "**/cycle-v9-coordination*",
+      "result": "No matching files; direct directory and mandatory file reads then succeeded.",
+      "numeric_child_exit": null,
+      "exact_original_timestamp_available": false
+    },
+    {
+      "id": "optional-agents-setup-read",
+      "kind": "exploratory-powershell",
+      "observed_shell_exit": 1,
+      "reason": "Optional AGENTS.md paths were absent.",
+      "target_compiler_started": false,
+      "numeric_child_exit": null,
+      "limitation": "The checkpoint retained the shell exit and cause but not its complete command or the exact absent paths. Those values are not reconstructed as facts."
+    },
+    {
+      "id": "discovery-reservation-scope",
+      "kind": "preselection-limitation",
+      "result": "Initial broad discovery excluded reserved_owners only. Preflight and preparation additionally excluded entry-derived owners and all selected/preflight v8 owners. Final admission explicitly checks confirmed_entries objects as well. No discovery row by itself establishes selection or acceptance."
+    },
+    {
+      "id": "terminal-reservation-diagnostic-schema-error",
+      "kind": "read-only-node-eval",
+      "observed_shell_exit": 1,
+      "numeric_node_exit": 1,
+      "failing_expression": "r.confirmed_entries.map(own)",
+      "stderr": "TypeError: n.replace is not a function\n    at own ([eval]:1:369)\n    at Array.map (<anonymous>)\n    at [eval]:1:498\n    at runScriptInThisContext (node:internal/vm:209:10)\n    at node:internal/process/execution:446:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:444:60)\n    at evalFunction (node:internal/process/execution:279:30)\n    at evalTypeScript (node:internal/process/execution:291:3)\n    at node:internal/main/eval_string:74:3\nNode.js v22.22.3\n",
+      "cause": "confirmed_entries contains objects with entry fields; the exploratory expression treated them as strings.",
+      "corrected_expression": "r.confirmed_entries.map(x=>own(x.entry))",
+      "corrected_diagnostic_exit": 0,
+      "corrected_denied_owner_count": 540,
+      "corrected_selected_overlap": [],
+      "target_compiler_started": false,
+      "files_written_by_failed_diagnostic": false,
+      "timing_qualification": "Retained after observation; exact diagnostic start/end times were not captured."
+    },
+    {
+      "id": "read-only-powershell-background",
+      "kind": "harness-timeout",
+      "shell_id": "sh_22af2c263001fmg4uvyZLzRweB",
+      "result": "A read-only combined JSON/receipt inspection exceeded its 10-second foreground limit and was moved to the harness background. No job was duplicated or polled.",
+      "target_compiler_started": false,
+      "files_written_by_command": false,
+      "numeric_child_exit_at_initial_observation": null
+    }
+  ],
+  "preservation_limit": "This file is a faithful observation record, not a substitute for unavailable original setup command transcripts. All six actual JDK child calls and all six durable preseal orchestration wrappers have full saved arguments and numeric exits in their own receipts."
+}

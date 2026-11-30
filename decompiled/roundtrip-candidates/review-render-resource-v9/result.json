@@ -1,0 +1,195 @@
+{
+  "schema": "review-render-resource-v9-result-v1",
+  "status": "INDEPENDENT_REVIEW_PASSED_PENDING_COORDINATOR_PUBLICATION",
+  "scope": "review-render-resource-v9",
+  "reviewed_proposal": "decompiled/roundtrip-candidates/render-resource-v9",
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "oracle_source_sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+  "policy": "resolved-class-structure-v1",
+  "baseline": {
+    "ordinary": 286,
+    "adapted": 312,
+    "union": 598
+  },
+  "accepted": {
+    "ordinary": 7,
+    "adapted": 1,
+    "union": 8,
+    "complete_source_units": 8,
+    "partial_units": 0,
+    "nested_classes": 0,
+    "duplicates": 0
+  },
+  "projected_baseline_plus_this_review_only": {
+    "ordinary": 293,
+    "adapted": 313,
+    "union": 606,
+    "global_index_modified": false
+  },
+  "native_saved_results": {
+    "compiler_exit": 0,
+    "raw": {
+      "matched": 7,
+      "mismatched": 1,
+      "unresolved": 0,
+      "exit": 1
+    },
+    "inverse": {
+      "matched": 8,
+      "mismatched": 0,
+      "unresolved": 0,
+      "exit": 0
+    },
+    "native_children": 6
+  },
+  "independent_checks": [
+    {
+      "id": "native-terminal-inventory",
+      "status": "PASS",
+      "files": 169,
+      "sha256": "4a9db78374879e30f917cdb16119f6f2fcf92cda734a5a9475616b9a21b5e2b7"
+    },
+    {
+      "id": "immutable-current-admissions-deduplication",
+      "status": "PASS",
+      "baseline": 502,
+      "current_admitted": 598,
+      "current_ordinary": 286,
+      "current_adapted": 312,
+      "selected_overlap": []
+    },
+    {
+      "id": "native-successful-javac-and-complete-emissions",
+      "status": "PASS",
+      "compiler_exit": 0,
+      "emitted_classes": 8,
+      "unexpected_classes": 0,
+      "build_files": 52,
+      "native_children": 6,
+      "exits": [
+        {
+          "id": "h1-compile",
+          "exit": 0
+        },
+        {
+          "id": "h1-inverse-strict",
+          "exit": 0
+        },
+        {
+          "id": "h1-inverse-types",
+          "exit": 0
+        },
+        {
+          "id": "h1-raw-strict",
+          "exit": 1
+        },
+        {
+          "id": "java-version",
+          "exit": 0
+        },
+        {
+          "id": "javac-version",
+          "exit": 0
+        }
+      ],
+      "current_javac_hash": "988446ceec6e33ce0420ddf2489bb13d3a2278b4c8745309123dfa8f2c0dd0ce"
+    },
+    {
+      "id": "complete-native-strict-reports",
+      "status": "PASS",
+      "raw": {
+        "selected": 8,
+        "matched": 7,
+        "mismatched": 1,
+        "unresolved": 0,
+        "exit": 1
+      },
+      "inverse": {
+        "selected": 8,
+        "matched": 8,
+        "mismatched": 0,
+        "unresolved": 0,
+        "exit": 0
+      },
+      "original_only_rows_per_report": 17424,
+      "new_oracle_invocations": 0
+    },
+    {
+      "id": "genuine-excluded-target-namespace-and-external-dependencies",
+      "status": "PASS",
+      "namespace": 17424,
+      "external": 2954,
+      "namespace_audit_classes": 17432,
+      "aliases": 620,
+      "external_donor_containers": 6,
+      "rejected_ambiguous_owners": 6,
+      "reused_tool_classes": 24,
+      "dependency_runtime_closure_proven": false
+    },
+    {
+      "id": "source-input-bridges-and-complete-original-emitted-units",
+      "status": "PASS",
+      "complete_source_units": 8,
+      "singleton_original_closures": 8,
+      "singleton_emitted_closures": 8,
+      "nested_classes": 0,
+      "unchanged_input_units": 7,
+      "exact_identifier_bridges": 1
+    },
+    {
+      "id": "accepted-stage-members-and-type-map-audit",
+      "status": "PASS",
+      "ordinary_raw_members": 7,
+      "adapted_inverse_members": 1,
+      "inverse_type_visits": 1,
+      "type_identity_noops": 7,
+      "byte_noops": 0,
+      "reserialized_classfiles": 8,
+      "uninvoked_name_and_frame_stages": true,
+      "new_transforms": 0
+    },
+    {
+      "id": "historical-protection-current-observations",
+      "status": "PASS",
+      "native_observations": 4905,
+      "current_paths": 4905,
+      "drift_count": 0,
+      "timing_proof_upgraded": false
+    }
+  ],
+  "archive_containers": 18,
+  "archive_members": 68178,
+  "historical_protection_drift": 0,
+  "review_new_target_compilers": 0,
+  "review_new_oracles": 0,
+  "review_new_transforms": 0,
+  "whole_client_readiness": "UNKNOWN",
+  "limitations": [
+    "The immutable launch baseline is 598 classes (286 ordinary, 312 adapted). The proposal historical 453-class context is superseded, not used for deduplication. This review does not mutate global admissions.",
+    "This is independent inspection of saved native receipts, exact archive bytes, input bindings, dependency lineage and full report scopes. No javac, strict comparison, transform or client execution was replayed. Native raw exit 1 and its ten namespace mismatch facts remain retained.",
+    "The accepted mixed archive has seven raw-javac members and one inverse member. Each member is bound to its existing passing full native strict row; the mixed archive was not subjected to a third oracle invocation.",
+    "Seven zero-visit inverse entries are type-identity no-ops, while all eight classfiles changed bytes through ASM reserialization. Ordinary admission preserves the successful raw javac bytes. No name or frame transform was invoked.",
+    "Compiler metadata dependencies are 17,424 genuine nonselected inherited namespace entries and 2,954 genuine external entries. Their inclusion proves neither source recovery nor runtime/dependency closure. Nearby NBT RuntimeInvisibleTypeAnnotations remain unsupported and excluded as a recovery target.",
+    "Historical tools and namespace view were reused from pinned v8 archives. Saved successful bootstrap source and tool binary identities were checked without reproducing tool compilation or namespace construction.",
+    "Native timing qualifications are preserved: README and partial reservation consumption preceded their first hashes; Node was already running at its first pin. Review hashes are current observations and do not establish historical first-use timing. Missing original setup transcripts and unknown exits remain unknown.",
+    "The historical native tool invocations used -Xmx768m and javac had no explicit heap limit. These saved commands predate this review; no bounded-heap compliance is retroactively claimed. This review launches only Node with a 512 MiB heap.",
+    "No new target hypotheses, helper builds, verification jobs, namespace/name/frame transforms, original code/frame grafting, metadata stripping, synthetic flag edits, fabricated dependencies, downloads, Git, delegation or target/client/native execution occurred.",
+    "Structural recovery does not prove original source text/comments, complete client build, JVM verification, behavior, native/GL behavior or pixel parity. Whole-client readiness remains UNKNOWN.",
+    "Preserved native qualification: Coordinator review is pending. The independently confirmed baseline remains 453 structural classes (254 ordinary, 199 adapted). No global index, Git state or confirmed total was changed.",
+    "Preserved native qualification: The eight proposed additions comprise seven ordinary raw-javac classes and one namespace-adapted class from eight complete source units; there are no nested emitted classes.",
+    "Preserved native qualification: All eight adapted bytes pass as a complete comparison scope. The accepted archive preserves raw javac bytes for the seven ordinary entries and restored bytes for the single adapted entry, each linked to its existing successful strict row; it was not subjected to a third redundant oracle call.",
+    "Preserved native qualification: Compiler dependencies include 17,424 nonselected classes in the inherited checked namespace view and 2,954 genuine external entries. This is a compiler metadata view, not source recovery or runtime closure for those dependencies. All selected implementations were excluded; selected interfaces have no internal source superclass/superinterface and the selected error extends only java.lang.AbstractMethodError.",
+    "Preserved native qualification: The nearby NBT owner with unsupported RuntimeInvisibleTypeAnnotations was excluded as a target; genuine nonselected dependency metadata does not establish a recovery or oracle extension for it.",
+    "Preserved native qualification: Initial discovery used reserved_owners only. Subsequent preflight and preparation conservatively reserved v8 selections; the final explicit confirmed/reserved union check has zero selected overlap and is honestly terminal in timing.",
+    "Preserved native qualification: Namespace restoration visited one type identity and reserialized all eight classfiles. Seven zero-visit type-identity no-ops are not byte no-ops. Name and frame transforms were unnecessary and were not invoked.",
+    "Preserved native qualification: The native restoration did not read original class bytes, apply visibility changes, graft code/frames, alter flags or literals, compute frames, or load/execute target classes. Original implementation bytes were used only as inert comparison witnesses and nonselected dependency metadata.",
+    "Preserved native qualification: No retries of the known image-helper missing-CONSTANT_Class or framebuffer failures, constant-pool insertion bypasses, metadata stripping, fabricated dependencies or downloaded inputs occurred.",
+    "Preserved native qualification: Historical offline tool classes and namespace data were reused from pinned sealed archives without recompiling or rerunning prior recovery jobs. Their source and bootstrap provenance are preserved.",
+    "Preserved native qualification: First-read timing and exploratory setup/development failures are qualified in protected-hashes.json and evidence/development-observations.json. Unavailable original setup transcripts and unknown child exits are not manufactured.",
+    "Preserved native qualification: These structural matches establish neither original comments/source text nor whole-client build success, JVM verification, behavior, runtime/dependency closure, native/GL behavior or pixel parity. Whole-client readiness remains UNKNOWN.",
+    "Preserved native qualification: The ignored build is fully preserved in a checked ZIP and separately enumerated in the terminal inventory. No Git commands, delegation, active ninth-cycle peer reads or shared/sealed edits were performed."
+  ],
+  "accepted_classes": "accepted-classes.json",
+  "protected_hashes": "protected-hashes.json",
+  "terminal_inventory": "inventory.json"
+}

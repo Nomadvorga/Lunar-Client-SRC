@@ -1,0 +1,17 @@
+{
+  "schema": "render-resource-v9-read-only-diagnostic-failure-v1",
+  "description": "Retained after observation from the exact terminal tool call; not a preregistered execution receipt and not a target/compiler hypothesis.",
+  "executable": "C:/Program Files/nodejs/node.exe",
+  "argv": [
+    "-e",
+    "const fs=require(\"fs\"),p=\"decompiled/roundtrip-candidates/render-resource-v9/evidence/\";const j=f=>JSON.parse(fs.readFileSync(f,\"utf8\").replace(/^\\uFEFF/,\"\"));const s=j(p+\"selection.json\"),r=j(\"decompiled/roundtrip-candidates/cycle-v9-coordination/reserved-inputs.json\"),v=j(\"decompiled/roundtrip-candidates/render-resource-v8/evidence/selection.json\");const own=n=>n.replace(/(?:\\$.*)?\\.class$/,\"\");const denied=new Set([...r.reserved_owners,...r.reserved_entries.map(own),...r.confirmed_entries.map(own),...v.selected.map(x=>x.owner),...v.preflight.map(x=>x.owner)]);console.log(JSON.stringify({reservation_overlap:s.selected.map(x=>x.owner).filter(x=>denied.has(x)),denied_owners:denied.size},null,2));for(const u of s.selected)console.log(\"\\n\"+u.owner+\"\\n\"+fs.readFileSync(u.source,\"utf8\"));"
+  ],
+  "working_directory": "D:/projects/Lunar-client-crack",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr_record": "evidence/development-observations.json#terminal-reservation-diagnostic-schema-error",
+  "exact_start_utc": null,
+  "exact_end_utc": null,
+  "target_compiler_started": false,
+  "owned_files_written": false
+}

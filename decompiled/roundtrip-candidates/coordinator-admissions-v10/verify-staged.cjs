@@ -6,12 +6,20 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const rows = new Map();
-for (const p of process.argv.slice(2)) {
+const args = process.argv.slice(2), excludedPrefixes = [];
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--exclude-prefix') {
+    assert(args[i + 1] && !args[i + 1].includes('..'));
+    excludedPrefixes.push(args[++i].replace(/\\/g, '/'));
+  } else {
+    const p = args[i];
   const b = fs.readFileSync(p);
   for (const r of [...JSON.parse(b.toString('utf8').replace(/^\uFEFF/, '')).files,
     {path: p, bytes: b.length, sha256: sha(b)}]) {
+    if (excludedPrefixes.some(prefix => r.path.replace(/\\/g, '/').startsWith(prefix))) continue;
     if (rows.has(r.path)) assert.deepEqual(rows.get(r.path), r);
     rows.set(r.path, r);
+  }
   }
 }
 assert(rows.size > 0);

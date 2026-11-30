@@ -1,0 +1,16 @@
+const c=require('./common.cjs');const{fs,path,E,BUILD,JDK,abs,rel,sha,hash,pin,flush,readJson,write,walk,run,zipRead,classInfo,stage,compare}=c;
+if(fs.existsSync(path.join(E,'h1-inverse-outcome.json')))throw Error('No restoration replay');
+const units=readJson(path.join(E,'selection.json'),'selected closure').selected;
+const outcome=readJson(path.join(E,'h1-outcome.json'),'actual target compiler/strict result');if(outcome.compile_exit!==0||outcome.missing.length||outcome.unexpected.length)throw Error('Incomplete compiler scope; no adaptation admission');
+const tool='fabric-mod/tools/deobfuscation/CompilationNamespaceView.java',config='decompiled/roundtrip-candidates/render-resource-v8/evidence/namespace-config.json';
+const asms=['decompiled/roundtrip-candidates/compiler-namespace-view/dependencies/asm-9.8.jar','decompiled/roundtrip-candidates/compiler-namespace-view/dependencies/asm-commons-9.8.jar','decompiled/roundtrip-candidates/compiler-namespace-view/dependencies/asm-tree-9.8.jar'];
+const seen=new Set(),entries=[];
+for(const p of asms){pin(p,'genuine ASM tool-only dependency');const zip=zipRead(p);for(const[n,b]of zip){if(!n.endsWith('.class')||n==='module-info.class')continue;if(/^META-INF\/versions\//.test(n)||[...zip.keys()].some(k=>/^META-INF\/versions\/\d+\//.test(k)&&k.replace(/^META-INF\/versions\/\d+\//,'')===n)||seen.has(n)||classInfo(b).owner+'.class'!==n)throw Error('ASM ambiguity '+n);seen.add(n);entries.push({donor:p,entry:n,sha256:sha(b),bytes:b.length});}}
+write(path.join(E,'inverse-tool-dependencies.json'),{ordered_classpath:[rel(path.join(BUILD,'generic-tools')),...asms],asms:asms.map(p=>({path:p,sha256:hash(p)})),entries,not_target_classpath:true});
+const input=path.join(BUILD,'h1/classes'),output=path.join(BUILD,'h1-inverse');
+run('h1-inverse-types',JDK+'/bin/java.exe',['-Xmx768m','-classpath',[path.join(BUILD,'generic-tools'),...asms.map(abs)].join(path.delimiter),'CompilationNamespaceView','restore','--config',abs(config),'--input',input,'--output',output,'--tool-source',abs(tool)],[tool,config,...asms,...walk(path.join(BUILD,'generic-tools')),...walk(input)],[0],'candidate-namespace-restoration');
+const inv=stage('h1-inverse',path.join(output,'classes'),units,{transformation:'candidate-only inverse type mapping; no original code/frame/metadata supplied'});
+for(const p of walk(output).filter(p=>!p.includes(path.sep+'classes'+path.sep))){const dest=path.join(E,'h1-inverse-native',path.relative(output,p));fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(p,dest);}
+const report=compare('h1-inverse',path.join(output,'classes'),units);
+write(path.join(E,'h1-inverse-outcome.json'),{strict:{selected:report.selected,matched:report.matched,mismatched:report.mismatched,unresolved:report.unresolved},missing:inv.missing,unexpected:inv.unexpected,ordered_adaptations:['inverse namespace identity only'],name_restoration:'not needed; no source synthetic members',frame_adaptation:'not needed; no frame difference repair attempted',metadata_stripping:false,original_implementations_used:false});
+flush();console.log(JSON.stringify({selected:report.selected,matched:report.matched,mismatched:report.mismatched,unresolved:report.unresolved},null,2));

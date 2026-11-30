@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Independent review has admitted **104 new classes: twelve ordinary and 92 adapted**
-from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration and client-value proposals. The current disjoint total is
-**606 classes: 291 ordinary and 315 adapted**, approximately 3.48% of the 17,432 main-JAR
+Independent review has admitted **112 new classes: nineteen ordinary and 93 adapted**
+from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module and render/resource proposals. The current disjoint total is
+**614 classes: 298 ordinary and 316 adapted**, approximately 3.52% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -48,6 +48,23 @@ remain byte-identical. That historical ledger covers ten of fourteen source
 assignments; the later client-values admission raises the reviewed count to
 eleven. The other three await independent
 review. Historical launch baselines are not used as current totals.
+
+## Render/resource utilities admitted during the tenth campaign
+
+The [third coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-003.json)
+adds eight complete singleton source units: seven ordinary javac outputs and one
+namespace-adapted output. The independently reviewed handoff checked 18 archive
+containers and 68,178 members, all 169 proposal inventory artifacts, exact source
+and compiler-input bytes, complete original/emitted closures, dependency lineage,
+and native command receipts. The saved raw full report has 7 MATCH / 1 MISMATCH;
+the mismatch is the namespace of one bridge method. The saved inverse full report
+has 8 MATCH. The accepted archive uses the seven raw javac classfiles and the one
+adapted inverse classfile, each linked to its existing passing strict row; no
+additional mixed-archive oracle run is claimed. Namespace serialization changed
+all eight classfile byte streams, including seven zero-visit type-identity cases.
+Historical timing and heap qualifications remain preserved. The nearby NBT owner
+with unsupported type annotations remains excluded, and whole-client readiness
+remains unknown.
 
 ## Configuration: one complete adapted source unit
 
