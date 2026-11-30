@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **165 new classes: 62 ordinary and 103 adapted**
+Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **168 new classes: 65 ordinary and 103 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network, render/resource and Apollo contract proposals. The current disjoint total is
-**667 classes: 341 ordinary and 326 adapted**, approximately 3.83% of the 17,432 main-JAR
+**670 classes: 344 ordinary and 326 adapted**, approximately 3.84% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -644,3 +644,17 @@ This structural admission does not establish source-text identity, runtime
 behavior, external linkage, dependency/runtime closure, standalone client
 compilation, whole-JAR parity or whole-client readiness; readiness remains
 UNKNOWN.
+
+## Agent45 w17: three ordinary singleton units
+
+The [twenty-second coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-022.json)
+adds `EventTeamStatusMessageOrBuilder`,
+`SetCosmeticOwnershipVisibilityRequestOrBuilder` and `ModWorldeditCui` as
+ordinary singleton source units. Source snapshots match the pinned raw inputs.
+The saved JDK 25.0.4 runs targeting Java 8 compiled with exit 0 and passed the
+unchanged strict verifier with one selected `MATCH` per unit; each emitted
+closure contains exactly its selected class. No target code was executed.
+
+These scoped structural matches do not establish source-text identity, runtime
+behavior, dependency/runtime closure, standalone client compilation or
+whole-client readiness; readiness remains UNKNOWN.
