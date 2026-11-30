@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **155 new classes: 52 ordinary and 103 adapted**
+Verified ninth-, tenth-, eleventh- and agent45-campaign admissions have added **158 new classes: 55 ordinary and 103 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network, render/resource and Apollo contract proposals. The current disjoint total is
-**657 classes: 331 ordinary and 326 adapted**, approximately 3.77% of the 17,432 main-JAR
+**660 classes: 334 ordinary and 326 adapted**, approximately 3.79% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -579,3 +579,19 @@ preserved but excluded.
 This is a structural source-recovery increment only. It does not establish
 source-text identity, runtime behavior, dependency/runtime closure, standalone
 client compilation or whole-client readiness; readiness remains UNKNOWN.
+
+## Agent45 w29: three ordinary contract interfaces
+
+The [eighteenth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-018.json)
+adds `UuidOrBuilder`, `DisplayLiveChatMessageMessageOrBuilder` and
+`RayTraceResultOrBuilder` as three ordinary singleton units. Each source copy
+matches its pinned raw source and compiler input; each Java 8 compilation and
+strict verification completed successfully with exactly one selected
+`MATCH`, no unresolved or missing classes, and no verifier errors. Each
+emission contains only the selected class. The normalized coordinator seal
+covers the complete worker package and handoff document; the three failed
+`RawAnimation` trials are retained but excluded.
+
+This structural admission does not establish source-text identity, runtime
+behavior, dependency/runtime closure, standalone client compilation or
+whole-client readiness; readiness remains UNKNOWN.
