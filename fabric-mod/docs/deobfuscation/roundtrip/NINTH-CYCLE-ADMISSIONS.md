@@ -1,8 +1,8 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Independent review has admitted **116 new classes: 22 ordinary and 94 adapted**
+Independent review has admitted **118 new classes: 23 ordinary and 95 adapted**
 from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**618 classes: 301 ordinary and 317 adapted**, approximately 3.54% of the 17,432 main-JAR
+**620 classes: 302 ordinary and 318 adapted**, approximately 3.56% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
@@ -90,6 +90,19 @@ readback. The mouse wrapper whose original flags are synthetic but not bridge is
 explicitly deferred; no unsupported flag repair was attempted. Initial source-read
 timing and setup/discovery failures remain qualified; whole-client readiness remains
 unknown.
+
+## Lifecycle settings added during the tenth campaign
+
+The [sixth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-006.json)
+adds two complete setting units: one ordinary cached-color implementation and one
+adapted text-color/style implementation. Coordinator review rehashed all 20 saved
+native receipts and four full strict reports. The accepted source/compiler inputs
+are byte-identical; the successful complete subset closes over both classes. Raw
+and name-restored stages each retain one mismatch; the final candidate-only name and
+dead-local-frame adaptation yields 2 MATCH with no unresolved or missing entries.
+The rejected generic dropdown remains excluded, as do its failed partial emissions.
+Frame-snapshot destination failure, timing qualifications and non-runtime supplier
+scope remain explicit; whole-client readiness remains unknown.
 
 ## Configuration: one complete adapted source unit
 

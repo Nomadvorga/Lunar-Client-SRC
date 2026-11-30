@@ -1,0 +1,51 @@
+{
+  "schema": "append-only-recovery-admission-v1",
+  "status": "ADMITTED_WITH_PRESERVED_QUALIFICATIONS",
+  "previous": {
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-005.json",
+    "sha256": "ab9df8d18b6df71c9143012d6e3a4b503d6d7fe93cb2506f042568bd5f1154d4",
+    "bytes": 3169,
+    "ordinary": 301,
+    "adapted": 317,
+    "union": 618
+  },
+  "contribution": {
+    "scope": "lifecycle-settings-v10",
+    "path": "decompiled/roundtrip-candidates/lifecycle-settings-v10/accepted-classes.json",
+    "sha256": "e84e563bdcfce9d500a2550c39004be96c550d1464db88b7213a1b6f7f02a0e7",
+    "new_ordinary": 1,
+    "new_adapted": 1,
+    "new_union": 2,
+    "complete_source_units": 2,
+    "duplicate_identities": []
+  },
+  "coordinator_checks": {
+    "seals": [
+      {
+        "schema": "coordinator-recovery-seal-check-v1",
+        "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+        "inventory": "decompiled/roundtrip-candidates/lifecycle-settings-v10/inventory.json",
+        "inventory_sha256": "d5ee629b2f86e4f6f0575b323643431bd5abf0a4760547543ef02a597991a0f1",
+        "owned_paths": [
+          "decompiled/roundtrip-candidates/lifecycle-settings-v10"
+        ],
+        "files": 128,
+        "bytes": 9494018,
+        "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+      }
+    ],
+    "pinned_evidence_references": 0,
+    "disjoint_union": true,
+    "proof_review": "Coordinator independently checked the complete proposed class list and closures, exact raw-CFR source/compiler-input byte identities, all 20 receipt objects against the command index and their numeric exits, and all four complete strict reports against their sealed hashes. The successful subset emits exactly both classes; raw gives one MATCH/one MISMATCH, the saved name stage still gives one mismatch, and the final frame-pruned archive gives two MATCH with no unresolved, missing or errors. The ordinary class remains byte-identical; the adapted class uses the bytecode-witnessed synthetic method name and candidate-only one-frame/one-dead-slot pruning. Final archive members and checksums agree with accepted classes and stage bindings. No native measurement was replayed. The rejected generic dropdown remains excluded.",
+    "native_measurements_replayed": 0
+  },
+  "current": {
+    "ordinary": 302,
+    "adapted": 318,
+    "union": 620
+  },
+  "main_jar_classes": 17432,
+  "whole_client_readiness": "UNKNOWN",
+  "qualifications": "Retain the failed initial target compilation and its excluded partial output, the failed frame-snapshot destination and corrected receipt, and all late/after-only timing qualifications. The exact genuine compiler declaration slice is not runtime closure. No JVM verification, runtime/lifecycle behavior, exact original source text, standalone client build or whole-client equivalence is established; whole-client readiness remains UNKNOWN.",
+  "qualification": "The sealed native/review handoffs retain all historical limits. Structural coverage does not establish complete original source text, runtime equivalence or a standalone client build."
+}
