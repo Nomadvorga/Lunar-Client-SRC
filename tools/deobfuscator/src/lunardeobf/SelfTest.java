@@ -261,6 +261,7 @@ final class SelfTest {
                         "export writes the confirmed sources and the mapping");
             }
             comparisonCatchesChanges(clean);
+            flowComparison(temp);
         } finally {
             Pipeline.deleteTree(temp);
         }
@@ -269,11 +270,13 @@ final class SelfTest {
     }
 
     private static Map<String, byte[]> compileSamples(Path temp) throws IOException {
-        Path sources = temp.resolve("sample-src");
-        Path classes = temp.resolve("sample-classes");
+        return compile(temp.resolve("sample-src"), temp.resolve("sample-classes"), SOURCES);
+    }
+
+    private static Map<String, byte[]> compile(Path sources, Path classes, Map<String, String> files) throws IOException {
         Files.createDirectories(classes);
         List<String> arguments = new ArrayList<>(List.of("-nowarn", "--release", "17", "-d", classes.toString()));
-        for (Map.Entry<String, String> source : SOURCES.entrySet()) {
+        for (Map.Entry<String, String> source : files.entrySet()) {
             Path file = sources.resolve(source.getKey());
             Files.createDirectories(file.getParent());
             Files.writeString(file, source.getValue(), StandardCharsets.UTF_8);
@@ -346,6 +349,222 @@ final class SelfTest {
             out.put(mapping.mapClass(name), writer.toByteArray());
         }
         return out;
+    }
+
+    /** Each method twice: as written, and as a decompiler might give it back. "Same" ones must match, "Other" ones must not. */
+    private static final String FLOW_ORIGINAL = """
+            package zzdemo;
+            import java.util.ArrayList;
+            import java.util.List;
+            public class ZzFlow {
+                int n;
+                static void a() { }
+                static void b() { }
+                int sameGuard(int x) {
+                    if (x < 0) {
+                        return -1;
+                    }
+                    int y = x * 2;
+                    return y + 1;
+                }
+                boolean sameBoolean(String p, String q) {
+                    if (!p.equals(q)) {
+                        return false;
+                    }
+                    return true;
+                }
+                String sameTemporary(String p) {
+                    String trimmed = p.trim();
+                    return trimmed;
+                }
+                void sameRepeatedLoad() {
+                    this.n = this.n | 1;
+                }
+                int sameSlots(int x) {
+                    int size = this.n;
+                    if (size != -1) {
+                        return size;
+                    }
+                    size = x;
+                    this.n = size;
+                    return size * 2;
+                }
+                List<String> sameReceiver(String p) {
+                    List<String> list = new ArrayList<>();
+                    list.add(p);
+                    return list;
+                }
+                int sameLoop(int[] values) {
+                    int total = 0;
+                    for (int value : values) {
+                        if (value < 0) {
+                            continue;
+                        }
+                        total += value;
+                    }
+                    return total;
+                }
+                int otherCondition(int x) {
+                    if (x < 0) {
+                        return -1;
+                    }
+                    return x;
+                }
+                void otherObject(ZzFlow that) {
+                    this.n = this.n | 1;
+                }
+                void otherOrder() {
+                    a();
+                    b();
+                }
+                int otherVariables(int x, int y) {
+                    int p = x;
+                    int q = y;
+                    return p - q;
+                }
+                int otherTryRange() {
+                    try {
+                        a();
+                    } catch (RuntimeException e) {
+                        return 1;
+                    }
+                    b();
+                    return 0;
+                }
+                boolean otherBoolean(String p, String q) {
+                    if (!p.equals(q)) {
+                        return false;
+                    }
+                    return true;
+                }
+            }
+            """;
+
+    private static final String FLOW_REBUILT = """
+            package zzdemo;
+            import java.util.ArrayList;
+            import java.util.List;
+            public class ZzFlow {
+                int n;
+                static void a() { }
+                static void b() { }
+                int sameGuard(int x) {
+                    if (x >= 0) {
+                        int y = x * 2;
+                        return y + 1;
+                    } else {
+                        return -1;
+                    }
+                }
+                boolean sameBoolean(String p, String q) {
+                    return p.equals(q);
+                }
+                String sameTemporary(String p) {
+                    return p.trim();
+                }
+                void sameRepeatedLoad() {
+                    this.n |= 1;
+                }
+                int sameSlots(int x) {
+                    int first = this.n;
+                    if (first != -1) {
+                        return first;
+                    }
+                    int second = x;
+                    this.n = second;
+                    return second * 2;
+                }
+                List<String> sameReceiver(String p) {
+                    ArrayList<String> list = new ArrayList<>();
+                    list.add(p);
+                    return list;
+                }
+                int sameLoop(int[] values) {
+                    int total = 0;
+                    for (int value : values) {
+                        if (value >= 0) {
+                            total += value;
+                        }
+                    }
+                    return total;
+                }
+                int otherCondition(int x) {
+                    if (x <= 0) {
+                        return -1;
+                    }
+                    return x;
+                }
+                void otherObject(ZzFlow that) {
+                    this.n = that.n | 1;
+                }
+                void otherOrder() {
+                    b();
+                    a();
+                }
+                int otherVariables(int x, int y) {
+                    int p = x;
+                    int q = y;
+                    return q - p;
+                }
+                int otherTryRange() {
+                    try {
+                        a();
+                        b();
+                    } catch (RuntimeException e) {
+                        return 1;
+                    }
+                    return 0;
+                }
+                boolean otherBoolean(String p, String q) {
+                    return !p.equals(q);
+                }
+            }
+            """;
+
+    /** The control-flow comparison accepts a different layout of the same program and nothing else. */
+    private static void flowComparison(Path temp) throws IOException {
+        ClassNode original = ClassDiff.read(compile(temp.resolve("flow-a-src"), temp.resolve("flow-a"),
+                Map.of("zzdemo/ZzFlow.java", FLOW_ORIGINAL)).get("zzdemo/ZzFlow"));
+        ClassNode rebuilt = ClassDiff.read(compile(temp.resolve("flow-b-src"), temp.resolve("flow-b"),
+                Map.of("zzdemo/ZzFlow.java", FLOW_REBUILT)).get("zzdemo/ZzFlow"));
+        try (Hierarchy hierarchy = new Hierarchy(name -> null, List.of())) {
+            check(hierarchy.isSubtype("java/util/ArrayList", "java/util/List")
+                    && !hierarchy.isSubtype("java/util/List", "java/util/ArrayList"), "the class hierarchy of the JDK is known");
+            ClassDiff.Rules rules = new ClassDiff.Rules();
+            rules.subtype = hierarchy::isSubtype;
+            Map<String, String> expected = new TreeMap<>(Map.of(
+                    "sameGuard", ClassDiff.BLOCK_LAYOUT, "sameBoolean", ClassDiff.BOOLEAN_RETURN,
+                    "sameTemporary", ClassDiff.TEMPORARY_LOCALS, "sameRepeatedLoad", ClassDiff.REPEATED_LOAD,
+                    "sameSlots", ClassDiff.LOCAL_SLOTS, "sameReceiver", ClassDiff.RECEIVER_TYPE,
+                    "sameLoop", ClassDiff.BLOCK_LAYOUT));
+            for (MethodNode method : original.methods) {
+                if (!method.name.startsWith("same") && !method.name.startsWith("other")) {
+                    continue;
+                }
+                ClassNode a = ClassDiff.read(writeOnly(original, method.name));
+                ClassNode b = ClassDiff.read(writeOnly(rebuilt, method.name));
+                ClassDiff.Result result = ClassDiff.compare(Map.of(a.name, a), Map.of(b.name, b), rules);
+                if (method.name.startsWith("same")) {
+                    check(result.matches() && result.tolerated.equals(Set.of(expected.get(method.name))),
+                            method.name + ": the same program in another shape matches, allowance " + expected.get(method.name)
+                                    + (result.matches() ? result.tolerated.equals(Set.of(expected.get(method.name))) ? "" : ", got " + result.tolerated
+                                            : ", got " + result.diffs));
+                } else {
+                    check(!result.matches(), method.name + ": a different program is reported");
+                }
+            }
+        }
+    }
+
+    /** The class with a single one of its methods, so that each method is judged on its own. */
+    private static byte[] writeOnly(ClassNode node, String method) {
+        org.objectweb.asm.ClassWriter writer = new org.objectweb.asm.ClassWriter(0);
+        node.accept(new ClassVisitor(Opcodes.ASM9, writer) {
+            @Override public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
+                return name.equals(method) ? super.visitMethod(access, name, desc, signature, exceptions) : null;
+            }
+        });
+        return writer.toByteArray();
     }
 
     private static void comparisonCatchesChanges(Map<String, byte[]> clean) {

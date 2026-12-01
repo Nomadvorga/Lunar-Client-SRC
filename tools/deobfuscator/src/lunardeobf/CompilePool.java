@@ -28,6 +28,8 @@ final class CompilePool implements AutoCloseable {
         final String message;
         /** Source lines javac reported errors on; -1 for an error without a position. */
         final List<Long> errorLines = new ArrayList<>();
+        /** The first errors in full: {code, start offset, end offset, message}; offsets are -1 when unknown. */
+        final List<String[]> diagnostics = new ArrayList<>();
 
         Outcome(boolean ok, int errors, String code, String message) {
             this.ok = ok;
@@ -155,7 +157,7 @@ final class CompilePool implements AutoCloseable {
         try {
             String line;
             while ((line = replies.readLine()) != null) {
-                String[] parts = line.split("\t", 5);
+                String[] parts = line.split("\t", 6);
                 if (parts.length < 3) {
                     continue;
                 }
@@ -169,7 +171,7 @@ final class CompilePool implements AutoCloseable {
                     continue;
                 }
                 boolean ok = parts[1].equals("OK");
-                String detail = parts.length > 4 ? parts[4] : "";
+                String detail = parts.length > 5 ? parts[5] : "";
                 String first = detail.split("\u001f", 2)[0];
                 int bar = first.indexOf('|');
                 Outcome outcome = new Outcome(ok, Integer.parseInt(parts[2]),
@@ -178,6 +180,19 @@ final class CompilePool implements AutoCloseable {
                 if (parts.length > 3 && !parts[3].isEmpty()) {
                     for (String number : parts[3].split(",")) {
                         outcome.errorLines.add(Long.parseLong(number));
+                    }
+                }
+                if (parts.length > 4 && !parts[4].isEmpty() && !ok) {
+                    String[] spans = parts[4].split(",");
+                    String[] items = detail.split("\u001f");
+                    for (int i = 0; i < Math.min(spans.length, items.length); i++) {
+                        int dash = spans[i].indexOf('-', 1);
+                        int split = items[i].indexOf('|');
+                        if (dash > 0 && split > 0) {
+                            String message = items[i].substring(split + 1);
+                            outcome.diagnostics.add(new String[] {items[i].substring(0, split), spans[i].substring(0, dash),
+                                    spans[i].substring(dash + 1), message.substring(message.indexOf(": ") + 2)});
+                        }
                     }
                 }
                 future.complete(outcome);

@@ -58,7 +58,22 @@ import org.objectweb.asm.util.Printer;
  *     method; when the original builds it inline the helper is inlined before comparing;
  * <li>object-method-owner: javac 18+ names the interface, not Object, as owner of toString() etc.;
  * <li>local-slots: local variables numbered differently but used identically;
- * <li>member-order: the same fields and methods declared in a different order.
+ * <li>member-order: the same fields and methods declared in a different order;
+ * <li>block-layout: the same control-flow graph laid out differently: blocks in another order,
+ *     branch conditions inverted to match, a jump to a return instead of the return itself. Every
+ *     path executes the same instructions in the same order;
+ * <li>boolean-return: {@code if (x) return true; return false;} against {@code return x;} in a
+ *     method that returns boolean;
+ * <li>temporary-locals: a value stored in a local variable that the next instruction reads back and
+ *     nothing else ever reads ({@code T x = f(); return x;} against {@code return f();});
+ * <li>repeated-load: a local loaded twice in a row against loaded once and duplicated
+ *     ({@code this.n = this.n | 1} against {@code this.n |= 1});
+ * <li>receiver-type: a virtual call that names a subtype or supertype of the original owner (the
+ *     declared type of a local variable is not in the class file);
+ * <li>anonymous-class-flags: javac 8 and older mark anonymous classes final and static, newer ones
+ *     do not, and newer ones give their constructors a generic signature; none of it has an effect;
+ * <li>class-version: the original targets a Java release no installed javac can still produce, so
+ *     the source was compiled for the oldest release available.
  * </ul>
  */
 final class ClassDiff {
@@ -72,6 +87,26 @@ final class ClassDiff {
     static final String BRIDGE_FLAG = "bridge-flag";
     static final String ENUM_VALUES_HELPER = "enum-values-helper";
     static final String THROWS_CLAUSES = "throws-clauses";
+    static final String BLOCK_LAYOUT = "block-layout";
+    static final String BOOLEAN_RETURN = "boolean-return";
+    static final String RECEIVER_TYPE = "receiver-type";
+    static final String ANONYMOUS_FLAGS = "anonymous-class-flags";
+    static final String CLASS_VERSION = "class-version";
+    static final String TEMPORARY_LOCALS = "temporary-locals";
+    static final String REPEATED_LOAD = "repeated-load";
+
+    /** What the comparison may assume about how the unit was compiled and about classes outside it. */
+    static final class Rules {
+        /**
+         * The original JAR has no Exceptions attribute on any method, so a throws clause on the
+         * compiled side is not a difference.
+         */
+        boolean ignoreThrows;
+        /** The source was compiled for a newer release than the original's on purpose. */
+        boolean newerVersion;
+        /** Whether the first class is a subtype of the second; null when the hierarchy is unknown. */
+        java.util.function.BiPredicate<String, String> subtype;
+    }
 
     static final class Result {
         final List<String> diffs = new ArrayList<>();
@@ -116,15 +151,17 @@ final class ClassDiff {
     private final Map<String, String> memberToOriginal = new HashMap<>();
     private final Map<String, String> memberToCompiled = new HashMap<>();
     private final boolean ignoreThrows;
+    private final Rules rules;
     private boolean discovering;
     private Result result = new Result();
     private String where = "";
     private List<String> currentMethod;
 
-    private ClassDiff(Map<String, ClassNode> original, Map<String, ClassNode> compiled, boolean ignoreThrows) {
+    private ClassDiff(Map<String, ClassNode> original, Map<String, ClassNode> compiled, Rules rules) {
         this.original = original;
         this.compiled = compiled;
-        this.ignoreThrows = ignoreThrows;
+        this.rules = rules;
+        this.ignoreThrows = rules.ignoreThrows;
     }
 
     static ClassNode read(byte[] classBytes) {
@@ -143,7 +180,13 @@ final class ClassDiff {
      *     clause on the compiled side is not a difference
      */
     static Result compare(Map<String, ClassNode> original, Map<String, ClassNode> compiled, boolean ignoreThrows) {
-        return new ClassDiff(original, compiled, ignoreThrows).run();
+        Rules rules = new Rules();
+        rules.ignoreThrows = ignoreThrows;
+        return compare(original, compiled, rules);
+    }
+
+    static Result compare(Map<String, ClassNode> original, Map<String, ClassNode> compiled, Rules rules) {
+        return new ClassDiff(original, compiled, rules).run();
     }
 
     /** Inlines javac 15+'s private static $values() into the static initializer when the original has no such helper. */
@@ -544,10 +587,18 @@ final class ClassDiff {
     private void compareClass(ClassNode a, ClassNode b) {
         where = a.name;
         if ((a.version & 0xFFFF) != (b.version & 0xFFFF)) {
-            diff("version", "class file version " + (a.version & 0xFFFF) + " vs compiled " + (b.version & 0xFFFF));
+            if (rules.newerVersion && (a.version & 0xFFFF) < (b.version & 0xFFFF)) {
+                tolerate(CLASS_VERSION);
+            } else {
+                diff("version", "class file version " + (a.version & 0xFFFF) + " vs compiled " + (b.version & 0xFFFF));
+            }
         }
         if ((a.access & FLAGS) != (b.access & FLAGS)) {
-            diff("header", "access flags " + hex(a.access & FLAGS) + " vs compiled " + hex(b.access & FLAGS));
+            if (((a.access ^ b.access) & FLAGS) == Opcodes.ACC_FINAL && anonymous(a) && anonymous(b)) {
+                tolerate(ANONYMOUS_FLAGS);
+            } else {
+                diff("header", "access flags " + hex(a.access & FLAGS) + " vs compiled " + hex(b.access & FLAGS));
+            }
         }
         if (!sameClass(a.superName, b.superName)) {
             diff("header", "superclass " + a.superName + " vs compiled " + b.superName);
@@ -603,23 +654,46 @@ final class ClassDiff {
         }
     }
 
+    private static boolean anonymous(ClassNode node) {
+        for (InnerClassNode inner : node.innerClasses) {
+            if (inner.name.equals(node.name)) {
+                return inner.innerName == null;
+            }
+        }
+        return false;
+    }
+
     private void compareInnerClasses(ClassNode a, ClassNode b) {
-        Set<String> sa = new TreeSet<>();
-        Set<String> sb = new TreeSet<>();
-        for (InnerClassNode inner : a.innerClasses) {
-            sa.add(inner.name + " outer=" + inner.outerName + " inner=" + inner.innerName + " " + hex(inner.access));
+        if (innerClasses(a, false, 0).equals(innerClasses(b, true, 0))) {
+            return;
         }
-        for (InnerClassNode inner : b.innerClasses) {
-            sb.add(toOriginalClass(inner.name) + " outer=" + (inner.outerName == null ? null : toOriginalClass(inner.outerName))
-                    + " inner=" + inner.innerName + " " + hex(inner.access));
+        // javac 8 and older set final and static on anonymous classes; the flags have no effect.
+        int anonymousOnly = Opcodes.ACC_FINAL | Opcodes.ACC_STATIC;
+        if (innerClasses(a, false, anonymousOnly).equals(innerClasses(b, true, anonymousOnly))) {
+            tolerate(ANONYMOUS_FLAGS);
+            return;
         }
-        if (!sa.equals(sb)) {
+        Set<String> sa = innerClasses(a, false, 0);
+        Set<String> sb = innerClasses(b, true, 0);
+        {
             Set<String> onlyA = new TreeSet<>(sa);
             onlyA.removeAll(sb);
             Set<String> onlyB = new TreeSet<>(sb);
             onlyB.removeAll(sa);
             diff("inner-classes", "InnerClasses entries only in original " + onlyA + ", only in compiled " + onlyB);
         }
+    }
+
+    /** @param anonymousMask flag bits to leave out for anonymous classes */
+    private Set<String> innerClasses(ClassNode node, boolean compiledSide, int anonymousMask) {
+        Set<String> out = new TreeSet<>();
+        for (InnerClassNode inner : node.innerClasses) {
+            String name = compiledSide ? toOriginalClass(inner.name) : inner.name;
+            String outer = inner.outerName == null || !compiledSide ? inner.outerName : toOriginalClass(inner.outerName);
+            int access = inner.innerName == null ? inner.access & ~anonymousMask : inner.access;
+            out.add(name + " outer=" + outer + " inner=" + inner.innerName + " " + hex(access));
+        }
+        return out;
     }
 
     private void compareRecord(ClassNode a, ClassNode b) {
@@ -837,7 +911,11 @@ final class ClassDiff {
             }
         }
         if (!Objects.equals(ma.signature, toOriginalText(mb.signature))) {
-            diff("signature", "method signature " + ma.signature + " vs compiled " + mb.signature);
+            if (ma.signature == null && ma.name.equals("<init>") && anonymous(a) && anonymous(b)) {
+                tolerate(ANONYMOUS_FLAGS);
+            } else {
+                diff("signature", "method signature " + ma.signature + " vs compiled " + mb.signature);
+            }
         }
         StringBuilder da = new StringBuilder();
         StringBuilder db = new StringBuilder();
@@ -915,6 +993,14 @@ final class ClassDiff {
     private void compareCode(MethodNode ma, MethodNode mb) {
         Code ca = new Code(ma);
         Code cb = new Code(mb);
+        String[] problem = linearProblem(ma, mb, ca, cb);
+        if (problem != null && !flowEquivalent(ma, mb, ca, cb)) {
+            diff(problem[0], problem[1]);
+        }
+    }
+
+    /** Compares instruction by instruction in file order. Null when equal, otherwise {category, message}. */
+    private String[] linearProblem(MethodNode ma, MethodNode mb, Code ca, Code cb) {
         if (ca.insns.size() != cb.insns.size()) {
             int first = 0;
             int limit = Math.min(ca.insns.size(), cb.insns.size());
@@ -926,6 +1012,7 @@ final class ClassDiff {
             Map<String, String> savedM2 = new HashMap<>(memberToOriginal);
             Map<String, String> savedC1 = new HashMap<>(classToCompiled);
             Map<String, String> savedC2 = new HashMap<>(classToOriginal);
+            Set<String> savedTolerated = new TreeSet<>(result.tolerated);
             discovering = true;
             while (first < limit && sameInsn(ca, ca.insns.get(first), cb, cb.insns.get(first), slots, slotsBack) == null) {
                 first++;
@@ -935,17 +1022,28 @@ final class ClassDiff {
             restore(memberToOriginal, savedM2);
             restore(classToCompiled, savedC1);
             restore(classToOriginal, savedC2);
-            diff("code-length", ca.insns.size() + " instructions vs compiled " + cb.insns.size()
-                    + ", first difference at #" + first + ": " + describe(ca, first) + " | " + describe(cb, first));
-            return;
+            result.tolerated.retainAll(savedTolerated);
+            return new String[] {"code-length", ca.insns.size() + " instructions vs compiled " + cb.insns.size()
+                    + ", first difference at #" + first + ": " + describe(ca, first) + " | " + describe(cb, first)};
         }
         Map<Integer, Integer> slots = new HashMap<>();
         Map<Integer, Integer> slotsBack = new HashMap<>();
         for (int i = 0; i < ca.insns.size(); i++) {
             String problem = sameInsn(ca, ca.insns.get(i), cb, cb.insns.get(i), slots, slotsBack);
             if (problem != null) {
-                diff("code", "instruction #" + i + " " + problem + ": " + describe(ca, i) + " | " + describe(cb, i));
-                return;
+                return new String[] {"code", "instruction #" + i + " " + problem + ": " + describe(ca, i) + " | " + describe(cb, i)};
+            }
+        }
+        if (ma.tryCatchBlocks.size() != mb.tryCatchBlocks.size()) {
+            return new String[] {"try-catch", ma.tryCatchBlocks.size() + " exception table entries vs compiled "
+                    + mb.tryCatchBlocks.size()};
+        }
+        for (int i = 0; i < ma.tryCatchBlocks.size(); i++) {
+            TryCatchBlockNode ta = ma.tryCatchBlocks.get(i);
+            TryCatchBlockNode tb = mb.tryCatchBlocks.get(i);
+            if (ca.at(ta.start) != cb.at(tb.start) || ca.at(ta.end) != cb.at(tb.end)
+                    || ca.at(ta.handler) != cb.at(tb.handler) || !sameClass(ta.type, tb.type)) {
+                return new String[] {"try-catch", "exception table entry #" + i + " differs"};
             }
         }
         for (Map.Entry<Integer, Integer> e : slots.entrySet()) {
@@ -954,19 +1052,566 @@ final class ClassDiff {
                 break;
             }
         }
-        if (ma.tryCatchBlocks.size() != mb.tryCatchBlocks.size()) {
-            diff("try-catch", ma.tryCatchBlocks.size() + " exception table entries vs compiled " + mb.tryCatchBlocks.size());
-            return;
+        return null;
+    }
+
+    // ------------------------------------------------------------ control-flow comparison
+
+    /** One method's code as a graph: successors, exception handlers and variable webs per instruction. */
+    private static final class Flow {
+        final Code code;
+        final int size;
+        final List<TryCatchBlockNode> blocks;
+        /** Per exception table entry: the instruction its handler starts at. */
+        final int[] handlerAt;
+        /** Per instruction: the exception table entries that cover it, in table order. */
+        final int[][] handlers;
+        /**
+         * Per instruction that reads or writes a local variable: its web. A web is one variable in the
+         * sense of the source: the stores and the loads that can see each other's value, whatever slot
+         * number the compiler gave them.
+         */
+        final int[] web;
+        /** Per slot the method is entered with a value in: the web of that value, or -1. */
+        int[] entryWeb = new int[0];
+        int webs;
+        /** Per instruction: control can arrive here other than from the instruction before. */
+        final boolean[] target;
+        /**
+         * Per instruction: a store whose value is read back by the very next instruction and by
+         * nothing else, a temporary the source may or may not spell out. Together the two do nothing.
+         */
+        boolean[] temporary = new boolean[0];
+        int temporaries;
+        boolean ok = true;
+
+        Flow(MethodNode method, Code code) {
+            this.code = code;
+            this.size = code.insns.size();
+            this.blocks = method.tryCatchBlocks;
+            this.handlerAt = new int[blocks.size()];
+            this.handlers = new int[size][];
+            this.web = new int[size];
+            Arrays.fill(web, -1);
+            this.target = new boolean[size + 1];
+            for (AbstractInsnNode insn : code.insns) {
+                if (insn instanceof JumpInsnNode jump) {
+                    target[code.at(jump.label)] = true;
+                } else if (insn instanceof TableSwitchInsnNode table) {
+                    target[code.at(table.dflt)] = true;
+                    table.labels.forEach(label -> target[code.at(label)] = true);
+                } else if (insn instanceof LookupSwitchInsnNode lookup) {
+                    target[code.at(lookup.dflt)] = true;
+                    lookup.labels.forEach(label -> target[code.at(label)] = true);
+                }
+            }
+            int[] counts = new int[size];
+            for (int k = 0; k < blocks.size(); k++) {
+                handlerAt[k] = code.at(blocks.get(k).handler);
+                target[handlerAt[k]] = true;
+                for (int i = code.at(blocks.get(k).start), end = Math.min(size, code.at(blocks.get(k).end)); i < end; i++) {
+                    counts[i]++;
+                }
+            }
+            for (int i = 0; i < size; i++) {
+                handlers[i] = new int[counts[i]];
+                counts[i] = 0;
+            }
+            for (int k = 0; k < blocks.size(); k++) {
+                for (int i = code.at(blocks.get(k).start), end = Math.min(size, code.at(blocks.get(k).end)); i < end; i++) {
+                    handlers[i][counts[i]++] = k;
+                }
+            }
+            buildWebs(method);
         }
-        for (int i = 0; i < ma.tryCatchBlocks.size(); i++) {
-            TryCatchBlockNode ta = ma.tryCatchBlocks.get(i);
-            TryCatchBlockNode tb = mb.tryCatchBlocks.get(i);
-            if (ca.at(ta.start) != cb.at(tb.start) || ca.at(ta.end) != cb.at(tb.end)
-                    || ca.at(ta.handler) != cb.at(tb.handler) || !sameClass(ta.type, tb.type)) {
-                diff("try-catch", "exception table entry #" + i + " differs");
+
+        /**
+         * The instruction control reaches from {@code index} after following unconditional jumps and
+         * stepping over temporaries; -2 for an empty endless loop.
+         */
+        int skip(int index) {
+            int steps = 0;
+            while (index < size) {
+                if (code.insns.get(index).getOpcode() == Opcodes.GOTO) {
+                    index = code.at(((JumpInsnNode) code.insns.get(index)).label);
+                } else if (temporary[index]) {
+                    index += 2;
+                } else {
+                    break;
+                }
+                if (++steps > size) {
+                    return -2;
+                }
+            }
+            return index;
+        }
+
+        private static boolean isStore(int opcode) {
+            return opcode >= Opcodes.ISTORE && opcode <= Opcodes.ASTORE;
+        }
+
+        private static boolean isLoad(int opcode) {
+            return opcode >= Opcodes.ILOAD && opcode <= Opcodes.ALOAD;
+        }
+
+        private List<Integer> successors(int i) {
+            AbstractInsnNode insn = code.insns.get(i);
+            int opcode = insn.getOpcode();
+            List<Integer> out = new ArrayList<>(2);
+            if (insn instanceof JumpInsnNode jump) {
+                out.add(code.at(jump.label));
+                if (opcode != Opcodes.GOTO) {
+                    out.add(i + 1);
+                }
+            } else if (insn instanceof TableSwitchInsnNode table) {
+                out.add(code.at(table.dflt));
+                table.labels.forEach(label -> out.add(code.at(label)));
+            } else if (insn instanceof LookupSwitchInsnNode lookup) {
+                out.add(code.at(lookup.dflt));
+                lookup.labels.forEach(label -> out.add(code.at(label)));
+            } else if (!(opcode >= Opcodes.IRETURN && opcode <= Opcodes.RETURN) && opcode != Opcodes.ATHROW) {
+                out.add(i + 1);
+            }
+            return out;
+        }
+
+        /** Reaching definitions, then every load joined with the stores whose value it can see. */
+        private void buildWebs(MethodNode method) {
+            List<int[]> defs = new ArrayList<>();
+            int slot = 0;
+            if ((method.access & Opcodes.ACC_STATIC) == 0) {
+                defs.add(new int[] {slot++, 1});
+            }
+            for (Type argument : Type.getArgumentTypes(method.desc)) {
+                defs.add(new int[] {slot, argument.getSize()});
+                slot += argument.getSize();
+            }
+            int entryDefs = defs.size();
+            int entrySlots = slot;
+            int maxSlot = slot;
+            int[] defAt = new int[size];
+            Arrays.fill(defAt, -1);
+            for (int i = 0; i < size; i++) {
+                AbstractInsnNode insn = code.insns.get(i);
+                int opcode = insn.getOpcode();
+                if (opcode == Opcodes.JSR || opcode == Opcodes.RET) {
+                    ok = false;
+                    return;
+                }
+                if (insn instanceof VarInsnNode var) {
+                    int width = opcode == Opcodes.LSTORE || opcode == Opcodes.DSTORE || opcode == Opcodes.LLOAD
+                            || opcode == Opcodes.DLOAD ? 2 : 1;
+                    maxSlot = Math.max(maxSlot, var.var + width);
+                    if (isStore(opcode)) {
+                        defAt[i] = defs.size();
+                        defs.add(new int[] {var.var, width});
+                    }
+                } else if (insn instanceof IincInsnNode inc) {
+                    maxSlot = Math.max(maxSlot, inc.var + 1);
+                    defAt[i] = defs.size();
+                    defs.add(new int[] {inc.var, 1});
+                }
+            }
+            int count = defs.size();
+            if (size == 0 || (long) size * count > 60_000_000L) {
+                ok = false;
                 return;
             }
+            // Per slot: the definitions that start in it, and the ones that occupy it at all.
+            java.util.BitSet[] starting = new java.util.BitSet[maxSlot + 1];
+            java.util.BitSet[] occupying = new java.util.BitSet[maxSlot + 1];
+            for (int s = 0; s <= maxSlot; s++) {
+                starting[s] = new java.util.BitSet(count);
+                occupying[s] = new java.util.BitSet(count);
+            }
+            for (int d = 0; d < count; d++) {
+                starting[defs.get(d)[0]].set(d);
+                for (int w = 0; w < defs.get(d)[1]; w++) {
+                    occupying[defs.get(d)[0] + w].set(d);
+                }
+            }
+            java.util.BitSet[] in = new java.util.BitSet[size];
+            in[0] = new java.util.BitSet(count);
+            in[0].set(0, entryDefs);
+            boolean changed = true;
+            while (changed) {
+                changed = false;
+                for (int i = 0; i < size; i++) {
+                    if (in[i] == null) {
+                        continue;
+                    }
+                    for (int k : handlers[i]) {
+                        changed |= merge(in, handlerAt[k], in[i]);
+                    }
+                    java.util.BitSet out = in[i];
+                    if (defAt[i] >= 0) {
+                        out = (java.util.BitSet) in[i].clone();
+                        int[] def = defs.get(defAt[i]);
+                        for (int w = 0; w < def[1]; w++) {
+                            out.andNot(occupying[def[0] + w]);
+                        }
+                        out.set(defAt[i]);
+                    }
+                    for (int next : successors(i)) {
+                        if (next >= size) {
+                            ok = false;
+                            return;
+                        }
+                        changed |= merge(in, next, out);
+                    }
+                }
+            }
+            int[] parent = new int[count];
+            for (int d = 0; d < count; d++) {
+                parent[d] = d;
+            }
+            int[] firstSeen = new int[size];
+            Arrays.fill(firstSeen, -1);
+            for (int i = 0; i < size; i++) {
+                if (in[i] == null) {
+                    continue;
+                }
+                AbstractInsnNode insn = code.insns.get(i);
+                int used = insn instanceof IincInsnNode inc ? inc.var
+                        : insn instanceof VarInsnNode var && isLoad(insn.getOpcode()) ? var.var : -1;
+                if (used < 0) {
+                    continue;
+                }
+                java.util.BitSet seen = (java.util.BitSet) in[i].clone();
+                seen.and(starting[used]);
+                int first = seen.nextSetBit(0);
+                if (first < 0) {
+                    ok = false;
+                    return;
+                }
+                for (int d = seen.nextSetBit(first + 1); d >= 0; d = seen.nextSetBit(d + 1)) {
+                    union(parent, first, d);
+                }
+                if (defAt[i] >= 0) {
+                    union(parent, first, defAt[i]);
+                }
+                firstSeen[i] = first;
+            }
+            for (int i = 0; i < size; i++) {
+                int def = defAt[i] >= 0 ? defAt[i] : firstSeen[i];
+                if (def >= 0) {
+                    web[i] = find(parent, def);
+                }
+            }
+            entryWeb = new int[entrySlots];
+            Arrays.fill(entryWeb, -1);
+            int[] stores = new int[count];
+            int[] loads = new int[count];
+            for (int d = 0; d < entryDefs; d++) {
+                entryWeb[defs.get(d)[0]] = find(parent, d);
+                stores[entryWeb[defs.get(d)[0]]]++;
+            }
+            for (int i = 0; i < size; i++) {
+                if (web[i] >= 0) {
+                    int opcode = code.insns.get(i).getOpcode();
+                    if (isLoad(opcode) || opcode == Opcodes.IINC) {
+                        loads[web[i]]++;
+                    }
+                    if (isStore(opcode) || opcode == Opcodes.IINC) {
+                        stores[web[i]]++;
+                    }
+                }
+            }
+            temporary = new boolean[size];
+            for (int i = 0; i + 1 < size; i++) {
+                int opcode = code.insns.get(i).getOpcode();
+                if (isStore(opcode) && web[i] >= 0 && web[i + 1] == web[i] && stores[web[i]] == 1 && loads[web[i]] == 1
+                        && code.insns.get(i + 1).getOpcode() == opcode - Opcodes.ISTORE + Opcodes.ILOAD && !target[i + 1]) {
+                    temporary[i] = true;
+                    temporaries++;
+                }
+            }
+            webs = count;
         }
+
+        private static boolean merge(java.util.BitSet[] in, int target, java.util.BitSet value) {
+            if (in[target] == null) {
+                in[target] = (java.util.BitSet) value.clone();
+                return true;
+            }
+            int before = in[target].cardinality();
+            in[target].or(value);
+            return in[target].cardinality() != before;
+        }
+
+        private static int find(int[] parent, int x) {
+            while (parent[x] != x) {
+                parent[x] = parent[parent[x]];
+                x = parent[x];
+            }
+            return x;
+        }
+
+        private static void union(int[] parent, int a, int b) {
+            parent[find(parent, a)] = find(parent, b);
+        }
+    }
+
+    /**
+     * Whether two method bodies are the same program laid out differently. Both graphs are walked in
+     * step from the entry: paired instructions must be equal, their successors and exception
+     * handlers are paired in turn, and a conditional jump may be paired with its inverse when the
+     * two outcomes are swapped. Unconditional jumps only say where control goes next and are
+     * followed, not compared. Local variables are paired by web, one-to-one.
+     */
+    private boolean flowEquivalent(MethodNode ma, MethodNode mb, Code ca, Code cb) {
+        if (ca.insns.isEmpty() || cb.insns.isEmpty()) {
+            return false;
+        }
+        Flow fa = new Flow(ma, ca);
+        Flow fb = new Flow(mb, cb);
+        if (!fa.ok || !fb.ok || fa.entryWeb.length != fb.entryWeb.length) {
+            return false;
+        }
+        Map<String, String> savedM1 = new HashMap<>(memberToCompiled);
+        Map<String, String> savedM2 = new HashMap<>(memberToOriginal);
+        Map<String, String> savedC1 = new HashMap<>(classToCompiled);
+        Map<String, String> savedC2 = new HashMap<>(classToOriginal);
+        Set<String> savedTolerated = new TreeSet<>(result.tolerated);
+        FlowWalk walk = new FlowWalk(fa, fb, Type.getReturnType(ma.desc) == Type.BOOLEAN_TYPE);
+        if (!walk.run()) {
+            restore(memberToCompiled, savedM1);
+            restore(memberToOriginal, savedM2);
+            restore(classToCompiled, savedC1);
+            restore(classToOriginal, savedC2);
+            result.tolerated.retainAll(savedTolerated);
+            return false;
+        }
+        boolean temporaries = fa.temporaries != fb.temporaries
+                || !walk.layout && !walk.slots && !walk.booleanReturn && !walk.repeatedLoad && fa.temporaries > 0;
+        if (walk.slots) {
+            tolerate(LOCAL_SLOTS);
+        }
+        if (walk.booleanReturn) {
+            tolerate(BOOLEAN_RETURN);
+        }
+        if (temporaries) {
+            tolerate(TEMPORARY_LOCALS);
+        }
+        if (walk.repeatedLoad) {
+            tolerate(REPEATED_LOAD);
+        }
+        if (walk.layout && !temporaries || !walk.slots && !walk.booleanReturn && !temporaries && !walk.repeatedLoad) {
+            tolerate(BLOCK_LAYOUT);
+        }
+        return true;
+    }
+
+    private final class FlowWalk {
+        final Flow fa;
+        final Flow fb;
+        final boolean returnsBoolean;
+        final Set<Long> seen = new HashSet<>();
+        final java.util.ArrayDeque<Long> todo = new java.util.ArrayDeque<>();
+        final int[] webToCompiled;
+        final int[] webToOriginal;
+        boolean layout;
+        boolean slots;
+        boolean booleanReturn;
+        boolean repeatedLoad;
+
+        FlowWalk(Flow fa, Flow fb, boolean returnsBoolean) {
+            this.fa = fa;
+            this.fb = fb;
+            this.returnsBoolean = returnsBoolean;
+            this.webToCompiled = new int[fa.webs];
+            this.webToOriginal = new int[fb.webs];
+            Arrays.fill(webToCompiled, -1);
+            Arrays.fill(webToOriginal, -1);
+        }
+
+        boolean run() {
+            for (int slot = 0; slot < fa.entryWeb.length; slot++) {
+                if ((fa.entryWeb[slot] < 0) != (fb.entryWeb[slot] < 0)
+                        || fa.entryWeb[slot] >= 0 && !pairWeb(fa.entryWeb[slot], fb.entryWeb[slot])) {
+                    return false;
+                }
+            }
+            if (!push(0, 0)) {
+                return false;
+            }
+            long limit = 8L * (fa.size + fb.size) + 64;
+            while (!todo.isEmpty()) {
+                long pair = todo.pop();
+                if (seen.size() > limit || !step((int) (pair >>> 32), (int) pair)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private boolean pairWeb(int a, int b) {
+            if (a < 0 || b < 0) {
+                return false;
+            }
+            if (webToCompiled[a] < 0 && webToOriginal[b] < 0) {
+                webToCompiled[a] = b;
+                webToOriginal[b] = a;
+                return true;
+            }
+            return webToCompiled[a] == b && webToOriginal[b] == a;
+        }
+
+        private boolean push(int i, int j) {
+            i = fa.skip(i);
+            j = fb.skip(j);
+            if (i < 0 || j < 0) {
+                return i == j;
+            }
+            if (i >= fa.size || j >= fb.size) {
+                return false;
+            }
+            if (i != j) {
+                layout = true;
+            }
+            if (seen.add(((long) i << 32) | j)) {
+                todo.push(((long) i << 32) | j);
+            }
+            return true;
+        }
+
+        private boolean step(int i, int j) {
+            AbstractInsnNode x = fa.code.insns.get(i);
+            AbstractInsnNode y = fb.code.insns.get(j);
+            int[] ha = fa.handlers[i];
+            int[] hb = fb.handlers[j];
+            if (ha.length != hb.length) {
+                return false;
+            }
+            for (int k = 0; k < ha.length; k++) {
+                if (!sameClass(fa.blocks.get(ha[k]).type, fb.blocks.get(hb[k]).type)
+                        || !push(fa.handlerAt[ha[k]], fb.handlerAt[hb[k]])) {
+                    return false;
+                }
+            }
+            int ox = x.getOpcode();
+            int oy = y.getOpcode();
+            if (x instanceof JumpInsnNode jx) {
+                if (y instanceof JumpInsnNode jy) {
+                    int tx = fa.code.at(jx.label);
+                    int ty = fb.code.at(jy.label);
+                    if (ox == oy) {
+                        return push(tx, ty) && push(i + 1, j + 1);
+                    }
+                    if (inverse(ox) == oy) {
+                        layout = true;
+                        return push(tx, j + 1) && push(i + 1, ty);
+                    }
+                    return false;
+                }
+                if (oy == Opcodes.IRETURN && booleanChoice(fa, i, jx)) {
+                    booleanReturn = true;
+                    return true;
+                }
+                return false;
+            }
+            if (y instanceof JumpInsnNode jy) {
+                if (ox == Opcodes.IRETURN && booleanChoice(fb, j, jy)) {
+                    booleanReturn = true;
+                    return true;
+                }
+                return false;
+            }
+            if (ox != oy && (oy == Opcodes.DUP && repeatsLoad(fa, i) && afterLoad(fb, j)
+                    || ox == Opcodes.DUP && repeatsLoad(fb, j) && afterLoad(fa, i)) && seen.contains(((long) (i - 1) << 32) | (j - 1))) {
+                // Loading a local a second time and duplicating the value just loaded are the same.
+                repeatedLoad = true;
+                return push(i + 1, j + 1);
+            }
+            if (sameInsn(fa.code, x, fb.code, y, null, null) != null) {
+                return false;
+            }
+            if (x instanceof VarInsnNode vx) {
+                if (!pairWeb(fa.web[i], fb.web[j])) {
+                    return false;
+                }
+                slots |= vx.var != ((VarInsnNode) y).var;
+            } else if (x instanceof IincInsnNode ix) {
+                if (!pairWeb(fa.web[i], fb.web[j])) {
+                    return false;
+                }
+                slots |= ix.var != ((IincInsnNode) y).var;
+            } else if (x instanceof TableSwitchInsnNode sx) {
+                TableSwitchInsnNode sy = (TableSwitchInsnNode) y;
+                for (int k = 0; k < sx.labels.size(); k++) {
+                    if (!push(fa.code.at(sx.labels.get(k)), fb.code.at(sy.labels.get(k)))) {
+                        return false;
+                    }
+                }
+                return push(fa.code.at(sx.dflt), fb.code.at(sy.dflt));
+            } else if (x instanceof LookupSwitchInsnNode sx) {
+                LookupSwitchInsnNode sy = (LookupSwitchInsnNode) y;
+                for (int k = 0; k < sx.labels.size(); k++) {
+                    if (!push(fa.code.at(sx.labels.get(k)), fb.code.at(sy.labels.get(k)))) {
+                        return false;
+                    }
+                }
+                return push(fa.code.at(sx.dflt), fb.code.at(sy.dflt));
+            }
+            if (ox >= Opcodes.IRETURN && ox <= Opcodes.RETURN || ox == Opcodes.ATHROW) {
+                return true;
+            }
+            return push(i + 1, j + 1);
+        }
+
+        private static boolean oneSlotLoad(int opcode) {
+            return opcode == Opcodes.ILOAD || opcode == Opcodes.FLOAD || opcode == Opcodes.ALOAD;
+        }
+
+        /** A load of the local the instruction just before it loaded, reachable only from that instruction. */
+        private boolean repeatsLoad(Flow flow, int index) {
+            return index > 0 && !flow.target[index] && oneSlotLoad(flow.code.insns.get(index).getOpcode())
+                    && flow.code.insns.get(index - 1).getOpcode() == flow.code.insns.get(index).getOpcode()
+                    && ((VarInsnNode) flow.code.insns.get(index - 1)).var == ((VarInsnNode) flow.code.insns.get(index)).var;
+        }
+
+        private boolean afterLoad(Flow flow, int index) {
+            return index > 0 && !flow.target[index] && oneSlotLoad(flow.code.insns.get(index - 1).getOpcode());
+        }
+
+        /** {@code if (x) return true; return false;}, or the reverse with IFEQ: the test of a value the method could return as it is. */
+        private boolean booleanChoice(Flow flow, int index, JumpInsnNode jump) {
+            int opcode = jump.getOpcode();
+            if (!returnsBoolean || opcode != Opcodes.IFNE && opcode != Opcodes.IFEQ) {
+                return false;
+            }
+            int taken = constantReturn(flow, flow.code.at(jump.label));
+            int notTaken = constantReturn(flow, index + 1);
+            return opcode == Opcodes.IFNE ? taken == 1 && notTaken == 0 : taken == 0 && notTaken == 1;
+        }
+
+        /** 0 or 1 when the code at {@code index} is "return false" or "return true", otherwise -1. */
+        private int constantReturn(Flow flow, int index) {
+            index = flow.skip(index);
+            if (index < 0 || index >= flow.size) {
+                return -1;
+            }
+            int opcode = flow.code.insns.get(index).getOpcode();
+            if (opcode != Opcodes.ICONST_0 && opcode != Opcodes.ICONST_1) {
+                return -1;
+            }
+            int next = flow.skip(index + 1);
+            if (next < 0 || next >= flow.size || flow.code.insns.get(next).getOpcode() != Opcodes.IRETURN) {
+                return -1;
+            }
+            return opcode - Opcodes.ICONST_0;
+        }
+    }
+
+    /** The conditional jump that branches exactly when {@code opcode} does not. */
+    private static int inverse(int opcode) {
+        if (opcode >= Opcodes.IFEQ && opcode <= Opcodes.IF_ACMPNE) {
+            return ((opcode - Opcodes.IFEQ) ^ 1) + Opcodes.IFEQ;
+        }
+        if (opcode == Opcodes.IFNULL || opcode == Opcodes.IFNONNULL) {
+            return opcode == Opcodes.IFNULL ? Opcodes.IFNONNULL : Opcodes.IFNULL;
+        }
+        return -1;
     }
 
     private static void restore(Map<String, String> target, Map<String, String> saved) {
@@ -1029,6 +1674,10 @@ final class ClassDiff {
                 tolerate(OBJECT_METHOD_OWNER);
                 return null;
             }
+            if (x instanceof MethodInsnNode mx && y instanceof MethodInsnNode my && sameReceiverFamily(mx, my)) {
+                tolerate(RECEIVER_TYPE);
+                return null;
+            }
             return "opcode";
         }
         switch (x.getType()) {
@@ -1037,7 +1686,8 @@ final class ClassDiff {
             case AbstractInsnNode.INT_INSN:
                 return ((IntInsnNode) x).operand == ((IntInsnNode) y).operand ? null : "operand";
             case AbstractInsnNode.VAR_INSN:
-                return sameSlot(((VarInsnNode) x).var, ((VarInsnNode) y).var, slots, slotsBack) ? null : "local variable slot";
+                return slots == null || sameSlot(((VarInsnNode) x).var, ((VarInsnNode) y).var, slots, slotsBack)
+                        ? null : "local variable slot";
             case AbstractInsnNode.TYPE_INSN:
                 return sameClass(((TypeInsnNode) x).desc, ((TypeInsnNode) y).desc) ? null : "type";
             case AbstractInsnNode.FIELD_INSN: {
@@ -1049,6 +1699,10 @@ final class ClassDiff {
                 MethodInsnNode mx = (MethodInsnNode) x;
                 MethodInsnNode my = (MethodInsnNode) y;
                 if (mx.itf != my.itf) {
+                    if (sameReceiverFamily(mx, my)) {
+                        tolerate(RECEIVER_TYPE);
+                        return null;
+                    }
                     return "interface flag";
                 }
                 if (mx.owner.startsWith("[") || my.owner.startsWith("[")) {
@@ -1062,6 +1716,10 @@ final class ClassDiff {
                         && x.getOpcode() == Opcodes.INVOKEVIRTUAL
                         && (mx.owner.equals("java/lang/Object") || my.owner.equals("java/lang/Object"))) {
                     tolerate(OBJECT_METHOD_OWNER);
+                    return null;
+                }
+                if (sameReceiverFamily(mx, my)) {
+                    tolerate(RECEIVER_TYPE);
                     return null;
                 }
                 return "method reference";
@@ -1083,19 +1741,24 @@ final class ClassDiff {
                 return null;
             }
             case AbstractInsnNode.JUMP_INSN:
-                return ca.at(((JumpInsnNode) x).label) == cb.at(((JumpInsnNode) y).label) ? null : "jump target";
+                return slots == null || ca.at(((JumpInsnNode) x).label) == cb.at(((JumpInsnNode) y).label) ? null : "jump target";
             case AbstractInsnNode.LDC_INSN:
                 return sameConstant(((LdcInsnNode) x).cst, ((LdcInsnNode) y).cst) ? null : "constant";
             case AbstractInsnNode.IINC_INSN: {
                 IincInsnNode ix = (IincInsnNode) x;
                 IincInsnNode iy = (IincInsnNode) y;
-                return ix.incr == iy.incr && sameSlot(ix.var, iy.var, slots, slotsBack) ? null : "increment";
+                return ix.incr == iy.incr && (slots == null || sameSlot(ix.var, iy.var, slots, slotsBack)) ? null : "increment";
             }
             case AbstractInsnNode.TABLESWITCH_INSN: {
                 TableSwitchInsnNode sx = (TableSwitchInsnNode) x;
                 TableSwitchInsnNode sy = (TableSwitchInsnNode) y;
-                if (sx.min != sy.min || sx.max != sy.max || ca.at(sx.dflt) != cb.at(sy.dflt)
-                        || sx.labels.size() != sy.labels.size()) {
+                if (sx.min != sy.min || sx.max != sy.max || sx.labels.size() != sy.labels.size()) {
+                    return "switch";
+                }
+                if (slots == null) {
+                    return null;
+                }
+                if (ca.at(sx.dflt) != cb.at(sy.dflt)) {
                     return "switch";
                 }
                 for (int i = 0; i < sx.labels.size(); i++) {
@@ -1108,7 +1771,13 @@ final class ClassDiff {
             case AbstractInsnNode.LOOKUPSWITCH_INSN: {
                 LookupSwitchInsnNode sx = (LookupSwitchInsnNode) x;
                 LookupSwitchInsnNode sy = (LookupSwitchInsnNode) y;
-                if (!sx.keys.equals(sy.keys) || ca.at(sx.dflt) != cb.at(sy.dflt)) {
+                if (!sx.keys.equals(sy.keys)) {
+                    return "switch";
+                }
+                if (slots == null) {
+                    return null;
+                }
+                if (ca.at(sx.dflt) != cb.at(sy.dflt)) {
                     return "switch";
                 }
                 for (int i = 0; i < sx.labels.size(); i++) {
@@ -1126,6 +1795,20 @@ final class ClassDiff {
             default:
                 return "unknown instruction kind";
         }
+    }
+
+    /**
+     * The same virtual method named through two classes of one hierarchy. Which class the call names
+     * follows from the declared type of the receiver, and for a local variable that is not recorded.
+     */
+    private boolean sameReceiverFamily(MethodInsnNode mx, MethodInsnNode my) {
+        if (rules.subtype == null || !isVirtualOrInterface(mx) || !isVirtualOrInterface(my)
+                || !mx.name.equals(my.name) || !sameDesc(mx.desc, my.desc)
+                || mx.owner.startsWith("[") || my.owner.startsWith("[")) {
+            return false;
+        }
+        String ownerB = toOriginalClass(my.owner);
+        return !mx.owner.equals(ownerB) && (rules.subtype.test(mx.owner, ownerB) || rules.subtype.test(ownerB, mx.owner));
     }
 
     private static boolean isVirtualOrInterface(MethodInsnNode m) {

@@ -30,8 +30,9 @@ import javax.tools.ToolProvider;
  * LaxCheck) or "strict".
  *
  * <p>Protocol, one tab-separated line each way. Request: id, release, source file, output
- * directory. Reply: id, OK or FAIL, error count, comma-separated error lines, then "code|message"
- * pairs separated by U+001F.
+ * directory. Reply: id, OK or FAIL, error count, comma-separated error lines, comma-separated
+ * "start-end" character offsets of the first errors, then their "code|message" pairs separated by
+ * U+001F.
  */
 public final class CompileWorker {
     private static final PrintStream OUT = System.out;
@@ -80,7 +81,7 @@ public final class CompileWorker {
                     try {
                         reply = compile(compiler, Integer.parseInt(job[1]), new File(job[2]), new File(job[3]));
                     } catch (Throwable t) {
-                        reply = "FAIL\t1\t\tworker.crash|" + clean(String.valueOf(t));
+                        reply = "FAIL\t1\t\t\tworker.crash|" + clean(String.valueOf(t));
                     }
                     send(job[0] + "\t" + reply);
                 }
@@ -135,14 +136,15 @@ public final class CompileWorker {
             ok = task.call();
         } catch (RuntimeException e) {
             managers.remove(release);
-            return "FAIL\t1\t\tjavac.crash|" + clean(String.valueOf(e.getCause() == null ? e : e.getCause()));
+            return "FAIL\t1\t\t\tjavac.crash|" + clean(String.valueOf(e.getCause() == null ? e : e.getCause()));
         }
         if (ok) {
-            return "OK\t0\t\t";
+            return "OK\t0\t\t\t";
         }
         int errors = 0;
         StringBuilder text = new StringBuilder();
         StringBuilder lines = new StringBuilder();
+        StringBuilder spans = new StringBuilder();
         for (Diagnostic<? extends JavaFileObject> d : diagnostics.getDiagnostics()) {
             if (d.getKind() != Diagnostic.Kind.ERROR) {
                 continue;
@@ -150,10 +152,12 @@ public final class CompileWorker {
             if (lines.length() < 600) {
                 lines.append(lines.length() == 0 ? "" : ",").append(d.getLineNumber());
             }
-            if (errors++ < 5) {
+            if (errors++ < 12) {
                 if (text.length() > 0) {
                     text.append('\u001f');
+                    spans.append(',');
                 }
+                spans.append(d.getStartPosition()).append('-').append(d.getEndPosition());
                 text.append(d.getCode()).append('|').append(d.getLineNumber()).append(": ")
                         .append(clean(d.getMessage(Locale.ROOT)));
             }
@@ -162,7 +166,7 @@ public final class CompileWorker {
             text.append("javac.failed|").append(clean(log.toString()));
             errors = 1;
         }
-        return "FAIL\t" + errors + "\t" + lines + "\t" + text;
+        return "FAIL\t" + errors + "\t" + lines + "\t" + spans + "\t" + text;
     }
 
     private static String clean(String message) {

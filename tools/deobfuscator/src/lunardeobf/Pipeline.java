@@ -32,7 +32,7 @@ import org.objectweb.asm.tree.ClassNode;
  */
 final class Pipeline implements AutoCloseable {
     /** Bump when the mapping or comparison rules change, so old ledgers are not trusted. */
-    static final String FORMAT = "1";
+    static final String FORMAT = "2";
 
     final Config config;
     final Consumer<String> out;
@@ -48,6 +48,8 @@ final class Pipeline implements AutoCloseable {
     final List<Path> classpathRest = new ArrayList<>();
     final Set<String> unresolvedDeps = new TreeSet<>();
     private final Map<Integer, CompilePool> pools = new HashMap<>();
+    private final Map<String, String> originalOf = new HashMap<>();
+    private Hierarchy hierarchy;
     private BufferedWriter attempts;
 
     Pipeline(Config config, Consumer<String> out) {
@@ -61,6 +63,11 @@ final class Pipeline implements AutoCloseable {
 
     Path remappedJar() {
         return config.work.resolve("renamed.jar");
+    }
+
+    /** Stand-ins for the classes no library provides. */
+    Path stubsJar() {
+        return config.work.resolve("stubs.jar");
     }
 
     Path mappingFile() {
@@ -90,6 +97,7 @@ final class Pipeline implements AutoCloseable {
                 + "/" + FORMAT;
         for (String name : index.classes.keySet()) {
             units.computeIfAbsent(mapping.mapClass(index.topLevelOf(name)), k -> new ArrayList<>()).add(name);
+            originalOf.put(mapping.mapClass(name), name);
         }
         Path state = config.work.resolve("state.txt");
         boolean current = Files.isRegularFile(state) && Files.isRegularFile(remappedJar())
@@ -117,6 +125,27 @@ final class Pipeline implements AutoCloseable {
         }
         jdks = Jdk.discover(config.jdkHomes);
         prepareClasspath(refreshDeps);
+        if (!unresolvedDeps.isEmpty()) {
+            if (!current || refreshDeps || !Files.isRegularFile(stubsJar())) {
+                Stubs.write(index, unresolvedDeps, stubsJar());
+            }
+            classpathRest.add(stubsJar());
+        }
+        hierarchy = new Hierarchy(name -> {
+            String original = originalOf.get(name);
+            if (original == null) {
+                return null;
+            }
+            JarIndex.Info info = index.get(original);
+            List<String> parents = new ArrayList<>();
+            if (info.superName != null) {
+                parents.add(mapping.mapClass(info.superName));
+            }
+            for (String implemented : info.interfaces) {
+                parents.add(mapping.mapClass(implemented));
+            }
+            return parents.toArray(new String[0]);
+        }, libraries());
         out.accept(String.format("Indexed %,d classes in %,d source units; renamed %,d classes, %,d fields, %,d methods (%.1fs)",
                 index.classes.size(), units.size(), mapping.classes.size(), mapping.fields.size(),
                 mapping.methods.size(), (System.currentTimeMillis() - start) / 1000.0));
@@ -303,7 +332,7 @@ final class Pipeline implements AutoCloseable {
             return;
         }
         Path log = config.work.resolve("logs").resolve(decompiler + ".log");
-        boolean whole = missing.size() * 2 > units.size();
+        boolean whole = missing.size() == units.size();
         out.accept(String.format("[%s] decompiling %,d units...", decompiler, whole ? units.size() : missing.size()));
         if (whole) {
             Decompilers.run(decompiler, config, remappedJar(), libraries(), dir, log);
@@ -326,6 +355,34 @@ final class Pipeline implements AutoCloseable {
         } finally {
             Files.deleteIfExists(jar);
         }
+    }
+
+    /**
+     * The release to compile a class for: its own when an installed javac still targets it, otherwise
+     * the oldest one that some javac does.
+     */
+    int compileRelease(int release) {
+        for (int candidate = release; candidate <= 64; candidate++) {
+            if (!Jdk.candidatesFor(jdks, candidate).isEmpty()) {
+                return candidate;
+            }
+        }
+        return release;
+    }
+
+    /** Compiles, and when javac rejects the source for a reason SourceRepair knows, mends it and compiles again. */
+    private CompletableFuture<CompilePool.Outcome> compile(Jdk jdk, int release, Path source, Path outDir, int repairs) {
+        CompletableFuture<CompilePool.Outcome> first;
+        try {
+            first = pool(jdk).submit(release, source, outDir);
+        } catch (IOException e) {
+            return CompletableFuture.completedFuture(new CompilePool.Outcome(false, 1, "worker.died", String.valueOf(e.getMessage())));
+        }
+        if (repairs <= 0) {
+            return first;
+        }
+        return first.thenComposeAsync(outcome -> outcome.ok || !SourceRepair.apply(source, outcome)
+                ? CompletableFuture.completedFuture(outcome) : compile(jdk, release, source, outDir, repairs - 1));
     }
 
     private synchronized CompilePool pool(Jdk jdk) throws IOException {
@@ -351,7 +408,8 @@ final class Pipeline implements AutoCloseable {
             AtomicInteger verified = new AtomicInteger();
             for (String unit : open) {
                 Ledger.Entry entry = ledger.entries.get(unit);
-                List<Jdk> candidates = Jdk.candidatesFor(jdks, entry.release);
+                int release = compileRelease(entry.release);
+                List<Jdk> candidates = Jdk.candidatesFor(jdks, release);
                 Path source = sourceFile(decompiler, unit);
                 if (!Files.isRegularFile(source)) {
                     if (round == 0) {
@@ -367,13 +425,15 @@ final class Pipeline implements AutoCloseable {
                     }
                     continue;
                 }
-                if (round >= candidates.size()) {
+                // A second compiler is worth a try only when it generates code differently from the first.
+                if (round >= candidates.size()
+                        || round > 0 && candidates.get(round).generation() == candidates.get(0).generation()) {
                     continue;
                 }
                 Jdk jdk = candidates.get(round);
                 Path outDir = config.work.resolve("out").resolve(decompiler + "-jdk" + jdk.feature)
                         .resolve(Integer.toHexString(unit.hashCode()) + "-" + Names.simpleOf(unit));
-                running.put(unit, pool(jdk).submit(entry.release, source, outDir).thenAcceptAsync(outcome -> {
+                running.put(unit, compile(jdk, release, source, outDir, 4).thenAcceptAsync(outcome -> {
                     if (evaluate(unit, decompiler, jdk, outcome, outDir)) {
                         verified.incrementAndGet();
                     }
@@ -440,7 +500,11 @@ final class Pipeline implements AutoCloseable {
                 ClassNode node = ClassDiff.read(JarRemapper.remapClass(index.bytes(name), mapping, false));
                 original.put(node.name, node);
             }
-            evaluation.result = ClassDiff.compare(original, evaluation.compiled, lax);
+            ClassDiff.Rules rules = new ClassDiff.Rules();
+            rules.ignoreThrows = lax;
+            rules.newerVersion = compileRelease(ledger.entries.get(unit).release) != ledger.entries.get(unit).release;
+            rules.subtype = hierarchy::isSubtype;
+            evaluation.result = ClassDiff.compare(original, evaluation.compiled, rules);
         } catch (IOException | RuntimeException e) {
             evaluation.error = String.valueOf(e);
         } finally {
@@ -522,9 +586,11 @@ final class Pipeline implements AutoCloseable {
 
     private List<Jdk> mixCompilers(String unit) {
         Ledger.Entry entry = ledger.entries.get(unit);
-        List<Jdk> candidates = Jdk.candidatesFor(jdks, entry.release);
+        List<Jdk> candidates = Jdk.candidatesFor(jdks, compileRelease(entry.release));
         // Old class files are the ones where it is unclear which javac built them.
-        return candidates.subList(0, Math.min(candidates.size(), entry.release <= 8 ? 2 : 1));
+        boolean second = entry.release <= 8 && candidates.size() > 1
+                && candidates.get(1).generation() != candidates.get(0).generation();
+        return candidates.subList(0, Math.min(candidates.size(), second ? 2 : 1));
     }
 
     private boolean mixUnit(String unit) throws IOException {
@@ -566,7 +632,7 @@ final class Pipeline implements AutoCloseable {
             Files.writeString(file, current.text, StandardCharsets.UTF_8);
             CompilePool.Outcome outcome;
             try {
-                outcome = pool(jdk).submit(entry.release, file, outDir).get();
+                outcome = pool(jdk).submit(compileRelease(entry.release), file, outDir).get();
             } catch (InterruptedException | java.util.concurrent.ExecutionException e) {
                 return false;
             }
@@ -807,5 +873,8 @@ final class Pipeline implements AutoCloseable {
     @Override
     public void close() {
         closePools();
+        if (hierarchy != null) {
+            hierarchy.close();
+        }
     }
 }

@@ -48,6 +48,15 @@ final class Jdk {
         return release >= 8;
     }
 
+    /**
+     * JDKs of one generation compile the same source to the same instructions; each step marks a
+     * change in what javac emits: invokedynamic string concatenation (9), nest mates (11), the enum
+     * $values() helper (15), interface owners for Object methods (18).
+     */
+    int generation() {
+        return feature < 9 ? 0 : feature < 11 ? 1 : feature < 15 ? 2 : feature < 18 ? 3 : 4;
+    }
+
     @Override public String toString() {
         return "JDK " + feature + " (" + home + ")";
     }

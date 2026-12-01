@@ -13,7 +13,7 @@ import java.util.Properties;
 /** Settings from deobf.properties in the tool directory, overridden by command-line options. */
 final class Config {
     final Path toolDir;
-    final Path jar;
+    Path jar;
     final Path work;
     final int threads;
     final String obfPattern;
@@ -37,10 +37,16 @@ final class Config {
             candidates.add(toolDir.resolve("lunar-original.jar"));
             candidates.add(Path.of("lunar-original.jar").toAbsolutePath());
         }
+        // A real JAR anywhere beats a Git LFS pointer in a better place.
         for (Path candidate : candidates) {
-            if (Files.isRegularFile(candidate)) {
+            if (Files.isRegularFile(candidate) && !Lfs.isPointer(candidate)) {
                 found = candidate;
                 break;
+            }
+        }
+        for (Path candidate : candidates) {
+            if (found == null && Files.isRegularFile(candidate)) {
+                found = candidate;
             }
         }
         this.jar = found != null ? found : candidates.get(0);
@@ -74,18 +80,29 @@ final class Config {
         return new Config(toolDir, p);
     }
 
-    /** Fails with an explanation when the input JAR is absent or still a Git LFS pointer. */
+    /**
+     * Fails with an explanation when the input JAR is absent. A Git LFS pointer is replaced by the
+     * real file, downloaded once into the tool directory.
+     */
     void requireJar() throws IOException {
         if (!Files.isRegularFile(jar)) {
             throw new IOException("Input JAR not found: " + jar
                     + "\nPass it with --jar <path> or set jar= in deobf.properties.");
         }
-        if (Files.size(jar) < 4096) {
-            String head = Files.readString(jar, StandardCharsets.ISO_8859_1);
-            if (head.startsWith("version https://git-lfs")) {
-                throw new IOException(jar + " is a Git LFS pointer, not the JAR itself."
-                        + "\nRun `git lfs pull --include lunar-original.jar` in the repository first.");
+        if (Lfs.isPointer(jar)) {
+            Path target = toolDir.resolve(jar.getFileName().toString());
+            if (target.equals(jar)) {
+                target = toolDir.resolve("input-" + jar.getFileName());
             }
+            System.out.println(jar + " is a Git LFS pointer; downloading the JAR itself to " + target + " ...");
+            try {
+                Lfs.fetch(jar, target);
+            } catch (IOException e) {
+                throw new IOException(jar + " is a Git LFS pointer, not the JAR itself, and downloading it failed: "
+                        + e.getMessage() + "\nRun `git lfs pull --include " + jar.getFileName()
+                        + "` in the repository, or pass the JAR with --jar <path>.");
+            }
+            jar = target;
         }
     }
 

@@ -1,0 +1,421 @@
+package lunardeobf;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import org.objectweb.asm.AnnotationVisitor;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.Handle;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.signature.SignatureReader;
+import org.objectweb.asm.signature.SignatureVisitor;
+import org.objectweb.asm.tree.AbstractInsnNode;
+import org.objectweb.asm.tree.AnnotationNode;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldInsnNode;
+import org.objectweb.asm.tree.FieldNode;
+import org.objectweb.asm.tree.InnerClassNode;
+import org.objectweb.asm.tree.InvokeDynamicInsnNode;
+import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.TryCatchBlockNode;
+
+/**
+ * Stand-ins for classes the JAR refers to but neither it nor any library provides. Each one
+ * declares exactly what the JAR uses of it: the members it calls and reads, whether it is used as
+ * an interface, an annotation, an enum or an exception, and how many type arguments it is given.
+ * Sources that mention such a class cannot be compiled without something of that name; nothing
+ * about the stand-in ends up in the compared classes except the names the original already uses.
+ */
+final class Stubs {
+    private Stubs() {
+    }
+
+    private static final class Use {
+        boolean isInterface;
+        boolean isSuperclass;
+        boolean isAnnotation;
+        boolean isThrowable;
+        boolean isEnum;
+        boolean runtimeVisible;
+        boolean onDeclarations;
+        boolean onTypes;
+        int typeParameters;
+        /** From InnerClasses entries of the classes that mention this one. */
+        String outerName;
+        String innerName;
+        int innerAccess;
+        /** "name desc" to static flag. */
+        final Map<String, Boolean> fields = new TreeMap<>();
+        final Map<String, Boolean> methods = new TreeMap<>();
+        /** Methods lambdas implement; they must stay abstract. */
+        final Set<String> functional = new java.util.TreeSet<>();
+        final Map<String, String> elements = new TreeMap<>();
+        final Set<String> members = new java.util.TreeSet<>();
+
+        synchronized void field(String name, String desc, boolean isStatic) {
+            fields.merge(name + " " + desc, isStatic, (a, b) -> a || b);
+        }
+
+        synchronized void method(String name, String desc, boolean isStatic) {
+            methods.merge(name + " " + desc, isStatic, (a, b) -> a || b);
+        }
+    }
+
+    /** Writes one stand-in per name in {@code missing} into {@code jar}. Returns how many were written. */
+    static int write(JarIndex index, Set<String> missing, Path jar) throws IOException {
+        // Filled here and only read afterwards; a plain map also answers for a null name.
+        Map<String, Use> uses = new java.util.HashMap<>();
+        for (String name : missing) {
+            uses.put(name, new Use());
+        }
+        index.classes.keySet().parallelStream().forEach(name -> scan(index.bytes(name), uses));
+        for (Map.Entry<String, Use> e : uses.entrySet()) {
+            Use use = e.getValue();
+            if (use.outerName != null && uses.containsKey(use.outerName)) {
+                uses.get(use.outerName).members.add(e.getKey());
+            }
+        }
+        Map<String, byte[]> classes = new TreeMap<>();
+        for (Map.Entry<String, Use> e : uses.entrySet()) {
+            classes.put(e.getKey(), build(e.getKey(), e.getValue(), uses));
+        }
+        JarRemapper.writeJar(classes, jar);
+        return classes.size();
+    }
+
+    private static void scan(byte[] bytes, Map<String, Use> uses) {
+        ClassNode node = new ClassNode();
+        new ClassReader(bytes).accept(node, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        Use use = uses.get(node.superName);
+        if (use != null) {
+            use.isSuperclass = true;
+        }
+        for (String name : node.interfaces) {
+            use = uses.get(name);
+            if (use != null) {
+                use.isInterface = true;
+            }
+        }
+        for (InnerClassNode inner : node.innerClasses) {
+            use = uses.get(inner.name);
+            if (use != null && inner.outerName != null && inner.innerName != null) {
+                synchronized (use) {
+                    use.outerName = inner.outerName;
+                    use.innerName = inner.innerName;
+                    use.innerAccess = inner.access;
+                }
+                use.isInterface |= (inner.access & Opcodes.ACC_INTERFACE) != 0;
+                use.isAnnotation |= (inner.access & Opcodes.ACC_ANNOTATION) != 0;
+                use.isEnum |= (inner.access & Opcodes.ACC_ENUM) != 0;
+            }
+        }
+        signature(node.signature, uses);
+        annotations(uses, false, node.visibleAnnotations, node.invisibleAnnotations);
+        annotations(uses, true, node.visibleTypeAnnotations, node.invisibleTypeAnnotations);
+        for (FieldNode field : node.fields) {
+            signature(field.signature, uses);
+            annotations(uses, false, field.visibleAnnotations, field.invisibleAnnotations);
+            annotations(uses, true, field.visibleTypeAnnotations, field.invisibleTypeAnnotations);
+        }
+        for (MethodNode method : node.methods) {
+            signature(method.signature, uses);
+            annotations(uses, false, method.visibleAnnotations, method.invisibleAnnotations);
+            annotations(uses, true, method.visibleTypeAnnotations, method.invisibleTypeAnnotations);
+            if (method.visibleParameterAnnotations != null) {
+                for (List<AnnotationNode> list : method.visibleParameterAnnotations) {
+                    annotations(uses, false, list, null);
+                }
+            }
+            if (method.invisibleParameterAnnotations != null) {
+                for (List<AnnotationNode> list : method.invisibleParameterAnnotations) {
+                    annotations(uses, false, null, list);
+                }
+            }
+            for (TryCatchBlockNode block : method.tryCatchBlocks) {
+                use = uses.get(block.type);
+                if (use != null) {
+                    use.isThrowable = true;
+                }
+            }
+            for (AbstractInsnNode insn : method.instructions) {
+                if (insn instanceof MethodInsnNode call) {
+                    use = uses.get(call.owner);
+                    if (use != null) {
+                        use.isInterface |= call.itf;
+                        use.method(call.name, call.desc, call.getOpcode() == Opcodes.INVOKESTATIC);
+                        use.isEnum |= call.getOpcode() == Opcodes.INVOKESTATIC && call.name.equals("values")
+                                && call.desc.equals("()[L" + call.owner + ";");
+                    }
+                } else if (insn instanceof FieldInsnNode access) {
+                    use = uses.get(access.owner);
+                    if (use != null) {
+                        use.field(access.name, access.desc,
+                                access.getOpcode() == Opcodes.GETSTATIC || access.getOpcode() == Opcodes.PUTSTATIC);
+                    }
+                } else if (insn instanceof InvokeDynamicInsnNode dynamic) {
+                    for (Object argument : dynamic.bsmArgs) {
+                        if (argument instanceof Handle handle && uses.containsKey(handle.getOwner())) {
+                            use = uses.get(handle.getOwner());
+                            if (handle.getTag() <= Opcodes.H_PUTSTATIC) {
+                                use.field(handle.getName(), handle.getDesc(), handle.getTag() == Opcodes.H_GETSTATIC
+                                        || handle.getTag() == Opcodes.H_PUTSTATIC);
+                            } else {
+                                use.isInterface |= handle.isInterface();
+                                use.method(handle.getName(), handle.getDesc(), handle.getTag() == Opcodes.H_INVOKESTATIC);
+                            }
+                        }
+                    }
+                    Type made = Type.getReturnType(dynamic.desc);
+                    use = made.getSort() == Type.OBJECT ? uses.get(made.getInternalName()) : null;
+                    if (use != null && dynamic.bsm.getOwner().equals("java/lang/invoke/LambdaMetafactory")
+                            && dynamic.bsmArgs.length > 0 && dynamic.bsmArgs[0] instanceof Type erased) {
+                        use.isInterface = true;
+                        use.method(dynamic.name, erased.getDescriptor(), false);
+                        synchronized (use) {
+                            use.functional.add(dynamic.name + " " + erased.getDescriptor());
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /** Counts the type arguments each missing class is given in a generic signature. */
+    private static void signature(String signature, Map<String, Use> uses) {
+        if (signature == null) {
+            return;
+        }
+        try {
+            new SignatureReader(signature).accept(new SignatureVisitor(Opcodes.ASM9) {
+                private final List<String> names = new ArrayList<>();
+                private final List<Integer> counts = new ArrayList<>();
+
+                @Override public void visitClassType(String name) {
+                    names.add(name);
+                    counts.add(0);
+                }
+
+                @Override public void visitInnerClassType(String name) {
+                    close();
+                    names.add(names.remove(names.size() - 1) + "$" + name);
+                    counts.add(0);
+                }
+
+                @Override public void visitTypeArgument() {
+                    bump();
+                }
+
+                @Override public SignatureVisitor visitTypeArgument(char wildcard) {
+                    bump();
+                    return this;
+                }
+
+                @Override public void visitEnd() {
+                    close();
+                    names.remove(names.size() - 1);
+                }
+
+                private void bump() {
+                    counts.set(counts.size() - 1, counts.get(counts.size() - 1) + 1);
+                }
+
+                private void close() {
+                    int count = counts.remove(counts.size() - 1);
+                    Use use = uses.get(names.get(names.size() - 1));
+                    if (use != null && count > 0) {
+                        synchronized (use) {
+                            use.typeParameters = Math.max(use.typeParameters, count);
+                        }
+                    }
+                }
+            });
+        } catch (RuntimeException e) {
+            // A signature ASM cannot parse tells nothing about type arguments.
+        }
+    }
+
+    private static void annotations(Map<String, Use> uses, boolean onTypes, List<? extends AnnotationNode> visible,
+            List<? extends AnnotationNode> invisible) {
+        for (int pass = 0; pass < 2; pass++) {
+            List<? extends AnnotationNode> list = pass == 0 ? visible : invisible;
+            if (list == null) {
+                continue;
+            }
+            for (AnnotationNode node : list) {
+                annotation(uses, node, onTypes, pass == 0);
+            }
+        }
+    }
+
+    private static void annotation(Map<String, Use> uses, AnnotationNode node, boolean onTypes, boolean visible) {
+        Use use = node.desc.startsWith("L") ? uses.get(node.desc.substring(1, node.desc.length() - 1)) : null;
+        if (use != null) {
+            synchronized (use) {
+                use.isAnnotation = true;
+                use.isInterface = true;
+                use.runtimeVisible |= visible;
+                use.onTypes |= onTypes;
+                use.onDeclarations |= !onTypes;
+                for (int i = 0; node.values != null && i + 1 < node.values.size(); i += 2) {
+                    use.elements.putIfAbsent((String) node.values.get(i), elementType(node.values.get(i + 1)));
+                }
+            }
+        }
+        for (int i = 1; node.values != null && i < node.values.size(); i += 2) {
+            nested(uses, node.values.get(i), visible);
+        }
+    }
+
+    private static void nested(Map<String, Use> uses, Object value, boolean visible) {
+        if (value instanceof AnnotationNode inner) {
+            annotation(uses, inner, false, visible);
+        } else if (value instanceof List<?> list) {
+            for (Object item : list) {
+                nested(uses, item, visible);
+            }
+        }
+    }
+
+    private static String elementType(Object value) {
+        if (value instanceof String) {
+            return "Ljava/lang/String;";
+        }
+        if (value instanceof Type) {
+            return "Ljava/lang/Class;";
+        }
+        if (value instanceof String[] constant) {
+            return constant[0];
+        }
+        if (value instanceof AnnotationNode inner) {
+            return inner.desc;
+        }
+        if (value instanceof List<?> list) {
+            return "[" + (list.isEmpty() ? "Ljava/lang/String;" : elementType(list.get(0)));
+        }
+        if (value != null && value.getClass().isArray()) {
+            return Type.getDescriptor(value.getClass());
+        }
+        Map<Class<?>, String> primitives = new LinkedHashMap<>();
+        primitives.put(Boolean.class, "Z");
+        primitives.put(Byte.class, "B");
+        primitives.put(Character.class, "C");
+        primitives.put(Short.class, "S");
+        primitives.put(Integer.class, "I");
+        primitives.put(Long.class, "J");
+        primitives.put(Float.class, "F");
+        primitives.put(Double.class, "D");
+        return primitives.getOrDefault(value == null ? null : value.getClass(), "Ljava/lang/String;");
+    }
+
+    private static byte[] build(String name, Use use, Map<String, Use> all) {
+        boolean isInterface = use.isInterface && !use.isSuperclass && !use.isEnum && !use.isThrowable || use.isAnnotation;
+        boolean isEnum = use.isEnum && !isInterface;
+        int access = Opcodes.ACC_PUBLIC;
+        String superName = "java/lang/Object";
+        String[] interfaces = null;
+        if (use.isAnnotation) {
+            access |= Opcodes.ACC_INTERFACE | Opcodes.ACC_ABSTRACT | Opcodes.ACC_ANNOTATION;
+            interfaces = new String[] {"java/lang/annotation/Annotation"};
+        } else if (isInterface) {
+            access |= Opcodes.ACC_INTERFACE | Opcodes.ACC_ABSTRACT;
+        } else if (isEnum) {
+            access |= Opcodes.ACC_SUPER | Opcodes.ACC_ENUM | Opcodes.ACC_FINAL;
+            superName = "java/lang/Enum";
+        } else {
+            access |= Opcodes.ACC_SUPER;
+            superName = use.isThrowable ? "java/lang/RuntimeException" : superName;
+        }
+        StringBuilder signature = null;
+        if (use.typeParameters > 0 && !use.isAnnotation && !isEnum) {
+            signature = new StringBuilder("<");
+            for (int i = 0; i < use.typeParameters; i++) {
+                signature.append('T').append(i).append(":Ljava/lang/Object;");
+            }
+            signature.append(">L").append(superName).append(';');
+        }
+        ClassWriter writer = new ClassWriter(0);
+        writer.visit(Opcodes.V1_8, access, name, signature == null ? null : signature.toString(), superName, interfaces);
+        if (use.outerName != null) {
+            writer.visitInnerClass(name, use.outerName, use.innerName, use.innerAccess | Opcodes.ACC_PUBLIC);
+        }
+        for (String member : use.members) {
+            Use inner = all.get(member);
+            writer.visitInnerClass(member, inner.outerName, inner.innerName, inner.innerAccess | Opcodes.ACC_PUBLIC);
+        }
+        if (use.isAnnotation) {
+            AnnotationVisitor retention = writer.visitAnnotation("Ljava/lang/annotation/Retention;", true);
+            retention.visitEnum("value", "Ljava/lang/annotation/RetentionPolicy;", use.runtimeVisible ? "RUNTIME" : "CLASS");
+            retention.visitEnd();
+            if (use.onTypes) {
+                AnnotationVisitor target = writer.visitAnnotation("Ljava/lang/annotation/Target;", true);
+                AnnotationVisitor kinds = target.visitArray("value");
+                List<String> where = new ArrayList<>(List.of("TYPE_USE", "TYPE_PARAMETER"));
+                if (use.onDeclarations) {
+                    where.addAll(List.of("TYPE", "FIELD", "METHOD", "PARAMETER", "CONSTRUCTOR", "LOCAL_VARIABLE",
+                            "ANNOTATION_TYPE", "PACKAGE"));
+                }
+                for (String kind : where) {
+                    kinds.visitEnum(null, "Ljava/lang/annotation/ElementType;", kind);
+                }
+                kinds.visitEnd();
+                target.visitEnd();
+            }
+            for (Map.Entry<String, String> element : use.elements.entrySet()) {
+                writer.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT, element.getKey(), "()" + element.getValue(),
+                        null, null).visitEnd();
+            }
+        }
+        for (Map.Entry<String, Boolean> field : use.fields.entrySet()) {
+            String[] parts = field.getKey().split(" ");
+            int flags = Opcodes.ACC_PUBLIC | (field.getValue() ? Opcodes.ACC_STATIC : 0);
+            if (isInterface) {
+                flags = Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC | Opcodes.ACC_FINAL;
+            } else if (isEnum && field.getValue() && parts[1].equals("L" + name + ";")) {
+                flags |= Opcodes.ACC_FINAL | Opcodes.ACC_ENUM;
+            }
+            writer.visitField(flags, parts[0], parts[1], null, null).visitEnd();
+        }
+        boolean hasConstructor = false;
+        for (Map.Entry<String, Boolean> method : use.methods.entrySet()) {
+            String[] parts = method.getKey().split(" ");
+            if (use.isAnnotation || parts[0].equals("<clinit>")) {
+                continue;
+            }
+            boolean constructor = parts[0].equals("<init>");
+            if (constructor && (isInterface || isEnum)) {
+                continue;
+            }
+            hasConstructor |= constructor;
+            int flags = Opcodes.ACC_PUBLIC | (method.getValue() ? Opcodes.ACC_STATIC : 0);
+            if (isInterface && use.functional.contains(method.getKey())) {
+                writer.visitMethod(flags | Opcodes.ACC_ABSTRACT, parts[0], parts[1], null, null).visitEnd();
+                continue;
+            }
+            MethodVisitor body = writer.visitMethod(flags, parts[0], parts[1], null, null);
+            body.visitCode();
+            body.visitInsn(Opcodes.ACONST_NULL);
+            body.visitInsn(Opcodes.ATHROW);
+            body.visitMaxs(1, (Type.getArgumentsAndReturnSizes(parts[1]) >> 2) - (method.getValue() ? 1 : 0));
+            body.visitEnd();
+        }
+        if (!hasConstructor && !isInterface && !isEnum) {
+            MethodVisitor body = writer.visitMethod(Opcodes.ACC_PUBLIC, "<init>", "()V", null, null);
+            body.visitCode();
+            body.visitInsn(Opcodes.ACONST_NULL);
+            body.visitInsn(Opcodes.ATHROW);
+            body.visitMaxs(1, 1);
+            body.visitEnd();
+        }
+        writer.visitEnd();
+        return writer.toByteArray();
+    }
+}
