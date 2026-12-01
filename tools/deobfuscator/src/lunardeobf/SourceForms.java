@@ -246,8 +246,8 @@ final class SourceForms {
     }
 
     /**
-     * {@code x = a[++i];} as {@code ++i; x = a[i];}, or with {@code prefix} false {@code x = a[i++];}
-     * as {@code x = a[i]; i++;}. A decompiler folds a counter's increment into the statement next to
+     * {@code x = a[++i];} as {@code ++i; x = a[i];} and {@code return --t * t;} as {@code --t; return t * t;},
+     * or with {@code prefix} false {@code x = a[i++];} as {@code x = a[i]; i++;}. A decompiler folds a counter's increment into the statement next to
      * it; javac then increments in the middle of that statement instead of before or after it.
      */
     static String splitIncrements(String text, List<int[]> ranges, boolean prefix) {
@@ -259,7 +259,8 @@ final class SourceForms {
             @Override public Void visitBlock(BlockTree node, Void unused) {
                 for (StatementTree statement : node.getStatements()) {
                     Tree body = statement instanceof ExpressionStatementTree expression ? expression.getExpression()
-                            : statement instanceof VariableTree variable ? variable.getInitializer() : null;
+                            : statement instanceof VariableTree variable ? variable.getInitializer()
+                            : statement instanceof ReturnTree returned && prefix ? returned.getExpression() : null;
                     if (body == null || !parsed.within(statement, ranges)) {
                         continue;
                     }

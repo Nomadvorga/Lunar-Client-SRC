@@ -56,8 +56,13 @@ final class SourceSplicer {
         }
     }
 
+    /** Before a field's name where a {@link Method} stands for a field with its initializer. */
+    static final String FIELD = "<field>";
+
     final String text;
     final List<Method> methods = new ArrayList<>();
+    /** Fields that have an initializer, each as a member that can be found and swapped like a method. */
+    final List<Method> fields = new ArrayList<>();
     final List<String> imports = new ArrayList<>();
     private int importEnd;
 
@@ -119,6 +124,13 @@ final class SourceSplicer {
                 }
                 methods.add(new Method(path, method.getName().toString(), params, start, end,
                         unit.getLineMap().getLineNumber(start), unit.getLineMap().getLineNumber(end)));
+            } else if (member instanceof VariableTree field && field.getInitializer() != null) {
+                int start = (int) positions.getStartPosition(unit, field);
+                int end = (int) positions.getEndPosition(unit, field);
+                if (start >= 0 && end > start) {
+                    fields.add(new Method(path, FIELD + field.getName(), List.of(), start, end,
+                            unit.getLineMap().getLineNumber(start), unit.getLineMap().getLineNumber(end)));
+                }
             } else if (member instanceof ClassTree nested) {
                 if (!walk(unit, positions, nested, path + "." + nested.getSimpleName())) {
                     return false;
@@ -155,9 +167,11 @@ final class SourceSplicer {
 
     Method atLine(long line) {
         Method best = null;
-        for (Method m : methods) {
-            if (line >= m.startLine && line <= m.endLine && (best == null || m.start >= best.start)) {
-                best = m;
+        for (List<Method> members : List.of(methods, fields)) {
+            for (Method m : members) {
+                if (line >= m.startLine && line <= m.endLine && (best == null || m.start >= best.start)) {
+                    best = m;
+                }
             }
         }
         return best;
@@ -170,7 +184,7 @@ final class SourceSplicer {
      */
     List<Method> find(String classPath, String name, List<String> params) {
         List<Method> named = new ArrayList<>();
-        for (Method m : methods) {
+        for (Method m : name.startsWith(FIELD) ? fields : methods) {
             if (m.classPath.equals(classPath) && m.name.equals(name)) {
                 named.add(m);
             }

@@ -774,6 +774,9 @@ final class SelfTest {
                         i++;
                         return first + (i > 0 && a[i++] > 0 ? 1 : 0);
                     }
+                    float ease(float t) {
+                        return --t * t * t + 1.0F;
+                    }
                 }
                 """;
         everywhere = List.of(new int[] {0, counting.length()});
@@ -785,6 +788,22 @@ final class SelfTest {
         check(before != null && before.contains("i++;\n        int first = a[i];") && before.contains("a[0] = a[i++];")
                 && after != null && after.contains("a[0] = a[i];\n        i++;") && after.contains("int first = a[++i];")
                 && after.contains("a[i++] > 0 ? 1 : 0"), "an increment folded into a statement is moved before or behind it");
+        check(before != null && before.contains("t--;\n        return t * t * t + 1.0F;") && after.contains("return --t * t * t + 1.0F;"),
+                "a step folded into a returned expression is moved before the return");
+        SourceSplicer members = SourceSplicer.parse("""
+                class ZzCurves {
+                    static final Object LINEAR = new Object() {
+                        public String toString() {
+                            return "linear";
+                        }
+                    };
+                    int plain;
+                }
+                """);
+        List<SourceSplicer.Method> field = members == null ? List.of() : members.find("ZzCurves", SourceSplicer.FIELD + "LINEAR", null);
+        check(field.size() == 1 && members.text.substring(field.get(0).start, field.get(0).end).endsWith("};")
+                && members.atLine(4) == field.get(0) && members.find("ZzCurves", SourceSplicer.FIELD + "plain", null).isEmpty(),
+                "a field with an initializer is found as a member, for the anonymous class it creates");
     }
 
     /** Lambdas get their types back from the class file, and the result is the same class. */

@@ -324,13 +324,15 @@ final class Pipeline implements AutoCloseable {
                 long stageStart = System.currentTimeMillis();
                 int verifiedBefore = ledger.classes(Ledger.Status.VERIFIED);
                 decompile(decompiler, pending);
+                long decompiled = System.currentTimeMillis();
                 attempt(decompiler, pending);
                 for (String unit : pending) {
                     ledger.entries.get(unit).markTried(decompiler);
                 }
                 ledger.save(ledgerFile());
-                out.accept(String.format("[%s] %,d units tried, +%,d classes verified (%.0fs)", decompiler, pending.size(),
-                        ledger.classes(Ledger.Status.VERIFIED) - verifiedBefore, (System.currentTimeMillis() - stageStart) / 1000.0));
+                out.accept(String.format("[%s] %,d units tried, +%,d classes verified (%.0fs decompiling, %.0fs compiling and comparing)",
+                        decompiler, pending.size(), ledger.classes(Ledger.Status.VERIFIED) - verifiedBefore,
+                        (decompiled - stageStart) / 1000.0, (System.currentTimeMillis() - decompiled) / 1000.0));
             }
             List<String> pending = new ArrayList<>();
             for (String unit : scope) {
@@ -938,8 +940,17 @@ final class Pipeline implements AutoCloseable {
             return List.of();
         }
         if (node.outerClass != null) {
-            return node.outerMethod == null ? List.of()
-                    : locate(source, compiled, top, node.outerClass, node.outerMethod, node.outerMethodDesc, depth + 1);
+            if (node.outerMethod != null) {
+                return locate(source, compiled, top, node.outerClass, node.outerMethod, node.outerMethodDesc, depth + 1);
+            }
+            // An anonymous class outside every method belongs to a field's initializer.
+            ClassNode outer = compiled.get(node.outerClass);
+            String field = outer == null || outer.outerClass != null ? null : fieldMadeWith(outer, owner);
+            String outerSimple = Names.simpleOf(node.outerClass);
+            if (field == null || !outerSimple.equals(top) && !outerSimple.startsWith(top + "$")) {
+                return List.of();
+            }
+            return source.find(outerSimple.replace('$', '.'), SourceSplicer.FIELD + field, null);
         }
         String simple = Names.simpleOf(owner);
         if (!simple.equals(top) && !simple.startsWith(top + "$")) {
@@ -962,6 +973,25 @@ final class Pipeline implements AutoCloseable {
             }
         }
         return source.find(classPath, name, SourceSplicer.simpleTypes(desc));
+    }
+
+    /** The field of {@code outer} whose initializer creates {@code made}: the first one stored after the object is made. */
+    private static String fieldMadeWith(ClassNode outer, String made) {
+        for (org.objectweb.asm.tree.MethodNode method : outer.methods) {
+            if (!method.name.equals("<clinit>") && !method.name.equals("<init>")) {
+                continue;
+            }
+            boolean seen = false;
+            for (org.objectweb.asm.tree.AbstractInsnNode insn : method.instructions) {
+                if (insn.getOpcode() == org.objectweb.asm.Opcodes.NEW && ((org.objectweb.asm.tree.TypeInsnNode) insn).desc.equals(made)) {
+                    seen = true;
+                } else if (seen && (insn.getOpcode() == org.objectweb.asm.Opcodes.PUTSTATIC || insn.getOpcode() == org.objectweb.asm.Opcodes.PUTFIELD)
+                        && ((org.objectweb.asm.tree.FieldInsnNode) insn).owner.equals(outer.name)) {
+                    return ((org.objectweb.asm.tree.FieldInsnNode) insn).name;
+                }
+            }
+        }
+        return null;
     }
 
     private static int rank(Ledger.Status status) {
