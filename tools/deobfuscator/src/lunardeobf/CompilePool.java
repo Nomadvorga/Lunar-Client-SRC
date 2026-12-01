@@ -50,6 +50,9 @@ final class CompilePool implements AutoCloseable {
     private final AtomicLong ids = new AtomicLong();
     private Process process;
     private BufferedWriter requests;
+    /** When the worker last answered, or was last given work while it had none. */
+    private volatile long lastSign = System.nanoTime();
+    private static final long STALL_NANOS = TimeUnit.MINUTES.toNanos(3);
 
     /**
      * @param workerDir the tool's worker directory: CompileWorker.java and the javac patch
@@ -151,12 +154,53 @@ final class CompilePool implements AutoCloseable {
         Thread reader = new Thread(() -> readReplies(replies), "javac-replies-jdk" + jdk.feature);
         reader.setDaemon(true);
         reader.start();
+        lastSign = System.nanoTime();
+        Thread watch = new Thread(() -> watch(started), "javac-watch-jdk" + jdk.feature);
+        watch.setDaemon(true);
+        watch.start();
+    }
+
+    /**
+     * Ends a worker that has work and has answered nothing for minutes, so that a run ends with
+     * those sources marked instead of waiting for ever. What every thread was doing goes to the log.
+     */
+    private void watch(Process worker) {
+        try {
+            while (worker.isAlive()) {
+                Thread.sleep(5000);
+                if (pending.isEmpty() || System.nanoTime() - lastSign < STALL_NANOS) {
+                    continue;
+                }
+                StringBuilder report = new StringBuilder("\nNo answer from the worker for 3 minutes with " + pending.size()
+                        + " sources waiting; ending it. Threads of the tool:\n");
+                for (Map.Entry<Thread, StackTraceElement[]> thread : Thread.getAllStackTraces().entrySet()) {
+                    report.append('"').append(thread.getKey().getName()).append("\" ").append(thread.getKey().getState()).append('\n');
+                    for (StackTraceElement frame : thread.getValue()) {
+                        report.append("    at ").append(frame).append('\n');
+                    }
+                }
+                Files.writeString(log, report, StandardCharsets.UTF_8, java.nio.file.StandardOpenOption.CREATE,
+                        java.nio.file.StandardOpenOption.APPEND);
+                Path jstack = jdk.home.resolve("bin").resolve(File.separatorChar == '\\' ? "jstack.exe" : "jstack");
+                if (Files.isRegularFile(jstack)) {
+                    new ProcessBuilder(jstack.toString(), Long.toString(worker.pid())).redirectErrorStream(true)
+                            .redirectOutput(ProcessBuilder.Redirect.appendTo(log.toFile())).start().waitFor(30, TimeUnit.SECONDS);
+                }
+                worker.destroyForcibly();
+                return;
+            }
+        } catch (IOException e) {
+            worker.destroyForcibly();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     private void readReplies(BufferedReader replies) {
         try {
             String line;
             while ((line = replies.readLine()) != null) {
+                lastSign = System.nanoTime();
                 String[] parts = line.split("\t", 6);
                 if (parts.length < 3) {
                     continue;
@@ -219,6 +263,9 @@ final class CompilePool implements AutoCloseable {
         try {
             synchronized (this) {
                 ensureStarted();
+                if (pending.isEmpty()) {
+                    lastSign = System.nanoTime();
+                }
                 pending.put(id, future);
                 requests.write(id + "\t" + release + "\t" + source.toAbsolutePath() + "\t" + outDir.toAbsolutePath()
                         + (ahead == null ? "" : "\t" + ahead.toAbsolutePath()) + "\n");

@@ -32,12 +32,22 @@ import org.objectweb.asm.tree.ClassNode;
  */
 final class Pipeline implements AutoCloseable {
     /** Bump when the mapping or comparison rules change, so old ledgers are not trusted. */
-    static final String FORMAT = "10";
+    static final String FORMAT = "11";
 
     final Config config;
     final Consumer<String> out;
     JarIndex index;
     Mapping mapping;
+    /**
+     * Runs what follows a compilation. Its threads are made as needed: a step that waits for a
+     * further compilation must never hold up the step that this compilation's result goes through,
+     * as it can on a pool of fixed size.
+     */
+    private final java.util.concurrent.ExecutorService stages = java.util.concurrent.Executors.newCachedThreadPool(task -> {
+        Thread thread = new Thread(task, "deobf-stage");
+        thread.setDaemon(true);
+        return thread;
+    });
     /** Original names of the classes whose bridges a subclass repeats. */
     private final Set<String> withoutBridges = new TreeSet<>();
     /** Units that saw those classes without their bridges. */
@@ -551,7 +561,7 @@ final class Pipeline implements AutoCloseable {
                 }
                 return outcome;
             });
-        });
+        }, stages);
     }
 
     /** Mends and compiles again until javac accepts the source or nothing more can be mended. */
@@ -567,7 +577,7 @@ final class Pipeline implements AutoCloseable {
             return CompletableFuture.completedFuture(outcome);
         }
         return next.thenComposeAsync(result -> result.ok ? CompletableFuture.completedFuture(result)
-                : mend(unit, jdk, release, source, outDir, repairs - 1, result));
+                : mend(unit, jdk, release, source, outDir, repairs - 1, result), stages);
     }
 
     /** One round of mending; lambda types first, because javac's other complaints often follow from them. */

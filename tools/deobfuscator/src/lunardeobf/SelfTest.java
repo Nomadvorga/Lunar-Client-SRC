@@ -316,6 +316,7 @@ final class SelfTest {
             comparisonCatchesChanges(clean);
             flowComparison(temp);
             anonymousNumbering(temp);
+            numberedSynthetics(temp);
             lambdaCasts(temp);
             localTypes();
             sourceForms();
@@ -786,6 +787,44 @@ final class SelfTest {
         check(!ClassDiff.compare(original, rebuilt).matches(), "and a changed one among them is still reported");
     }
 
+    /** Two lambda bodies of one shape whose numbers are the other way round on the compiled side. */
+    private static void numberedSynthetics(Path temp) throws IOException {
+        byte[] bytes = compile(temp.resolve("numbered-src"), temp.resolve("numbered"), Map.of("zzdemo/ZzNumbered.java", """
+                package zzdemo;
+
+                import java.util.List;
+                import java.util.function.Supplier;
+
+                public class ZzNumbered {
+                    static List<Supplier<String>> pair() {
+                        return List.of(() -> "first", () -> "second");
+                    }
+                }
+                """)).get("zzdemo/ZzNumbered");
+        Remapper swap = new Remapper() {
+            @Override
+            public String mapMethodName(String owner, String name, String descriptor) {
+                return name.equals("lambda$pair$0") ? "lambda$pair$1" : name.equals("lambda$pair$1") ? "lambda$pair$0" : name;
+            }
+        };
+        ClassNode original = ClassDiff.read(bytes);
+        ClassNode swapped = new ClassNode();
+        new ClassReader(bytes).accept(new ClassRemapper(swapped, swap), ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        ClassDiff.Result result = ClassDiff.compare(Map.of(original.name, original), Map.of(swapped.name, swapped));
+        check(result.matches() && result.tolerated.contains(ClassDiff.SYNTHETIC_NAMES),
+                "lambda bodies numbered in another order are paired by where they are used"
+                        + (result.matches() ? "" : ", got " + result.diffs));
+        for (MethodNode method : swapped.methods) {
+            for (AbstractInsnNode insn : method.instructions) {
+                if (insn instanceof LdcInsnNode ldc && ldc.cst.equals("second")) {
+                    ldc.cst = "other";
+                }
+            }
+        }
+        check(!ClassDiff.compare(Map.of(original.name, original), Map.of(swapped.name, swapped)).matches(),
+                "and a changed one among them is still reported");
+    }
+
     /** A counter a decompiler typed as a byte is an int; a byte that is only assigned stays one. */
     private static void localTypes() {
         String decompiled = """
@@ -882,6 +921,10 @@ final class SelfTest {
                 Map.of("ZzMap.ZzKeys#current", "K"));
         check(typed != null && typed.contains("K current;") && typed.contains("Object other;"),
                 "a field gets back the type variable it was declared with");
+        check(List.of(JarRemapper.thrown("<X:Ljava/lang/Exception;>(TE;)TD;^TX;^Ljava/io/IOException;^TDX;",
+                        "<D:Ljava/lang/Object;E:Ljava/util/List<TD;>;DX:Ljava/lang/Throwable;>Ljava/lang/Object;"))
+                .equals(List.of("java/lang/Exception", "java/io/IOException", "java/lang/Throwable")),
+                "the throws clause is read back from a generic signature");
         SourceSplicer members = SourceSplicer.parse("""
                 class ZzCurves {
                     static final Object LINEAR = new Object() {

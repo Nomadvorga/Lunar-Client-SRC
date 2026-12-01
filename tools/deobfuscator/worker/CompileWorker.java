@@ -121,6 +121,9 @@ public final class CompileWorker {
             options.add(level);
             // Without this JDK 8 hides sun.misc and other internal packages behind ct.sym.
             options.add("-XDignore.symbol.file");
+            // javac 8 never takes a name table back from its free list, so every compilation leaves a
+            // quarter of a megabyte behind a soft reference: thousands of them fill the heap.
+            options.add("-XDuseUnsharedTable");
         }
         // javac merges identical lambda bodies only when it writes no debug information. The classes
         // to reproduce were built with it, and lost it afterwards.

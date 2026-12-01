@@ -22,6 +22,8 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.commons.ClassRemapper;
 import org.objectweb.asm.commons.MethodRemapper;
+import org.objectweb.asm.signature.SignatureReader;
+import org.objectweb.asm.signature.SignatureVisitor;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldNode;
 import org.objectweb.asm.tree.RecordComponentNode;
@@ -76,6 +78,93 @@ final class JarRemapper {
         return writer.toByteArray();
     }
 
+    /**
+     * The throws clause a generic signature still spells out after the obfuscator removed the
+     * Exceptions attribute; a type variable stands with its bound. A signature that names
+     * exceptions on a method that declares none makes Vineflower give up on the whole class.
+     */
+    static String[] thrown(String methodSignature, String classSignature) {
+        Map<String, String> bounds = new java.util.HashMap<>();
+        List<String> out = new ArrayList<>();
+        for (String signature : new String[] {classSignature, methodSignature}) {
+            if (signature == null) {
+                continue;
+            }
+            boolean method = signature == methodSignature;
+            new SignatureReader(signature).accept(new SignatureVisitor(Opcodes.ASM9) {
+                private String parameter;
+                /** 1 inside a bound of a type parameter, 2 inside a thrown type, 0 elsewhere. */
+                private int place;
+                private int depth;
+
+                @Override public void visitFormalTypeParameter(String name) {
+                    parameter = name;
+                }
+
+                @Override public SignatureVisitor visitClassBound() {
+                    place = 1;
+                    depth = 0;
+                    return this;
+                }
+
+                @Override public SignatureVisitor visitInterfaceBound() {
+                    place = 1;
+                    depth = 0;
+                    return this;
+                }
+
+                @Override public SignatureVisitor visitSuperclass() {
+                    place = 0;
+                    return this;
+                }
+
+                @Override public SignatureVisitor visitParameterType() {
+                    place = 0;
+                    return this;
+                }
+
+                @Override public SignatureVisitor visitReturnType() {
+                    place = 0;
+                    return this;
+                }
+
+                @Override public SignatureVisitor visitExceptionType() {
+                    place = method ? 2 : 0;
+                    depth = 0;
+                    return this;
+                }
+
+                @Override public void visitClassType(String name) {
+                    if (depth++ == 0 && place == 1 && parameter != null) {
+                        bounds.putIfAbsent(parameter, name);
+                    } else if (depth == 1 && place == 2) {
+                        out.add(name);
+                    }
+                }
+
+                @Override public void visitEnd() {
+                    depth--;
+                }
+
+                @Override public void visitTypeVariable(String name) {
+                    if (depth == 0 && place == 1 && parameter != null) {
+                        bounds.putIfAbsent(parameter, "#" + name);
+                    } else if (depth == 0 && place == 2) {
+                        out.add("#" + name);
+                    }
+                }
+            });
+        }
+        for (int i = 0; i < out.size(); i++) {
+            String name = out.get(i);
+            for (int hops = 0; name.startsWith("#") && hops < 8; hops++) {
+                name = bounds.getOrDefault(name.substring(1), "java/lang/Throwable");
+            }
+            out.set(i, name);
+        }
+        return out.toArray(new String[0]);
+    }
+
     static byte[] remapClass(byte[] classBytes, Mapping mapping, boolean restore) {
         ClassReader reader = new ClassReader(classBytes);
         ClassWriter writer = new ClassWriter(0);
@@ -84,10 +173,21 @@ final class JarRemapper {
         if (info != null && restore) {
             // Runs before renaming, so method names here are still the original ones.
             renamer = new ClassVisitor(Opcodes.ASM9, renamer) {
+                private String classSignature;
+
+                @Override
+                public void visit(int version, int access, String name, String signature, String superName, String[] interfaces) {
+                    classSignature = signature;
+                    super.visit(version, access, name, signature, superName, interfaces);
+                }
+
                 @Override
                 public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {
                     JarIndex.Member member = info.method(name, descriptor);
                     boolean bridge = member != null && (member.bridgeTargetName != null || member.inheritedTargetName != null);
+                    if ((exceptions == null || exceptions.length == 0) && signature != null && signature.indexOf('^') >= 0) {
+                        exceptions = thrown(signature, classSignature);
+                    }
                     return super.visitMethod(bridge ? access | Opcodes.ACC_BRIDGE : access, name, descriptor, signature, exceptions);
                 }
             };

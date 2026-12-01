@@ -167,17 +167,21 @@ final class ClassDiff {
     private final Rules rules;
     /** Anonymous and local classes are paired by where they are used even when both sides have one of that name. */
     private final boolean looseInvented;
+    /** Access methods and lambda bodies are paired by where they are used even when both sides have one of that name. */
+    private final boolean looseNumbered;
     private boolean discovering;
     private Result result = new Result();
     private String where = "";
     private List<String> currentMethod;
 
-    private ClassDiff(Map<String, ClassNode> original, Map<String, ClassNode> compiled, Rules rules, boolean looseInvented) {
+    private ClassDiff(Map<String, ClassNode> original, Map<String, ClassNode> compiled, Rules rules, boolean looseInvented,
+            boolean looseNumbered) {
         this.original = original;
         this.compiled = compiled;
         this.rules = rules;
         this.ignoreThrows = rules.ignoreThrows;
         this.looseInvented = looseInvented;
+        this.looseNumbered = looseNumbered;
     }
 
     static ClassNode read(byte[] classBytes) {
@@ -202,28 +206,60 @@ final class ClassDiff {
     }
 
     static Result compare(Map<String, ClassNode> original, Map<String, ClassNode> compiled, Rules rules) {
-        Result byName = new ClassDiff(original, compiled, rules, false).run();
-        if (byName.matches()) {
-            return byName;
+        Result best = new ClassDiff(original, compiled, rules, false, false).run();
+        if (best.matches()) {
+            return best;
         }
+        // The first run inlines the helper for good, so a later one no longer sees it.
+        boolean enumHelper = best.tolerated.contains(ENUM_VALUES_HELPER);
+        boolean invented = false;
         boolean numbered = false;
         for (Map.Entry<String, ClassNode> e : original.entrySet()) {
             ClassNode other = compiled.get(e.getKey());
-            numbered |= other != null && inventedClassName(e.getValue()) && inventedClassName(other);
+            invented |= other != null && inventedClassName(e.getValue()) && inventedClassName(other);
+            for (MethodNode method : e.getValue().methods) {
+                numbered |= synthetic(method.access) && numberedName(method.name);
+            }
         }
-        if (!numbered) {
-            return byName;
+        boolean looseInvented = false;
+        if (invented) {
+            // The numbers of anonymous classes follow the order of the source, and the obfuscator renumbers
+            // them besides: Outer$7 of one side may be Outer$2 of the other.
+            Result byUse = new ClassDiff(original, compiled, rules, true, false).run();
+            if (byUse.diffCount < best.diffCount) {
+                best = byUse;
+                looseInvented = true;
+            }
         }
-        // The numbers of anonymous classes follow the order of the source, and the obfuscator renumbers
-        // them besides: Outer$7 of one side may be Outer$2 of the other.
-        Result byUse = new ClassDiff(original, compiled, rules, true).run();
-        if (byUse.diffCount >= byName.diffCount) {
-            return byName;
+        if (numbered && !best.matches()) {
+            // javac numbers access methods and lambda bodies in the order it meets them, which follows the
+            // order of the nested classes and methods in the source: access$000 may be access$2500.
+            Result byUse = new ClassDiff(original, compiled, rules, looseInvented, true).run();
+            if (byUse.diffCount < best.diffCount) {
+                best = byUse;
+            }
         }
-        if (byName.tolerated.contains(ENUM_VALUES_HELPER)) {
-            byUse.tolerated.add(ENUM_VALUES_HELPER);
+        if (enumHelper) {
+            best.tolerated.add(ENUM_VALUES_HELPER);
         }
-        return byUse;
+        return best;
+    }
+
+    /** A name javac numbers in the order of the source: access$000, lambda$run$3. */
+    private static boolean numberedName(String name) {
+        if (!name.startsWith("access$") && !name.startsWith("lambda$")) {
+            return false;
+        }
+        int digits = name.lastIndexOf('$') + 1;
+        if (digits == name.length()) {
+            return false;
+        }
+        for (int i = digits; i < name.length(); i++) {
+            if (!Character.isDigit(name.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Inlines javac 15+'s private static $values() into the static initializer when the original has no such helper. */
@@ -312,7 +348,10 @@ final class ClassDiff {
             int before = classToOriginal.size() + memberToOriginal.size();
             result = new Result();
             compareAll();
-            pairLeftoverSynthetics();
+            // Pairing by use goes first: a leftover is one that no use has claimed in any pass.
+            if (!looseNumbered || classToOriginal.size() + memberToOriginal.size() == before) {
+                pairLeftoverSynthetics();
+            }
             if (classToOriginal.size() + memberToOriginal.size() == before) {
                 break;
             }
@@ -541,7 +580,7 @@ final class ClassDiff {
             }
         }
         for (MethodNode ma : a.methods) {
-            if (synthetic(ma.access)) {
+            if (synthetic(ma.access) && !(looseNumbered && numberedName(ma.name))) {
                 for (MethodNode mb : b.methods) {
                     if (synthetic(mb.access) && mb.name.equals(ma.name) && ma.desc.equals(toOriginalText(mb.desc))) {
                         pairMembers('M', a.name, ma.name, mb.name, ma.desc);
@@ -566,14 +605,16 @@ final class ClassDiff {
         if (memberToOriginal.containsKey(memberKey(kind, ownerA, nameB, descA))) {
             return false;
         }
-        if (nameA.equals(nameB)) {
+        boolean sameName = nameA.equals(nameB);
+        if (sameName && !(looseNumbered && kind == 'M' && numberedName(nameA))) {
             return true;
         }
         ClassNode a = original.get(ownerA);
-        ClassNode b = compiled.get(counterpart(ownerA));
+        String ownerCompiled = counterpart(ownerA);
+        ClassNode b = ownerCompiled == null ? null : compiled.get(ownerCompiled);
         if (a == null || b == null || !declaresSynthetic(a, kind, nameA, descA, false)
                 || !declaresSynthetic(b, kind, nameB, descA, true)) {
-            return false;
+            return sameName;
         }
         pairMembers(kind, ownerA, nameA, nameB, descA);
         return true;
@@ -632,6 +673,17 @@ final class ClassDiff {
             }
             for (Map.Entry<String, List<String>> e : freeA.entrySet()) {
                 List<String> candidates = freeB.get(e.getKey());
+                if (looseNumbered && candidates != null) {
+                    // Unused on both sides and of one name: nothing speaks against the pair.
+                    String key = e.getKey();
+                    for (java.util.Iterator<String> it = e.getValue().iterator(); it.hasNext();) {
+                        String member = it.next();
+                        if (candidates.remove(member)) {
+                            it.remove();
+                            pairMembers(key.charAt(0), a.name, member, member, key.substring(1, key.lastIndexOf('#')));
+                        }
+                    }
+                }
                 if (e.getValue().size() == 1 && candidates != null && candidates.size() == 1) {
                     String key = e.getKey();
                     pairMembers(key.charAt(0), a.name, e.getValue().get(0), candidates.get(0),

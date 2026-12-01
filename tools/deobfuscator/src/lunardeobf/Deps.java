@@ -22,7 +22,6 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
-import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import org.objectweb.asm.AnnotationVisitor;
@@ -203,14 +202,33 @@ final class Deps {
             if (!Files.isDirectory(root)) {
                 continue;
             }
-            try (Stream<Path> walk = Files.walk(root, 12)) {
-                walk.filter(p -> {
-                    String name = p.getFileName() == null ? "" : p.getFileName().toString();
-                    Path absolute = p.toAbsolutePath().normalize();
-                    return name.endsWith(".jar") && !name.endsWith("-sources.jar") && !name.endsWith("-javadoc.jar")
-                            && !absolute.startsWith(workReal) && !absolute.equals(config.jar.toAbsolutePath().normalize())
-                            && !absolute.toString().contains("node_modules");
-                }).forEach(jars::add);
+            try {
+                Files.walkFileTree(root, Set.of(), 12, new java.nio.file.SimpleFileVisitor<Path>() {
+                    @Override
+                    public java.nio.file.FileVisitResult preVisitDirectory(Path dir, java.nio.file.attribute.BasicFileAttributes attrs) {
+                        String name = dir.getFileName() == null ? "" : dir.getFileName().toString();
+                        // A Java installation is no library: its rt.jar ahead of the running JDK's classes
+                        // would show a decompiler the Java 8 API in place of the one the code was built for.
+                        boolean skip = name.equals("node_modules") || dir.toAbsolutePath().normalize().startsWith(workReal)
+                                || Files.exists(dir.resolve("bin").resolve("java")) || Files.exists(dir.resolve("bin").resolve("java.exe"));
+                        return skip ? java.nio.file.FileVisitResult.SKIP_SUBTREE : java.nio.file.FileVisitResult.CONTINUE;
+                    }
+
+                    @Override
+                    public java.nio.file.FileVisitResult visitFile(Path file, java.nio.file.attribute.BasicFileAttributes attrs) {
+                        String name = file.getFileName() == null ? "" : file.getFileName().toString();
+                        if (name.endsWith(".jar") && !name.endsWith("-sources.jar") && !name.endsWith("-javadoc.jar")
+                                && !file.toAbsolutePath().normalize().equals(config.jar.toAbsolutePath().normalize())) {
+                            jars.add(file);
+                        }
+                        return java.nio.file.FileVisitResult.CONTINUE;
+                    }
+
+                    @Override
+                    public java.nio.file.FileVisitResult visitFileFailed(Path file, IOException e) {
+                        return java.nio.file.FileVisitResult.CONTINUE;
+                    }
+                });
             } catch (IOException | RuntimeException e) {
                 log.accept("  could not read " + root + ": " + e.getMessage());
             }
