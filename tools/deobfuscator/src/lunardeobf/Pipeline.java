@@ -693,6 +693,7 @@ final class Pipeline implements AutoCloseable {
     /** Tried in this order; each works on what the ones before it left. */
     private final List<Refiner> refiners = List.of(
             (text, unit, originals, compiled, result) -> lambdaCasts.applyToDiffering(text, unit, originals, compiled),
+            (text, unit, originals, compiled, result) -> lambdaCasts.applyCaptureTypes(text, unit, originals, compiled),
             (text, unit, originals, compiled, result) -> LocalTypes.widen(text),
             (text, unit, originals, compiled, result) -> StaticInit.refine(text, result),
             (text, unit, originals, compiled, result) -> LostAnnotations.refine(text, originals, compiled),

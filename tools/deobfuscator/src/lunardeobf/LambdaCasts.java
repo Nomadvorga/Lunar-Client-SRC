@@ -74,6 +74,8 @@ final class LambdaCasts {
         final int arity;
         final boolean alreadyCast;
         final List<Site> inner = new ArrayList<>();
+        /** The plain names used in it, which is where the variables it captures are among. */
+        final Set<String> names = new HashSet<>();
         /** The instruction this became in the original class, and the class it is in. */
         InvokeDynamicInsnNode made;
         ClassNode owner;
@@ -85,6 +87,21 @@ final class LambdaCasts {
             this.end = end;
             this.arity = arity;
             this.alreadyCast = alreadyCast;
+        }
+    }
+
+    /** A local variable's declaration: where its type is written. */
+    private static final class Declared {
+        final String name;
+        final int start;
+        final int typeStart;
+        final int typeEnd;
+
+        Declared(String name, int start, int typeStart, int typeEnd) {
+            this.name = name;
+            this.start = start;
+            this.typeStart = typeStart;
+            this.typeEnd = typeEnd;
         }
     }
 
@@ -161,7 +178,7 @@ final class LambdaCasts {
             java.util.function.Predicate<Site> wanted) throws IOException {
         List<Site> sites = new ArrayList<>();
         Scope scope = new Scope(unit.contains("/") ? unit.substring(0, unit.lastIndexOf('/')).replace('/', '.') : "");
-        if (!parse(text, unit, originals, compiled, sites, scope)) {
+        if (!parse(text, unit, originals, compiled, sites, new ArrayList<>(), scope)) {
             return null;
         }
         List<Site> all = new ArrayList<>();
@@ -185,6 +202,68 @@ final class LambdaCasts {
         StringBuilder out = new StringBuilder(text);
         for (Object[] insert : inserts) {
             out.insert((int) (Integer) insert[0], (String) insert[1]);
+        }
+        return out.toString();
+    }
+
+    /**
+     * For a source that compiles into something else than the original: declares the locals a
+     * lambda captures with the types the original lambda was given them as. A decompiler types
+     * {@code new ArrayList()} as ArrayList; a lambda that captures the variable then takes an
+     * ArrayList, where the original took the List the variable was declared as. Null when no
+     * declaration was changed.
+     */
+    String applyCaptureTypes(String text, String unit, Map<String, ClassNode> originals, Map<String, ClassNode> compiled)
+            throws IOException {
+        List<Site> sites = new ArrayList<>();
+        List<Declared> declared = new ArrayList<>();
+        Scope scope = new Scope(unit.contains("/") ? unit.substring(0, unit.lastIndexOf('/')).replace('/', '.') : "");
+        if (!parse(text, unit, originals, compiled, sites, declared, scope)) {
+            return null;
+        }
+        List<Site> all = new ArrayList<>();
+        flatten(sites, all);
+        // Type start to {end, new type name}.
+        Map<Integer, Object[]> edits = new java.util.TreeMap<>(java.util.Comparator.reverseOrder());
+        for (Site site : all) {
+            if (site.made == null || site.rebuilt == null) {
+                continue;
+            }
+            Type[] wanted = Type.getArgumentTypes(site.made.desc);
+            Type[] have = Type.getArgumentTypes(site.rebuilt.desc);
+            for (int i = 0; i < wanted.length && wanted.length == have.length; i++) {
+                if (wanted[i].equals(have[i]) || wanted[i].getSort() != Type.OBJECT || have[i].getSort() != Type.OBJECT) {
+                    continue;
+                }
+                String simple = have[i].getInternalName();
+                simple = simple.substring(Math.max(simple.lastIndexOf('/'), simple.lastIndexOf('$')) + 1);
+                for (String name : site.names) {
+                    Declared nearest = null;
+                    for (Declared candidate : declared) {
+                        if (candidate.name.equals(name) && candidate.start < site.start
+                                && (nearest == null || candidate.start > nearest.start)) {
+                            nearest = candidate;
+                        }
+                    }
+                    if (nearest == null) {
+                        continue;
+                    }
+                    // Only the class changes; type arguments stay as written.
+                    String written = text.substring(nearest.typeStart, nearest.typeEnd);
+                    int end = written.indexOf('<') < 0 ? written.length() : written.indexOf('<');
+                    String raw = written.substring(0, end).trim();
+                    if (raw.substring(raw.lastIndexOf('.') + 1).equals(simple)) {
+                        edits.put(nearest.typeStart, new Object[] {nearest.typeStart + end, sourceName(wanted[i], site.owner, scope)});
+                    }
+                }
+            }
+        }
+        if (edits.isEmpty()) {
+            return null;
+        }
+        StringBuilder out = new StringBuilder(text);
+        for (Map.Entry<Integer, Object[]> edit : edits.entrySet()) {
+            out.replace(edit.getKey(), (Integer) edit.getValue()[0], (String) edit.getValue()[1]);
         }
         return out.toString();
     }
@@ -221,7 +300,7 @@ final class LambdaCasts {
     }
 
     private boolean parse(String text, String unit, Map<String, ClassNode> originals, Map<String, ClassNode> compiled,
-            List<Site> found, Scope scope) throws IOException {
+            List<Site> found, List<Declared> declared, Scope scope) throws IOException {
         JavaFileObject file = new SimpleJavaFileObject(URI.create("string:///Unit.java"), JavaFileObject.Kind.SOURCE) {
             @Override public CharSequence getCharContent(boolean ignoreEncodingErrors) {
                 return text;
@@ -242,8 +321,8 @@ final class LambdaCasts {
                 }
             }
             for (Tree type : tree.getTypeDecls()) {
-                if (type instanceof ClassTree declared) {
-                    walk(tree, positions, declared, prefix + declared.getSimpleName(), originals, compiled, found);
+                if (type instanceof ClassTree top) {
+                    walk(tree, positions, top, prefix + top.getSimpleName(), originals, compiled, found, declared);
                 }
             }
         }
@@ -255,10 +334,31 @@ final class LambdaCasts {
         private final CompilationUnitTree unit;
         private final SourcePositions positions;
         private final Set<Tree> castOperands = new HashSet<>();
+        private final List<Declared> declared;
+        private final java.util.ArrayDeque<Site> open = new java.util.ArrayDeque<>();
 
-        Collector(CompilationUnitTree unit, SourcePositions positions) {
+        Collector(CompilationUnitTree unit, SourcePositions positions, List<Declared> declared) {
             this.unit = unit;
             this.positions = positions;
+            this.declared = declared;
+        }
+
+        @Override public Void visitIdentifier(IdentifierTree node, List<Site> into) {
+            for (Site site : open) {
+                site.names.add(node.getName().toString());
+            }
+            return null;
+        }
+
+        @Override public Void visitVariable(VariableTree node, List<Site> into) {
+            if (node.getType() != null) {
+                int start = (int) positions.getStartPosition(unit, node.getType());
+                int end = (int) positions.getEndPosition(unit, node.getType());
+                if (start >= 0 && end > start) {
+                    declared.add(new Declared(node.getName().toString(), (int) positions.getStartPosition(unit, node), start, end));
+                }
+            }
+            return super.visitVariable(node, into);
         }
 
         private Site site(Tree tree, int arity) {
@@ -278,13 +378,19 @@ final class LambdaCasts {
         @Override public Void visitLambdaExpression(LambdaExpressionTree node, List<Site> into) {
             Site site = site(node, node.getParameters().size());
             into.add(site);
+            open.push(site);
             scan(node.getBody(), site.inner);
+            open.pop();
             return null;
         }
 
         @Override public Void visitMemberReference(MemberReferenceTree node, List<Site> into) {
             scan(node.getQualifierExpression(), into);
-            into.add(site(node, -1));
+            Site site = site(node, -1);
+            if (node.getQualifierExpression() instanceof IdentifierTree receiver) {
+                site.names.add(receiver.getName().toString());
+            }
+            into.add(site);
             return null;
         }
 
@@ -304,14 +410,14 @@ final class LambdaCasts {
     }
 
     private void walk(CompilationUnitTree unit, SourcePositions positions, ClassTree declared, String name,
-            Map<String, ClassNode> originals, Map<String, ClassNode> compiled, List<Site> found) {
+            Map<String, ClassNode> originals, Map<String, ClassNode> compiled, List<Site> found, List<Declared> locals) {
         ClassNode node = originals.get(name);
         ClassNode other = compiled == null ? null : compiled.get(name);
         List<Site> statics = new ArrayList<>();
         List<Site> instance = new ArrayList<>();
         List<MethodTree> methods = new ArrayList<>();
         boolean allStatic = declared.getKind() == Tree.Kind.INTERFACE || declared.getKind() == Tree.Kind.ANNOTATION_TYPE;
-        Collector collector = new Collector(unit, positions);
+        Collector collector = new Collector(unit, positions, locals);
         for (Tree member : declared.getMembers()) {
             if (member instanceof VariableTree field) {
                 boolean isStatic = allStatic || field.getModifiers().getFlags().contains(Modifier.STATIC);
@@ -323,7 +429,7 @@ final class LambdaCasts {
                     methods.add(method);
                 }
             } else if (member instanceof ClassTree nested) {
-                walk(unit, positions, nested, name + "$" + nested.getSimpleName(), originals, compiled, found);
+                walk(unit, positions, nested, name + "$" + nested.getSimpleName(), originals, compiled, found, locals);
             }
         }
         if (node == null) {
