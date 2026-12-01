@@ -295,6 +295,7 @@ final class SelfTest {
             flowComparison(temp);
             lambdaCasts(temp);
             localTypes();
+            sourceForms();
             staticInit();
             lostAnnotations(temp);
         } finally {
@@ -688,6 +689,30 @@ final class SelfTest {
         String widened = LocalTypes.widen(decompiled);
         check(widened != null && widened.contains("int step = 7;") && widened.contains("byte last = 0;")
                 && widened.contains("for (int at = 0;"), "locals counted with ++ or += are declared int");
+    }
+
+    /** The other spellings of a compound assignment and of a filled array. */
+    private static void sourceForms() {
+        String decompiled = """
+                class ZzForms {
+                    int[] run(int[] a, int i) {
+                        a[i + 1] = a[i + 1] + 2 * i;
+                        a[i] = a[i + 1] + 2;
+                        int[] made = new int[]{1, i};
+                        return new int[]{made[0]};
+                    }
+                }
+                """;
+        List<int[]> everywhere = List.of(new int[] {0, decompiled.length()});
+        String compound = SourceForms.compound(decompiled, everywhere);
+        check(compound != null && compound.contains("a[i + 1] += 2 * i;") && compound.contains("a[i] = a[i + 1] + 2;"),
+                "x = x + y becomes x += y, and only where both sides name the same thing");
+        String filled = SourceForms.arrayFills(decompiled, everywhere);
+        check(filled != null && filled.contains("int[] made = new int[2];") && filled.contains("made[1] = i;")
+                && filled.contains("int[] filled1 = new int[1];") && filled.contains("filled1[0] = made[0];")
+                && filled.contains("return filled1;"), "an array initializer becomes one assignment per element");
+        check(SourceForms.compound(decompiled, List.of()) == null && SourceForms.arrayFills(decompiled, List.of()) == null,
+                "nothing is rewritten outside the methods that differ");
     }
 
     /** Lambdas get their types back from the class file, and the result is the same class. */

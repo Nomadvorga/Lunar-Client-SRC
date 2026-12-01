@@ -1,0 +1,239 @@
+package lunardeobf;
+
+import com.sun.source.tree.ArrayAccessTree;
+import com.sun.source.tree.AssignmentTree;
+import com.sun.source.tree.BinaryTree;
+import com.sun.source.tree.BlockTree;
+import com.sun.source.tree.CompilationUnitTree;
+import com.sun.source.tree.ExpressionTree;
+import com.sun.source.tree.IdentifierTree;
+import com.sun.source.tree.MemberSelectTree;
+import com.sun.source.tree.NewArrayTree;
+import com.sun.source.tree.ParenthesizedTree;
+import com.sun.source.tree.ReturnTree;
+import com.sun.source.tree.StatementTree;
+import com.sun.source.tree.Tree;
+import com.sun.source.tree.VariableTree;
+import com.sun.source.util.JavacTask;
+import com.sun.source.util.SourcePositions;
+import com.sun.source.util.TreeScanner;
+import com.sun.source.util.Trees;
+import java.io.IOException;
+import java.net.URI;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import javax.tools.DiagnosticCollector;
+import javax.tools.JavaFileObject;
+import javax.tools.SimpleJavaFileObject;
+import javax.tools.ToolProvider;
+
+/**
+ * Other ways to write what a decompiler wrote, for the places where javac compiles the two ways
+ * differently. A decompiler picks one form for a pattern of instructions; when the original was
+ * written the other way, the instructions differ although the program is the same. Every method
+ * here rewrites only inside the given ranges of the text and returns null when nothing changed.
+ */
+final class SourceForms {
+    private SourceForms() {
+    }
+
+    private static final Map<Tree.Kind, String> OPERATORS = Map.ofEntries(
+            Map.entry(Tree.Kind.PLUS, "+"), Map.entry(Tree.Kind.MINUS, "-"), Map.entry(Tree.Kind.MULTIPLY, "*"),
+            Map.entry(Tree.Kind.DIVIDE, "/"), Map.entry(Tree.Kind.REMAINDER, "%"), Map.entry(Tree.Kind.AND, "&"),
+            Map.entry(Tree.Kind.OR, "|"), Map.entry(Tree.Kind.XOR, "^"), Map.entry(Tree.Kind.LEFT_SHIFT, "<<"),
+            Map.entry(Tree.Kind.RIGHT_SHIFT, ">>"), Map.entry(Tree.Kind.UNSIGNED_RIGHT_SHIFT, ">>>"));
+
+    private static final class Parsed {
+        final String text;
+        final CompilationUnitTree unit;
+        final SourcePositions positions;
+        /** {start, end, replacement}. */
+        final List<Object[]> edits = new ArrayList<>();
+
+        Parsed(String text, CompilationUnitTree unit, SourcePositions positions) {
+            this.text = text;
+            this.unit = unit;
+            this.positions = positions;
+        }
+
+        int start(Tree tree) {
+            return (int) positions.getStartPosition(unit, tree);
+        }
+
+        int end(Tree tree) {
+            return (int) positions.getEndPosition(unit, tree);
+        }
+
+        String text(Tree tree) {
+            return text.substring(start(tree), end(tree));
+        }
+
+        boolean within(Tree tree, List<int[]> ranges) {
+            int start = start(tree);
+            int end = end(tree);
+            if (start < 0 || end <= start) {
+                return false;
+            }
+            for (int[] range : ranges) {
+                if (start >= range[0] && end <= range[1]) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /** The text with the edits made; inner edits win over the ones around them. */
+        String result() {
+            if (edits.isEmpty()) {
+                return null;
+            }
+            edits.sort((a, b) -> Integer.compare((Integer) b[0], (Integer) a[0]));
+            StringBuilder out = new StringBuilder(text);
+            int limit = Integer.MAX_VALUE;
+            for (Object[] edit : edits) {
+                if ((Integer) edit[1] <= limit) {
+                    out.replace((Integer) edit[0], (Integer) edit[1], (String) edit[2]);
+                    limit = (Integer) edit[0];
+                }
+            }
+            String mended = out.toString();
+            return mended.equals(text) ? null : mended;
+        }
+    }
+
+    private static Parsed parse(String text) {
+        JavaFileObject file = new SimpleJavaFileObject(URI.create("string:///Unit.java"), JavaFileObject.Kind.SOURCE) {
+            @Override public CharSequence getCharContent(boolean ignoreEncodingErrors) {
+                return text;
+            }
+        };
+        // A diagnostic listener is what makes javac record end positions.
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            JavacTask task = (JavacTask) ToolProvider.getSystemJavaCompiler()
+                    .getTask(null, null, diagnostics, List.of("-proc:none"), null, List.of(file));
+            SourcePositions positions = Trees.instance(task).getSourcePositions();
+            for (CompilationUnitTree unit : task.parse()) {
+                return new Parsed(text, unit, positions);
+            }
+        } catch (IOException | RuntimeException e) {
+            // Text that does not parse has no other forms.
+        }
+        return null;
+    }
+
+    private static ExpressionTree bare(ExpressionTree tree) {
+        while (tree instanceof ParenthesizedTree wrapped) {
+            tree = wrapped.getExpression();
+        }
+        return tree;
+    }
+
+    /**
+     * {@code x = x + y} as {@code x += y}. For an array element or a field javac evaluates the
+     * target once in the second form and twice in the first; for an int local and a constant the
+     * second form is a single increment instruction.
+     */
+    static String compound(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitAssignment(AssignmentTree node, Void unused) {
+                ExpressionTree target = node.getVariable();
+                ExpressionTree value = bare(node.getExpression());
+                if (value instanceof BinaryTree binary && OPERATORS.containsKey(binary.getKind())
+                        && (target instanceof ArrayAccessTree || target instanceof MemberSelectTree || target instanceof IdentifierTree)
+                        && parsed.within(node, ranges)
+                        && squeeze(parsed.text(target)).equals(squeeze(parsed.text(binary.getLeftOperand())))) {
+                    parsed.edits.add(new Object[] {parsed.start(node), parsed.end(node), parsed.text(target) + " "
+                            + OPERATORS.get(binary.getKind()) + "= " + parsed.text(binary.getRightOperand())});
+                }
+                return super.visitAssignment(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    private static String squeeze(String text) {
+        return text.replaceAll("\\s+", "");
+    }
+
+    /**
+     * {@code T[] a = new T[]{x, y};} as {@code T[] a = new T[2]; a[0] = x; a[1] = y;}, and the same
+     * for a returned array. The first form keeps the array on the stack while it is filled, the
+     * second stores it in the variable first.
+     */
+    static String arrayFills(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        int[] fresh = {0};
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitBlock(BlockTree node, Void unused) {
+                for (StatementTree statement : node.getStatements()) {
+                    if (!parsed.within(statement, ranges)) {
+                        continue;
+                    }
+                    if (statement instanceof VariableTree variable && variable.getInitializer() instanceof NewArrayTree made) {
+                        String filled = fill(parsed, statement, made, parsed.text(variable.getType()), variable.getName().toString());
+                        if (filled != null) {
+                            parsed.edits.add(new Object[] {parsed.start(statement), parsed.end(statement), filled});
+                        }
+                    } else if (statement instanceof ReturnTree returned && returned.getExpression() instanceof NewArrayTree made
+                            && made.getType() != null) {
+                        String name;
+                        do {
+                            name = "filled" + ++fresh[0];
+                        } while (text.contains(name));
+                        String filled = fill(parsed, statement, made, parsed.text(made.getType()) + "[]", name);
+                        if (filled != null) {
+                            parsed.edits.add(new Object[] {parsed.start(statement), parsed.end(statement),
+                                    filled + "\n" + indent(text, parsed.start(statement)) + "return " + name + ";"});
+                        }
+                    }
+                }
+                return super.visitBlock(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /** The declaration and one assignment per element; null for an array this cannot be done to. */
+    private static String fill(Parsed parsed, StatementTree statement, NewArrayTree made, String declared, String name) {
+        if (made.getInitializers() == null || made.getInitializers().isEmpty() || made.getType() == null
+                || !made.getDimensions().isEmpty()) {
+            return null;
+        }
+        for (ExpressionTree element : made.getInitializers()) {
+            if (element instanceof NewArrayTree nested && nested.getType() == null) {
+                return null;
+            }
+        }
+        String element = parsed.text(made.getType());
+        int brackets = element.indexOf('[');
+        String inner = brackets < 0 ? "" : element.substring(brackets);
+        String base = brackets < 0 ? element : element.substring(0, brackets);
+        String indent = indent(parsed.text, parsed.start(statement));
+        StringBuilder out = new StringBuilder(declared).append(' ').append(name).append(" = new ").append(base)
+                .append('[').append(made.getInitializers().size()).append(']').append(inner).append(';');
+        int index = 0;
+        for (ExpressionTree item : made.getInitializers()) {
+            out.append('\n').append(indent).append(name).append('[').append(index++).append("] = ")
+                    .append(parsed.text(item)).append(';');
+        }
+        return out.toString();
+    }
+
+    private static String indent(String text, int at) {
+        int lineStart = text.lastIndexOf('\n', at - 1) + 1;
+        int end = lineStart;
+        while (end < at && Character.isWhitespace(text.charAt(end))) {
+            end++;
+        }
+        return text.substring(lineStart, end);
+    }
+}

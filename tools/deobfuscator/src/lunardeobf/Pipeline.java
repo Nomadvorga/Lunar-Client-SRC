@@ -695,7 +695,23 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> lambdaCasts.applyToDiffering(text, unit, originals, compiled),
             (text, unit, originals, compiled, result) -> LocalTypes.widen(text),
             (text, unit, originals, compiled, result) -> StaticInit.refine(text, result),
-            (text, unit, originals, compiled, result) -> LostAnnotations.refine(text, originals, compiled));
+            (text, unit, originals, compiled, result) -> LostAnnotations.refine(text, originals, compiled),
+            (text, unit, originals, compiled, result) -> SourceForms.compound(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> SourceForms.arrayFills(text, differing(text, unit, compiled, result)));
+
+    /** Where in the source the methods are whose code differs: {start, end} each. */
+    private static List<int[]> differing(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {
+        List<int[]> ranges = new ArrayList<>();
+        SourceSplicer source = result.differingMethods.isEmpty() ? null : SourceSplicer.parse(text);
+        if (source != null) {
+            for (List<String> method : result.differingMethods) {
+                for (SourceSplicer.Method found : locate(source, compiled, Names.simpleOf(unit), method.get(0), method.get(1), method.get(2), 0)) {
+                    ranges.add(new int[] {found.start, found.end});
+                }
+            }
+        }
+        return ranges;
+    }
 
     /**
      * For a source that compiles into something else than the original: tries other spellings of

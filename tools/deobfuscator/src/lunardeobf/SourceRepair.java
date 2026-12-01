@@ -19,6 +19,8 @@ final class SourceRepair {
             "^incompatible types: (.+?) cannot be converted to ([A-Za-z_$][\\w.$<>,\\[\\]? ]*)$");
     private static final Pattern IMPORT = Pattern.compile("import ((?:[\\w$]+\\.)+)([\\w$]+)\\.([\\w$]+);");
 
+    private static final Pattern LOSSY = Pattern.compile("^incompatible types: possible lossy conversion from int to (byte|short|char)$");
+    private static final Pattern ASSIGNED = Pattern.compile("(\\w+) = $");
     private static final Pattern FOR_EACH = Pattern.compile("\\s*for \\([^;]*[\\w>\\]] : ");
     private static final java.util.Map<String, String> BOXES = java.util.Map.of("int", "Integer", "long", "Long",
             "boolean", "Boolean", "double", "Double", "float", "Float", "char", "Character", "byte", "Byte", "short", "Short");
@@ -73,8 +75,25 @@ final class SourceRepair {
                         requalify.add(new String[] {m.group(3),
                                 (outerImported ? "" : m.group(1)) + m.group(2) + "." + m.group(3)});
                     }
+                } else if (d[0].equals("compiler.err.prob.found.req") && LOSSY.matcher(d[3].trim()).matches()) {
+                    // "x = <int expression>" for a local declared byte, short or char: the original never
+                    // narrowed here, so the local was an int that only looked small.
+                    Matcher lossy = LOSSY.matcher(d[3].trim());
+                    Matcher assigned = ASSIGNED.matcher(text.substring(Math.max(0, start - 80), start));
+                    if (lossy.matches() && assigned.find()) {
+                        Matcher declared = Pattern.compile("\\b" + lossy.group(1) + " (?=" + Pattern.quote(assigned.group(1)) + "\\b)")
+                                .matcher(text.substring(0, start));
+                        int at = -1;
+                        while (declared.find()) {
+                            at = declared.start();
+                        }
+                        if (at >= 0) {
+                            edits.add(new Edit(at, at + lossy.group(1).length(), "int"));
+                        }
+                    }
                 } else if (d[0].equals("compiler.err.prob.found.req")) {
-                    Matcher m = CONVERT.matcher(d[3].trim());
+                    // What is passed for "? super K" may be a K.
+                    Matcher m = CONVERT.matcher(d[3].trim().replaceFirst("(cannot be converted to )capture#\\d+ of \\? super ", "$1"));
                     // javac's message is cut off at a fixed length; half a type is no type.
                     if (m.matches() && !m.group(2).contains("capture") && !d[3].contains("lambda")
                             && count(m.group(2), '<') == count(m.group(2), '>')) {
