@@ -121,6 +121,11 @@ final class ClassDiff {
         final Set<String> tolerated = new TreeSet<>();
         int diffCount;
         /**
+         * In the methods whose code differs: how many instructions were paired before the two
+         * programs parted. Between two attempts with the same differences, more is closer.
+         */
+        long pairedBeforeParting;
+        /**
          * Compiled-side methods with a difference inside them: {owner, name, descriptor}. Another
          * decompiler's version of just these methods may be all a source needs.
          */
@@ -1558,6 +1563,7 @@ final class ClassDiff {
         Set<String> savedTolerated = new TreeSet<>(result.tolerated);
         FlowWalk walk = new FlowWalk(fa, fb, Type.getReturnType(ma.desc) == Type.BOOLEAN_TYPE);
         if (!walk.run()) {
+            result.pairedBeforeParting += walk.seen.size();
             flowProblem = walk.partedAt < 0 ? null : "as a graph the two part at #" + (int) (walk.partedAt >>> 32) + " | #"
                     + (int) walk.partedAt + ": " + describe(ca, (int) (walk.partedAt >>> 32)) + " | " + describe(cb, (int) walk.partedAt);
             restore(memberToCompiled, savedM1);

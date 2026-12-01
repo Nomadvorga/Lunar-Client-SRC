@@ -736,7 +736,11 @@ final class Pipeline implements AutoCloseable {
                 }
                 Files.writeString(source, candidate, StandardCharsets.UTF_8);
                 Evaluation next = compare(unit, release, compile(unit, jdk, release, source, outDir, 3).get(), outDir);
-                if (next.error == null && next.outcome.ok && next.result.diffCount < best.result.diffCount) {
+                // Fewer differences, or the same ones with the code agreeing for longer: a method with
+                // two things wrong still differs after one of them is put right.
+                if (next.error == null && next.outcome.ok && (next.result.diffCount < best.result.diffCount
+                        || next.result.diffCount == best.result.diffCount
+                        && next.result.pairedBeforeParting > best.result.pairedBeforeParting)) {
                     best = next;
                     if (best.result.matches()) {
                         break;

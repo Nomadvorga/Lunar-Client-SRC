@@ -293,6 +293,7 @@ final class SelfTest {
             }
             comparisonCatchesChanges(clean);
             flowComparison(temp);
+            anonymousNumbering(temp);
             lambdaCasts(temp);
             localTypes();
             sourceForms();
@@ -674,6 +675,47 @@ final class SelfTest {
                 }
             }
             """;
+
+    /** Members in another order number the anonymous classes differently; they are still the same classes. */
+    private static void anonymousNumbering(Path temp) throws IOException {
+        String methodFirst = """
+                package zzdemo;
+
+                public class ZzAnonymous {
+                    Runnable later() {
+                        return new Runnable() {
+                            public void run() {
+                                System.out.println("later");
+                            }
+                        };
+                    }
+
+                    static final Runnable NOW = new Runnable() {
+                        public void run() {
+                            System.out.println("now");
+                        }
+                    };
+                }
+                """;
+        int field = methodFirst.indexOf("    static final Runnable NOW");
+        int method = methodFirst.indexOf("    Runnable later()");
+        String fieldFirst = methodFirst.substring(0, method) + methodFirst.substring(field, methodFirst.lastIndexOf('}'))
+                + "\n" + methodFirst.substring(method, field) + "}\n";
+        Map<String, ClassNode> original = new HashMap<>();
+        compile(temp.resolve("anonymous-a-src"), temp.resolve("anonymous-a"), Map.of("zzdemo/ZzAnonymous.java", methodFirst))
+                .forEach((name, bytes) -> original.put(name, ClassDiff.read(bytes)));
+        Map<String, ClassNode> rebuilt = new HashMap<>();
+        compile(temp.resolve("anonymous-b-src"), temp.resolve("anonymous-b"), Map.of("zzdemo/ZzAnonymous.java", fieldFirst))
+                .forEach((name, bytes) -> rebuilt.put(name, ClassDiff.read(bytes)));
+        ClassDiff.Result result = ClassDiff.compare(original, rebuilt);
+        check(result.matches() && result.tolerated.contains(ClassDiff.ANONYMOUS_NAMES),
+                "anonymous classes numbered in another order are paired by where they are used"
+                        + (result.matches() ? "" : ", got " + result.diffs));
+        ClassNode changed = ClassDiff.read(compile(temp.resolve("anonymous-c-src"), temp.resolve("anonymous-c"),
+                Map.of("zzdemo/ZzAnonymous.java", fieldFirst.replace("\"later\"", "\"never\""))).get("zzdemo/ZzAnonymous$2"));
+        rebuilt.put(changed.name, changed);
+        check(!ClassDiff.compare(original, rebuilt).matches(), "and a changed one among them is still reported");
+    }
 
     /** A counter a decompiler typed as a byte is an int; a byte that is only assigned stays one. */
     private static void localTypes() {
