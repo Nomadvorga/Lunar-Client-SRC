@@ -32,12 +32,16 @@ import org.objectweb.asm.tree.ClassNode;
  */
 final class Pipeline implements AutoCloseable {
     /** Bump when the mapping or comparison rules change, so old ledgers are not trusted. */
-    static final String FORMAT = "9";
+    static final String FORMAT = "10";
 
     final Config config;
     final Consumer<String> out;
     JarIndex index;
     Mapping mapping;
+    /** Original names of the classes whose bridges a subclass repeats. */
+    private final Set<String> withoutBridges = new TreeSet<>();
+    /** Units that saw those classes without their bridges. */
+    private final Set<String> headerBuilt = new java.util.HashSet<>();
     Ledger ledger;
     List<Jdk> jdks;
     boolean lax;
@@ -101,6 +105,7 @@ final class Pipeline implements AutoCloseable {
             units.computeIfAbsent(mapping.mapClass(index.topLevelOf(name)), k -> new ArrayList<>()).add(name);
             originalOf.put(mapping.mapClass(name), name);
         }
+        findHeaderBuilds();
         Path state = config.work.resolve("state.txt");
         boolean current = Files.isRegularFile(state) && Files.isRegularFile(remappedJar())
                 && Files.readString(state, StandardCharsets.UTF_8).trim().equals(fingerprint);
@@ -108,6 +113,11 @@ final class Pipeline implements AutoCloseable {
             deleteTree(config.work.resolve("src"));
             deleteTree(config.work.resolve("out"));
             JarRemapper.writeJar(JarRemapper.remapAll(index, mapping), remappedJar());
+            Map<String, byte[]> headers = new TreeMap<>();
+            for (String name : withoutBridges) {
+                headers.put(mapping.mapClass(name), JarRemapper.withoutBridges(JarRemapper.remapClass(index.bytes(name), mapping, true)));
+            }
+            JarRemapper.writeJar(headers, headersJar());
             mapping.save(mappingFile());
             Files.writeString(state, fingerprint + "\n", StandardCharsets.UTF_8);
         }
@@ -236,6 +246,39 @@ final class Pipeline implements AutoCloseable {
         out.accept(String.format("  %d of %d outside classes found in %d libraries%s",
                 scan.missing.size() - unresolvedDeps.size(), scan.missing.size(), classpathRest.size(),
                 unresolvedDeps.isEmpty() ? "" : "; still missing: " + String.join(", ", Deps.summarise(unresolvedDeps))));
+    }
+
+    /**
+     * Finds the units that were compiled against header JARs. Such a JAR has no bridge methods, so
+     * javac wrote the bridges of an inherited method again into the subclass: a bridge that calls
+     * the superclass, where a superclass has that very bridge already.
+     */
+    private void findHeaderBuilds() {
+        for (JarIndex.Info info : index.classes.values()) {
+            for (JarIndex.Member m : info.methods) {
+                if (m.inheritedTargetName == null) {
+                    continue;
+                }
+                JarIndex.Info above = index.get(info.superName);
+                for (int depth = 0; above != null && depth < 64; depth++, above = index.get(above.superName)) {
+                    JarIndex.Member same = above.method(m.name, m.desc);
+                    if (same != null && (same.bridgeTargetName != null || same.inheritedTargetName != null)) {
+                        withoutBridges.add(above.name);
+                        headerBuilt.add(mapping.mapClass(index.topLevelOf(info.name)));
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    /** Classes as a header JAR shows them, for the units in {@link #headerBuilt}. */
+    private Path headersJar() {
+        return config.work.resolve("headers.jar");
+    }
+
+    private CompletableFuture<CompilePool.Outcome> submit(String unit, Jdk jdk, int release, Path source, Path outDir) throws IOException {
+        return pool(jdk).submit(release, source, outDir, headerBuilt.contains(unit) ? headersJar() : null);
     }
 
     List<Path> compileClasspath() {
@@ -462,7 +505,7 @@ final class Pipeline implements AutoCloseable {
     private CompletableFuture<CompilePool.Outcome> compile(String unit, Jdk jdk, int release, Path source, Path outDir, int repairs) {
         CompletableFuture<CompilePool.Outcome> first;
         try {
-            first = pool(jdk).submit(release, source, outDir);
+            first = submit(unit, jdk, release, source, outDir);
         } catch (IOException e) {
             return CompletableFuture.completedFuture(new CompilePool.Outcome(false, 1, "worker.died", String.valueOf(e.getMessage())));
         }
@@ -503,7 +546,7 @@ final class Pipeline implements AutoCloseable {
         }
         CompletableFuture<CompilePool.Outcome> next;
         try {
-            next = pool(jdk).submit(release, source, outDir);
+            next = submit(unit, jdk, release, source, outDir);
         } catch (IOException e) {
             return CompletableFuture.completedFuture(outcome);
         }
@@ -890,7 +933,7 @@ final class Pipeline implements AutoCloseable {
             Files.writeString(file, current.text, StandardCharsets.UTF_8);
             CompilePool.Outcome outcome;
             try {
-                outcome = pool(jdk).submit(target.release(), file, outDir).get();
+                outcome = submit(unit, jdk, target.release(), file, outDir).get();
             } catch (InterruptedException | java.util.concurrent.ExecutionException e) {
                 return false;
             }

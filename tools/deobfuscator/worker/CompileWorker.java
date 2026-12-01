@@ -30,7 +30,7 @@ import javax.tools.ToolProvider;
  * LaxCheck) or "strict".
  *
  * <p>Protocol, one tab-separated line each way. Request: id, release, source file, output
- * directory. Reply: id, OK or FAIL, error count, comma-separated error lines, comma-separated
+ * directory, and optionally a JAR to put in front of the classpath. Reply: id, OK or FAIL, error count, comma-separated error lines, comma-separated
  * "start-end" character offsets of the first errors, then their "code|message" pairs separated by
  * U+001F.
  */
@@ -40,10 +40,10 @@ public final class CompileWorker {
     private static List<File> classpath;
     private static java.lang.reflect.Method laxInstall;
 
-    private static final ThreadLocal<Map<Integer, StandardJavaFileManager>> MANAGERS =
-            new ThreadLocal<Map<Integer, StandardJavaFileManager>>() {
-                @Override protected Map<Integer, StandardJavaFileManager> initialValue() {
-                    return new HashMap<Integer, StandardJavaFileManager>();
+    private static final ThreadLocal<Map<String, StandardJavaFileManager>> MANAGERS =
+            new ThreadLocal<Map<String, StandardJavaFileManager>>() {
+                @Override protected Map<String, StandardJavaFileManager> initialValue() {
+                    return new HashMap<String, StandardJavaFileManager>();
                 }
             };
 
@@ -79,9 +79,19 @@ public final class CompileWorker {
                 @Override public void run() {
                     String reply;
                     try {
-                        reply = compile(compiler, Integer.parseInt(job[1]), new File(job[2]), new File(job[3]));
+                        reply = compile(compiler, Integer.parseInt(job[1]), new File(job[2]), new File(job[3]),
+                                job.length > 4 && !job[4].isEmpty() ? new File(job[4]) : null);
                     } catch (Throwable t) {
-                        reply = "FAIL\t1\t\t\tworker.crash|" + clean(String.valueOf(t));
+                        // Out of memory: what the thread keeps for later compilations goes first, and
+                        // the answer must not need memory, or the caller waits for ever.
+                        MANAGERS.get().clear();
+                        String what = "out of memory";
+                        try {
+                            what = clean(String.valueOf(t));
+                        } catch (Throwable again) {
+                            // The fixed text stands.
+                        }
+                        reply = "FAIL\t1\t\t\tworker.crash|" + what;
                     }
                     send(job[0] + "\t" + reply);
                 }
@@ -98,7 +108,7 @@ public final class CompileWorker {
         }
     }
 
-    private static String compile(JavaCompiler compiler, int release, File source, File outDir) throws Exception {
+    private static String compile(JavaCompiler compiler, int release, File source, File outDir, File ahead) throws Exception {
         List<String> options = new ArrayList<String>();
         if (feature >= 9) {
             options.add("--release");
@@ -117,13 +127,20 @@ public final class CompileWorker {
         // -Xpkginfo:always: a package-info.java without annotations that are kept still gives a class.
         Collections.addAll(options, "-proc:none", "-implicit:none", "-nowarn", "-Xlint:none", "-g:none",
                 "-XDdeduplicateLambdas=false", "-Xpkginfo:always", "-encoding", "UTF-8", "-Xmaxerrs", "30", "-XDsuppressNotes");
-        Map<Integer, StandardJavaFileManager> managers = MANAGERS.get();
-        StandardJavaFileManager manager = managers.get(release);
+        Map<String, StandardJavaFileManager> managers = MANAGERS.get();
+        String key = release + (ahead == null ? "" : " " + ahead);
+        StandardJavaFileManager manager = managers.get(key);
         if (manager == null) {
             manager = compiler.getStandardFileManager(null, Locale.ROOT, java.nio.charset.Charset.forName("UTF-8"));
-            manager.setLocation(StandardLocation.CLASS_PATH, classpath);
+            List<File> path = classpath;
+            if (ahead != null) {
+                path = new ArrayList<File>();
+                path.add(ahead);
+                path.addAll(classpath);
+            }
+            manager.setLocation(StandardLocation.CLASS_PATH, path);
             manager.setLocation(StandardLocation.SOURCE_PATH, Collections.<File>emptyList());
-            managers.put(release, manager);
+            managers.put(key, manager);
         }
         outDir.mkdirs();
         manager.setLocation(StandardLocation.CLASS_OUTPUT, Collections.singletonList(outDir));
@@ -138,7 +155,7 @@ public final class CompileWorker {
             }
             ok = task.call();
         } catch (RuntimeException e) {
-            managers.remove(release);
+            managers.remove(key);
             return "FAIL\t1\t\t\tjavac.crash|" + clean(String.valueOf(e.getCause() == null ? e : e.getCause()));
         }
         if (ok) {

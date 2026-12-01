@@ -124,7 +124,7 @@ final class CompilePool implements AutoCloseable {
             return;
         }
         // Single-file compiles are small; a modest heap keeps several tools from pushing the machine into swap.
-        long heapMb = Math.max(768, Math.min(2048, 256L * threads));
+        long heapMb = Math.max(768, Math.min(3072, 256L * threads));
         List<String> command = new ArrayList<>(List.of(jdk.java().toString(), "-Xmx" + heapMb + "m", "-Xss8m"));
         String workerPath = workerClasses.toString();
         if (lax && jdk.feature >= 9) {
@@ -209,13 +209,19 @@ final class CompilePool implements AutoCloseable {
     }
 
     CompletableFuture<Outcome> submit(int release, Path source, Path outDir) {
+        return submit(release, source, outDir, null);
+    }
+
+    /** @param ahead a JAR to put in front of the classpath for this one source, or null */
+    CompletableFuture<Outcome> submit(int release, Path source, Path outDir, Path ahead) {
         CompletableFuture<Outcome> future = new CompletableFuture<>();
         long id = ids.incrementAndGet();
         try {
             synchronized (this) {
                 ensureStarted();
                 pending.put(id, future);
-                requests.write(id + "\t" + release + "\t" + source.toAbsolutePath() + "\t" + outDir.toAbsolutePath() + "\n");
+                requests.write(id + "\t" + release + "\t" + source.toAbsolutePath() + "\t" + outDir.toAbsolutePath()
+                        + (ahead == null ? "" : "\t" + ahead.toAbsolutePath()) + "\n");
                 requests.flush();
             }
         } catch (IOException e) {

@@ -333,12 +333,59 @@ final class SelfTest {
     }
 
     private static Map<String, byte[]> compileSamples(Path temp) throws IOException {
-        return compile(temp.resolve("sample-src"), temp.resolve("sample-classes"), SOURCES);
+        Map<String, byte[]> out = compile(temp.resolve("sample-src"), temp.resolve("sample-classes"), SOURCES);
+        out.putAll(headerBuilt(temp));
+        return out;
     }
 
-    private static Map<String, byte[]> compile(Path sources, Path classes, Map<String, String> files) throws IOException {
+    /**
+     * A class compiled the way a build with header JARs compiles it: its superclass is on the
+     * classpath without bridge methods, so javac writes the bridge of the inherited method again.
+     */
+    private static Map<String, byte[]> headerBuilt(Path temp) throws IOException {
+        Map<String, byte[]> out = compile(temp.resolve("header-src"), temp.resolve("header-full"), Map.of(
+                "zzdemo/ZzSource.java", """
+                        package zzdemo;
+                        public interface ZzSource<T> {
+                            T zzTake(int index);
+                        }
+                        """,
+                "zzdemo/ZzBox.java", """
+                        package zzdemo;
+                        public abstract class ZzBox<T extends Number> implements ZzSource<T> {
+                            public T zzTake(int index) {
+                                return null;
+                            }
+                        }
+                        """));
+        ClassWriter header = new ClassWriter(0);
+        new ClassReader(out.get("zzdemo/ZzBox")).accept(new ClassVisitor(Opcodes.ASM9, header) {
+            @Override public MethodVisitor visitMethod(int access, String n, String descriptor, String signature, String[] exceptions) {
+                return (access & Opcodes.ACC_BRIDGE) != 0 ? null : super.visitMethod(access, n, descriptor, signature, exceptions);
+            }
+        }, 0);
+        Path headers = temp.resolve("header-only");
+        Files.createDirectories(headers.resolve("zzdemo"));
+        Files.write(headers.resolve("zzdemo/ZzBox.class"), header.toByteArray());
+        Map<String, byte[]> child = compile(temp.resolve("header-child-src"), temp.resolve("header-child"), Map.of(
+                "zzdemo/ZzIntBox.java", """
+                        package zzdemo;
+                        public class ZzIntBox extends ZzBox<Integer> {
+                        }
+                        """), "-cp", headers + java.io.File.pathSeparator + temp.resolve("header-full"));
+        boolean repeated = false;
+        for (MethodNode method : ClassDiff.read(child.get("zzdemo/ZzIntBox")).methods) {
+            repeated |= method.name.equals("zzTake") && (method.access & Opcodes.ACC_BRIDGE) != 0;
+        }
+        check(repeated, "test input has a class that repeats a bridge of its superclass, as a build with header JARs gives");
+        out.putAll(child);
+        return out;
+    }
+
+    private static Map<String, byte[]> compile(Path sources, Path classes, Map<String, String> files, String... options) throws IOException {
         Files.createDirectories(classes);
         List<String> arguments = new ArrayList<>(List.of("-nowarn", "-XDsuppressNotes", "--release", "17", "-d", classes.toString()));
+        arguments.addAll(List.of(options));
         for (Map.Entry<String, String> source : files.entrySet()) {
             Path file = sources.resolve(source.getKey());
             Files.createDirectories(file.getParent());

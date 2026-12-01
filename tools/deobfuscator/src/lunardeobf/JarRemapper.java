@@ -60,6 +60,22 @@ final class JarRemapper {
      *     attribute and the bridge flag. Off for the copy the rebuilt classes are compared with,
      *     which must be the original with nothing but its names changed.
      */
+    /**
+     * The class as a header JAR shows it to javac: without bridge methods. javac does not see a
+     * synthetic method that has no bridge flag.
+     */
+    static byte[] withoutBridges(byte[] classBytes) {
+        ClassWriter writer = new ClassWriter(0);
+        new ClassReader(classBytes).accept(new ClassVisitor(Opcodes.ASM9, writer) {
+            @Override
+            public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {
+                boolean bridge = (access & Opcodes.ACC_BRIDGE) != 0;
+                return super.visitMethod(bridge ? access & ~Opcodes.ACC_BRIDGE | Opcodes.ACC_SYNTHETIC : access, name, descriptor, signature, exceptions);
+            }
+        }, 0);
+        return writer.toByteArray();
+    }
+
     static byte[] remapClass(byte[] classBytes, Mapping mapping, boolean restore) {
         ClassReader reader = new ClassReader(classBytes);
         ClassWriter writer = new ClassWriter(0);
