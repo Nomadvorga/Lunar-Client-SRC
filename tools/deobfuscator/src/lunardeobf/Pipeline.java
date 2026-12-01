@@ -1,0 +1,811 @@
+package lunardeobf;
+
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+import org.objectweb.asm.tree.ClassNode;
+
+/**
+ * The automatic loop: rename, decompile, recompile, compare with the original, keep what matches.
+ * Every decompiler in turn gets the units the previous ones could not reproduce.
+ */
+final class Pipeline implements AutoCloseable {
+    /** Bump when the mapping or comparison rules change, so old ledgers are not trusted. */
+    static final String FORMAT = "1";
+
+    final Config config;
+    final Consumer<String> out;
+    JarIndex index;
+    Mapping mapping;
+    Ledger ledger;
+    List<Jdk> jdks;
+    boolean lax;
+    String fingerprint;
+    /** Unit name (renamed top-level class) to the original names of its classes. */
+    final Map<String, List<String>> units = new TreeMap<>();
+    final List<Path> classpathFirst = new ArrayList<>();
+    final List<Path> classpathRest = new ArrayList<>();
+    final Set<String> unresolvedDeps = new TreeSet<>();
+    private final Map<Integer, CompilePool> pools = new HashMap<>();
+    private BufferedWriter attempts;
+
+    Pipeline(Config config, Consumer<String> out) {
+        this.config = config;
+        this.out = out;
+    }
+
+    Path ledgerFile() {
+        return config.work.resolve("ledger.tsv");
+    }
+
+    Path remappedJar() {
+        return config.work.resolve("renamed.jar");
+    }
+
+    Path mappingFile() {
+        return config.work.resolve("mapping.tiny");
+    }
+
+    Path sourceDir(String decompiler) {
+        return config.work.resolve("src").resolve(decompiler);
+    }
+
+    Path sourceFile(String decompiler, String unit) {
+        return sourceDir(decompiler).resolve(unit + ".java");
+    }
+
+    // ------------------------------------------------------------ preparation
+
+    void prepare(boolean refreshDeps) throws IOException {
+        config.requireJar();
+        Files.createDirectories(config.work);
+        long start = System.currentTimeMillis();
+        index = JarIndex.load(config.jar);
+        Names names = new Names(config.obfPattern);
+        Mapping.Hints hints = config.readableNames ? AutoNames.derive(index, names) : Mapping.Hints.NONE;
+        mapping = Mapping.build(index, names, hints);
+        lax = index.methodsWithExceptions == 0;
+        fingerprint = sha256(config.jar) + "/" + config.obfPattern + "/" + (config.readableNames ? "readable" : "plain")
+                + "/" + FORMAT;
+        for (String name : index.classes.keySet()) {
+            units.computeIfAbsent(mapping.mapClass(index.topLevelOf(name)), k -> new ArrayList<>()).add(name);
+        }
+        Path state = config.work.resolve("state.txt");
+        boolean current = Files.isRegularFile(state) && Files.isRegularFile(remappedJar())
+                && Files.readString(state, StandardCharsets.UTF_8).trim().equals(fingerprint);
+        if (!current) {
+            deleteTree(config.work.resolve("src"));
+            deleteTree(config.work.resolve("out"));
+            JarRemapper.writeJar(JarRemapper.remapAll(index, mapping), remappedJar());
+            mapping.save(mappingFile());
+            Files.writeString(state, fingerprint + "\n", StandardCharsets.UTF_8);
+        }
+        ledger = Ledger.load(ledgerFile());
+        if (!ledger.fingerprint.equals(fingerprint)) {
+            ledger = new Ledger();
+            ledger.fingerprint = fingerprint;
+            Files.deleteIfExists(config.work.resolve("attempts.tsv"));
+        }
+        ledger.entries.keySet().retainAll(units.keySet());
+        for (Map.Entry<String, List<String>> unit : units.entrySet()) {
+            Ledger.Entry entry = ledger.entries.computeIfAbsent(unit.getKey(), k -> new Ledger.Entry());
+            entry.unit = unit.getKey();
+            entry.original = index.topLevelOf(unit.getValue().get(0));
+            entry.classes = unit.getValue().size();
+            entry.release = index.get(entry.original).version - 44;
+        }
+        jdks = Jdk.discover(config.jdkHomes);
+        prepareClasspath(refreshDeps);
+        out.accept(String.format("Indexed %,d classes in %,d source units; renamed %,d classes, %,d fields, %,d methods (%.1fs)",
+                index.classes.size(), units.size(), mapping.classes.size(), mapping.fields.size(),
+                mapping.methods.size(), (System.currentTimeMillis() - start) / 1000.0));
+    }
+
+    private void prepareClasspath(boolean refresh) throws IOException {
+        Path cache = config.work.resolve("classpath.txt");
+        if (!refresh && Files.isRegularFile(cache)) {
+            boolean valid = true;
+            for (String line : Files.readAllLines(cache, StandardCharsets.UTF_8)) {
+                String[] parts = line.split("\t", 2);
+                if (parts.length < 2) {
+                    continue;
+                }
+                switch (parts[0]) {
+                    case "first" -> classpathFirst.add(Path.of(parts[1]));
+                    case "jar" -> classpathRest.add(Path.of(parts[1]));
+                    case "missing" -> unresolvedDeps.add(parts[1]);
+                    default -> { }
+                }
+            }
+            for (Path jar : classpathFirst) {
+                valid &= Files.isRegularFile(jar);
+            }
+            for (Path jar : classpathRest) {
+                valid &= Files.isRegularFile(jar);
+            }
+            if (valid) {
+                return;
+            }
+            classpathFirst.clear();
+            classpathRest.clear();
+            unresolvedDeps.clear();
+        }
+        out.accept("Looking for the libraries the JAR was compiled against...");
+        Deps.Scan scan = Deps.scan(index);
+        Deps.Resolved resolved = new Deps.Resolved(scan);
+        Deps.cover(scan, config.classpath, resolved);
+        if (!resolved.unresolved.isEmpty() || resolved.first.isEmpty() && !scan.staleAnnotations.isEmpty()) {
+            List<Path> downloaded = Deps.download(resolved.unresolved,
+                    resolved.first.isEmpty() && !scan.staleAnnotations.isEmpty(), config, out);
+            Deps.cover(scan, downloaded, resolved);
+        }
+        if (!resolved.unresolved.isEmpty() || resolved.first.isEmpty() && !scan.staleAnnotations.isEmpty()) {
+            Deps.cover(scan, Deps.localJars(config, out), resolved);
+        }
+        classpathFirst.addAll(resolved.first);
+        classpathRest.addAll(resolved.jars);
+        unresolvedDeps.addAll(resolved.unresolved);
+        List<String> lines = new ArrayList<>();
+        classpathFirst.forEach(p -> lines.add("first\t" + p.toAbsolutePath()));
+        classpathRest.forEach(p -> lines.add("jar\t" + p.toAbsolutePath()));
+        unresolvedDeps.forEach(name -> lines.add("missing\t" + name));
+        Files.write(cache, lines, StandardCharsets.UTF_8);
+        out.accept(String.format("  %d of %d outside classes found in %d libraries%s",
+                scan.missing.size() - unresolvedDeps.size(), scan.missing.size(), classpathRest.size(),
+                unresolvedDeps.isEmpty() ? "" : "; still missing: " + String.join(", ", Deps.summarise(unresolvedDeps))));
+    }
+
+    List<Path> compileClasspath() {
+        List<Path> all = new ArrayList<>(classpathFirst);
+        all.add(remappedJar());
+        all.addAll(classpathRest);
+        return all;
+    }
+
+    List<Path> libraries() {
+        List<Path> all = new ArrayList<>(classpathFirst);
+        all.addAll(classpathRest);
+        return all;
+    }
+
+    // ------------------------------------------------------------ the loop
+
+    /** Units matching a name fragment or a glob with *, in either the renamed or the original names. */
+    Set<String> select(String pattern) {
+        String normal = pattern.replace('.', '/');
+        Pattern glob = normal.contains("*")
+                ? Pattern.compile(Pattern.quote(normal).replace("*", "\\E.*\\Q")) : null;
+        Set<String> selected = new TreeSet<>();
+        for (Ledger.Entry entry : ledger.entries.values()) {
+            boolean hit = glob != null
+                    ? glob.matcher(entry.unit).matches() || glob.matcher(entry.original).matches()
+                    : entry.unit.contains(normal) || entry.original.contains(normal);
+            if (hit) {
+                selected.add(entry.unit);
+            }
+        }
+        return selected;
+    }
+
+    /**
+     * @param selection units to work on, or null for all
+     * @param again forget earlier results for the selection and redo them
+     */
+    void run(Collection<String> selection, boolean again) throws IOException {
+        Collection<String> scope = selection == null ? units.keySet() : selection;
+        if (again) {
+            for (String unit : scope) {
+                Ledger.Entry entry = ledger.entries.get(unit);
+                if (entry != null && entry.status != Ledger.Status.LIBRARY) {
+                    entry.status = Ledger.Status.PENDING;
+                    entry.source = entry.compiler = entry.tolerated = entry.reason = entry.detail = entry.tried = "";
+                }
+            }
+        }
+        if (jdks.isEmpty()) {
+            throw new IOException("No JDK with a compiler was found.");
+        }
+        out.accept("Compilers: " + jdks.stream().map(j -> "JDK " + j.feature).reduce((a, b) -> a + ", " + b).orElse("")
+                + (lax ? "; the JAR has no throws clauses, so checked-exception rules are off" : ""));
+        Files.createDirectories(config.work.resolve("logs"));
+        attempts = Files.newBufferedWriter(config.work.resolve("attempts.tsv"), StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE, selection == null && again ? StandardOpenOption.TRUNCATE_EXISTING : StandardOpenOption.APPEND);
+        long start = System.currentTimeMillis();
+        int before = ledger.classes(Ledger.Status.VERIFIED);
+        try {
+            for (String decompiler : config.decompilers) {
+                List<String> pending = new ArrayList<>();
+                for (String unit : scope) {
+                    Ledger.Entry entry = ledger.entries.get(unit);
+                    if (entry != null && !entry.status.confirmed() && !entry.tried(decompiler)) {
+                        pending.add(unit);
+                    }
+                }
+                if (pending.isEmpty()) {
+                    continue;
+                }
+                long stageStart = System.currentTimeMillis();
+                int verifiedBefore = ledger.classes(Ledger.Status.VERIFIED);
+                decompile(decompiler, pending);
+                attempt(decompiler, pending);
+                for (String unit : pending) {
+                    ledger.entries.get(unit).markTried(decompiler);
+                }
+                ledger.save(ledgerFile());
+                out.accept(String.format("[%s] %,d units tried, +%,d classes verified (%.0fs)", decompiler, pending.size(),
+                        ledger.classes(Ledger.Status.VERIFIED) - verifiedBefore, (System.currentTimeMillis() - stageStart) / 1000.0));
+            }
+            List<String> pending = new ArrayList<>();
+            for (String unit : scope) {
+                Ledger.Entry entry = ledger.entries.get(unit);
+                if (entry != null && !entry.status.confirmed() && !entry.tried(HYBRID)) {
+                    pending.add(unit);
+                }
+            }
+            if (!pending.isEmpty() && config.decompilers.size() > 1) {
+                long stageStart = System.currentTimeMillis();
+                int verifiedBefore = ledger.classes(Ledger.Status.VERIFIED);
+                mix(pending);
+                for (String unit : pending) {
+                    ledger.entries.get(unit).markTried(HYBRID);
+                }
+                ledger.save(ledgerFile());
+                out.accept(String.format("[%s] %,d units tried, +%,d classes verified (%.0fs)", HYBRID, pending.size(),
+                        ledger.classes(Ledger.Status.VERIFIED) - verifiedBefore, (System.currentTimeMillis() - stageStart) / 1000.0));
+            }
+        } finally {
+            attempts.close();
+            attempts = null;
+            closePools();
+            ledger.save(ledgerFile());
+            if (!config.keepClasses) {
+                deleteTree(config.work.resolve("out"));
+            }
+        }
+        out.accept(String.format("Done in %.0fs: +%,d classes verified this run.", (System.currentTimeMillis() - start) / 1000.0,
+                ledger.classes(Ledger.Status.VERIFIED) - before));
+    }
+
+    private void decompile(String decompiler, List<String> pending) throws IOException {
+        Path dir = sourceDir(decompiler);
+        Path marker = dir.resolve(".complete");
+        if (Files.isRegularFile(marker)) {
+            return;
+        }
+        List<String> missing = new ArrayList<>();
+        for (String unit : pending) {
+            if (!Files.isRegularFile(sourceFile(decompiler, unit))) {
+                missing.add(unit);
+            }
+        }
+        if (missing.isEmpty()) {
+            return;
+        }
+        Path log = config.work.resolve("logs").resolve(decompiler + ".log");
+        boolean whole = missing.size() * 2 > units.size();
+        out.accept(String.format("[%s] decompiling %,d units...", decompiler, whole ? units.size() : missing.size()));
+        if (whole) {
+            Decompilers.run(decompiler, config, remappedJar(), libraries(), dir, log);
+            Files.writeString(marker, fingerprint + "\n", StandardCharsets.UTF_8);
+            return;
+        }
+        Map<String, byte[]> subset = new TreeMap<>();
+        for (String unit : missing) {
+            for (String original : units.get(unit)) {
+                subset.put(mapping.mapClass(original), JarRemapper.remapClass(index.bytes(original), mapping, true));
+            }
+        }
+        Path jar = config.work.resolve("tmp").resolve(decompiler + "-subset.jar");
+        JarRemapper.writeJar(subset, jar);
+        List<Path> libraries = new ArrayList<>(classpathFirst);
+        libraries.add(remappedJar());
+        libraries.addAll(classpathRest);
+        try {
+            Decompilers.run(decompiler, config, jar, libraries, dir, log);
+        } finally {
+            Files.deleteIfExists(jar);
+        }
+    }
+
+    private synchronized CompilePool pool(Jdk jdk) throws IOException {
+        CompilePool pool = pools.get(jdk.feature);
+        if (pool == null) {
+            pool = new CompilePool(jdk, config.toolDir.resolve("worker"), config.work, compileClasspath(), config.threads, lax);
+            pools.put(jdk.feature, pool);
+        }
+        return pool;
+    }
+
+    private void closePools() {
+        pools.values().forEach(CompilePool::close);
+        pools.clear();
+    }
+
+    private void attempt(String decompiler, List<String> pending) throws IOException {
+        Set<String> open = new TreeSet<>(pending);
+        // Two compilers per class: the oldest JDK that can target its release, then the next one.
+        for (int round = 0; round < 2 && !open.isEmpty(); round++) {
+            Map<String, CompletableFuture<Void>> running = new LinkedHashMap<>();
+            AtomicInteger done = new AtomicInteger();
+            AtomicInteger verified = new AtomicInteger();
+            for (String unit : open) {
+                Ledger.Entry entry = ledger.entries.get(unit);
+                List<Jdk> candidates = Jdk.candidatesFor(jdks, entry.release);
+                Path source = sourceFile(decompiler, unit);
+                if (!Files.isRegularFile(source)) {
+                    if (round == 0) {
+                        record(unit, Ledger.Status.NO_SOURCE, decompiler, "", "", "no-source",
+                                decompiler + " produced no source file");
+                    }
+                    continue;
+                }
+                if (candidates.isEmpty()) {
+                    if (round == 0) {
+                        record(unit, Ledger.Status.COMPILE_ERROR, decompiler, "", "", "no-compiler",
+                                "no installed JDK can target Java " + entry.release);
+                    }
+                    continue;
+                }
+                if (round >= candidates.size()) {
+                    continue;
+                }
+                Jdk jdk = candidates.get(round);
+                Path outDir = config.work.resolve("out").resolve(decompiler + "-jdk" + jdk.feature)
+                        .resolve(Integer.toHexString(unit.hashCode()) + "-" + Names.simpleOf(unit));
+                running.put(unit, pool(jdk).submit(entry.release, source, outDir).thenAcceptAsync(outcome -> {
+                    if (evaluate(unit, decompiler, jdk, outcome, outDir)) {
+                        verified.incrementAndGet();
+                    }
+                    done.incrementAndGet();
+                }));
+            }
+            if (running.isEmpty()) {
+                break;
+            }
+            CompletableFuture<Void> all = CompletableFuture.allOf(running.values().toArray(new CompletableFuture[0]));
+            String label = "[" + decompiler + "] compile + compare" + (round == 0 ? "" : ", compiler " + (round + 1));
+            while (!all.isDone()) {
+                progress(label, done.get(), running.size(), verified.get());
+                try {
+                    Thread.sleep(250);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new IOException("interrupted");
+                }
+            }
+            all.join();
+            progress(label, done.get(), running.size(), verified.get());
+            System.out.println();
+            open.removeIf(unit -> ledger.entries.get(unit).status.confirmed() || !running.containsKey(unit));
+            // One compiler process at a time keeps memory use flat.
+            closePools();
+        }
+    }
+
+    private void progress(String label, int done, int total, int verified) {
+        System.out.print(String.format("\r%s: %,d / %,d units, %,d match   ", label, done, total, verified));
+        System.out.flush();
+    }
+
+    /** What compiling one source and comparing its classes with the originals gave. */
+    private static final class Evaluation {
+        CompilePool.Outcome outcome;
+        ClassDiff.Result result;
+        Map<String, ClassNode> compiled = new HashMap<>();
+        String error;
+
+        boolean verified() {
+            return error == null && outcome.ok && result != null && result.matches();
+        }
+    }
+
+    private Evaluation compare(String unit, CompilePool.Outcome outcome, Path outDir) {
+        Evaluation evaluation = new Evaluation();
+        evaluation.outcome = outcome;
+        try {
+            if (!outcome.ok) {
+                return evaluation;
+            }
+            if (Files.isDirectory(outDir)) {
+                try (Stream<Path> walk = Files.walk(outDir)) {
+                    for (Path file : (Iterable<Path>) walk.filter(p -> p.toString().endsWith(".class"))::iterator) {
+                        ClassNode node = ClassDiff.read(Files.readAllBytes(file));
+                        evaluation.compiled.put(node.name, node);
+                    }
+                }
+            }
+            Map<String, ClassNode> original = new HashMap<>();
+            for (String name : units.get(unit)) {
+                ClassNode node = ClassDiff.read(JarRemapper.remapClass(index.bytes(name), mapping, false));
+                original.put(node.name, node);
+            }
+            evaluation.result = ClassDiff.compare(original, evaluation.compiled, lax);
+        } catch (IOException | RuntimeException e) {
+            evaluation.error = String.valueOf(e);
+        } finally {
+            if (!config.keepClasses) {
+                deleteTree(outDir);
+            }
+        }
+        return evaluation;
+    }
+
+    /** Compares the classes javac produced for one unit with the originals. True when they all match. */
+    private boolean evaluate(String unit, String decompiler, Jdk jdk, CompilePool.Outcome outcome, Path outDir) {
+        String compiler = "jdk" + jdk.feature;
+        Evaluation evaluation = compare(unit, outcome, outDir);
+        if (evaluation.error != null) {
+            record(unit, Ledger.Status.COMPILE_ERROR, decompiler, compiler, "", "tool-error", evaluation.error);
+            return false;
+        }
+        if (!outcome.ok) {
+            record(unit, Ledger.Status.COMPILE_ERROR, decompiler, compiler, "", outcome.code.replace("compiler.err.", ""), outcome.message);
+            return false;
+        }
+        ClassDiff.Result result = evaluation.result;
+        if (result.matches()) {
+            record(unit, Ledger.Status.VERIFIED, decompiler, compiler, String.join(",", result.tolerated), "", "");
+            return true;
+        }
+        record(unit, Ledger.Status.MISMATCH, decompiler, compiler, "", result.category(),
+                result.diffCount + " difference(s)\n" + String.join("\n", result.diffs));
+        return false;
+    }
+
+    // ------------------------------------------------------------ mixing decompilers
+
+    static final String HYBRID = "mixed";
+
+    /**
+     * For units no single decompiler reproduces: start from one decompiler's file and replace the
+     * methods that fail to compile or differ with another decompiler's version of the same method.
+     */
+    private void mix(List<String> pending) throws IOException {
+        java.util.concurrent.ExecutorService workers = java.util.concurrent.Executors.newFixedThreadPool(config.threads);
+        AtomicInteger done = new AtomicInteger();
+        AtomicInteger verified = new AtomicInteger();
+        List<java.util.concurrent.Future<?>> tasks = new ArrayList<>();
+        // Pools are created up front: worker threads must not race to start the same JDK.
+        for (String unit : pending) {
+            for (Jdk jdk : mixCompilers(unit)) {
+                pool(jdk);
+            }
+        }
+        for (String unit : pending) {
+            tasks.add(workers.submit(() -> {
+                try {
+                    if (mixUnit(unit)) {
+                        verified.incrementAndGet();
+                    }
+                } catch (IOException | RuntimeException e) {
+                    // A unit that cannot be mixed keeps the result it already has.
+                } finally {
+                    done.incrementAndGet();
+                }
+            }));
+        }
+        workers.shutdown();
+        try {
+            while (!workers.awaitTermination(250, java.util.concurrent.TimeUnit.MILLISECONDS)) {
+                progress("[" + HYBRID + "] combine decompilers per method", done.get(), pending.size(), verified.get());
+            }
+        } catch (InterruptedException e) {
+            workers.shutdownNow();
+            Thread.currentThread().interrupt();
+            throw new IOException("interrupted");
+        }
+        progress("[" + HYBRID + "] combine decompilers per method", done.get(), pending.size(), verified.get());
+        System.out.println();
+        closePools();
+    }
+
+    private List<Jdk> mixCompilers(String unit) {
+        Ledger.Entry entry = ledger.entries.get(unit);
+        List<Jdk> candidates = Jdk.candidatesFor(jdks, entry.release);
+        // Old class files are the ones where it is unclear which javac built them.
+        return candidates.subList(0, Math.min(candidates.size(), entry.release <= 8 ? 2 : 1));
+    }
+
+    private boolean mixUnit(String unit) throws IOException {
+        Map<String, SourceSplicer> sources = new LinkedHashMap<>();
+        for (String decompiler : Decompilers.KNOWN) {
+            Path file = sourceFile(decompiler, unit);
+            if (Files.isRegularFile(file)) {
+                SourceSplicer parsed = SourceSplicer.parse(Files.readString(file, StandardCharsets.UTF_8));
+                if (parsed != null) {
+                    sources.put(decompiler, parsed);
+                }
+            }
+        }
+        if (sources.size() < 2) {
+            return false;
+        }
+        Path file = sourceFile(HYBRID, unit);
+        for (Jdk jdk : mixCompilers(unit)) {
+            for (String base : sources.keySet()) {
+                if (mixFrom(unit, base, sources, jdk, file)) {
+                    return true;
+                }
+            }
+        }
+        Files.deleteIfExists(file);
+        return false;
+    }
+
+    private boolean mixFrom(String unit, String base, Map<String, SourceSplicer> sources, Jdk jdk, Path file) throws IOException {
+        Ledger.Entry entry = ledger.entries.get(unit);
+        String top = Names.simpleOf(unit);
+        SourceSplicer current = sources.get(base);
+        Map<String, Set<String>> donorsUsed = new HashMap<>();
+        Set<String> origins = new TreeSet<>(Set.of(base));
+        Path outDir = config.work.resolve("out").resolve(HYBRID + "-jdk" + jdk.feature)
+                .resolve(Integer.toHexString(unit.hashCode()) + "-" + top);
+        for (int step = 0; step < 5; step++) {
+            Files.createDirectories(file.getParent());
+            Files.writeString(file, current.text, StandardCharsets.UTF_8);
+            CompilePool.Outcome outcome;
+            try {
+                outcome = pool(jdk).submit(entry.release, file, outDir).get();
+            } catch (InterruptedException | java.util.concurrent.ExecutionException e) {
+                return false;
+            }
+            Evaluation evaluation = compare(unit, outcome, outDir);
+            if (evaluation.error != null) {
+                return false;
+            }
+            if (evaluation.verified()) {
+                if (step == 0) {
+                    // The base alone already matches with this compiler; credit it as it is.
+                    record(unit, Ledger.Status.VERIFIED, base, "jdk" + jdk.feature, String.join(",", evaluation.result.tolerated), "", "");
+                    Files.deleteIfExists(file);
+                } else {
+                    record(unit, Ledger.Status.VERIFIED, HYBRID, "jdk" + jdk.feature, String.join(",", evaluation.result.tolerated),
+                            "", "methods taken from " + String.join(" + ", origins));
+                }
+                return true;
+            }
+            List<SourceSplicer.Method> bad = new ArrayList<>();
+            if (!outcome.ok) {
+                if (outcome.errorLines.isEmpty()) {
+                    return false;
+                }
+                for (long line : outcome.errorLines) {
+                    SourceSplicer.Method method = current.atLine(line);
+                    if (method == null) {
+                        return false;
+                    }
+                    if (!bad.contains(method)) {
+                        bad.add(method);
+                    }
+                }
+            } else {
+                if (evaluation.result.structural) {
+                    return false;
+                }
+                for (List<String> differing : evaluation.result.differingMethods) {
+                    List<SourceSplicer.Method> found = locate(current, evaluation.compiled, top, differing.get(0), differing.get(1), differing.get(2), 0);
+                    if (found.isEmpty()) {
+                        return false;
+                    }
+                    for (SourceSplicer.Method method : found) {
+                        if (!bad.contains(method)) {
+                            bad.add(method);
+                        }
+                    }
+                }
+            }
+            List<SourceSplicer.Swap> swaps = new ArrayList<>();
+            for (SourceSplicer.Method method : bad) {
+                Set<String> used = donorsUsed.computeIfAbsent(method.key(), k -> new java.util.HashSet<>());
+                SourceSplicer.Swap swap = null;
+                for (Map.Entry<String, SourceSplicer> donor : sources.entrySet()) {
+                    if (donor.getKey().equals(base) || used.contains(donor.getKey())) {
+                        continue;
+                    }
+                    List<SourceSplicer.Method> match = donor.getValue().find(method.classPath, method.name, method.params);
+                    used.add(donor.getKey());
+                    if (match.size() == 1) {
+                        swap = new SourceSplicer.Swap(method, donor.getValue(), match.get(0));
+                        origins.add(donor.getKey());
+                        break;
+                    }
+                }
+                if (swap == null) {
+                    return false;
+                }
+                swaps.add(swap);
+            }
+            SourceSplicer next = SourceSplicer.parse(current.apply(swaps));
+            if (next == null) {
+                return false;
+            }
+            current = next;
+        }
+        return false;
+    }
+
+    /** The source methods that contain a compiled method: itself, or the method enclosing its lambda or anonymous class. */
+    private static List<SourceSplicer.Method> locate(SourceSplicer source, Map<String, ClassNode> compiled, String top,
+            String owner, String name, String desc, int depth) {
+        ClassNode node = compiled.get(owner);
+        if (node == null || depth > 16) {
+            return List.of();
+        }
+        if (node.outerClass != null) {
+            return node.outerMethod == null ? List.of()
+                    : locate(source, compiled, top, node.outerClass, node.outerMethod, node.outerMethodDesc, depth + 1);
+        }
+        String simple = Names.simpleOf(owner);
+        if (!simple.equals(top) && !simple.startsWith(top + "$")) {
+            return List.of();
+        }
+        String classPath = simple.replace('$', '.');
+        if (name.startsWith("lambda$")) {
+            String[] parts = name.split("\\$");
+            if (parts.length < 3 || parts[1].equals("static")) {
+                return List.of();
+            }
+            return source.find(classPath, parts[1].equals("new") ? "<init>" : parts[1], null);
+        }
+        if (name.equals("<clinit>")) {
+            return List.of();
+        }
+        for (org.objectweb.asm.tree.MethodNode m : node.methods) {
+            if (m.name.equals(name) && m.desc.equals(desc) && (m.access & org.objectweb.asm.Opcodes.ACC_SYNTHETIC) != 0) {
+                return List.of();
+            }
+        }
+        return source.find(classPath, name, SourceSplicer.simpleTypes(desc));
+    }
+
+    private static int rank(Ledger.Status status) {
+        return switch (status) {
+            case LIBRARY -> 5;
+            case VERIFIED -> 4;
+            case MISMATCH -> 3;
+            case COMPILE_ERROR -> 2;
+            case NO_SOURCE -> 1;
+            case PENDING -> 0;
+        };
+    }
+
+    /** Keeps the best result per unit: a later, worse attempt never replaces an earlier, better one. */
+    private synchronized void record(String unit, Ledger.Status status, String decompiler, String compiler,
+            String tolerated, String reason, String detail) {
+        Ledger.Entry entry = ledger.entries.get(unit);
+        if (rank(status) > rank(entry.status)) {
+            entry.status = status;
+            entry.source = decompiler;
+            entry.compiler = compiler;
+            entry.tolerated = tolerated;
+            entry.reason = reason;
+            entry.detail = detail;
+        }
+        if (attempts != null) {
+            try {
+                attempts.write(String.join("\t", unit, decompiler, compiler, status.name(), reason,
+                        detail.replace("\t", " ").replace("\r", "").replace("\n", "\\n")));
+                attempts.write('\n');
+            } catch (IOException ignored) {
+                // The attempt log is a convenience for `show`; the ledger is what counts.
+            }
+        }
+    }
+
+    // ------------------------------------------------------------ export
+
+    /** Copies the sources of confirmed units, with the mapping and ledger, into one folder. */
+    int export(Path target, boolean everything) throws IOException {
+        Files.createDirectories(target);
+        int copied = 0;
+        for (Ledger.Entry entry : ledger.entries.values()) {
+            boolean verified = entry.status == Ledger.Status.VERIFIED;
+            if (!verified && !(everything && !entry.source.isEmpty() && entry.status != Ledger.Status.LIBRARY)) {
+                continue;
+            }
+            Path source = sourceFile(entry.source, entry.unit);
+            if (!Files.isRegularFile(source)) {
+                continue;
+            }
+            Path destination = target.resolve(verified ? "verified" : "unverified").resolve(entry.unit + ".java");
+            Files.createDirectories(destination.getParent());
+            Files.copy(source, destination, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            copied++;
+        }
+        Files.copy(mappingFile(), target.resolve("mapping.tiny"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        Files.copy(ledgerFile(), target.resolve("ledger.tsv"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        return copied;
+    }
+
+    // ------------------------------------------------------------ self-check
+
+    /**
+     * Renames every class and renames it back; the result must equal the original exactly. This is
+     * what makes a match in the renamed namespace a statement about the original class.
+     */
+    int selfCheck() throws IOException {
+        Map<String, byte[]> renamed = new java.util.concurrent.ConcurrentHashMap<>();
+        index.classes.keySet().parallelStream().forEach(name ->
+                renamed.put(mapping.mapClass(name), JarRemapper.remapClass(index.bytes(name), mapping, false)));
+        if (renamed.size() != index.classes.size()) {
+            out.accept("Renaming is not one-to-one: " + (index.classes.size() - renamed.size()) + " class names collide.");
+            return index.classes.size() - renamed.size();
+        }
+        Mapping inverse = mapping.inverse(JarIndex.of(renamed));
+        AtomicInteger failures = new AtomicInteger();
+        index.classes.keySet().parallelStream().forEach(name -> {
+            byte[] back = JarRemapper.remapClass(renamed.get(mapping.mapClass(name)), inverse, false);
+            ClassNode a = ClassDiff.read(index.bytes(name));
+            ClassNode b = ClassDiff.read(back);
+            ClassDiff.Result result = ClassDiff.compare(Map.of(a.name, a), Map.of(b.name, b));
+            if (!result.matches() || !result.tolerated.isEmpty()) {
+                if (failures.incrementAndGet() <= 10) {
+                    out.accept("  " + name + ": " + (result.diffs.isEmpty() ? result.tolerated.toString() : result.diffs.get(0)));
+                }
+            }
+        });
+        return failures.get();
+    }
+
+    // ------------------------------------------------------------ helpers
+
+    static String sha256(Path file) throws IOException {
+        try (InputStream in = Files.newInputStream(file)) {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] buffer = new byte[1 << 16];
+            for (int n; (n = in.read(buffer)) > 0;) {
+                digest.update(buffer, 0, n);
+            }
+            StringBuilder hex = new StringBuilder();
+            for (byte b : digest.digest()) {
+                hex.append(String.format("%02x", b));
+            }
+            return hex.toString();
+        } catch (NoSuchAlgorithmException e) {
+            throw new IOException(e);
+        }
+    }
+
+    static void deleteTree(Path root) {
+        if (!Files.exists(root)) {
+            return;
+        }
+        try (Stream<Path> walk = Files.walk(root)) {
+            walk.sorted(Comparator.reverseOrder()).forEach(p -> {
+                try {
+                    Files.deleteIfExists(p);
+                } catch (IOException ignored) {
+                    // Leftover scratch files are harmless and are overwritten by the next run.
+                }
+            });
+        } catch (IOException ignored) {
+            // Same as above.
+        }
+    }
+
+    @Override
+    public void close() {
+        closePools();
+    }
+}

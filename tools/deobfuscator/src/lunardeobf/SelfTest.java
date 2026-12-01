@@ -1,0 +1,414 @@
+package lunardeobf;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+import javax.tools.JavaCompiler;
+import javax.tools.ToolProvider;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.RecordComponentVisitor;
+import org.objectweb.asm.tree.AbstractInsnNode;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.InvokeDynamicInsnNode;
+import org.objectweb.asm.tree.LdcInsnNode;
+import org.objectweb.asm.tree.MethodNode;
+
+/**
+ * End-to-end test on a JAR built here: small sources are compiled, obfuscated the way the real
+ * input is (reused names from a five-letter alphabet, a class named like a package, throws
+ * clauses, Record attributes and bridge flags removed) and then put through the whole loop.
+ * Every class must come back identical, and the comparison must still catch real changes.
+ */
+final class SelfTest {
+    private SelfTest() {
+    }
+
+    private static final Map<String, String> SOURCES = new TreeMap<>(Map.of(
+            "zzdemo/ZzShape.java", """
+                    package zzdemo;
+                    public interface ZzShape {
+                        double zzArea();
+                        String zzLabel();
+                    }
+                    """,
+            "zzdemo/ZzKind.java", """
+                    package zzdemo;
+                    public enum ZzKind {
+                        ROUND, SQUARE, FLAT;
+                        public boolean zzCurved() {
+                            return this == ROUND;
+                        }
+                    }
+                    """,
+            "zzdemo/ZzCircle.java", """
+                    package zzdemo;
+                    public final class ZzCircle implements ZzShape, Comparable<ZzCircle> {
+                        private final double zzRadius;
+                        private static int zzCount;
+                        public ZzCircle(double radius) {
+                            this.zzRadius = radius;
+                            zzCount++;
+                        }
+                        public double zzArea() {
+                            return Math.PI * this.zzRadius * this.zzRadius;
+                        }
+                        public String zzLabel() {
+                            return "circle " + this.zzRadius;
+                        }
+                        public int compareTo(ZzCircle other) {
+                            return Double.compare(this.zzRadius, other.zzRadius);
+                        }
+                        public static int zzCreated() {
+                            return zzCount;
+                        }
+                    }
+                    """,
+            "zzdemo/ZzPoint.java", """
+                    package zzdemo;
+                    public record ZzPoint(int zzX, int zzY) {
+                        public int zzSum() {
+                            return this.zzX + this.zzY;
+                        }
+                    }
+                    """,
+            "zzdemo/ZzSetting.java", """
+                    package zzdemo;
+                    public class ZzSetting {
+                        private final String zzId;
+                        private boolean zzEnabled;
+                        public ZzSetting(String id) {
+                            this.zzId = id;
+                        }
+                        public String getId() {
+                            return "WEATHER_CHANGER";
+                        }
+                        public boolean isEnabled() {
+                            return this.zzEnabled;
+                        }
+                        public void setEnabled(boolean enabled) {
+                            this.zzEnabled = enabled;
+                        }
+                        public String zzKey() {
+                            return this.zzId;
+                        }
+                    }
+                    """,
+            "zzdemo/ZzRegistry.java", """
+                    package zzdemo;
+                    import java.io.BufferedReader;
+                    import java.io.File;
+                    import java.io.FileReader;
+                    import java.io.IOException;
+                    import java.util.ArrayList;
+                    import java.util.Comparator;
+                    import java.util.HashMap;
+                    import java.util.List;
+                    import java.util.Map;
+                    import java.util.function.Supplier;
+                    import zzdemo.zzinner.ZzHelper;
+                    public class ZzRegistry {
+                        private final Map<String, ZzShape> zzShapes = new HashMap<>();
+                        private final List<Runnable> zzListeners = new ArrayList<>();
+                        private final ZzSetting zzMode = new ZzSetting("weatherMode");
+                        public void zzAdd(String name, ZzShape shape) {
+                            this.zzShapes.put(name, shape);
+                            this.zzListeners.forEach(Runnable::run);
+                        }
+                        public double zzTotal() {
+                            double total = 0.0;
+                            for (ZzShape shape : this.zzShapes.values()) {
+                                total += shape.zzArea();
+                            }
+                            return ZzHelper.zzRound(total);
+                        }
+                        public void zzOnChange(Runnable listener) {
+                            this.zzListeners.add(listener);
+                        }
+                        public Supplier<String> zzDescribe(String prefix) {
+                            return () -> prefix + this.zzShapes.size();
+                        }
+                        public Comparator<ZzShape> zzByArea() {
+                            return new Comparator<ZzShape>() {
+                                public int compare(ZzShape a, ZzShape b) {
+                                    return Double.compare(a.zzArea(), b.zzArea());
+                                }
+                            };
+                        }
+                        public String zzRead(File file) throws IOException {
+                            BufferedReader in = new BufferedReader(new FileReader(file));
+                            String line = in.readLine();
+                            in.close();
+                            return line;
+                        }
+                        public int zzSafeLength(File file) {
+                            try {
+                                return this.zzRead(file).length();
+                            } catch (IOException e) {
+                                return -1;
+                            }
+                        }
+                        public ZzSetting zzSetting() {
+                            return this.zzMode;
+                        }
+                        public class ZzEntry {
+                            final String zzKey;
+                            ZzEntry(String key) {
+                                this.zzKey = key;
+                            }
+                            ZzShape zzGet() {
+                                return ZzRegistry.this.zzShapes.get(this.zzKey);
+                            }
+                        }
+                        public static final class ZzStats {
+                            public int zzHits;
+                            public long zzBytes;
+                        }
+                    }
+                    """,
+            "zzdemo/zzinner/ZzHelper.java", """
+                    package zzdemo.zzinner;
+                    public final class ZzHelper {
+                        private ZzHelper() {
+                        }
+                        public static double zzRound(double value) {
+                            return Math.round(value * 100.0) / 100.0;
+                        }
+                    }
+                    """));
+
+    private static int failed;
+
+    private static void check(boolean ok, String what) {
+        System.out.println((ok ? "  ok    " : "  FAIL  ") + what);
+        if (!ok) {
+            failed++;
+        }
+    }
+
+    static boolean run(Config base) throws IOException {
+        failed = 0;
+        Path temp = Files.createTempDirectory("deobf-selftest");
+        try {
+            Map<String, byte[]> clean = compileSamples(temp);
+            Map<String, byte[]> obfuscated = obfuscate(clean);
+            Path jar = temp.resolve("obfuscated.jar");
+            JarRemapper.writeJar(obfuscated, jar);
+
+            Set<String> packages = new HashSet<>();
+            for (String name : obfuscated.keySet()) {
+                packages.add(Names.packageOf(name));
+            }
+            boolean collision = obfuscated.keySet().stream().anyMatch(packages::contains);
+            check(collision, "test input has a class named like a package, as the real JAR does");
+
+            Map<String, String> options = new HashMap<>();
+            options.put("jar", jar.toString());
+            options.put("work", temp.resolve("work").toString());
+            Config config = Config.load(base.toolDir, options);
+            try (Pipeline pipeline = new Pipeline(config, line -> { })) {
+                pipeline.prepare(false);
+                check(pipeline.lax, "missing throws clauses are detected");
+                check(pipeline.mapping.records.size() == 1, "the record without a Record attribute is recognised");
+                Set<String> renamedPackages = new HashSet<>();
+                Set<String> renamed = new HashSet<>();
+                for (String name : pipeline.index.classes.keySet()) {
+                    String mapped = pipeline.mapping.mapClass(name);
+                    renamed.add(mapped);
+                    renamedPackages.add(Names.packageOf(mapped));
+                }
+                check(renamed.size() == pipeline.index.classes.size() && renamed.stream().noneMatch(renamedPackages::contains),
+                        "renamed classes are unique and none is named like a package");
+                check(pipeline.selfCheck() == 0, "renaming and renaming back reproduces every class exactly");
+                String settingName = null;
+                for (String name : renamed) {
+                    if (name.endsWith("/WeatherChanger")) {
+                        settingName = name;
+                    }
+                }
+                check(settingName != null, "a class is named after its getId() string");
+                check(pipeline.mapping.fields.containsValue("enabled"), "a field is named after its kept getter");
+                check(pipeline.mapping.fields.containsValue("weatherMode"), "a field is named after the string it is created with");
+
+                pipeline.run(null, false);
+                int verified = 0;
+                for (Ledger.Entry entry : pipeline.ledger.entries.values()) {
+                    if (entry.status == Ledger.Status.VERIFIED) {
+                        verified++;
+                    } else {
+                        System.out.println("          " + entry.unit + ": " + entry.status + " " + entry.reason + "\n            "
+                                + entry.detail.replace("\n", "\n            "));
+                    }
+                }
+                check(verified == pipeline.ledger.entries.size(), verified + " of " + pipeline.ledger.entries.size()
+                        + " units decompile, recompile and compare identical to the obfuscated original");
+                Path exported = temp.resolve("export");
+                check(pipeline.export(exported, false) == verified && Files.isRegularFile(exported.resolve("mapping.tiny")),
+                        "export writes the confirmed sources and the mapping");
+            }
+            comparisonCatchesChanges(clean);
+        } finally {
+            Pipeline.deleteTree(temp);
+        }
+        System.out.println(failed == 0 ? "All self-tests passed." : failed + " self-test(s) FAILED.");
+        return failed == 0;
+    }
+
+    private static Map<String, byte[]> compileSamples(Path temp) throws IOException {
+        Path sources = temp.resolve("sample-src");
+        Path classes = temp.resolve("sample-classes");
+        Files.createDirectories(classes);
+        List<String> arguments = new ArrayList<>(List.of("-nowarn", "--release", "17", "-d", classes.toString()));
+        for (Map.Entry<String, String> source : SOURCES.entrySet()) {
+            Path file = sources.resolve(source.getKey());
+            Files.createDirectories(file.getParent());
+            Files.writeString(file, source.getValue(), StandardCharsets.UTF_8);
+            arguments.add(file.toString());
+        }
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        if (compiler == null || compiler.run(null, null, null, arguments.toArray(new String[0])) != 0) {
+            throw new IOException("Could not compile the self-test samples.");
+        }
+        Map<String, byte[]> out = new TreeMap<>();
+        try (Stream<Path> walk = Files.walk(classes)) {
+            for (Path file : (Iterable<Path>) walk.filter(p -> p.toString().endsWith(".class"))::iterator) {
+                String name = classes.relativize(file).toString().replace('\\', '/');
+                out.put(name.substring(0, name.length() - 6), Files.readAllBytes(file));
+            }
+        }
+        return out;
+    }
+
+    /** Number to a twelve-letter name over C, I, O, H, R; the same number gives the same name for every kind. */
+    private static String letters(int number) {
+        char[] alphabet = {'C', 'I', 'O', 'H', 'R'};
+        char[] out = new char[12];
+        for (int i = out.length - 1; i >= 0; i--) {
+            out[i] = alphabet[number % 5];
+            number /= 5;
+        }
+        return new String(out);
+    }
+
+    private static String relabel(String generated) {
+        Matcher m = Pattern.compile("[Cpfm]_(\\d+)").matcher(generated);
+        StringBuilder out = new StringBuilder();
+        while (m.find()) {
+            m.appendReplacement(out, letters(Integer.parseInt(m.group(1))));
+        }
+        m.appendTail(out);
+        return out.toString();
+    }
+
+    private static Map<String, byte[]> obfuscate(Map<String, byte[]> clean) {
+        JarIndex index = JarIndex.of(clean);
+        Mapping mapping = Mapping.build(index, new Names("(?i)zz\\w*"), Mapping.Hints.NONE);
+        mapping.classes.replaceAll((k, v) -> relabel(v));
+        mapping.fields.replaceAll((k, v) -> relabel(v));
+        mapping.methods.replaceAll((k, v) -> relabel(v));
+        Map<String, byte[]> out = new TreeMap<>();
+        for (String name : index.classes.keySet()) {
+            byte[] renamed = JarRemapper.remapClass(clean.get(name), mapping, false);
+            ClassWriter writer = new ClassWriter(0);
+            new ClassReader(renamed).accept(new ClassVisitor(Opcodes.ASM9, writer) {
+                @Override public void visit(int version, int access, String n, String signature, String superName, String[] interfaces) {
+                    super.visit(version, access & ~Opcodes.ACC_RECORD, n, signature, superName, interfaces);
+                }
+
+                @Override public void visitSource(String source, String debug) {
+                }
+
+                @Override public RecordComponentVisitor visitRecordComponent(String n, String descriptor, String signature) {
+                    return null;
+                }
+
+                @Override public MethodVisitor visitMethod(int access, String n, String descriptor, String signature, String[] exceptions) {
+                    return new MethodVisitor(Opcodes.ASM9, super.visitMethod(access & ~Opcodes.ACC_BRIDGE, n, descriptor, signature, null)) {
+                        @Override public void visitParameter(String parameter, int parameterAccess) {
+                        }
+                    };
+                }
+            }, 0);
+            out.put(mapping.mapClass(name), writer.toByteArray());
+        }
+        return out;
+    }
+
+    private static void comparisonCatchesChanges(Map<String, byte[]> clean) {
+        String name = "zzdemo/ZzRegistry";
+        Map<String, ClassNode> original = new HashMap<>();
+        for (Map.Entry<String, byte[]> e : clean.entrySet()) {
+            if (e.getKey().equals(name) || e.getKey().startsWith(name + "$")) {
+                original.put(e.getKey(), ClassDiff.read(e.getValue()));
+            }
+        }
+        Map<String, ClassNode> same = new HashMap<>();
+        Map<String, ClassNode> constantChanged = new HashMap<>();
+        Map<String, ClassNode> lambdaRenamed = new HashMap<>();
+        Map<String, ClassNode> methodRemoved = new HashMap<>();
+        for (Map.Entry<String, byte[]> e : clean.entrySet()) {
+            if (!original.containsKey(e.getKey())) {
+                continue;
+            }
+            same.put(e.getKey(), ClassDiff.read(e.getValue()));
+            ClassNode changed = ClassDiff.read(e.getValue());
+            ClassNode renamed = ClassDiff.read(e.getValue());
+            ClassNode removed = ClassDiff.read(e.getValue());
+            if (e.getKey().equals(name)) {
+                for (MethodNode m : changed.methods) {
+                    for (AbstractInsnNode insn : m.instructions) {
+                        if (insn instanceof LdcInsnNode ldc && ldc.cst.equals("weatherMode")) {
+                            ldc.cst = "weatherMode2";
+                        }
+                    }
+                }
+                String lambda = null;
+                for (MethodNode m : renamed.methods) {
+                    if (m.name.startsWith("lambda$")) {
+                        lambda = m.name;
+                        m.name = "renamedLambda";
+                    }
+                }
+                for (MethodNode m : renamed.methods) {
+                    for (AbstractInsnNode insn : m.instructions) {
+                        if (insn instanceof InvokeDynamicInsnNode indy) {
+                            for (int i = 0; i < indy.bsmArgs.length; i++) {
+                                if (indy.bsmArgs[i] instanceof org.objectweb.asm.Handle h && h.getName().equals(lambda)) {
+                                    indy.bsmArgs[i] = new org.objectweb.asm.Handle(h.getTag(), h.getOwner(), "renamedLambda", h.getDesc(), h.isInterface());
+                                }
+                            }
+                        }
+                    }
+                }
+                removed.methods.removeIf(m -> m.name.equals("zzTotal"));
+            }
+            constantChanged.put(e.getKey(), changed);
+            lambdaRenamed.put(e.getKey(), renamed);
+            methodRemoved.put(e.getKey(), removed);
+        }
+        ClassDiff.Result identical = ClassDiff.compare(original, same);
+        check(identical.matches() && identical.tolerated.isEmpty(), "a class equals itself with no allowances");
+        check(!ClassDiff.compare(original, constantChanged).matches(), "a changed string constant is reported");
+        check(!ClassDiff.compare(original, methodRemoved).matches(), "a removed method is reported");
+        ClassDiff.Result lambda = ClassDiff.compare(original, lambdaRenamed);
+        check(lambda.matches() && lambda.tolerated.contains(ClassDiff.SYNTHETIC_NAMES),
+                "a differently named lambda body matches and is listed as an allowance");
+        Map<String, ClassNode> missingInner = new HashMap<>(same);
+        missingInner.remove(name + "$ZzStats");
+        check(!ClassDiff.compare(original, missingInner).matches(), "a missing nested class is reported");
+    }
+}

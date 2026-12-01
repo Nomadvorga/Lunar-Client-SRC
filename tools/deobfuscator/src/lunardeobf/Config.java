@@ -1,0 +1,110 @@
+package lunardeobf;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Properties;
+
+/** Settings from deobf.properties in the tool directory, overridden by command-line options. */
+final class Config {
+    final Path toolDir;
+    final Path jar;
+    final Path work;
+    final int threads;
+    final String obfPattern;
+    final List<String> jdkHomes;
+    final List<Path> depDirs;
+    final List<Path> classpath;
+    final List<String> decompilers;
+    final boolean readableNames;
+    final boolean keepClasses;
+
+    private Config(Path toolDir, Properties p) {
+        this.toolDir = toolDir;
+        this.work = resolve(toolDir, p.getProperty("work", "work"));
+        String jarSetting = p.getProperty("jar", "");
+        Path found = null;
+        List<Path> candidates = new ArrayList<>();
+        if (!jarSetting.isBlank()) {
+            candidates.add(resolve(toolDir, jarSetting));
+        } else {
+            candidates.add(toolDir.resolve("../../lunar-original.jar").normalize());
+            candidates.add(toolDir.resolve("lunar-original.jar"));
+            candidates.add(Path.of("lunar-original.jar").toAbsolutePath());
+        }
+        for (Path candidate : candidates) {
+            if (Files.isRegularFile(candidate)) {
+                found = candidate;
+                break;
+            }
+        }
+        this.jar = found != null ? found : candidates.get(0);
+        int cores = Runtime.getRuntime().availableProcessors();
+        String threadSetting = p.getProperty("threads", "auto").trim();
+        this.threads = threadSetting.equals("auto") ? Math.max(1, cores - 1) : Math.max(1, Integer.parseInt(threadSetting));
+        this.obfPattern = p.getProperty("obfPattern", Names.DEFAULT_OBF_PATTERN).trim();
+        this.jdkHomes = split(p.getProperty("jdks", ""));
+        this.depDirs = new ArrayList<>();
+        for (String dir : split(p.getProperty("deps", ""))) {
+            depDirs.add(resolve(toolDir, dir));
+        }
+        this.classpath = new ArrayList<>();
+        for (String entry : split(p.getProperty("classpath", ""))) {
+            classpath.add(resolve(toolDir, entry));
+        }
+        this.decompilers = split(p.getProperty("decompilers", "vineflower,cfr").replace(',', ';'));
+        this.readableNames = !p.getProperty("names", "readable").trim().equalsIgnoreCase("plain");
+        this.keepClasses = Boolean.parseBoolean(p.getProperty("keepClasses", "false").trim());
+    }
+
+    static Config load(Path toolDir, Map<String, String> overrides) throws IOException {
+        Properties p = new Properties();
+        Path file = toolDir.resolve("deobf.properties");
+        if (Files.isRegularFile(file)) {
+            try (Reader in = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+                p.load(in);
+            }
+        }
+        overrides.forEach(p::setProperty);
+        return new Config(toolDir, p);
+    }
+
+    /** Fails with an explanation when the input JAR is absent or still a Git LFS pointer. */
+    void requireJar() throws IOException {
+        if (!Files.isRegularFile(jar)) {
+            throw new IOException("Input JAR not found: " + jar
+                    + "\nPass it with --jar <path> or set jar= in deobf.properties.");
+        }
+        if (Files.size(jar) < 4096) {
+            String head = Files.readString(jar, StandardCharsets.ISO_8859_1);
+            if (head.startsWith("version https://git-lfs")) {
+                throw new IOException(jar + " is a Git LFS pointer, not the JAR itself."
+                        + "\nRun `git lfs pull --include lunar-original.jar` in the repository first.");
+            }
+        }
+    }
+
+    private static Path resolve(Path base, String value) {
+        String trimmed = value.trim();
+        if (trimmed.startsWith("~")) {
+            trimmed = System.getProperty("user.home") + trimmed.substring(1);
+        }
+        Path path = Path.of(trimmed);
+        return (path.isAbsolute() ? path : base.resolve(path)).normalize();
+    }
+
+    private static List<String> split(String value) {
+        List<String> out = new ArrayList<>();
+        for (String part : value.split("[;\\n]")) {
+            if (!part.isBlank()) {
+                out.add(part.trim());
+            }
+        }
+        return out;
+    }
+}

@@ -1,0 +1,230 @@
+package lunardeobf;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.stream.Collectors;
+
+/** A javac worker process running on one JDK; compiles many single files in parallel. */
+final class CompilePool implements AutoCloseable {
+    static final class Outcome {
+        final boolean ok;
+        final int errors;
+        /** javac diagnostic code of the first error, for statistics. */
+        final String code;
+        final String message;
+        /** Source lines javac reported errors on; -1 for an error without a position. */
+        final List<Long> errorLines = new ArrayList<>();
+
+        Outcome(boolean ok, int errors, String code, String message) {
+            this.ok = ok;
+            this.errors = errors;
+            this.code = code;
+            this.message = message;
+        }
+    }
+
+    final Jdk jdk;
+    private final Path workerClasses;
+    private final String classpath;
+    private final int threads;
+    private final boolean lax;
+    private final Path patchClasses;
+    private final Path log;
+    private final Map<Long, CompletableFuture<Outcome>> pending = new ConcurrentHashMap<>();
+    private final AtomicLong ids = new AtomicLong();
+    private Process process;
+    private BufferedWriter requests;
+
+    /**
+     * @param workerDir the tool's worker directory: CompileWorker.java and the javac patch
+     * @param lax compile with checked-exception rules off, for JARs without Exceptions attributes
+     */
+    CompilePool(Jdk jdk, Path workerDir, Path workDir, List<Path> classpath, int threads, boolean lax) throws IOException {
+        this.jdk = jdk;
+        this.threads = threads;
+        this.lax = lax;
+        this.patchClasses = workDir.resolve("worker").resolve("jdk" + jdk.feature + "-patch");
+        this.classpath = classpath.stream().map(p -> p.toAbsolutePath().toString())
+                .collect(Collectors.joining(File.pathSeparator));
+        this.workerClasses = workDir.resolve("worker").resolve("jdk" + jdk.feature);
+        this.log = workDir.resolve("logs").resolve("javac-worker-jdk" + jdk.feature + ".log");
+        Files.createDirectories(log.getParent());
+        buildWorker(workerDir);
+    }
+
+    private Path toolsJar() {
+        return jdk.home.resolve("lib").resolve("tools.jar");
+    }
+
+    private void buildWorker(Path workerDir) throws IOException {
+        Path workerSource = workerDir.resolve("CompileWorker.java");
+        Path patchRoot = workerDir.resolve("patch");
+        Path patchSource = patchRoot.resolve("com/sun/tools/javac/comp/LaxCheck.java");
+        Path marker = workerClasses.resolve("CompileWorker.class");
+        Path patchMarker = patchClasses.resolve("com/sun/tools/javac/comp/LaxCheck.class");
+        if (!upToDate(marker, workerSource)) {
+            Files.createDirectories(workerClasses);
+            javac(List.of("-nowarn", "-d", workerClasses.toString(), workerSource.toString()));
+        }
+        if (lax && !upToDate(patchMarker, patchSource)) {
+            Files.createDirectories(patchClasses);
+            List<String> arguments = new ArrayList<>(List.of("-nowarn", "-d", patchClasses.toString()));
+            if (jdk.feature >= 9) {
+                arguments.add("--patch-module");
+                arguments.add("jdk.compiler=" + patchRoot);
+            } else {
+                arguments.add("-cp");
+                arguments.add(toolsJar().toString());
+            }
+            arguments.add(patchSource.toString());
+            javac(arguments);
+        }
+    }
+
+    private static boolean upToDate(Path product, Path source) throws IOException {
+        return Files.exists(product)
+                && Files.getLastModifiedTime(product).compareTo(Files.getLastModifiedTime(source)) >= 0;
+    }
+
+    private void javac(List<String> arguments) throws IOException {
+        List<String> command = new ArrayList<>();
+        command.add(jdk.javac().toString());
+        command.addAll(arguments);
+        Process javac = new ProcessBuilder(command).redirectErrorStream(true)
+                .redirectOutput(ProcessBuilder.Redirect.appendTo(log.toFile())).start();
+        try {
+            if (!javac.waitFor(5, TimeUnit.MINUTES) || javac.exitValue() != 0) {
+                javac.destroyForcibly();
+                throw new IOException("Could not build the compile worker with " + jdk + "; see " + log);
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IOException(e);
+        }
+    }
+
+    private synchronized void ensureStarted() throws IOException {
+        if (process != null && process.isAlive()) {
+            return;
+        }
+        // Single-file compiles are small; a modest heap keeps several tools from pushing the machine into swap.
+        long heapMb = Math.max(768, Math.min(2048, 256L * threads));
+        List<String> command = new ArrayList<>(List.of(jdk.java().toString(), "-Xmx" + heapMb + "m", "-Xss8m"));
+        String workerPath = workerClasses.toString();
+        if (lax && jdk.feature >= 9) {
+            command.add("--patch-module");
+            command.add("jdk.compiler=" + patchClasses);
+            command.add("--add-exports");
+            command.add("jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED");
+        } else if (lax) {
+            // On JDK 8 the patch must share a class loader with javac to see its package-private methods.
+            workerPath = toolsJar() + File.pathSeparator + workerPath + File.pathSeparator + patchClasses;
+        }
+        command.addAll(List.of("-cp", workerPath, "CompileWorker", Integer.toString(threads), classpath,
+                lax ? "lax" : "strict"));
+        Process started = new ProcessBuilder(command)
+                .redirectError(ProcessBuilder.Redirect.appendTo(log.toFile())).start();
+        BufferedReader replies = new BufferedReader(new InputStreamReader(started.getInputStream(), StandardCharsets.UTF_8));
+        String ready = replies.readLine();
+        if (ready == null || !ready.startsWith("READY")) {
+            started.destroyForcibly();
+            throw new IOException("The compile worker for " + jdk + " did not start; see " + log);
+        }
+        process = started;
+        requests = new BufferedWriter(new OutputStreamWriter(started.getOutputStream(), StandardCharsets.UTF_8));
+        Thread reader = new Thread(() -> readReplies(replies), "javac-replies-jdk" + jdk.feature);
+        reader.setDaemon(true);
+        reader.start();
+    }
+
+    private void readReplies(BufferedReader replies) {
+        try {
+            String line;
+            while ((line = replies.readLine()) != null) {
+                String[] parts = line.split("\t", 5);
+                if (parts.length < 3) {
+                    continue;
+                }
+                CompletableFuture<Outcome> future;
+                try {
+                    future = pending.remove(Long.parseLong(parts[0]));
+                } catch (NumberFormatException e) {
+                    continue;
+                }
+                if (future == null) {
+                    continue;
+                }
+                boolean ok = parts[1].equals("OK");
+                String detail = parts.length > 4 ? parts[4] : "";
+                String first = detail.split("\u001f", 2)[0];
+                int bar = first.indexOf('|');
+                Outcome outcome = new Outcome(ok, Integer.parseInt(parts[2]),
+                        ok ? "" : bar < 0 ? "unknown" : first.substring(0, bar),
+                        detail.replace('\u001f', '\n'));
+                if (parts.length > 3 && !parts[3].isEmpty()) {
+                    for (String number : parts[3].split(",")) {
+                        outcome.errorLines.add(Long.parseLong(number));
+                    }
+                }
+                future.complete(outcome);
+            }
+        } catch (IOException | RuntimeException ignored) {
+            // Falls through to failing whatever is still waiting.
+        }
+        for (Long id : new ArrayList<>(pending.keySet())) {
+            CompletableFuture<Outcome> future = pending.remove(id);
+            if (future != null) {
+                future.complete(new Outcome(false, 1, "worker.died", "the javac worker process ended; see " + log));
+            }
+        }
+    }
+
+    CompletableFuture<Outcome> submit(int release, Path source, Path outDir) {
+        CompletableFuture<Outcome> future = new CompletableFuture<>();
+        long id = ids.incrementAndGet();
+        try {
+            synchronized (this) {
+                ensureStarted();
+                pending.put(id, future);
+                requests.write(id + "\t" + release + "\t" + source.toAbsolutePath() + "\t" + outDir.toAbsolutePath() + "\n");
+                requests.flush();
+            }
+        } catch (IOException e) {
+            pending.remove(id);
+            future.complete(new Outcome(false, 1, "worker.died", String.valueOf(e.getMessage())));
+        }
+        return future;
+    }
+
+    @Override
+    public synchronized void close() {
+        if (process != null) {
+            try {
+                requests.close();
+                if (!process.waitFor(20, TimeUnit.SECONDS)) {
+                    process.destroyForcibly();
+                }
+            } catch (IOException e) {
+                process.destroyForcibly();
+            } catch (InterruptedException e) {
+                process.destroyForcibly();
+                Thread.currentThread().interrupt();
+            }
+            process = null;
+        }
+    }
+}

@@ -1,0 +1,40 @@
+# Libraries to download when the JAR refers to classes that no local JAR provides.
+# package-prefix  group:artifact:version  [repository]
+# Local caches (Gradle, Maven, Minecraft, Lunar) are searched first; this is the fallback.
+# The first line is special: the JAR bundles an annotations release older than the one its code
+# was compiled against, so a current one goes in front of it on the classpath.
+@type-annotations            org.jetbrains:annotations:24.1.0
+org/joml/                    org.joml:joml:1.10.5
+com/google/common/           com.google.guava:guava:32.1.2-jre
+com/google/auto/             com.google.auto.value:auto-value-annotations:1.10.4
+it/unimi/dsi/fastutil/       it.unimi.dsi:fastutil:8.5.12
+lombok/                      org.projectlombok:lombok:1.18.30
+org/apache/commons/lang3/    org.apache.commons:commons-lang3:3.13.0
+org/apache/commons/io/       commons-io:commons-io:2.13.0
+org/apache/commons/codec/    commons-codec:commons-codec:1.16.0
+org/apache/commons/compress/ org.apache.commons:commons-compress:1.24.0
+org/apache/logging/log4j/    org.apache.logging.log4j:log4j-api:2.19.0
+org/apache/log4j/            org.apache.logging.log4j:log4j-1.2-api:2.19.0
+org/objectweb/asm/tree/      org.ow2.asm:asm-tree:9.6
+org/objectweb/asm/commons/   org.ow2.asm:asm-commons:9.6
+org/objectweb/asm/util/      org.ow2.asm:asm-util:9.6
+org/objectweb/asm/           org.ow2.asm:asm:9.6
+com/mojang/authlib/          com.mojang:authlib:6.0.54            https://libraries.minecraft.net
+javax/xml/bind/              javax.xml.bind:jaxb-api:2.3.1
+com/sun/jna/platform/        net.java.dev.jna:jna-platform:5.14.0
+com/sun/jna/                 net.java.dev.jna:jna:5.14.0
+io/netty/buffer/             io.netty:netty-buffer:4.1.97.Final
+io/netty/channel/            io.netty:netty-transport:4.1.97.Final
+io/netty/util/               io.netty:netty-common:4.1.97.Final
+org/spongepowered/configurate/ org.spongepowered:configurate-core:4.1.2
+org/lwjgl/nanovg/            org.lwjgl:lwjgl-nanovg:3.3.3
+org/lwjgl/                   org.lwjgl:lwjgl:3.3.3
+io/sentry/                   io.sentry:sentry:6.34.0
+org/jspecify/                org.jspecify:jspecify:1.0.0
+org/cadixdev/bombe/          org.cadixdev:bombe:0.4.4
+org/cadixdev/lorenz/         org.cadixdev:lorenz:0.5.8
+org/checkerframework/framework/ org.checkerframework:checker-qual:3.42.0
+javax/servlet/               javax.servlet:javax.servlet-api:4.0.1
+jakarta/validation/          jakarta.validation:jakarta.validation-api:3.0.2
+javax/validation/            javax.validation:validation-api:2.0.1.Final
+org/conscrypt/               org.conscrypt:conscrypt-openjdk-uber:2.5.2
