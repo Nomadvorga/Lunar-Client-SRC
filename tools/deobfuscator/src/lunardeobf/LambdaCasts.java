@@ -74,8 +74,11 @@ final class LambdaCasts {
         final int arity;
         final boolean alreadyCast;
         final List<Site> inner = new ArrayList<>();
+        /** The instruction this became in the original class, and the class it is in. */
         InvokeDynamicInsnNode made;
         ClassNode owner;
+        /** The instruction it became when the source was compiled, when that is known. */
+        InvokeDynamicInsnNode rebuilt;
 
         Site(int start, int end, int arity, boolean alreadyCast) {
             this.start = start;
@@ -127,11 +130,38 @@ final class LambdaCasts {
         }
     }
 
-    /** Null when no cast was added. */
+    /** Casts the lambdas javac's complaints are in. Null when no cast was added. */
     String apply(String text, String unit, List<String[]> diagnostics, Map<String, ClassNode> originals) throws IOException {
+        return cast(text, unit, originals, null, site -> {
+            for (String[] d : diagnostics) {
+                int at = Integer.parseInt(d[1]);
+                if (at >= site.start && at < site.end) {
+                    return true;
+                }
+            }
+            return false;
+        });
+    }
+
+    /**
+     * For a source that compiles into something else than the original: casts the lambdas that
+     * were compiled with other types than the original ones. Null when no cast was added.
+     *
+     * @param compiled the classes the source compiled into
+     */
+    String applyToDiffering(String text, String unit, Map<String, ClassNode> originals, Map<String, ClassNode> compiled)
+            throws IOException {
+        return cast(text, unit, originals, compiled, site -> {
+            Object exact = site.made.bsmArgs[2];
+            return site.rebuilt == null ? !exact.equals(site.made.bsmArgs[0]) : !exact.equals(site.rebuilt.bsmArgs[2]);
+        });
+    }
+
+    private String cast(String text, String unit, Map<String, ClassNode> originals, Map<String, ClassNode> compiled,
+            java.util.function.Predicate<Site> wanted) throws IOException {
         List<Site> sites = new ArrayList<>();
         Scope scope = new Scope(unit.contains("/") ? unit.substring(0, unit.lastIndexOf('/')).replace('/', '.') : "");
-        if (!parse(text, unit, originals, sites, scope)) {
+        if (!parse(text, unit, originals, compiled, sites, scope)) {
             return null;
         }
         List<Site> all = new ArrayList<>();
@@ -142,12 +172,7 @@ final class LambdaCasts {
             if (site.made == null || site.alreadyCast) {
                 continue;
             }
-            boolean wanted = false;
-            for (String[] d : diagnostics) {
-                int at = Integer.parseInt(d[1]);
-                wanted |= at >= site.start && at < site.end;
-            }
-            String type = wanted ? castType(site, scope) : null;
+            String type = wanted.test(site) ? castType(site, scope) : null;
             if (type != null) {
                 inserts.add(new Object[] {site.start, "((" + type + ") "});
                 inserts.add(new Object[] {site.end, ")"});
@@ -195,8 +220,8 @@ final class LambdaCasts {
         }
     }
 
-    private boolean parse(String text, String unit, Map<String, ClassNode> originals, List<Site> found, Scope scope)
-            throws IOException {
+    private boolean parse(String text, String unit, Map<String, ClassNode> originals, Map<String, ClassNode> compiled,
+            List<Site> found, Scope scope) throws IOException {
         JavaFileObject file = new SimpleJavaFileObject(URI.create("string:///Unit.java"), JavaFileObject.Kind.SOURCE) {
             @Override public CharSequence getCharContent(boolean ignoreEncodingErrors) {
                 return text;
@@ -218,7 +243,7 @@ final class LambdaCasts {
             }
             for (Tree type : tree.getTypeDecls()) {
                 if (type instanceof ClassTree declared) {
-                    walk(tree, positions, declared, prefix + declared.getSimpleName(), originals, found);
+                    walk(tree, positions, declared, prefix + declared.getSimpleName(), originals, compiled, found);
                 }
             }
         }
@@ -279,8 +304,9 @@ final class LambdaCasts {
     }
 
     private void walk(CompilationUnitTree unit, SourcePositions positions, ClassTree declared, String name,
-            Map<String, ClassNode> originals, List<Site> found) {
+            Map<String, ClassNode> originals, Map<String, ClassNode> compiled, List<Site> found) {
         ClassNode node = originals.get(name);
+        ClassNode other = compiled == null ? null : compiled.get(name);
         List<Site> statics = new ArrayList<>();
         List<Site> instance = new ArrayList<>();
         List<MethodTree> methods = new ArrayList<>();
@@ -297,7 +323,7 @@ final class LambdaCasts {
                     methods.add(method);
                 }
             } else if (member instanceof ClassTree nested) {
-                walk(unit, positions, nested, name + "$" + nested.getSimpleName(), originals, found);
+                walk(unit, positions, nested, name + "$" + nested.getSimpleName(), originals, compiled, found);
             }
         }
         if (node == null) {
@@ -305,7 +331,7 @@ final class LambdaCasts {
         }
         found.addAll(statics);
         found.addAll(instance);
-        pair(statics, node, method(node, "<clinit>", null));
+        pair(statics, node, other, "<clinit>", null);
         boolean constructors = false;
         for (MethodTree method : methods) {
             boolean constructor = method.getReturnType() == null && method.getName().contentEquals("<init>");
@@ -341,11 +367,11 @@ final class LambdaCasts {
                 found.addAll(sites);
             }
             if (!sites.isEmpty()) {
-                pair(sites, node, method(node, constructor ? "<init>" : method.getName().toString(), params));
+                pair(sites, node, other, constructor ? "<init>" : method.getName().toString(), params);
             }
         }
         if (!constructors && !instance.isEmpty()) {
-            pair(instance, node, method(node, "<init>", List.of()));
+            pair(instance, node, other, "<init>", List.of());
         }
     }
 
@@ -389,7 +415,15 @@ final class LambdaCasts {
         return match;
     }
 
-    private static void pair(List<Site> sites, ClassNode owner, MethodNode method) {
+    private static void pair(List<Site> sites, ClassNode original, ClassNode compiled, String name, List<String> params) {
+        pair(sites, original, method(original, name, params), true);
+        if (compiled != null) {
+            pair(sites, compiled, method(compiled, name, params), false);
+        }
+    }
+
+    /** @param original whether {@code owner} is the original class rather than the one the source compiled into */
+    private static void pair(List<Site> sites, ClassNode owner, MethodNode method, boolean original) {
         if (method == null || sites.isEmpty()) {
             return;
         }
@@ -412,13 +446,17 @@ final class LambdaCasts {
         }
         for (int i = 0; i < sites.size(); i++) {
             Site site = sites.get(i);
-            site.made = made.get(i);
-            site.owner = owner;
-            Handle body = (Handle) site.made.bsmArgs[1];
+            if (original) {
+                site.made = made.get(i);
+                site.owner = owner;
+            } else {
+                site.rebuilt = made.get(i);
+            }
+            Handle body = (Handle) made.get(i).bsmArgs[1];
             if (!site.inner.isEmpty() && body.getOwner().equals(owner.name)) {
                 for (MethodNode candidate : owner.methods) {
                     if (candidate.name.equals(body.getName()) && candidate.desc.equals(body.getDesc())) {
-                        pair(site.inner, owner, candidate);
+                        pair(site.inner, owner, candidate, original);
                     }
                 }
             }

@@ -112,8 +112,10 @@ public final class CompileWorker {
             // Without this JDK 8 hides sun.misc and other internal packages behind ct.sym.
             options.add("-XDignore.symbol.file");
         }
+        // javac merges identical lambda bodies only when it writes no debug information. The classes
+        // to reproduce were built with it, and lost it afterwards.
         Collections.addAll(options, "-proc:none", "-implicit:none", "-nowarn", "-Xlint:none", "-g:none",
-                "-encoding", "UTF-8", "-Xmaxerrs", "30", "-XDsuppressNotes");
+                "-XDdeduplicateLambdas=false", "-encoding", "UTF-8", "-Xmaxerrs", "30", "-XDsuppressNotes");
         Map<Integer, StandardJavaFileManager> managers = MANAGERS.get();
         StandardJavaFileManager manager = managers.get(release);
         if (manager == null) {

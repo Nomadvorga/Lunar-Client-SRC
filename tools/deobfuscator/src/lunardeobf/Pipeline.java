@@ -582,6 +582,9 @@ final class Pipeline implements AutoCloseable {
     private boolean evaluate(String unit, String decompiler, Jdk jdk, CompilePool.Outcome outcome, Path outDir) {
         String compiler = "jdk" + jdk.feature;
         Evaluation evaluation = compare(unit, outcome, outDir);
+        if (evaluation.error == null && outcome.ok && !evaluation.result.matches()) {
+            evaluation = refine(unit, decompiler, jdk, outDir, evaluation);
+        }
         if (evaluation.error != null) {
             record(unit, Ledger.Status.COMPILE_ERROR, decompiler, compiler, "", "tool-error", evaluation.error);
             return false;
@@ -598,6 +601,56 @@ final class Pipeline implements AutoCloseable {
         record(unit, Ledger.Status.MISMATCH, decompiler, compiler, "", result.category(),
                 result.diffCount + " difference(s)\n" + String.join("\n", result.diffs));
         return false;
+    }
+
+    /** Another spelling of a source, chosen by how its classes differ from the originals. */
+    interface Refiner {
+        /**
+         * @param originals the unit's original classes by the name the source gives them
+         * @param compiled the classes the source compiles into
+         * @return the whole new source, or null when this refiner has nothing to change
+         */
+        String apply(String text, String unit, Map<String, ClassNode> originals, Map<String, ClassNode> compiled,
+                ClassDiff.Result result) throws IOException;
+    }
+
+    /** Tried in this order; each works on what the ones before it left. */
+    private final List<Refiner> refiners = List.of(
+            (text, unit, originals, compiled, result) -> lambdaCasts.applyToDiffering(text, unit, originals, compiled));
+
+    /**
+     * For a source that compiles into something else than the original: tries other spellings of
+     * it that the differences call for, and keeps each one that brings the classes closer.
+     */
+    private Evaluation refine(String unit, String decompiler, Jdk jdk, Path outDir, Evaluation first) {
+        Path source = sourceFile(decompiler, unit);
+        int release = compileRelease(ledger.entries.get(unit).release);
+        Evaluation best = first;
+        try {
+            Map<String, ClassNode> originals = originals(unit);
+            for (Refiner refiner : refiners) {
+                String text = Files.readString(source, StandardCharsets.UTF_8);
+                String candidate = refiner.apply(text, unit, originals, best.compiled, best.result);
+                if (candidate == null || candidate.equals(text)) {
+                    continue;
+                }
+                Files.writeString(source, candidate, StandardCharsets.UTF_8);
+                Evaluation next = compare(unit, compile(unit, jdk, release, source, outDir, 3).get(), outDir);
+                if (next.error == null && next.outcome.ok && next.result.diffCount < best.result.diffCount) {
+                    best = next;
+                    if (best.result.matches()) {
+                        break;
+                    }
+                } else {
+                    Files.writeString(source, text, StandardCharsets.UTF_8);
+                }
+            }
+        } catch (IOException | RuntimeException | java.util.concurrent.ExecutionException e) {
+            // The source stays as it compiled the first time.
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        return best;
     }
 
     // ------------------------------------------------------------ mixing decompilers
