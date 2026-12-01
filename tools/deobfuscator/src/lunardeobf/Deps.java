@@ -349,10 +349,14 @@ final class Deps {
     }
 
     static void fetch(HttpClient client, String url, Path target) throws IOException, InterruptedException {
+        fetch(client, url, target, Duration.ofMinutes(3));
+    }
+
+    static void fetch(HttpClient client, String url, Path target, Duration timeout) throws IOException, InterruptedException {
         Files.createDirectories(target.toAbsolutePath().getParent());
         Path temp = target.resolveSibling(target.getFileName() + ".part");
         HttpResponse<Path> response = client.send(
-                HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofMinutes(3)).build(),
+                HttpRequest.newBuilder(URI.create(url)).timeout(timeout).build(),
                 HttpResponse.BodyHandlers.ofFile(temp));
         if (response.statusCode() != 200) {
             Files.deleteIfExists(temp);

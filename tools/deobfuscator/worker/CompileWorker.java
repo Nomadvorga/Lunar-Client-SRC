@@ -114,8 +114,9 @@ public final class CompileWorker {
         }
         // javac merges identical lambda bodies only when it writes no debug information. The classes
         // to reproduce were built with it, and lost it afterwards.
+        // -Xpkginfo:always: a package-info.java without annotations that are kept still gives a class.
         Collections.addAll(options, "-proc:none", "-implicit:none", "-nowarn", "-Xlint:none", "-g:none",
-                "-XDdeduplicateLambdas=false", "-encoding", "UTF-8", "-Xmaxerrs", "30", "-XDsuppressNotes");
+                "-XDdeduplicateLambdas=false", "-Xpkginfo:always", "-encoding", "UTF-8", "-Xmaxerrs", "30", "-XDsuppressNotes");
         Map<Integer, StandardJavaFileManager> managers = MANAGERS.get();
         StandardJavaFileManager manager = managers.get(release);
         if (manager == null) {

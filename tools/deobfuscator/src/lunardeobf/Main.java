@@ -41,6 +41,7 @@ public final class Main {
             "  --work <dir>           scratch and results; default ./work",
             "  --threads <n>",
             "  --jdks <home;home>     extra JDKs to compile with; installed ones are found automatically",
+            "  --jdkDownload <auto|off>  fetch Temurin 17 into ./jdks when no JDK that old is installed; default auto",
             "  --deps <dir;dir>       extra folders to search for libraries",
             "  --classpath <jar;jar>  libraries to use as given",
             "  --decompilers <a,b>    order to try; default vineflower,cfr (also: vineflower-plain)",

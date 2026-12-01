@@ -32,7 +32,7 @@ import org.objectweb.asm.tree.ClassNode;
  */
 final class Pipeline implements AutoCloseable {
     /** Bump when the mapping or comparison rules change, so old ledgers are not trusted. */
-    static final String FORMAT = "3";
+    static final String FORMAT = "7";
 
     final Config config;
     final Consumer<String> out;
@@ -125,7 +125,7 @@ final class Pipeline implements AutoCloseable {
             entry.classes = unit.getValue().size();
             entry.release = index.get(entry.original).version - 44;
         }
-        jdks = Jdk.discover(config.jdkHomes);
+        jdks = Jdk.discover(config.jdkHomes, config.toolDir.resolve("jdks"));
         prepareClasspath(refreshDeps);
         if (!unresolvedDeps.isEmpty()) {
             if (!current || refreshDeps || !Files.isRegularFile(stubsJar())) {
@@ -301,6 +301,7 @@ final class Pipeline implements AutoCloseable {
         if (jdks.isEmpty()) {
             throw new IOException("No JDK with a compiler was found.");
         }
+        provideOlderJdk();
         out.accept("Compilers: " + jdks.stream().map(j -> "JDK " + j.feature).reduce((a, b) -> a + ", " + b).orElse("")
                 + (lax ? "; the JAR has no throws clauses, so checked-exception rules are off" : ""));
         Files.createDirectories(config.work.resolve("logs"));
@@ -404,16 +405,55 @@ final class Pipeline implements AutoCloseable {
     }
 
     /**
-     * The release to compile a class for: its own when an installed javac still targets it, otherwise
-     * the oldest one that some javac does.
+     * javac 18 and later compile some things differently from the javac 9 to 17 that built most of a
+     * JAR of this age (a switch over an enum of the same file, for one), so without a JDK that old
+     * such classes cannot come out the same.
      */
-    int compileRelease(int release) {
-        for (int candidate = release; candidate <= 64; candidate++) {
-            if (!Jdk.candidatesFor(jdks, candidate).isEmpty()) {
-                return candidate;
+    private void provideOlderJdk() {
+        boolean wanted = false;
+        for (Ledger.Entry entry : ledger.entries.values()) {
+            wanted |= entry.release >= 8 && entry.release <= 17;
+        }
+        for (Jdk jdk : jdks) {
+            wanted &= jdk.feature > 17;
+        }
+        if (!wanted || !config.downloadJdk) {
+            return;
+        }
+        out.accept("No JDK 17 or older is installed, and classes built by an older javac compare best when one rebuilds them."
+                + "\nDownloading Temurin 17 (about 190 MB) into " + config.toolDir.resolve("jdks")
+                + "; jdkDownload=off in deobf.properties turns this off...");
+        Jdk fetched = JdkDownload.fetch(17, config.toolDir.resolve("jdks"), out);
+        if (fetched != null) {
+            jdks = Jdk.discover(config.jdkHomes, config.toolDir.resolve("jdks"));
+        }
+    }
+
+    /** A compiler and the release it is told to compile for. */
+    record Target(Jdk jdk, int release) {
+    }
+
+    /**
+     * The compilers to try for a class of the given release, oldest first: each compiles for that
+     * release when it still can, otherwise for the oldest release it targets. Only compilers that
+     * differ from the ones before them, in how they generate code or in the release, are listed.
+     */
+    List<Target> targets(int release) {
+        List<Target> out = new ArrayList<>();
+        for (Jdk jdk : jdks) {
+            int target = Math.max(release, jdk.oldestRelease());
+            if (target > jdk.feature) {
+                continue;
+            }
+            boolean distinct = true;
+            for (Target earlier : out) {
+                distinct &= earlier.release() != target || earlier.jdk().generation() != jdk.generation();
+            }
+            if (distinct) {
+                out.add(new Target(jdk, target));
             }
         }
-        return release;
+        return out;
     }
 
     /** Compiles, and when javac rejects the source for a reason SourceRepair knows, mends it and compiles again. */
@@ -513,8 +553,7 @@ final class Pipeline implements AutoCloseable {
             AtomicInteger verified = new AtomicInteger();
             for (String unit : open) {
                 Ledger.Entry entry = ledger.entries.get(unit);
-                int release = compileRelease(entry.release);
-                List<Jdk> candidates = Jdk.candidatesFor(jdks, release);
+                List<Target> candidates = targets(entry.release);
                 Path source = sourceFile(decompiler, unit);
                 if (!Files.isRegularFile(source)) {
                     if (round == 0) {
@@ -530,16 +569,15 @@ final class Pipeline implements AutoCloseable {
                     }
                     continue;
                 }
-                // A second compiler is worth a try only when it generates code differently from the first.
-                if (round >= candidates.size()
-                        || round > 0 && candidates.get(round).generation() == candidates.get(0).generation()) {
+                if (round >= candidates.size()) {
                     continue;
                 }
-                Jdk jdk = candidates.get(round);
+                Jdk jdk = candidates.get(round).jdk();
+                int release = candidates.get(round).release();
                 Path outDir = config.work.resolve("out").resolve(decompiler + "-jdk" + jdk.feature)
                         .resolve(Integer.toHexString(unit.hashCode()) + "-" + Names.simpleOf(unit));
                 running.put(unit, compile(unit, jdk, release, source, outDir, 6).thenAcceptAsync(outcome -> {
-                    if (evaluate(unit, decompiler, jdk, outcome, outDir)) {
+                    if (evaluate(unit, decompiler, jdk, release, outcome, outDir)) {
                         verified.incrementAndGet();
                     }
                     done.incrementAndGet();
@@ -585,7 +623,7 @@ final class Pipeline implements AutoCloseable {
         }
     }
 
-    private Evaluation compare(String unit, CompilePool.Outcome outcome, Path outDir) {
+    private Evaluation compare(String unit, int release, CompilePool.Outcome outcome, Path outDir) {
         Evaluation evaluation = new Evaluation();
         evaluation.outcome = outcome;
         try {
@@ -603,7 +641,7 @@ final class Pipeline implements AutoCloseable {
             Map<String, ClassNode> original = originals(unit);
             ClassDiff.Rules rules = new ClassDiff.Rules();
             rules.ignoreThrows = lax;
-            rules.newerVersion = compileRelease(ledger.entries.get(unit).release) != ledger.entries.get(unit).release;
+            rules.newerVersion = release != ledger.entries.get(unit).release;
             rules.subtype = hierarchy::isSubtype;
             evaluation.result = ClassDiff.compare(original, evaluation.compiled, rules);
         } catch (IOException | RuntimeException e) {
@@ -617,11 +655,11 @@ final class Pipeline implements AutoCloseable {
     }
 
     /** Compares the classes javac produced for one unit with the originals. True when they all match. */
-    private boolean evaluate(String unit, String decompiler, Jdk jdk, CompilePool.Outcome outcome, Path outDir) {
+    private boolean evaluate(String unit, String decompiler, Jdk jdk, int release, CompilePool.Outcome outcome, Path outDir) {
         String compiler = "jdk" + jdk.feature;
-        Evaluation evaluation = compare(unit, outcome, outDir);
+        Evaluation evaluation = compare(unit, release, outcome, outDir);
         if (evaluation.error == null && outcome.ok && !evaluation.result.matches()) {
-            evaluation = refine(unit, decompiler, jdk, outDir, evaluation);
+            evaluation = refine(unit, decompiler, jdk, release, outDir, evaluation);
         }
         if (evaluation.error != null) {
             record(unit, Ledger.Status.COMPILE_ERROR, decompiler, compiler, "", "tool-error", evaluation.error);
@@ -655,15 +693,16 @@ final class Pipeline implements AutoCloseable {
     /** Tried in this order; each works on what the ones before it left. */
     private final List<Refiner> refiners = List.of(
             (text, unit, originals, compiled, result) -> lambdaCasts.applyToDiffering(text, unit, originals, compiled),
-            (text, unit, originals, compiled, result) -> LocalTypes.widen(text));
+            (text, unit, originals, compiled, result) -> LocalTypes.widen(text),
+            (text, unit, originals, compiled, result) -> StaticInit.refine(text, result),
+            (text, unit, originals, compiled, result) -> LostAnnotations.refine(text, originals, compiled));
 
     /**
      * For a source that compiles into something else than the original: tries other spellings of
      * it that the differences call for, and keeps each one that brings the classes closer.
      */
-    private Evaluation refine(String unit, String decompiler, Jdk jdk, Path outDir, Evaluation first) {
+    private Evaluation refine(String unit, String decompiler, Jdk jdk, int release, Path outDir, Evaluation first) {
         Path source = sourceFile(decompiler, unit);
-        int release = compileRelease(ledger.entries.get(unit).release);
         Evaluation best = first;
         try {
             Map<String, ClassNode> originals = originals(unit);
@@ -674,7 +713,7 @@ final class Pipeline implements AutoCloseable {
                     continue;
                 }
                 Files.writeString(source, candidate, StandardCharsets.UTF_8);
-                Evaluation next = compare(unit, compile(unit, jdk, release, source, outDir, 3).get(), outDir);
+                Evaluation next = compare(unit, release, compile(unit, jdk, release, source, outDir, 3).get(), outDir);
                 if (next.error == null && next.outcome.ok && next.result.diffCount < best.result.diffCount) {
                     best = next;
                     if (best.result.matches()) {
@@ -707,8 +746,8 @@ final class Pipeline implements AutoCloseable {
         List<java.util.concurrent.Future<?>> tasks = new ArrayList<>();
         // Pools are created up front: worker threads must not race to start the same JDK.
         for (String unit : pending) {
-            for (Jdk jdk : mixCompilers(unit)) {
-                pool(jdk);
+            for (Target target : mixCompilers(unit)) {
+                pool(target.jdk());
             }
         }
         for (String unit : pending) {
@@ -739,13 +778,11 @@ final class Pipeline implements AutoCloseable {
         closePools();
     }
 
-    private List<Jdk> mixCompilers(String unit) {
+    private List<Target> mixCompilers(String unit) {
         Ledger.Entry entry = ledger.entries.get(unit);
-        List<Jdk> candidates = Jdk.candidatesFor(jdks, compileRelease(entry.release));
+        List<Target> candidates = targets(entry.release);
         // Old class files are the ones where it is unclear which javac built them.
-        boolean second = entry.release <= 8 && candidates.size() > 1
-                && candidates.get(1).generation() != candidates.get(0).generation();
-        return candidates.subList(0, Math.min(candidates.size(), second ? 2 : 1));
+        return candidates.subList(0, Math.min(candidates.size(), entry.release <= 8 ? 2 : 1));
     }
 
     private boolean mixUnit(String unit) throws IOException {
@@ -763,9 +800,9 @@ final class Pipeline implements AutoCloseable {
             return false;
         }
         Path file = sourceFile(HYBRID, unit);
-        for (Jdk jdk : mixCompilers(unit)) {
+        for (Target target : mixCompilers(unit)) {
             for (String base : sources.keySet()) {
-                if (mixFrom(unit, base, sources, jdk, file)) {
+                if (mixFrom(unit, base, sources, target, file)) {
                     return true;
                 }
             }
@@ -774,7 +811,8 @@ final class Pipeline implements AutoCloseable {
         return false;
     }
 
-    private boolean mixFrom(String unit, String base, Map<String, SourceSplicer> sources, Jdk jdk, Path file) throws IOException {
+    private boolean mixFrom(String unit, String base, Map<String, SourceSplicer> sources, Target target, Path file) throws IOException {
+        Jdk jdk = target.jdk();
         Ledger.Entry entry = ledger.entries.get(unit);
         String top = Names.simpleOf(unit);
         SourceSplicer current = sources.get(base);
@@ -787,11 +825,11 @@ final class Pipeline implements AutoCloseable {
             Files.writeString(file, current.text, StandardCharsets.UTF_8);
             CompilePool.Outcome outcome;
             try {
-                outcome = pool(jdk).submit(compileRelease(entry.release), file, outDir).get();
+                outcome = pool(jdk).submit(target.release(), file, outDir).get();
             } catch (InterruptedException | java.util.concurrent.ExecutionException e) {
                 return false;
             }
-            Evaluation evaluation = compare(unit, outcome, outDir);
+            Evaluation evaluation = compare(unit, target.release(), outcome, outDir);
             if (evaluation.error != null) {
                 return false;
             }

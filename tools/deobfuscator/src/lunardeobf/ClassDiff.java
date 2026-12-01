@@ -73,7 +73,10 @@ import org.objectweb.asm.util.Printer;
  * <li>anonymous-class-flags: javac 8 and older mark anonymous classes final and static, newer ones
  *     do not, and newer ones give their constructors a generic signature; none of it has an effect;
  * <li>class-version: the original targets a Java release no installed javac can still produce, so
- *     the source was compiled for the oldest release available.
+ *     the source was compiled for the oldest release available;
+ * <li>annotation-retention: the same annotation kept for the runtime on one side and not on the
+ *     other. That is decided where the annotation is declared, and a library built against another
+ *     version of it has what that version said.
  * </ul>
  */
 final class ClassDiff {
@@ -94,6 +97,7 @@ final class ClassDiff {
     static final String CLASS_VERSION = "class-version";
     static final String TEMPORARY_LOCALS = "temporary-locals";
     static final String REPEATED_LOAD = "repeated-load";
+    static final String ANNOTATION_RETENTION = "annotation-retention";
 
     /** What the comparison may assume about how the unit was compiled and about classes outside it. */
     static final class Rules {
@@ -780,6 +784,15 @@ final class ClassDiff {
         }
     }
 
+    private static List<String> withoutRetention(List<String> annotations) {
+        List<String> out = new ArrayList<>(annotations.size());
+        for (String text : annotations) {
+            out.add(text.substring(text.indexOf(' ') + 1));
+        }
+        Collections.sort(out);
+        return out;
+    }
+
     private void compareAnnotations(String what, List<String> a, List<String> b) {
         List<String> mapped = new ArrayList<>(b.size());
         for (String text : b) {
@@ -787,6 +800,10 @@ final class ClassDiff {
         }
         Collections.sort(mapped);
         if (!a.equals(mapped)) {
+            if (withoutRetention(a).equals(withoutRetention(mapped))) {
+                tolerate(ANNOTATION_RETENTION);
+                return;
+            }
             List<String> onlyA = new ArrayList<>(a);
             for (String text : mapped) {
                 onlyA.remove(text);

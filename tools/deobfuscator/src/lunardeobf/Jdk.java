@@ -31,21 +31,9 @@ final class Jdk {
         return home.resolve("bin").resolve(WINDOWS ? "javac.exe" : "javac");
     }
 
-    /** Whether this JDK's javac can target the given Java release. */
-    boolean supports(int release) {
-        if (release > feature) {
-            return false;
-        }
-        if (feature <= 8) {
-            return release >= 2;
-        }
-        if (feature <= 11) {
-            return release >= 6;
-        }
-        if (feature <= 19) {
-            return release >= 7;
-        }
-        return release >= 8;
+    /** The oldest Java release this JDK's javac still compiles for. */
+    int oldestRelease() {
+        return feature <= 8 ? 2 : feature <= 11 ? 6 : feature <= 19 ? 7 : 8;
     }
 
     /**
@@ -92,8 +80,8 @@ final class Jdk {
         return jdk;
     }
 
-    /** Configured homes first, then the running JDK, JAVA_HOME and the usual install locations. */
-    static List<Jdk> discover(List<String> configured) {
+    /** Configured homes first, then the running JDK, JAVA_HOME, the tool's own downloads and the usual install locations. */
+    static List<Jdk> discover(List<String> configured, Path downloads) {
         List<Path> candidates = new ArrayList<>();
         for (String entry : configured) {
             if (!entry.isBlank()) {
@@ -106,7 +94,7 @@ final class Jdk {
             candidates.add(Path.of(javaHome));
         }
         String user = System.getProperty("user.home", "");
-        List<String> roots = new ArrayList<>(List.of(
+        List<String> roots = new ArrayList<>(List.of(downloads.toString(),
                 user + "/.jdks", user + "/.gradle/jdks", user + "/.sdkman/candidates/java"));
         if (WINDOWS) {
             for (String base : new String[] {System.getenv("ProgramFiles"), System.getenv("ProgramFiles(x86)")}) {
@@ -147,19 +135,5 @@ final class Jdk {
             }
         }
         return new ArrayList<>(byFeature.values());
-    }
-
-    /**
-     * Compilers to try for a class of the given release, most likely original first: the oldest JDK
-     * that can target it, then newer ones.
-     */
-    static List<Jdk> candidatesFor(List<Jdk> jdks, int release) {
-        List<Jdk> out = new ArrayList<>();
-        for (Jdk jdk : jdks) {
-            if (jdk.supports(release)) {
-                out.add(jdk);
-            }
-        }
-        return out;
     }
 }

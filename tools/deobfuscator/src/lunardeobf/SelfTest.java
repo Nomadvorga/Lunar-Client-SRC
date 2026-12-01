@@ -22,6 +22,8 @@ import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.RecordComponentVisitor;
+import org.objectweb.asm.commons.ClassRemapper;
+import org.objectweb.asm.commons.Remapper;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.InvokeDynamicInsnNode;
@@ -180,6 +182,32 @@ final class SelfTest {
                         }
                     }
                     """,
+            "zzdemo/ZzCopy.java", """
+                    package zzdemo;
+                    public interface ZzCopy<T extends ZzCopy<T>> {
+                        T clone();
+                        final class ZzLeaf implements ZzCopy<ZzLeaf> {
+                            public ZzLeaf clone() {
+                                return new ZzLeaf();
+                            }
+                        }
+                    }
+                    """,
+            "zzdemo/ZzFields.java", """
+                    package zzdemo;
+                    import java.util.HashSet;
+                    public class ZzFields {
+                        public static HashSet<String> zzFirst = new HashSet<String>();
+                        static {
+                            zzFirst.add("a");
+                            zzFirst.add("b");
+                        }
+                        public static HashSet<String> zzSecond = new HashSet<String>();
+                        static {
+                            zzSecond.add("c");
+                        }
+                    }
+                    """,
             "zzdemo/zzinner/ZzHelper.java", """
                     package zzdemo.zzinner;
                     public final class ZzHelper {
@@ -219,6 +247,7 @@ final class SelfTest {
             Map<String, String> options = new HashMap<>();
             options.put("jar", jar.toString());
             options.put("work", temp.resolve("work").toString());
+            options.put("jdkDownload", "off");
             Config config = Config.load(base.toolDir, options);
             try (Pipeline pipeline = new Pipeline(config, line -> { })) {
                 pipeline.prepare(false);
@@ -243,6 +272,8 @@ final class SelfTest {
                 check(settingName != null, "a class is named after its getId() string");
                 check(pipeline.mapping.fields.containsValue("enabled"), "a field is named after its kept getter");
                 check(pipeline.mapping.fields.containsValue("weatherMode"), "a field is named after the string it is created with");
+                check(pipeline.mapping.methods.entrySet().stream().filter(e -> e.getValue().equals("clone")).count() >= 2,
+                        "a renamed method takes back the name its bridge kept");
 
                 pipeline.run(null, false);
                 int verified = 0;
@@ -264,6 +295,8 @@ final class SelfTest {
             flowComparison(temp);
             lambdaCasts(temp);
             localTypes();
+            staticInit();
+            lostAnnotations(temp);
         } finally {
             Pipeline.deleteTree(temp);
         }
@@ -348,9 +381,24 @@ final class SelfTest {
                     };
                 }
             }, 0);
-            out.put(mapping.mapClass(name), writer.toByteArray());
+            out.put(mapping.mapClass(name), renameCovariantClones(writer.toByteArray()));
         }
         return out;
+    }
+
+    /**
+     * The real obfuscator names a method by its descriptor too: a {@code clone()} with a narrower
+     * return type gets a new name, while its bridge {@code clone()Object} keeps the old one.
+     */
+    private static byte[] renameCovariantClones(byte[] classBytes) {
+        ClassWriter writer = new ClassWriter(0);
+        new ClassReader(classBytes).accept(new ClassRemapper(writer, new Remapper(Opcodes.ASM9) {
+            @Override public String mapMethodName(String owner, String name, String descriptor) {
+                return name.equals("clone") && !descriptor.equals("()Ljava/lang/Object;")
+                        ? letters(900_000 + Math.floorMod(descriptor.hashCode(), 1000)) : name;
+            }
+        }), 0);
+        return writer.toByteArray();
     }
 
     /** Each method twice: as written, and as a decompiler might give it back. "Same" ones must match, "Other" ones must not. */
@@ -643,6 +691,101 @@ final class SelfTest {
     }
 
     /** Lambdas get their types back from the class file, and the result is the same class. */
+    private static void staticInit() {
+        String mended = StaticInit.interleave("""
+                package zzdemo;
+                import java.util.HashSet;
+                public class ZzFields {
+                   public static HashSet<String> a = new HashSet<>();
+                   public static HashSet<String> b = new HashSet<>();
+                   public static final int c = 3;
+                   static {
+                      a.add("x");
+                      b.add("y");
+                      System.out.println(c);
+                   }
+                }
+                """, Set.of("ZzFields"));
+        check(mended != null && mended.contains("HashSet<String> a = new HashSet<>();") && mended.contains("HashSet<String> b;")
+                && mended.contains("a.add(\"x\");\n      b = new HashSet<>();\n      b.add(\"y\");") && mended.contains("int c = 3;"),
+                "a static initialiser moves in front of the first statement that uses its field");
+    }
+
+    private static final String ANNOTATED_ORIGINAL = """
+            package zzdemo;
+            import java.util.List;
+            import java.util.function.Supplier;
+            public class ZzAnnotated {
+               String @zzdemo.ZzMark [] names;
+               List<@zzdemo.ZzMark String> lines;
+               Supplier<@zzdemo.ZzMark String> first(String @zzdemo.ZzMark ... parts) {
+                  return () -> parts[0];
+               }
+               int count(List<? extends @zzdemo.ZzMark Number> numbers, int @zzdemo.ZzMark [] @zzdemo.ZzMark [] grid) {
+                  return numbers.size() + grid.length;
+               }
+               java.util.@zzdemo.ZzBoth List<String> both;
+               java.lang.Thread.@zzdemo.ZzBoth State state(java.lang.@zzdemo.ZzBoth String name) {
+                  return Thread.State.valueOf(name);
+               }
+               @ZzMade
+               public ZzAnnotated() {
+               }
+            }
+            """;
+
+    private static void lostAnnotations(Path temp) throws IOException {
+        Map<String, String> marks = Map.of(
+                "zzdemo/ZzMark.java", """
+                        package zzdemo;
+                        @java.lang.annotation.Target(java.lang.annotation.ElementType.TYPE_USE)
+                        public @interface ZzMark {
+                        }
+                        """,
+                "zzdemo/ZzBoth.java", """
+                        package zzdemo;
+                        import java.lang.annotation.ElementType;
+                        @java.lang.annotation.Target({ElementType.TYPE_USE, ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER})
+                        public @interface ZzBoth {
+                        }
+                        """,
+                "zzdemo/ZzMade.java", """
+                        package zzdemo;
+                        @java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.CLASS)
+                        public @interface ZzMade {
+                        }
+                        """);
+        String decompiled = ANNOTATED_ORIGINAL.replace("@zzdemo.ZzMark ", "")
+                .replace("java.util.@zzdemo.ZzBoth List<String> both", "@ZzBoth\n   List<String> both")
+                .replace("java.lang.Thread.@zzdemo.ZzBoth State", "Thread.State")
+                .replace("java.lang.@zzdemo.ZzBoth String name", "@ZzBoth String name")
+                .replace("   @ZzMade\n   public ZzAnnotated() {\n   }\n", "");
+        Map<String, String> first = new HashMap<>(marks);
+        first.put("zzdemo/ZzAnnotated.java", ANNOTATED_ORIGINAL);
+        Map<String, String> second = new HashMap<>(marks);
+        second.put("zzdemo/ZzAnnotated.java", decompiled);
+        ClassNode original = ClassDiff.read(compile(temp.resolve("marks-a-src"), temp.resolve("marks-a"), first).get("zzdemo/ZzAnnotated"));
+        ClassNode stripped = ClassDiff.read(compile(temp.resolve("marks-b-src"), temp.resolve("marks-b"), second).get("zzdemo/ZzAnnotated"));
+        check(!ClassDiff.compare(Map.of(original.name, original), Map.of(stripped.name, stripped)).matches(),
+                "a class that lost annotations inside its types is reported");
+        String mended = LostAnnotations.refine(decompiled, Map.of(original.name, original), Map.of(stripped.name, stripped));
+        boolean placed = mended != null;
+        if (placed) {
+            Map<String, String> third = new HashMap<>(marks);
+            third.put("zzdemo/ZzAnnotated.java", mended);
+            ClassNode rebuilt = ClassDiff.read(compile(temp.resolve("marks-c-src"), temp.resolve("marks-c"), third).get("zzdemo/ZzAnnotated"));
+            ClassDiff.Result result = ClassDiff.compare(Map.of(original.name, original), Map.of(rebuilt.name, rebuilt));
+            placed = result.matches();
+            if (!placed) {
+                System.out.println("          " + result.diffs);
+            }
+        }
+        check(placed, "annotations inside types and on an empty constructor are written back");
+        if (!placed) {
+            System.out.println("          " + String.valueOf(mended).replace("\n", "\n          "));
+        }
+    }
+
     private static void lambdaCasts(Path temp) throws IOException {
         ClassNode original = ClassDiff.read(compile(temp.resolve("lambda-a-src"), temp.resolve("lambda-a"),
                 Map.of("zzdemo/ZzLambda.java", LAMBDA_ORIGINAL)).get("zzdemo/ZzLambda"));

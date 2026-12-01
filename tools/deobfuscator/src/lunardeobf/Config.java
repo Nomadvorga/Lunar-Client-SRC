@@ -23,6 +23,8 @@ final class Config {
     final List<String> decompilers;
     final boolean readableNames;
     final boolean keepClasses;
+    /** Fetch a JDK 17 when the JAR has classes of that age and no JDK that old is installed. */
+    final boolean downloadJdk;
 
     private Config(Path toolDir, Properties p) {
         this.toolDir = toolDir;
@@ -66,6 +68,7 @@ final class Config {
         this.decompilers = split(p.getProperty("decompilers", "vineflower,cfr").replace(',', ';'));
         this.readableNames = !p.getProperty("names", "readable").trim().equalsIgnoreCase("plain");
         this.keepClasses = Boolean.parseBoolean(p.getProperty("keepClasses", "false").trim());
+        this.downloadJdk = !p.getProperty("jdkDownload", "auto").trim().equalsIgnoreCase("off");
     }
 
     static Config load(Path toolDir, Map<String, String> overrides) throws IOException {
