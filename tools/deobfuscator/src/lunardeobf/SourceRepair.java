@@ -106,7 +106,14 @@ final class SourceRepair {
                             // element type that is missing.
                             type = "Iterable<" + BOXES.getOrDefault(type, type) + ">";
                         }
-                        edits.add(new Edit(start, end, "((" + type + ")(" + text.substring(start, end) + "))"));
+                        // Through the raw type: List<Object> is no List<String> for javac, and the
+                        // raw step costs no instruction.
+                        int generic = type.indexOf('<');
+                        String cast = "((" + type + ")" + (generic > 0 ? "(" + type.substring(0, generic) + ")" : "");
+                        // A cast that is there already and did not help will not help twice.
+                        if (!text.startsWith("((" + type + ")", start)) {
+                            edits.add(new Edit(start, end, cast + "(" + text.substring(start, end) + "))"));
+                        }
                     }
                 }
             }

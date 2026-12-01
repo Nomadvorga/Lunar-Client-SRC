@@ -218,9 +218,19 @@ final class CompilePool implements AutoCloseable {
                 String detail = parts.length > 5 ? parts[5] : "";
                 String first = detail.split("\u001f", 2)[0];
                 int bar = first.indexOf('|');
+                // The worker sends every error it has a place for, so that one round of mending reaches
+                // them all; a dozen is enough to read.
+                int cut = -1;
+                for (int i = 0; i < 12; i++) {
+                    cut = detail.indexOf('\u001f', cut + 1);
+                    if (cut < 0) {
+                        break;
+                    }
+                }
+                String shown = cut < 0 ? detail : detail.substring(0, cut);
                 Outcome outcome = new Outcome(ok, Integer.parseInt(parts[2]),
                         ok ? "" : bar < 0 ? "unknown" : first.substring(0, bar),
-                        detail.replace('\u001f', '\n'));
+                        shown.replace('\u001f', '\n'));
                 if (parts.length > 3 && !parts[3].isEmpty()) {
                     for (String number : parts[3].split(",")) {
                         outcome.errorLines.add(Long.parseLong(number));

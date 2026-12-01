@@ -26,7 +26,12 @@ import java.util.zip.ZipFile;
  * and retried until the culprit stands alone, so one bad class costs one class.
  */
 final class Decompilers {
-    static final List<String> KNOWN = List.of("vineflower", "vineflower-plain", "cfr");
+    /**
+     * Vineflower with generics left out: every type is its erasure and the casts stand where the
+     * bytecode has them. Its classes lack their signatures, so it only lends method bodies.
+     */
+    static final String RAW = "vineflower-raw";
+    static final List<String> KNOWN = List.of("vineflower", "vineflower-plain", "cfr", RAW);
 
     private static final int HEAVY_CLASS_BYTES = 128 * 1024;
 
@@ -142,7 +147,7 @@ final class Decompilers {
                         boolean finished;
                         try {
                             finished = cfr ? cfr(config, jar, context, outDir, log, slice.bigHeap)
-                                    : vineflower(config, jar, context, outDir, log, slice.bigHeap, name.equals("vineflower-plain"));
+                                    : vineflower(config, jar, context, outDir, log, slice.bigHeap, name);
                         } finally {
                             Files.deleteIfExists(jar);
                         }
@@ -211,13 +216,16 @@ final class Decompilers {
 
     /** True when the process ran to a normal end; false when it crashed, ran out of memory or timed out. */
     private static boolean vineflower(Config config, Path input, List<Path> libraries, Path outDir, Path log,
-            boolean bigHeap, boolean plain) throws IOException {
+            boolean bigHeap, String variant) throws IOException {
         // A class on its own may have three quarters of the machine: nothing else runs beside it.
         long heap = Math.max(2048, bigHeap ? Math.min(12288, physicalMb() * 3 / 4) : Math.min(8192, physicalMb() / 2));
         List<String> command = new ArrayList<>(List.of(java(), "-Xmx" + heap + "m", "-Xss16m", "-XX:+ExitOnOutOfMemoryError", "-cp",
                 tool(config, "vineflower-").toString(), "org.jetbrains.java.decompiler.main.decompiler.ConsoleDecompiler",
                 "--thread-count=" + config.threads, "--skip-extra-files=true", "--log-level=warn", "--kt-enable=false"));
-        if (plain) {
+        if (variant.equals(RAW)) {
+            command.add("--decompile-generics=false");
+        }
+        if (variant.equals("vineflower-plain")) {
             // The same decompiler with its restructuring heuristics off, which keeps branches and
             // returns closer to how the bytecode lays them out.
             command.addAll(List.of("--prettify-ifs=false", "--ternary-in-if=false", "--pattern-matching=false",

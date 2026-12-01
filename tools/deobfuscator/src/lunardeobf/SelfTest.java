@@ -317,6 +317,7 @@ final class SelfTest {
             flowComparison(temp);
             anonymousNumbering(temp);
             numberedSynthetics(temp);
+            borrowedBodies(temp);
             lambdaCasts(temp);
             localTypes();
             sourceForms();
@@ -785,6 +786,52 @@ final class SelfTest {
                 Map.of("zzdemo/ZzAnonymous.java", fieldFirst.replace("\"later\"", "\"never\""))).get("zzdemo/ZzAnonymous$2"));
         rebuilt.put(changed.name, changed);
         check(!ClassDiff.compare(original, rebuilt).matches(), "and a changed one among them is still reported");
+    }
+
+    /** A body without generics under the declaration that has them, and the cast javac then asks for. */
+    private static void borrowedBodies(Path temp) throws IOException {
+        SourceSplicer generic = SourceSplicer.parse("""
+                package zzdemo;
+
+                import java.util.List;
+
+                class ZzBody {
+                    <T> T pick(List<T> items) {
+                        return items.get(1);
+                    }
+                }
+                """);
+        SourceSplicer raw = SourceSplicer.parse("""
+                package zzdemo;
+
+                import java.util.List;
+
+                class ZzBody {
+                    Object pick(List items) {
+                        return items.get(0);
+                    }
+                }
+                """);
+        SourceSplicer.Method target = generic.find("ZzBody", "pick", null).get(0);
+        SourceSplicer.Method donor = raw.find("ZzBody", "pick", null).get(0);
+        String mixed = generic.apply(List.of(new SourceSplicer.Swap(target, raw, donor, true)));
+        check(target.paramNames.equals(donor.paramNames) && mixed.contains("<T> T pick(List<T> items) {")
+                && mixed.contains("items.get(0)") && !mixed.contains("items.get(1)"),
+                "a method body alone is taken from another decompiler's file");
+        String text = "class ZzCast { java.util.Map<String, Integer> made() { return fresh(); } }";
+        String message = "incompatible types: java.util.HashMap<java.lang.Object,java.lang.Object> cannot be converted to "
+                + "java.util.Map<java.lang.String,java.lang.Integer>";
+        Path file = temp.resolve("ZzCast.java");
+        Files.writeString(file, text, StandardCharsets.UTF_8);
+        CompilePool.Outcome first = new CompilePool.Outcome(false, 1, "compiler.err.prob.found.req", message);
+        int start = text.indexOf("fresh()");
+        first.diagnostics.add(new String[] {"compiler.err.prob.found.req", Integer.toString(start), Integer.toString(start + 7), message});
+        String cast = "((java.util.Map<java.lang.String,java.lang.Integer>)(java.util.Map)(fresh()))";
+        check(SourceRepair.apply(file, first) && Files.readString(file, StandardCharsets.UTF_8).contains("return " + cast + ";"),
+                "a cast between two parameterizations goes through the raw type");
+        CompilePool.Outcome second = new CompilePool.Outcome(false, 1, "compiler.err.prob.found.req", message);
+        second.diagnostics.add(new String[] {"compiler.err.prob.found.req", Integer.toString(start), Integer.toString(start + cast.length()), message});
+        check(!SourceRepair.apply(file, second), "and is not put around itself when it did not help");
     }
 
     /** Two lambda bodies of one shape whose numbers are the other way round on the compiled side. */

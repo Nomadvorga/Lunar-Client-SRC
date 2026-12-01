@@ -129,7 +129,7 @@ public final class CompileWorker {
         // to reproduce were built with it, and lost it afterwards.
         // -Xpkginfo:always: a package-info.java without annotations that are kept still gives a class.
         Collections.addAll(options, "-proc:none", "-implicit:none", "-nowarn", "-Xlint:none", "-g:none",
-                "-XDdeduplicateLambdas=false", "-Xpkginfo:always", "-encoding", "UTF-8", "-Xmaxerrs", "30", "-XDsuppressNotes");
+                "-XDdeduplicateLambdas=false", "-Xpkginfo:always", "-encoding", "UTF-8", "-Xmaxerrs", "200", "-XDsuppressNotes");
         Map<String, StandardJavaFileManager> managers = MANAGERS.get();
         String key = release + (ahead == null ? "" : " " + ahead);
         StandardJavaFileManager manager = managers.get(key);
@@ -175,7 +175,7 @@ public final class CompileWorker {
             if (lines.length() < 600) {
                 lines.append(lines.length() == 0 ? "" : ",").append(d.getLineNumber());
             }
-            if (errors++ < 12) {
+            if (errors++ < 80) {
                 if (text.length() > 0) {
                     text.append('\u001f');
                     spans.append(',');

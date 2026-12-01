@@ -40,6 +40,9 @@ final class SourceSplicer {
         final int end;
         final long startLine;
         final long endLine;
+        /** Where the body's opening brace stands; -1 for a method without a body and for a field. */
+        int bodyStart = -1;
+        List<String> paramNames = List.of();
 
         Method(String classPath, String name, List<String> params, int start, int end, long startLine, long endLine) {
             this.classPath = classPath;
@@ -119,11 +122,19 @@ final class SourceSplicer {
                     continue;
                 }
                 List<String> params = new ArrayList<>();
+                List<String> names = new ArrayList<>();
                 for (VariableTree parameter : method.getParameters()) {
                     params.add(simpleType(String.valueOf(parameter.getType())));
+                    names.add(parameter.getName().toString());
                 }
-                methods.add(new Method(path, method.getName().toString(), params, start, end,
-                        unit.getLineMap().getLineNumber(start), unit.getLineMap().getLineNumber(end)));
+                Method found = new Method(path, method.getName().toString(), params, start, end,
+                        unit.getLineMap().getLineNumber(start), unit.getLineMap().getLineNumber(end));
+                found.paramNames = names;
+                if (method.getBody() != null) {
+                    int body = (int) positions.getStartPosition(unit, method.getBody());
+                    found.bodyStart = body > start && body < end ? body : -1;
+                }
+                methods.add(found);
             } else if (member instanceof VariableTree field && field.getInitializer() != null) {
                 int start = (int) positions.getStartPosition(unit, field);
                 int end = (int) positions.getEndPosition(unit, field);
@@ -229,11 +240,18 @@ final class SourceSplicer {
         final Method target;
         final SourceSplicer donor;
         final Method replacement;
+        /** The declaration stays and only the body changes hands; the parameters must have the same names. */
+        final boolean bodyOnly;
 
         Swap(Method target, SourceSplicer donor, Method replacement) {
+            this(target, donor, replacement, false);
+        }
+
+        Swap(Method target, SourceSplicer donor, Method replacement, boolean bodyOnly) {
             this.target = target;
             this.donor = donor;
             this.replacement = replacement;
+            this.bodyOnly = bodyOnly;
         }
     }
 
@@ -248,8 +266,8 @@ final class SourceSplicer {
         }
         List<String> extra = new ArrayList<>();
         for (Swap swap : ordered) {
-            out.replace(swap.target.start, swap.target.end,
-                    swap.donor.text.substring(swap.replacement.start, swap.replacement.end));
+            out.replace(swap.bodyOnly ? swap.target.bodyStart : swap.target.start, swap.target.end,
+                    swap.donor.text.substring(swap.bodyOnly ? swap.replacement.bodyStart : swap.replacement.start, swap.replacement.end));
             for (String line : swap.donor.imports) {
                 // The file's own import wins when both name a type the same way.
                 if (have.add(line) && (line.endsWith(".*;") || simpleNames.add(importedName(line)))) {

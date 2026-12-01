@@ -397,6 +397,9 @@ final class Pipeline implements AutoCloseable {
             if (!pending.isEmpty() && config.decompilers.size() > 1) {
                 long stageStart = System.currentTimeMillis();
                 int verifiedBefore = ledger.classes(Ledger.Status.VERIFIED);
+                if (config.decompilers.contains("vineflower")) {
+                    decompile(Decompilers.RAW, pending);
+                }
                 mix(pending);
                 for (String unit : pending) {
                     ledger.entries.get(unit).markTried(HYBRID);
@@ -937,7 +940,7 @@ final class Pipeline implements AutoCloseable {
         Path file = sourceFile(HYBRID, unit);
         for (Target target : mixCompilers(unit)) {
             for (String base : sources.keySet()) {
-                if (mixFrom(unit, base, sources, target, file)) {
+                if (!base.equals(Decompilers.RAW) && mixFrom(unit, base, sources, target, file)) {
                     return true;
                 }
             }
@@ -955,20 +958,35 @@ final class Pipeline implements AutoCloseable {
         Set<String> origins = new TreeSet<>(Set.of(base));
         Path outDir = config.work.resolve("out").resolve(HYBRID + "-jdk" + jdk.feature)
                 .resolve(Integer.toHexString(unit.hashCode()) + "-" + top);
-        for (int step = 0; step < 5; step++) {
+        // What the file was before the last swaps, to go back to when they made it worse.
+        SourceSplicer kept = null;
+        List<SourceSplicer.Method> keptBad = null;
+        Set<String> keptOrigins = null;
+        int keptErrors = 0;
+        for (int step = 0; step < 8; step++) {
             Files.createDirectories(file.getParent());
             Files.writeString(file, current.text, StandardCharsets.UTF_8);
             CompilePool.Outcome outcome;
             try {
-                outcome = submit(unit, jdk, target.release(), file, outDir).get();
+                // A borrowed body meets the declarations of another decompiler, and what javac
+                // then misses is mostly a cast that mending knows how to add.
+                outcome = (step == 0 ? submit(unit, jdk, target.release(), file, outDir)
+                        : compile(unit, jdk, target.release(), file, outDir, 4)).get();
             } catch (InterruptedException | java.util.concurrent.ExecutionException e) {
                 return false;
             }
-            Evaluation evaluation = compare(unit, target.release(), outcome, outDir);
-            if (evaluation.error != null) {
-                return false;
+            if (step > 0) {
+                String mended = Files.readString(file, StandardCharsets.UTF_8);
+                if (!mended.equals(current.text)) {
+                    SourceSplicer parsed = SourceSplicer.parse(mended);
+                    if (parsed == null) {
+                        return false;
+                    }
+                    current = parsed;
+                }
             }
-            if (evaluation.verified()) {
+            Evaluation evaluation = compare(unit, target.release(), outcome, outDir);
+            if (evaluation.error == null && evaluation.verified()) {
                 if (step == 0) {
                     // The base alone already matches with this compiler; credit it as it is.
                     record(unit, Ledger.Status.VERIFIED, base, "jdk" + jdk.feature, String.join(",", evaluation.result.tolerated), "", "");
@@ -979,36 +997,19 @@ final class Pipeline implements AutoCloseable {
                 }
                 return true;
             }
-            List<SourceSplicer.Method> bad = new ArrayList<>();
-            if (!outcome.ok) {
-                if (outcome.errorLines.isEmpty()) {
-                    return false;
-                }
-                for (long line : outcome.errorLines) {
-                    SourceSplicer.Method method = current.atLine(line);
-                    if (method == null) {
-                        return false;
-                    }
-                    if (!bad.contains(method)) {
-                        bad.add(method);
-                    }
-                }
+            List<SourceSplicer.Method> bad = evaluation.error != null ? null : badMethods(current, outcome, evaluation, top);
+            // A donor's method can bring more errors than it removes: the next donor then starts
+            // from the file as it was, not from that one.
+            if (kept != null && (bad == null || !outcome.ok && (keptErrors == 0 || outcome.errors >= keptErrors))) {
+                current = kept;
+                bad = keptBad;
+                origins = keptOrigins;
+            } else if (bad == null) {
+                return false;
             } else {
-                if (evaluation.result.structural) {
-                    return false;
-                }
-                for (List<String> differing : evaluation.result.differingMethods) {
-                    List<SourceSplicer.Method> found = locate(current, evaluation.compiled, top, differing.get(0), differing.get(1), differing.get(2), 0);
-                    if (found.isEmpty()) {
-                        return false;
-                    }
-                    for (SourceSplicer.Method method : found) {
-                        if (!bad.contains(method)) {
-                            bad.add(method);
-                        }
-                    }
-                }
+                keptErrors = outcome.ok ? 0 : outcome.errors;
             }
+            Set<String> before = new TreeSet<>(origins);
             List<SourceSplicer.Swap> swaps = new ArrayList<>();
             for (SourceSplicer.Method method : bad) {
                 Set<String> used = donorsUsed.computeIfAbsent(method.key(), k -> new java.util.HashSet<>());
@@ -1019,24 +1020,71 @@ final class Pipeline implements AutoCloseable {
                     }
                     List<SourceSplicer.Method> match = donor.getValue().find(method.classPath, method.name, method.params);
                     used.add(donor.getKey());
-                    if (match.size() == 1) {
-                        swap = new SourceSplicer.Swap(method, donor.getValue(), match.get(0));
+                    boolean raw = donor.getKey().equals(Decompilers.RAW);
+                    // Without generics a declaration is not the original's; the body under the
+                    // declaration that is there may be.
+                    if (match.size() == 1 && (!raw || method.bodyStart >= 0 && match.get(0).bodyStart >= 0
+                            && method.paramNames.equals(match.get(0).paramNames))) {
+                        swap = new SourceSplicer.Swap(method, donor.getValue(), match.get(0), raw);
                         origins.add(donor.getKey());
                         break;
                     }
                 }
-                if (swap == null) {
-                    return false;
+                // A member no donor has another version of stays: what is wrong with it may follow
+                // from a member that has one.
+                if (swap != null) {
+                    swaps.add(swap);
                 }
-                swaps.add(swap);
+            }
+            if (swaps.isEmpty()) {
+                return false;
             }
             SourceSplicer next = SourceSplicer.parse(current.apply(swaps));
             if (next == null) {
                 return false;
             }
+            kept = current;
+            keptBad = bad;
+            keptOrigins = before;
             current = next;
         }
         return false;
+    }
+
+    /** The methods of a source that javac rejects or that came out different; null when that cannot be told. */
+    private static List<SourceSplicer.Method> badMethods(SourceSplicer current, CompilePool.Outcome outcome, Evaluation evaluation,
+            String top) {
+        List<SourceSplicer.Method> bad = new ArrayList<>();
+        if (!outcome.ok) {
+            if (outcome.errorLines.isEmpty()) {
+                return null;
+            }
+            for (long line : outcome.errorLines) {
+                SourceSplicer.Method method = current.atLine(line);
+                if (method == null) {
+                    return null;
+                }
+                if (!bad.contains(method)) {
+                    bad.add(method);
+                }
+            }
+        } else {
+            if (evaluation.result.structural) {
+                return null;
+            }
+            for (List<String> differing : evaluation.result.differingMethods) {
+                List<SourceSplicer.Method> found = locate(current, evaluation.compiled, top, differing.get(0), differing.get(1), differing.get(2), 0);
+                if (found.isEmpty()) {
+                    return null;
+                }
+                for (SourceSplicer.Method method : found) {
+                    if (!bad.contains(method)) {
+                        bad.add(method);
+                    }
+                }
+            }
+        }
+        return bad;
     }
 
     /** The source methods that contain a compiled method: itself, or the method enclosing its lambda or anonymous class. */
