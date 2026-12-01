@@ -698,7 +698,9 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> StaticInit.refine(text, result),
             (text, unit, originals, compiled, result) -> LostAnnotations.refine(text, originals, compiled),
             (text, unit, originals, compiled, result) -> SourceForms.compound(text, differing(text, unit, compiled, result)),
-            (text, unit, originals, compiled, result) -> SourceForms.arrayFills(text, differing(text, unit, compiled, result)));
+            (text, unit, originals, compiled, result) -> SourceForms.arrayFills(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, differing(text, unit, compiled, result), true),
+            (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, differing(text, unit, compiled, result), false));
 
     /** Where in the source the methods are whose code differs: {start, end} each. */
     private static List<int[]> differing(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {

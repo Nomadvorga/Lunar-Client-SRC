@@ -4,15 +4,20 @@ import com.sun.source.tree.ArrayAccessTree;
 import com.sun.source.tree.AssignmentTree;
 import com.sun.source.tree.BinaryTree;
 import com.sun.source.tree.BlockTree;
+import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
+import com.sun.source.tree.ConditionalExpressionTree;
+import com.sun.source.tree.ExpressionStatementTree;
 import com.sun.source.tree.ExpressionTree;
 import com.sun.source.tree.IdentifierTree;
+import com.sun.source.tree.LambdaExpressionTree;
 import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.NewArrayTree;
 import com.sun.source.tree.ParenthesizedTree;
 import com.sun.source.tree.ReturnTree;
 import com.sun.source.tree.StatementTree;
 import com.sun.source.tree.Tree;
+import com.sun.source.tree.UnaryTree;
 import com.sun.source.tree.VariableTree;
 import com.sun.source.util.JavacTask;
 import com.sun.source.util.SourcePositions;
@@ -226,6 +231,81 @@ final class SourceForms {
                     .append(parsed.text(item)).append(';');
         }
         return out.toString();
+    }
+
+    /**
+     * {@code x = a[++i];} as {@code ++i; x = a[i];}, or with {@code prefix} false {@code x = a[i++];}
+     * as {@code x = a[i]; i++;}. A decompiler folds a counter's increment into the statement next to
+     * it; javac then increments in the middle of that statement instead of before or after it.
+     */
+    static String splitIncrements(String text, List<int[]> ranges, boolean prefix) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitBlock(BlockTree node, Void unused) {
+                for (StatementTree statement : node.getStatements()) {
+                    Tree body = statement instanceof ExpressionStatementTree expression ? expression.getExpression()
+                            : statement instanceof VariableTree variable ? variable.getInitializer() : null;
+                    if (body == null || !parsed.within(statement, ranges)) {
+                        continue;
+                    }
+                    List<UnaryTree> counted = new ArrayList<>();
+                    boolean[] unsafe = {false};
+                    new TreeScanner<Void, Void>() {
+                        @Override public Void visitUnary(UnaryTree unary, Void ignored) {
+                            Tree.Kind kind = unary.getKind();
+                            if (kind == Tree.Kind.PREFIX_INCREMENT || kind == Tree.Kind.PREFIX_DECREMENT
+                                    || kind == Tree.Kind.POSTFIX_INCREMENT || kind == Tree.Kind.POSTFIX_DECREMENT) {
+                                boolean before = kind == Tree.Kind.PREFIX_INCREMENT || kind == Tree.Kind.PREFIX_DECREMENT;
+                                if (before == prefix && unary.getExpression() instanceof IdentifierTree && unary != body) {
+                                    counted.add(unary);
+                                } else {
+                                    unsafe[0] = true;
+                                }
+                            }
+                            return super.visitUnary(unary, ignored);
+                        }
+
+                        @Override public Void visitBinary(BinaryTree binary, Void ignored) {
+                            // What stands behind && or || does not always happen.
+                            unsafe[0] |= binary.getKind() == Tree.Kind.CONDITIONAL_AND || binary.getKind() == Tree.Kind.CONDITIONAL_OR;
+                            return super.visitBinary(binary, ignored);
+                        }
+
+                        @Override public Void visitConditionalExpression(ConditionalExpressionTree choice, Void ignored) {
+                            unsafe[0] = true;
+                            return null;
+                        }
+
+                        @Override public Void visitLambdaExpression(LambdaExpressionTree lambda, Void ignored) {
+                            unsafe[0] = true;
+                            return null;
+                        }
+
+                        @Override public Void visitClass(ClassTree inner, Void ignored) {
+                            unsafe[0] = true;
+                            return null;
+                        }
+                    }.scan(body, null);
+                    if (counted.size() != 1 || unsafe[0]) {
+                        continue;
+                    }
+                    UnaryTree unary = counted.get(0);
+                    String name = parsed.text(unary.getExpression());
+                    boolean up = unary.getKind() == Tree.Kind.PREFIX_INCREMENT || unary.getKind() == Tree.Kind.POSTFIX_INCREMENT;
+                    String rest = text.substring(parsed.start(statement), parsed.start(unary)) + name
+                            + text.substring(parsed.end(unary), parsed.end(statement));
+                    String step = name + (up ? "++;" : "--;");
+                    String indent = indent(text, parsed.start(statement));
+                    parsed.edits.add(new Object[] {parsed.start(statement), parsed.end(statement),
+                            prefix ? step + "\n" + indent + rest : rest + "\n" + indent + step});
+                }
+                return super.visitBlock(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
     }
 
     private static String indent(String text, int at) {
