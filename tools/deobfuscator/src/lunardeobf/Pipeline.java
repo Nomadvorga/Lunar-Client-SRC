@@ -50,6 +50,7 @@ final class Pipeline implements AutoCloseable {
     private final Map<Integer, CompilePool> pools = new HashMap<>();
     private final Map<String, String> originalOf = new HashMap<>();
     private Hierarchy hierarchy;
+    private final LambdaCasts lambdaCasts = new LambdaCasts(this::classFile);
     private BufferedWriter attempts;
 
     Pipeline(Config config, Consumer<String> out) {
@@ -416,7 +417,7 @@ final class Pipeline implements AutoCloseable {
     }
 
     /** Compiles, and when javac rejects the source for a reason SourceRepair knows, mends it and compiles again. */
-    private CompletableFuture<CompilePool.Outcome> compile(Jdk jdk, int release, Path source, Path outDir, int repairs) {
+    private CompletableFuture<CompilePool.Outcome> compile(String unit, Jdk jdk, int release, Path source, Path outDir, int repairs) {
         CompletableFuture<CompilePool.Outcome> first;
         try {
             first = pool(jdk).submit(release, source, outDir);
@@ -426,8 +427,29 @@ final class Pipeline implements AutoCloseable {
         if (repairs <= 0) {
             return first;
         }
-        return first.thenComposeAsync(outcome -> outcome.ok || !SourceRepair.apply(source, outcome)
-                ? CompletableFuture.completedFuture(outcome) : compile(jdk, release, source, outDir, repairs - 1));
+        return first.thenComposeAsync(outcome -> outcome.ok || !repair(unit, source, outcome)
+                ? CompletableFuture.completedFuture(outcome) : compile(unit, jdk, release, source, outDir, repairs - 1));
+    }
+
+    /** One round of mending; lambda types first, because javac's other complaints often follow from them. */
+    private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
+        return lambdaCasts.apply(source, unit, outcome, () -> originals(unit)) || SourceRepair.apply(source, outcome);
+    }
+
+    /** The unit's original classes under their new names. */
+    private Map<String, ClassNode> originals(String unit) {
+        Map<String, ClassNode> original = new HashMap<>();
+        for (String name : units.get(unit)) {
+            ClassNode node = ClassDiff.read(JarRemapper.remapClass(index.bytes(name), mapping, false));
+            original.put(node.name, node);
+        }
+        return original;
+    }
+
+    /** The class file of any class a source can name: one of the JAR under its new name, or a library's. */
+    private byte[] classFile(String name) {
+        String original = originalOf.get(name);
+        return original != null ? JarRemapper.remapClass(index.bytes(original), mapping, false) : hierarchy.libraryClass(name);
     }
 
     private synchronized CompilePool pool(Jdk jdk) throws IOException {
@@ -478,7 +500,7 @@ final class Pipeline implements AutoCloseable {
                 Jdk jdk = candidates.get(round);
                 Path outDir = config.work.resolve("out").resolve(decompiler + "-jdk" + jdk.feature)
                         .resolve(Integer.toHexString(unit.hashCode()) + "-" + Names.simpleOf(unit));
-                running.put(unit, compile(jdk, release, source, outDir, 4).thenAcceptAsync(outcome -> {
+                running.put(unit, compile(unit, jdk, release, source, outDir, 6).thenAcceptAsync(outcome -> {
                     if (evaluate(unit, decompiler, jdk, outcome, outDir)) {
                         verified.incrementAndGet();
                     }
@@ -540,11 +562,7 @@ final class Pipeline implements AutoCloseable {
                     }
                 }
             }
-            Map<String, ClassNode> original = new HashMap<>();
-            for (String name : units.get(unit)) {
-                ClassNode node = ClassDiff.read(JarRemapper.remapClass(index.bytes(name), mapping, false));
-                original.put(node.name, node);
-            }
+            Map<String, ClassNode> original = originals(unit);
             ClassDiff.Rules rules = new ClassDiff.Rules();
             rules.ignoreThrows = lax;
             rules.newerVersion = compileRelease(ledger.entries.get(unit).release) != ledger.entries.get(unit).release;

@@ -38,6 +38,14 @@ final class SourceRepair {
         }
     }
 
+    private static int count(String text, char wanted) {
+        int count = 0;
+        for (int i = 0; i < text.length(); i++) {
+            count += text.charAt(i) == wanted ? 1 : 0;
+        }
+        return count;
+    }
+
     /** Rewrites {@code source} in place. False when none of the errors is one this class can mend. */
     static boolean apply(Path source, CompilePool.Outcome outcome) {
         if (outcome.diagnostics.isEmpty()) {
@@ -67,7 +75,9 @@ final class SourceRepair {
                     }
                 } else if (d[0].equals("compiler.err.prob.found.req")) {
                     Matcher m = CONVERT.matcher(d[3].trim());
-                    if (m.matches() && !m.group(2).contains("capture") && !d[3].contains("lambda")) {
+                    // javac's message is cut off at a fixed length; half a type is no type.
+                    if (m.matches() && !m.group(2).contains("capture") && !d[3].contains("lambda")
+                            && count(m.group(2), '<') == count(m.group(2), '>')) {
                         // The original had a cast here that generics made implicit; they are gone from
                         // the declaration the decompiler saw, so the cast is spelled out.
                         String type = m.group(2).trim();

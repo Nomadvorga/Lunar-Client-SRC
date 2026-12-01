@@ -69,21 +69,31 @@ final class Hierarchy implements AutoCloseable {
     }
 
     private String[] read(String name) {
+        try {
+            byte[] bytes = libraryClass(name);
+            return bytes == null ? UNKNOWN : parents(bytes);
+        } catch (RuntimeException e) {
+            return UNKNOWN;
+        }
+    }
+
+    /** The class file of a library or JDK class, or null. */
+    byte[] libraryClass(String name) {
         String entry = name + ".class";
         try {
             for (ZipFile zip : zips()) {
                 ZipEntry found = zip.getEntry(entry);
                 if (found != null) {
                     try (InputStream in = zip.getInputStream(found)) {
-                        return parents(in.readAllBytes());
+                        return in.readAllBytes();
                     }
                 }
             }
             try (InputStream in = ClassLoader.getSystemResourceAsStream(entry)) {
-                return in == null ? UNKNOWN : parents(in.readAllBytes());
+                return in == null ? null : in.readAllBytes();
             }
         } catch (IOException | RuntimeException e) {
-            return UNKNOWN;
+            return null;
         }
     }
 

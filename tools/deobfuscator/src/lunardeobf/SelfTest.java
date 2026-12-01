@@ -262,6 +262,7 @@ final class SelfTest {
             }
             comparisonCatchesChanges(clean);
             flowComparison(temp);
+            lambdaCasts(temp);
         } finally {
             Pipeline.deleteTree(temp);
         }
@@ -275,7 +276,7 @@ final class SelfTest {
 
     private static Map<String, byte[]> compile(Path sources, Path classes, Map<String, String> files) throws IOException {
         Files.createDirectories(classes);
-        List<String> arguments = new ArrayList<>(List.of("-nowarn", "--release", "17", "-d", classes.toString()));
+        List<String> arguments = new ArrayList<>(List.of("-nowarn", "-XDsuppressNotes", "--release", "17", "-d", classes.toString()));
         for (Map.Entry<String, String> source : files.entrySet()) {
             Path file = sources.resolve(source.getKey());
             Files.createDirectories(file.getParent());
@@ -552,6 +553,89 @@ final class SelfTest {
                 } else {
                     check(!result.matches(), method.name + ": a different program is reported");
                 }
+            }
+        }
+    }
+
+    private static final String LAMBDA_ORIGINAL = """
+            package zzdemo;
+
+            import java.util.Map;
+            import java.util.function.Function;
+            import java.util.function.Supplier;
+            import java.util.function.UnaryOperator;
+
+            public class ZzLambda {
+                private final Supplier<StringBuilder> made = () -> new StringBuilder("x");
+
+                String run(Map<String, Integer> map) {
+                    Function<Map.Entry<String, Integer>, String> key = e -> e.getKey().trim();
+                    UnaryOperator<String> twice = s -> s.concat(s);
+                    Function<String, Supplier<String>> later = s -> () -> s.trim();
+                    Function<String, Integer> length = String::length;
+                    String out = made.get().toString();
+                    for (Map.Entry<String, Integer> e : map.entrySet()) {
+                        out = twice.apply(key.apply(e));
+                        out = later.apply(out).get();
+                        out = out.substring(length.apply(out) - 1);
+                    }
+                    return out;
+                }
+            }
+            """;
+
+    /** The same class as a decompiler shows it once the generic types of its variables are gone. */
+    private static final String LAMBDA_DECOMPILED = """
+            package zzdemo;
+
+            import java.util.Map;
+            import java.util.function.Function;
+            import java.util.function.Supplier;
+            import java.util.function.UnaryOperator;
+
+            public class ZzLambda {
+                private final Supplier<StringBuilder> made = () -> new StringBuilder("x");
+
+                String run(Map<String, Integer> map) {
+                    Function key = e -> ((String)e.getKey()).trim();
+                    UnaryOperator twice = s -> s.concat(s);
+                    Function later = s -> () -> s.trim();
+                    Function length = String::length;
+                    String out = made.get().toString();
+                    for (Map.Entry<String, Integer> e : map.entrySet()) {
+                        out = (String)twice.apply((String)key.apply(e));
+                        out = (String)((Supplier)later.apply(out)).get();
+                        out = out.substring((Integer)length.apply(out) - 1);
+                    }
+                    return out;
+                }
+            }
+            """;
+
+    /** Lambdas get their types back from the class file, and the result is the same class. */
+    private static void lambdaCasts(Path temp) throws IOException {
+        ClassNode original = ClassDiff.read(compile(temp.resolve("lambda-a-src"), temp.resolve("lambda-a"),
+                Map.of("zzdemo/ZzLambda.java", LAMBDA_ORIGINAL)).get("zzdemo/ZzLambda"));
+        List<String[]> complaints = new ArrayList<>();
+        for (String where : List.of("e.getKey", "s.concat", "s.trim", "String::length")) {
+            int at = LAMBDA_DECOMPILED.indexOf(where);
+            complaints.add(new String[] {"compiler.err.cant.resolve.location.args", String.valueOf(at), String.valueOf(at + 1), ""});
+        }
+        try (Hierarchy hierarchy = new Hierarchy(name -> null, List.of())) {
+            String mended = new LambdaCasts(hierarchy::libraryClass)
+                    .apply(LAMBDA_DECOMPILED, "zzdemo/ZzLambda", complaints, Map.of(original.name, original));
+            boolean typed = mended != null && mended.contains("((Function<Map.Entry, String>) e ->")
+                    && mended.contains("((UnaryOperator<String>) s ->") && mended.contains("((Supplier<String>) () ->")
+                    && mended.contains("((Function<String, Integer>) String::length)") && mended.contains("made = () ->");
+            check(typed, "lambdas javac complained in are cast to the type the class file gives them");
+            if (typed) {
+                ClassNode rebuilt = ClassDiff.read(compile(temp.resolve("lambda-b-src"), temp.resolve("lambda-b"),
+                        Map.of("zzdemo/ZzLambda.java", mended)).get("zzdemo/ZzLambda"));
+                ClassDiff.Result result = ClassDiff.compare(Map.of(original.name, original), Map.of(rebuilt.name, rebuilt));
+                check(result.matches(), "the casts add no instruction: the class compares equal"
+                        + (result.matches() ? "" : ", got " + result.diffs));
+            } else {
+                System.out.println("          " + String.valueOf(mended).replace("\n", "\n          "));
             }
         }
     }
