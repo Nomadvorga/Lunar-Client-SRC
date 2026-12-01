@@ -11,6 +11,7 @@ import com.sun.source.tree.ExpressionStatementTree;
 import com.sun.source.tree.ExpressionTree;
 import com.sun.source.tree.IdentifierTree;
 import com.sun.source.tree.LambdaExpressionTree;
+import com.sun.source.tree.LiteralTree;
 import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.NewArrayTree;
 import com.sun.source.tree.ParenthesizedTree;
@@ -188,6 +189,14 @@ final class SourceForms {
                         if (filled != null) {
                             parsed.edits.add(new Object[] {parsed.start(statement), parsed.end(statement), filled});
                         }
+                    } else if (statement instanceof ExpressionStatementTree expression
+                            && expression.getExpression() instanceof AssignmentTree assignment
+                            && assignment.getVariable() instanceof IdentifierTree target
+                            && assignment.getExpression() instanceof NewArrayTree made) {
+                        String filled = fill(parsed, statement, made, null, target.getName().toString());
+                        if (filled != null) {
+                            parsed.edits.add(new Object[] {parsed.start(statement), parsed.end(statement), filled});
+                        }
                     } else if (statement instanceof ReturnTree returned && returned.getExpression() instanceof NewArrayTree made
                             && made.getType() != null) {
                         String name;
@@ -207,7 +216,10 @@ final class SourceForms {
         return parsed.result();
     }
 
-    /** The declaration and one assignment per element; null for an array this cannot be done to. */
+    /**
+     * The declaration, or with no {@code declared} type the assignment, and one assignment per
+     * element; null for an array this cannot be done to.
+     */
     private static String fill(Parsed parsed, StatementTree statement, NewArrayTree made, String declared, String name) {
         if (made.getInitializers() == null || made.getInitializers().isEmpty() || made.getType() == null
                 || !made.getDimensions().isEmpty()) {
@@ -223,7 +235,7 @@ final class SourceForms {
         String inner = brackets < 0 ? "" : element.substring(brackets);
         String base = brackets < 0 ? element : element.substring(0, brackets);
         String indent = indent(parsed.text, parsed.start(statement));
-        StringBuilder out = new StringBuilder(declared).append(' ').append(name).append(" = new ").append(base)
+        StringBuilder out = new StringBuilder(declared == null ? "" : declared + " ").append(name).append(" = new ").append(base)
                 .append('[').append(made.getInitializers().size()).append(']').append(inner).append(';');
         int index = 0;
         for (ExpressionTree item : made.getInitializers()) {
@@ -301,6 +313,49 @@ final class SourceForms {
                     String indent = indent(text, parsed.start(statement));
                     parsed.edits.add(new Object[] {parsed.start(statement), parsed.end(statement),
                             prefix ? step + "\n" + indent + rest : rest + "\n" + indent + step});
+                }
+                return super.visitBlock(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /**
+     * {@code a = 0; b = 0;} as {@code b = a = 0;}. javac computes the value once for the second
+     * form and keeps a copy for each further target; a decompiler writes the statements out.
+     */
+    static String chain(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitBlock(BlockTree node, Void unused) {
+                List<AssignmentTree> run = new ArrayList<>();
+                List<StatementTree> statements = new ArrayList<>(node.getStatements());
+                statements.add(null);
+                for (StatementTree statement : statements) {
+                    AssignmentTree next = statement instanceof ExpressionStatementTree expression
+                            && expression.getExpression() instanceof AssignmentTree assignment
+                            && (assignment.getExpression() instanceof LiteralTree || assignment.getExpression() instanceof IdentifierTree)
+                            && parsed.within(statement, ranges) ? assignment : null;
+                    if (next != null && (run.isEmpty()
+                            || parsed.text(run.get(0).getExpression()).equals(parsed.text(next.getExpression())))) {
+                        run.add(next);
+                        continue;
+                    }
+                    if (run.size() > 1) {
+                        StringBuilder chained = new StringBuilder();
+                        for (int i = run.size() - 1; i >= 0; i--) {
+                            chained.append(parsed.text(run.get(i).getVariable())).append(" = ");
+                        }
+                        chained.append(parsed.text(run.get(0).getExpression()));
+                        parsed.edits.add(new Object[] {parsed.start(run.get(0)), parsed.end(run.get(run.size() - 1)), chained.toString()});
+                    }
+                    run.clear();
+                    if (next != null) {
+                        run.add(next);
+                    }
                 }
                 return super.visitBlock(node, unused);
             }

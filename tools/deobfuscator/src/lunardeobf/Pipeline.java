@@ -702,6 +702,7 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> SourceForms.arrayFills(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, differing(text, unit, compiled, result), true),
             (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, differing(text, unit, compiled, result), false),
+            (text, unit, originals, compiled, result) -> SourceForms.chain(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> DeclaredTypes.refine(text, originals, compiled, result));
 
     /** Where in the source the methods are whose code differs: {start, end} each. */

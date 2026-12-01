@@ -702,6 +702,7 @@ final class SelfTest {
                         a[i + 1] = a[i + 1] + 2 * i;
                         a[i] = a[i + 1] + 2;
                         int[] made = new int[]{1, i};
+                        a = new int[]{i, 3};
                         return new int[]{made[0]};
                     }
                 }
@@ -712,6 +713,7 @@ final class SelfTest {
                 "x = x + y becomes x += y, and only where both sides name the same thing");
         String filled = SourceForms.arrayFills(decompiled, everywhere);
         check(filled != null && filled.contains("int[] made = new int[2];") && filled.contains("made[1] = i;")
+                && filled.contains("a = new int[2];") && filled.contains("a[1] = 3;")
                 && filled.contains("int[] filled1 = new int[1];") && filled.contains("filled1[0] = made[0];")
                 && filled.contains("return filled1;"), "an array initializer becomes one assignment per element");
         check(SourceForms.compound(decompiled, List.of()) == null && SourceForms.arrayFills(decompiled, List.of()) == null,
@@ -720,6 +722,11 @@ final class SelfTest {
                 class ZzSteps {
                     int run(int[] a, int i) {
                         int first = a[++i];
+                        int low;
+                        int high;
+                        low = 238;
+                        high = 238;
+                        a[1] = low + high;
                         a[0] = a[i++];
                         i++;
                         return first + (i > 0 && a[i++] > 0 ? 1 : 0);
@@ -729,6 +736,9 @@ final class SelfTest {
         everywhere = List.of(new int[] {0, counting.length()});
         String before = SourceForms.splitIncrements(counting, everywhere, true);
         String after = SourceForms.splitIncrements(counting, everywhere, false);
+        String chained = SourceForms.chain(counting, everywhere);
+        check(chained != null && chained.contains("high = low = 238;") && chained.contains("a[1] = low + high;"),
+                "statements that assign the same value become one chained assignment");
         check(before != null && before.contains("i++;\n        int first = a[i];") && before.contains("a[0] = a[i++];")
                 && after != null && after.contains("a[0] = a[i];\n        i++;") && after.contains("int first = a[++i];")
                 && after.contains("a[i++] > 0 ? 1 : 0"), "an increment folded into a statement is moved before or behind it");
