@@ -456,21 +456,37 @@ final class Pipeline implements AutoCloseable {
      */
     private void provideOlderJdk() {
         boolean wanted = false;
+        boolean java8 = false;
         for (Ledger.Entry entry : ledger.entries.values()) {
             wanted |= entry.release >= 8 && entry.release <= 17;
+            java8 |= entry.release <= 8;
         }
         for (Jdk jdk : jdks) {
             wanted &= jdk.feature > 17;
+            java8 &= jdk.feature != 8;
         }
-        if (!wanted || !config.downloadJdk) {
+        if (!config.downloadJdk) {
             return;
         }
-        out.accept("No JDK 17 or older is installed, and classes built by an older javac compare best when one rebuilds them."
-                + "\nDownloading Temurin 17 (about 190 MB) into " + config.toolDir.resolve("jdks")
-                + "; jdkDownload=off in deobf.properties turns this off...");
-        Jdk fetched = JdkDownload.fetch(17, config.toolDir.resolve("jdks"), out);
+        Path directory = config.toolDir.resolve("jdks");
+        Jdk fetched = null;
+        if (wanted) {
+            out.accept("No JDK 17 or older is installed, and classes built by an older javac compare best when one rebuilds them."
+                    + "\nDownloading Temurin 17 (about 190 MB) into " + directory
+                    + "; jdkDownload=off in deobf.properties turns this off...");
+            fetched = JdkDownload.fetch(17, directory, out);
+        }
+        if (java8) {
+            // javac 9 and later cast an argument to the type a generic method is called with and close
+            // resources in another way; a class of Java 8 or older comes out the same only with javac 8.
+            out.accept("No JDK 8 is installed, and the JAR has classes built for Java 8 or older."
+                    + "\nDownloading Zulu 8 (about 100 MB) into " + directory
+                    + "; jdkDownload=off in deobf.properties turns this off...");
+            Jdk eight = JdkDownload.fetch(8, directory, out);
+            fetched = eight != null ? eight : fetched;
+        }
         if (fetched != null) {
-            jdks = Jdk.discover(config.jdkHomes, config.toolDir.resolve("jdks"));
+            jdks = Jdk.discover(config.jdkHomes, directory);
         }
     }
 
@@ -591,8 +607,9 @@ final class Pipeline implements AutoCloseable {
 
     private void attempt(String decompiler, List<String> pending) throws IOException {
         Set<String> open = new TreeSet<>(pending);
-        // The oldest JDK that can target the class's release, then for old class files the next one.
-        for (int round = 0; round < 2 && !open.isEmpty(); round++) {
+        // The oldest JDK that can target the class's release, then for old class files the next ones:
+        // a javac 8, one that still targets Java 7 and one that no longer does give three results.
+        for (int round = 0; round < 3 && !open.isEmpty(); round++) {
             Map<String, CompletableFuture<Void>> running = new LinkedHashMap<>();
             AtomicInteger done = new AtomicInteger();
             AtomicInteger verified = new AtomicInteger();
@@ -890,7 +907,7 @@ final class Pipeline implements AutoCloseable {
         Ledger.Entry entry = ledger.entries.get(unit);
         List<Target> candidates = targets(entry.release);
         // Old class files are the ones where it is unclear which javac built them.
-        return candidates.subList(0, Math.min(candidates.size(), entry.release <= 8 ? 2 : 1));
+        return candidates.subList(0, Math.min(candidates.size(), entry.release <= 8 ? 3 : 1));
     }
 
     private boolean mixUnit(String unit) throws IOException {
