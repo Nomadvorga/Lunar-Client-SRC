@@ -808,7 +808,8 @@ final class Pipeline implements AutoCloseable {
     /** One round of mending; lambda types first, because javac's other complaints often follow from them. */
     private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
         return lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome) || lambdaCasts.apply(source, unit, outcome, () -> originals(unit))
-                || SourceRepair.apply(source, outcome) || RawArrays.apply(source, outcome) || inferLocals(source, outcome)
+                || SourceRepair.apply(source, outcome) || RawArrays.apply(source, outcome) || unbindPatterns(source, outcome)
+                || inferLocals(source, outcome)
                 || dropRejectedCasts(source, outcome) || RawDiamonds.apply(source, outcome) || dropRawReceivers(source, outcome);
     }
 
@@ -860,6 +861,20 @@ final class Pipeline implements AutoCloseable {
             Files.writeString(source, lowered, StandardCharsets.UTF_8);
             return true;
         } catch (IOException e) {
+            return false;
+        }
+    }
+
+    /** For a source that uses a pattern's variable behind its statement: the variable gets a declaration of its own. */
+    private boolean unbindPatterns(Path source, CompilePool.Outcome outcome) {
+        try {
+            String mended = SourceRepair.withoutEscapingPatterns(Files.readString(source, StandardCharsets.UTF_8), outcome);
+            if (mended == null) {
+                return false;
+            }
+            Files.writeString(source, mended, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
             return false;
         }
     }
@@ -1168,7 +1183,20 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> ReturnedLocals.refine(text, aroundLambdas(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> LocalTypes.widenUnset(text),
             // The same number of checks at other places: a cast written at the use instead of at the declaration.
-            (text, unit, originals, compiled, result) -> SourceForms.castLocals(text, differing(text, unit, compiled, result)));
+            (text, unit, originals, compiled, result) -> SourceForms.castLocals(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> OrderForms.inlineTemporaries(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> OrderForms.capturedConstants(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> OrderForms.explicitBreaks(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> {
+                // A jump more, a default less and a copy more in one switch: none alone brings the method closer.
+                String left = OrderForms.explicitBreaks(text, differing(text, unit, compiled, result));
+                left = left != null ? left : text;
+                String bare = OrderForms.unsharedDefaults(left, differing(left, unit, compiled, result));
+                bare = bare != null ? bare : left;
+                String chained = OrderForms.chainCases(bare, differing(bare, unit, compiled, result));
+                return chained != null ? chained : bare;
+            },
+            (text, unit, originals, compiled, result) -> OrderForms.unsharedDefaults(text, differing(text, unit, compiled, result)));
 
     private static final Pattern NULL_CHECK = Pattern.compile("\\G\\s*(?:java\\.util\\.)?Objects\\.requireNonNull\\(\\w+\\);");
 
@@ -1430,7 +1458,25 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> SourceForms.hoistIterated(text, partingNow.get(), "Iterable"),
             (text, unit, originals, compiled, result) -> DeadStores.set(text, partingNow.get(), originals, result),
             (text, unit, originals, compiled, result) -> DeadStores.unset(text, partingNow.get()),
-            (text, unit, originals, compiled, result) -> DeadStores.splitAssigned(text, partingNow.get()));
+            (text, unit, originals, compiled, result) -> DeadStores.splitAssigned(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> OrderForms.inlineTemporaries(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> OrderForms.regroup(text, partingNow.get(), 0),
+            (text, unit, originals, compiled, result) -> OrderForms.regroup(text, partingNow.get(), 1),
+            (text, unit, originals, compiled, result) -> OrderForms.regroup(text, partingNow.get(), 2),
+            (text, unit, originals, compiled, result) -> OrderForms.lostWidening(text, partingNow.get(), "double"),
+            (text, unit, originals, compiled, result) -> OrderForms.lostWidening(text, partingNow.get(), "long"),
+            (text, unit, originals, compiled, result) -> OrderForms.constantFields(text, partingNow.get(), 0),
+            (text, unit, originals, compiled, result) -> OrderForms.constantFields(text, partingNow.get(), 1),
+            (text, unit, originals, compiled, result) -> OrderForms.constantFields(text, partingNow.get(), 2),
+            (text, unit, originals, compiled, result) -> OrderForms.constantFields(text, partingNow.get(), 3),
+            (text, unit, originals, compiled, result) -> OrderForms.unchain(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> OrderForms.floatFirst(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> OrderForms.chainNamed(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> OrderForms.castNewArrays(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> OrderForms.iteratedAs(text, partingNow.get(), "java.util.List"),
+            (text, unit, originals, compiled, result) -> OrderForms.iteratedAs(text, partingNow.get(), "java.util.Collection"),
+            (text, unit, originals, compiled, result) -> OrderForms.returnAfterTry(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> OrderForms.chainCases(text, partingNow.get()));
 
     /** Where in the source the methods are whose code differs: {start, end} each. */
     private static List<int[]> differing(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {

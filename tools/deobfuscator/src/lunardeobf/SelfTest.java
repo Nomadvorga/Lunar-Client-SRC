@@ -322,6 +322,7 @@ final class SelfTest {
             lambdaCasts(temp);
             localTypes();
             sourceForms();
+            orderForms();
             rejectedCasts();
             staticInit();
             fieldInit(temp);
@@ -1204,6 +1205,142 @@ final class SelfTest {
         check(field.size() == 1 && members.text.substring(field.get(0).start, field.get(0).end).endsWith("};")
                 && members.atLine(4) == field.get(0) && members.find("ZzCurves", SourceSplicer.FIELD + "plain", null).isEmpty(),
                 "a field with an initializer is found as a member, for the anonymous class it creates");
+    }
+
+    /** The spellings of {@link OrderForms}, each on the shape it is for. */
+    private static void orderForms() {
+        String order = """
+                class ZzOrder {
+                  private final int limit = 3;
+                  private final float size = 1048.0F;
+                  int[] a;
+                  void draw(float x, float w, int[] b, int at) {
+                    int n = 0;
+                    float var10001 = x + w;
+                    n += 56;
+                    this.put(var10001 - n, 1.0F);
+                    var10001 = x + w;
+                    n += 56;
+                    this.put(var10001 - n, 2.0F);
+                    int var10002 = at++;
+                    b[n + var10002] += 4;
+                    int var10003 = at;
+                    at++;
+                    b[n + var10003] = 0;
+                  }
+                  void put(float x, float y) {
+                  }
+                  float area(int side, long time, java.util.List<String> all, double sum) {
+                    int hour = ((int)((int)(time / 1000L)) + 6) % 24;
+                    int packed = hour << 8 | 192 | side >> 6;
+                    sum /= all.size();
+                    double rows = Math.ceil(all.size() / 9.0);
+                    return side * 16 * side * 16;
+                  }
+                  int sized(Object in) {
+                    final byte width = 56;
+                    Runnable user = new Runnable() {
+                      public void run() {
+                        System.out.println(width);
+                      }
+                    };
+                    short big = 1048;
+                    int x;
+                    int y;
+                    y = x = 0;
+                    for (String word : ((Iterable<String>)(Iterable)(in))) {
+                      x++;
+                    }
+                    return 3;
+                  }
+                  boolean play(int which, int v) {
+                    int p = 0;
+                    int q = 0;
+                    switch (which) {
+                      case 1:
+                        p = v;
+                      case 2:
+                      default:
+                        break;
+                      case 3:
+                        p = v;
+                        q = v;
+                    }
+                    try {
+                      this.put(p, q);
+                      return true;
+                    } catch (RuntimeException e) {
+                      return false;
+                    }
+                  }
+                  static final Class<? extends Number>[] KINDS = new Class[]{Integer.class};
+                }
+                """;
+        List<int[]> whole = List.of(new int[] {0, order.length()});
+        SourceForms.Touching all = new SourceForms.Touching();
+        all.add(new int[] {0, order.length()});
+        String inlined = OrderForms.inlineTemporaries(order, whole);
+        check(inlined != null && inlined.contains("this.put(x + w - (n += 56), 1.0F);") && inlined.contains("this.put(x + w - (n += 56), 2.0F);")
+                && inlined.contains("b[n + at++] += 4;") && inlined.contains("b[n + at++] = 0;") && !inlined.contains("var1000"),
+                "a decompiler's stack temporary is written where it is used, with the step that stood between");
+        SourceForms.Touching first = new SourceForms.Touching();
+        first.add(new int[] {order.indexOf("float var10001"), order.indexOf("float var10001") + 10});
+        String both = OrderForms.inlineTemporaries(order, first);
+        check(both != null && both.contains("- (n += 56), 2.0F);") && both.contains("int var10002 = at++;"),
+                "a temporary that is declared at the place goes at all its places, and no other temporary with it");
+        String grouped = OrderForms.regroup(order, all, 0);
+        String groupedNext = OrderForms.regroup(order, all, 1);
+        check(grouped != null && grouped.contains("hour << 8 | (192 | side >> 6);") && groupedNext != null
+                && groupedNext.contains("return side * 16 * (side * 16);") && OrderForms.regroup(order, all, 9) == null,
+                "a run of one operator gets one group of its later operands at a time");
+        String widened = OrderForms.lostWidening(order, all, "double");
+        check(widened != null && widened.contains("((int)((double)((int)(time / 1000L))) + 6) % 24"), "a cast of a cast to the same type gets a wider one between");
+        String captured = OrderForms.capturedConstants(order, whole);
+        check(captured != null && captured.contains("    int width = 56;") && captured.contains("private final int limit = 3;"),
+                "a final local that starts with a constant is declared plain, and int for a narrow guess");
+        String fields = OrderForms.constantFields(order, all, 0);
+        check(fields != null && fields.contains("return this.limit;") && fields.contains("short big = (int)this.size;")
+                && fields.contains("private final int limit = 3;") && fields.contains("new Class[]{Integer.class}"),
+                "a constant that a final field of the object holds is read from the field");
+        String lastField = OrderForms.constantFields(order, all, 3);
+        check(lastField != null && lastField.contains("return this.limit;") && lastField.contains("short big = 1048;"), "or only at one of its places");
+        String apart = OrderForms.unchain(order, all);
+        check(apart != null && apart.contains("    x = 0;\n    y = 0;"), "a chained assignment is written as one statement for each target");
+        String floated = OrderForms.floatFirst(order, all);
+        check(floated != null && floated.contains("sum /= (float)all.size();") && floated.contains("Math.ceil((float)all.size() / 9.0)"),
+                "a whole number beside a double is made a float first");
+        String named = OrderForms.chainNamed("class ZzKind {\n  Thread.State kind;\n  void set(ZzKind o) {\n    Thread.State mine;\n"
+                + "    mine = Thread.State.NEW;\n    o.kind = Thread.State.NEW;\n  }\n}\n", List.of(new int[] {0, 140}));
+        check(named != null && named.contains("o.kind = mine = Thread.State.NEW;"), "two targets set to one static field are set in one statement");
+        String cast = OrderForms.castNewArrays(order, all);
+        check(cast != null && cast.contains("KINDS = (Class<? extends Number>[])new Class[]{Integer.class};"), "a raw array for a generic array type is cast to it");
+        String listed = OrderForms.iteratedAs(order, all, "java.util.List");
+        check(listed != null && listed.contains("for (String word : ((java.util.List<String>)(java.util.List)(in))) {"),
+                "the cast on what a loop goes through names the collection");
+        String after = OrderForms.returnAfterTry(order, all);
+        check(after != null && after.contains("this.put(p, q);\n    } catch (RuntimeException e) {\n      return false;\n    }\n    return true;"),
+                "a constant returned at the end of a try block is returned behind the handlers that leave");
+        String broken = OrderForms.explicitBreaks(order, whole);
+        check(broken != null && broken.contains("case 1:\n        p = v;\n        break;\n      case 2:"), "a case that runs on into a break gets its own");
+        String bare = OrderForms.unsharedDefaults(order, whole);
+        check(bare != null && bare.contains("case 2:\n        break;\n      case 3:") && !bare.contains("default:"),
+                "a default that only shares another case's break goes");
+        String chainedCase = OrderForms.chainCases(order, whole);
+        check(chainedCase != null && chainedCase.contains("case 3:\n        q = p = v;"), "assignments of one value in a case are chained");
+        String escaping = "class ZzBus {\n  Class<?> of(Object in) {\n    if (in instanceof Class kind) {\n      in = null;\n    } else {\n"
+                + "      kind = in.getClass();\n    }\n    return kind;\n  }\n}\n";
+        CompilePool.Outcome unknown = new CompilePool.Outcome(false, 1, "compiler.err.cant.resolve.location", "");
+        unknown.diagnostics.add(new String[] {"compiler.err.cant.resolve.location", Integer.toString(escaping.indexOf("kind = in")),
+                Integer.toString(escaping.indexOf("kind = in") + 4), "cannot find symbol   symbol:   variable kind   location: class ZzBus"});
+        String unbound = SourceRepair.withoutEscapingPatterns(escaping, unknown);
+        check(unbound != null && unbound.contains("    Class kind;\n    if (in instanceof Class) {\n       kind = (Class)in;\n      in = null;")
+                && SourceRepair.withoutEscapingPatterns(unbound, unknown) == null,
+                "a pattern's variable that is used behind its statement gets a declaration and a cast of its own");
+        String cut = "    ZzBus.Entry<String> made = make();";
+        check("ZzBus.Entry".equals(SourceRepair.declared(cut, cut.indexOf("make()"))) && SourceRepair.declared(cut, 8) == null,
+                "the type of a declaration is read from in front of its initializer");
+        check(OrderForms.inlineTemporaries(order, List.of()) == null && OrderForms.regroup(order, List.of(), 0) == null
+                && OrderForms.constantFields(order, List.of(), 0) == null, "nothing changes outside the given ranges");
     }
 
     /** Lambdas get their types back from the class file, and the result is the same class. */

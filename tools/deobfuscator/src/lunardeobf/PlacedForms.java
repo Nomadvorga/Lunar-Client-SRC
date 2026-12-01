@@ -322,11 +322,13 @@ final class PlacedForms {
             @Override public Void visitMethod(MethodTree method, Void unused) {
                 // By the name of each local cast to a narrow type at the place: that type.
                 Map<String, PrimitiveTypeTree> wanted = new java.util.HashMap<>();
+                Map<String, Integer> castAt = new java.util.HashMap<>();
                 new TreeScanner<Void, Void>() {
                     @Override public Void visitTypeCast(TypeCastTree cast, Void ignored) {
                         if (cast.getType() instanceof PrimitiveTypeTree type && narrow(type)
                                 && SourceForms.bare(cast.getExpression()) instanceof IdentifierTree name && parsed.within(cast, ranges)) {
                             wanted.put(name.getName().toString(), type);
+                            castAt.put(name.getName().toString(), parsed.start(cast));
                         }
                         return super.visitTypeCast(cast, ignored);
                     }
@@ -337,6 +339,8 @@ final class PlacedForms {
                             PrimitiveTypeTree cast = wanted.get(variable.getName().toString());
                             if (cast != null && variable.getType() instanceof PrimitiveTypeTree type
                                     && type.getPrimitiveTypeKind() == (narrowing ? TypeKind.INT : cast.getPrimitiveTypeKind())
+                                    && (around.isEmpty() || parsed.start(around.peek()) <= castAt.get(variable.getName().toString())
+                                            && parsed.end(around.peek()) >= castAt.get(variable.getName().toString()))
                                     && edited.add(parsed.start(type))) {
                                 // javac takes a constant that fits for a narrow local, but not a choice between two.
                                 boolean chosen = narrowing && SourceForms.bare(variable.getInitializer()) instanceof ConditionalExpressionTree;
@@ -349,6 +353,16 @@ final class PlacedForms {
                                 }
                             }
                             return super.visitVariable(variable, ignored);
+                        }
+
+                        // A local of the same name in another lambda of the method is another local.
+                        private final java.util.ArrayDeque<BlockTree> around = new java.util.ArrayDeque<>();
+
+                        @Override public Void visitBlock(BlockTree block, Void ignored) {
+                            around.push(block);
+                            super.visitBlock(block, ignored);
+                            around.pop();
+                            return null;
                         }
 
                         @Override public Void visitClass(ClassTree inner, Void ignored) {

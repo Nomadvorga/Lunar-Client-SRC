@@ -88,6 +88,54 @@ final class SourceRepair {
         return -1;
     }
 
+    private static final Pattern DECLARED = Pattern.compile("(?:^|\\s)((?:[\\w$]+\\.)*[\\w$]+)(?:<[^;=()]*>)?((?:\\[\\])*) [\\w$]+ = $");
+
+    /**
+     * The raw type of the local whose initializer starts at the given place, null when no declaration
+     * stands in front of it: what a value is cast to when javac's message was cut off inside the type's name.
+     */
+    static String declared(String text, int start) {
+        Matcher m = DECLARED.matcher(text.substring(text.lastIndexOf('\n', Math.max(0, start - 1)) + 1, start));
+        return m.find() ? m.group(1) + m.group(2) : null;
+    }
+
+    private static final Pattern MISSING = Pattern.compile("symbol:\\s+variable ([\\w$]+)");
+
+    /**
+     * {@code if (x instanceof T v) { .. } else { v = ..; }} with {@code v} used behind it, as
+     * {@code T v; if (x instanceof T) { v = (T)x; .. } else { v = ..; }}: a decompiler takes the
+     * test and the cast for a pattern although the variable lives on after the statement, where
+     * javac does not know a pattern's variable. Null when no missing variable is one of a pattern.
+     */
+    static String withoutEscapingPatterns(String text, CompilePool.Outcome outcome) {
+        java.util.TreeMap<Integer, String[]> edits = new java.util.TreeMap<>();
+        for (String[] d : outcome.diagnostics) {
+            Matcher missing = d[0].equals("compiler.err.cant.resolve.location") && d[3] != null ? MISSING.matcher(d[3]) : null;
+            int start = Integer.parseInt(d[1]);
+            if (missing == null || !missing.find() || start < 0 || start > text.length()) {
+                continue;
+            }
+            Matcher test = Pattern.compile("(?m)^([ \\t]*)if \\(([\\w$]+) instanceof ([\\w.$]+(?:<[^()]*>)?) "
+                    + Pattern.quote(missing.group(1)) + "\\) \\{").matcher(text.substring(0, start));
+            String[] edit = null;
+            int at = -1;
+            while (test.find()) {
+                at = test.start();
+                edit = new String[] {Integer.toString(test.end()), test.group(1) + test.group(3) + " " + missing.group(1) + ";\n"
+                        + test.group(1) + "if (" + test.group(2) + " instanceof " + test.group(3) + ") {\n" + test.group(1) + "   "
+                        + missing.group(1) + " = (" + test.group(3) + ")" + test.group(2) + ";"};
+            }
+            if (edit != null) {
+                edits.put(at, edit);
+            }
+        }
+        StringBuilder out = new StringBuilder(text);
+        for (java.util.Map.Entry<Integer, String[]> edit : edits.descendingMap().entrySet()) {
+            out.replace(edit.getKey(), Integer.parseInt(edit.getValue()[0]), edit.getValue()[1]);
+        }
+        return edits.isEmpty() ? null : out.toString();
+    }
+
     /** Rewrites {@code source} in place. False when none of the errors is one this class can mend. */
     static boolean apply(Path source, CompilePool.Outcome outcome) {
         if (outcome.diagnostics.isEmpty()) {
@@ -143,6 +191,12 @@ final class SourceRepair {
                         // The original had a cast here that generics made implicit; they are gone from
                         // the declaration the decompiler saw, so the cast is spelled out.
                         String type = m.group(2).trim();
+                        if (type.endsWith(".")) {
+                            type = declared(text, start);
+                            if (type == null) {
+                                continue;
+                            }
+                        }
                         int lineStart = text.lastIndexOf('\n', start) + 1;
                         if (FOR_EACH.matcher(text.substring(lineStart, start)).matches()) {
                             // In "for (T x : items)" javac complains about the items, but it is their
