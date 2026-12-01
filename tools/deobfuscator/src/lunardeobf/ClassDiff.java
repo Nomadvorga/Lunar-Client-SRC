@@ -76,7 +76,10 @@ import org.objectweb.asm.util.Printer;
  *     the source was compiled for the oldest release available;
  * <li>annotation-retention: the same annotation kept for the runtime on one side and not on the
  *     other. That is decided where the annotation is declared, and a library built against another
- *     version of it has what that version said.
+ *     version of it has what that version said;
+ * <li>concat-conversion: javac 19 and later, and the updates of older ones, turn an operand of a
+ *     string concatenation into a string with String.valueOf before they pass it on; earlier ones
+ *     pass the operand itself. The result is the same string.
  * </ul>
  */
 final class ClassDiff {
@@ -98,6 +101,7 @@ final class ClassDiff {
     static final String TEMPORARY_LOCALS = "temporary-locals";
     static final String REPEATED_LOAD = "repeated-load";
     static final String ANNOTATION_RETENTION = "annotation-retention";
+    static final String CONCAT_CONVERSION = "concat-conversion";
 
     /** What the comparison may assume about how the unit was compiled and about classes outside it. */
     static final class Rules {
@@ -1010,7 +1014,11 @@ final class ClassDiff {
     /** Where the last control-flow comparison gave up, for the report. */
     private String flowProblem;
 
-    private void compareCode(MethodNode ma, MethodNode mb) {
+    private void compareCode(MethodNode ma, MethodNode compiled) {
+        MethodNode mb = withoutEagerConcat(ma, compiled);
+        if (mb != compiled) {
+            tolerate(CONCAT_CONVERSION);
+        }
         Code ca = new Code(ma);
         Code cb = new Code(mb);
         String[] problem = linearProblem(ma, mb, ca, cb);
@@ -1019,6 +1027,78 @@ final class ClassDiff {
             if (!flowEquivalent(ma, mb, ca, cb)) {
                 diff(problem[0], problem[1] + (flowProblem == null ? "" : "; " + flowProblem));
             }
+        }
+    }
+
+    private static List<InvokeDynamicInsnNode> concatenations(MethodNode method) {
+        List<InvokeDynamicInsnNode> out = new ArrayList<>();
+        for (AbstractInsnNode insn : method.instructions) {
+            if (insn instanceof InvokeDynamicInsnNode indy && indy.bsm.getOwner().equals("java/lang/invoke/StringConcatFactory")) {
+                out.add(indy);
+            }
+        }
+        return out;
+    }
+
+    /**
+     * Where the original hands an object to a string concatenation and the compiled method hands
+     * over {@code String.valueOf(object)}: a copy of the compiled method without that call. The
+     * compiled method itself when the two do not differ in this way.
+     */
+    private static MethodNode withoutEagerConcat(MethodNode original, MethodNode compiled) {
+        List<InvokeDynamicInsnNode> wanted = concatenations(original);
+        List<InvokeDynamicInsnNode> found = concatenations(compiled);
+        if (wanted.isEmpty() || wanted.size() != found.size()) {
+            return compiled;
+        }
+        boolean differs = false;
+        for (int i = 0; i < wanted.size(); i++) {
+            differs |= !wanted.get(i).desc.equals(found.get(i).desc);
+        }
+        if (!differs) {
+            return compiled;
+        }
+        MethodNode copy = new MethodNode(Opcodes.ASM9, compiled.access, compiled.name, compiled.desc, compiled.signature,
+                compiled.exceptions.toArray(new String[0]));
+        compiled.accept(copy);
+        List<InvokeDynamicInsnNode> copies = concatenations(copy);
+        try {
+            org.objectweb.asm.tree.analysis.Frame<org.objectweb.asm.tree.analysis.SourceValue>[] frames =
+                    new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.SourceInterpreter())
+                            .analyze("java/lang/Object", copy);
+            List<AbstractInsnNode> conversions = new ArrayList<>();
+            for (int i = 0; i < copies.size(); i++) {
+                InvokeDynamicInsnNode indy = copies.get(i);
+                Type[] have = Type.getArgumentTypes(indy.desc);
+                Type[] want = Type.getArgumentTypes(wanted.get(i).desc);
+                if (have.length != want.length) {
+                    return compiled;
+                }
+                org.objectweb.asm.tree.analysis.Frame<org.objectweb.asm.tree.analysis.SourceValue> frame =
+                        frames[copy.instructions.indexOf(indy)];
+                for (int arg = 0; arg < have.length; arg++) {
+                    if (have[arg].equals(want[arg])) {
+                        continue;
+                    }
+                    if (frame == null || !have[arg].getDescriptor().equals("Ljava/lang/String;") || want[arg].getSort() < Type.ARRAY) {
+                        return compiled;
+                    }
+                    Set<AbstractInsnNode> sources = frame.getStack(frame.getStackSize() - have.length + arg).insns;
+                    if (sources.size() != 1 || !(sources.iterator().next() instanceof MethodInsnNode call)
+                            || call.getOpcode() != Opcodes.INVOKESTATIC || !call.owner.equals("java/lang/String")
+                            || !call.name.equals("valueOf") || !call.desc.equals("(Ljava/lang/Object;)Ljava/lang/String;")) {
+                        return compiled;
+                    }
+                    conversions.add(call);
+                }
+                indy.desc = wanted.get(i).desc;
+            }
+            for (AbstractInsnNode conversion : conversions) {
+                copy.instructions.remove(conversion);
+            }
+            return copy;
+        } catch (org.objectweb.asm.tree.analysis.AnalyzerException | RuntimeException e) {
+            return compiled;
         }
     }
 

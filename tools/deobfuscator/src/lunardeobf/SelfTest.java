@@ -297,6 +297,9 @@ final class SelfTest {
             localTypes();
             sourceForms();
             staticInit();
+            concatConversion(temp);
+            declaredTypes(temp);
+            standIns(temp);
             lostAnnotations(temp);
         } finally {
             Pipeline.deleteTree(temp);
@@ -732,6 +735,119 @@ final class SelfTest {
     }
 
     /** Lambdas get their types back from the class file, and the result is the same class. */
+    private static void concatConversion(Path temp) throws IOException {
+        byte[] bytes = compile(temp.resolve("concat-src"), temp.resolve("concat"), Map.of("zzdemo/ZzConcat.java", """
+                package zzdemo;
+                public class ZzConcat {
+                    String zzText(Object value, String unit, int count) {
+                        return "v=" + value + unit + count;
+                    }
+                }
+                """)).get("zzdemo/ZzConcat");
+        ClassNode compiled = ClassDiff.read(bytes);
+        ClassNode older = ClassDiff.read(bytes);
+        ClassNode other = ClassDiff.read(bytes);
+        boolean eager = false;
+        for (ClassNode node : List.of(older, other)) {
+            for (MethodNode method : node.methods) {
+                for (AbstractInsnNode insn : method.instructions.toArray()) {
+                    if (insn instanceof org.objectweb.asm.tree.MethodInsnNode call && call.name.equals("valueOf")) {
+                        method.instructions.remove(call);
+                        eager = true;
+                    } else if (insn instanceof InvokeDynamicInsnNode indy) {
+                        indy.desc = node == older ? "(Ljava/lang/Object;Ljava/lang/String;I)Ljava/lang/String;"
+                                : "(Ljava/lang/Object;Ljava/lang/Object;I)Ljava/lang/String;";
+                    }
+                }
+            }
+        }
+        if (!eager) {
+            // This javac still passes the operand itself; there is nothing to tell apart.
+            return;
+        }
+        ClassDiff.Result result = ClassDiff.compare(Map.of(older.name, older), Map.of(compiled.name, compiled));
+        check(result.matches() && result.tolerated.contains(ClassDiff.CONCAT_CONVERSION),
+                "String.valueOf on a concatenation operand, as newer javac adds it, is an allowance");
+        check(!ClassDiff.compare(Map.of(other.name, other), Map.of(compiled.name, compiled)).matches(),
+                "a concatenation of other operand types is reported");
+    }
+
+    private static void declaredTypes(Path temp) throws IOException {
+        String written = """
+                package zzdemo;
+                import java.util.ArrayList;
+                import java.util.EnumMap;
+                import java.util.List;
+                import java.util.Map;
+                import java.util.concurrent.TimeUnit;
+                import java.util.function.Supplier;
+                public class ZzLocals {
+                    Supplier<Integer> zzSize(String name) {
+                        List<String> names = new ArrayList<>();
+                        names.add(name);
+                        return () -> names.size();
+                    }
+                    Object zzUnits() {
+                        Map<TimeUnit, String> units = new EnumMap<>(TimeUnit.class);
+                        units.put(TimeUnit.DAYS, "d");
+                        return units;
+                    }
+                }
+                """;
+        String decompiled = written.replace("List<String> names", "ArrayList<String> names")
+                .replace("Map<TimeUnit, String> units", "EnumMap<TimeUnit, String> units");
+        ClassNode original = ClassDiff.read(compile(temp.resolve("locals-a-src"), temp.resolve("locals-a"),
+                Map.of("zzdemo/ZzLocals.java", written)).get("zzdemo/ZzLocals"));
+        ClassNode narrow = ClassDiff.read(compile(temp.resolve("locals-b-src"), temp.resolve("locals-b"),
+                Map.of("zzdemo/ZzLocals.java", decompiled)).get("zzdemo/ZzLocals"));
+        ClassDiff.Result before = ClassDiff.compare(Map.of(original.name, original), Map.of(narrow.name, narrow));
+        check(!before.matches(), "a local declared as the class it is created as is reported where that shows");
+        String mended = DeclaredTypes.refine(decompiled, Map.of(original.name, original), Map.of(narrow.name, narrow), before);
+        boolean same = mended != null;
+        if (same) {
+            ClassNode rebuilt = ClassDiff.read(compile(temp.resolve("locals-c-src"), temp.resolve("locals-c"),
+                    Map.of("zzdemo/ZzLocals.java", mended)).get("zzdemo/ZzLocals"));
+            ClassDiff.Result after = ClassDiff.compare(Map.of(original.name, original), Map.of(rebuilt.name, rebuilt));
+            same = after.matches();
+            if (!same) {
+                System.out.println("          " + after.diffs);
+            }
+        }
+        check(same, "such a local is declared with the type the original uses it as");
+        if (!same) {
+            System.out.println("          " + String.valueOf(mended).replace("\n", "\n          "));
+        }
+    }
+
+    private static void standIns(Path temp) throws IOException {
+        Map<String, byte[]> classes = compile(temp.resolve("standin-src"), temp.resolve("standin"), Map.of(
+                "ext/Plugin.java", "package ext; public interface Plugin { }",
+                "ext/Mode.java", "package ext; public enum Mode implements Plugin { FAST }",
+                "ext/Base.java", "package ext; public class Base { }",
+                "ext/Leaf.java", "package ext; public class Leaf extends Base { }",
+                "demo/User.java", """
+                        package demo;
+                        public class User {
+                            ext.Plugin[] plugins() {
+                                return new ext.Plugin[] {ext.Mode.FAST};
+                            }
+                            ext.Base base() {
+                                return new ext.Leaf();
+                            }
+                        }
+                        """));
+        JarIndex index = JarIndex.of(Map.of("demo/User", classes.get("demo/User")));
+        Mapping mapping = Mapping.build(index, new Names(Names.DEFAULT_OBF_PATTERN), Mapping.Hints.NONE, Set.of());
+        Path jar = temp.resolve("standins.jar");
+        Stubs.write(index, mapping, Set.of("ext/Plugin", "ext/Mode", "ext/Base", "ext/Leaf"), jar);
+        try (java.util.jar.JarFile written = new java.util.jar.JarFile(jar.toFile())) {
+            ClassNode mode = ClassDiff.read(written.getInputStream(written.getEntry("ext/Mode.class")).readAllBytes());
+            ClassNode leaf = ClassDiff.read(written.getInputStream(written.getEntry("ext/Leaf.class")).readAllBytes());
+            check((mode.superName.equals("ext/Plugin") || mode.interfaces.contains("ext/Plugin")) && leaf.superName.equals("ext/Base"),
+                    "a stand-in class extends what its values are used as without a cast");
+        }
+    }
+
     private static void staticInit() {
         String mended = StaticInit.interleave("""
                 package zzdemo;

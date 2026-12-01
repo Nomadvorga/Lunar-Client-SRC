@@ -32,7 +32,7 @@ import org.objectweb.asm.tree.ClassNode;
  */
 final class Pipeline implements AutoCloseable {
     /** Bump when the mapping or comparison rules change, so old ledgers are not trusted. */
-    static final String FORMAT = "7";
+    static final String FORMAT = "8";
 
     final Config config;
     final Consumer<String> out;
@@ -159,7 +159,7 @@ final class Pipeline implements AutoCloseable {
      */
     private Set<String> externals(Names names, String jarHash) throws IOException {
         Path cache = config.work.resolve("externals.txt");
-        String key = jarHash + "/" + config.obfPattern;
+        String key = jarHash + "/" + config.obfPattern + "/" + FORMAT;
         if (Files.isRegularFile(cache)) {
             List<String> lines = Files.readAllLines(cache, StandardCharsets.UTF_8);
             if (!lines.isEmpty() && lines.get(0).equals(key)) {
@@ -546,7 +546,7 @@ final class Pipeline implements AutoCloseable {
 
     private void attempt(String decompiler, List<String> pending) throws IOException {
         Set<String> open = new TreeSet<>(pending);
-        // Two compilers per class: the oldest JDK that can target its release, then the next one.
+        // The oldest JDK that can target the class's release, then for old class files the next one.
         for (int round = 0; round < 2 && !open.isEmpty(); round++) {
             Map<String, CompletableFuture<Void>> running = new LinkedHashMap<>();
             AtomicInteger done = new AtomicInteger();
@@ -569,7 +569,8 @@ final class Pipeline implements AutoCloseable {
                     }
                     continue;
                 }
-                if (round >= candidates.size()) {
+                // A second javac pays off for old class files only; for newer ones it repeats the first one's result.
+                if (round >= candidates.size() || round > 0 && entry.release > 8) {
                     continue;
                 }
                 Jdk jdk = candidates.get(round).jdk();
@@ -700,7 +701,8 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> SourceForms.compound(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.arrayFills(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, differing(text, unit, compiled, result), true),
-            (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, differing(text, unit, compiled, result), false));
+            (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, differing(text, unit, compiled, result), false),
+            (text, unit, originals, compiled, result) -> DeclaredTypes.refine(text, originals, compiled, result));
 
     /** Where in the source the methods are whose code differs: {start, end} each. */
     private static List<int[]> differing(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {

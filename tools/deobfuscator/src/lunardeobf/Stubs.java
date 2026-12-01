@@ -27,6 +27,11 @@ import org.objectweb.asm.tree.InvokeDynamicInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.TryCatchBlockNode;
+import org.objectweb.asm.tree.analysis.Analyzer;
+import org.objectweb.asm.tree.analysis.AnalyzerException;
+import org.objectweb.asm.tree.analysis.BasicInterpreter;
+import org.objectweb.asm.tree.analysis.BasicValue;
+import org.objectweb.asm.tree.analysis.Frame;
 
 /**
  * Stand-ins for classes the JAR refers to but neither it nor any library provides. Each one
@@ -62,6 +67,8 @@ final class Stubs {
         /** Annotation element to one constant seen as its value, for elements of an enum type. */
         final Map<String, String> enumConstants = new TreeMap<>();
         final Set<String> members = new java.util.TreeSet<>();
+        /** Types a value of this class is stored, passed or returned as without a cast. */
+        final Set<String> assignedTo = new java.util.TreeSet<>();
 
         synchronized void field(String name, String desc, boolean isStatic) {
             fields.merge(name + " " + desc, isStatic, (a, b) -> a || b);
@@ -89,7 +96,8 @@ final class Stubs {
         Map<String, byte[]> classes = new TreeMap<>();
         for (Map.Entry<String, Use> e : uses.entrySet()) {
             // Built with the names the JAR uses, then renamed like the JAR itself.
-            classes.put(mapping.mapClass(e.getKey()), JarRemapper.remapClass(build(e.getKey(), e.getValue(), uses), mapping, false));
+            classes.put(mapping.mapClass(e.getKey()),
+                    JarRemapper.remapClass(build(e.getKey(), e.getValue(), uses, index), mapping, false));
         }
         JarRemapper.writeJar(classes, jar);
         return classes.size();
@@ -189,7 +197,128 @@ final class Stubs {
                     }
                 }
             }
+            if (yieldsMissing(method, uses)) {
+                assignments(node.name, method, uses);
+            }
         }
+    }
+
+    private static boolean missing(Type type, Map<String, Use> uses) {
+        return type.getSort() == Type.OBJECT && uses.containsKey(type.getInternalName());
+    }
+
+    /** Whether the method ever has a value typed as a missing class in its hands. */
+    private static boolean yieldsMissing(MethodNode method, Map<String, Use> uses) {
+        for (Type parameter : Type.getArgumentTypes(method.desc)) {
+            if (missing(parameter, uses)) {
+                return true;
+            }
+        }
+        for (AbstractInsnNode insn : method.instructions) {
+            if (insn instanceof FieldInsnNode access && missing(Type.getType(access.desc), uses)
+                    || insn instanceof MethodInsnNode call && missing(Type.getReturnType(call.desc), uses)
+                    || insn instanceof InvokeDynamicInsnNode dynamic && missing(Type.getReturnType(dynamic.desc), uses)
+                    || insn instanceof org.objectweb.asm.tree.TypeInsnNode typed && uses.containsKey(typed.desc)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * What the missing classes extend or implement, as far as the code shows it: javac casts a value
+     * before it stores, passes or returns it as a type it is not known to have, so a value of a missing
+     * class used as another type without a cast says the class is a subtype of that type.
+     */
+    private static void assignments(String owner, MethodNode method, Map<String, Use> uses) {
+        try {
+            Frame<BasicValue>[] frames = new Analyzer<>(new BasicInterpreter(Opcodes.ASM9) {
+                @Override public BasicValue newValue(Type type) {
+                    return type != null && (type.getSort() == Type.OBJECT || type.getSort() == Type.ARRAY)
+                            ? new BasicValue(type) : super.newValue(type);
+                }
+
+                @Override public BasicValue merge(BasicValue first, BasicValue second) {
+                    if (first.equals(second)) {
+                        return first;
+                    }
+                    return first.isReference() && second.isReference() ? BasicValue.REFERENCE_VALUE : BasicValue.UNINITIALIZED_VALUE;
+                }
+            }).analyze(owner, method);
+            int at = -1;
+            for (AbstractInsnNode insn : method.instructions) {
+                Frame<BasicValue> frame = frames[++at];
+                if (frame == null) {
+                    continue;
+                }
+                int top = frame.getStackSize() - 1;
+                if (insn.getOpcode() == Opcodes.AASTORE) {
+                    Type array = frame.getStack(top - 2).getType();
+                    if (array != null && array.getSort() == Type.ARRAY) {
+                        assigned(frame.getStack(top), Type.getType(array.getDescriptor().substring(1)), uses);
+                    }
+                } else if (insn.getOpcode() == Opcodes.PUTFIELD || insn.getOpcode() == Opcodes.PUTSTATIC) {
+                    assigned(frame.getStack(top), Type.getType(((FieldInsnNode) insn).desc), uses);
+                } else if (insn.getOpcode() == Opcodes.ARETURN) {
+                    assigned(frame.getStack(top), Type.getReturnType(method.desc), uses);
+                } else if (insn instanceof MethodInsnNode || insn instanceof InvokeDynamicInsnNode) {
+                    Type[] parameters = Type.getArgumentTypes(insn instanceof MethodInsnNode call ? call.desc
+                            : ((InvokeDynamicInsnNode) insn).desc);
+                    for (int i = 0; i < parameters.length; i++) {
+                        assigned(frame.getStack(top - parameters.length + 1 + i), parameters[i], uses);
+                    }
+                }
+            }
+        } catch (AnalyzerException | RuntimeException e) {
+            // Code that cannot be followed says nothing about the classes it uses.
+        }
+    }
+
+    private static void assigned(BasicValue value, Type as, Map<String, Use> uses) {
+        Type type = value.getType();
+        if (type == null || as.getSort() != Type.OBJECT || !missing(type, uses) || type.equals(as)
+                || as.getInternalName().equals("java/lang/Object")) {
+            return;
+        }
+        Use use = uses.get(type.getInternalName());
+        synchronized (use) {
+            use.assignedTo.add(as.getInternalName());
+        }
+    }
+
+    private static boolean isInterface(Use use) {
+        return use.isInterface && !use.isSuperclass && !use.isEnum && !use.isThrowable || use.isAnnotation;
+    }
+
+    /** Null when nothing at hand tells. */
+    private static Boolean isInterface(String name, Map<String, Use> all, JarIndex index) {
+        if (all.containsKey(name)) {
+            return isInterface(all.get(name));
+        }
+        if (index.contains(name)) {
+            return (index.get(name).access & Opcodes.ACC_INTERFACE) != 0;
+        }
+        try {
+            return Class.forName(name.replace('/', '.'), false, ClassLoader.getPlatformClassLoader()).isInterface();
+        } catch (ClassNotFoundException | LinkageError e) {
+            return null;
+        }
+    }
+
+    private static boolean reaches(String from, String to, Map<String, Use> all, int depth) {
+        if (from.equals(to)) {
+            return true;
+        }
+        Use use = all.get(from);
+        if (use == null || depth > 32) {
+            return false;
+        }
+        for (String next : use.assignedTo) {
+            if (reaches(next, to, all, depth + 1)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Counts the type arguments each missing class is given in a generic signature. */
@@ -346,8 +475,8 @@ final class Stubs {
         }
     }
 
-    private static byte[] build(String name, Use use, Map<String, Use> all) {
-        boolean isInterface = use.isInterface && !use.isSuperclass && !use.isEnum && !use.isThrowable || use.isAnnotation;
+    private static byte[] build(String name, Use use, Map<String, Use> all, JarIndex index) {
+        boolean isInterface = isInterface(use);
         boolean isEnum = use.isEnum && !isInterface;
         int access = Opcodes.ACC_PUBLIC;
         String superName = "java/lang/Object";
@@ -364,6 +493,23 @@ final class Stubs {
             access |= Opcodes.ACC_SUPER;
             superName = use.isThrowable ? "java/lang/RuntimeException" : superName;
         }
+        if (!use.isAnnotation) {
+            List<String> implemented = new ArrayList<>();
+            for (String target : use.assignedTo) {
+                Boolean targetIsInterface = isInterface(target, all, index);
+                if (targetIsInterface == null || reaches(target, name, all, 0)) {
+                    continue;
+                }
+                if (targetIsInterface) {
+                    implemented.add(target);
+                } else if (!isInterface && !isEnum && superName.equals("java/lang/Object")) {
+                    superName = target;
+                }
+            }
+            if (!implemented.isEmpty()) {
+                interfaces = implemented.toArray(new String[0]);
+            }
+        }
         StringBuilder signature = null;
         if (use.typeParameters > 0 && !use.isAnnotation && !isEnum) {
             signature = new StringBuilder("<");
@@ -371,6 +517,9 @@ final class Stubs {
                 signature.append('T').append(i).append(":Ljava/lang/Object;");
             }
             signature.append(">L").append(superName).append(';');
+            for (int i = 0; interfaces != null && i < interfaces.length; i++) {
+                signature.append('L').append(interfaces[i]).append(';');
+            }
         }
         ClassWriter writer = new ClassWriter(0);
         writer.visit(Opcodes.V1_8, access, name, signature == null ? null : signature.toString(), superName, interfaces);

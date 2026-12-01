@@ -28,6 +28,7 @@ import java.util.zip.ZipFile;
 import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
@@ -71,7 +72,8 @@ final class Deps {
         Set<String> referenced = ConcurrentHashMap.newKeySet();
         index.classes.keySet().parallelStream().forEach(name -> {
             Set<String> local = new HashSet<>();
-            new ClassReader(index.bytes(name)).accept(new ClassRemapper(new ClassVisitor(Opcodes.ASM9) { }, new Remapper(Opcodes.ASM9) {
+            // A writer as the receiver: without one the remapper skips method bodies and annotation values.
+            new ClassReader(index.bytes(name)).accept(new ClassRemapper(new ClassWriter(0), new Remapper(Opcodes.ASM9) {
                 @Override public String map(String internalName) {
                     local.add(internalName);
                     return internalName;
