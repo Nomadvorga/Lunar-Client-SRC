@@ -1,0 +1,23 @@
+'use strict';
+const h=require('./lib.cjs');
+const {fs,assert,OWN,BUILD,J8,J21,ORIGINAL,VERIFIERS,PREFIX,SMALL,abs,sha,pin,write,walk,command,json,zipRead}=h;
+const selected=[PREFIX+'OverrideConfigurableSettingsMessageOrBuilder',PREFIX+'SchemaProto'];
+const selectedOwners=new Set(selected);
+const supplierRoot=BUILD+'/qualified-supplier-classes';
+assert(!fs.existsSync(abs(supplierRoot)),'Fresh qualified supplier required');fs.mkdirSync(abs(supplierRoot),{recursive:true});
+const archive=zipRead(ORIGINAL);
+const supplierEntries=[...archive.keys()].filter(e=>e.endsWith('.class')&&(e.startsWith('com/google/protobuf/')||e.startsWith(PREFIX+'ConfigurableSettings')||e===PREFIX+'ConfigurableSettingsOrBuilder.class')).filter(e=>!selectedOwners.has(e.slice(0,-6).split('$')[0])).sort();
+for(const e of supplierEntries)write(supplierRoot+'/'+e,archive.get(e).read());
+const supplierFiles=walk(supplierRoot).map(p=>({...pin(p),entry:p.slice(supplierRoot.length+1)}));
+write(OWN+'/evidence/qualified-dependency-supplier.json',{schema:'task20-qualified-genuine-dependency-supplier-v1',supplier_archive:pin(ORIGINAL),classpath:supplierRoot,selected_owners:selected,selected_owner_bytes_excluded:true,files:supplierFiles,dependency_recovery_count:0,classes_loaded_or_executed:false});
+const out=BUILD+'/qualified-classes';assert(!fs.existsSync(abs(out)),'Fresh qualified output required');fs.mkdirSync(abs(out),{recursive:true});
+const empty=BUILD+'/qualified-empty-sourcepath';fs.mkdirSync(abs(empty),{recursive:true});
+const sourcePaths=selected.map(o=>abs(OWN+'/sources/'+o+'.java'));
+const args=['-proc:none','-implicit:none','-encoding','UTF-8','-g:none','-source','8','-target','8','-bootclasspath',J8+'/jre/lib/rt.jar','-sourcepath',abs(empty),'-classpath',abs(supplierRoot),'-d',abs(out),...sourcePaths];
+command('qualified-javac-version',J8+'/bin/javac.exe',['-version'],0,'Record actual compiler version for the final selected-owner compile.');
+command('qualified-java-version',J21+'/bin/java.exe',['-version'],0,'Record actual unchanged-verifier runtime version.');
+command('qualified-javac',J8+'/bin/javac.exe',args,0,'Compile exactly two complete raw source owners with selected original implementation bytes excluded from the classpath.');
+const outputs=walk(out).map(p=>({...pin(p),entry:p.slice(out.length+1)}));
+assert.deepEqual(outputs.map(x=>x.entry).sort(),selected.map(o=>o+'.class').sort(),'Qualified complete singleton closures');
+write(OWN+'/evidence/qualified-emitted.json',{schema:'task20-qualified-emitted-closures-v1',output_directory:out,source_owners:selected,files:outputs,closures:selected.map(o=>({owner:o,original_entries:[o+'.class'],emitted_entries:[o+'.class'],complete:true})),dependency_classes_not_counted:true,byte_adaptations:0});
+for(const v of VERIFIERS){assert.equal(pin(v.path).sha256,v.sha256);const report=OWN+'/strict/'+v.label+'-qualified.json';command('strict-'+v.label+'-qualified',J21+'/bin/java.exe',[abs(v.path),'--original',abs(ORIGINAL),'--recompiled',abs(out),'--output',abs(report)],undefined,'Unchanged strict comparison of both complete selected singleton closures.');const d=json(report);console.log(JSON.stringify({verifier:v.label,report,summary:Object.fromEntries(Object.entries(d).filter(([k])=>['selected','matched','mismatched','unresolved','selected_scope_matches'].includes(k)))}));}

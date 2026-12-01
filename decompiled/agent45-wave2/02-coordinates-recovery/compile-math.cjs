@@ -1,0 +1,14 @@
+'use strict';
+const {fs,OWN,BUILD,J17,J21,owners,abs,pin,read,write,files,native}=require('./common.cjs');
+const source=OWN+'/sources/attempt-01/'+owners[0]+'.java';
+const lombok='decompiled/roundtrip-candidates/hud-editor/dependencies/lombok-1.18.30.jar';
+const output=BUILD+'/attempt-01/math';fs.mkdirSync(abs(output),{recursive:true});
+const args=['-J-Xmx256m','--release','17','-proc:none','-implicit:none','-encoding','UTF-8','-g:none','-sourcepath',abs(BUILD+'/empty-sourcepath'),'-classpath',abs(lombok),'-d',abs(output),abs(source)];
+const compile=native('06-compile-math-raw',J17+'/bin/javac.exe',args,[source,lombok,J17+'/lib/modules',J17+'/lib/ct.sym',J17+'/release']);
+const emitted=files(output).filter(x=>x.endsWith('.class')).map(pin);
+write(OWN+'/evidence/math-raw-emitted.json',{compile:OWN+'/evidence/commands/06-compile-math-raw.json',exit:compile.exit,expected:[owners[0]+'.class'],emitted,isolated_classpath:[lombok],selected_original_implementations_on_classpath:false,complete_source:pin(source),source_changes:[]});
+if(compile.exit!==0)throw Error('Math compilation failed; inspect diagnostics before further work');
+const report=OWN+'/evidence/math-raw-strict.json';
+const strict=native('07-strict-math-raw',J21+'/bin/java.exe',['-Xmx256m','-cp',abs(BUILD+'/tools'),'RecoveredClassVerifier','--original',abs('lunar-original.jar'),'--recompiled',abs(output),'--output',abs(report)],['lunar-original.jar','fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java',...emitted.map(x=>x.path),...files(BUILD+'/tools')]);
+native('08-javap-math-raw',J17+'/bin/javap.exe',['-p','-c','-s','-v',abs(output+'/'+owners[0]+'.class')],[output+'/'+owners[0]+'.class']);
+const result=read(report);console.log(JSON.stringify({compile_exit:compile.exit,strict_exit:strict.exit,selected:result.selected,matched:result.matched,mismatched:result.mismatched,unresolved:result.unresolved,classes:result.classes},null,2));

@@ -1,0 +1,129 @@
+23: public class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+24: extends com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+25:     final private CCIHRCIHIIRIRCCRORROORHRRRICCC<Integer> IHHHHRHIIHHIOCOORIIIRIRHIIOCHC = new CCIHRCIHIIRIRCCRORROORHRRRICCC<Integer>("value", 5, 1, Integer.valueOf(10));
+26:     final private OHICCRROROHOORIOHHOIHIHHIRCOHC<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> OOCIRORORROCHOCHIROHROHOOHHIHH = new OHICCRROROHOORIOHHOIHIHHIRCOHC<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC>("type", CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.V3);
+27:     private boolean ROCHOIOCCHHCHOICCRRRIOCIHOCRHO;
+28: 
+29:     public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() {
+30:         super(false);
+31:         this.handle(OICHIRCRICRRCCOCCIRIIOCOOHOHCR.class, this::CRIHCRIRROOHHOHCCHOCIICHHIRRHR);
+32:     }
+33: 
+34:     @Override
+35:     public String getId() {
+36:         return "MOTION_BLUR";
+37:     }
+38: 
+39:     private void CRIHCRIRROOHHOHCCHOCIICHHIRRHR(OICHIRCRICRRCCOCCIRIIOCOOHOHCR oICHIRCRICRRCCOCCIRIIOCOOHOHCR) {
+40:         HRRIHIOIRHRCOCIHRHIRIHRROCOOHI hRRIHIOIRHRCOCIHRHIRIHRROCOOHI = this.mc.bridge$getCurrentScreen();
+41:         com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ROOHICICCOOOCHOHCCRCCIRHCHOHCI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI().ICHORIOHHRRRHHHICOIRHCIOHHIIHH().ORIIHCRRCCHORRIHCIRIRHRCIOHCOH();
+42:         if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO != null) {
+43:             hRRIHIOIRHRCOCIHRHIRIHRROCOOHI = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIHHORIOCIOICCHHCHCOICORCHRHCO().get().COCHICOCROHCRIOOIRHOOHICHOCCCR().HOCCROIHCCCRRIHRHRRRIOCHHIIICR();
+44:         }
+45:         if (this.ROCHOIOCCHHCHOICCRRRIOCIHOCRHO || hRRIHIOIRHRCOCIHRHIRIHRROCOOHI == null && !this.RCOHIOORROROIOHCOOIHIRIORCRRII()) {
+46:             if (!this.ROCHOIOCCHHCHOICCRRRIOCIHOCRHO && OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC().HCHOCOCCCICHICOCHCCCORIOOHCIRI().CHOCIRHRCOHCCIROHRCCORIRIHOCHC().HRHHOCROHHIOHRRHIHRICRIOORICRO()) {
+47:                 return;
+48:             }
+49:             this.IIOIIHIICRCHCIHHRHOROIROCHOCIO();
+50:         }
+51:     }
+52: 
+53:     private boolean RCOHIOORROROIOHCOOIHIRIORCRRII() {
+54:         if (!this.mc.bridge$getGameRenderer().bridge$isShaderActive() || this.mc.bridge$getGameRenderer().bridge$getShaderGroup() == null) {
+55:             return false;
+56:         }
+57:         String string = this.mc.bridge$getGameRenderer().bridge$getShaderGroup().bridge$getShaderGroupName();
+58:         return string.equalsIgnoreCase("minecraft:shaders/post/lunar_motionblur.json") || string.equalsIgnoreCase("minecraft:shaders/post/lunar_motionblur_core.json") || string.equalsIgnoreCase("minecraft:lunar_motionblur_core") || string.equalsIgnoreCase("minecraft:lunar_motionblur_core_v1_12_5");
+59:     }
+60: 
+61:     @Override
+62:     public void HIHIOORROORIICRIHCRIIHRRHIRHOR(boolean bl) {
+63:         if (!bl && this.mc.bridge$getGameRenderer().bridge$isShaderActive()) {
+64:             this.mc.bridge$getGameRenderer().bridge$stopUseShader();
+65:         }
+66:     }
+67: 
+68:     private void IIOIIHIICRCHCIHHRHOROIROCHOCIO() {
+69:         if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.HIRRCRCOOCOCCIIHOOIOCCIICIRROO() == null) {
+70:             return;
+71:         }
+72:         this.ROCHOIOCCHHCHOICCRRRIOCIHOCRHO = false;
+73:         if (!this.RCOHIOORROROIOHCOOIHIRIORCRRII()) {
+74:             try {
+75:                 this.mc.bridge$getGameRenderer().bridge$loadPostEffectShader(HHHIHHHCCHIORIOORIHOICHOORCOOR.create("minecraft", "shaders/post/lunar_motionblur.json"), HHHIHHHCCHIORIOORIHOICHOORCOOR.create("minecraft", "shaders/post/lunar_motionblur_core.json"), HHHIHHHCCHIORIOORIHOICHOORCOOR.create("minecraft", "lunar_motionblur_core"));
+76:             }
+77:             catch (IOException iOException) {
+78:                 CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(iOException, "Loading Motion Shader");
+79:                 return;
+80:             }
+81:         }
+82:         float f = (float)((Integer)this.IHHHHRHIIHHIOCOORIIIRIRHIIOCHC.get()).intValue() / 10.0f;
+83:         if (this.OOCIRORORROCHOCHIROHROHOOHHIHH.get() == CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.V1) {
+84:             f = 0.7f + (float)((Integer)this.COOCOORHCRIIHCRHOICOCIRHHOORRC().get()).intValue() / 100.0f * 3.0f - 0.01f;
+85:         } else if (this.OOCIRORORROCHOCHIROHROHOOHHIHH.get() == CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.V2) {
+86:             if (f >= 1.0f) {
+87:                 f = 0.99f;
+88:             }
+89:             f = 1.0f - f;
+90:         }
+91:         float f2 = f;
+92:         if (this.mc.bridge$getGameRenderer().bridge$getShaderGroup() != null) {
+93:             this.mc.bridge$getGameRenderer().bridge$getShaderGroup().bridge$listShaders().forEach(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO -> {
+94:                 CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC = oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.bridge$getShaderUniforms().bridge$getShaderUniform("Phosphor");
+95:                 if (cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC != null) {
+96:                     cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.bridge$set(f2, ((CIOOHHCHIIHOOIIRRIIHHRCOICOIOC)this.OOCIRORORROCHOCHIROHROHOOHHIHH.get()).id, 0.0f);
+97:                 }
+98:             });
+99:         }
+100:     }
+101: 
+102:     @Override
+103:     public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) {
+104:         oOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(new HHIICHROIRHHCIRCIIOCOOHICCRIOC[]{this.OOCIRORORROCHOCHIROHROHOOHHIHH, this.IHHHHRHIIHHIOCOORIIIRIRHIIOCHC});
+105:         this.IHHHHRHIIHHIOCOORIIIRIRHIIOCHC.HRIOHIIRHHRHHCRORHHIIIICCRRICC(n -> {
+106:             this.ROCHOIOCCHHCHOICCRRRIOCIHOCRHO = true;
+107:             if (this.mc.bridge$getCurrentScreen() == null) {
+108:                 this.IIOIIHIICRCHCIHHRHOROIROCHOCIO();
+109:             }
+110:         });
+111:         this.OOCIRORORROCHOCHIROHROHOOHHIHH.HRIOHIIRHHRHHCRORHHIIIICCRRICC(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC -> {
+112:             this.ROCHOIOCCHHCHOICCRRRIOCIHOCRHO = true;
+113:             if (this.mc.bridge$getCurrentScreen() == null) {
+114:                 this.IIOIIHIICRCHCIHHRHOROIROCHOCIO();
+115:             }
+116:         });
+117:     }
+118: 
+119:     @Generated
+120:     public CCIHRCIHIIRIRCCRORROORHRRRICCC<Integer> COOCOORHCRIIHCRHOICOCIRHHOORRC() {
+121:         return this.IHHHHRHIIHHIOCOORIIIRIRHIIOCHC;
+122:     }
+123: 
+124:     @Generated
+125:     public OHICCRROROHOORIOHHOIHIHHIRCOHC<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> IRCRICHICRHCHHHRIRHRCHHRRHHOIC() {
+126:         return this.OOCIRORORROCHOCHIROHROHOOHHIHH;
+127:     }
+128: 
+129:     public static enum CIOOHHCHIIHOOIIRRIIHHRCOICOIOC implements COCIOCRRHIIRIROIHICIROOIIHCHIR
+130:     {
+131:         V1("v1", 0),
+132:         V2("v2", 1),
+133:         V3("v3", 2);
+134: 
+135:         final private String name;
+136:         final private int id;
+137: 
+138:         @Override
+139:         public String id() {
+140:             return this.name;
+141:         }
+142: 
+143:         @Generated
+144:         private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(String string2, int n2) {
+145:             this.name = string2;
+146:             this.id = n2;
+147:         }
+148: 
+149:         static {
+150:         }
+151:     }

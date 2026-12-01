@@ -1,0 +1,287 @@
+{
+  "task": 32,
+  "scope": "sba adapter boundary only; no NEU or UHC flow re-investigation",
+  "status": "STATIC_BOUNDARY_NARROWED_NATIVE_OWNER_UNMATCHED",
+  "attempt": "attempt-01",
+  "admitted_baseline": {
+    "record": "record017",
+    "identities": 667,
+    "source": "coordinator-provided baseline",
+    "independently_reclassified": false,
+    "changed": false
+  },
+  "original_jar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "original_schema_class_sha256": "7c5f02813e28858336388ba637580f88115a6888b0e04133cbd1c07e37f12c46",
+  "owners": {
+    "sba_schema": "com/lunarclient/apollo/mods/impl/ModSba",
+    "apollo_mods": "com/lunarclient/apollo/mods/Mods",
+    "adapter": "com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "skyblock_parent": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+    "native_base": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+    "native_registry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC"
+  },
+  "nativeOwner": null,
+  "nativeIdStatus": "UNMATCHED",
+  "new_static_proof_obtained": true,
+  "new_native_ownership_proof_obtained": false,
+  "runtimeActivationProven": false,
+  "runtimeOwnershipProven": false,
+  "behavioralReviewCompleted": false,
+  "classes_recovered": 0,
+  "identities_admitted": 0,
+  "shared_files_edited": [],
+  "network_used": false,
+  "private_profiles_accessed": false,
+  "target_or_native_execution": false,
+  "nested_agents": false,
+  "toolchain": "Eclipse Temurin OpenJDK 21.0.11+10; inert Java source-launcher classfile reader and javap -p -s -c -l",
+  "measurements": {
+    "probe": {
+      "parsed_classes": 17432,
+      "failures": 0,
+      "sba_cp_rows": 3,
+      "schema_multiword_keys": 89,
+      "key_overlap_rows": 176,
+      "native_types_including_base": 408,
+      "native_getId_declarations": 385,
+      "literal_getId_declarations": 359,
+      "nonliteral_or_abstract_getId": 26,
+      "literal_normalized_sba": 0,
+      "ichor_implementation_classes": 0
+    },
+    "factory_and_references": {
+      "registry_all_constructor_operands": 107,
+      "registry_native_constructor_operands": 107,
+      "registry_native_unique_owners": 107,
+      "registry_native_literal_getters": 107,
+      "registry_native_sba_matches": 0,
+      "sba_reference_rows": 1363,
+      "sba_external_reference_rows": 1,
+      "option_key_classes": [
+        {
+          "class_entry": "com/lunarclient/apollo/mods/impl/ModSba.class",
+          "count": 176
+        }
+      ],
+      "option_key_outside_schema": 0,
+      "nonliteral_native_getters": 26
+    },
+    "schema_options": 90,
+    "schema_types": {
+      "Boolean": 86,
+      "Color": 3,
+      "Float": 1
+    },
+    "pinned_decisive_inputs": 20
+  },
+  "resolved_boundaries": [
+    {
+      "kind": "schema",
+      "owner": "com/lunarclient/apollo/mods/impl/ModSba",
+      "method": "<clinit>",
+      "descriptor": "()V",
+      "pcs": [
+        9,
+        14,
+        17,
+        34,
+        35,
+        38,
+        44,
+        50,
+        53
+      ],
+      "finding": "Exact [sba,enabled] path, Boolean false default, notifyClient, ENABLED store; all 90 paths remain sba",
+      "evidence": "evidence/sba_schema.javap.txt"
+    },
+    {
+      "kind": "factory",
+      "owner": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC",
+      "method": "OOOCIICRRROIHORCROOOOOIRIHCHRO",
+      "descriptor": "()Ljava/util/Set;",
+      "constructor_sites": 107,
+      "literal_getter_resolutions": 107,
+      "sba_matches": 0,
+      "constructor_descriptors": {
+        "()V": 105,
+        "(Z)V": 2
+      },
+      "false_argument_pcs": [
+        1319,
+        1353
+      ],
+      "false_constructor_pcs": [
+        1320,
+        1354
+      ],
+      "evidence": "evidence/registry-native-id-join.json"
+    },
+    {
+      "kind": "excluded_parent",
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+      "method": "getId",
+      "descriptor": "()Ljava/lang/String;",
+      "pcs": [
+        0,
+        2
+      ],
+      "literal": "SKYBLOCK",
+      "normalized": "skyblock",
+      "matches_sba": false,
+      "constructor_pc_in_factory": 1156,
+      "evidence": "evidence/skyblock_parent.javap.txt"
+    },
+    {
+      "kind": "native_normalization",
+      "owner": "com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "method": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "descriptor": "(Ljava/lang/String;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z",
+      "pcs": [
+        1,
+        4,
+        8,
+        13,
+        16
+      ],
+      "finding": "UPPER_UNDERSCORE -> LOWER_HYPHEN native getId, then equalsIgnoreCase; existing Task33 boundary applied to exact SBA and Skyblock operands",
+      "evidence": "evidence/adapter.javap.txt"
+    },
+    {
+      "kind": "external_inventory",
+      "owner": "com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lcom/lunarclient/apollo/modsetting/v1/InstalledModsRequest;)V",
+      "pcs": [
+        0,
+        2,
+        5,
+        8,
+        11,
+        14,
+        94,
+        105,
+        191,
+        200
+      ],
+      "external_api": "com/moonsworth/lunar/ichor/api/IchorAPI.getPipeline(Ljava/lang/Object;)Ljava/util/Optional;",
+      "external_cast": "com/moonsworth/lunar/ichor/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+      "external_stream": "RIRIRRORIOIRRRRIHORHIIOCRROOCC()Ljava/util/stream/Stream;",
+      "finding": "External inventory response path; no native constructor or registration in reviewed method",
+      "evidence": "evidence/adapter.javap.txt"
+    },
+    {
+      "kind": "external_id_serialization",
+      "owner": "com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "method": "ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+      "descriptor": "(Lcom/moonsworth/lunar/ichor/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Lcom/lunarclient/apollo/modsetting/v1/Mod;",
+      "pcs": [
+        4,
+        7,
+        12,
+        23,
+        28
+      ],
+      "finding": "External getId copied directly to Mod.Builder.setId, not normalized or adapted into native contract",
+      "evidence": "evidence/adapter.javap.txt"
+    }
+  ],
+  "caveats": [
+    "No native owner or option-path rewrite proved; keep sba UNMATCHED.",
+    "107 direct factory constructors resolved; this does not exhaust later mutable Set insertion or runtime transformation.",
+    "26 nonliteral/no-Code native getters remain outside the 107 direct constructor getter resolutions.",
+    "CP/key probes cover exact whitelist and key variants, not computed strings or arbitrary external implementations.",
+    "Main JAR has zero com/moonsworth/lunar/ichor implementation classes; separate genesis navigation source not established as exact bytecode supplier.",
+    "Superseded root-level prototype native closure/getter results are invalid; accepted results are only in evidence/probe-02/.",
+    "No source recovery, strict equivalence, runtime execution, activation, rendering or whole-client-readiness proof."
+  ],
+  "next_action": "Trace an exact repository-supplied external artifact implementing the required Ichor identities or an original operand inserting an sba-normalizing native object/path rewrite; preserve input hash provenance and unmatched status until then.",
+  "verification": {
+    "status": "PASS",
+    "evidence": "evidence/verification.json",
+    "inventory": "inventory.json",
+    "inventory_self_excluded": true,
+    "inventory_check": "VerifyInventory.ps1"
+  },
+  "evidence_paths": [
+    "REPORT.md",
+    "evidence/input-hashes.json",
+    "evidence/owners.json",
+    "evidence/sba_schema.javap.txt",
+    "evidence/apollo_mods.javap.txt",
+    "evidence/adapter.javap.txt",
+    "evidence/native_registry.javap.txt",
+    "evidence/skyblock_parent.javap.txt",
+    "evidence/native_base.javap.txt",
+    "evidence/registry-constructor-operands.csv",
+    "evidence/registry-native-id-join.json",
+    "evidence/registry-other-calls.csv",
+    "evidence/sba-reference-rows.csv",
+    "evidence/sba-external-references.csv",
+    "evidence/sba-options.csv",
+    "evidence/adapter-bootstrap-rows.csv",
+    "evidence/unresolved-native-getters.csv",
+    "evidence/probe-02/probe-summary.json",
+    "evidence/probe-02/sba-constant-pool.csv",
+    "evidence/probe-02/sba-option-key-overlap.csv",
+    "evidence/probe-02/native-types.csv",
+    "evidence/probe-02/native-id-getters.csv",
+    "evidence/verification.json",
+    "evidence/commands.txt",
+    "evidence/execution-notes.md"
+  ],
+  "commands_actually_run": [
+    "& ./decompiled/agent45-wave2/32-sba-adapter/attempt-01/Capture.ps1 (prototype invocation; see execution-notes.md)",
+    "& \"C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe\" ./decompiled/agent45-wave2/32-sba-adapter/attempt-01/SbaStaticProbe.java ./lunar-original.jar ./decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/probe-02",
+    "& ./decompiled/agent45-wave2/32-sba-adapter/attempt-01/Supplement.ps1",
+    "& ./decompiled/agent45-wave2/32-sba-adapter/attempt-01/Verify.ps1",
+    "& ./decompiled/agent45-wave2/32-sba-adapter/attempt-01/Finalize.ps1",
+    "& ./decompiled/agent45-wave2/32-sba-adapter/attempt-01/VerifyInventory.ps1"
+  ],
+  "changed_files": [
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/Capture.ps1",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/adapter-bootstrap-rows.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/adapter.javap.txt",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/apollo_mods.javap.txt",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/commands.txt",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/execution-notes.md",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/input-hashes.json",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/jdk-version.txt",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/native_base.javap.txt",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/native_registry.javap.txt",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/native-id-getters.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/native-types.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/owners.json",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/probe-02/native-id-getters.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/probe-02/native-types.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/probe-02/probe-summary.json",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/probe-02/sba-constant-pool.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/probe-02/sba-option-key-overlap.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/probe-stdout.txt",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/probe-summary.json",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/registry-constructor-operands.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/registry-native-id-join.json",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/registry-other-calls.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/sba_schema.javap.txt",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/sba-constant-pool.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/sba-external-references.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/sba-option-key-overlap.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/sba-options.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/sba-reference-rows.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/skyblock_parent.javap.txt",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/supplement-summary.json",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/unresolved-native-getters.csv",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/evidence/verification.json",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/Finalize.ps1",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/inventory.json",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/REPORT.md",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/result.json",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/SbaStaticProbe.java",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/Supplement.ps1",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/Verify.ps1",
+    "decompiled/agent45-wave2/32-sba-adapter/attempt-01/VerifyInventory.ps1"
+  ]
+}

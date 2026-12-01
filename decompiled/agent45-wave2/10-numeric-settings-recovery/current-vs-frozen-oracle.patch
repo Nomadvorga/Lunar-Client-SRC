@@ -1,0 +1,25 @@
+--- sealed-used-oracle
++++ current-shared-oracle
+@@ -12,6 +12,7 @@
+     private static final int MAX_CLASS = 64 * 1024 * 1024;
+     private static final int MAX_DEPTH = 128;
+     private static final String POLICY = "resolved-class-structure-v1";
++    private static final String HEX = "0123456789abcdef";
+ 
+     public static void main(String[] args) {
+         try {
+@@ -115,7 +116,13 @@
+             for (int i = 0; i < text.length(); i++) {
+                 char c = text.charAt(i);
+                 if (c == '"' || c == '\\') b.append('\\').append(c);
+-                else if (c < 32 || c >= 127) b.append(String.format(Locale.ROOT, "\\u%04x", (int)c));
++                else if (c < 32 || c >= 127) {
++                    b.append("\\u")
++                            .append(HEX.charAt((c >>> 12) & 15))
++                            .append(HEX.charAt((c >>> 8) & 15))
++                            .append(HEX.charAt((c >>> 4) & 15))
++                            .append(HEX.charAt(c & 15));
++                }
+                 else b.append(c);
+             }
+             b.append('"');

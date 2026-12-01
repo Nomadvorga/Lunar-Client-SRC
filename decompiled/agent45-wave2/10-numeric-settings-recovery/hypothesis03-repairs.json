@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-01T05:56:55.865688+00:00",
+  "patches": [
+    {
+      "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/CCIHRCIHIIRIRCCRORROORHRRRICCC",
+      "previous_sha256": "9842c715591b0671bf68b2b5ba4049b601d1dce8729337fd272b0ee3ad691032",
+      "sha256": "264ceb0a0aad129684a0f30068b4eb76fd97e7ee5ad88e56e378b6d4d2edc73b",
+      "diff": "--- \n+++ \n@@ -147,7 +147,7 @@\n         } else {\n             number = d;\n         }\n-        return (K)number;\n+        return (K)(Object)number;\n     }\n \n     @Override\n"
+    },
+    {
+      "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "previous_sha256": "3731233f531ee9ad3f3a6c8b61ec4885892257615f1ddd34b501e1fcfa2773c2",
+      "sha256": "3731233f531ee9ad3f3a6c8b61ec4885892257615f1ddd34b501e1fcfa2773c2",
+      "diff": ""
+    }
+  ],
+  "reason": "Original numeric conversion at offsets115-119 explicitly CHECKCASTs Number before ARETURN while local slot3 is Number. Cast through Object preserves that witnessed redundant checkcast. JDK17 removes JDK21 synthetic bridge MethodParameters emission; no generated metadata is stripped.",
+  "boolean_unsupported_type_annotations": "Retained; oracle must continue to report UNRESOLVED."
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "agent45-claim-consistency-command-transcript-v1",
+  "provenance": "Shell command strings and outcomes transcribed from this session's actual tool calls. No independent command timing/raw-stream receipts are claimed. Repository read/grep/glob calls were read-only; their relevant resolved content is retained as line excerpts in evidence.json.",
+  "working_directory": "D:/projects/Lunar-client-crack",
+  "commands": [
+    {
+      "purpose": "Inspect exact declared baseline/v9/v10 manifest schemas",
+      "command": "node -e 'const fs=require(\"node:fs\"); for(const p of [\"decompiled/roundtrip-candidates/cycle-index-v8/class-index.json\",\"decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-008.json\",\"decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-001.json\"]){const j=JSON.parse(fs.readFileSync(p,\"utf8\")); console.log(JSON.stringify({path:p,keys:Object.keys(j),arrays:Object.entries(j).filter(([k,v])=>Array.isArray(v)).map(([k,v])=>({key:k,length:v.length,first:v[0]})),previous:j.previous,baseline:j.baseline,current:j.current},null,2));}'",
+      "exit_code": 0,
+      "writes": []
+    },
+    {
+      "purpose": "Inspect declared v9 contribution row schemas without guessing arrays",
+      "command": "node -e 'const fs=require(\"node:fs\"); const p=\"decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-008.json\"; const j=JSON.parse(fs.readFileSync(p,\"utf8\")); for(const c of j.contributions){const m=c.path?JSON.parse(fs.readFileSync(c.path,\"utf8\")):null; console.log(JSON.stringify({contribution:c,manifestKeys:m?Object.keys(m):[],arrays:m?Object.entries(m).filter(([k,v])=>Array.isArray(v)).map(([k,v])=>({key:k,length:v.length,first:v[0]?{keys:Object.keys(v[0]),entry:v[0].entry,pipeline:v[0].pipeline,classification:v[0].classification}:null})):[]}));}'",
+      "exit_code": 0,
+      "writes": []
+    },
+    {
+      "purpose": "Inspect declared v10 contribution row schemas",
+      "command": "node -e 'const fs=require(\"node:fs\"); for(let i=1;i<=16;i++){const p=\"decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-\"+String(i).padStart(3,\"0\")+\".json\"; const a=JSON.parse(fs.readFileSync(p,\"utf8\")); const m=JSON.parse(fs.readFileSync(a.contribution.path,\"utf8\")); console.log(JSON.stringify({number:i,contribution:a.contribution,arrays:Object.entries(m).filter(([k,v])=>Array.isArray(v)).map(([k,v])=>({key:k,length:v.length,first:v[0]?{keys:Object.keys(v[0]),entry:v[0].entry,pipeline:v[0].pipeline,classification:v[0].classification}:null}))}));}'",
+      "exit_code": 0,
+      "writes": []
+    },
+    {
+      "purpose": "Verify current claims against source, member CSVs and admitted manifests",
+      "command": "node decompiled/agent45-wave2/45-claim-consistency/audit.cjs",
+      "exit_code": 0,
+      "outcome": {"status": "PASS", "assertions": 3671, "ordinary": 331, "adapted": 332, "union": 663, "member_csv_counts": [270, 6998, 23987, 17432], "java_files_searched": 258, "hook_hits": 0, "pinned_files_unchanged": 325},
+      "writes": ["decompiled/agent45-wave2/45-claim-consistency/admitted-identities.json", "decompiled/agent45-wave2/45-claim-consistency/evidence.json"]
+    },
+    {
+      "purpose": "Read-only final artifact and freshness validation; detected concurrent admission 017",
+      "command": "node -e 'const fs=require(\"node:fs\"),crypto=require(\"node:crypto\"),d=\"decompiled/agent45-wave2/45-claim-consistency/\";const load=p=>JSON.parse(fs.readFileSync(p,\"utf8\")),r=load(d+\"result.json\"),e=load(d+\"evidence.json\"),ids=load(d+\"admitted-identities.json\"),commands=load(d+\"commands.json\");let checks=0;function check(ok,label){checks++;if(!ok)throw Error(label)}check(r.status===\"COMPLETED_WITH_FINDINGS\"&&r.findings.length===3&&r.finding_count===3,\"disposition\");check(r.audit.assertions===e.assertions&&e.assertions===3671,\"audit binding\");check(ids.length===663&&new Set(ids.map(x=>x.entry)).size===663,\"identity union\");for(const [kind,n] of [[\"ordinary\",331],[\"adapted\",332]])check(ids.filter(x=>x.pipeline===kind).length===n&&e.recovery.current[kind]===n,\"partition \"+kind);check(commands.commands.length===4&&commands.commands.every(x=>x.exit_code===0),\"command records\");for(const x of e.inputs){const b=fs.readFileSync(x.path);check(b.length===x.bytes&&crypto.createHash(\"sha256\").update(b).digest(\"hex\")===x.sha256,\"input drift \"+x.path)}for(const x of e.excerpts){const lines=fs.readFileSync(x.path,\"utf8\").split(/\\r?\\n/);for(const line of x.lines)check(lines[line.line-1]===line.text,\"excerpt \"+x.path+\":\"+line.line)}check(r.changed_files.every(p=>fs.statSync(p).isFile()),\"artifacts exist\");check(fs.readdirSync(d).length===r.changed_files.length,\"owned inventory\");const report=fs.readFileSync(d+\"REPORT.md\",\"utf8\"),fence=String.fromCharCode(96).repeat(3),blocks=[...report.matchAll(new RegExp(fence+\"diff\\\\r?\\\\n([\\\\s\\\\S]*?)\"+fence,\"g\"))],targets=[\"fabric-mod/docs/deobfuscation/HUD-SCALE.md\",\"fabric-mod/docs/deobfuscation/TIME-CHANGER-IMPLEMENTATION.md\",\"README.md\",\"fabric-mod/docs/deobfuscation/roundtrip/NINTH-CYCLE-ADMISSIONS.md\"];check(blocks.length===targets.length,\"diff count\");blocks.forEach((m,i)=>{const lines=m[1].replace(/\\r/g,\"\").replace(/\\n$/,\" \").trimEnd().split(\"\\n\");check(lines.every(s=>/^[ +\\-]/.test(s)),\"diff syntax\");const side=c=>lines.filter(s=>s[0]===\" \"||s[0]===c).map(s=>s.slice(1)).join(\"\\n\"),old=side(\"-\"),next=side(\"+\");check(old!==next,\"nonempty proposed change\");check(fs.readFileSync(targets[i],\"utf8\").replace(/\\r/g,\"\").split(old).length===2,\"unique current patch target \"+targets[i])});const ledgers=fs.readdirSync(\"decompiled/roundtrip-candidates/coordinator-admissions-v10\").filter(x=>/^admissions-\\d+\\.json$/.test(x)).sort();check(ledgers.at(-1)===\"admissions-016.json\",\"latest admission unchanged\");console.log(JSON.stringify({status:\"PASS\",checks,json_artifacts:4,pins_unchanged:e.inputs.length,excerpt_groups:e.excerpts.length,proposed_diffs_validated:blocks.length,admitted_identities:ids.length,ordinary:331,adapted:332,owned_artifacts:r.changed_files.length,latest_admission:ledgers.at(-1)},null,2));'",
+      "exit_code": 1,
+      "outcome": "Reached the last assertion, then Error: latest admission unchanged. A follow-up glob found admission 017. All earlier JSON, count, pin, excerpt, inventory and proposed-diff checks in this invocation passed. No result file was written.",
+      "writes": []
+    },
+    {
+      "purpose": "Validate saved artifacts and refresh the admitted union through admission 017",
+      "command": "node decompiled/agent45-wave2/45-claim-consistency/finalize.cjs",
+      "exit_code": 0,
+      "outcome": {"status": "PASS", "checks": 1606, "ordinary": 335, "adapted": 332, "union": 667, "percent": "3.83%", "original_inputs_rechecked_unchanged": 325, "proposed_diffs_validated": 4, "owned_artifacts": 8},
+      "writes": ["decompiled/agent45-wave2/45-claim-consistency/final-validation.json"]
+    }
+  ],
+  "tool_lookup_failure": {
+    "tool": "read",
+    "path": "fabric-mod/src/client/resources/renderhud.client.mixins.json",
+    "outcome": "File not found; src/client/resources does not exist",
+    "recovery": "glob found src/main/resources/renderhud.client.mixins.json; correct file was read",
+    "writes": []
+  }
+}

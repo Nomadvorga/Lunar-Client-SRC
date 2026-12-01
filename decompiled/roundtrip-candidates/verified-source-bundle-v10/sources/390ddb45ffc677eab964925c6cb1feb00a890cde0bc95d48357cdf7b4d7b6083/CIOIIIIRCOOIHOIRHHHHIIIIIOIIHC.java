@@ -1,0 +1,39 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.gson.JsonObject;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.HHIICHROIRHHCIRCIIOCOOHICCRIOC;
+import com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import javax.annotation.Nullable;
+
+public interface CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+    public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1, Object var2, JsonObject var3);
+
+    default public String HRIIORRRCCIIHRRIOHOHHIHROCIOHI(String string, @Nullable CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {
+        return string;
+    }
+
+    default public String[] OOOIOHCCCRHHIIRHHIORRIOIRORICO(String string, @Nullable CRRRHIIOROHIIOHRHHHRHOHIHCROHC cRRRHIIOROHIIOHRHHHRHOHIHCROHC) {
+        return new String[]{string};
+    }
+
+    default public String OOOIOHCCCRHHIIRHHIORRIOIRORICO(String string, @Nullable HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> hHIICHROIRHHCIRCIIOCOOHICCRIOC) {
+        return string;
+    }
+
+    default public String[] CRIHCRIRROOHHOHCCHOCIICHHIRRHR(String string, @Nullable HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> hHIICHROIRHHCIRCIIOCOOHICCRIOC) {
+        return new String[]{string};
+    }
+
+    default public String CRRRHIIOROHIIOHRHHHRHOHIHCROHC(String string, String string2, @Nullable HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> hHIICHROIRHHCIRCIIOCOOHICCRIOC) {
+        return string2;
+    }
+
+    default public String CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(String string, String string2, @Nullable HHIICHROIRHHCIRCIIOCOOHICCRIOC<?> hHIICHROIRHHCIRCIIOCOOHICCRIOC) {
+        return string2;
+    }
+}
+

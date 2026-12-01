@@ -1,0 +1,1418 @@
+{
+  "task": 22,
+  "topic": "tab-flow",
+  "status": "STATIC_KEYBIND_GATE_RESOLVED_PARTIAL_RENDER_ROUTE",
+  "new_proof_obtained": true,
+  "confidence": "HIGH for saved original operands, bootstrap callback bindings, local state flow and local render-helper calls; final render route and runtime remain unproved",
+  "summary": "Resolved native TAB press/release timing and active-state gate, a replay recording consumer, ping/font and UUID/icon helper consumption, right-icon predicate composition, and Hypixel lobby-state dependency. Header/footer and final player-list render invocation remain unresolved.",
+  "owned_directory": "decompiled/agent45-wave2/22-tab-flow",
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "runtime_activation_proven": false,
+  "full_native_display_route_proven": false,
+  "target_execution_performed": false,
+  "network_accessed": false,
+  "shared_edits": false,
+  "nested_agents_used": false,
+  "git_operations_used": false,
+  "compilation_or_strict_roundtrip": "not applicable: static flow analysis; no recovered class or source edited/compiled",
+  "proof_boundary": "Original bytecode verifies local calls and state bindings. A separate replay consumer records state. Apollo declarations/source routing do not prove player-list rendering. Negative callsite results concern explicit owner-qualified references in this original-JAR index only.",
+  "measurements": {
+    "original_classes_disassembled": 9,
+    "original_class_bytes": 145027,
+    "selected_original_method_bodies": 35,
+    "checked_original_instruction_sites": 125,
+    "verified_bootstrap_callback_bindings": 2,
+    "source_files_with_frozen_excerpts": 12,
+    "selected_index_rows": {
+      "references": 365,
+      "methods": 52,
+      "tab_declared_methods": 51,
+      "classes": 1,
+      "bootstraps": 42
+    },
+    "original_index_class_entries": 17432,
+    "original_index_parsed": 17432,
+    "original_index_failed": 0,
+    "external_direct_tab_invocations": 4,
+    "external_bootstrap_handles_to_tab": 0
+  },
+  "source_files": {
+    "apolloRoute": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "sha256": "6efbefde7eed5a74783dc2a506a5c1da6af0d1d336cdb018969b39c2b09231ca",
+      "lines": [
+        "113-122",
+        "165-205",
+        "207-216"
+      ]
+    },
+    "screenUtil": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.java",
+      "sha256": "d414638152b8f2dffe9b2e1bd549287b811bb8bf488dd05fbbd2eef0ab6d09dd",
+      "lines": [
+        "116-135"
+      ]
+    },
+    "eventResourceDoc": {
+      "path": "fabric-mod/docs/deobfuscation/EVENT-RESOURCES.md",
+      "sha256": "8c93979e618c872a44c9bae89791fcc86f1b4c25c2958a6c7bbaf141d284883a",
+      "lines": [
+        "141-162"
+      ]
+    },
+    "tab": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "sha256": "ce7a9e7fad03691afa23089d8c10073c42e2d9971e546a2fcda0dc5c8f4b00e3",
+      "lines": [
+        "27-54",
+        "65-102",
+        "109-219",
+        "222-269",
+        "347-359"
+      ]
+    },
+    "keybind": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.java",
+      "sha256": "3d114dec516edb0b80167e2dc599b9427737c7f2645e3248a7ca682076e42761",
+      "lines": [
+        "49-68",
+        "124-138"
+      ]
+    },
+    "keybindBase": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO.java",
+      "sha256": "e08720df263320a566ea6e9a21bd81be7dcb2bcb3c7e69b55af21e3292e7396a",
+      "lines": [
+        "33-67",
+        "149-186",
+        "199-206"
+      ]
+    },
+    "keybindDispatcher": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "sha256": "9eeb31f3e5f949820be330de7ce881cbe46f40c5af3ecf166541af1272c174ba",
+      "lines": [
+        "23-30",
+        "46-88"
+      ]
+    },
+    "replayKeySnapshot": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "sha256": "11dd702dc893868d849a20bb4366168e37757f21589de18331a92ece86aa7aef",
+      "lines": [
+        "24-33"
+      ]
+    },
+    "generalSettings": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "sha256": "beeb51c05805c3255a55734b78859a5eea5e6095666fe09cd2668e75d1d01448",
+      "lines": [
+        "73-74",
+        "359-360",
+        "598-604"
+      ]
+    },
+    "locationResource": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "sha256": "7fa2f2272a52595f9750e0a0d2316f74193d37bc2eaa8faf4d17227681a14e96",
+      "lines": [
+        "22-25",
+        "165-166"
+      ]
+    },
+    "locationState": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "sha256": "065ba7d82de64ac8afeebb07595d3c52cb5015e2fbdb0f53dbb9beb1528e980c",
+      "lines": [
+        "19-36",
+        "48-50"
+      ]
+    },
+    "apolloModTab": {
+      "path": "decompiled/render-complete/readable/com/lunarclient/apollo/mods/impl/ModTab.java",
+      "sha256": "bf9844398d5e01ba5dd8b0ff588ca1a741de7f860890f8cd4ace9d7312e3666a",
+      "lines": [
+        "11-38"
+      ]
+    }
+  },
+  "method_evidence": {
+    "tab_init": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "<init>",
+      "descriptor": "()V",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        776,
+        1035
+      ],
+      "checked_offsets": [
+        9,
+        15,
+        446,
+        461,
+        466,
+        479,
+        486
+      ]
+    },
+    "tab_id": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "getId",
+      "descriptor": "()Ljava/lang/String;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1036,
+        1045
+      ],
+      "checked_offsets": []
+    },
+    "tab_configure": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1046,
+        1114
+      ],
+      "checked_offsets": [
+        82,
+        87,
+        91,
+        96,
+        104,
+        105
+      ]
+    },
+    "tab_press": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "IOHOIIIRIHIICHRRHORRRCIRRRORRI",
+      "descriptor": "()V",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        2140,
+        2169
+      ],
+      "checked_offsets": [
+        0,
+        3,
+        15,
+        25,
+        26
+      ]
+    },
+    "tab_release": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "CHHRICCRCCOORIRCOOCOHRRHRRROCO",
+      "descriptor": "(Z)V",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        2114,
+        2139
+      ],
+      "checked_offsets": [
+        1,
+        10,
+        14,
+        17,
+        20
+      ]
+    },
+    "tab_active": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "isActive",
+      "descriptor": "()Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        2100,
+        2113
+      ],
+      "checked_offsets": [
+        1,
+        4
+      ]
+    },
+    "ping_draw": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;IFF)Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1410,
+        1524
+      ],
+      "checked_offsets": [
+        1,
+        8,
+        27,
+        35,
+        52,
+        65,
+        71,
+        95,
+        106,
+        137,
+        146
+      ]
+    },
+    "ping_filter": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "ICHOCHCHOIORIOCHHCOROIIRICICIC",
+      "descriptor": "(I)Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1525,
+        1579
+      ],
+      "checked_offsets": [
+        1,
+        8,
+        16,
+        22,
+        25,
+        29,
+        42,
+        46,
+        53
+      ]
+    },
+    "ping_color": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "IHOROIOOICOOHOCCRCOHHRCHICICHC",
+      "descriptor": "(I)I",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1580,
+        1642
+      ],
+      "checked_offsets": [
+        1,
+        17,
+        35,
+        53,
+        72
+      ]
+    },
+    "logo_wrapper": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFLjava/util/UUID;)Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1137,
+        1167
+      ],
+      "checked_offsets": [
+        9,
+        30
+      ]
+    },
+    "badge_wrapper": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFLjava/util/UUID;)Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1168,
+        1200
+      ],
+      "checked_offsets": [
+        9,
+        26,
+        32
+      ]
+    },
+    "logo_draw": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFLjava/util/UUID;)Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1201,
+        1335
+      ],
+      "checked_offsets": [
+        8,
+        15,
+        120,
+        123,
+        128,
+        174
+      ]
+    },
+    "badge_draw": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFLjava/util/UUID;)Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1336,
+        1409
+      ],
+      "checked_offsets": [
+        8,
+        20,
+        43,
+        51
+      ]
+    },
+    "hide_npc_gate": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "IHIHRRROROHRIRIIROOROOHCRICCII",
+      "descriptor": "()Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1643,
+        1671
+      ],
+      "checked_offsets": [
+        1,
+        8,
+        20,
+        23,
+        26
+      ]
+    },
+    "move_self_gate": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "HHOHRRHORCROOHCCHCIIICCCRHROIH",
+      "descriptor": "()Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1672,
+        1696
+      ],
+      "checked_offsets": []
+    },
+    "right_icon_gate": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "HOOCRHIRCRIHHRRCIHRICIOIRORORC",
+      "descriptor": "()Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1697,
+        1721
+      ],
+      "checked_offsets": [
+        1,
+        8
+      ]
+    },
+    "header_color_getter": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "CROHCOCCRHIRCCOCHCRCIHOHIHCHOC",
+      "descriptor": "()Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1750,
+        1763
+      ],
+      "checked_offsets": [
+        1
+      ]
+    },
+    "footer_color_getter": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "RRORHIICIRRCCORHOIOHCIOIIHRIOC",
+      "descriptor": "()Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1764,
+        1777
+      ],
+      "checked_offsets": [
+        1
+      ]
+    },
+    "disable_header_getter": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "RCORCRCOHCICCICORORIIOCCHOOOHC",
+      "descriptor": "()Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1834,
+        1847
+      ],
+      "checked_offsets": [
+        1
+      ]
+    },
+    "disable_footer_getter": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "IRRIIOORRCHHIOOCIOOOHRORIOHICH",
+      "descriptor": "()Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+      "evidence_lines": [
+        1848,
+        1861
+      ],
+      "checked_offsets": [
+        1
+      ]
+    },
+    "keybind_base_init": {
+      "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO",
+      "name": "<init>",
+      "descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;Ljava/lang/String;Lcom/lunarclient/dfu/serialization/Codec;Ljava/lang/Object;)V",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/keybindBase.javap.txt",
+      "evidence_lines": [
+        307,
+        369
+      ],
+      "checked_offsets": [
+        33,
+        36,
+        63,
+        67
+      ]
+    },
+    "press_register": {
+      "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO",
+      "name": "COCICIOHOOIIHHHIRCHORHIIHOHRIR",
+      "descriptor": "(Ljava/lang/Runnable;)Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/keybindBase.javap.txt",
+      "evidence_lines": [
+        430,
+        446
+      ],
+      "checked_offsets": [
+        1,
+        5
+      ]
+    },
+    "release_register": {
+      "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO",
+      "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;)Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/keybindBase.javap.txt",
+      "evidence_lines": [
+        447,
+        463
+      ],
+      "checked_offsets": [
+        1,
+        5
+      ]
+    },
+    "screen_gate_setter": {
+      "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO",
+      "name": "RCOHCIHCCCHCRORRCRIIIRHRRHORIR",
+      "descriptor": "(Z)Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/keybindBase.javap.txt",
+      "evidence_lines": [
+        464,
+        478
+      ],
+      "checked_offsets": [
+        2
+      ]
+    },
+    "keybind_bind_vanilla": {
+      "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COOCOOOHIOOOOCHRIRIRORHOHIOCHR",
+      "name": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COOCOOOHIOOOOCHRIRIRORHOHIOCHR;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/keybind.javap.txt",
+      "evidence_lines": [
+        489,
+        518
+      ],
+      "checked_offsets": [
+        2,
+        10
+      ]
+    },
+    "keybind_ready": {
+      "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COOCOOOHIOOOOCHRIRIRORHOHIOCHR",
+      "name": "IOHRRHRIRCOIOORHIRHIICICIOROIR",
+      "descriptor": "()Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/keybind.javap.txt",
+      "evidence_lines": [
+        729,
+        738
+      ],
+      "checked_offsets": [
+        0
+      ]
+    },
+    "dispatch": {
+      "owner": "com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO;Z)V",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/keybindDispatcher.javap.txt",
+      "evidence_lines": [
+        394,
+        600
+      ],
+      "checked_offsets": [
+        5,
+        23,
+        33,
+        47,
+        61,
+        68,
+        79,
+        82,
+        87,
+        133,
+        143,
+        162,
+        165,
+        169,
+        174,
+        179,
+        225,
+        226,
+        278,
+        279
+      ]
+    },
+    "keyboard_event": {
+      "owner": "com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "name": "HRIIORRRCCIIHRRIOHOHHIHROCIOHI",
+      "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/keybindDispatcher.javap.txt",
+      "evidence_lines": [
+        345,
+        393
+      ],
+      "checked_offsets": []
+    },
+    "keybind_registry_add": {
+      "owner": "com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "name": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "descriptor": "(Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO;)V",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/keybindDispatcher.javap.txt",
+      "evidence_lines": [
+        252,
+        266
+      ],
+      "checked_offsets": []
+    },
+    "replay_consumer": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CCIHRCIHIIRIRCCRORROORHRRRICCC;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/replayKeySnapshot.javap.txt",
+      "evidence_lines": [
+        164,
+        333
+      ],
+      "checked_offsets": [
+        32,
+        40,
+        48,
+        56,
+        78,
+        83,
+        90,
+        98
+      ]
+    },
+    "global_icon_gate": {
+      "owner": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "name": "RRHCCRHIIRRRRIHIOOIRIIHOOOOOOH",
+      "descriptor": "()Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/generalSettings.javap.txt",
+      "evidence_lines": [
+        2128,
+        2161
+      ],
+      "checked_offsets": [
+        9,
+        16,
+        29
+      ]
+    },
+    "global_logo_getter": {
+      "owner": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "name": "HHHHRCHRCORHRIHOCCOIRHOCIOCCRR",
+      "descriptor": "()Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/generalSettings.javap.txt",
+      "evidence_lines": [
+        2904,
+        2917
+      ],
+      "checked_offsets": [
+        1
+      ]
+    },
+    "global_badge_getter": {
+      "owner": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "name": "RCHCCCOIRHCRRCHRRCRRCHHOORHOOC",
+      "descriptor": "()Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/generalSettings.javap.txt",
+      "evidence_lines": [
+        2918,
+        2931
+      ],
+      "checked_offsets": [
+        1
+      ]
+    },
+    "location_getter": {
+      "owner": "com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+      "name": "ICRCRROHOROIHORIHHIIRICCOCROHI",
+      "descriptor": "()Lcom/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/locationResource.javap.txt",
+      "evidence_lines": [
+        1078,
+        1090
+      ],
+      "checked_offsets": [
+        1,
+        4
+      ]
+    },
+    "location_lobby_gate": {
+      "owner": "com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "name": "IICHRCOIHRHIIOORROHOIHCOCCCHHC",
+      "descriptor": "()Z",
+      "evidence": "decompiled/agent45-wave2/22-tab-flow/evidence/locationState.javap.txt",
+      "evidence_lines": [
+        223,
+        242
+      ],
+      "checked_offsets": [
+        1,
+        4
+      ]
+    }
+  },
+  "keybind_model": {
+    "threshold_default_ms": 200,
+    "threshold_is_configurable": true,
+    "press": "if no current screen: active ? timestamp=0L : active=true",
+    "release_boolean": "(System.currentTimeMillis() - timestamp) <= threshold",
+    "release": "if !(toggleKeyTab && release_boolean): active=false",
+    "assumptions": [
+      "Eligible event passes matching-key and enabled-owner dispatcher gates.",
+      "Repeated DOWN delivery was not established; no !isDown guard exists in the down branch.",
+      "Timestamp-zero toggle-off deduction requires now - 0 > threshold.",
+      "No automatic reset on module disable is proved."
+    ]
+  },
+  "ping_filter_expression": "(ping < 0) || (skyblockPredicate(\"skyblock\") && ping == 1) || (isEnabled() && hidePing) || (ping <= 0) || (ping > 500 && hidePingIfOver500)",
+  "findings": [
+    {
+      "id": "F1",
+      "status": "PROVED_STATIC",
+      "claim": "Native TAB binds tabKeybind to the existing vanilla player-list key object; keybind base stores the owning module, registers the keybind, and defaults the short-release threshold to 200 ms.",
+      "methods": [
+        "tab_init",
+        "keybind_bind_vanilla",
+        "keybind_base_init"
+      ],
+      "offsets": {
+        "tab_init": [
+          9,
+          15,
+          446,
+          461,
+          466,
+          479,
+          486
+        ],
+        "keybind_bind_vanilla": [
+          2,
+          10
+        ],
+        "keybind_base_init": [
+          33,
+          36,
+          63,
+          67
+        ]
+      },
+      "source": [
+        {
+          "alias": "tab",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "52-54"
+          ]
+        },
+        {
+          "alias": "keybind",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.java",
+          "lines": [
+            "64-68"
+          ]
+        },
+        {
+          "alias": "keybindBase",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO.java",
+          "lines": [
+            "33-46"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "status": "PROVED_ORIGINAL_BOOTSTRAP_BINDING",
+      "claim": "TAB configure PCs 82/87 bind bootstrap 4 to IOHOIIIRIHIICHRRHORRRCIRRRORRI()V as press Runnable; PCs 91/96 bind bootstrap 5 to CHHRICCRCCOORIRCOOCOHRRHRRROCO(Z)V as release BooleanConsumer; PC 105 disables the generic screen restriction.",
+      "methods": [
+        "tab_configure",
+        "press_register",
+        "release_register",
+        "screen_gate_setter"
+      ],
+      "offsets": {
+        "tab_configure": [
+          82,
+          87,
+          91,
+          96,
+          104,
+          105
+        ],
+        "press_register": [
+          1,
+          5
+        ],
+        "release_register": [
+          1,
+          5
+        ],
+        "screen_gate_setter": [
+          2
+        ]
+      },
+      "source": [
+        {
+          "alias": "tab",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "87-101"
+          ]
+        },
+        {
+          "alias": "keybindBase",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO.java",
+          "lines": [
+            "54-66"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "status": "PROVED_STATIC",
+      "claim": "Common dispatch gates matching key and enabled owner, records currentTimeMillis and down=true before press callbacks, then clears down on release and supplies true iff elapsed <= threshold. Equality is short; the default threshold is configurable.",
+      "methods": [
+        "dispatch",
+        "keybind_ready",
+        "keybind_base_init"
+      ],
+      "offsets": {
+        "dispatch": [
+          5,
+          23,
+          33,
+          47,
+          61,
+          68,
+          79,
+          82,
+          87,
+          133,
+          143,
+          162,
+          165,
+          169,
+          174,
+          179,
+          225,
+          226,
+          278,
+          279
+        ],
+        "keybind_ready": [
+          0
+        ],
+        "keybind_base_init": [
+          33,
+          36,
+          63,
+          67
+        ]
+      },
+      "source": [
+        {
+          "alias": "keybindDispatcher",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+          "lines": [
+            "46-85"
+          ]
+        },
+        {
+          "alias": "keybind",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COOCOOOHIOOOOCHRIRIRORHOHIOCHR.java",
+          "lines": [
+            "125-137"
+          ]
+        },
+        {
+          "alias": "keybindBase",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/COIRICIRIIORIRCORHOHICHOHHHRHO.java",
+          "lines": [
+            "179-186"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "status": "PROVED_STATIC_STATE_TRANSITIONS",
+      "claim": "Press with no screen sets active=true if inactive, otherwise resets the keybind timestamp to zero. Release preserves active only if toggleKeyTab and the dispatcher boolean are both true, and clears it otherwise. No rendering or disable-reset behavior follows merely from this state machine.",
+      "methods": [
+        "tab_press",
+        "tab_release",
+        "tab_active"
+      ],
+      "offsets": {
+        "tab_press": [
+          0,
+          3,
+          15,
+          25,
+          26
+        ],
+        "tab_release": [
+          1,
+          10,
+          14,
+          17,
+          20
+        ],
+        "tab_active": [
+          1,
+          4
+        ]
+      },
+      "source": [
+        {
+          "alias": "tab",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "87-101",
+            "357-359"
+          ]
+        },
+        {
+          "alias": "screenUtil",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.java",
+          "lines": [
+            "116-135"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "status": "PROVED_STATIC_RECORDING_CONSUMER",
+      "claim": "The replay snapshot chooses TAB.isActive() when TAB is enabled and vanilla player-list bridge$isKeyDown() otherwise, then records TAB state on change or forced snapshot. This is not the native display-render consumer.",
+      "methods": [
+        "replay_consumer"
+      ],
+      "offsets": {
+        "replay_consumer": [
+          32,
+          40,
+          48,
+          56,
+          78,
+          83,
+          90,
+          98
+        ]
+      },
+      "source": [
+        {
+          "alias": "replayKeySnapshot",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+          "lines": [
+            "27-33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "status": "PROVED_STATIC_LOCAL_RENDER_CALLS",
+      "claim": "The numeric-ping helper checks enabled and displayPingAsNumber, turns its supplied int into a string, chooses fixed/dynamic color and shadow, right-aligns by measured string width, and issues actual font-helper calls at PCs 106/137. The producing render caller and supplied ping source are unresolved.",
+      "methods": [
+        "ping_draw"
+      ],
+      "offsets": {
+        "ping_draw": [
+          1,
+          8,
+          27,
+          35,
+          52,
+          65,
+          71,
+          95,
+          106,
+          137,
+          146
+        ]
+      },
+      "source": [
+        {
+          "alias": "tab",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "168-181"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "status": "PROVED_STATIC_PREDICATE",
+      "claim": "Ping-filter predicate is (n<0)||(skyblockPredicate(\"skyblock\")&&n==1)||(enabled&&hidePing)||(n<=0)||(n>500&&hidePingIfOver500). Enabled gates only hidePing. The numeric-draw method does not invoke this filter; caller suppression semantics and order remain unknown.",
+      "methods": [
+        "ping_filter"
+      ],
+      "offsets": {
+        "ping_filter": [
+          1,
+          8,
+          16,
+          22,
+          25,
+          29,
+          42,
+          46,
+          53
+        ]
+      },
+      "source": [
+        {
+          "alias": "tab",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "184-191"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "status": "PROVED_STATIC",
+      "claim": "Dynamic ping color selects fixed for n<0, low for 0..64, medium for 65..119, high for 120..249, and extreme for >=250.",
+      "methods": [
+        "ping_color"
+      ],
+      "offsets": {
+        "ping_color": [
+          1,
+          17,
+          35,
+          53,
+          72
+        ]
+      },
+      "source": [
+        {
+          "alias": "tab",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "194-207"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "status": "PROVED_STATIC_LOCAL_RENDER_CALLS",
+      "claim": "Icon wrappers check global tabLogo/tabBadge and call size-8 static helpers, with badge x+1. Helpers query icon state by supplied UUID, guard absent records/images, and pass record-derived colors/image data into image draws (logo PCs 123/174, badge PC 51). These methods do not themselves gate on TAB enabled or right-icon placement.",
+      "methods": [
+        "logo_wrapper",
+        "badge_wrapper",
+        "logo_draw",
+        "badge_draw",
+        "global_logo_getter",
+        "global_badge_getter"
+      ],
+      "offsets": {
+        "logo_wrapper": [
+          9,
+          30
+        ],
+        "badge_wrapper": [
+          9,
+          26,
+          32
+        ],
+        "logo_draw": [
+          8,
+          15,
+          120,
+          123,
+          128,
+          174
+        ],
+        "badge_draw": [
+          8,
+          20,
+          43,
+          51
+        ],
+        "global_logo_getter": [
+          1
+        ],
+        "global_badge_getter": [
+          1
+        ]
+      },
+      "source": [
+        {
+          "alias": "tab",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "109-165"
+          ]
+        },
+        {
+          "alias": "generalSettings",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+          "lines": [
+            "73-74",
+            "598-604"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "status": "PROVED_STATIC_PREDICATE_CONSUMER",
+      "claim": "TAB right-icon gate returns enabled && showLunarIconsOnRight. General settings directly consumes it and computes (tabRightIconGate && globalTabLogo) || globalTabBadge. Final layout/render caller remains unresolved.",
+      "methods": [
+        "right_icon_gate",
+        "global_icon_gate"
+      ],
+      "offsets": {
+        "right_icon_gate": [
+          1,
+          8
+        ],
+        "global_icon_gate": [
+          9,
+          16,
+          29
+        ]
+      },
+      "source": [
+        {
+          "alias": "tab",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "218-219"
+          ]
+        },
+        {
+          "alias": "generalSettings",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+          "lines": [
+            "359-360"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "status": "PROVED_STATIC_RESOURCE_READ",
+      "claim": "TAB retains Hypixel location resource, but hide-NPC gate actually reads its static singleton/current observable state and checks lobbyname non-null, gated by enabled and hideNPC. This proves a local resource-state dependency, not per-player NPC filtering or TabDisplayNameSnapshotResource consumption.",
+      "methods": [
+        "tab_init",
+        "hide_npc_gate",
+        "location_getter",
+        "location_lobby_gate"
+      ],
+      "offsets": {
+        "tab_init": [
+          9,
+          15,
+          446,
+          461,
+          466,
+          479,
+          486
+        ],
+        "hide_npc_gate": [
+          1,
+          8,
+          20,
+          23,
+          26
+        ],
+        "location_getter": [
+          1,
+          4
+        ],
+        "location_lobby_gate": [
+          1,
+          4
+        ]
+      },
+      "source": [
+        {
+          "alias": "tab",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "27",
+            "210-211"
+          ]
+        },
+        {
+          "alias": "locationResource",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+          "lines": [
+            "22-25",
+            "165-166"
+          ]
+        },
+        {
+          "alias": "locationState",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "31-33",
+            "48-49"
+          ]
+        },
+        {
+          "alias": "eventResourceDoc",
+          "path": "fabric-mod/docs/deobfuscation/EVENT-RESOURCES.md",
+          "lines": [
+            "141-147"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "status": "PROVED_GETTERS_UNRESOLVED_RENDER_CONSUMER",
+      "claim": "Header/footer color and disable getters return setting objects via field loads; no external owner-qualified direct caller of these getters appears in the supplied index. Actual text acquisition, visibility, colors, and composition are unresolved.",
+      "methods": [
+        "header_color_getter",
+        "footer_color_getter",
+        "disable_header_getter",
+        "disable_footer_getter"
+      ],
+      "offsets": {
+        "header_color_getter": [
+          1
+        ],
+        "footer_color_getter": [
+          1
+        ],
+        "disable_header_getter": [
+          1
+        ],
+        "disable_footer_getter": [
+          1
+        ]
+      },
+      "source": [
+        {
+          "alias": "tab",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "29-30",
+            "35-36",
+            "232-239",
+            "262-269"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "status": "SEPARATE_LAYER_SOURCE_REVIEW_ONLY",
+      "claim": "Apollo ModTab declares notify-client options. A separately source-reviewed generic route matches module/setting paths and applies SERVER overrides. That generic route was not original-bytecode- or transport-verified here and does not establish native rendering.",
+      "methods": [],
+      "offsets": {},
+      "source": [
+        {
+          "alias": "apolloModTab",
+          "path": "decompiled/render-complete/readable/com/lunarclient/apollo/mods/impl/ModTab.java",
+          "lines": [
+            "11-38"
+          ]
+        },
+        {
+          "alias": "apolloRoute",
+          "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "lines": [
+            "113-122",
+            "165-205",
+            "207-216"
+          ]
+        }
+      ]
+    }
+  ],
+  "remaining_unknowns": [
+    {
+      "id": "U1",
+      "claim": "Final native player-list display hook and choice of active versus vanilla key state.",
+      "evidence_needed": "Original player-list adapter/transformer/render caller with explicit gate invocation."
+    },
+    {
+      "id": "U2",
+      "claim": "Header/footer component input, option consumption, visibility and final composition.",
+      "evidence_needed": "Original display callsites reading the native setting getters and drawing the supplied components."
+    },
+    {
+      "id": "U3",
+      "claim": "Player ping/UUID/coordinate producers, ping-filter boolean meaning, and filter-before-draw order.",
+      "evidence_needed": "Original caller passing per-player data to the verified helper descriptors."
+    },
+    {
+      "id": "U4",
+      "claim": "Right-icon layout consumer and per-player NPC classifier/filter action.",
+      "evidence_needed": "Caller using global/right-icon predicate or hide-NPC gate to change layout/player collection."
+    },
+    {
+      "id": "U5",
+      "claim": "TabDisplayNameSnapshotResource contribution to native TAB rendering.",
+      "evidence_needed": "A connected resource read and draw-data argument flow, distinct from the proven Hypixel location gate."
+    },
+    {
+      "id": "U6",
+      "claim": "Runtime key repeats, disable/reenable reset, clock anomalies, and threshold overrides.",
+      "evidence_needed": "Additional event producer/lifecycle/static callsite evidence; no runtime experiment performed."
+    },
+    {
+      "id": "U7",
+      "claim": "End-to-end Apollo delivery/override activation, version-adapter dispatch, and visible/GPU output.",
+      "evidence_needed": "Transport plus original native consumer linkage; declaration or source-only routing is insufficient."
+    }
+  ],
+  "external_calls": [
+    {
+      "index_line": 660649,
+      "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+      "source_class": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC",
+      "source_method": "OOOCIICRRROIHORCROOOOOIRIHCHRO",
+      "source_descriptor": "()Ljava/util/Set;",
+      "offset": "378",
+      "opcode": "invokespecial",
+      "kind": "invoke",
+      "cp_index": "292",
+      "target_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "target_name": "<init>",
+      "target_descriptor": "()V",
+      "line": "280",
+      "bootstrap_index": "",
+      "handle_kind": "",
+      "dimensions": ""
+    },
+    {
+      "index_line": 670124,
+      "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "source_class": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "source_method": "RRHCCRHIIRRRRIHIOOIRIIHOOOOOOH",
+      "source_descriptor": "()Z",
+      "offset": "9",
+      "opcode": "invokevirtual",
+      "kind": "invoke",
+      "cp_index": "437",
+      "target_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "target_name": "HOOCRHIRCRIHHRRCIHRICIOIRORORC",
+      "target_descriptor": "()Z",
+      "line": "514",
+      "bootstrap_index": "",
+      "handle_kind": "",
+      "dimensions": ""
+    },
+    {
+      "index_line": 756934,
+      "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+      "source_class": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "source_method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "source_descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CCIHRCIHIIRIRCCRORROORHRRRICCC;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+      "offset": "32",
+      "opcode": "invokevirtual",
+      "kind": "invoke",
+      "cp_index": "27",
+      "target_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "target_name": "isEnabled",
+      "target_descriptor": "()Z",
+      "line": "29",
+      "bootstrap_index": "",
+      "handle_kind": "",
+      "dimensions": ""
+    },
+    {
+      "index_line": 756935,
+      "entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+      "source_class": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "source_method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "source_descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CCIHRCIHIIRIRCCRORROORHRRRICCC;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ROOHICICCOOOCHOHCCRCCIRHCHOHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+      "offset": "40",
+      "opcode": "invokevirtual",
+      "kind": "invoke",
+      "cp_index": "26",
+      "target_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCCHCOOHHRCRCCOROCHHCHRIIRCIRR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "target_name": "isActive",
+      "target_descriptor": "()Z",
+      "line": "29",
+      "bootstrap_index": "",
+      "handle_kind": "",
+      "dimensions": ""
+    }
+  ],
+  "negative_callsite_scope": "Only explicit owner-qualified invoke and bootstrap linkage rows in the supplied original-JAR index; excludes reflective, generated, native, transformed, or external-game code.",
+  "commands": [
+    "node 'decompiled/agent45-wave2/22-tab-flow/collect-index.cjs'",
+    "& './decompiled/agent45-wave2/22-tab-flow/collect-original.ps1'",
+    "node 'decompiled/agent45-wave2/22-tab-flow/collect-proof.cjs'",
+    "node 'decompiled/agent45-wave2/22-tab-flow/finalize.cjs'"
+  ],
+  "artifacts": {
+    "original_manifest": "evidence/original-manifest.json",
+    "original_method_proof": "evidence/method-proof.json",
+    "source_proof": "evidence/source-proof.json",
+    "callsite_audit": "evidence/callsite-audit.json",
+    "validation": "evidence/validation.json",
+    "artifact_hashes": "evidence/artifact-manifest.json"
+  },
+  "changed_files": [
+    "decompiled/agent45-wave2/22-tab-flow/REPORT.md",
+    "decompiled/agent45-wave2/22-tab-flow/collect-index.cjs",
+    "decompiled/agent45-wave2/22-tab-flow/collect-original.ps1",
+    "decompiled/agent45-wave2/22-tab-flow/collect-proof.cjs",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/apolloModTab.javap.stderr.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/apolloModTab.javap.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/artifact-manifest.json",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/callsite-audit.json",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/generalSettings.javap.stderr.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/generalSettings.javap.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/keybind.javap.stderr.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/keybind.javap.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/keybindBase.javap.stderr.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/keybindBase.javap.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/keybindDispatcher.javap.stderr.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/keybindDispatcher.javap.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/locationResource.javap.stderr.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/locationResource.javap.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/locationState.javap.stderr.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/locationState.javap.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/method-proof.json",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/original-manifest.json",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/replayKeySnapshot.javap.stderr.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/replayKeySnapshot.javap.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/source-proof.json",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.stderr.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/tab.javap.txt",
+    "decompiled/agent45-wave2/22-tab-flow/evidence/validation.json",
+    "decompiled/agent45-wave2/22-tab-flow/finalize.cjs",
+    "decompiled/agent45-wave2/22-tab-flow/result.json",
+    "decompiled/agent45-wave2/22-tab-flow/tab-index-evidence.json"
+  ]
+}

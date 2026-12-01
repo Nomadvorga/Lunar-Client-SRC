@@ -1,0 +1,107 @@
+Compiled from "InputStream.java"
+public abstract class java.io.InputStream implements java.io.Closeable {
+  private static final int MAX_SKIP_BUFFER_SIZE;
+    descriptor: I
+  private static final int DEFAULT_BUFFER_SIZE;
+    descriptor: I
+  private static final int MAX_BUFFER_SIZE;
+    descriptor: I
+  public java.io.InputStream();
+    descriptor: ()V
+
+  public static java.io.InputStream nullInputStream();
+    descriptor: ()Ljava/io/InputStream;
+
+  public abstract int read() throws java.io.IOException;
+    descriptor: ()I
+
+  public int read(byte[]) throws java.io.IOException;
+    descriptor: ([B)I
+
+  public int read(byte[], int, int) throws java.io.IOException;
+    descriptor: ([BII)I
+
+  public byte[] readAllBytes() throws java.io.IOException;
+    descriptor: ()[B
+
+  public byte[] readNBytes(int) throws java.io.IOException;
+    descriptor: (I)[B
+
+  public int readNBytes(byte[], int, int) throws java.io.IOException;
+    descriptor: ([BII)I
+
+  public long skip(long) throws java.io.IOException;
+    descriptor: (J)J
+
+  public void skipNBytes(long) throws java.io.IOException;
+    descriptor: (J)V
+
+  public int available() throws java.io.IOException;
+    descriptor: ()I
+
+  public void close() throws java.io.IOException;
+    descriptor: ()V
+
+  public synchronized void mark(int);
+    descriptor: (I)V
+
+  public synchronized void reset() throws java.io.IOException;
+    descriptor: ()V
+
+  public boolean markSupported();
+    descriptor: ()Z
+
+  public long transferTo(java.io.OutputStream) throws java.io.IOException;
+    descriptor: (Ljava/io/OutputStream;)J
+}
+Compiled from "ByteArrayOutputStream.java"
+public class java.io.ByteArrayOutputStream extends java.io.OutputStream {
+  protected byte[] buf;
+    descriptor: [B
+  protected int count;
+    descriptor: I
+  public java.io.ByteArrayOutputStream();
+    descriptor: ()V
+
+  public java.io.ByteArrayOutputStream(int);
+    descriptor: (I)V
+
+  private void ensureCapacity(int);
+    descriptor: (I)V
+
+  public synchronized void write(int);
+    descriptor: (I)V
+
+  public synchronized void write(byte[], int, int);
+    descriptor: ([BII)V
+
+  public void writeBytes(byte[]);
+    descriptor: ([B)V
+
+  public synchronized void writeTo(java.io.OutputStream) throws java.io.IOException;
+    descriptor: (Ljava/io/OutputStream;)V
+
+  public synchronized void reset();
+    descriptor: ()V
+
+  public synchronized byte[] toByteArray();
+    descriptor: ()[B
+
+  public synchronized int size();
+    descriptor: ()I
+
+  public synchronized java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public synchronized java.lang.String toString(java.lang.String) throws java.io.UnsupportedEncodingException;
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+
+  public synchronized java.lang.String toString(java.nio.charset.Charset);
+    descriptor: (Ljava/nio/charset/Charset;)Ljava/lang/String;
+
+  public synchronized java.lang.String toString(int);
+    descriptor: (I)Ljava/lang/String;
+
+  public void close() throws java.io.IOException;
+    descriptor: ()V
+}

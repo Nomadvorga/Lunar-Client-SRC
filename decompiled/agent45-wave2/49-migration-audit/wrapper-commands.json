@@ -1,0 +1,19 @@
+{
+  "schema": "migration-audit-wrapper-transcript-v1",
+  "working_directory": "D:/projects/Lunar-client-crack",
+  "provenance": "Exact wrapper commands and outcomes transcribed from this session's tool results. Native executable/argv/timestamps/exits and complete streams are retained separately in commands/*.json and matching text files.",
+  "commands": [
+    {"command": "node decompiled/agent45-wave2/49-migration-audit/pin.cjs", "exit_code": 0, "outcome": "230 initial pins; both prior trees pinned, 174 files"},
+    {"command": "node decompiled/agent45-wave2/49-migration-audit/setup.cjs", "exit_code": 0, "outcome": "668-identity baseline, singleton closures, independently repaired sources, tools and versions"},
+    {"command": "node decompiled/agent45-wave2/49-migration-audit/replay.cjs plain", "exit_code": 0, "outcome": "Expected native compiler exit 1, four errors, zero emissions"},
+    {"command": "node decompiled/agent45-wave2/49-migration-audit/replay.cjs filtered", "exit_code": 0, "outcome": "Compiler exit 0; both strict verifiers retain 2 MISMATCH"},
+    {"command": "node decompiled/agent45-wave2/49-migration-audit/replay.cjs repaired", "exit_code": 0, "outcome": "Compiler bytes reproduced; both strict verifiers retain 2 frame-only MISMATCH"},
+    {"command": "node decompiled/agent45-wave2/49-migration-audit/adapt.cjs control", "exit_code": 1, "outcome": "Unchanged pruner rejected snapshot output outside build; retained receipt"},
+    {"command": "node decompiled/agent45-wave2/49-migration-audit/adapt.cjs control", "exit_code": 1, "outcome": "Pruning and both strict controls completed; byte report save failed due to absent parent directory"},
+    {"command": "node decompiled/agent45-wave2/49-migration-audit/complete-control.cjs", "exit_code": 0, "outcome": "Completed byte audits without repeating successful pruning/strict calls"},
+    {"command": "node decompiled/agent45-wave2/49-migration-audit/adapt.cjs final", "exit_code": 0, "outcome": "Both verifiers 2 MATCH; exact adapted bytes reproduced; both byte audits PASS"},
+    {"command": "node decompiled/agent45-wave2/49-migration-audit/review.cjs", "exit_code": 0, "outcome": "Independent PASS, 479 pins and 174 old-tree files unchanged; recommend exactly 2 adapted"}
+  ],
+  "sealing_command": "node decompiled/agent45-wave2/49-migration-audit/seal.cjs",
+  "sealing_result_artifact": "seal-checks.json"
+}

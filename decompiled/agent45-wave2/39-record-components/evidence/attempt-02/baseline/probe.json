@@ -1,0 +1,2812 @@
+{
+  "schema_version": 1,
+  "mode": "baseline",
+  "synthetic_only": true,
+  "target_classes_loaded_or_executed": false,
+  "fixture_classes_loaded_or_executed": false,
+  "strict_match_proven": false,
+  "passed": 14,
+  "failed": 0,
+  "tests": [
+    {
+      "test": "ordered exact component and member identities",
+      "passed": true
+    },
+    {
+      "test": "zero components distinct from absent Record",
+      "passed": true
+    },
+    {
+      "test": "all 13 element_value tags and exact scalar bit patterns",
+      "passed": true
+    },
+    {
+      "test": "visible invisible source retention and repeatable container preserved",
+      "passed": true
+    },
+    {
+      "test": "generic signatures and four type_path kinds with 0x13 target",
+      "passed": true
+    },
+    {
+      "test": "annotation pair ordering remains conservative",
+      "passed": true
+    },
+    {
+      "test": "single unknown attribute retains raw hash and blocks even identical comparison",
+      "passed": true
+    },
+    {
+      "test": "duplicate opaque component attribute gap reproduced or closed",
+      "passed": true
+    },
+    {
+      "test": "all proper byte prefixes of declaration and type annotation fixtures rejected",
+      "passed": true
+    },
+    {
+      "test": "known legal component singleton attributes still reject duplicates",
+      "passed": true
+    },
+    {
+      "test": "malformed annotation tag index tag-kind and element duplicates rejected",
+      "passed": true
+    },
+    {
+      "test": "malformed component type annotation targets and paths rejected",
+      "passed": true
+    },
+    {
+      "test": "malformed component name descriptor signature and envelopes rejected",
+      "passed": true
+    },
+    {
+      "test": "nested annotation budget rejects adversarial depth",
+      "passed": true
+    }
+  ],
+  "malformed_cases": [
+    {
+      "case": "duplicate unknown baseline",
+      "bytes": 1114,
+      "sha256": "f71541ac78cf91d06f1eb9acdddc093c9f06795a07f396c2e60f00f6fb2360b4",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/Vendor39"
+    },
+    {
+      "case": "all proper ValuesRecord39 prefixes",
+      "rejected": 1703,
+      "outcome": "REJECTED"
+    },
+    {
+      "case": "all proper PathsRecord39 prefixes",
+      "rejected": 3086,
+      "outcome": "REJECTED"
+    },
+    {
+      "case": "duplicate visible declaration attribute",
+      "bytes": 1890,
+      "sha256": "9971742d2bd6e0f4096bbf10910b1062242000c417b87b1dc9d629420607e1a6",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/RuntimeVisibleAnnotations"
+    },
+    {
+      "case": "duplicate Signature",
+      "bytes": 3106,
+      "sha256": "cc270ba44c35b7b9df1cc1c884a8ab42076c8fb3034a07dfcc0e3ed0427f2b7c",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/Signature"
+    },
+    {
+      "case": "duplicate RuntimeVisibleTypeAnnotations",
+      "bytes": 3139,
+      "sha256": "f4203d5619fa322b950ca2be236be46531f1f230efbc3621000c0848c1032e05",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/RuntimeVisibleTypeAnnotations"
+    },
+    {
+      "case": "duplicate RuntimeInvisibleTypeAnnotations",
+      "bytes": 3141,
+      "sha256": "4e17c92edd036a321ffd699ac96226048baa44fb1789c62230ba94462a5c64b0",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/RuntimeInvisibleTypeAnnotations"
+    },
+    {
+      "case": "duplicate invisible declaration attribute",
+      "bytes": 1750,
+      "sha256": "1a8be4bda46986262849d9eb2573f38a7de640a2e8b01cf48b44cb05478e7df6",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/RuntimeInvisibleAnnotations"
+    },
+    {
+      "case": "unknown element tag",
+      "bytes": 1142,
+      "sha256": "4e687a3b16af5f598c9f6cc7a9876794b3d678efb3e001ad3516a17ada75e95d",
+      "outcome": "REJECTED",
+      "error": "bad annotation element tag 63"
+    },
+    {
+      "case": "zero value CP index",
+      "bytes": 1142,
+      "sha256": "56e0c3a496296b7b766f4b4f727c306d141bea60edaa51a91b933b16f3df601e",
+      "outcome": "REJECTED",
+      "error": "invalid CP index 0"
+    },
+    {
+      "case": "wrong value CP tag",
+      "bytes": 1142,
+      "sha256": "18b5c2289662e8be070126c586797edc816671223362fb388a6ba8dd023843bd",
+      "outcome": "REJECTED",
+      "error": "CP tag mismatch at 10: 1 expected [3]"
+    },
+    {
+      "case": "duplicate annotation element name",
+      "bytes": 1703,
+      "sha256": "4fc54133d992fd6018f2bac6a8d649baeb8f174f819d172672eaa8006ff30fcb",
+      "outcome": "REJECTED",
+      "error": "duplicate annotation element"
+    },
+    {
+      "case": "nested annotation array truncation",
+      "bytes": 1702,
+      "sha256": "8b62dbdfb2176150a2105e7b188fbd2627e1446a7c4e7ba76549971a80dea8d0",
+      "outcome": "REJECTED",
+      "error": "truncated at 1643 need 1"
+    },
+    {
+      "case": "component target 0",
+      "bytes": 3086,
+      "sha256": "43a14859b37d5774fde0444adaf10c147598293487db85a12043103a72703ea9",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 0"
+    },
+    {
+      "case": "component target 1",
+      "bytes": 3086,
+      "sha256": "b4126b0da0a8ebfb7519068a197a18b826927c840dd45635c01891d9e8445157",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 1"
+    },
+    {
+      "case": "component target 2",
+      "bytes": 3086,
+      "sha256": "2c8658f62e3d9403267fa8acc61265dfbe23af4e4881d435706bb1450ef62a4a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 2"
+    },
+    {
+      "case": "component target 3",
+      "bytes": 3086,
+      "sha256": "0a50655e163ef2d45b94b3926fd97eae78abf50a543cfd3d91088b645dca0b51",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 3"
+    },
+    {
+      "case": "component target 4",
+      "bytes": 3086,
+      "sha256": "9360083c2e6d0a945de8672aaee70f87fe36c9c324ca96d24191c9252d3a8128",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 4"
+    },
+    {
+      "case": "component target 5",
+      "bytes": 3086,
+      "sha256": "57d10b162765167970f4f4de3211c96295e43f23d437278aa04f96bebd74c0e4",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 5"
+    },
+    {
+      "case": "component target 6",
+      "bytes": 3086,
+      "sha256": "3f397fc826c6b99ba7ad5fc6e0f540f67aea4dbc94c1082fbb522380c6289163",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 6"
+    },
+    {
+      "case": "component target 7",
+      "bytes": 3086,
+      "sha256": "cd34c05d36665f4ce5829b6fa40a8c6dbde910eb53e44fe0e3c40bfd8db6a337",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 7"
+    },
+    {
+      "case": "component target 8",
+      "bytes": 3086,
+      "sha256": "d44bc92b31343598e8a086359d8d03afd1391d820f5a5cb119e0a6beb332f792",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 8"
+    },
+    {
+      "case": "component target 9",
+      "bytes": 3086,
+      "sha256": "cd1799c39e1a6e0d6f95dfbd499b8740483ed7d4ccb9790b0ffd29749316044a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 9"
+    },
+    {
+      "case": "component target 10",
+      "bytes": 3086,
+      "sha256": "616d4ca43ce12b8c6945f3f871dfbfc7470b36c72daf15511336dab181e4988e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 10"
+    },
+    {
+      "case": "component target 11",
+      "bytes": 3086,
+      "sha256": "10a099ad845d0913dab12b447ad3a43d1e6350cb28fe6ce585858b261234df1e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 11"
+    },
+    {
+      "case": "component target 12",
+      "bytes": 3086,
+      "sha256": "f15c54eb287f7c00f1603fb21bfa62364ab96d85c7f454846e3bdabfcd101486",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 12"
+    },
+    {
+      "case": "component target 13",
+      "bytes": 3086,
+      "sha256": "0c58bf4d64b8fa8669dbf9bf20dc730dc23c57bf613b968c1a249e7ea5d8b8fc",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 13"
+    },
+    {
+      "case": "component target 14",
+      "bytes": 3086,
+      "sha256": "3d6169425f87dc4dc5404a789a714d4fe38202cf6242bb97e5260a00539d647a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 14"
+    },
+    {
+      "case": "component target 15",
+      "bytes": 3086,
+      "sha256": "678144d0d556ad26049020bc350891c63cdd90f4dc2d64dd55c20251388537f6",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 15"
+    },
+    {
+      "case": "component target 16",
+      "bytes": 3086,
+      "sha256": "9eb1b33eeadb9fb333c9f531c3960f08222ccd53daee47593084b85bcb77e027",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 16"
+    },
+    {
+      "case": "component target 17",
+      "bytes": 3086,
+      "sha256": "34ee75451d692aa494e41bf09430e77ddacc785be9728b38c66b452d25419adb",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 17"
+    },
+    {
+      "case": "component target 18",
+      "bytes": 3086,
+      "sha256": "3b3724de4972ff6a701fe9ad82a89e4a52801f90e3fe233f0472e02d7d9c0887",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 18"
+    },
+    {
+      "case": "component target 20",
+      "bytes": 3086,
+      "sha256": "5562f3aa142cc7be4196cd0c5f9ce9c50d1cf8e5e712763b97d93591063a7a6e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 20"
+    },
+    {
+      "case": "component target 21",
+      "bytes": 3086,
+      "sha256": "41186891231f68f6eb349d66f5f92ece7b8f5e7371378575ae0c8e4942ceb62f",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 21"
+    },
+    {
+      "case": "component target 22",
+      "bytes": 3086,
+      "sha256": "42fbcea780eac771674e34b0ce0bdf1f95b0519b69e85c6f5355ed87276bd760",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 22"
+    },
+    {
+      "case": "component target 23",
+      "bytes": 3086,
+      "sha256": "5506896300d2fc651972f1839348eb1a32d899cd376733a59c470b4f2cd56c66",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 23"
+    },
+    {
+      "case": "component target 24",
+      "bytes": 3086,
+      "sha256": "89c9cdc2ddb14969505b03ba7171b1e0e6fd633393889f2629a4871c4e1832cd",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 24"
+    },
+    {
+      "case": "component target 25",
+      "bytes": 3086,
+      "sha256": "ecdfa05a72f0353f828b2d5a5e2259ba7a1b1139028c469615843c57773ea2bb",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 25"
+    },
+    {
+      "case": "component target 26",
+      "bytes": 3086,
+      "sha256": "059304334c8b29f6d83a00ed318f51ad4a9f7d2ac4d9bd559322f04dd23cbcef",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 26"
+    },
+    {
+      "case": "component target 27",
+      "bytes": 3086,
+      "sha256": "86b3fe643d55f3174e71626a2be48845953cb2be941b8f15c2ac26551e4a668f",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 27"
+    },
+    {
+      "case": "component target 28",
+      "bytes": 3086,
+      "sha256": "5ec63c1aac4054c4473aacaa0476cadce074d0119e76aa87dc1b14e5c4fd0c19",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 28"
+    },
+    {
+      "case": "component target 29",
+      "bytes": 3086,
+      "sha256": "0b3932f4a5c2d850c4929c056cd13dc5eb050dfc1a3c1e1ed824cb40b8c947a4",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 29"
+    },
+    {
+      "case": "component target 30",
+      "bytes": 3086,
+      "sha256": "4893fbfde40debca1fe37e9aeab476c9e6846b28cdc35a346c7b74bb4b9b0011",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 30"
+    },
+    {
+      "case": "component target 31",
+      "bytes": 3086,
+      "sha256": "b74cf533a0d7ac140d4427509ccc7f34a67ed0229c8890025882a4822bbedcbe",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 31"
+    },
+    {
+      "case": "component target 32",
+      "bytes": 3086,
+      "sha256": "5b09a9216f4c4558817ca0938f7d24f2f7cb78d0b3954eb9db1c58f768e2a518",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 32"
+    },
+    {
+      "case": "component target 33",
+      "bytes": 3086,
+      "sha256": "e6bdc8f36c69618158c63abd551006285f85c1ae2be193f8d39446e41e362db3",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 33"
+    },
+    {
+      "case": "component target 34",
+      "bytes": 3086,
+      "sha256": "d81a1f79e20b88ead0adc7a1409d39cce273a32e0ff7a970cd1dbf5571c575e1",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 34"
+    },
+    {
+      "case": "component target 35",
+      "bytes": 3086,
+      "sha256": "a9c39653887993ddfad697a14adb61dce2ebba64cff0782528b4f78fabe2b070",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 35"
+    },
+    {
+      "case": "component target 36",
+      "bytes": 3086,
+      "sha256": "ade7ef79883d06e812c56add1a30e01de2f3d3d82d030081b0e22cac427a6f33",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 36"
+    },
+    {
+      "case": "component target 37",
+      "bytes": 3086,
+      "sha256": "37cf8348db8e75308ee12bc6c8ac1af82bdd4ba5beef67506a7dff5b441a0a45",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 37"
+    },
+    {
+      "case": "component target 38",
+      "bytes": 3086,
+      "sha256": "c24fb1e42c3e7881915a3fd29d44cf21c58ae8a517d5f9dd783caab387e81865",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 38"
+    },
+    {
+      "case": "component target 39",
+      "bytes": 3086,
+      "sha256": "c28d6e710d7cb46ac09b70961b8d60add7ab16da510bf0fd43f7475e10ee9183",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 39"
+    },
+    {
+      "case": "component target 40",
+      "bytes": 3086,
+      "sha256": "c5913952587bb7047990bfac899c7636d0de28ad356d101a4100e57302d67bba",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 40"
+    },
+    {
+      "case": "component target 41",
+      "bytes": 3086,
+      "sha256": "14fe3996034bea60175f7a9b1da60ad8bd3a2252c73544b7cb69dfdb5647d17d",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 41"
+    },
+    {
+      "case": "component target 42",
+      "bytes": 3086,
+      "sha256": "e34e380760de5b5b1d0afef5b2450e97fbfe5cf3d04c54e840d43217650733a0",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 42"
+    },
+    {
+      "case": "component target 43",
+      "bytes": 3086,
+      "sha256": "dd97eab84d3170580306ad28a6d67fff225a359d679355e1bff3d58fda0e9247",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 43"
+    },
+    {
+      "case": "component target 44",
+      "bytes": 3086,
+      "sha256": "8473a8ec42c398f283cb065c0d6b8e1ad07b7acbbb1114beffb757075a30a7fc",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 44"
+    },
+    {
+      "case": "component target 45",
+      "bytes": 3086,
+      "sha256": "7c249ffbe59efd7687120496c048fca3d77f40f1348eda04cf94ef37b2507176",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 45"
+    },
+    {
+      "case": "component target 46",
+      "bytes": 3086,
+      "sha256": "eb991622cddb2feed6f70b6aff4abbd0d27206cf972b8459e95e35d7e8b2b559",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 46"
+    },
+    {
+      "case": "component target 47",
+      "bytes": 3086,
+      "sha256": "eebdfcd21700547bf8dbc1ab581cbec1f3d4e2cb195491578c2fcf051dbad649",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 47"
+    },
+    {
+      "case": "component target 48",
+      "bytes": 3086,
+      "sha256": "87601b7658c3d02d528df999b1d3fb49acb98a45d8a054e02abe5456a328e8ec",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 48"
+    },
+    {
+      "case": "component target 49",
+      "bytes": 3086,
+      "sha256": "259d68878aee4a81df936c86502bc7008474150e990759bcbb7a4dc0074d1f2f",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 49"
+    },
+    {
+      "case": "component target 50",
+      "bytes": 3086,
+      "sha256": "dfac2c0327d665ba77d94387f60e384cd2891e1b90904a9d12df471465f800a5",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 50"
+    },
+    {
+      "case": "component target 51",
+      "bytes": 3086,
+      "sha256": "02dbacb580053425757705890b7b1617e0a2b34abca0148cef0a6c89bb7989e4",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 51"
+    },
+    {
+      "case": "component target 52",
+      "bytes": 3086,
+      "sha256": "e4da78c99273b4a694b3f02ac91159d4b9ae0387768175fca563922800418afd",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 52"
+    },
+    {
+      "case": "component target 53",
+      "bytes": 3086,
+      "sha256": "358d7ec79b150be6119ce79e5b9290f52bce43a4d45af664dae14dea439459ca",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 53"
+    },
+    {
+      "case": "component target 54",
+      "bytes": 3086,
+      "sha256": "5f712c3cf536614882c5a70b2d6653d6de0e21bcc4a6195cc3c6dd57eb340363",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 54"
+    },
+    {
+      "case": "component target 55",
+      "bytes": 3086,
+      "sha256": "64066ff2858725cfc0d9c50cd8fad765f157fbd71478192de9caa18e37f7a1dc",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 55"
+    },
+    {
+      "case": "component target 56",
+      "bytes": 3086,
+      "sha256": "76b987a341e72e292d461a43b13f582c145bd8f34aadd47fea754627c9e46824",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 56"
+    },
+    {
+      "case": "component target 57",
+      "bytes": 3086,
+      "sha256": "0856b69e574f38fd894b70bb8e227dc542afabf6a4d26c579f70096df4b7108d",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 57"
+    },
+    {
+      "case": "component target 58",
+      "bytes": 3086,
+      "sha256": "0ba86b3d9a79b0f121b5ed6935cd144d1660fd6afa47cb3c946dd2d69637a572",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 58"
+    },
+    {
+      "case": "component target 59",
+      "bytes": 3086,
+      "sha256": "4f40b17da539395ac29ede8c36c0c7ca3971caece6311a9ef53cbc5029e3910e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 59"
+    },
+    {
+      "case": "component target 60",
+      "bytes": 3086,
+      "sha256": "e28617d6d381f85109ca4097ec7e60986bb4bf13a6163f002d5ccc3b341a8a1e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 60"
+    },
+    {
+      "case": "component target 61",
+      "bytes": 3086,
+      "sha256": "c03ceac464938f7464a25d14f356ad24a7f85e3f3c4070e7c9be7dfb69cb1ca0",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 61"
+    },
+    {
+      "case": "component target 62",
+      "bytes": 3086,
+      "sha256": "ccbb01c4012fee24b7e7142565fe6c86fc7dcc6cff91bd0a392e35663ec7b620",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 62"
+    },
+    {
+      "case": "component target 63",
+      "bytes": 3086,
+      "sha256": "76e3d1cc2605a9f90c16a883388661b5e05cc7c4e6bedc74f5c7e4a8aeddbf36",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 63"
+    },
+    {
+      "case": "component target 64",
+      "bytes": 3086,
+      "sha256": "cf0bfccfbdff2cbb62e5bd501492c239f4cd10c2dba0681952206ea77d775630",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 64"
+    },
+    {
+      "case": "component target 65",
+      "bytes": 3086,
+      "sha256": "c9b16cafc19fce73e5841ccc901444653d19df692cfefea35a5d10c4cf08a4eb",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 65"
+    },
+    {
+      "case": "component target 66",
+      "bytes": 3086,
+      "sha256": "628827500482d40240229fea395b081107cc1151039ce9a909f9efa6ab045656",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 66"
+    },
+    {
+      "case": "component target 67",
+      "bytes": 3086,
+      "sha256": "21e17a36bbc7234b7b0967e9b09a401eb01771ea886d61ef74a187acb9bb1517",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 67"
+    },
+    {
+      "case": "component target 68",
+      "bytes": 3086,
+      "sha256": "247ca752742c99a982fc18213bed4ecfeea8fadf185e16b66e353148d2b95cd9",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 68"
+    },
+    {
+      "case": "component target 69",
+      "bytes": 3086,
+      "sha256": "d9bf7ac365dc42ed9e1a50fe95ea236bfd28d56d0752accc53b9cf499e74fb54",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 69"
+    },
+    {
+      "case": "component target 70",
+      "bytes": 3086,
+      "sha256": "e2c997da3436f56a9427a683ad7ef8a00e3363660f82f200a102efb00e597950",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 70"
+    },
+    {
+      "case": "component target 71",
+      "bytes": 3086,
+      "sha256": "ae178ebf846c4fc3ec6a0ef09fa4260ab8cd4604d47e18f264ee80c69adace4c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 71"
+    },
+    {
+      "case": "component target 72",
+      "bytes": 3086,
+      "sha256": "f9d4d1119cb7068aabc2aa97bb87dc0c39f312f191938b7e8ef250fa5f7b9f93",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 72"
+    },
+    {
+      "case": "component target 73",
+      "bytes": 3086,
+      "sha256": "ef163ad7b12f69c620830dc7135ca9e4ad4ac9e30a314368df06b573432684ff",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 73"
+    },
+    {
+      "case": "component target 74",
+      "bytes": 3086,
+      "sha256": "39110ced9bb7d264e89557c2aaaba7218bea8af02a694d1a04c2982517221c0e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 74"
+    },
+    {
+      "case": "component target 75",
+      "bytes": 3086,
+      "sha256": "881fcb2263cf9626d3b77e0dafd12d6a6a1ac3b5940c4bd6103ecd5d9b0a2713",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 75"
+    },
+    {
+      "case": "component target 76",
+      "bytes": 3086,
+      "sha256": "5a2c46ef18f80b1eed97b7436473556b6b6b426c1cd0ab9a42f8dabec8e3cadd",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 76"
+    },
+    {
+      "case": "component target 77",
+      "bytes": 3086,
+      "sha256": "cd71301b75f0da3238a17f19e331ba02653fb5aee460af32e490f8bb5059fbad",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 77"
+    },
+    {
+      "case": "component target 78",
+      "bytes": 3086,
+      "sha256": "ad511eaea3bcdf7cc20ea80fa2a4c5a09eb6b72022dd1c846f1a7c5b2eb0b984",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 78"
+    },
+    {
+      "case": "component target 79",
+      "bytes": 3086,
+      "sha256": "dbb68d48f392b2602202537f52a1a3e8d3850ed0877b767c9e7b8753f4ef9057",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 79"
+    },
+    {
+      "case": "component target 80",
+      "bytes": 3086,
+      "sha256": "14968354c1dee0086343bf12d8ac6ffdbdc2e715f5021f77ab0040fc2a8dd1eb",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 80"
+    },
+    {
+      "case": "component target 81",
+      "bytes": 3086,
+      "sha256": "97544d6548c415ce41ccb6903d33b7f3da72a56969480f391afa963174294b4b",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 81"
+    },
+    {
+      "case": "component target 82",
+      "bytes": 3086,
+      "sha256": "92f4e1bd749332bc64beeb035c3280f3e1e983d9cc07e5621843e08866724b4c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 82"
+    },
+    {
+      "case": "component target 83",
+      "bytes": 3086,
+      "sha256": "44a89bb5fe0eeca3789f77a74ca7db10e3b1e7e49ba02d322be3179b1593a421",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 83"
+    },
+    {
+      "case": "component target 84",
+      "bytes": 3086,
+      "sha256": "b8fad2d1d1d2fd0af1b63e1d14e9ba00125d426d218e114162f41efe9e15448a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 84"
+    },
+    {
+      "case": "component target 85",
+      "bytes": 3086,
+      "sha256": "170cdf53ef1a0c5c0572802c2b45c2ccdd1cf126c52fb05619522c141f6c6323",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 85"
+    },
+    {
+      "case": "component target 86",
+      "bytes": 3086,
+      "sha256": "51c0830b815619d97f899d2552697f5a3aff6cbea3c70a961e1ce18c16c6fcba",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 86"
+    },
+    {
+      "case": "component target 87",
+      "bytes": 3086,
+      "sha256": "a7f5d65ec5aa8e6c54aef781e7b1409ed3505d1a4934141a610ee3e504969e68",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 87"
+    },
+    {
+      "case": "component target 88",
+      "bytes": 3086,
+      "sha256": "a59252a546c3a7c00b91f7744e88d3314116ceacf8825b28815da45efef06ee4",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 88"
+    },
+    {
+      "case": "component target 89",
+      "bytes": 3086,
+      "sha256": "5a79d9f834b53b0ba04d5bcabbb5277e47304441b4601a3098e49a5ce3706362",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 89"
+    },
+    {
+      "case": "component target 90",
+      "bytes": 3086,
+      "sha256": "c644fccacbb46ed75f47e3e01e207905d98cd9615a749beb518e35b8e0421d3a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 90"
+    },
+    {
+      "case": "component target 91",
+      "bytes": 3086,
+      "sha256": "80f4b4e96864334d11c3758ff39777fabc140a421649590a20097fd44b01e5a3",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 91"
+    },
+    {
+      "case": "component target 92",
+      "bytes": 3086,
+      "sha256": "2028164635fa0712934975bc83db2ea03693077f044739e9c73bf78ad0560407",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 92"
+    },
+    {
+      "case": "component target 93",
+      "bytes": 3086,
+      "sha256": "f84db0751cee82c8fb685cedc1d22a116b188986c3942f924c80382f54113a6e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 93"
+    },
+    {
+      "case": "component target 94",
+      "bytes": 3086,
+      "sha256": "8546d1d3e1f1e4dfd72aa8e60fbd26cbbc9ff87d9e02116f46dc60798b9ff4e4",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 94"
+    },
+    {
+      "case": "component target 95",
+      "bytes": 3086,
+      "sha256": "0d3ed05e2cbf8c0d565f27b888bfbe8af1894e47c8d893ee7bd91aff3e67ffe9",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 95"
+    },
+    {
+      "case": "component target 96",
+      "bytes": 3086,
+      "sha256": "3b1983263661fa4cca7e251135b70ebdf06c8d1fef0edef755b4b70a706513de",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 96"
+    },
+    {
+      "case": "component target 97",
+      "bytes": 3086,
+      "sha256": "8ce77e300dace9eb131ec6529bde57515e2d85a85f7a2d7fec9a68463bc986b3",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 97"
+    },
+    {
+      "case": "component target 98",
+      "bytes": 3086,
+      "sha256": "7224f60a3615e03f4b97dee45f869f431f88694a4aa1674e0037b6ca85dcc5aa",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 98"
+    },
+    {
+      "case": "component target 99",
+      "bytes": 3086,
+      "sha256": "3a85d5f372d1184c272e1709d118ff15c223dd11168efb308c212c45e249aded",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 99"
+    },
+    {
+      "case": "component target 100",
+      "bytes": 3086,
+      "sha256": "800b48fbc05e7c267a509ddd356769b58dee4818c56eadc321b69e5b90dc25d1",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 100"
+    },
+    {
+      "case": "component target 101",
+      "bytes": 3086,
+      "sha256": "c4996937481f615213d5b5d9fac263a36aad3edcd6096aa4ae04a814333530dd",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 101"
+    },
+    {
+      "case": "component target 102",
+      "bytes": 3086,
+      "sha256": "a7918deb5e8173d99bd44ecd053a68f6197669a0cea5a843d5029f91050bb12c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 102"
+    },
+    {
+      "case": "component target 103",
+      "bytes": 3086,
+      "sha256": "89dc1c3b5946d9513ea6ce23609f2fa48dd92d76cd9049441e88b81220130e38",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 103"
+    },
+    {
+      "case": "component target 104",
+      "bytes": 3086,
+      "sha256": "0cc4d45be65de157443460774ea2ee332ba763d458be9781b28d96ccd568db3f",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 104"
+    },
+    {
+      "case": "component target 105",
+      "bytes": 3086,
+      "sha256": "d02d525df2dc0bf29e6be9d8d26416f7efa8176008ecd209421573bd393fe0fe",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 105"
+    },
+    {
+      "case": "component target 106",
+      "bytes": 3086,
+      "sha256": "aad1e1c2a0d1d3639362a40a2cfd5fd37de2cbc5d86e2018f1a4cbe87e563002",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 106"
+    },
+    {
+      "case": "component target 107",
+      "bytes": 3086,
+      "sha256": "192d4ea88f0559a22161a947032ebc13e3fe55be14a15f11dcc075f3468baaec",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 107"
+    },
+    {
+      "case": "component target 108",
+      "bytes": 3086,
+      "sha256": "a0cc2397cb551d60340e41a23e9d20d05bd01bdc8f707e9868ff0328424dcb49",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 108"
+    },
+    {
+      "case": "component target 109",
+      "bytes": 3086,
+      "sha256": "c90ed49cc7214ee737a4b9aa184749f3dadc0f8ffb1755b46f47850dbe0b22af",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 109"
+    },
+    {
+      "case": "component target 110",
+      "bytes": 3086,
+      "sha256": "e1be49610a670a5c163cdde377b8b3ec2ced26ec6787b754009bf008194d387a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 110"
+    },
+    {
+      "case": "component target 111",
+      "bytes": 3086,
+      "sha256": "ba50e3180350ccbdaa5052dc23af3a56eaa9d132f98362b2bead151ff9fb6573",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 111"
+    },
+    {
+      "case": "component target 112",
+      "bytes": 3086,
+      "sha256": "bfdf8cdb14971cf92dc4a074362fed9495767b241d4d8c34268da1b9720a8450",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 112"
+    },
+    {
+      "case": "component target 113",
+      "bytes": 3086,
+      "sha256": "db4bc5da9c8d48fc6c44e999fe39d3ff5a5da547561b16cf31ab41cf79701ed0",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 113"
+    },
+    {
+      "case": "component target 114",
+      "bytes": 3086,
+      "sha256": "a7915a287633f5eed5b1322ce8cb26b7f727ba32cfadcd6afe32de2f643a4c6b",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 114"
+    },
+    {
+      "case": "component target 115",
+      "bytes": 3086,
+      "sha256": "3591eb2aa4e772e13512ab8ce318e516df23b7df384d0950d281b21bfd696a8c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 115"
+    },
+    {
+      "case": "component target 116",
+      "bytes": 3086,
+      "sha256": "07c4bb803e011e00fc5db03b4cacca2d0e72e477ebc05f8602365325a03310bd",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 116"
+    },
+    {
+      "case": "component target 117",
+      "bytes": 3086,
+      "sha256": "26ae8b9485648a2d6e3b1ae747af7969644781ede040e57c2215d02d941ab4ef",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 117"
+    },
+    {
+      "case": "component target 118",
+      "bytes": 3086,
+      "sha256": "b2e2317823bab4d3f50fbee9ad72d1cc61297a83c2084a1cbe8c00e08ece43e7",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 118"
+    },
+    {
+      "case": "component target 119",
+      "bytes": 3086,
+      "sha256": "399b5d61a8bf91e7bf83b1a526ba675802165fd01b30b6512f567e2cd8f4b397",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 119"
+    },
+    {
+      "case": "component target 120",
+      "bytes": 3086,
+      "sha256": "3ae628381c05a5fdd8851e7d5a68979ff6eac63979b5ef5156a412f0578a922a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 120"
+    },
+    {
+      "case": "component target 121",
+      "bytes": 3086,
+      "sha256": "5ecbf7a4cbbbe10f3bdf825fc0508d4d4f7573c5be541809980ed7d4b068c5da",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 121"
+    },
+    {
+      "case": "component target 122",
+      "bytes": 3086,
+      "sha256": "a1cac00fe1328f2c34dc63e3e255a96f48f1da1704f7cbce0b030c020c7a89e4",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 122"
+    },
+    {
+      "case": "component target 123",
+      "bytes": 3086,
+      "sha256": "08b1cea5d8ed92f070444ba147370743aa97f5fc010db6553f94738e483c2c62",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 123"
+    },
+    {
+      "case": "component target 124",
+      "bytes": 3086,
+      "sha256": "41779aa97fa90bba17c3bbd5651c8d3e0d1b93a1a6b6a52583a5f283bb86d089",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 124"
+    },
+    {
+      "case": "component target 125",
+      "bytes": 3086,
+      "sha256": "a7e0b269304aab3990ffda043249484ed1c5f765162cbbffe16530f3a9209291",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 125"
+    },
+    {
+      "case": "component target 126",
+      "bytes": 3086,
+      "sha256": "480d176f8951d3ac946960ce8b27bfe0a9968b632414f522fce534dabcc29bfc",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 126"
+    },
+    {
+      "case": "component target 127",
+      "bytes": 3086,
+      "sha256": "09343eb684f484465b09c8f78f0fa7db09739895d199c5d55f41124eb0213483",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 127"
+    },
+    {
+      "case": "component target 128",
+      "bytes": 3086,
+      "sha256": "ded5bad27eeebb032032d68eab47b562ac2dee4de5241cc9fcd202c545e43a6a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 128"
+    },
+    {
+      "case": "component target 129",
+      "bytes": 3086,
+      "sha256": "25f5bd74d2c62dfb5f1e2151746b09faa342b3339b66c51d0ba128b40287a0b3",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 129"
+    },
+    {
+      "case": "component target 130",
+      "bytes": 3086,
+      "sha256": "961eff58ca608fe98d7c8ff9b34a6f1c3eba3a881b3080457c271c756c24150e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 130"
+    },
+    {
+      "case": "component target 131",
+      "bytes": 3086,
+      "sha256": "e9767be414dafc24084c0c418bf0fe6497faef4a13f1bd8a850b433b28c8dd1a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 131"
+    },
+    {
+      "case": "component target 132",
+      "bytes": 3086,
+      "sha256": "f68c1de28e0a2ae9d6a32f043fb339c3c3175f6361d9bd5e19a9cf6aa550b175",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 132"
+    },
+    {
+      "case": "component target 133",
+      "bytes": 3086,
+      "sha256": "513419dfc1a58594a9555d97070c32745d0bb8fd9db45b5fe887a73147c5b16c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 133"
+    },
+    {
+      "case": "component target 134",
+      "bytes": 3086,
+      "sha256": "4feb5c961446be2c8342f4ceb3403caaacac90b7a894352d2227f47cd9f1a88d",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 134"
+    },
+    {
+      "case": "component target 135",
+      "bytes": 3086,
+      "sha256": "8015b87ca14e3fab33a950984b2648897cd27421172879dbe778f4c2789f134f",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 135"
+    },
+    {
+      "case": "component target 136",
+      "bytes": 3086,
+      "sha256": "17a35dc22ba2d45d00b13a9060fe908811d59eb70b556eeb2676ceff4617dcc3",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 136"
+    },
+    {
+      "case": "component target 137",
+      "bytes": 3086,
+      "sha256": "224415498a146565ca9d48b27778e987e1b3cf14790979cc2847471c18b37e54",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 137"
+    },
+    {
+      "case": "component target 138",
+      "bytes": 3086,
+      "sha256": "894e52de0501f65e9b4a6f5f4ff73d19f8d16cf68977c18c3548e2abcfe8e531",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 138"
+    },
+    {
+      "case": "component target 139",
+      "bytes": 3086,
+      "sha256": "f69cc4961a0e828bb082cb0caf7602e12bfe271a904adc252e99eec67704593a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 139"
+    },
+    {
+      "case": "component target 140",
+      "bytes": 3086,
+      "sha256": "d9b4fa403bbbddcf6cf8523bab9a2f328b4a294570ce80eacbbbfdc4e306368b",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 140"
+    },
+    {
+      "case": "component target 141",
+      "bytes": 3086,
+      "sha256": "27fc08993b9ad6ec33bf822e1240c6d439d95294a774eba17c3b18ce7e1ffd7c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 141"
+    },
+    {
+      "case": "component target 142",
+      "bytes": 3086,
+      "sha256": "99f3c46c566813308dd4a86c270b5f69d24ba6859cad7dd32e360a4ef4e18d9a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 142"
+    },
+    {
+      "case": "component target 143",
+      "bytes": 3086,
+      "sha256": "1a2080d53ebf476beab0b9daba839fe7ef280f658b83fa3aa4aa573b1dd4903a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 143"
+    },
+    {
+      "case": "component target 144",
+      "bytes": 3086,
+      "sha256": "6e7fcea4481c9f575cf9979244e8a3d54efae69d7d2c8945aa91e44bf96c4a5d",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 144"
+    },
+    {
+      "case": "component target 145",
+      "bytes": 3086,
+      "sha256": "85aeb8454bc9e22dfbc5283dcf4d94989ff3ca96febd826fb297681de1eb2402",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 145"
+    },
+    {
+      "case": "component target 146",
+      "bytes": 3086,
+      "sha256": "586928408b4f776e2182198c0770207dacdf3876b8d9e1de1cb466cd62f14d9c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 146"
+    },
+    {
+      "case": "component target 147",
+      "bytes": 3086,
+      "sha256": "35425c1242e6d2a9ca15cac00d69566448469e1b46601c742d988e36f9f39060",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 147"
+    },
+    {
+      "case": "component target 148",
+      "bytes": 3086,
+      "sha256": "4c0f6042e2e0198b5cbe9c8f3a4778b8302bc44484ca7c3df248470563e196bc",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 148"
+    },
+    {
+      "case": "component target 149",
+      "bytes": 3086,
+      "sha256": "678cbe75cec41ffbb7677e906510b5196b56e5092fe134eebf37b5d17f689b2e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 149"
+    },
+    {
+      "case": "component target 150",
+      "bytes": 3086,
+      "sha256": "ea8ef2a8a6b3de12b665e0828c548af08184053c2f8dd3bca5b887e6a1945776",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 150"
+    },
+    {
+      "case": "component target 151",
+      "bytes": 3086,
+      "sha256": "aed5998af50106a43ff03235b5f4914324ab81c8762d66afb4d5d242a3e2e203",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 151"
+    },
+    {
+      "case": "component target 152",
+      "bytes": 3086,
+      "sha256": "48714f4b8b614948051f073fa135548bb4739c54e41f18745e79f1bb73eb5c2b",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 152"
+    },
+    {
+      "case": "component target 153",
+      "bytes": 3086,
+      "sha256": "165f66704f381f185ee74b9495329628a9c04d0d7b11839bf0f802ce03f60128",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 153"
+    },
+    {
+      "case": "component target 154",
+      "bytes": 3086,
+      "sha256": "a49cbfbffe732d5d59c43388a8beac4d5eb9953f41880b56a98fc0fe0082b48c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 154"
+    },
+    {
+      "case": "component target 155",
+      "bytes": 3086,
+      "sha256": "0c2c33d0d075e80fa2447377314343e8b3348864797f5e9420ade5242ca29c43",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 155"
+    },
+    {
+      "case": "component target 156",
+      "bytes": 3086,
+      "sha256": "a50a07059cb953fecbe3ecb9bc23221c552d6649df2cd71b8fd6a9aef3ad27fc",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 156"
+    },
+    {
+      "case": "component target 157",
+      "bytes": 3086,
+      "sha256": "4d9e28c622493898742a0dd6986c5c70fb5f75672705b18cbbc34a3530ce0758",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 157"
+    },
+    {
+      "case": "component target 158",
+      "bytes": 3086,
+      "sha256": "ad522a82aecabf9548e8f48dc3cd7ca05b1f4c0011f578f8efda2c09ce6654ba",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 158"
+    },
+    {
+      "case": "component target 159",
+      "bytes": 3086,
+      "sha256": "4d8e89d14f14949ce2753581f4c4288cb6a26cff9ede464c9579c6e4f373a083",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 159"
+    },
+    {
+      "case": "component target 160",
+      "bytes": 3086,
+      "sha256": "a9428fc121acc5ade13ffb254473dff476c7100b1437fbfc7d602423e0aeaad9",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 160"
+    },
+    {
+      "case": "component target 161",
+      "bytes": 3086,
+      "sha256": "55d459a53ed87d1048208df1188d72938e9729598061bfbfee3b86ff2531f008",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 161"
+    },
+    {
+      "case": "component target 162",
+      "bytes": 3086,
+      "sha256": "82f43241ff6b08e0d7ca22156b3925e9ad2d0590bfefefe4cc96fcd57b64c011",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 162"
+    },
+    {
+      "case": "component target 163",
+      "bytes": 3086,
+      "sha256": "6a4ff89f346492e6ed483baed9dbf76afcb14a0bc3d40e290c647d217a90b0f3",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 163"
+    },
+    {
+      "case": "component target 164",
+      "bytes": 3086,
+      "sha256": "332515748243f6b45349638cbfd9285bac6a87a269f22b8dac7b35b5ec154808",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 164"
+    },
+    {
+      "case": "component target 165",
+      "bytes": 3086,
+      "sha256": "fce65dfadd4c7caf0a88435839acc6a51f6a210c86c7baf271841accd7346543",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 165"
+    },
+    {
+      "case": "component target 166",
+      "bytes": 3086,
+      "sha256": "24dfdc56f5df4cbbdb8e9f5bfdf2699b4aba7ab1a162c54f4dbcdb85da741d90",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 166"
+    },
+    {
+      "case": "component target 167",
+      "bytes": 3086,
+      "sha256": "de5d9ba67dc766fb23b731443173a2942864537fefc8eed31017a7d4a62e7224",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 167"
+    },
+    {
+      "case": "component target 168",
+      "bytes": 3086,
+      "sha256": "ab810c4a364d94a7e8ef81f83c696cfdad644d2ce126c0da695de2b6e20fa151",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 168"
+    },
+    {
+      "case": "component target 169",
+      "bytes": 3086,
+      "sha256": "3ac27fd7c665ad8de24bd4dee8f7fa17863a97de0a8453d16e876d301ad640c6",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 169"
+    },
+    {
+      "case": "component target 170",
+      "bytes": 3086,
+      "sha256": "abe0d56d4fb967ba0df417243f153686f12e9fd1742c67467954864777d60219",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 170"
+    },
+    {
+      "case": "component target 171",
+      "bytes": 3086,
+      "sha256": "aa6424327ddf0665507aab5d2eca1ce015c1b8528ba69ac3de361e1f575bb81b",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 171"
+    },
+    {
+      "case": "component target 172",
+      "bytes": 3086,
+      "sha256": "06541a12574631a0054a866b98454dbe6532a4f9e199d3f3dfbf4bdd62c21530",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 172"
+    },
+    {
+      "case": "component target 173",
+      "bytes": 3086,
+      "sha256": "2c20387da8730e681d7d02d583a1716f07e7b7fd4ac3058968f265aa25fb95e3",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 173"
+    },
+    {
+      "case": "component target 174",
+      "bytes": 3086,
+      "sha256": "fedbed6c8231ad5c08775d8be98002cb34d5242eec2d4cc8e85c63466b1bea15",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 174"
+    },
+    {
+      "case": "component target 175",
+      "bytes": 3086,
+      "sha256": "9a0f3fff1d6e905669a3858cf7f973c36ed562521b989d448556de932298261f",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 175"
+    },
+    {
+      "case": "component target 176",
+      "bytes": 3086,
+      "sha256": "d59dee9169db85e91ef6066bdab8d61ba0cd292afa3fd229d358f063f5223252",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 176"
+    },
+    {
+      "case": "component target 177",
+      "bytes": 3086,
+      "sha256": "9aa9d7dfee0d96a617f8c5304fe7e67638cff2185935560786f767f02c5fac1f",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 177"
+    },
+    {
+      "case": "component target 178",
+      "bytes": 3086,
+      "sha256": "a9bdccd881d60f71d4fdc45ed1cbb9e355f455a7563897efaad184232f008ab5",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 178"
+    },
+    {
+      "case": "component target 179",
+      "bytes": 3086,
+      "sha256": "25fa748a829f6f8a9d23ac8a591522b5c5645f2933839ca378db7f9ba7724074",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 179"
+    },
+    {
+      "case": "component target 180",
+      "bytes": 3086,
+      "sha256": "7c18842d23a03cd697be62e2507f6af747c81f97a5f3aa5a52dcc4b83a13d7c1",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 180"
+    },
+    {
+      "case": "component target 181",
+      "bytes": 3086,
+      "sha256": "9f19d1c693e3a6dfe57f722e6d18dda33b94a3d6a110e6e2039e8fc4a5760463",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 181"
+    },
+    {
+      "case": "component target 182",
+      "bytes": 3086,
+      "sha256": "4d2ce872b20aae75c6d947875f3417662f32436e2e4f887acacc4dab37a63603",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 182"
+    },
+    {
+      "case": "component target 183",
+      "bytes": 3086,
+      "sha256": "a77b90dfaef836af5da99b26022d3c7812074a19d6612c06f3c9ce33bc209f66",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 183"
+    },
+    {
+      "case": "component target 184",
+      "bytes": 3086,
+      "sha256": "99e01bf73acebfbc04ef6e67603401c7a0f22348514ea9d5baf0bce3a09cec57",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 184"
+    },
+    {
+      "case": "component target 185",
+      "bytes": 3086,
+      "sha256": "675c561fe3276201136f799608ad346374ed882f45fcf1136905cb0dee8e4f3c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 185"
+    },
+    {
+      "case": "component target 186",
+      "bytes": 3086,
+      "sha256": "274aedb55167e514562de09b57fed29a33553142cb4a46b019986fdf56098377",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 186"
+    },
+    {
+      "case": "component target 187",
+      "bytes": 3086,
+      "sha256": "91ee616c3fbb90462b7f3fb4d9b1f081b84e9d228bdce690139b6bc208adfb7d",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 187"
+    },
+    {
+      "case": "component target 188",
+      "bytes": 3086,
+      "sha256": "8f6b730b0dd9cfac9db5bda30deb402b81a3e70a781bc1847f5b352f556046c4",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 188"
+    },
+    {
+      "case": "component target 189",
+      "bytes": 3086,
+      "sha256": "41d13407d5080fd57e513ee27424416e0fa3420169f74889a900f57cd723d510",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 189"
+    },
+    {
+      "case": "component target 190",
+      "bytes": 3086,
+      "sha256": "22e9ef546a82831b551c52104febdbf01ec5c6ee0305678368040a64e2f7c32d",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 190"
+    },
+    {
+      "case": "component target 191",
+      "bytes": 3086,
+      "sha256": "8687545e52ec140524d222f86f34a0766d4fd43c93dd29a1080bdfe589eafcda",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 191"
+    },
+    {
+      "case": "component target 192",
+      "bytes": 3086,
+      "sha256": "2b8ff4dfded55527cf4937e8016dcbc708ec219b0f56f2b9dea823f4ae6a4350",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 192"
+    },
+    {
+      "case": "component target 193",
+      "bytes": 3086,
+      "sha256": "9a09f07ed4f9ebe3b0a99691e774a26b9481f18faed29a64f843845bf6072637",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 193"
+    },
+    {
+      "case": "component target 194",
+      "bytes": 3086,
+      "sha256": "7fde5edd9ff080632dbdf1e4fd89fb75742f3c29a59844da7c1fb9df196d1992",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 194"
+    },
+    {
+      "case": "component target 195",
+      "bytes": 3086,
+      "sha256": "2abbad7322311a23b139a4bf7e9a5a2a9324ed2e18d507f0d2fde72a9596717c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 195"
+    },
+    {
+      "case": "component target 196",
+      "bytes": 3086,
+      "sha256": "5ca159384c51ac010d66605319d8792dc35a7de316a3282b48da412c0b07f61e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 196"
+    },
+    {
+      "case": "component target 197",
+      "bytes": 3086,
+      "sha256": "277413b78434dbf64e222aa2ff776304925abaf163b2c7effa81d52e16cf6ecb",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 197"
+    },
+    {
+      "case": "component target 198",
+      "bytes": 3086,
+      "sha256": "3365c20514bc80c614e7bcd9e2419dedab865b8aa6ecc4f32df1667bce275d36",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 198"
+    },
+    {
+      "case": "component target 199",
+      "bytes": 3086,
+      "sha256": "28b73d1cb97eeabb87c1bd8c3846dddfe61adaab7b4b3a7f7887008fad2c9722",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 199"
+    },
+    {
+      "case": "component target 200",
+      "bytes": 3086,
+      "sha256": "4e399bf02a865738869ca0a853b4a097c59eccfb0d49288a9dbaa033b53ed7cf",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 200"
+    },
+    {
+      "case": "component target 201",
+      "bytes": 3086,
+      "sha256": "c20c964e06006514e7f1a45323d03301af907799f1d32684cca1ca5f5f6cfd76",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 201"
+    },
+    {
+      "case": "component target 202",
+      "bytes": 3086,
+      "sha256": "111aca03e685dfe404b984654c104ad96899f76845adac201450e8fcb71867f5",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 202"
+    },
+    {
+      "case": "component target 203",
+      "bytes": 3086,
+      "sha256": "b522e107e7305d15d0b50a2169e0cf06e76ee84152a94df4129ef48445aa4c25",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 203"
+    },
+    {
+      "case": "component target 204",
+      "bytes": 3086,
+      "sha256": "80f3b9eb041141ddfbe2d737a4e5626e23e3fde56edefc2da3eae591ae9a7a11",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 204"
+    },
+    {
+      "case": "component target 205",
+      "bytes": 3086,
+      "sha256": "b6efc7d9bb9b8efc559edf70f0b1d13c86ce1daa4b6e006ff67dd2fe783f9a59",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 205"
+    },
+    {
+      "case": "component target 206",
+      "bytes": 3086,
+      "sha256": "e4eb15409bc907129308a4587c9449c3e4b99eb51f8a709ad7aa266df38fd719",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 206"
+    },
+    {
+      "case": "component target 207",
+      "bytes": 3086,
+      "sha256": "4f3b637f80dd81ab4a3e54bab374e37c3dba2410ede132d4c67d0accc8d085d4",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 207"
+    },
+    {
+      "case": "component target 208",
+      "bytes": 3086,
+      "sha256": "e5f0010625ffef1f1a79427dfc67c3e694b19a1b206e4668009eedaee454f4a0",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 208"
+    },
+    {
+      "case": "component target 209",
+      "bytes": 3086,
+      "sha256": "71724a8e4f510394c40b592c07d942c3a6b525b1140731bfa8c40957b8ae79ee",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 209"
+    },
+    {
+      "case": "component target 210",
+      "bytes": 3086,
+      "sha256": "bf1629e03f4c4a7a945addfbcb24bea3a862aa2d9b3f2c989dc9b5f552033489",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 210"
+    },
+    {
+      "case": "component target 211",
+      "bytes": 3086,
+      "sha256": "bfdb30b325848397105b749581d5025757ad67627b99172c54af167cc875ee01",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 211"
+    },
+    {
+      "case": "component target 212",
+      "bytes": 3086,
+      "sha256": "a04a2a566aa128c662e91d392f131cb7696fbfc6a9122414eab3a3e3989a5c8e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 212"
+    },
+    {
+      "case": "component target 213",
+      "bytes": 3086,
+      "sha256": "c897c422ec7d862c1b9fc4cbffe40e4ee9fa848176bc358a5629ab93c75d377c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 213"
+    },
+    {
+      "case": "component target 214",
+      "bytes": 3086,
+      "sha256": "8200f768297cb9ba52aceeee01cb3900e533d6a17d3b12ec0fbd9c732028e76d",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 214"
+    },
+    {
+      "case": "component target 215",
+      "bytes": 3086,
+      "sha256": "390566a0d4742c92608a7b47cce447e16f7d2f869485879a23f691092dd32b8c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 215"
+    },
+    {
+      "case": "component target 216",
+      "bytes": 3086,
+      "sha256": "370377e1c17a2c3626a898234e2d1d00815778ac4c2fd60b61f6fa56a2948342",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 216"
+    },
+    {
+      "case": "component target 217",
+      "bytes": 3086,
+      "sha256": "b0e9c572f0607cc265eea67f5e692f01ae7e066dfb8a936fb3eb8a6f8f74d8d3",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 217"
+    },
+    {
+      "case": "component target 218",
+      "bytes": 3086,
+      "sha256": "156d32fbc72bd744052126ef471656ed99a036f2f584a6db063c911a1ec92cad",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 218"
+    },
+    {
+      "case": "component target 219",
+      "bytes": 3086,
+      "sha256": "ef018671bfb04a02466b92d57ffe49d571d0e006b0f462d3c4b66fa3c41f7c7a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 219"
+    },
+    {
+      "case": "component target 220",
+      "bytes": 3086,
+      "sha256": "d9da1fe18c561de518b509542362f35f9e962baf6ca6a2f9d5c30cb502315ce6",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 220"
+    },
+    {
+      "case": "component target 221",
+      "bytes": 3086,
+      "sha256": "46ff8df010afcd8f323649967141b9402af251c8a8745d52d2e9f9ae6da0e6d7",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 221"
+    },
+    {
+      "case": "component target 222",
+      "bytes": 3086,
+      "sha256": "f10a1bfc9ef0fe121e34d01747050a5c002aa3708f79ad229b6249c7c59e765b",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 222"
+    },
+    {
+      "case": "component target 223",
+      "bytes": 3086,
+      "sha256": "fcc388578af8b1e9b903388e1edcc3db00178bf945c06cc57f6e6e5c024e41b9",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 223"
+    },
+    {
+      "case": "component target 224",
+      "bytes": 3086,
+      "sha256": "4da9a24b463dd05b43bca002f7d0e873c6615ef7b1da19987f4c2e9764296078",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 224"
+    },
+    {
+      "case": "component target 225",
+      "bytes": 3086,
+      "sha256": "607ff7ccf1982ff16465bf2cb6c7a9737c247da501db02469fb04ff1a31e108a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 225"
+    },
+    {
+      "case": "component target 226",
+      "bytes": 3086,
+      "sha256": "b08990bdcf21a166f05087b31e1cd7c89ec64e785bbb639f19f5262e9909943b",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 226"
+    },
+    {
+      "case": "component target 227",
+      "bytes": 3086,
+      "sha256": "585dd957a22507219ff23ef2183e31773a755b389bae5e1d72171f0de653d10f",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 227"
+    },
+    {
+      "case": "component target 228",
+      "bytes": 3086,
+      "sha256": "9d59193e271f13e6e2f7391cd08ef50162b339e84eee96c8eba894d3f136024e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 228"
+    },
+    {
+      "case": "component target 229",
+      "bytes": 3086,
+      "sha256": "5d410cb93bbb602ff408ba892508a458a1dcd2d1c7fd2079e86f5e8e31890b6d",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 229"
+    },
+    {
+      "case": "component target 230",
+      "bytes": 3086,
+      "sha256": "9ac88fd099eff914052166323aeb2e1aa17e07896f873133ee572524bedb0cce",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 230"
+    },
+    {
+      "case": "component target 231",
+      "bytes": 3086,
+      "sha256": "cf7df37fce8ed3667d6e7e6affde7cbb6fd635ef1855517680d64eecd6aa4e61",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 231"
+    },
+    {
+      "case": "component target 232",
+      "bytes": 3086,
+      "sha256": "768718ddbdb17f19acac79fd74f1b02be94aa943870a8fb8b2d2efe01b675a89",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 232"
+    },
+    {
+      "case": "component target 233",
+      "bytes": 3086,
+      "sha256": "99024bfea79274e535ddbd7e478c991e079512b8eaa84e52ee1d5f70ac37260b",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 233"
+    },
+    {
+      "case": "component target 234",
+      "bytes": 3086,
+      "sha256": "a85d494d8b60d61edfa2915fb4d0efbec43021ce6c2841759034de8875f5cad8",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 234"
+    },
+    {
+      "case": "component target 235",
+      "bytes": 3086,
+      "sha256": "d85b169764bd9f6aa1ccf889d7e2cc89d2d0a69e5ff9565caac27d8b7a4431f6",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 235"
+    },
+    {
+      "case": "component target 236",
+      "bytes": 3086,
+      "sha256": "0e8d1024ffe7eae0ba3bfedad72c6e7b41f04494dea31da8bacb48d1d9efdd9a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 236"
+    },
+    {
+      "case": "component target 237",
+      "bytes": 3086,
+      "sha256": "8f897ff52de658fa5d0b70afa251a514cd4b08da264ea0ca45f53fba5806ab01",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 237"
+    },
+    {
+      "case": "component target 238",
+      "bytes": 3086,
+      "sha256": "455316914e0056c7c776d5bf33291f12703c8760cc31cd3fe8ca3d48a4534d6a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 238"
+    },
+    {
+      "case": "component target 239",
+      "bytes": 3086,
+      "sha256": "a28518550a88c2cc4c0e00527e0fa70554ac517e37bf6dcff8fa21d91bd1cdba",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 239"
+    },
+    {
+      "case": "component target 240",
+      "bytes": 3086,
+      "sha256": "bf817fd63ae32439fadc86f2bb5b7b2314b23ff860cba2ddeb573aec6e855d1b",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 240"
+    },
+    {
+      "case": "component target 241",
+      "bytes": 3086,
+      "sha256": "564fa49d42865724852f3f17e6d594fb3bc36696429b370f4271b1e803dcf2e1",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 241"
+    },
+    {
+      "case": "component target 242",
+      "bytes": 3086,
+      "sha256": "75ae03e732bfa75e6ed2dfd021d43edb3e27b458369bf0a5b5618008010a099c",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 242"
+    },
+    {
+      "case": "component target 243",
+      "bytes": 3086,
+      "sha256": "f83b2762d361e170d8397bc9aa3cf140cdf19113bde44948608cf01544726d63",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 243"
+    },
+    {
+      "case": "component target 244",
+      "bytes": 3086,
+      "sha256": "a7d6eacfa56365364641ed7db437297c41aa91582f59f1e33e7eb13c059312a3",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 244"
+    },
+    {
+      "case": "component target 245",
+      "bytes": 3086,
+      "sha256": "8372f4115d45fa799ae569ff905ed85df2b41fe47e0711466474339756e17cbc",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 245"
+    },
+    {
+      "case": "component target 246",
+      "bytes": 3086,
+      "sha256": "637ceb1da30e4525a525049a312856cc60f0e8a700fc4ffdac12ee3c672b314d",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 246"
+    },
+    {
+      "case": "component target 247",
+      "bytes": 3086,
+      "sha256": "12efd3d8d99beb8116d6f74e994eda559098c91263f1a8ffab7e59f5009677a8",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 247"
+    },
+    {
+      "case": "component target 248",
+      "bytes": 3086,
+      "sha256": "094a5877ec4bfc1204bfd554141767abfb9109c5422ce2caacdc030abd629ff3",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 248"
+    },
+    {
+      "case": "component target 249",
+      "bytes": 3086,
+      "sha256": "662bdca91f936b2d1da3c133abb3d74b012dd56f4914d000df9fa177a6571628",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 249"
+    },
+    {
+      "case": "component target 250",
+      "bytes": 3086,
+      "sha256": "dbf463e8d402bf1a62da05df105e3477279eb0a24a86cb83f8aa66a0a2fc8e88",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 250"
+    },
+    {
+      "case": "component target 251",
+      "bytes": 3086,
+      "sha256": "ea46e62081d0f57cb695152bd151fbb0731a89d13734690be43461b70259fdd3",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 251"
+    },
+    {
+      "case": "component target 252",
+      "bytes": 3086,
+      "sha256": "19128d4a5b75d82de069811bb9d6029b29652e645d30868e0d37aebb33977e9a",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 252"
+    },
+    {
+      "case": "component target 253",
+      "bytes": 3086,
+      "sha256": "015c4432ab98c87ecd1f3c4a222c02d0186faef5b48912dfb4ae9d7b7a8d5fea",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 253"
+    },
+    {
+      "case": "component target 254",
+      "bytes": 3086,
+      "sha256": "6a49df6a1b222b96cb3a22bf601cd070f4d1a6a3163a3235a1f74eda2d02c0d7",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 254"
+    },
+    {
+      "case": "component target 255",
+      "bytes": 3086,
+      "sha256": "49c65b9b8311bf6351cf72afb8e52e41b1febc28004b83816c2fe5c2e0efed69",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 255"
+    },
+    {
+      "case": "path kind 4",
+      "bytes": 3086,
+      "sha256": "093bbd15fc4839437733501741780ce06d9a9e90639bfb234a32f3e44389965c",
+      "outcome": "REJECTED",
+      "error": "invalid type path"
+    },
+    {
+      "case": "array kind with nonzero index",
+      "bytes": 3086,
+      "sha256": "fb7716f7e88b88887d6eaf26c64507edfb31e6a0dffcba8f041162a1933ed2d9",
+      "outcome": "REJECTED",
+      "error": "invalid type path"
+    },
+    {
+      "case": "type path truncated",
+      "bytes": 1120,
+      "sha256": "5ef97cfe4a239afc74ea1dac0fd155f4b777102fb83c5fdfc12abe2a32f96247",
+      "outcome": "REJECTED",
+      "error": "truncated at 1078 need 1"
+    },
+    {
+      "case": "component illegal name",
+      "bytes": 1077,
+      "sha256": "cac1df3548a4d368d59880d410dc8b51dc554eabd2deb31f2396222ecb39d906",
+      "outcome": "REJECTED",
+      "error": "illegal component name"
+    },
+    {
+      "case": "component duplicate name",
+      "bytes": 1077,
+      "sha256": "3cf531e29ea7b375db5a726342d6e19e3fa1442b281216bb0b8bdf6f2185bf1b",
+      "outcome": "REJECTED",
+      "error": "duplicate component name"
+    },
+    {
+      "case": "method descriptor on component",
+      "bytes": 1077,
+      "sha256": "70635c5470042d6d1ba72dd2650a01b4f91e343a0d9ddf74884ae7fb17ce9edf",
+      "outcome": "REJECTED",
+      "error": "invalid descriptor at 0: ()I"
+    },
+    {
+      "case": "component zero descriptor CP",
+      "bytes": 1077,
+      "sha256": "af4378ec99329952bedf03ba74cb0ee28c4b1de8bf6b9fd671150f8ec0de3525",
+      "outcome": "REJECTED",
+      "error": "invalid CP index 0"
+    },
+    {
+      "case": "empty Signature type arguments",
+      "bytes": 1118,
+      "sha256": "ae7ef571137cf82f073497c24ef254c53660af3e78f679dba5716e7a5dad3630",
+      "outcome": "REJECTED",
+      "error": "empty type arguments"
+    },
+    {
+      "case": "primitive Signature",
+      "bytes": 1101,
+      "sha256": "21f132efe8173b1ee2d2ec0e60a98a3c5af49d1c9a2e0415587883f4a60e494b",
+      "outcome": "REJECTED",
+      "error": "invalid component field Signature"
+    },
+    {
+      "case": "illegal component AnnotationDefault",
+      "bytes": 1103,
+      "sha256": "9a5571c1f6e8ad3de79fa0c5f62c2c35549e42facb9b91499735b17c4f9a3173",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute AnnotationDefault raw="
+    },
+    {
+      "case": "illegal component BootstrapMethods",
+      "bytes": 1102,
+      "sha256": "20d9ce4f023d87a9d9ec9c0e5be68293bd8fb6c7dd8f823c4500f783c3c7550f",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute BootstrapMethods raw="
+    },
+    {
+      "case": "illegal component Code",
+      "bytes": 1090,
+      "sha256": "ac452f16d841f2b81f90614fea0011774a337388bc53b39b1010cba4e5e792c0",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute Code raw="
+    },
+    {
+      "case": "illegal component ConstantValue",
+      "bytes": 1099,
+      "sha256": "a86821d6d460b76a4e98046fdaa638b9cb920f3bab08336823a9028ad4bb3858",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute ConstantValue raw="
+    },
+    {
+      "case": "illegal component Deprecated",
+      "bytes": 1096,
+      "sha256": "0e9274af9385d817f162ac02293dd0d5c41e04588837dca55eeb98dfcb20a031",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute Deprecated raw="
+    },
+    {
+      "case": "illegal component EnclosingMethod",
+      "bytes": 1101,
+      "sha256": "4bb295f6dac2f08ba6f157793018214b541a82e7cd69530b07830c0e0a803cf8",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute EnclosingMethod raw="
+    },
+    {
+      "case": "illegal component Exceptions",
+      "bytes": 1096,
+      "sha256": "c78a1f45a15417da4259576062d487768955812477b450110642daf957964546",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute Exceptions raw="
+    },
+    {
+      "case": "illegal component InnerClasses",
+      "bytes": 1098,
+      "sha256": "269b3c2aaa228f4910062e65aa6d9ea73b4aea1af255418fb43ef414267648c5",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute InnerClasses raw="
+    },
+    {
+      "case": "illegal component LineNumberTable",
+      "bytes": 1101,
+      "sha256": "e85f82969f44842e5b9835fbb3ed4d85b3c39436e7cae82cebae6e6b3515e56f",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute LineNumberTable raw="
+    },
+    {
+      "case": "illegal component LocalVariableTable",
+      "bytes": 1104,
+      "sha256": "e499056cfbf97c6275ba5a9b7d1e691e2da7685b83bb7692d7d0aa0f3a5087ba",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute LocalVariableTable raw="
+    },
+    {
+      "case": "illegal component LocalVariableTypeTable",
+      "bytes": 1108,
+      "sha256": "13331d4f253b0b88921153ef86af1ac1b1d2190e6f65710c193743baecd25a38",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute LocalVariableTypeTable raw="
+    },
+    {
+      "case": "illegal component MethodParameters",
+      "bytes": 1102,
+      "sha256": "b97bba195414efae8ebf4363049b8c346b859db7edbf79c6f89ba1a61d1f6f15",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute MethodParameters raw="
+    },
+    {
+      "case": "illegal component Module",
+      "bytes": 1092,
+      "sha256": "c04d5253bc83b8557340932f53e86b1a3a9f3738a880b8e4a3bbc9c06484937b",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute Module raw="
+    },
+    {
+      "case": "illegal component ModuleMainClass",
+      "bytes": 1101,
+      "sha256": "8a6acec03c0c503f7adc1f50c4f07e29d660ec5675ebf83a62d920c08b368f1d",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute ModuleMainClass raw="
+    },
+    {
+      "case": "illegal component ModulePackages",
+      "bytes": 1100,
+      "sha256": "838cfaf9128ec1f194056edc758f00a18e901bfae89edca56ad29a92075d7a13",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute ModulePackages raw="
+    },
+    {
+      "case": "illegal component NestHost",
+      "bytes": 1094,
+      "sha256": "c3b3038543fe01f4b6de925970f92345aecc294127557386909c328724ab1139",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute NestHost raw="
+    },
+    {
+      "case": "illegal component NestMembers",
+      "bytes": 1097,
+      "sha256": "7e2c09320ba2523c54742777a80118f6b0456b4bbb8a1b845ba927b6fdd410a7",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute NestMembers raw="
+    },
+    {
+      "case": "illegal component PermittedSubclasses",
+      "bytes": 1105,
+      "sha256": "1651c038cc88416db465b818d975fe73a349e6896551685567460f421458800c",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute PermittedSubclasses raw="
+    },
+    {
+      "case": "illegal component Record",
+      "bytes": 1092,
+      "sha256": "21be780a61ad236ad7fda945474c4ca0a6b064f69abb5d6347e85177203d75de",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute Record raw="
+    },
+    {
+      "case": "illegal component RuntimeInvisibleParameterAnnotations",
+      "bytes": 1122,
+      "sha256": "cf6e7600cb5562afd61c0ee9a62bc8f79ec976493c5e07f7de9d0ba7533545fd",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute RuntimeInvisibleParameterAnnotations raw="
+    },
+    {
+      "case": "illegal component RuntimeVisibleParameterAnnotations",
+      "bytes": 1120,
+      "sha256": "c283cc92b291b5a0d638e1b1accb768f332c5a3a8cc02325da0763279082076a",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute RuntimeVisibleParameterAnnotations raw="
+    },
+    {
+      "case": "illegal component SourceDebugExtension",
+      "bytes": 1106,
+      "sha256": "7bf376b38f397633f8b4d875d5d69c2af4c106838fb885b5b0eb606d1168cd1b",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute SourceDebugExtension raw="
+    },
+    {
+      "case": "illegal component SourceFile",
+      "bytes": 1096,
+      "sha256": "cd09c76d43c1b9fd5b97a0949c904b89df7491fe45d6e0b3bef6c00b43c9ad5b",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute SourceFile raw="
+    },
+    {
+      "case": "illegal component StackMapTable",
+      "bytes": 1099,
+      "sha256": "b1390a2f47079d5bc7ae7f3f5180188676e2ac69443ec22ad0f862eb29407e04",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute StackMapTable raw="
+    },
+    {
+      "case": "illegal component Synthetic",
+      "bytes": 1095,
+      "sha256": "59d0826aef774bf9a025d07859eb709675a6330e7925a73e3e11ba802e4d6923",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute Synthetic raw="
+    },
+    {
+      "case": "oversize Record length",
+      "bytes": 1077,
+      "sha256": "e6d8bbeabf811eb0061e72dc4d7fd7987c968d2c053f675c52c6c97232f3e5ec",
+      "outcome": "REJECTED",
+      "error": "length bound exceeded"
+    },
+    {
+      "case": "trailing byte",
+      "bytes": 1078,
+      "sha256": "ee3438ddaa4a92423d9cb3a914885fcef5478b3f472074a0d73d642f59be6b41",
+      "outcome": "REJECTED",
+      "error": "trailing bytes at 1077 of 1078"
+    },
+    {
+      "case": "annotation depth 70",
+      "bytes": 1627,
+      "sha256": "90f7db18fddc295aff981463b67792ccbcb03f0700a6f6eb6524d648106b8c82",
+      "outcome": "REJECTED",
+      "error": "nesting bound exceeded"
+    }
+  ],
+  "plain_fixture_bytes": 1077,
+  "rich_fixture_bytes": 1703,
+  "rich_components_ordered": [
+    {
+      "component_index": 0,
+      "name": "count",
+      "descriptor": "I",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "RuntimeVisibleAnnotations",
+          "header_offset": 1485,
+          "payload_offset": 1491,
+          "payload_length": 153,
+          "raw_hex": "00020025001000264200270028430029002a44002b002d46002e002f49003000314a0032003453003500365a00370038730039003a65003b003c003d63003e003f4000400001004173004200435b000349004449004549004600475b00024000400001004173004840004000010041730049004a5b0000004b63004c004d000100415b000240004e0001004173004f40004e00010041730050",
+          "sha256": "563d512a77bbb8b236aa4dfb06c4130fbd48a16aac6049d44e9069255d3ebb05",
+          "decoded": [
+            {
+              "type": "LValues39;",
+              "elements": [
+                {
+                  "name": "b",
+                  "value": {
+                    "tag": "B",
+                    "value": {
+                      "tag": 3,
+                      "value": "fffffff9"
+                    }
+                  }
+                },
+                {
+                  "name": "ch",
+                  "value": {
+                    "tag": "C",
+                    "value": {
+                      "tag": 3,
+                      "value": "000020ac"
+                    }
+                  }
+                },
+                {
+                  "name": "d",
+                  "value": {
+                    "tag": "D",
+                    "value": {
+                      "tag": 6,
+                      "value": "c029000000000000"
+                    }
+                  }
+                },
+                {
+                  "name": "f",
+                  "value": {
+                    "tag": "F",
+                    "value": {
+                      "tag": 4,
+                      "value": "80000000"
+                    }
+                  }
+                },
+                {
+                  "name": "i",
+                  "value": {
+                    "tag": "I",
+                    "value": {
+                      "tag": 3,
+                      "value": "ffed2979"
+                    }
+                  }
+                },
+                {
+                  "name": "j",
+                  "value": {
+                    "tag": "J",
+                    "value": {
+                      "tag": 5,
+                      "value": "8000000000000000"
+                    }
+                  }
+                },
+                {
+                  "name": "sh",
+                  "value": {
+                    "tag": "S",
+                    "value": {
+                      "tag": 3,
+                      "value": "fffffb2e"
+                    }
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "tag": "Z",
+                    "value": {
+                      "tag": 3,
+                      "value": "00000001"
+                    }
+                  }
+                },
+                {
+                  "name": "text",
+                  "value": {
+                    "tag": "s",
+                    "value": "record-\u0000-€-\ud83d\ude80"
+                  }
+                },
+                {
+                  "name": "choice",
+                  "value": {
+                    "tag": "e",
+                    "value": {
+                      "type": "LChoice39;",
+                      "name": "SECOND"
+                    }
+                  }
+                },
+                {
+                  "name": "cls",
+                  "value": {
+                    "tag": "c",
+                    "value": "[[Ljava/lang/String;"
+                  }
+                },
+                {
+                  "name": "nested",
+                  "value": {
+                    "tag": "@",
+                    "value": {
+                      "type": "LNested39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "inside"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "ints",
+                  "value": {
+                    "tag": "[",
+                    "value": [
+                      {
+                        "tag": "I",
+                        "value": {
+                          "tag": 3,
+                          "value": "00000003"
+                        }
+                      },
+                      {
+                        "tag": "I",
+                        "value": {
+                          "tag": 3,
+                          "value": "fffffffb"
+                        }
+                      },
+                      {
+                        "tag": "I",
+                        "value": {
+                          "tag": 3,
+                          "value": "00000008"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "nestedArray",
+                  "value": {
+                    "tag": "[",
+                    "value": [
+                      {
+                        "tag": "@",
+                        "value": {
+                          "type": "LNested39;",
+                          "elements": [
+                            {
+                              "name": "value",
+                              "value": {
+                                "tag": "s",
+                                "value": "first"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "tag": "@",
+                        "value": {
+                          "type": "LNested39;",
+                          "elements": [
+                            {
+                              "name": "value",
+                              "value": {
+                                "tag": "s",
+                                "value": "second"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "empty",
+                  "value": {
+                    "tag": "[",
+                    "value": []
+                  }
+                },
+                {
+                  "name": "voidClass",
+                  "value": {
+                    "tag": "c",
+                    "value": "V"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "LTags39;",
+              "elements": [
+                {
+                  "name": "value",
+                  "value": {
+                    "tag": "[",
+                    "value": [
+                      {
+                        "tag": "@",
+                        "value": {
+                          "type": "LTag39;",
+                          "elements": [
+                            {
+                              "name": "value",
+                              "value": {
+                                "tag": "s",
+                                "value": "alpha"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "tag": "@",
+                        "value": {
+                          "type": "LTag39;",
+                          "elements": [
+                            {
+                              "name": "value",
+                              "value": {
+                                "tag": "s",
+                                "value": "beta"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "attribute_index": 1,
+          "name": "RuntimeInvisibleAnnotations",
+          "header_offset": 1644,
+          "payload_offset": 1650,
+          "payload_length": 11,
+          "raw_hex": "0001005200010041730053",
+          "sha256": "83ba180bd892817b869c2406209067c22a34e2ff01defd90e1a088be6078bcb6",
+          "decoded": [
+            {
+              "type": "LHidden39;",
+              "elements": [
+                {
+                  "name": "value",
+                  "value": {
+                    "tag": "s",
+                    "value": "invisible"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 1,
+      "name": "label",
+      "descriptor": "Ljava/lang/String;",
+      "attributes": []
+    }
+  ],
+  "path_components_ordered": [
+    {
+      "component_index": 0,
+      "name": "arguments",
+      "descriptor": "Ljava/util/List;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "Signature",
+          "header_offset": 2827,
+          "payload_offset": 2833,
+          "payload_length": 2,
+          "raw_hex": "002c",
+          "sha256": "59b94638773b642b87af5d2478ec16fbeb99d878d318561ce058787ce46bb46e",
+          "decoded": "Ljava/util/List<Ljava/lang/String;>;"
+        },
+        {
+          "attribute_index": 1,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 2835,
+          "payload_offset": 2841,
+          "payload_length": 15,
+          "raw_hex": "000113010300002e0001002f730030",
+          "sha256": "ca9091f8370de8316d708e902e500b8b82630fe17b82b13961995e99e29d459b",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [
+                [
+                  3,
+                  0
+                ]
+              ],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "argument"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "attribute_index": 2,
+          "name": "RuntimeInvisibleTypeAnnotations",
+          "header_offset": 2856,
+          "payload_offset": 2862,
+          "payload_length": 15,
+          "raw_hex": "00011301030000320001002f730033",
+          "sha256": "8a140840965be073ff65658f8e71a11163ee11dfedcc322a2f9992a2b6427bc5",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [
+                [
+                  3,
+                  0
+                ]
+              ],
+              "annotation": {
+                "type": "LHiddenPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "hidden-argument"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 1,
+      "name": "wildcard",
+      "descriptor": "Ljava/util/List;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "Signature",
+          "header_offset": 2883,
+          "payload_offset": 2889,
+          "payload_length": 2,
+          "raw_hex": "0034",
+          "sha256": "11e1f558223f4c71b6be1cecfd1f0de87146d2594877c27b29ec519f9040213c",
+          "decoded": "Ljava/util/List<+Ljava/lang/Number;>;"
+        },
+        {
+          "attribute_index": 1,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 2891,
+          "payload_offset": 2897,
+          "payload_length": 17,
+          "raw_hex": "0001130203000200002e0001002f73000f",
+          "sha256": "d7310a0036952e3b9c53b0a9bb9c2801d8c8aeb17b1aae9154be916f30412be4",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "wildcard"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 2,
+      "name": "inner",
+      "descriptor": "LOuter39$Inner39;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "Signature",
+          "header_offset": 2920,
+          "payload_offset": 2926,
+          "payload_length": 2,
+          "raw_hex": "0035",
+          "sha256": "53304f5e3fd4bcd20b39abdef2fe118031cc5ae8217bcea008dea7e27869348a",
+          "decoded": "LOuter39<Ljava/lang/String;>.Inner39<Ljava/lang/Integer;>;"
+        },
+        {
+          "attribute_index": 1,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 2928,
+          "payload_offset": 2934,
+          "payload_length": 15,
+          "raw_hex": "000113010100002e0001002f730012",
+          "sha256": "e5ad198f899ae9d5b56e0fa7efcc4bad1102eef1e39b558d86c774cee8ae4091",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "inner"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 3,
+      "name": "array",
+      "descriptor": "[Ljava/lang/String;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 2955,
+          "payload_offset": 2961,
+          "payload_length": 13,
+          "raw_hex": "00011300002e0001002f730016",
+          "sha256": "b284058fd1431824d7f82eff0e355f823d67250aad8fe1434da2b0c951a45ac4",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "array"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 4,
+      "name": "elements",
+      "descriptor": "[Ljava/lang/String;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 2980,
+          "payload_offset": 2986,
+          "payload_length": 15,
+          "raw_hex": "000113010000002e0001002f730036",
+          "sha256": "286dc2961457c875e7d0bd8501d15e1ba8cb40e8bf06403a6cdf8ce1f9d04556",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "element"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 5,
+      "name": "variable",
+      "descriptor": "Ljava/lang/Object;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "Signature",
+          "header_offset": 3007,
+          "payload_offset": 3013,
+          "payload_length": 2,
+          "raw_hex": "0037",
+          "sha256": "797427cf8368051fe7b8e3e9d5ade9c5bc9d0cf96f4f3fad2a1e1d7848368188",
+          "decoded": "TT;"
+        },
+        {
+          "attribute_index": 1,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 3015,
+          "payload_offset": 3021,
+          "payload_length": 13,
+          "raw_hex": "00011300002e0001002f73001d",
+          "sha256": "7a8bbd7280f2c285cfd2ea209e58d01381784dea65ac1d1c914d558ec42ca807",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "variable"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

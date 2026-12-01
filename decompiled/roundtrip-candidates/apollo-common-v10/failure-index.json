@@ -1,0 +1,24 @@
+{
+  "numeric_exit": 0,
+  "failures": [
+    {
+      "failure": "Repeated Set-Content pin registry failed with transient Windows sharing error",
+      "process": "01-static-audit",
+      "repair": "unique immutable per-pin receipts",
+      "effect": "stopped before any target/compiler/oracle process; partial generated evidence retained",
+      "numeric_exit": 1,
+      "preserved_input": "evidence/processes/01-static-audit/audit-input.ps1.txt"
+    },
+    {
+      "failure": "create-only inspection archive already existed from partial first audit",
+      "process": "02-static-audit-unique-pins",
+      "repair": "resume completed prerequisites, recheck pinned bytes, use distinct complete archive",
+      "effect": "641 sealed checks and reservation union completed; stopped before original metadata pass",
+      "numeric_exit": 1,
+      "preserved_input": "evidence/processes/02-static-audit-unique-pins/audit-input.ps1.txt"
+    }
+  ],
+  "target_hypotheses_consumed": 0,
+  "schema": "apollo-common-v10-setup-failures-v1",
+  "successful_continuation": "03-resume-metadata"
+}

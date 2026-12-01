@@ -1,0 +1,18 @@
+# input: decompiled/render-complete/readable/com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java
+# input SHA-256: 292bdc285ca31623f292fb7f1d1eec57916ac596044ed16cf8b1eb93bd915693
+
+157:     public static boolean doesComponentContain(Component component, String ... stringArray) {
+158:         for (String string : stringArray) {
+159:             if (string == null || string.isEmpty() || !ComponentMatcher.literal(string).matches(component)) continue;
+160:             return true;
+161:         }
+162:         return false;
+163:     }
+164: 
+165:     public static boolean doesComponentContainWord(Component component, String ... stringArray) {
+166:         for (String string : stringArray) {
+167:             if (Strings.isNullOrEmpty((String)string) || !ComponentMatcher.regex("(^|\\W)" + Pattern.quote(string) + "(\\W|$)").matches(component)) continue;
+168:             return true;
+169:         }
+170:         return false;
+171:     }

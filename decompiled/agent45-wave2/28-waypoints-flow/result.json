@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "task": 28,
+  "topic": "waypoints-flow",
+  "attempt": "attempt-02",
+  "status": "NEW_STATIC_ARGUMENT_BOUNDARY_PROVEN",
+  "newProofObtained": true,
+  "newBoundaryCount": 1,
+  "boundaryId": "minimap-distant-waypoint-shared-heading-capture-and-filter-margin",
+  "summary": "Both distant-waypoint callbacks capture the same heading float. Consumer fload 5 at offset 40 subtracts that heading, not local-11 X displacement. Predicate passes negative heading and 6.0 bounds margin and selects outside.",
+  "baseline": {
+    "identities": 667,
+    "newAdmissions": 0,
+    "independentlyRemeasured": false,
+    "source": "retry user instruction",
+    "admission": "admission017"
+  },
+  "guideDelta": {
+    "newlyResolved": "Exact caller, lambda bootstrap targets, shared D/D/F capture identity, captured-heading versus X-local collision, negative-angle and additive-margin filter argument roles",
+    "previouslyOpen": "Minimap marker visibility and coordinate/geometry boundary",
+    "lines": [
+      55,
+      96
+    ],
+    "guideModified": false,
+    "path": "fabric-mod/docs/deobfuscation/REMAINING-MODULE-FLOWS.md"
+  },
+  "mainCaller": {
+    "flowCallOffset": 666,
+    "renderViewEntityLocal": 6,
+    "matrixLocal": 5,
+    "optionReadOffset": 649,
+    "bypassBranchOffset": 658,
+    "method": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+      "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;FFZ)V"
+    }
+  },
+  "flowMethod": {
+    "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+    "name": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+    "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;)V"
+  },
+  "callbackEdges": [
+    {
+      "caller": {
+        "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+        "name": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+        "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;)V"
+      },
+      "bytecodeOffset": 153,
+      "invokedynamicConstantPoolIndex": 193,
+      "callsiteDescriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC;DDF)Ljava/util/function/Predicate;",
+      "bootstrapIndex": 0,
+      "bootstrapOwner": "java/lang/invoke/LambdaMetafactory",
+      "bootstrapName": "metafactory",
+      "bootstrapDescriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+      "implementationHandleConstantPoolIndex": 196,
+      "implementationMethodrefConstantPoolIndex": 131,
+      "implementationHandleKind": "REF_invokeVirtual",
+      "implementation": {
+        "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+        "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "descriptor": "(DDFLcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)Z"
+      },
+      "erasedSamDescriptor": "(Ljava/lang/Object;)Z",
+      "instantiatedSamDescriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)Z",
+      "commonCaptureOrder": [
+        {
+          "type": "Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC;",
+          "role": "nested renderer receiver",
+          "source": "aload_0"
+        },
+        {
+          "type": "D",
+          "implementationLocal": 1,
+          "role": "map origin X, integer plus residual",
+          "source": "dload 7"
+        },
+        {
+          "type": "D",
+          "implementationLocal": 3,
+          "role": "map origin Z, integer plus residual",
+          "source": "dload 9"
+        },
+        {
+          "type": "F",
+          "implementationLocal": 5,
+          "role": "heading radians float",
+          "source": "fload 11"
+        }
+      ],
+      "runtimeLinkageObserved": false,
+      "runtimeInvocationObserved": false
+    },
+    {
+      "caller": {
+        "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+        "name": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+        "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;)V"
+      },
+      "bytecodeOffset": 176,
+      "invokedynamicConstantPoolIndex": 194,
+      "callsiteDescriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC;DDFLcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;ZF)Ljava/util/function/Consumer;",
+      "bootstrapIndex": 1,
+      "bootstrapOwner": "java/lang/invoke/LambdaMetafactory",
+      "bootstrapName": "metafactory",
+      "bootstrapDescriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+      "implementationHandleConstantPoolIndex": 195,
+      "implementationMethodrefConstantPoolIndex": 130,
+      "implementationHandleKind": "REF_invokeVirtual",
+      "implementation": {
+        "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+        "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "descriptor": "(DDFLcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;ZFLcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V"
+      },
+      "erasedSamDescriptor": "(Ljava/lang/Object;)V",
+      "instantiatedSamDescriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+      "commonCaptureOrder": [
+        {
+          "type": "Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC;",
+          "role": "nested renderer receiver",
+          "source": "aload_0"
+        },
+        {
+          "type": "D",
+          "implementationLocal": 1,
+          "role": "map origin X, integer plus residual",
+          "source": "dload 7"
+        },
+        {
+          "type": "D",
+          "implementationLocal": 3,
+          "role": "map origin Z, integer plus residual",
+          "source": "dload 9"
+        },
+        {
+          "type": "F",
+          "implementationLocal": 5,
+          "role": "heading radians float",
+          "source": "fload 11"
+        }
+      ],
+      "runtimeLinkageObserved": false,
+      "runtimeInvocationObserved": false
+    }
+  ],
+  "argumentProof": {
+    "consumerHeadingLocal": 5,
+    "predicateMarginOffset": 56,
+    "finiteInputInterpretationOnly": true,
+    "headingConstructionOffsets": [
+      96,
+      100,
+      109,
+      112,
+      114,
+      115,
+      118,
+      119,
+      124,
+      126
+    ],
+    "callerHeadingLocal": 11,
+    "predicateNegativeHeadingOffsets": [
+      53,
+      55
+    ],
+    "rotateWithPlayerTrue": "(float)Math.toRadians((double)(float)viewEntity.bridge$getRotationYaw())",
+    "predicateNegatesBoundsResultOffsets": [
+      62,
+      65,
+      66,
+      69,
+      70
+    ],
+    "consumerDecisiveOffsets": [
+      36,
+      39,
+      40,
+      42,
+      43
+    ],
+    "consumerDisplacementXLocal": 11,
+    "rotateWithPlayerFalseFloatLiteral": "3.1415927f",
+    "predicateMarginDouble": 6.0,
+    "sourceCollisionLines": [
+      604,
+      606
+    ],
+    "nullViewEntityYawFloat": 0.0,
+    "predicateBoundsCallOffset": 59,
+    "boundsMethod": {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "descriptor": "(DDFD)Z",
+      "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+    },
+    "consumerAngleLocal": 13,
+    "consumerAngleFormula": "(float)Math.atan2((double)dzFloat,(double)dxFloat) - capturedHeadingFloat",
+    "boundsMarginAdditionOffsets": [
+      32,
+      34,
+      57,
+      59
+    ],
+    "consumerDisplacementZLocal": 12
+  },
+  "inputs": {
+    "jarSha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+    "originalClasses": [
+      {
+        "label": "minimap",
+        "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+        "originalEntry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+        "originalClassSha256": "75c675fe3c9d674447ba2863cf598c0874f82537cb958d5801c0f7138d679aa0",
+        "originalClassBytes": 44851,
+        "sourcePath": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+        "sourceSha256": "ed423ec4e4b5ec1d8cd036839ba4ab5045ed1a04c6f23a04d79bf966adb88ba2",
+        "javapPath": "evidence/minimap.javap.txt",
+        "javapSha256": "c17bfdc5c632ea20100d91266d384f6cf05050ec67ba7a93ec4d6f821f785afb"
+      },
+      {
+        "label": "minimap-renderer",
+        "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+        "originalEntry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+        "originalClassSha256": "c4d23f64b18411f102107f001027475b07f7e8548c0768a0c182318445ea3b5d",
+        "originalClassBytes": 23539,
+        "sourcePath": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+        "sourceSha256": "ed423ec4e4b5ec1d8cd036839ba4ab5045ed1a04c6f23a04d79bf966adb88ba2",
+        "javapPath": "evidence/minimap-renderer.javap.txt",
+        "javapSha256": "7970c15c525bf1eee7d5fe80e84a8c13b8821a5a3d04044827a525b1b0be0f12",
+        "verbosePath": "evidence/minimap-renderer.verbose.txt",
+        "verboseSha256": "6567cd852f17f048e8977157ea81a95bb369907e98581250a14576cb4b86edc1"
+      },
+      {
+        "label": "minimap-origin",
+        "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "originalEntry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+        "originalClassSha256": "44491cb99c1e5004b78114e3edca444640af0f25b06a387eda00069cdd2cb789",
+        "originalClassBytes": 24760,
+        "sourcePath": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "sourceSha256": "4a2392fc2ff39a7fb5536ec01dbe1e2826a6e890ae8140953216f104aa08d9b3",
+        "javapPath": "evidence/minimap-origin.javap.txt",
+        "javapSha256": "78abc1e7d1218c4d95731748ec25240140fb8bd715e087f80c7902fbee21921f"
+      },
+      {
+        "label": "waypoint-model",
+        "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "originalEntry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+        "originalClassSha256": "23f9b25efb4a73271f21d5539aae386c5c90cbe19e517dea50f291492c14f0b1",
+        "originalClassBytes": 18546,
+        "sourcePath": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "sourceSha256": "ae25eabf5bd9c6cd0585f1b7f77e48ea5e3ba84878fbe7c7f3814898d00ffd6a",
+        "javapPath": "evidence/waypoint-model.javap.txt",
+        "javapSha256": "6ad228606890527e518e5efb26f54281dc477345fa647d6ea413a818c4067e16"
+      }
+    ],
+    "baselines": [
+      {
+        "path": "decompiled/agent45-wave2/README.md",
+        "sha256": "8d689769e5a933cd617dc14d80efa6661da9617b9d81838c46df443552436560"
+      },
+      {
+        "path": "fabric-mod/docs/deobfuscation/README.md",
+        "sha256": "047b3818708eceb3b7e633906fd613e9001d4f5795d3c2fc6f17ea41915bfa6b"
+      },
+      {
+        "path": "fabric-mod/docs/deobfuscation/REMAINING-MODULE-FLOWS.md",
+        "sha256": "0b4a5c13f94d59f8ea6ed7fcdb8f607210771497b353e5e2b2a9c4c9cd1b6897"
+      },
+      {
+        "path": "fabric-mod/docs/deobfuscation/PROFILE-SETTINGS.md",
+        "sha256": "d4b95e9e75f7e0537b796bb17db394371176e8b2d21585eead3264522f071ba0"
+      },
+      {
+        "path": "fabric-mod/docs/generated/native-module-traces.csv",
+        "sha256": "55ca54b1667eccad70bdcd8ee65e56d2a26dece9cb96517163eba1952923063e"
+      }
+    ],
+    "jar": "lunar-original.jar"
+  },
+  "verification": {
+    "failedFirstPassAssertions": "attempt-02/evidence/assertions.first-pass-failed.json",
+    "checks": 44,
+    "authoritativeJavapCalls": 5,
+    "assertions": {
+      "path": "attempt-02/evidence/assertions.json",
+      "sha256": "7cc37a7cf08ffd00ce640692505f6be3e1eedddc6e4b0c0f46d14f0b174cb9fb",
+      "bytes": 57614
+    },
+    "selectedMethods": 11,
+    "toolVersion": "21.0.11",
+    "emittedTargetIdentities": 0,
+    "targetExecutionCount": 0,
+    "originalClassesDisassembled": 4,
+    "compilerInvocations": 0,
+    "passed": 44,
+    "firstVerifierPass": "FAIL: local PowerShell verifier OrderedDictionary indexer error; original failure evidence and script preserved; corrected by enumerating key/value entries",
+    "methods": {
+      "path": "attempt-02/evidence/methods.json",
+      "sha256": "86474758d93574922958ea77e2e8ba46c3b29f585046262a0a43a0de5002a665",
+      "bytes": 126675
+    },
+    "tool": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/javap.exe",
+    "failedFirstPassScript": "attempt-02/evidence/verify-static.first-pass.ps1",
+    "failed": 0,
+    "checkedInstructionSites": 187,
+    "verboseBootstrapEvidence": {
+      "path": "attempt-02/evidence/minimap-renderer.verbose.txt",
+      "sha256": "6567cd852f17f048e8977157ea81a95bb369907e98581250a14576cb4b86edc1",
+      "bytes": 231052
+    },
+    "status": "PASS_STATIC_ASSERTIONS"
+  },
+  "evidenceBoundary": {
+    "renderingSuccessProven": false,
+    "runtimePathActivated": null,
+    "staticImplementationOwnershipProven": true,
+    "sharedEdits": [],
+    "runtimeLookupSuccessProven": false,
+    "runtimeLinkageSuccessProven": false,
+    "recoveredSourceIdentityClaimed": false,
+    "runtimeActivationObserved": false,
+    "staticCallerArgumentIdentityProven": true,
+    "targetCallAttemptedByWorker": false,
+    "targetLookupAttemptedByWorker": false,
+    "nestedAgentsUsed": false,
+    "networkUsed": false,
+    "runtimeCallbackSuccessProven": false,
+    "privateProfilesRead": false,
+    "persistenceSuccessProven": false
+  },
+  "caveats": [
+    "The original class contains symbolic store/stream/bridge calls; the worker did not execute them and no live data or successful lookup is evidenced.",
+    "Constructor option defaults do not prove enabled module state or later configuration values.",
+    "Map-origin interpolation/update ordering, full waypoint eligibility policy, texture lifecycle and rendered output remain unproven.",
+    "Finite-value bounds interpretation does not certify NaN or invalid-provider behavior; raw comparison opcodes are retained."
+  ],
+  "nextAction": "Trace map-origin update/view-entity interpolation ordering against this renderer, or separately resolve waypoint eligibility, preserving the proven D/D/F captures.",
+  "authoritativeReport": {
+    "path": "attempt-02/REPORT.md",
+    "sha256": "2bbfbaf1155e0c1c05a92b8d41de735503b4fc94fc97da9f8a5e1eaaa4630a93",
+    "bytes": 16347
+  },
+  "authoritativeEvidenceDirectory": "attempt-02/evidence/",
+  "exactChangedFiles": "verified-inventory.json (task-relative paths, lengths, SHA-256; inventory excludes itself)",
+  "preservedEarlierPartialFiles": [
+    "collect-evidence.ps1",
+    "evidence/"
+  ]
+}

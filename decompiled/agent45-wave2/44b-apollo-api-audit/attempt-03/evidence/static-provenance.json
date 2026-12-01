@@ -1,0 +1,343 @@
+{
+  "status": "PASS",
+  "observedAt": "2026-12-01T06:24:20.702Z",
+  "writer": {
+    "path": "decompiled/roundtrip-candidates/apollo-api-v10/h1.cjs",
+    "definitionLine": 8,
+    "callLine": 39,
+    "definition": "function write(p,d){fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,typeof d==='string'?d:JSON.stringify(d,null,2)+'\\n',{flag:'wx'});}",
+    "call": "const emitted=files(out).map(p=>{const b=fs.readFileSync(p);const entry=path.relative(out,p).replaceAll('\\\\','/');write(path.join(O,'emissions/h1-raw',entry),b);return{entry,path:rel(p),durable_path:rel(path.join(O,'emissions/h1-raw',entry)),bytes:b.length,sha256:sha(b)};});",
+    "finding": "JSON.stringify(Buffer) exactly reproduces all nine malformed durable raw files; no historical bytes retrofitted."
+  },
+  "originalJar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "classEntries": 17432,
+  "classes": [
+    {
+      "entry": "com/lunarclient/apollo/module/cosmetic/options/BodyOptions$BodyOptionsBuilder.class",
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/BodyOptions",
+      "classification": "adapted",
+      "originalSha256": "5e08cdf70534f7372570970e263b13c5e70f61b217491310d770f3452ccd4890",
+      "originalBytes": 1801,
+      "malformedRawSha256": "187cf45098c65e264219fdb2d7c839559a3b0854da6215e6d61861e6fc90abd6",
+      "malformedRawBytes": 13755,
+      "decodedRawSha256": "024325715a62354688b331c9a76aa92ff6ad3845232ce2700de2f1f18a4508e0",
+      "decodedRawBytes": 1704,
+      "historicalAdaptedSha256": "25f8b259d6df89b1b1e3f7f21d5d1c1a135f7f0e3b74630ff92af7ff2628e918",
+      "historicalAdaptedBytes": 1711,
+      "exactBugSerializationReproduced": true,
+      "allRawWitnessesAgree": true,
+      "originalInspectionOnlyAlsoMalformed": true,
+      "selectedAdaptedByteIdenticalToOriginal": false
+    },
+    {
+      "entry": "com/lunarclient/apollo/module/cosmetic/options/BodyOptions.class",
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/BodyOptions",
+      "classification": "adapted",
+      "originalSha256": "50b8aaa1f33127aa9acf9218d88abc2785b5a2ddc284baf7b4689624f068cb94",
+      "originalBytes": 1409,
+      "malformedRawSha256": "5390087357ca15ba5fa622c94bf6e51afaa7c6519a16d14ebc86006bf3f4853e",
+      "malformedRawBytes": 10081,
+      "decodedRawSha256": "7de7a408e89a9c93694ca748f362faac300f0e70bdbc81b0d2343ff864cf5259",
+      "decodedRawBytes": 1259,
+      "historicalAdaptedSha256": "7de7a408e89a9c93694ca748f362faac300f0e70bdbc81b0d2343ff864cf5259",
+      "historicalAdaptedBytes": 1259,
+      "exactBugSerializationReproduced": true,
+      "allRawWitnessesAgree": true,
+      "originalInspectionOnlyAlsoMalformed": true,
+      "selectedAdaptedByteIdenticalToOriginal": false
+    },
+    {
+      "entry": "com/lunarclient/apollo/module/cosmetic/options/CloakOptions$CloakOptionsBuilder.class",
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/CloakOptions",
+      "classification": "adapted",
+      "originalSha256": "3dcac7f2a0ca140d8b384cd20874996dda83b70d72098c31b683b6fd03f121ea",
+      "originalBytes": 1254,
+      "malformedRawSha256": "d162316f4c205c74a03238f215cc296188b802280a73e993e391d21471619ed7",
+      "malformedRawBytes": 9627,
+      "decodedRawSha256": "83cfd9428f57f23ddd7e5f4d4da2959df39aea8b3f9bc4cbe2642ff7ec5c0017",
+      "decodedRawBytes": 1183,
+      "historicalAdaptedSha256": "daa305d5c033e1617e7f9db8109a8872edddec6a028ac53b9268b3202fc2629e",
+      "historicalAdaptedBytes": 1188,
+      "exactBugSerializationReproduced": true,
+      "allRawWitnessesAgree": true,
+      "originalInspectionOnlyAlsoMalformed": true,
+      "selectedAdaptedByteIdenticalToOriginal": false
+    },
+    {
+      "entry": "com/lunarclient/apollo/module/cosmetic/options/CloakOptions.class",
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/CloakOptions",
+      "classification": "adapted",
+      "originalSha256": "2e773ab388588bd88c99ba144c2a6f4ee07d3f85579753a1e6687cf8077f0de2",
+      "originalBytes": 887,
+      "malformedRawSha256": "6865c84bc6d171032402f71f06b9b1e524f759b0f7352f17261c5d0aecc6a8f1",
+      "malformedRawBytes": 6584,
+      "decodedRawSha256": "0aaeca3f8ca0160b191e60154b03fd46db43d45cf04dafea013057d1456fe124",
+      "decodedRawBytes": 809,
+      "historicalAdaptedSha256": "0aaeca3f8ca0160b191e60154b03fd46db43d45cf04dafea013057d1456fe124",
+      "historicalAdaptedBytes": 809,
+      "exactBugSerializationReproduced": true,
+      "allRawWitnessesAgree": true,
+      "originalInspectionOnlyAlsoMalformed": true,
+      "selectedAdaptedByteIdenticalToOriginal": false
+    },
+    {
+      "entry": "com/lunarclient/apollo/module/cosmetic/options/CosmeticOptions.class",
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/CosmeticOptions",
+      "classification": "adapted",
+      "originalSha256": "190fa4afe72807627628b39bc509ab8076f1f0312c43f339f2d49dac79a24458",
+      "originalBytes": 207,
+      "malformedRawSha256": "7258cde75d6109175970a1aeed0ce2050ad90ea1c7b4ca435bacd4e300b05b83",
+      "malformedRawBytes": 1452,
+      "decodedRawSha256": "0c1516c218504a1c275f77329daa824afe9a1ac3129fe7a40108c40cfc4878d5",
+      "decodedRawBytes": 177,
+      "historicalAdaptedSha256": "0c1516c218504a1c275f77329daa824afe9a1ac3129fe7a40108c40cfc4878d5",
+      "historicalAdaptedBytes": 177,
+      "exactBugSerializationReproduced": true,
+      "allRawWitnessesAgree": true,
+      "originalInspectionOnlyAlsoMalformed": true,
+      "selectedAdaptedByteIdenticalToOriginal": false
+    },
+    {
+      "entry": "com/lunarclient/apollo/module/cosmetic/options/HatOptions$HatOptionsBuilder.class",
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/HatOptions",
+      "classification": "adapted",
+      "originalSha256": "76b60f0b1bc8ceee36f938ad3186427f741823beb2b298b43f306a485d47eea2",
+      "originalBytes": 1910,
+      "malformedRawSha256": "af7284dcfec92bb48a089c9eecdc7f46e20e1d11d94b3df1fac87a4330b80b81",
+      "malformedRawBytes": 14650,
+      "decodedRawSha256": "3f22a15e756ddf1a37cd4599bee5a6eb5fa383a10cc6d2f927a7c584833500df",
+      "decodedRawBytes": 1813,
+      "historicalAdaptedSha256": "490b2820c374c18cb274747abb8e03f0f54b4a2b615acf347d1ebe97fb05b865",
+      "historicalAdaptedBytes": 1820,
+      "exactBugSerializationReproduced": true,
+      "allRawWitnessesAgree": true,
+      "originalInspectionOnlyAlsoMalformed": true,
+      "selectedAdaptedByteIdenticalToOriginal": false
+    },
+    {
+      "entry": "com/lunarclient/apollo/module/cosmetic/options/HatOptions.class",
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/HatOptions",
+      "classification": "adapted",
+      "originalSha256": "211262e4c8dcc1f1e5fa429a31c93d9c78ac6826845afdf3016cdc7216b13f32",
+      "originalBytes": 1402,
+      "malformedRawSha256": "548e7c2f687665937e79016ad9c8761c19ef440d55b8091a96b100264841ba28",
+      "malformedRawBytes": 9997,
+      "decodedRawSha256": "6d14e4d2774ab577878f9ec48cb0c880dadf81b00ce12394cf35507f686cbb33",
+      "decodedRawBytes": 1252,
+      "historicalAdaptedSha256": "6d14e4d2774ab577878f9ec48cb0c880dadf81b00ce12394cf35507f686cbb33",
+      "historicalAdaptedBytes": 1252,
+      "exactBugSerializationReproduced": true,
+      "allRawWitnessesAgree": true,
+      "originalInspectionOnlyAlsoMalformed": true,
+      "selectedAdaptedByteIdenticalToOriginal": false
+    },
+    {
+      "entry": "com/lunarclient/apollo/module/cosmetic/options/PetOptions$PetOptionsBuilder.class",
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/PetOptions",
+      "classification": "adapted",
+      "originalSha256": "6f60f8fd497bebe821db8f2330ed22c02bcce3fb099751647b1052e75f4cc5b9",
+      "originalBytes": 1224,
+      "malformedRawSha256": "857cfd2c2fe1fdbf44925d50079984f165e47e61db880fa4ec83798926d7d5fa",
+      "malformedRawBytes": 9374,
+      "decodedRawSha256": "fae57922a3c7a5e086210a7b49a122cc3d5d296ff08f9c81f0c6ddbf42ee203a",
+      "decodedRawBytes": 1153,
+      "historicalAdaptedSha256": "7f10a3f0ac86f5e1ed139900e1acc75d9ce321490715daff318386172d812706",
+      "historicalAdaptedBytes": 1158,
+      "exactBugSerializationReproduced": true,
+      "allRawWitnessesAgree": true,
+      "originalInspectionOnlyAlsoMalformed": true,
+      "selectedAdaptedByteIdenticalToOriginal": false
+    },
+    {
+      "entry": "com/lunarclient/apollo/module/cosmetic/options/PetOptions.class",
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/PetOptions",
+      "classification": "adapted",
+      "originalSha256": "f6094c46c1a04208c1fd9d394f0c06fc1eb9374fb11e4e9022a60956edabdd73",
+      "originalBytes": 866,
+      "malformedRawSha256": "88343741285150c4580f051f153c5f67a67a820126f1e76f461652137e74e2f5",
+      "malformedRawBytes": 6407,
+      "decodedRawSha256": "3c520e469daa8e0351882db1f1b4eda171cc0428187799f6de481bc56acdadb5",
+      "decodedRawBytes": 788,
+      "historicalAdaptedSha256": "3c520e469daa8e0351882db1f1b4eda171cc0428187799f6de481bc56acdadb5",
+      "historicalAdaptedBytes": 788,
+      "exactBugSerializationReproduced": true,
+      "allRawWitnessesAgree": true,
+      "originalInspectionOnlyAlsoMalformed": true,
+      "selectedAdaptedByteIdenticalToOriginal": false
+    }
+  ],
+  "closures": [
+    {
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/BodyOptions",
+      "count": 2,
+      "entries": [
+        "com/lunarclient/apollo/module/cosmetic/options/BodyOptions$BodyOptionsBuilder.class",
+        "com/lunarclient/apollo/module/cosmetic/options/BodyOptions.class"
+      ],
+      "originalMetadataGraphMatchesManifest": true
+    },
+    {
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/CloakOptions",
+      "count": 2,
+      "entries": [
+        "com/lunarclient/apollo/module/cosmetic/options/CloakOptions$CloakOptionsBuilder.class",
+        "com/lunarclient/apollo/module/cosmetic/options/CloakOptions.class"
+      ],
+      "originalMetadataGraphMatchesManifest": true
+    },
+    {
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/CosmeticOptions",
+      "count": 1,
+      "entries": [
+        "com/lunarclient/apollo/module/cosmetic/options/CosmeticOptions.class"
+      ],
+      "originalMetadataGraphMatchesManifest": true
+    },
+    {
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/HatOptions",
+      "count": 2,
+      "entries": [
+        "com/lunarclient/apollo/module/cosmetic/options/HatOptions$HatOptionsBuilder.class",
+        "com/lunarclient/apollo/module/cosmetic/options/HatOptions.class"
+      ],
+      "originalMetadataGraphMatchesManifest": true
+    },
+    {
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/PetOptions",
+      "count": 2,
+      "entries": [
+        "com/lunarclient/apollo/module/cosmetic/options/PetOptions$PetOptionsBuilder.class",
+        "com/lunarclient/apollo/module/cosmetic/options/PetOptions.class"
+      ],
+      "originalMetadataGraphMatchesManifest": true
+    }
+  ],
+  "sourceUnits": [
+    {
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/BodyOptions",
+      "source": {
+        "path": "decompiled/agent45-wave2/44b-apollo-api-audit/attempt-03/sources/com/lunarclient/apollo/module/cosmetic/options/BodyOptions.java",
+        "bytes": 3443,
+        "sha256": "1bcde0c683d394b46bf0c81c38e4787f199239031b6502aa3fcdd3680ba8407a"
+      },
+      "compilerInput": {
+        "path": "decompiled/agent45-wave2/44b-apollo-api-audit/attempt-03/compiler-input/com/lunarclient/apollo/module/cosmetic/options/BodyOptions.java",
+        "bytes": 3443,
+        "sha256": "1bcde0c683d394b46bf0c81c38e4787f199239031b6502aa3fcdd3680ba8407a"
+      },
+      "historicalSource": {
+        "path": "decompiled/roundtrip-candidates/apollo-api-v10/sources/com/lunarclient/apollo/module/cosmetic/options/BodyOptions.java",
+        "bytes": 3443,
+        "sha256": "1bcde0c683d394b46bf0c81c38e4787f199239031b6502aa3fcdd3680ba8407a"
+      },
+      "historicalCompilerInput": {
+        "path": "decompiled/roundtrip-candidates/apollo-api-v10/compiler-input/com/lunarclient/apollo/module/cosmetic/options/BodyOptions.java",
+        "bytes": 3443,
+        "sha256": "1bcde0c683d394b46bf0c81c38e4787f199239031b6502aa3fcdd3680ba8407a"
+      },
+      "sourceEdits": []
+    },
+    {
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/CloakOptions",
+      "source": {
+        "path": "decompiled/agent45-wave2/44b-apollo-api-audit/attempt-03/sources/com/lunarclient/apollo/module/cosmetic/options/CloakOptions.java",
+        "bytes": 1718,
+        "sha256": "0560f99611a7f17c63b8e8508353b3312fa2c86bd6382832700a1b1926b7d5a1"
+      },
+      "compilerInput": {
+        "path": "decompiled/agent45-wave2/44b-apollo-api-audit/attempt-03/compiler-input/com/lunarclient/apollo/module/cosmetic/options/CloakOptions.java",
+        "bytes": 1718,
+        "sha256": "0560f99611a7f17c63b8e8508353b3312fa2c86bd6382832700a1b1926b7d5a1"
+      },
+      "historicalSource": {
+        "path": "decompiled/roundtrip-candidates/apollo-api-v10/sources/com/lunarclient/apollo/module/cosmetic/options/CloakOptions.java",
+        "bytes": 1718,
+        "sha256": "0560f99611a7f17c63b8e8508353b3312fa2c86bd6382832700a1b1926b7d5a1"
+      },
+      "historicalCompilerInput": {
+        "path": "decompiled/roundtrip-candidates/apollo-api-v10/compiler-input/com/lunarclient/apollo/module/cosmetic/options/CloakOptions.java",
+        "bytes": 1718,
+        "sha256": "0560f99611a7f17c63b8e8508353b3312fa2c86bd6382832700a1b1926b7d5a1"
+      },
+      "sourceEdits": []
+    },
+    {
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/CosmeticOptions",
+      "source": {
+        "path": "decompiled/agent45-wave2/44b-apollo-api-audit/attempt-03/sources/com/lunarclient/apollo/module/cosmetic/options/CosmeticOptions.java",
+        "bytes": 191,
+        "sha256": "443db80914a4d506f242812588931abfc906366e4239bd6d4e037289d007697f"
+      },
+      "compilerInput": {
+        "path": "decompiled/agent45-wave2/44b-apollo-api-audit/attempt-03/compiler-input/com/lunarclient/apollo/module/cosmetic/options/CosmeticOptions.java",
+        "bytes": 191,
+        "sha256": "443db80914a4d506f242812588931abfc906366e4239bd6d4e037289d007697f"
+      },
+      "historicalSource": {
+        "path": "decompiled/roundtrip-candidates/apollo-api-v10/sources/com/lunarclient/apollo/module/cosmetic/options/CosmeticOptions.java",
+        "bytes": 191,
+        "sha256": "443db80914a4d506f242812588931abfc906366e4239bd6d4e037289d007697f"
+      },
+      "historicalCompilerInput": {
+        "path": "decompiled/roundtrip-candidates/apollo-api-v10/compiler-input/com/lunarclient/apollo/module/cosmetic/options/CosmeticOptions.java",
+        "bytes": 191,
+        "sha256": "443db80914a4d506f242812588931abfc906366e4239bd6d4e037289d007697f"
+      },
+      "sourceEdits": []
+    },
+    {
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/HatOptions",
+      "source": {
+        "path": "decompiled/agent45-wave2/44b-apollo-api-audit/attempt-03/sources/com/lunarclient/apollo/module/cosmetic/options/HatOptions.java",
+        "bytes": 3342,
+        "sha256": "c31836e73906a753d04d0aff1dd81df9564c45c1d1ea1df2af97aaff0d34c7e3"
+      },
+      "compilerInput": {
+        "path": "decompiled/agent45-wave2/44b-apollo-api-audit/attempt-03/compiler-input/com/lunarclient/apollo/module/cosmetic/options/HatOptions.java",
+        "bytes": 3342,
+        "sha256": "c31836e73906a753d04d0aff1dd81df9564c45c1d1ea1df2af97aaff0d34c7e3"
+      },
+      "historicalSource": {
+        "path": "decompiled/roundtrip-candidates/apollo-api-v10/sources/com/lunarclient/apollo/module/cosmetic/options/HatOptions.java",
+        "bytes": 3342,
+        "sha256": "c31836e73906a753d04d0aff1dd81df9564c45c1d1ea1df2af97aaff0d34c7e3"
+      },
+      "historicalCompilerInput": {
+        "path": "decompiled/roundtrip-candidates/apollo-api-v10/compiler-input/com/lunarclient/apollo/module/cosmetic/options/HatOptions.java",
+        "bytes": 3342,
+        "sha256": "c31836e73906a753d04d0aff1dd81df9564c45c1d1ea1df2af97aaff0d34c7e3"
+      },
+      "sourceEdits": []
+    },
+    {
+      "owner": "com/lunarclient/apollo/module/cosmetic/options/PetOptions",
+      "source": {
+        "path": "decompiled/agent45-wave2/44b-apollo-api-audit/attempt-03/sources/com/lunarclient/apollo/module/cosmetic/options/PetOptions.java",
+        "bytes": 1649,
+        "sha256": "415db4091051b5205530e64c2d812a6c63abcea509d91f446a1891c48750006c"
+      },
+      "compilerInput": {
+        "path": "decompiled/agent45-wave2/44b-apollo-api-audit/attempt-03/compiler-input/com/lunarclient/apollo/module/cosmetic/options/PetOptions.java",
+        "bytes": 1649,
+        "sha256": "415db4091051b5205530e64c2d812a6c63abcea509d91f446a1891c48750006c"
+      },
+      "historicalSource": {
+        "path": "decompiled/roundtrip-candidates/apollo-api-v10/sources/com/lunarclient/apollo/module/cosmetic/options/PetOptions.java",
+        "bytes": 1649,
+        "sha256": "415db4091051b5205530e64c2d812a6c63abcea509d91f446a1891c48750006c"
+      },
+      "historicalCompilerInput": {
+        "path": "decompiled/roundtrip-candidates/apollo-api-v10/compiler-input/com/lunarclient/apollo/module/cosmetic/options/PetOptions.java",
+        "bytes": 1649,
+        "sha256": "415db4091051b5205530e64c2d812a6c63abcea509d91f446a1891c48750006c"
+      },
+      "sourceEdits": []
+    }
+  ],
+  "currentHashesAreNotHistoricalTimingProof": true,
+  "originalSourceTextIdentityProven": false
+}

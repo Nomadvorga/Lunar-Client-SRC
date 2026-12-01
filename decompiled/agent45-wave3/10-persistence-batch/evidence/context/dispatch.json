@@ -1,0 +1,45 @@
+{
+  "schema": "bounded-agent-dispatch-v3-observations",
+  "requested_workers": 45,
+  "model": "xingchi/gpt-6.1-sol",
+  "account_agent_allocations": {"general": 15, "general-2": 15, "general-3": 15},
+  "wave_readme": "decompiled/agent45-wave3/README.md",
+  "admission_head_at_launch": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-020.json",
+  "admission_counts_at_launch": {"ordinary": 336, "adapted": 346, "union": 682},
+  "qualification": "Submission acknowledgements are not proof of execution. This file records only delivered observations; unreported tasks remain unknown and are not counted as completed.",
+  "retry_policy": "Do not relaunch the full wave under gateway saturation. Retry only after delivered completions free capacity, with at most 12 outstanding per account if limits persist.",
+  "observed_gateway_errors": [
+    {"task": 6, "scope": "06-visual-batch", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"},
+    {"task": 8, "scope": "08-settings-numeric", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"},
+    {"task": 12, "scope": "12-resource-wrappers", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"},
+    {"task": 15, "scope": "15-audio-helpers", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"},
+    {"task": 19, "scope": "19-inventory-item-batch", "state": "gateway_error", "error": "Too many pending requests, please retry later"},
+    {"task": 22, "scope": "22-font-ui-batch", "state": "gateway_error", "error": "Too many pending requests, please retry later"},
+    {"task": 31, "scope": "31-unmatched-adapters", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"},
+    {"task": 38, "scope": "38-parameter-metadata", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"},
+    {"task": 39, "scope": "39-decompiler-version-audit", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"},
+    {"task": 40, "scope": "40-member-annotation-batch", "state": "gateway_error", "error": "Too many pending requests, please retry later"},
+    {"task": 9, "scope": "09-settings-enum-list", "state": "gateway_error", "error": "Too many pending requests, please retry later"},
+    {"task": 45, "scope": "45-batch-throughput-plan", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"}
+    ,{"task": 36, "scope": "36-record-annotation-audit", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"}
+    ,{"scope": "input-controls-batch", "session": "ses_dcf723a32ffebPUrTwrfr19rqB", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"}
+    ,{"scope": "audio-resources-batch", "session": "ses_dcf723a26ffeOQpn879rLf6Rul", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"}
+    ,{"scope": "waypoints-event-batch", "session": "ses_dcf723a38ffe3kAS4DT4kTgZXS", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"}
+     ,{"scope": "resource-pack-ui-batch", "session": "ses_dcf7236e4ffelINCYKiBMJrFrq", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"}
+     ,{"task": 44, "scope": "44-batch-verifier-harness", "state": "completed", "result": "44-batch-verifier-harness/result.json", "outcome": "PASS_SYNTHETIC_FIXTURES_ONLY", "validation": "4 verifier calls, 2 MATCH, 2 negative-control MISMATCH, 0 errors; no admission evaluated"}
+     ,{"task": "entity-render-batch", "scope": "entity-render-batch", "session": "ses_dcf74500cffeUGY1sGeU7rN2Sd", "state": "gateway_error", "error": "gateway_concurrency_limit: Concurrency limit exceeded for user"}
+  ],
+  "observed_gateway_error_count": 19,
+  "completed_results": [
+    {"task": 44, "scope": "44-batch-verifier-harness", "state": "completed", "result": "44-batch-verifier-harness/result.json", "validation": "synthetic fixtures only; harness mechanism passed; not a class recovery or admission"},
+    {"task": 17, "scope": "17-chat-text-batch", "state": "completed", "result": "17-chat-text-batch/result.json", "outcome": "FIVE_ORDINARY_STRUCTURAL_MATCHES_THREE_EXCLUSIONS", "validation": "five exact classes MATCH under both unchanged verifiers; no admission"},
+    {"task": 32, "scope": "32-settings-route", "state": "completed", "result": "32-settings-route/result.json", "outcome": "COMPLETE_SCOPE_LIMITED_ABSENCE", "validation": "35 static checks; no concrete provider in supplied main JAR; no admission"},
+    {"task": 34, "scope": "34-cfr-blocker-triage", "state": "completed", "result": "34-cfr-blocker-triage/result.json", "outcome": "TRIAGE_COMPLETE", "validation": "48 CFR-error sources, 258 diagnostics, 48 bytecode matches; triage only, no source recovery or admission"}
+  ],
+  "notes": [
+    "Task44's verifier harness passed only on synthetic fixtures; Task17 has five independently verified ordinary structural matches but no wave-3 class recovery has been admitted.",
+    "Task32 closed the SETTINGS route to a main-JAR provider absence; Task34 triaged all 48 CFR syntax-error sources without performing source recovery.",
+    "Vineflower 1.12.0 was downloaded from the official GitHub release during the wave and verified against its published SHA-256 digest. The jar was absent at initial wave creation, so late use must be separately captured in command receipts.",
+    "Existing wave-2 sealed trees and admissions remain untouched."
+  ]
+}

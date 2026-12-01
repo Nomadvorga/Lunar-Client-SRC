@@ -1,0 +1,20 @@
+{
+  "initial_preparation": {
+    "failure": "Attempt 01 stopped on historical verifier hash guard before any native process.",
+    "evidence": "decompiled/agent45-wave2/43-apollo-api-repair/evidence",
+    "inputs_retained": true
+  },
+  "current": {
+    "path": "decompiled/agent45-wave2/43-apollo-api-repair/attempt-02/tools/RecoveredClassVerifier.java",
+    "bytes": 73393,
+    "sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87"
+  },
+  "historical": {
+    "path": "decompiled/agent45-wave2/43-apollo-api-repair/attempt-02/tools/historical/RecoveredClassVerifier.java",
+    "bytes": 73086,
+    "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991"
+  },
+  "inspected_difference": "Current verifier replaces String.format(Locale.ROOT, \"\\u%04x\", (int)c) with explicit hexadecimal char lookup in JSON escaping; current source is not historical-byte-identical. Both unchanged versions will verify fresh adapted output.",
+  "oracle_edits": [],
+  "additional_historical_adapted_strict_invocations": 1
+}

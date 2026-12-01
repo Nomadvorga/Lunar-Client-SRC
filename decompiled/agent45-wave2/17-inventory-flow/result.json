@@ -1,0 +1,720 @@
+{
+  "schema_version": 1,
+  "task": 17,
+  "status": "COMPLETED_WITH_RUNTIME_UNKNOWNS",
+  "new_proof_obtained": true,
+  "owned_directory": "decompiled/agent45-wave2/17-inventory-flow",
+  "focus": "INVENTORY_MOD child INVENTORY_HUD refresh/cache/render argument flow",
+  "original_jar": {
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+    "bytes": 58984756,
+    "path": "lunar-original.jar"
+  },
+  "report": "decompiled/agent45-wave2/17-inventory-flow/REPORT.md",
+  "changed_files": [
+    "decompiled/agent45-wave2/17-inventory-flow/analyze.ps1",
+    "decompiled/agent45-wave2/17-inventory-flow/collect.ps1",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/analysis-command.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/artifact-manifest.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/bytecode-index-report.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/commands.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/delivery-protected-readback.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/event_support.javap.txt",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/final-protected-readback.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/final-verification.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/finalization-command.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/hud_contract.javap.txt",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/input-pins.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/inventory_hud_renderer.javap.txt",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/inventory_hud.javap.txt",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/invokedynamic-sites.csv",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/method-evidence.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/method-range-correction.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/native_module_base.javap.txt",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/original-classes.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/owners.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/parent.javap.txt",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/protected-readback.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/refresh_event.javap.txt",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/refresh-event-excluded-source-rows.csv",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/refresh-event-producer-boundary-v2.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/refresh-event-producer-boundary.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/refresh-event-reference-census.csv",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/refresh-event-target-census.csv",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/registration-sites.csv",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/shared_hud_renderer.javap.txt",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/sources/event_support.java",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/sources/hud_contract.java",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/sources/inventory_hud.java",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/sources/native_module_base.java",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/sources/parent.java",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/sources/refresh_event.java",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/sources/shared_hud_renderer.java",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/static-checks.json",
+    "decompiled/agent45-wave2/17-inventory-flow/evidence/supplemental-input-pins.json",
+    "decompiled/agent45-wave2/17-inventory-flow/finalize.ps1",
+    "decompiled/agent45-wave2/17-inventory-flow/REPORT.md",
+    "decompiled/agent45-wave2/17-inventory-flow/result.json"
+  ],
+  "proof_scope": "Static original-JAR Code/bootstrap evidence with source and pre-existing index corroboration; no target execution.",
+  "baseline": [
+    {
+      "relation": "Parent cursor and sibling item-tracker behavior remain open.",
+      "path": "fabric-mod/docs/deobfuscation/REMAINING-MODULE-FLOWS.md",
+      "lines": [
+        61,
+        68,
+        99,
+        108
+      ]
+    },
+    {
+      "relation": "Common selection/render route was already reviewed; this result extends to concrete inventory arguments and inherited priority.",
+      "path": "fabric-mod/docs/deobfuscation/HUD-EVENT-FLOWS.md",
+      "lines": [
+        98,
+        109
+      ]
+    },
+    {
+      "relation": "Child constructor PC 176 binding already present as PROVEN_STATIC_ARGUMENT_BINDING, not counted as newly discovered.",
+      "line": 219,
+      "path": "fabric-mod/docs/generated/event-registration-flow/registration-sites.csv"
+    }
+  ],
+  "findings": [
+    {
+      "id": "parent-child-ownership",
+      "conclusion": "INVENTORY_MOD constructs/stores INVENTORY_HUD as a separate child; its parent cursor-timeout callback is separate.",
+      "confidence": "HIGH_STATIC_ORIGINAL_CODE",
+      "runtime_execution_proven": false,
+      "references": [
+        {
+          "method_id": "parent-constructor",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "<init>",
+          "descriptor": "()V",
+          "bytecode_offsets": [
+            48,
+            51,
+            116,
+            121
+          ],
+          "disassembly": "evidence/parent.javap.txt",
+          "javap_lines": [
+            230,
+            305
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            18,
+            36
+          ],
+          "source_snapshot": "evidence/sources/parent.java"
+        },
+        {
+          "method_id": "parent-children",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "HHCCRHOIRORIHIHRHIIHHIHRHROOOO",
+          "descriptor": "()Ljava/util/List;",
+          "bytecode_offsets": [
+            16
+          ],
+          "disassembly": "evidence/parent.javap.txt",
+          "javap_lines": [
+            319,
+            337
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            45,
+            48
+          ],
+          "source_snapshot": "evidence/sources/parent.java"
+        }
+      ]
+    },
+    {
+      "id": "captured-refresh-receiver",
+      "conclusion": "Child constructor loads the exact event class and this child, creates a capturing Runnable at PC 171, and registers at PC 176. Bootstrap 0 points to the child refresh ()V. The binding itself was already indexed; this report corroborates it.",
+      "confidence": "HIGH_STATIC_ORIGINAL_CODE",
+      "runtime_execution_proven": false,
+      "references": [
+        {
+          "method_id": "hud-constructor",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "<init>",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+          "bytecode_offsets": [
+            126,
+            128,
+            131,
+            144,
+            147,
+            160,
+            163,
+            168,
+            170,
+            171,
+            176
+          ],
+          "disassembly": "evidence/inventory_hud.javap.txt",
+          "javap_lines": [
+            322,
+            428
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            21,
+            35
+          ],
+          "source_snapshot": "evidence/sources/inventory_hud.java"
+        },
+        {
+          "method_id": "hud-refresh",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "OOIRIIHOCOCOCHOIRHRIHIHCORIRHH",
+          "descriptor": "()V",
+          "bytecode_offsets": [
+            0,
+            142
+          ],
+          "disassembly": "evidence/inventory_hud.javap.txt",
+          "javap_lines": [
+            481,
+            579
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            54,
+            71
+          ],
+          "source_snapshot": "evidence/sources/inventory_hud.java"
+        }
+      ]
+    },
+    {
+      "id": "default-priority-and-event-discard",
+      "conclusion": "Inherited Runnable registration supplies priority 100 and adapts to Consumer; the synthetic adapter only invokes Runnable.run() and ignores its event parameter.",
+      "confidence": "HIGH_STATIC_ORIGINAL_CODE",
+      "runtime_execution_proven": false,
+      "references": [
+        {
+          "method_id": "runnable-default-priority",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+          "descriptor": "(Ljava/lang/Class;Ljava/lang/Runnable;)V",
+          "bytecode_offsets": [
+            3,
+            5
+          ],
+          "disassembly": "evidence/native_module_base.javap.txt",
+          "javap_lines": [
+            1863,
+            1878
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            229,
+            232
+          ],
+          "source_snapshot": "evidence/sources/native_module_base.java"
+        },
+        {
+          "method_id": "runnable-consumer-adapter",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+          "descriptor": "(Ljava/lang/Class;Ljava/lang/Runnable;I)V",
+          "bytecode_offsets": [
+            17,
+            22,
+            23
+          ],
+          "disassembly": "evidence/native_module_base.javap.txt",
+          "javap_lines": [
+            1900,
+            1921
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            239,
+            242
+          ],
+          "source_snapshot": "evidence/sources/native_module_base.java"
+        },
+        {
+          "method_id": "runnable-invoke-body",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+          "descriptor": "(Ljava/lang/Runnable;Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+          "bytecode_offsets": [
+            0,
+            1,
+            6
+          ],
+          "disassembly": "evidence/native_module_base.javap.txt",
+          "javap_lines": [
+            3185,
+            3195
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            240,
+            241
+          ],
+          "source_snapshot": "evidence/sources/native_module_base.java"
+        }
+      ]
+    },
+    {
+      "id": "conditional-listener-lifecycle",
+      "conclusion": "Support stores class/priority/Consumer and registers immediately only when active; conditional activation and deactivation paths register and remove the stored callback, with recursive parent gating.",
+      "confidence": "HIGH_STATIC_ORIGINAL_CODE",
+      "runtime_execution_proven": false,
+      "references": [
+        {
+          "method_id": "lifecycle-store",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Ljava/lang/Class;Ljava/util/function/Consumer;I)V",
+          "bytecode_offsets": [
+            11,
+            14,
+            21,
+            24,
+            33
+          ],
+          "disassembly": "evidence/event_support.javap.txt",
+          "javap_lines": [
+            1062,
+            1097
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+          "source_lines": [
+            150,
+            156
+          ],
+          "source_snapshot": "evidence/sources/event_support.java"
+        },
+        {
+          "method_id": "lifecycle-update",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/RRHICHRIRRRCORIIIOICHIOIROCCRO;ZLcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;)V",
+          "bytecode_offsets": [
+            23,
+            64,
+            73,
+            80
+          ],
+          "disassembly": "evidence/event_support.javap.txt",
+          "javap_lines": [
+            625,
+            764
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+          "source_lines": [
+            67,
+            88
+          ],
+          "source_snapshot": "evidence/sources/event_support.java"
+        },
+        {
+          "method_id": "lifecycle-parent-gate",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;)Z",
+          "bytecode_offsets": [
+            46,
+            51
+          ],
+          "disassembly": "evidence/event_support.javap.txt",
+          "javap_lines": [
+            765,
+            813
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+          "source_lines": [
+            90,
+            99
+          ],
+          "source_snapshot": "evidence/sources/event_support.java"
+        },
+        {
+          "method_id": "lifecycle-register",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC",
+          "name": "RIRHHOCHICIOROCRROOOHROROOHOIC",
+          "descriptor": "()V",
+          "bytecode_offsets": [
+            86
+          ],
+          "disassembly": "evidence/event_support.javap.txt",
+          "javap_lines": [
+            900,
+            971
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+          "source_lines": [
+            119,
+            130
+          ],
+          "source_snapshot": "evidence/sources/event_support.java"
+        },
+        {
+          "method_id": "lifecycle-unregister",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC",
+          "name": "OIOHHCOCCIIHCCCOIOIIRCRHICCHCO",
+          "descriptor": "()V",
+          "bytecode_offsets": [
+            78
+          ],
+          "disassembly": "evidence/event_support.javap.txt",
+          "javap_lines": [
+            972,
+            1027
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC.java",
+          "source_lines": [
+            132,
+            140
+          ],
+          "source_snapshot": "evidence/sources/event_support.java"
+        }
+      ]
+    },
+    {
+      "id": "main-list-to-cache-slot",
+      "conclusion": "Refresh reads mainInventory indices starting at 9, normalizes null/empty/count<1, and stores the same reference at cache[i-9]. The cache has 27 entries; no size clamp or non-null-path tail clearing is present.",
+      "confidence": "HIGH_STATIC_ORIGINAL_CODE",
+      "runtime_execution_proven": false,
+      "references": [
+        {
+          "method_id": "hud-constructor",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "<init>",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+          "bytecode_offsets": [
+            126,
+            128,
+            131
+          ],
+          "disassembly": "evidence/inventory_hud.javap.txt",
+          "javap_lines": [
+            322,
+            428
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            21,
+            35
+          ],
+          "source_snapshot": "evidence/sources/inventory_hud.java"
+        },
+        {
+          "method_id": "hud-refresh",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "OOIRIIHOCOCOCHOIRHRIHIHCORIRHH",
+          "descriptor": "()V",
+          "bytecode_offsets": [
+            34,
+            39,
+            57,
+            65,
+            68,
+            73,
+            78,
+            83,
+            97,
+            106,
+            115,
+            124,
+            126,
+            133
+          ],
+          "disassembly": "evidence/inventory_hud.javap.txt",
+          "javap_lines": [
+            481,
+            579
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            54,
+            71
+          ],
+          "source_snapshot": "evidence/sources/inventory_hud.java"
+        }
+      ]
+    },
+    {
+      "id": "cache-to-item-render-arguments",
+      "conclusion": "Renderer reads cache[j], rechecks null/empty/count, computes j%9 and j/9, scales (2,2,1), translates (1+column*17.75,0.5+row*18,0), and invokes item rendering with current context, cached stack, 0,0,true. The item matrix pop has a catch-all path.",
+      "confidence": "HIGH_STATIC_ORIGINAL_CODE",
+      "runtime_execution_proven": false,
+      "references": [
+        {
+          "method_id": "renderer-draw",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;FFZ)V",
+          "bytecode_offsets": [
+            1,
+            24,
+            450,
+            461,
+            487,
+            497,
+            507,
+            528,
+            535,
+            543,
+            568,
+            588,
+            593,
+            595,
+            597,
+            598,
+            599,
+            600,
+            617,
+            623,
+            627,
+            632
+          ],
+          "disassembly": "evidence/inventory_hud_renderer.javap.txt",
+          "javap_lines": [
+            320,
+            703
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            85,
+            151
+          ],
+          "source_snapshot": "evidence/sources/inventory_hud.java"
+        }
+      ]
+    },
+    {
+      "id": "visibility-dimensions",
+      "conclusion": "Visibility is incomingBoolean || showEmpty || !empty; dimensions are 0x0 when false and 320x107 when true. showEmpty constructor default is true; loaded value is unknown.",
+      "confidence": "HIGH_STATIC_ORIGINAL_CODE",
+      "runtime_execution_proven": false,
+      "references": [
+        {
+          "method_id": "hud-constructor",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "<init>",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+          "bytecode_offsets": [
+            22
+          ],
+          "disassembly": "evidence/inventory_hud.javap.txt",
+          "javap_lines": [
+            322,
+            428
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            21,
+            35
+          ],
+          "source_snapshot": "evidence/sources/inventory_hud.java"
+        },
+        {
+          "method_id": "renderer-constructor",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "<init>",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+          "bytecode_offsets": [
+            0
+          ],
+          "disassembly": "evidence/inventory_hud_renderer.javap.txt",
+          "javap_lines": [
+            301,
+            319
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            76,
+            80
+          ],
+          "source_snapshot": "evidence/sources/inventory_hud.java"
+        },
+        {
+          "method_id": "renderer-visibility",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CCHCCRIHHCROOCROOIHHOOORCOOHIO",
+          "descriptor": "(Z)Z",
+          "bytecode_offsets": [
+            1,
+            17,
+            27,
+            43,
+            53
+          ],
+          "disassembly": "evidence/inventory_hud_renderer.javap.txt",
+          "javap_lines": [
+            714,
+            763
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CORCRIRHROCICICHRHCIRCIHRHCIIO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            158,
+            168
+          ],
+          "source_snapshot": "evidence/sources/inventory_hud.java"
+        }
+      ]
+    },
+    {
+      "id": "shared-render-handoff",
+      "conclusion": "Shared enabled-child selection conditionally reaches a helper passing the render event, resolved component x/y, and incoming boolean into the HUD draw contract after component scale and viewport dimensions.",
+      "confidence": "HIGH_STATIC_ORIGINAL_CODE",
+      "runtime_execution_proven": false,
+      "references": [
+        {
+          "method_id": "shared-child-predicate",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;ZZLcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z",
+          "bytecode_offsets": [
+            1,
+            54,
+            66
+          ],
+          "disassembly": "evidence/shared_hud_renderer.javap.txt",
+          "javap_lines": [
+            1861,
+            1921
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            271,
+            283
+          ],
+          "source_snapshot": "evidence/sources/shared_hud_renderer.java"
+        },
+        {
+          "method_id": "shared-draw-handoff",
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;Z)V",
+          "bytecode_offsets": [
+            6,
+            23,
+            35,
+            43,
+            49,
+            55
+          ],
+          "disassembly": "evidence/shared_hud_renderer.javap.txt",
+          "javap_lines": [
+            1741,
+            1785
+          ],
+          "source": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+          "source_lines": [
+            290,
+            298
+          ],
+          "source_snapshot": "evidence/sources/shared_hud_renderer.java"
+        }
+      ]
+    }
+  ],
+  "producer_boundary": {
+    "status": "NO_EXPLICIT_CONSTRUCTION_OPERAND_IN_MATCHED_MAIN_JAR_INDEX",
+    "cadence_resolved": false,
+    "explicit_construction_rows": 0,
+    "evidence": "evidence/refresh-event-producer-boundary-v2.json",
+    "emitter_resolved": false,
+    "excluded_source_only_rows": 1,
+    "exact_target_rows": 145
+  },
+  "measurements": {
+    "static_checks_failed": 0,
+    "class_literal_references": 125,
+    "initially_pinned_inputs": 17,
+    "selected_method_records": 20,
+    "explicit_event_construction_targets": 0,
+    "supplemental_pinned_inputs": 1,
+    "original_class_disassemblies": 8,
+    "field_read_references": 20,
+    "exact_event_target_references": 145,
+    "static_checks_passed": 33
+  },
+  "commands_actually_run": [
+    {
+      "detail": "Receipt expands javap -version and all eight exact class invocations.",
+      "command": "& './decompiled/agent45-wave2/17-inventory-flow/collect.ps1'",
+      "receipt": "evidence/commands.json"
+    },
+    {
+      "command": "& './decompiled/agent45-wave2/17-inventory-flow/analyze.ps1'",
+      "receipt": "evidence/analysis-command.json"
+    },
+    {
+      "command": "& './decompiled/agent45-wave2/17-inventory-flow/finalize.ps1'",
+      "receipt": "evidence/finalization-command.json"
+    }
+  ],
+  "evidence": [
+    "evidence/owners.json",
+    "evidence/original-classes.json",
+    "evidence/input-pins.json",
+    "evidence/supplemental-input-pins.json",
+    "evidence/method-evidence.json",
+    "evidence/registration-sites.csv",
+    "evidence/invokedynamic-sites.csv",
+    "evidence/refresh-event-target-census.csv",
+    "evidence/refresh-event-excluded-source-rows.csv",
+    "evidence/refresh-event-producer-boundary-v2.json",
+    "evidence/bytecode-index-report.json",
+    "evidence/static-checks.json",
+    "evidence/method-range-correction.json",
+    "evidence/delivery-protected-readback.json",
+    "evidence/final-verification.json",
+    "evidence/artifact-manifest.json"
+  ],
+  "corrections": [
+    {
+      "current": "evidence/refresh-event-producer-boundary-v2.json",
+      "reason": "146 textual candidates include one source-only constructor row; corrected exact target count is 145. Zero explicit target construction remains.",
+      "old": "evidence/refresh-event-producer-boundary.json"
+    },
+    {
+      "reason": "Correct three-integer line endpoint serialization to two endpoints; original instructions/disassemblies unchanged.",
+      "artifact": "evidence/method-evidence.json",
+      "receipt": "evidence/method-range-correction.json"
+    }
+  ],
+  "runtime": {
+    "delivery_proven": false,
+    "event_registration_observed": false,
+    "teardown_observed": false,
+    "cadence_proven": false,
+    "activation_proven": false,
+    "framebuffer_parity_proven": false,
+    "invocation_proven": false,
+    "runtime_ownership_proven": false
+  },
+  "limitations": [
+    "No emitter/cadence established; negative construction census covers exact symbolic operands in the matching complete main-JAR index only.",
+    "Reflection, native/generic construction, event reuse, external/version artifacts, and other dispatch mechanisms are not excluded.",
+    "Main-list size 36 is not proven; shorter lists can retain unwritten cached tails and larger lists can reach an out-of-bounds store. Runtime occurrence is unknown.",
+    "Repeated provider consistency, null main-list behavior, threading/mutation and refresh/render ordering are not resolved.",
+    "Loaded settings, bridge final-boolean semantics, actual activation/teardown, world/disable cache cleanup, parent cursor behavior and sibling item diff/count behavior remain unresolved.",
+    "No target execution, Fabric hook mapping, source recovery, compilation, strict bytecode comparison or whole-client readiness claim."
+  ],
+  "safety_scope": {
+    "armorstatus_recovery_attempted": false,
+    "network_used": false,
+    "shared_files_written": [],
+    "target_executed": false,
+    "nested_agents_used": false,
+    "commits": 0,
+    "all_writes_owned": true,
+    "pushes": 0
+  },
+  "next_action": "Inspect separately supplied version-specific bridge/injection artifacts for the exact event producer/dispatch boundary, then prove inventory provider shape/stability and refresh/render ordering."
+}

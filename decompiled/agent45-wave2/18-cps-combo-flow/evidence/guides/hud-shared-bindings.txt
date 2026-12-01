@@ -1,0 +1,27 @@
+SOURCE: fabric-mod/docs/deobfuscation/HUD-EVENT-FLOWS.md
+88: | CSV line | Source owner / method | Call PC / CP | API resolution | Class | Exact implementation owner :: name + descriptor | Handle | Producer PC / CP / bootstrap | Explicit priority | Readable registration / callback body |
+89: | ---: | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+90: | 1198 | R / `<clinit>()V` | 10 / 141 | EB2, `EXACT_DECLARATION` | E1 | `R::CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(L@E0;)V` | `invokeStatic` | 5 / 173 / 2 | none | [R][renderer-source] 332 / 247–288 |
+91: | 1199 | R / `<clinit>()V` | 23 / 141 | EB2, `EXACT_DECLARATION` | E2 | `R::CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(L@E0;)V` | `invokeStatic` | 18 / 174 / 3 | none | [R][renderer-source] 333 / 247–288 |
+92: | 1200 | K / `<clinit>()V` | 18 / 64 | EB2, `EXACT_DECLARATION` | E3 | `K::CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(L@E3;)V` | `invokeStatic` | 13 / 94 / 9 | none | [K][click-source] 154–159 / 155–158 |
+93: | 1201 | K / `<clinit>()V` | 34 / 65 | EB3, `EXACT_DECLARATION` | E0 | `K::OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(L@E0;)V` | `invokeStatic` | 26 / 95 / 10 | 1000 | [K][click-source] 160–167 / 161–166 |
+94: | 1202 | W / `<clinit>()V` | 18 / 84 | EB2, `EXACT_DECLARATION` | E3 | `W::CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(L@E3;)V` | `invokeStatic` | 13 / 103 / 0 | none | [W][scroll-source] 155–160 / 156–159 |
+95: | 1203 | W / `<clinit>()V` | 34 / 85 | EB3, `EXACT_DECLARATION` | E0 | `W::OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(L@E0;)V` | `invokeStatic` | 26 / 104 / 1 | 1000 | [W][scroll-source] 161–168 / 162–167 |
+96: | 60 | B / `<init>()V` | 28 / 26 | DB2, `EXACT_SUPERCLASS_DECLARATION` | E4 | `B::lambda$new$0(L@E4;)V` | `invokeVirtual` | 23 / 41 / 0 | none | [B][biome-source] 29–42 / 30–41 |
+97: 
+98: “None” means `NO_EXPLICIT_PRIORITY_ARGUMENT` and a blank priority cell, not a
+99: proven default or ordering. E1 and E2 are distinct Class literals and distinct
+100: lambda producers even though both handles target the same R method accepting
+101: E0. Source inheritance supports those types ([variant][render-variant-source]
+102: 13–14, 27–30; [base][render-event-source] 53–56). It does not prove event-bus
+103: delivery to ancestors or successful JVM type adaptation.
+104: 
+105: ### Callback roles behind these seven rows
+106: 
+107: | Binding(s) | Source-reviewed role and conditions |
+108: | --- | --- |
+109: | R + E1/E2 | [R 247–288][renderer-source]: checks debug/settings/context/recording conditions, iterates the module collection, skips disabled modules, visits enabled children and the parent HUD component, applies event-pass/component gates. [R 290–298][renderer-source]: push matrix, scale, compute position from event dimensions, invoke the HUD render contract, pop. These are a shared selection/paint path, not two FPS-owned listeners. |
+110: | K + E3 | [K 154–159][click-source]: only `CLICK` with chat open stores the button and resets a cleanup flag. [K 114–131][click-source]: a hovered component can consume the pending button through its consumer list; hover entry/exit and tooltip handling are also present. |
+111: | K + E0 | [K 160–167][click-source]: if a button is pending, toggles the flag and clears the button when the previous flag is set. This is render-event cleanup, not a proven clock/tick duration. |
+112: | W + E3 | [W 155–160][scroll-source]: only `SCROLL` with chat open accumulates the delta, with a version-dependent normalization, and resets its cleanup flag. [W 68–98][scroll-source]: overflow and hover gates consume the delta into bounded scroll animation. |
+113: | W + E0 | [W 161–168][scroll-source]: toggles the flag and clears a remaining nonzero delta when the previous flag is set. No runtime ordering relative to R is established here. |

@@ -1,0 +1,530 @@
+{
+  "schema": "agent45-wave2-migration-recovery-result-v1",
+  "task": 14,
+  "date": "2026-12-01",
+  "status": "RECOVERED_ADAPTED_STRICT_MATCH_PENDING_COORDINATOR_ADMISSION",
+  "taskComplete": true,
+  "ownedPaths": [
+    "decompiled/agent45-wave2/14-migration-recovery",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery"
+  ],
+  "changedFiles": [
+    "decompiled/agent45-wave2/14-migration-recovery/REPORT.md",
+    "decompiled/agent45-wave2/14-migration-recovery/REPORT.template.md",
+    "decompiled/agent45-wave2/14-migration-recovery/adapt.cjs",
+    "decompiled/agent45-wave2/14-migration-recovery/analyze.cjs",
+    "decompiled/agent45-wave2/14-migration-recovery/artifacts/hidden/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+    "decompiled/agent45-wave2/14-migration-recovery/artifacts/hidden/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+    "decompiled/agent45-wave2/14-migration-recovery/artifacts/pruned/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+    "decompiled/agent45-wave2/14-migration-recovery/artifacts/pruned/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+    "decompiled/agent45-wave2/14-migration-recovery/artifacts/repaired/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+    "decompiled/agent45-wave2/14-migration-recovery/artifacts/repaired/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+    "decompiled/agent45-wave2/14-migration-recovery/compile.cjs",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/adapter-inputs-before.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/admission-selection.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/bytecode-contracts.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-hidden.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-hidden.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-hidden.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-plain.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-plain.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-plain.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-pruner.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-pruner.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-pruner.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-repaired.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-repaired.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-repaired.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-verifier.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-verifier.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-verifier.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-worker.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-worker.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-worker.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/java-version-17.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/java-version-17.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/java-version-17.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/java-version-21.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/java-version-21.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/java-version-21.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javac-version-17.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javac-version-17.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javac-version-17.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javac-version-21.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javac-version-21.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javac-version-21.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-hidden-24.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-hidden-24.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-hidden-24.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-hidden-25.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-hidden-25.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-hidden-25.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-24.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-24.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-24.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-25.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-25.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-25.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-dispatcher.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-dispatcher.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-dispatcher.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-suppliers.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-suppliers.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-original-suppliers.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-pruned-24.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-pruned-24.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-pruned-24.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-pruned-25.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-pruned-25.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-pruned-25.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-repaired-24.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-repaired-24.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-repaired-24.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-repaired-25.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-repaired-25.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/javap-repaired-25.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/prune-candidate-frames.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/prune-candidate-frames.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/prune-candidate-frames.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/prune-input-snapshot.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/prune-input-snapshot.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/prune-input-snapshot.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-frame-preservation.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-frame-preservation.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-frame-preservation.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-hidden.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-hidden.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-hidden.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-pruned.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-pruned.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-pruned.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-repaired.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-repaired.stderr.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/strict-repaired.stdout.txt",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/config-candidate-review.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/frame-preservation-strict-full.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/frame-preservation-strict-summary.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/hidden-compiler-argv.nul",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/hidden-compiler-inputs.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/hidden-emission.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/hidden-strict-full.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/hidden-strict-summary.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/independent-frame-preservation.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/input-preservation.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/inputs-before.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/original-and-source-inputs.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/original-classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/original-classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/original-classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO$1.class",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/original-classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/original-source-closure.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/plain-compiler-argv.nul",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/plain-compiler-inputs.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/plain-emission.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/preparation-recovery.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/pruned-emission.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/pruned-input.tsv",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/pruned-strict-full.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/pruned-strict-summary.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/pruning.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/repaired-compiler-argv.nul",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/repaired-compiler-inputs.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/repaired-emission.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/repaired-strict-full.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/repaired-strict-summary.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/source-repairs.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/supplier-order.json",
+    "decompiled/agent45-wave2/14-migration-recovery/evidence/wrapper-commands.json",
+    "decompiled/agent45-wave2/14-migration-recovery/finalize.cjs",
+    "decompiled/agent45-wave2/14-migration-recovery/inspect.cjs",
+    "decompiled/agent45-wave2/14-migration-recovery/inventory.json",
+    "decompiled/agent45-wave2/14-migration-recovery/lib.cjs",
+    "decompiled/agent45-wave2/14-migration-recovery/prepare-evidence.cjs",
+    "decompiled/agent45-wave2/14-migration-recovery/repair-sources.cjs",
+    "decompiled/agent45-wave2/14-migration-recovery/result.json",
+    "decompiled/agent45-wave2/14-migration-recovery/sources-raw/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.java",
+    "decompiled/agent45-wave2/14-migration-recovery/sources-raw/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+    "decompiled/agent45-wave2/14-migration-recovery/sources-repaired/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.java",
+    "decompiled/agent45-wave2/14-migration-recovery/sources-repaired/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+    "decompiled/agent45-wave2/14-migration-recovery/validate.cjs",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/hidden/classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/hidden/classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/pruned-input.tsv",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/pruned/classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/pruned/classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/pruning.json",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/repaired/classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/repaired/classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/pruner/PruneDeadFrameLocals$Live.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/pruner/PruneDeadFrameLocals$Patch.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/pruner/PruneDeadFrameLocals$R.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/pruner/PruneDeadFrameLocals$RF.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/pruner/PruneDeadFrameLocals$RM.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/pruner/PruneDeadFrameLocals$Raw.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/pruner/PruneDeadFrameLocals$Rejected.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/pruner/PruneDeadFrameLocals$Result.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/pruner/PruneDeadFrameLocals$Test.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/pruner/PruneDeadFrameLocals$V.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/pruner/PruneDeadFrameLocals.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Bootstrap.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Instruction.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Item.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Method.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Original.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Parser.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Pool.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Problem.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Reader.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Ref.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Snapshot.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Target.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$TestPool.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier$Verification.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/verifier/RecoveredClassVerifier.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/worker/OriginalSourceCompiler$1.class",
+    "fabric-mod/build/agent45-wave2/14-migration-recovery/tool-classes/worker/OriginalSourceCompiler.class"
+  ],
+  "selection": {
+    "ledger": {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-016.json",
+      "bytes": 3931,
+      "sha256": "06f504203e1337499b140a8fcb1720fe2086888f4fc1ef6aeb5ac00307642d90"
+    },
+    "baseline": {
+      "ordinary": 331,
+      "adapted": 332,
+      "union": 663
+    },
+    "requestedSlots": [
+      24,
+      25
+    ],
+    "selectedSlots": [
+      24,
+      25
+    ],
+    "reason": "Both requested exact identities are absent from the independently reconstructed 663-identity admitted union. No fallback selection needed."
+  },
+  "originalJar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "dispatcher": {
+    "suppliers": 26,
+    "evidence": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/supplier-order.json",
+      "bytes": 9626,
+      "sha256": "f72673d6534afef4b39e3fbf9fe8432512727d66f55c28c3b0caf5d119cab113"
+    }
+  },
+  "measurements": {
+    "plainCompile": {
+      "exit": 1,
+      "errors": 4,
+      "emitted": 0
+    },
+    "lookupFilteredRawCompile": {
+      "exit": 0,
+      "emitted": 2,
+      "strictMatched": 0,
+      "strictMismatched": 2
+    },
+    "repairedCompile": {
+      "exit": 0,
+      "emitted": 2,
+      "strictMatched": 0,
+      "strictMismatched": 2,
+      "remainingDifferences": "Five StackMapTable facts only"
+    },
+    "candidateOnlyAdaptation": {
+      "policy": "uniform-compact-v1",
+      "classes": 2,
+      "changedFrames": 18,
+      "prunedLocalSlots": 57,
+      "idempotent": true
+    },
+    "finalStrict": {
+      "exit": 0,
+      "selected": 2,
+      "matched": 2,
+      "mismatched": 0,
+      "unresolved": 0,
+      "originalMissing": 0,
+      "errors": [],
+      "selectedScopeMatches": true,
+      "policy": "resolved-class-structure-v1",
+      "report": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/pruned-strict-full.json",
+        "bytes": 1775768,
+        "sha256": "d48cb232e84f9915b15b2b4500810651bb156c84f90ae5d9aa6d0a1b9b34068b"
+      }
+    },
+    "completeSourceUnits": 2,
+    "completeIdentities": 2,
+    "nestedIdentitiesRequired": 0,
+    "newOrdinaryProposed": 0,
+    "newAdaptedProposed": 2,
+    "sharedAdmissionsChanged": 0,
+    "inputHashesUnchanged": 70,
+    "nativeCommands": 26,
+    "targetCompiles": 3
+  },
+  "candidates": [
+    {
+      "slot": 24,
+      "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+      "owner": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+      "pipeline": "adapted",
+      "alreadyAdmitted": false,
+      "coordinatorAdmissionPending": true,
+      "original": {
+        "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+        "bytes": 1564,
+        "sha256": "411042c8eeb3bfd54a5455016a2999a362ae090db51854c6a46e7085f08adc01"
+      },
+      "source": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/sources-repaired/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "bytes": 1438,
+        "sha256": "2f1b1e4f9aaaab2e37fe9d0a6a01a3240aabc19e825c368c44dca02472d428c1"
+      },
+      "rawNavigationSource": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/sources-raw/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "bytes": 1420,
+        "sha256": "07e73c21278ce9bb5567a068426e0315514683dc601ecb5002c4b1f17707f012"
+      },
+      "sourcePatch": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/source-repairs.json",
+        "bytes": 2686,
+        "sha256": "2dd224f37a1afe53ffa793df1ee06bff601f02c042fd9a14101ec84b3a50d91e"
+      },
+      "rawCompiled": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/artifacts/repaired/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+        "bytes": 1344,
+        "sha256": "05580329cbbbb9b1ec93076f9382427d1165c6f9df623d307dcc172678e7349c"
+      },
+      "candidate": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/artifacts/pruned/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+        "bytes": 1356,
+        "sha256": "564825119c164229c465b0ef780a165169f9c4e4d04d3cb87ea808f0cd67c8b8"
+      },
+      "buildOutput": {
+        "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+        "path": "fabric-mod/build/agent45-wave2/14-migration-recovery/pruned/classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+        "bytes": 1356,
+        "sha256": "564825119c164229c465b0ef780a165169f9c4e4d04d3cb87ea808f0cd67c8b8"
+      },
+      "strictResult": {
+        "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+        "reason": "",
+        "status": "MATCH",
+        "differences": [],
+        "recompiled_sha256": "564825119c164229c465b0ef780a165169f9c4e4d04d3cb87ea808f0cd67c8b8",
+        "original_sha256": "411042c8eeb3bfd54a5455016a2999a362ae090db51854c6a46e7085f08adc01"
+      },
+      "completeSourceOwnerClosure": [
+        "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class"
+      ],
+      "methodIdentities": [
+        {
+          "name": "<init>",
+          "descriptor": "()V"
+        },
+        {
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Ljava/lang/Object;Lcom/google/gson/JsonObject;)V"
+        }
+      ],
+      "supplierBinding": {
+        "slot": 24,
+        "constructorPc": 245,
+        "bootstrap": 24,
+        "owner": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+        "constructorDescriptor": "()V",
+        "supplierDescriptor": "()Ljava/util/function/Supplier;"
+      }
+    },
+    {
+      "slot": 25,
+      "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+      "owner": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC",
+      "pipeline": "adapted",
+      "alreadyAdmitted": false,
+      "coordinatorAdmissionPending": true,
+      "original": {
+        "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+        "bytes": 7191,
+        "sha256": "d66e28e12a7438930c04eca17285805b0dfd83fbc98f8222ec897388c78d7152"
+      },
+      "source": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/sources-repaired/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.java",
+        "bytes": 12248,
+        "sha256": "e8f979822e622d77bad499e5b4d32b504fe75ad19fc77fa918057dc1885e5da3"
+      },
+      "rawNavigationSource": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/sources-raw/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.java",
+        "bytes": 12294,
+        "sha256": "7bd89894a99913b47400bcd6807b119a42fd43546fe77a00ad31a83faa6bd43d"
+      },
+      "sourcePatch": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/source-repairs.json",
+        "bytes": 2686,
+        "sha256": "2dd224f37a1afe53ffa793df1ee06bff601f02c042fd9a14101ec84b3a50d91e"
+      },
+      "rawCompiled": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/artifacts/repaired/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+        "bytes": 6659,
+        "sha256": "d4ac7777cdfff9bdec82137b1f3c232b49be65ad06204837ad8b6e0a6ee7f4be"
+      },
+      "candidate": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/artifacts/pruned/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+        "bytes": 6677,
+        "sha256": "b0f1fe0e07ef2fbd43e0239359e3e92d93c13846112dcdd9c1e458e2d1ddd205"
+      },
+      "buildOutput": {
+        "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+        "path": "fabric-mod/build/agent45-wave2/14-migration-recovery/pruned/classes/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+        "bytes": 6677,
+        "sha256": "b0f1fe0e07ef2fbd43e0239359e3e92d93c13846112dcdd9c1e458e2d1ddd205"
+      },
+      "strictResult": {
+        "entry": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class",
+        "reason": "",
+        "status": "MATCH",
+        "differences": [],
+        "recompiled_sha256": "b0f1fe0e07ef2fbd43e0239359e3e92d93c13846112dcdd9c1e458e2d1ddd205",
+        "original_sha256": "d66e28e12a7438930c04eca17285805b0dfd83fbc98f8222ec897388c78d7152"
+      },
+      "completeSourceOwnerClosure": [
+        "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.class"
+      ],
+      "methodIdentities": [
+        {
+          "name": "<init>",
+          "descriptor": "()V"
+        },
+        {
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Ljava/lang/Object;Lcom/google/gson/JsonObject;)V"
+        },
+        {
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/google/gson/JsonObject;Lcom/google/gson/JsonObject;Ljava/lang/String;ZLjava/lang/String;)V"
+        },
+        {
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/google/gson/JsonObject;Lcom/google/gson/JsonObject;Ljava/lang/String;Ljava/lang/String;)V"
+        },
+        {
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/google/gson/JsonObject;Ljava/lang/String;Z)V"
+        },
+        {
+          "name": "COOCOOOHIOOOOCHRIRIRORHOHIOCHR",
+          "descriptor": "(Lcom/google/gson/JsonObject;Ljava/lang/String;)Lcom/google/gson/JsonObject;"
+        },
+        {
+          "name": "HCIOHOHIHCHRRCORCCHRICCRRHICII",
+          "descriptor": "(Lcom/google/gson/JsonObject;)Lcom/google/gson/JsonObject;"
+        },
+        {
+          "name": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+          "descriptor": "(Lcom/google/gson/JsonObject;Ljava/lang/String;Z)Z"
+        }
+      ],
+      "supplierBinding": {
+        "slot": 25,
+        "constructorPc": 255,
+        "bootstrap": 25,
+        "owner": "com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC",
+        "constructorDescriptor": "()V",
+        "supplierDescriptor": "()Ljava/util/function/Supplier;"
+      }
+    }
+  ],
+  "evidence": {
+    "source-repairs.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/source-repairs.json",
+      "bytes": 2686,
+      "sha256": "2dd224f37a1afe53ffa793df1ee06bff601f02c042fd9a14101ec84b3a50d91e"
+    },
+    "bytecode-contracts.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/bytecode-contracts.json",
+      "bytes": 148070,
+      "sha256": "bef19cac6cd9c5bc69767c9729e649477bd2198a6fad94d1c4e83b11a22eb752"
+    },
+    "original-source-closure.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/original-source-closure.json",
+      "bytes": 1413,
+      "sha256": "ea09d1ea9ec7c49f80a0468479e8119b731a8b667a72350c95133edd564c0230"
+    },
+    "commands/compile-repaired.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/commands/compile-repaired.json",
+      "bytes": 1332,
+      "sha256": "f40a443bfbf1cd460bb5c11bde1e77aa526b043a715f8686988e6370976fd9c8"
+    },
+    "repaired-compiler-inputs.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/repaired-compiler-inputs.json",
+      "bytes": 2967,
+      "sha256": "0ba01be798db8fbcbaae4627f0ef708f1f5f2d9e8a381bc885e789a334226ae7"
+    },
+    "pruning.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/pruning.json",
+      "bytes": 20467,
+      "sha256": "9798b7c301c6dda605bf69ebacd61ebe96bb01b40a1beb460c315e25531ea55a"
+    },
+    "independent-frame-preservation.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/independent-frame-preservation.json",
+      "bytes": 6598,
+      "sha256": "b641ed6872a2bd9e9208b59b32be97e17a4408ffae748a1f940da8832a45b2a4"
+    },
+    "frame-preservation-strict-full.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/frame-preservation-strict-full.json",
+      "bytes": 4353,
+      "sha256": "d4fb3108bc4fe57f12acefab6f874b16a96bd73696b4a53da7a48c4069ab6887"
+    },
+    "input-preservation.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/input-preservation.json",
+      "bytes": 34569,
+      "sha256": "d03fd45a4f84b5c24b0edf494c79bacd391be268462f97597d6602c309aa950a"
+    },
+    "wrapper-commands.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/wrapper-commands.json",
+      "bytes": 8104,
+      "sha256": "0257d30c8c117984263004f0e292a9b1afefc964a4a5e73cc71a523afa3a79a6"
+    },
+    "config-candidate-review.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/config-candidate-review.json",
+      "bytes": 3151,
+      "sha256": "1c5cc97d8e3556a9c54106041d4be6e109b6e69d90a4065fb73a18010eed455b"
+    },
+    "preparation-recovery.json": {
+      "path": "decompiled/agent45-wave2/14-migration-recovery/evidence/preparation-recovery.json",
+      "bytes": 1016,
+      "sha256": "0a8fca67a51014b439a3e5ffe3d83152b131aa56eb95568121650d806c15583e"
+    }
+  },
+  "caveats": [
+    "Matches require lookup-only exclusion of two exact type/package collision identities during compilation and candidate-only StackMap local pruning; untouched ordinary javac compilation failed.",
+    "Compiler classpath was the unchanged original JAR, with empty sourcepath and no stubs. This is not a standalone recovered dependency closure or a full-client build.",
+    "Strict resolved-class structural equality is not original Java source-text identity, byte identity, runtime equivalence, JVM execution/verification or whole-client readiness.",
+    "Historical config-v4/plain/manifest.json is absent. Its saved plain trial receipt and the existing adapted manifest were inspected; no old file was recreated or repaired.",
+    "Admission reconstruction is pinned to admissions-016, not a live coordination lock. New candidates remain local and require independent coordinator review."
+  ],
+  "restrictions": {
+    "oldCandidatesMutated": false,
+    "sharedFilesEdited": false,
+    "sharedAdmissionsEdited": false,
+    "networkUsed": false,
+    "nestedAgents": false,
+    "targetClassesLoadedOrExecuted": false,
+    "clientExecuted": false,
+    "nativeLibrariesExecuted": false,
+    "gradleRuns": 0,
+    "sourceTextIdentityProven": false,
+    "runtimeEquivalenceProven": false,
+    "fullJvmVerification": false,
+    "wholeClientReadiness": "UNKNOWN"
+  },
+  "nextAction": "Coordinator independently inspect both complete source-owner records and pinned compiler, frame-preservation and strict evidence before considering +2 adapted admission; do not count ordinary recovery."
+}

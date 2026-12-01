@@ -18,12 +18,13 @@
 | Registration linkage | Все 89 candidates присутствуют в bytecode и имеют точный constructor operand в module registry | Условные ветки и разрешения могут не дать модулю активироваться |
 | Native details | 754 класса, 6 431 методов, 3 474 bridge-вызовов, 1 751 keyed construction facts | Включает nested/support классы; keys ещё не полный semantic option model |
 | Общие системы | 53 reviewed aliases; каждый совпал с одной JVM declaration; 1 053 reference rows | Не все методы/ветки систем названы или runtime-проверены |
-| Class-declaration annotations | 2 717 annotations из всех 17 432 class-файлов, failed 0 | Не включает method/field/type-use/parameter annotations или defaults |
+| Class-declaration annotations | 2 717 annotations из всех 17 432 class-файлов, failed 0 | Member declarations/defaults покрывает отдельный MemberAnnotationIndex; type-use остаются вне обоих индексов |
+| Member annotations/defaults | 17 432 / 17 432 classes parsed; 23 987 field/method/parameter annotations, 6 998 value rows, 270 defaults | Type-use, class-declaration, record-component и Code annotations остаются вне этого индекса; сокращённые parameter tables индексируются отдельно без guessed formal-parameter alignment |
 | Dynamic event → resource | 33 explicit runtime-visible links к 19 resource owners; ещё 7 abstract bases retained | Не доказаны runtime activation и полный producer/consumer argument flow |
 | Lambda implementation handles | 9 619 статических связей из 14 723 dynamic sites; 9 236 exact declarations, 383 unresolved owners | Не исполнения; для 36 altMetafactory extension layout не восстановлен |
 | Event semantic aliases | Ещё 25 reviewed aliases с одной declaration, 99 member operands | Отдельный catalog, исходные имена не восстановлены |
 | HUD placement | Все 10 common anchors восстановлены по source и Code; общая модель подключена к FPS/Coordinates | Не все module offsets и не оригинальный editor |
-| HUD scale/grid | Original branches восстановлены в pure model; runtime использует explicit ALL-style GUI grid | Не original AUTO/high-DPI UI, scaled-resolution cache lifecycle или global transform |
+| HUD scale/grid | Original branches восстановлены в pure model; runtime persists/resolves AUTO/high-DPI settings, refreshes its own resolution cache and uses the resolved position grid | Не доказана parity с native cache/callback lifecycle; production canvas disables global-transform compensation; framebuffer parity не проверена |
 | HUD module/editor evidence | Reviewed offsets F3/Direction/Armor и original drag/snap/reanchor/save route | Три модуля и original editor ещё не перенесены в runtime |
 | HUD source inventory | 92 строки; 78 placement occurrences у 28 candidates, 61 без фактов, 3 unmatched | Numeric/constructor syntax не является готовым runtime placement |
 | Registration arguments | 1 037 точных статических Class/callback bindings из 1 114 recognized sites; ещё 114 unresolved hierarchy candidates | Не activation/execution; 4 859 exception-handler методов полностью unresolved |
@@ -31,6 +32,16 @@
 **Три unmatched ID:** `neu`, `sba`, `uhc-overlay`. Они сохранены как неизвестные,
 а не привязаны к похожим именам. Для legacy `UHC_OVERLAY` отдельно найдена реальная
 миграция в Item Customizer — см. [CORE-SYSTEMS.md](CORE-SYSTEMS.md).
+
+### Отдельная WebOSR-обёртка
+
+WebOSR не входит в `lunar-original.jar` и не меняет метрику восстановления Lunar.
+Для отдельного локального `webosr.jar` 27 recovered sources скомпилированы в 37
+классов: strict-проверка дала 30 `MATCH`, 5 `MISMATCH`, 2 `UNRESOLVED`; scope
+остался `FAIL`, byte-identical классов нет. Отдельный v5 добавил 15 статических
+contract checks, но не запускал Java/JNI/native/browser/client и повторно не
+проверял сохранённый strict-отчёт. Подробности: [v3 recovery](roundtrip/webosr-v3.md)
+и [v5 contracts](roundtrip/webosr-contract-v5.md).
 
 Ранее восстановленные FPS/Coordinates renderer contracts и тесты Fabric-порта
 сохраняют свой статус в `../MODULE-DEOBFUSCATION.md`. Генератор намеренно не
@@ -65,10 +76,19 @@
 - `docs/VALIDATION.md` — проверка actual join дважды с SHA-256 всех пяти outputs,
   свежий offline build/check и отдельные ограничения runtime evidence.
 - [CORE-SYSTEMS.md](CORE-SYSTEMS.md) — поведение общих систем, а не только индексы.
+- [PROFILE-SETTINGS.md](PROFILE-SETTINGS.md) — profile directories, sparse settings,
+  constructor defaults, version-26 migration dispatch и исторические bundled presets.
+- [NATIVE-SETTINGS-CONTROLS.md](NATIVE-SETTINGS-CONTROLS.md) — 13 native option
+  factories и row owners; render/input sites и unresolved SETTINGS bridge route.
 - [EVENT-RESOURCES.md](EVENT-RESOURCES.md) — source-reviewed resource lifecycle,
   observable dependencies, Tab/scoreboard/Hypixel examples и границы callback links.
+- [RESOURCE-LOADING.md](RESOURCE-LOADING.md) — статические font/image lookups,
+  dynamic texture lifecycles и unresolved asset lookups с точными CFR source paths.
 - `docs/generated/class-annotations/` — declaration annotations, symbolic values,
   per-class fingerprints и report.
+- `docs/generated/member-annotations/` — field/method declaration and parameter
+  annotations, redacted symbolic values, method annotation defaults, per-class
+  coverage, opaque-attribute counts and report.
 - `docs/generated/lambda-links/` — все 14 723 dynamic sites, module summary,
   bootstrap groups и SHA-256 manifest; около 32 MB данных.
 - `docs/generated/event-resource-links/` — event/resource hierarchy, selected
@@ -82,7 +102,7 @@
   общая render/input цепочка, FPS value callback и Coordinates biome snapshot.
 - [HUD-SCALE.md](HUD-SCALE.md) — raw AUTO/resolved OFF, context/DPI/startup
   branches, exact float/int grid arithmetic, compensation и settings callbacks;
-  отдельно ограниченная ALL-style runtime integration.
+  отдельно ограниченная Fabric adapter integration и её границы.
 - [HUD-EDITOR.md](HUD-EDITOR.md) — original drag, mixed-unit center/peer snapping,
   reanchor и profile save route; без обещания готового editor helper/порта.
 - [HUD-MODULE-OFFSETS.md](HUD-MODULE-OFFSETS.md) — offsets и geometry contracts
@@ -113,6 +133,7 @@ java -Xmx2G tools/deobfuscation/BytecodeIndex.java --jar ../lunar-original.jar -
 java -Xmx1200m tools/deobfuscation/NativeModuleTrace.java --source-root ../decompiled/render-complete/readable --options-csv docs/generated/module-options.csv --json docs/generated/native-module-traces.json --csv docs/generated/native-module-traces.csv
 java -Xmx1200m tools/deobfuscation/LinkEvidence.java --bytecode-dir build/deobfuscation/bytecode --module-traces docs/generated/native-module-traces.csv --symbols docs/deobfuscation/core-system-symbols.csv --output docs/generated/deobfuscation-links
 java -Xmx1200m tools/deobfuscation/ClassAnnotationIndex.java --jar ../lunar-original.jar --output docs/generated/class-annotations
+java -Xmx1200m tools/deobfuscation/MemberAnnotationIndex.java --jar ../lunar-original.jar --output docs/generated/member-annotations
 java -Xmx1200m tools/deobfuscation/LambdaLinks.java --bytecode-dir build/deobfuscation/bytecode --module-traces docs/generated/native-module-traces.csv --output docs/generated/lambda-links
 java -Xmx1200m tools/deobfuscation/EventResourceLinks.java --bytecode-dir build/deobfuscation/bytecode --annotation-dir docs/generated/class-annotations --lambda-sites docs/generated/lambda-links/invokedynamic-sites.csv --output docs/generated/event-resource-links
 java -Xmx1200m tools/deobfuscation/LinkEvidence.java --bytecode-dir build/deobfuscation/bytecode --module-traces docs/generated/native-module-traces.csv --symbols docs/deobfuscation/event-system-symbols.csv --output docs/generated/deobfuscation-links/events
@@ -127,7 +148,7 @@ build/test мода **не требуют** оригинальный JAR, дек
 Ограниченный `--prefix` меняет coverage: для заявления о всём JAR нужен запуск
 **без фильтров**. Его summary может быть перезаписан последующим filtered run.
 
-Offline fixtures всех восьми инструментов включены в Gradle `check`, следовательно
+Offline fixtures всех девяти перечисленных инструментов включены в Gradle `check`, следовательно
 и в существующий `make test` после setup:
 
 ```sh
@@ -135,6 +156,7 @@ java tools/deobfuscation/BytecodeIndex.java --self-test
 java tools/deobfuscation/NativeModuleTrace.java --self-test
 java tools/deobfuscation/LinkEvidence.java --self-test
 java -Xmx1200m tools/deobfuscation/ClassAnnotationIndex.java --self-test
+java -Xmx1200m tools/deobfuscation/MemberAnnotationIndex.java --self-test
 java -Xmx1200m tools/deobfuscation/LambdaLinks.java --self-test
 java -Xmx1200m tools/deobfuscation/EventResourceLinks.java --self-test
 java -Xmx1200m tools/deobfuscation/HudOffsetIndex.java --self-test
@@ -143,7 +165,7 @@ java -Xmx1500m tools/deobfuscation/EventRegistrationFlow.java --self-test
 
 Schema и подробные boundaries: `tools/deobfuscation/README.md` и отдельные guides
 `BYTECODE-INDEX.md`, `NATIVE-MODULES.md`, `CLASS-ANNOTATIONS.md`,
-`LAMBDA-LINKS.md`, `EVENT-RESOURCE-LINKS.md`, `HUD-OFFSETS.md`,
+`MEMBER-ANNOTATIONS.md`, `LAMBDA-LINKS.md`, `EVENT-RESOURCE-LINKS.md`, `HUD-OFFSETS.md`,
 `EVENT-REGISTRATION-FLOW.md` в той же папке tools.
 
 ## Когда модуль можно считать поведенчески разобранным
@@ -163,8 +185,11 @@ Schema и подробные boundaries: `tools/deobfuscation/README.md` и от
 
 ## Следующий непокрытый участок
 
-1. Class-declaration annotations теперь извлечены отдельно. Следующий пробел —
-   method/field/type-use/parameter annotations, defaults и unresolved argument flow.
+1. Class- и member-declaration/parameter annotations plus method defaults
+   извлечены отдельными индексами. Следующий annotation gap — type-use,
+   record-component и Code annotations; сокращённые parameter-annotation tables
+   оставлены в их собственном индексном пространстве, потому что JVMS не
+   гарантирует alignment с descriptor. Продолжить unresolved argument flow.
 2. Проследить `neu`/`sba` через внешние runtime/adapters; проверить актуальную
    связь legacy UHC migration с Apollo mod-setting dispatch.
 3. Static implementation handles и 1 037 argument bindings уже раскрыты; для 89 native owners связывать

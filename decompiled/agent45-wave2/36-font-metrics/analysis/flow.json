@@ -1,0 +1,113 @@
+{
+  "status": "STATIC_GLYPH_WIDTH_DEPENDENCY_RESOLVED",
+  "confidence": "HIGH_FOR_SELECTED_ORIGINAL_BYTECODE_ONLY",
+  "baseOwner": "com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+  "rendererOwner": "com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+  "resolved": [
+    {
+      "id": "glyph-metrics-producer",
+      "method": "protected java.awt.image.BufferedImage CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(java.awt.Font, boolean, boolean, com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC[]);",
+      "descriptor": "(Ljava/awt/Font;ZZ[Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)Ljava/awt/image/BufferedImage;",
+      "offsets": [
+        194,
+        203,
+        206,
+        209,
+        211,
+        212,
+        312
+      ],
+      "source": "source-snapshots/base",
+      "sourceLines": [
+        108,
+        134
+      ],
+      "fact": "Atlas stores getStringBounds(String.valueOf(char), Graphics2D).getBounds().width + 8, then publishes the metric object to the array."
+    },
+    {
+      "id": "width-consumer",
+      "method": "public float HRHCHCIOHHHHHOOHRCHIIOCCCIRIOR(java.lang.String);",
+      "descriptor": "(Ljava/lang/String;)F",
+      "offsets": [
+        8,
+        9,
+        169,
+        189,
+        195,
+        198,
+        200,
+        202,
+        205,
+        206,
+        214,
+        215,
+        216,
+        217
+      ],
+      "source": "source-snapshots/renderer",
+      "sourceLines": [
+        339,
+        375
+      ],
+      "fact": "Renderer measures existing non-null entries as integer sum(width - 8 + spacing), then converts total to float and divides by 2. No lazy loader or texture-ready flag is read in this method."
+    },
+    {
+      "id": "format-index-preservation",
+      "method": "public float HRHCHCIOHHHHHOOHRCHIIOCCCIRIOR(java.lang.String);",
+      "descriptor": "(Ljava/lang/String;)F",
+      "offsets": [
+        38,
+        41,
+        43,
+        45,
+        48,
+        58,
+        60,
+        62,
+        71,
+        74,
+        77,
+        80,
+        163,
+        166,
+        208
+      ],
+      "source": "source-snapshots/renderer",
+      "sourceLines": [
+        351,
+        369
+      ],
+      "fact": "The char tested as section sign is passed unchanged to indexOf. Result is -1; the less-than-16 branch always clears both style flags. Bold/italic array-selection branches cannot execute in this method. Section sign and the next UTF-16 position are skipped, including a trailing section sign without another charAt."
+    },
+    {
+      "id": "initialization-boundary",
+      "method": "public boolean RCIHRICHIRHCOOIRICRHORCRCCCCHR();",
+      "descriptor": "()Z",
+      "offsets": [
+        1,
+        4,
+        160,
+        175,
+        201
+      ],
+      "source": "source-snapshots/base",
+      "sourceLines": [
+        56,
+        82
+      ],
+      "fact": "Font is assigned before delete/upload and atlas construction. Non-null font causes an immediate true return. Width method does not request loading: on a freshly constructed renderer with no intervening mutation/loading, entries remain null and supported chars contribute zero."
+    }
+  ],
+  "sourceSnapshotMap": {
+    "source-snapshots/base": "attempt03/source-snapshots/com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+    "source-snapshots/renderer": "attempt03/source-snapshots/com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java"
+  },
+  "guideDelta": "RESOURCE-LOADING.md covers loading/fallback/atlas upload but does not specify padded width storage, integer accumulation and half scaling, null-entry preinitialization behavior, or the original format-index operand. No asset/registration inventory repeated.",
+  "unknowns": [
+    "Runtime activation and caller initialization ordering",
+    "Actual AWT/font-platform glyph measurements",
+    "Concurrent publication and exceptional texture-load outcomes",
+    "Full font-owner compilation and unchanged strict success"
+  ],
+  "targetExecutions": 0
+}

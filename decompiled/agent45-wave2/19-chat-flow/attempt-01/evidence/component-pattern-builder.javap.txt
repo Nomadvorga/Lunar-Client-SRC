@@ -1,0 +1,104 @@
+# javap -p -c -s; original JAR, selected method blocks only
+# owner: com/lunarclient/adventure/pattern/ComponentPattern$Builder
+public class com.lunarclient.adventure.pattern.ComponentPattern$Builder {
+
+# original javap output lines 52-66
+  public com.lunarclient.adventure.pattern.ComponentPattern$Builder literal(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #20                 // Field pattern:Ljava/util/regex/Pattern;
+       5: invokevirtual #32                 // Method checkState:(Ljava/lang/Object;)V
+       8: aload_0
+       9: aload_1
+      10: bipush        16
+      12: invokestatic  #48                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;I)Ljava/util/regex/Pattern;
+      15: putfield      #20                 // Field pattern:Ljava/util/regex/Pattern;
+      18: aload_0
+      19: areturn
+
+
+# original javap output lines 67-80
+  public com.lunarclient.adventure.pattern.ComponentPattern$Builder regex(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #20                 // Field pattern:Ljava/util/regex/Pattern;
+       5: invokevirtual #32                 // Method checkState:(Ljava/lang/Object;)V
+       8: aload_0
+       9: aload_1
+      10: invokestatic  #47                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+      13: putfield      #20                 // Field pattern:Ljava/util/regex/Pattern;
+      16: aload_0
+      17: areturn
+
+
+# original javap output lines 94-108
+  public com.lunarclient.adventure.pattern.ComponentPattern$Builder ignoreLiteral(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #19                 // Field ignorePattern:Ljava/util/regex/Pattern;
+       5: invokevirtual #32                 // Method checkState:(Ljava/lang/Object;)V
+       8: aload_0
+       9: aload_1
+      10: bipush        16
+      12: invokestatic  #48                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;I)Ljava/util/regex/Pattern;
+      15: putfield      #19                 // Field ignorePattern:Ljava/util/regex/Pattern;
+      18: aload_0
+      19: areturn
+
+
+# original javap output lines 109-122
+  public com.lunarclient.adventure.pattern.ComponentPattern$Builder ignoreRegex(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #19                 // Field ignorePattern:Ljava/util/regex/Pattern;
+       5: invokevirtual #32                 // Method checkState:(Ljava/lang/Object;)V
+       8: aload_0
+       9: aload_1
+      10: invokestatic  #47                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+      13: putfield      #19                 // Field ignorePattern:Ljava/util/regex/Pattern;
+      16: aload_0
+      17: areturn
+
+
+# original javap output lines 231-263
+  public com.lunarclient.adventure.pattern.ComponentPattern build();
+    descriptor: ()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field pattern:Ljava/util/regex/Pattern;
+       4: ifnull        35
+       7: new           #7                  // class com/lunarclient/adventure/pattern/ComponentPatternRegex
+      10: dup
+      11: aload_0
+      12: getfield      #22                 // Field stylePattern:Lcom/lunarclient/adventure/pattern/StylePattern;
+      15: aload_0
+      16: getfield      #18                 // Field componentPredicate:Ljava/util/function/Predicate;
+      19: aload_0
+      20: getfield      #21                 // Field patternCondition:Lcom/lunarclient/adventure/pattern/ComponentPattern$PatternCondition;
+      23: aload_0
+      24: getfield      #23                 // Field traversalCondition:Lcom/lunarclient/adventure/pattern/ComponentPattern$TraversalCondition;
+      27: aload_0
+      28: getfield      #20                 // Field pattern:Ljava/util/regex/Pattern;
+      31: invokespecial #42                 // Method com/lunarclient/adventure/pattern/ComponentPatternRegex."<init>":(Lcom/lunarclient/adventure/pattern/StylePattern;Ljava/util/function/Predicate;Lcom/lunarclient/adventure/pattern/ComponentPattern$PatternCondition;Lcom/lunarclient/adventure/pattern/ComponentPattern$TraversalCondition;Ljava/util/regex/Pattern;)V
+      34: areturn
+      35: new           #6                  // class com/lunarclient/adventure/pattern/ComponentPatternImpl
+      38: dup
+      39: aload_0
+      40: getfield      #22                 // Field stylePattern:Lcom/lunarclient/adventure/pattern/StylePattern;
+      43: aload_0
+      44: getfield      #18                 // Field componentPredicate:Ljava/util/function/Predicate;
+      47: aload_0
+      48: getfield      #21                 // Field patternCondition:Lcom/lunarclient/adventure/pattern/ComponentPattern$PatternCondition;
+      51: aload_0
+      52: getfield      #23                 // Field traversalCondition:Lcom/lunarclient/adventure/pattern/ComponentPattern$TraversalCondition;
+      55: invokespecial #41                 // Method com/lunarclient/adventure/pattern/ComponentPatternImpl."<init>":(Lcom/lunarclient/adventure/pattern/StylePattern;Ljava/util/function/Predicate;Lcom/lunarclient/adventure/pattern/ComponentPattern$PatternCondition;Lcom/lunarclient/adventure/pattern/ComponentPattern$TraversalCondition;)V
+      58: areturn
+

@@ -1,0 +1,39 @@
+OWNER com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+
+  public void CRIHCRIRROOHHOHCCHOCIICHHIRRHR(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+    Code:
+       0: aload_0
+       1: getfield      #144                // Field RIHRCICIOIRHICHHROIIOOOCCCIHOI:Ljava/util/Set;
+       4: aload_2
+       5: invokeinterface #365,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      10: ifeq          14
+      13: return
+      14: invokestatic  #313                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.IOIHIHRHHRHHIICRCCOHHOCORIRROO:()Ljava/util/Optional;
+      17: aload_0
+      18: aload_1
+      19: aload_2
+      20: invokedynamic #383,  0            // InvokeDynamic #8:accept:(Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Ljava/lang/String;Ljava/lang/String;)Ljava/util/function/Consumer;
+      25: invokevirtual #336                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      28: return
+
+  private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(java.lang.String, java.lang.String, com.moonsworth.lunar.client.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Lcom/moonsworth/lunar/client/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V
+    Code:
+       0: aload_3
+       1: invokevirtual #299                // Method com/moonsworth/lunar/client/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRHCCHCHRIOCCCIIICRICIRHRCROOO:()Lcom/lunarclient/websocket/apollo/v1/ApolloService$Interface;
+       4: aconst_null
+       5: invokestatic  #194                // Method com/lunarclient/websocket/apollo/v1/TrackFeatureAdoptionRequest.newBuilder:()Lcom/lunarclient/websocket/apollo/v1/TrackFeatureAdoptionRequest$Builder;
+       8: aload_1
+       9: invokevirtual #197                // Method com/lunarclient/websocket/apollo/v1/TrackFeatureAdoptionRequest$Builder.setModule:(Ljava/lang/String;)Lcom/lunarclient/websocket/apollo/v1/TrackFeatureAdoptionRequest$Builder;
+      12: aload_2
+      13: invokevirtual #196                // Method com/lunarclient/websocket/apollo/v1/TrackFeatureAdoptionRequest$Builder.setFeature:(Ljava/lang/String;)Lcom/lunarclient/websocket/apollo/v1/TrackFeatureAdoptionRequest$Builder;
+      16: invokevirtual #195                // Method com/lunarclient/websocket/apollo/v1/TrackFeatureAdoptionRequest$Builder.build:()Lcom/lunarclient/websocket/apollo/v1/TrackFeatureAdoptionRequest;
+      19: invokedynamic #396,  0            // InvokeDynamic #21:run:()Lcom/google/protobuf/RpcCallback;
+      24: invokeinterface #344,  4          // InterfaceMethod com/lunarclient/websocket/apollo/v1/ApolloService$Interface.trackFeatureAdoption:(Lcom/google/protobuf/RpcController;Lcom/lunarclient/websocket/apollo/v1/TrackFeatureAdoptionRequest;Lcom/google/protobuf/RpcCallback;)V
+      29: aload_0
+      30: getfield      #144                // Field RIHRCICIOIRHICHHROIIOOOCCCIHOI:Ljava/util/Set;
+      33: aload_2
+      34: invokeinterface #363,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      39: pop
+      40: return

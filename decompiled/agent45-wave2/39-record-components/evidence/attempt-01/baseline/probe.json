@@ -1,0 +1,861 @@
+{
+  "schema_version": 1,
+  "mode": "baseline",
+  "synthetic_only": true,
+  "target_classes_loaded_or_executed": false,
+  "fixture_classes_loaded_or_executed": false,
+  "strict_match_proven": false,
+  "passed": 14,
+  "failed": 0,
+  "tests": [
+    {
+      "test": "ordered exact component and member identities",
+      "passed": true
+    },
+    {
+      "test": "zero components distinct from absent Record",
+      "passed": true
+    },
+    {
+      "test": "all 13 element_value tags and exact scalar bit patterns",
+      "passed": true
+    },
+    {
+      "test": "visible invisible source retention and repeatable container preserved",
+      "passed": true
+    },
+    {
+      "test": "generic signatures and four type_path kinds with 0x13 target",
+      "passed": true
+    },
+    {
+      "test": "annotation pair ordering remains conservative",
+      "passed": true
+    },
+    {
+      "test": "single unknown attribute retains raw hash and blocks even identical comparison",
+      "passed": true
+    },
+    {
+      "test": "duplicate opaque component attribute gap reproduced or closed",
+      "passed": true
+    },
+    {
+      "test": "all proper byte prefixes of rich annotation fixture rejected",
+      "passed": true
+    },
+    {
+      "test": "known legal component singleton attributes still reject duplicates",
+      "passed": true
+    },
+    {
+      "test": "malformed annotation tag index tag-kind and element duplicates rejected",
+      "passed": true
+    },
+    {
+      "test": "malformed component type annotation targets and paths rejected",
+      "passed": true
+    },
+    {
+      "test": "malformed component name descriptor signature and envelopes rejected",
+      "passed": true
+    },
+    {
+      "test": "nested annotation budget rejects adversarial depth",
+      "passed": true
+    }
+  ],
+  "malformed_cases": [
+    {
+      "case": "duplicate unknown baseline",
+      "bytes": 1114,
+      "sha256": "f71541ac78cf91d06f1eb9acdddc093c9f06795a07f396c2e60f00f6fb2360b4",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/Vendor39"
+    },
+    {
+      "case": "all proper ValuesRecord39 prefixes",
+      "rejected": 1703,
+      "outcome": "REJECTED"
+    },
+    {
+      "case": "duplicate visible declaration attribute",
+      "bytes": 1890,
+      "sha256": "9971742d2bd6e0f4096bbf10910b1062242000c417b87b1dc9d629420607e1a6",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/RuntimeVisibleAnnotations"
+    },
+    {
+      "case": "duplicate Signature",
+      "bytes": 3106,
+      "sha256": "cc270ba44c35b7b9df1cc1c884a8ab42076c8fb3034a07dfcc0e3ed0427f2b7c",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/Signature"
+    },
+    {
+      "case": "duplicate RuntimeVisibleTypeAnnotations",
+      "bytes": 3139,
+      "sha256": "f4203d5619fa322b950ca2be236be46531f1f230efbc3621000c0848c1032e05",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/RuntimeVisibleTypeAnnotations"
+    },
+    {
+      "case": "duplicate RuntimeInvisibleTypeAnnotations",
+      "bytes": 3141,
+      "sha256": "4e17c92edd036a321ffd699ac96226048baa44fb1789c62230ba94462a5c64b0",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/RuntimeInvisibleTypeAnnotations"
+    },
+    {
+      "case": "duplicate invisible declaration attribute",
+      "bytes": 1750,
+      "sha256": "1a8be4bda46986262849d9eb2573f38a7de640a2e8b01cf48b44cb05478e7df6",
+      "outcome": "REJECTED",
+      "error": "duplicate attribute component/RuntimeInvisibleAnnotations"
+    },
+    {
+      "case": "unknown element tag",
+      "bytes": 1142,
+      "sha256": "4e687a3b16af5f598c9f6cc7a9876794b3d678efb3e001ad3516a17ada75e95d",
+      "outcome": "REJECTED",
+      "error": "bad annotation element tag 63"
+    },
+    {
+      "case": "zero value CP index",
+      "bytes": 1142,
+      "sha256": "56e0c3a496296b7b766f4b4f727c306d141bea60edaa51a91b933b16f3df601e",
+      "outcome": "REJECTED",
+      "error": "invalid CP index 0"
+    },
+    {
+      "case": "wrong value CP tag",
+      "bytes": 1142,
+      "sha256": "18b5c2289662e8be070126c586797edc816671223362fb388a6ba8dd023843bd",
+      "outcome": "REJECTED",
+      "error": "CP tag mismatch at 10: 1 expected [3]"
+    },
+    {
+      "case": "duplicate annotation element name",
+      "bytes": 1703,
+      "sha256": "4fc54133d992fd6018f2bac6a8d649baeb8f174f819d172672eaa8006ff30fcb",
+      "outcome": "REJECTED",
+      "error": "duplicate annotation element"
+    },
+    {
+      "case": "nested annotation array truncation",
+      "bytes": 1702,
+      "sha256": "8b62dbdfb2176150a2105e7b188fbd2627e1446a7c4e7ba76549971a80dea8d0",
+      "outcome": "REJECTED",
+      "error": "truncated at 1643 need 1"
+    },
+    {
+      "case": "component target 0x14",
+      "bytes": 3086,
+      "sha256": "5562f3aa142cc7be4196cd0c5f9ce9c50d1cf8e5e712763b97d93591063a7a6e",
+      "outcome": "REJECTED",
+      "error": "illegal record component type annotation target 20"
+    },
+    {
+      "case": "path kind 4",
+      "bytes": 3086,
+      "sha256": "093bbd15fc4839437733501741780ce06d9a9e90639bfb234a32f3e44389965c",
+      "outcome": "REJECTED",
+      "error": "invalid type path"
+    },
+    {
+      "case": "array kind with nonzero index",
+      "bytes": 3086,
+      "sha256": "fb7716f7e88b88887d6eaf26c64507edfb31e6a0dffcba8f041162a1933ed2d9",
+      "outcome": "REJECTED",
+      "error": "invalid type path"
+    },
+    {
+      "case": "type path truncated",
+      "bytes": 1120,
+      "sha256": "5ef97cfe4a239afc74ea1dac0fd155f4b777102fb83c5fdfc12abe2a32f96247",
+      "outcome": "REJECTED",
+      "error": "truncated at 1078 need 1"
+    },
+    {
+      "case": "component illegal name",
+      "bytes": 1077,
+      "sha256": "cac1df3548a4d368d59880d410dc8b51dc554eabd2deb31f2396222ecb39d906",
+      "outcome": "REJECTED",
+      "error": "illegal component name"
+    },
+    {
+      "case": "component duplicate name",
+      "bytes": 1077,
+      "sha256": "3cf531e29ea7b375db5a726342d6e19e3fa1442b281216bb0b8bdf6f2185bf1b",
+      "outcome": "REJECTED",
+      "error": "duplicate component name"
+    },
+    {
+      "case": "method descriptor on component",
+      "bytes": 1077,
+      "sha256": "70635c5470042d6d1ba72dd2650a01b4f91e343a0d9ddf74884ae7fb17ce9edf",
+      "outcome": "REJECTED",
+      "error": "invalid descriptor at 0: ()I"
+    },
+    {
+      "case": "component zero descriptor CP",
+      "bytes": 1077,
+      "sha256": "af4378ec99329952bedf03ba74cb0ee28c4b1de8bf6b9fd671150f8ec0de3525",
+      "outcome": "REJECTED",
+      "error": "invalid CP index 0"
+    },
+    {
+      "case": "empty Signature type arguments",
+      "bytes": 1118,
+      "sha256": "ae7ef571137cf82f073497c24ef254c53660af3e78f679dba5716e7a5dad3630",
+      "outcome": "REJECTED",
+      "error": "empty type arguments"
+    },
+    {
+      "case": "primitive Signature",
+      "bytes": 1101,
+      "sha256": "21f132efe8173b1ee2d2ec0e60a98a3c5af49d1c9a2e0415587883f4a60e494b",
+      "outcome": "REJECTED",
+      "error": "invalid component field Signature"
+    },
+    {
+      "case": "illegal component Code",
+      "bytes": 1090,
+      "sha256": "ac452f16d841f2b81f90614fea0011774a337388bc53b39b1010cba4e5e792c0",
+      "outcome": "REJECTED",
+      "error": "illegal component attribute Code raw="
+    },
+    {
+      "case": "oversize Record length",
+      "bytes": 1077,
+      "sha256": "e6d8bbeabf811eb0061e72dc4d7fd7987c968d2c053f675c52c6c97232f3e5ec",
+      "outcome": "REJECTED",
+      "error": "length bound exceeded"
+    },
+    {
+      "case": "trailing byte",
+      "bytes": 1078,
+      "sha256": "ee3438ddaa4a92423d9cb3a914885fcef5478b3f472074a0d73d642f59be6b41",
+      "outcome": "REJECTED",
+      "error": "trailing bytes at 1077 of 1078"
+    },
+    {
+      "case": "annotation depth 70",
+      "bytes": 1627,
+      "sha256": "90f7db18fddc295aff981463b67792ccbcb03f0700a6f6eb6524d648106b8c82",
+      "outcome": "REJECTED",
+      "error": "nesting bound exceeded"
+    }
+  ],
+  "plain_fixture_bytes": 1077,
+  "rich_fixture_bytes": 1703,
+  "rich_components_ordered": [
+    {
+      "component_index": 0,
+      "name": "count",
+      "descriptor": "I",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "RuntimeVisibleAnnotations",
+          "header_offset": 1485,
+          "payload_offset": 1491,
+          "payload_length": 153,
+          "raw_hex": "00020025001000264200270028430029002a44002b002d46002e002f49003000314a0032003453003500365a00370038730039003a65003b003c003d63003e003f4000400001004173004200435b000349004449004549004600475b00024000400001004173004840004000010041730049004a5b0000004b63004c004d000100415b000240004e0001004173004f40004e00010041730050",
+          "sha256": "563d512a77bbb8b236aa4dfb06c4130fbd48a16aac6049d44e9069255d3ebb05",
+          "decoded": [
+            {
+              "type": "LValues39;",
+              "elements": [
+                {
+                  "name": "b",
+                  "value": {
+                    "tag": "B",
+                    "value": {
+                      "tag": 3,
+                      "value": "fffffff9"
+                    }
+                  }
+                },
+                {
+                  "name": "ch",
+                  "value": {
+                    "tag": "C",
+                    "value": {
+                      "tag": 3,
+                      "value": "000020ac"
+                    }
+                  }
+                },
+                {
+                  "name": "d",
+                  "value": {
+                    "tag": "D",
+                    "value": {
+                      "tag": 6,
+                      "value": "c029000000000000"
+                    }
+                  }
+                },
+                {
+                  "name": "f",
+                  "value": {
+                    "tag": "F",
+                    "value": {
+                      "tag": 4,
+                      "value": "80000000"
+                    }
+                  }
+                },
+                {
+                  "name": "i",
+                  "value": {
+                    "tag": "I",
+                    "value": {
+                      "tag": 3,
+                      "value": "ffed2979"
+                    }
+                  }
+                },
+                {
+                  "name": "j",
+                  "value": {
+                    "tag": "J",
+                    "value": {
+                      "tag": 5,
+                      "value": "8000000000000000"
+                    }
+                  }
+                },
+                {
+                  "name": "sh",
+                  "value": {
+                    "tag": "S",
+                    "value": {
+                      "tag": 3,
+                      "value": "fffffb2e"
+                    }
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "tag": "Z",
+                    "value": {
+                      "tag": 3,
+                      "value": "00000001"
+                    }
+                  }
+                },
+                {
+                  "name": "text",
+                  "value": {
+                    "tag": "s",
+                    "value": "record-\u0000-€-\ud83d\ude80"
+                  }
+                },
+                {
+                  "name": "choice",
+                  "value": {
+                    "tag": "e",
+                    "value": {
+                      "type": "LChoice39;",
+                      "name": "SECOND"
+                    }
+                  }
+                },
+                {
+                  "name": "cls",
+                  "value": {
+                    "tag": "c",
+                    "value": "[[Ljava/lang/String;"
+                  }
+                },
+                {
+                  "name": "nested",
+                  "value": {
+                    "tag": "@",
+                    "value": {
+                      "type": "LNested39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "inside"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "ints",
+                  "value": {
+                    "tag": "[",
+                    "value": [
+                      {
+                        "tag": "I",
+                        "value": {
+                          "tag": 3,
+                          "value": "00000003"
+                        }
+                      },
+                      {
+                        "tag": "I",
+                        "value": {
+                          "tag": 3,
+                          "value": "fffffffb"
+                        }
+                      },
+                      {
+                        "tag": "I",
+                        "value": {
+                          "tag": 3,
+                          "value": "00000008"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "nestedArray",
+                  "value": {
+                    "tag": "[",
+                    "value": [
+                      {
+                        "tag": "@",
+                        "value": {
+                          "type": "LNested39;",
+                          "elements": [
+                            {
+                              "name": "value",
+                              "value": {
+                                "tag": "s",
+                                "value": "first"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "tag": "@",
+                        "value": {
+                          "type": "LNested39;",
+                          "elements": [
+                            {
+                              "name": "value",
+                              "value": {
+                                "tag": "s",
+                                "value": "second"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "empty",
+                  "value": {
+                    "tag": "[",
+                    "value": []
+                  }
+                },
+                {
+                  "name": "voidClass",
+                  "value": {
+                    "tag": "c",
+                    "value": "V"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "LTags39;",
+              "elements": [
+                {
+                  "name": "value",
+                  "value": {
+                    "tag": "[",
+                    "value": [
+                      {
+                        "tag": "@",
+                        "value": {
+                          "type": "LTag39;",
+                          "elements": [
+                            {
+                              "name": "value",
+                              "value": {
+                                "tag": "s",
+                                "value": "alpha"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "tag": "@",
+                        "value": {
+                          "type": "LTag39;",
+                          "elements": [
+                            {
+                              "name": "value",
+                              "value": {
+                                "tag": "s",
+                                "value": "beta"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "attribute_index": 1,
+          "name": "RuntimeInvisibleAnnotations",
+          "header_offset": 1644,
+          "payload_offset": 1650,
+          "payload_length": 11,
+          "raw_hex": "0001005200010041730053",
+          "sha256": "83ba180bd892817b869c2406209067c22a34e2ff01defd90e1a088be6078bcb6",
+          "decoded": [
+            {
+              "type": "LHidden39;",
+              "elements": [
+                {
+                  "name": "value",
+                  "value": {
+                    "tag": "s",
+                    "value": "invisible"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 1,
+      "name": "label",
+      "descriptor": "Ljava/lang/String;",
+      "attributes": []
+    }
+  ],
+  "path_components_ordered": [
+    {
+      "component_index": 0,
+      "name": "arguments",
+      "descriptor": "Ljava/util/List;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "Signature",
+          "header_offset": 2827,
+          "payload_offset": 2833,
+          "payload_length": 2,
+          "raw_hex": "002c",
+          "sha256": "59b94638773b642b87af5d2478ec16fbeb99d878d318561ce058787ce46bb46e",
+          "decoded": "Ljava/util/List<Ljava/lang/String;>;"
+        },
+        {
+          "attribute_index": 1,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 2835,
+          "payload_offset": 2841,
+          "payload_length": 15,
+          "raw_hex": "000113010300002e0001002f730030",
+          "sha256": "ca9091f8370de8316d708e902e500b8b82630fe17b82b13961995e99e29d459b",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [
+                [
+                  3,
+                  0
+                ]
+              ],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "argument"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "attribute_index": 2,
+          "name": "RuntimeInvisibleTypeAnnotations",
+          "header_offset": 2856,
+          "payload_offset": 2862,
+          "payload_length": 15,
+          "raw_hex": "00011301030000320001002f730033",
+          "sha256": "8a140840965be073ff65658f8e71a11163ee11dfedcc322a2f9992a2b6427bc5",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [
+                [
+                  3,
+                  0
+                ]
+              ],
+              "annotation": {
+                "type": "LHiddenPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "hidden-argument"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 1,
+      "name": "wildcard",
+      "descriptor": "Ljava/util/List;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "Signature",
+          "header_offset": 2883,
+          "payload_offset": 2889,
+          "payload_length": 2,
+          "raw_hex": "0034",
+          "sha256": "11e1f558223f4c71b6be1cecfd1f0de87146d2594877c27b29ec519f9040213c",
+          "decoded": "Ljava/util/List<+Ljava/lang/Number;>;"
+        },
+        {
+          "attribute_index": 1,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 2891,
+          "payload_offset": 2897,
+          "payload_length": 17,
+          "raw_hex": "0001130203000200002e0001002f73000f",
+          "sha256": "d7310a0036952e3b9c53b0a9bb9c2801d8c8aeb17b1aae9154be916f30412be4",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "wildcard"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 2,
+      "name": "inner",
+      "descriptor": "LOuter39$Inner39;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "Signature",
+          "header_offset": 2920,
+          "payload_offset": 2926,
+          "payload_length": 2,
+          "raw_hex": "0035",
+          "sha256": "53304f5e3fd4bcd20b39abdef2fe118031cc5ae8217bcea008dea7e27869348a",
+          "decoded": "LOuter39<Ljava/lang/String;>.Inner39<Ljava/lang/Integer;>;"
+        },
+        {
+          "attribute_index": 1,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 2928,
+          "payload_offset": 2934,
+          "payload_length": 15,
+          "raw_hex": "000113010100002e0001002f730012",
+          "sha256": "e5ad198f899ae9d5b56e0fa7efcc4bad1102eef1e39b558d86c774cee8ae4091",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "inner"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 3,
+      "name": "array",
+      "descriptor": "[Ljava/lang/String;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 2955,
+          "payload_offset": 2961,
+          "payload_length": 13,
+          "raw_hex": "00011300002e0001002f730016",
+          "sha256": "b284058fd1431824d7f82eff0e355f823d67250aad8fe1434da2b0c951a45ac4",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "array"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 4,
+      "name": "elements",
+      "descriptor": "[Ljava/lang/String;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 2980,
+          "payload_offset": 2986,
+          "payload_length": 15,
+          "raw_hex": "000113010000002e0001002f730036",
+          "sha256": "286dc2961457c875e7d0bd8501d15e1ba8cb40e8bf06403a6cdf8ce1f9d04556",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "element"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component_index": 5,
+      "name": "variable",
+      "descriptor": "Ljava/lang/Object;",
+      "attributes": [
+        {
+          "attribute_index": 0,
+          "name": "Signature",
+          "header_offset": 3007,
+          "payload_offset": 3013,
+          "payload_length": 2,
+          "raw_hex": "0037",
+          "sha256": "797427cf8368051fe7b8e3e9d5ade9c5bc9d0cf96f4f3fad2a1e1d7848368188",
+          "decoded": "TT;"
+        },
+        {
+          "attribute_index": 1,
+          "name": "RuntimeVisibleTypeAnnotations",
+          "header_offset": 3015,
+          "payload_offset": 3021,
+          "payload_length": 13,
+          "raw_hex": "00011300002e0001002f73001d",
+          "sha256": "7a8bbd7280f2c285cfd2ea209e58d01381784dea65ac1d1c914d558ec42ca807",
+          "decoded": [
+            {
+              "target_type": 19,
+              "target": [],
+              "path": [],
+              "annotation": {
+                "type": "LPath39;",
+                "elements": [
+                  {
+                    "name": "value",
+                    "value": {
+                      "tag": "s",
+                      "value": "variable"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "agent45-wave3-task32-settings-route-result-v1",
+  "task": 32,
+  "topic": "main-menu SETTINGS route and bridge boundary",
+  "status": "COMPLETE_SCOPE_LIMITED_ABSENCE",
+  "date": "2026-12-01",
+  "concrete_runtime_implementation_proven": false,
+  "outcome": "Reproduced the original-byte SETTINGS route evidence and complete-index predicates. The supplied main JAR contains the route linkage, abstract factory declaration, stored-reference getter, and setter body, but no indexed concrete bridge/screen implementation, setter caller, factory body, or screen allocation.",
+  "scope": {
+    "jar": {
+      "path": "lunar-original.jar",
+      "sha256": "6192443e90b113a02cf23f7a9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+      "bytes": 58984756,
+      "class_entries": 17432,
+      "matches_index_report": true
+    },
+    "index_files": {
+      "classes.csv": { "path": "fabric-mod/build/deobfuscation/bytecode/classes.csv", "rows": 17432, "sha256": "35588e3fe4a3c5f09fcb7661ec87a607161d11cdb605811a25939123d0cb3be4" },
+      "inheritance.csv": { "path": "fabric-mod/build/deobfuscation/bytecode/inheritance.csv", "rows": 25198, "sha256": "e83b36747e0bc60d26dea0608729c8d8a46cb45aaa752adaa440a7dbaa5b21fb" },
+      "methods.csv": { "path": "fabric-mod/build/deobfuscation/bytecode/methods.csv", "rows": 227207, "sha256": "c74df868cf8718d832b0651d31aa0bdc853b4686399e021bfe51a13b148420a5" },
+      "references.csv": { "path": "fabric-mod/build/deobfuscation/bytecode/references.csv", "rows": 1139661, "sha256": "114fd44d2131c45a372fce54b5db68366723a667e517e3adfca572ff5a801d52" },
+      "bootstrap-linkage.csv": { "path": "fabric-mod/build/deobfuscation/bytecode/bootstrap-linkage.csv", "rows": 47198, "sha256": "e37cca85c9235bc68e0328aa6d4bbd66dde9d26209961a7d641458c707b1d0ca" }
+    },
+    "local_only": true,
+    "network_used": false,
+    "target_execution": false,
+    "nested_agents": false,
+    "shared_edits": false
+  },
+  "measurements": {
+    "bridge_descendants": 0,
+    "screen_descendants": 0,
+    "exact_setter_invocations": 0,
+    "exact_setter_bootstrap_handles": 0,
+    "bridge_field_writes": 1,
+    "factory_parameter_declarations_any_return": 1,
+    "declarations_mentioning_options_screen_type": 1,
+    "exact_factory_declarations": 1,
+    "exact_factory_code_providers": 0,
+    "exact_factory_invocations": 1,
+    "screen_allocations": 0
+  },
+  "identities": {
+    "bridge": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "holder": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+    "screen": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HHIICHROIRHHCIRCIIOCOOHICCRIOC",
+    "parent": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI",
+    "route": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+    "dispatcher": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+    "navigation": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO"
+  },
+  "findings": [
+    { "id": "settings-route", "status": "PROVEN_STATIC_LINKAGE", "facts": ["SETTINGS is allocated with ordinal 3", "the route uses the synthetic lambda", "the authentication flag is false"], "evidence": ["javap/main-menu-route.txt", "static-manifest.json"] },
+    { "id": "factory-boundary", "status": "PROVEN_INTERFACE_DISPATCH_BOUNDARY", "facts": ["the route gets the stored bridge", "it invokes the abstract factory with the supplied parent", "the factory declaration has no Code body"], "evidence": ["javap/bridge-interface.txt", "javap/main-menu-route.txt", "index-evidence.json"] },
+    { "id": "setter-boundary", "status": "PROVEN_BODY_CALLER_UNRESOLVED", "facts": ["the setter stores the incoming bridge reference", "enable is invoked after storage", "no exact setter invocation or bootstrap handle was found"], "evidence": ["javap/bridge-holder.txt", "index-evidence.json"] },
+    { "id": "display-flow", "status": "PROVEN_STATIC_NULL_PARENT_FLOW", "facts": ["the queued display helper loads the initial screen", "it supplies null as the factory parent", "the result is passed to the screen display bridge"], "evidence": ["javap/screen-dispatcher.txt", "index-evidence.json"] }
+  ],
+  "unresolved_main_jar_boundary": [
+    "incoming setter argument allocation",
+    "concrete bridge implementation class",
+    "concrete Options-screen implementation class",
+    "factory method body/provider",
+    "connection, if any, to the separate module controls or native settings panel"
+  ],
+  "verification": "static-verification.json",
+  "inventory": "inventory.json"
+}

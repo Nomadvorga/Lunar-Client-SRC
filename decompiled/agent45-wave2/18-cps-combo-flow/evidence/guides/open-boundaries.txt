@@ -1,0 +1,23 @@
+SOURCE: fabric-mod/docs/deobfuscation/README.md
+186: ## Следующий непокрытый участок
+187: 
+188: 1. Class- и member-declaration/parameter annotations plus method defaults
+189:    извлечены отдельными индексами. Следующий annotation gap — type-use,
+190:    record-component и Code annotations; сокращённые parameter-annotation tables
+191:    оставлены в их собственном индексном пространстве, потому что JVMS не
+192:    гарантирует alignment с descriptor. Продолжить unresolved argument flow.
+193: 2. Проследить `neu`/`sba` через внешние runtime/adapters; проверить актуальную
+194:    связь legacy UHC migration с Apollo mod-setting dispatch.
+195: 3. Static implementation handles и 1 037 argument bindings уже раскрыты; для 89 native owners связывать
+196:    их с nested/support method bodies, gates и remaining unresolved arguments,
+197:    затем документировать по критериям выше. Не приписывать inherited support
+198:    callback сразу всем module owners.
+199: 4. Проверить 48 syntax-error источников через уже прочитанный Code/javap, не
+200:    исправляя оригинальную декомпиляцию придуманными алгоритмами.
+201: 5. Продолжить полный renderer/event разбор модулей, начиная с уже traced
+202:     Coordinates, F3 Display, Direction HUD и Armor Status; не добавлять fake cards.
+203: 6. Common anchors и pure scale/grid policy восстановлены отдельно; original
+204:    editor route и три module-offset contracts описаны вручную. Продолжить original
+205:    scaled-resolution constructor/cache/global transform, оставшиеся sibling/inherited
+206:    placement helpers и module defaults, затем original editor integration с явными
+207:    mixed-unit contracts. 61 строка без syntactic placement не означает отсутствие HUD.

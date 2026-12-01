@@ -1,0 +1,13 @@
+SOURCE: fabric-mod/docs/deobfuscation/HUD-EVENT-FLOWS.md
+3: Static evidence review, 2026-10-18. **Six exact Class/callback bindings in the
+4: common HUD subtree, plus one in the Coordinates biome resource, are verified
+5: below.** FPS and Coordinates themselves contribute **zero direct registration
+6: rows** in the supplied table. Their readable sources install renderer components;
+7: the shared renderer selects them behind module/component/context gates.
+8: 
+9: This is original-client evidence, not a runtime test of the Fabric port. A
+10: `PROVEN_STATIC_ARGUMENT_BINDING` identifies invariant arguments at an original
+11: Code invocation on the analysed normal CFG. It does not prove that class
+12: initialization, registration, bootstrap linkage, callback execution, activation
+13: or dispatch occurs. All seven runtime proof columns remain `false`.
+14: 

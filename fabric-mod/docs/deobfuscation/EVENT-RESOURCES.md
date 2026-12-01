@@ -70,8 +70,10 @@ DynamicResourceBase> value()`. `@Inherited` не объявлена. Поэто�
 - Invisible annotation не удовлетворяет runtime `getAnnotation()` этого пути.
 - Отсутствие annotation у **7 abstract event bases** не считается найденной
   поломкой клиента. Их concrete variants имеют собственные explicit annotations.
-- Fields/methods/type-use/parameter annotations и `AnnotationDefault` **по-прежнему
-  вне coverage** нового class-declaration decoder.
+- Fields/methods/parameter annotations and `AnnotationDefault` are covered by the
+  separate `MemberAnnotationIndex`; see
+  [MEMBER-ANNOTATIONS.md](../../tools/deobfuscation/MEMBER-ANNOTATIONS.md).
+  Type-use, record-component and Code annotations remain outside both indexes.
 
 ## Восстановленный resource lifecycle
 

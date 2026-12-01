@@ -1,0 +1,76 @@
+# javap -p -c -s; original JAR, selected method blocks only
+# owner: com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO
+public class com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO {
+
+# original javap output lines 312-346
+  public static boolean doesComponentContain(net.kyori.adventure.text.Component, java.lang.String...);
+    descriptor: (Lnet/kyori/adventure/text/Component;[Ljava/lang/String;)Z
+    Code:
+       0: aload_1
+       1: astore_2
+       2: aload_2
+       3: arraylength
+       4: istore_3
+       5: iconst_0
+       6: istore        4
+       8: iload         4
+      10: iload_3
+      11: if_icmpge     58
+      14: aload_2
+      15: iload         4
+      17: aaload
+      18: astore        5
+      20: aload         5
+      22: ifnull        52
+      25: aload         5
+      27: invokevirtual #80                 // Method java/lang/String.isEmpty:()Z
+      30: ifeq          36
+      33: goto          52
+      36: aload         5
+      38: invokestatic  #98                 // InterfaceMethod com/lunarclient/adventure/matcher/ComponentMatcher.literal:(Ljava/lang/String;)Lcom/lunarclient/adventure/matcher/ComponentMatcher;
+      41: aload_0
+      42: invokeinterface #99,  2           // InterfaceMethod com/lunarclient/adventure/matcher/ComponentMatcher.matches:(Lnet/kyori/adventure/text/Component;)Z
+      47: ifeq          52
+      50: iconst_1
+      51: ireturn
+      52: iinc          4, 1
+      55: goto          8
+      58: iconst_0
+      59: ireturn
+
+
+# original javap output lines 347-380
+  public static boolean doesComponentContainWord(net.kyori.adventure.text.Component, java.lang.String...);
+    descriptor: (Lnet/kyori/adventure/text/Component;[Ljava/lang/String;)Z
+    Code:
+       0: aload_1
+       1: astore_2
+       2: aload_2
+       3: arraylength
+       4: istore_3
+       5: iconst_0
+       6: istore        4
+       8: iload         4
+      10: iload_3
+      11: if_icmpge     58
+      14: aload_2
+      15: iload         4
+      17: aaload
+      18: astore        5
+      20: aload         5
+      22: invokestatic  #57                 // Method com/google/common/base/Strings.isNullOrEmpty:(Ljava/lang/String;)Z
+      25: ifne          52
+      28: aload         5
+      30: invokestatic  #94                 // Method java/util/regex/Pattern.quote:(Ljava/lang/String;)Ljava/lang/String;
+      33: invokedynamic #126,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      38: invokestatic  #100                // InterfaceMethod com/lunarclient/adventure/matcher/ComponentMatcher.regex:(Ljava/lang/String;)Lcom/lunarclient/adventure/matcher/ComponentMatcher;
+      41: aload_0
+      42: invokeinterface #99,  2           // InterfaceMethod com/lunarclient/adventure/matcher/ComponentMatcher.matches:(Lnet/kyori/adventure/text/Component;)Z
+      47: ifeq          52
+      50: iconst_1
+      51: ireturn
+      52: iinc          4, 1
+      55: goto          8
+      58: iconst_0
+      59: ireturn
+

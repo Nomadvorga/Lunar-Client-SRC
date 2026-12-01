@@ -1,0 +1,166 @@
+{
+  "schema": "agent45-wave2-task15-result-v1",
+  "task": 15,
+  "status": "BLOCKED_MISSING_ORIGINAL_GENESIS_BYTECODE_AND_NAVIGATION_COMPILE_ERROR",
+  "owned_directory": "decompiled/agent45-wave2/15-bootstrap-recovery",
+  "selected_owner": "com/moonsworth/lunar/genesis/OROIHROHIRIOOOCCICOOOICHRCOCHI",
+  "selected_source_units": 1,
+  "source_navigation_expected_class_count": 1,
+  "original_owner_closure_verified": false,
+  "original_class_sha256": null,
+  "navigation_source_sha256": "67972700f17f37b497fd94edb10b0b369b7382bb081855e5b2cd50b22184d678",
+  "compiler_input_sha256": "67972700f17f37b497fd94edb10b0b369b7382bb081855e5b2cd50b22184d678",
+  "byte_exact_navigation_fork": true,
+  "admission_membership": {
+    "baseline_through": "coordinator-admissions-v10/admissions-016.json",
+    "unique_entries": 663,
+    "duplicate_entries": 0,
+    "selected_admitted": false,
+    "evidence": "evidence/admission-membership.json"
+  },
+  "original_bytecode_search": {
+    "repository_archive_paths": 2464,
+    "readable_archives": 2376,
+    "archive_errors": 88,
+    "selected_base_entry_hits": 0,
+    "genesis_base_class_entry_hits": 0,
+    "external_inputs_accessed": false,
+    "negative_search_qualified": true,
+    "limitations": [
+      "87 malformed/unreadable archives and one disappearing other-worker temporary archive",
+      "No recursive nested-archive unpacking",
+      "No prefixed class-entry suffix scan inside snapshot archives",
+      "Only listed repository roots and JAR/ZIP suffixes inspected"
+    ],
+    "evidence": "evidence/repository-archive-scan.json"
+  },
+  "compilation": {
+    "compiler": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/javac.exe",
+    "version": "javac 21.0.11",
+    "release": "17 (provisional diagnostic target; original version unavailable)",
+    "classpath": "explicit empty directory",
+    "sourcepath": "explicit empty directory",
+    "annotation_processing": false,
+    "implicit_compilation": false,
+    "version_exit": 0,
+    "compile_exit": 1,
+    "compile_elapsed_ms": 529,
+    "errors": 1,
+    "warnings": 5,
+    "emitted_classes": [],
+    "diagnostic": "Source line 44: Object cannot be converted to In at var2 = var16.newInstance(var8.toArray());",
+    "receipt": "attempt-01-navigation/compile-receipt.json",
+    "diagnostics": "attempt-01-navigation/compile-stderr.log"
+  },
+  "strict_comparison": {
+    "status": "NOT_RUN",
+    "reason": "Original selected Genesis class bytes unavailable within permitted inputs; isolated navigation-source compile emitted no classes.",
+    "selected": 0,
+    "ordinary_match": 0,
+    "adapted_match": 0,
+    "oracle_modified": false
+  },
+  "new_recovered_identities": 0,
+  "new_original_bytecode_proof": false,
+  "no_new_proof_obtained": true,
+  "main_jar_metric_delta": 0,
+  "launcher_to_runtime_coordinator_connection_proven": false,
+  "runtime_activation_proven": false,
+  "target_classes_executed": false,
+  "launcher_or_client_executed": false,
+  "native_libraries_executed": false,
+  "network_used": false,
+  "nested_agents_used": false,
+  "shared_files_modified": [],
+  "commands": [
+    {
+      "command": "PowerShell here-string piped to python for initial read-only ZIP inspection",
+      "exit": 1,
+      "result": "Python unavailable Microsoft Store alias; script did not execute"
+    },
+    {
+      "command": "PowerShell .NET ZipFile original-JAR inspection and bounded directory discovery",
+      "exit": 0,
+      "result": "No Genesis entries in main original JAR"
+    },
+    {
+      "command": "& 'decompiled/agent45-wave2/15-bootstrap-recovery/inspect.ps1'",
+      "exit": 0,
+      "result": "Repository-only archive scan and input pins"
+    },
+    {
+      "command": "node decompiled/agent45-wave2/15-bootstrap-recovery/audit-admissions.cjs",
+      "exit": 1,
+      "result": "First reader failed on accepted[] schema; snapshot/receipt retained"
+    },
+    {
+      "command": "& 'decompiled/agent45-wave2/15-bootstrap-recovery/compile-navigation.ps1'",
+      "wrapper_exit": 0,
+      "compiler_version_exit": 0,
+      "compiler_exit": 1,
+      "result": "Complete native commands/options/streams recorded in compile receipt"
+    },
+    {
+      "command": "node decompiled/agent45-wave2/15-bootstrap-recovery/audit-admissions.cjs",
+      "exit": 1,
+      "result": "Second reader failed on entries[] schema; snapshot/receipt retained"
+    },
+    {
+      "command": "node decompiled/agent45-wave2/15-bootstrap-recovery/audit-admissions.cjs",
+      "exit": 0,
+      "result": "663 unique admitted identities; candidate absent"
+    },
+    {
+      "command": "node decompiled/agent45-wave2/15-bootstrap-recovery/finalize.cjs",
+      "exit": 0,
+      "result": "Repinned inputs and verified blocked-result integrity; no target or oracle executed"
+    }
+  ],
+  "evidence_paths": [
+    "selection.json",
+    "evidence/input-pins.json",
+    "evidence/admission-membership.json",
+    "evidence/repository-archive-scan.json",
+    "evidence/scan-summary.json",
+    "attempt-01-navigation/compile-receipt.json",
+    "attempt-01-navigation/compile-stderr.log",
+    "evidence/admission-audit-attempt01-failure.json",
+    "evidence/admission-audit-attempt02-failure.json"
+  ],
+  "caveats": [
+    "Navigation source is not recovered or original-source-identity proof",
+    "No original class hash, bytecode offsets, class version, flags, hidden/nested closure, exception tables or stack-map proof",
+    "Historical external Genesis donor hash is documentation only and was not reverified",
+    "Source-derived descriptors are not original-bytecode facts",
+    "Initial orientation reads preceded first input hashes",
+    "No structural or runtime success asserted"
+  ],
+  "next_action": "Coordinator must stage authorized original Genesis bytecode inside repository inputs, verify provenance/hash and full owner closure with static tools, then make only bytecode-supported source repairs and compile/strict-compare in a new owned attempt. Keep Genesis separate from main-JAR metric and keep launcher-to-runtime-coordinator linkage unproven.",
+  "changed_files": [
+    "decompiled/agent45-wave2/15-bootstrap-recovery/REPORT.md",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/attempt-01-navigation/compile-receipt.json",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/attempt-01-navigation/compile-stderr.log",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/attempt-01-navigation/compile-stdout.log",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/attempt-01-navigation/javac-version-stderr.log",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/attempt-01-navigation/javac-version-stdout.log",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/attempt-01-navigation/sources/com/moonsworth/lunar/genesis/OROIHROHIRIOOOCCICOOOICHRCOCHI.java",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/audit-admissions.cjs",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/compile-navigation.ps1",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/evidence/admission-audit-attempt01-failure.json",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/evidence/admission-audit-attempt02-failure.json",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/evidence/admission-membership.json",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/evidence/audit-admissions-attempt01.cjs",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/evidence/audit-admissions-attempt02.cjs",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/evidence/final-verification.json",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/evidence/input-pins.json",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/evidence/repository-archive-scan.json",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/evidence/scan-summary.json",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/finalize.cjs",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/inspect.ps1",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/inventory.json",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/result.json",
+    "decompiled/agent45-wave2/15-bootstrap-recovery/selection.json"
+  ],
+  "inventory": "inventory.json",
+  "final_verification": "evidence/final-verification.json"
+}

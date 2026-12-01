@@ -1,0 +1,79 @@
+{
+  "schema": "task03-prior-owner-disposition-v1",
+  "scan": {
+    "path": "decompiled/agent45-wave3/03-core-utilities/evidence/replacement-history-scan.json",
+    "bytes": 178013,
+    "sha256": "e51ea4a4b65cae9a81cb17094eb016fba48670c7582c99713b8bcddaaa1b688d",
+    "exact_class_outputs_found": 0,
+    "metadata_reference_count": 106
+  },
+  "candidates": [
+    {
+      "id": "float-array-buffer",
+      "classification": "Prior source screening only; not an accepted recovery owner or selected compiled output.",
+      "evidence": [
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v8/selection.json",
+          "bytes": 7714,
+          "sha256": "0bb8c817f3e840d967ae1478b268c85bdda89f5d3c4a50f329fd7e0abc34b40c",
+          "conclusion": "The six selected source closures are other classes; float-buffer is not selected."
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v8/RESULT.md",
+          "bytes": 9715,
+          "sha256": "463e8420de79af5ab26d0c93404a63ea90181bf9db3ea072d2940098197cf48e",
+          "conclusion": "Accepted class list contains six different entries."
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v8/evidence/fresh-nested-candidates.json",
+          "bytes": 467723,
+          "sha256": "90fbc10d0511945d0024abdad16cb73afdfb191a436fce28d99ca9ee7d649b73",
+          "conclusion": "Contains a source screening row only."
+        },
+        {
+          "path": "decompiled/roundtrip-candidates/client-values-v8/evidence/raw-nested-utility-inventory.json",
+          "bytes": 515368,
+          "sha256": "6b6154e31b145fd70bf9ed27dbaec96caa9e6fb0949eb2413151603ebf284cc5",
+          "conclusion": "Inventory/class-closure screening only; the owner is absent from accepted six-class selection."
+        },
+        {
+          "path": "decompiled/agent45-wave2/41-dependency-frontier/discovery.json",
+          "bytes": 2437428,
+          "sha256": "1db903ea78f315929ab2678d11dbe7811a5d75c260618bb0807435d47ce2a696",
+          "shortlist_row": 754,
+          "prior_history": [],
+          "conclusion": "Historical shortlist and source observation; not a recovery output."
+        }
+      ]
+    },
+    {
+      "id": "utility-state-marker",
+      "classification": "Historical shortlist/source observations only; no selected recovery output found.",
+      "evidence": [
+        {
+          "path": "decompiled/agent45-wave2/41-dependency-frontier/discovery.json",
+          "bytes": 2437428,
+          "sha256": "1db903ea78f315929ab2678d11dbe7811a5d75c260618bb0807435d47ce2a696",
+          "shortlist_row": 4,
+          "prior_history": [],
+          "conclusion": "Shortlist row has no earlier recovery history."
+        }
+      ]
+    },
+    {
+      "id": "filename-extension-filter",
+      "classification": "Historical shortlist/source observations only; no selected recovery output found.",
+      "evidence": [
+        {
+          "path": "decompiled/agent45-wave2/41-dependency-frontier/discovery.json",
+          "bytes": 2437428,
+          "sha256": "1db903ea78f315929ab2678d11dbe7811a5d75c260618bb0807435d47ce2a696",
+          "shortlist_row": 388,
+          "prior_history": [],
+          "conclusion": "Shortlist row has no earlier recovery history."
+        }
+      ]
+    }
+  ],
+  "interpretation": "Namespace entries, source inventories, reservations, dependency supplier declarations, and hash-projection references are not classified as recovery output. The scan found no class output for these exact owners in prior wave build trees. Task41 shortlist rows are historical screening. The v8 float-buffer references are screening only; its accepted selection is separately enumerated and excludes this class."
+}

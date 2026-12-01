@@ -1,0 +1,414 @@
+{
+  "task": 34,
+  "topic": "main-menu SETTINGS bridge implementation boundary",
+  "status": "COMPLETE_SCOPE_LIMITED_ABSENCE",
+  "date": "2026-12-01",
+  "new_proof_obtained": true,
+  "concrete_runtime_implementation_proven": false,
+  "outcome": "Pinned SETTINGS bootstrap/lambda, null parent argument, setter storage and enable offsets. No ordinary concrete bridge/screen implementation, setter call site, or factory body is present in the indexed original main JAR.",
+  "scope": {
+    "jar": {
+      "path": "lunar-original.jar",
+      "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+      "bytes": 58984756,
+      "class_entries": 17432,
+      "matches_index_report": true
+    },
+    "index_files": {
+      "classes.csv": {
+        "path": "fabric-mod/build/deobfuscation/bytecode/classes.csv",
+        "rows": 17432,
+        "sha256": "35588e3fe4a3c5f09fcb7661ec87a607161d11cdb605811a25939123d0cb3be4"
+      },
+      "inheritance.csv": {
+        "path": "fabric-mod/build/deobfuscation/bytecode/inheritance.csv",
+        "rows": 25198,
+        "sha256": "e83b36747e0bc60d26dea0608729c8d8a46cb45aaa752adaa440a7dbaa5b21fb"
+      },
+      "methods.csv": {
+        "path": "fabric-mod/build/deobfuscation/bytecode/methods.csv",
+        "rows": 227207,
+        "sha256": "c74df868cf8718d832b0651d31aa0bdc853b4686399e021bfe51a13b148420a5"
+      },
+      "references.csv": {
+        "path": "fabric-mod/build/deobfuscation/bytecode/references.csv",
+        "rows": 1139661,
+        "sha256": "114fd44d2131c45a372fce54b5db68366723a667e517e3adfca572ff5a801d52"
+      },
+      "bootstrap-linkage.csv": {
+        "path": "fabric-mod/build/deobfuscation/bytecode/bootstrap-linkage.csv",
+        "rows": 47198,
+        "sha256": "e37cca85c9235bc68e0328aa6d4bbd66dde9d26209961a7d641458c707b1d0ca"
+      }
+    },
+    "index_hash_checks": [
+      {
+        "name": "classes.csv",
+        "expected": "35588e3fe4a3c5f09fcb7661ec87a607161d11cdb605811a25939123d0cb3be4",
+        "actual": "35588e3fe4a3c5f09fcb7661ec87a607161d11cdb605811a25939123d0cb3be4",
+        "match": true
+      },
+      {
+        "name": "inheritance.csv",
+        "expected": "e83b36747e0bc60d26dea0608729c8d8a46cb45aaa752adaa440a7dbaa5b21fb",
+        "actual": "e83b36747e0bc60d26dea0608729c8d8a46cb45aaa752adaa440a7dbaa5b21fb",
+        "match": true
+      },
+      {
+        "name": "methods.csv",
+        "expected": "c74df868cf8718d832b0651d31aa0bdc853b4686399e021bfe51a13b148420a5",
+        "actual": "c74df868cf8718d832b0651d31aa0bdc853b4686399e021bfe51a13b148420a5",
+        "match": true
+      },
+      {
+        "name": "references.csv",
+        "expected": "114fd44d2131c45a372fce54b5db68366723a667e517e3adfca572ff5a801d52",
+        "actual": "114fd44d2131c45a372fce54b5db68366723a667e517e3adfca572ff5a801d52",
+        "match": true
+      },
+      {
+        "name": "bootstrap-linkage.csv",
+        "expected": "e37cca85c9235bc68e0328aa6d4bbd66dde9d26209961a7d641458c707b1d0ca",
+        "actual": "e37cca85c9235bc68e0328aa6d4bbd66dde9d26209961a7d641458c707b1d0ca",
+        "match": true
+      }
+    ],
+    "local_only": true,
+    "network_used": false,
+    "target_execution": false,
+    "nested_agents": false,
+    "shared_edits": false
+  },
+  "measurements": {
+    "bridge_descendants": 0,
+    "screen_descendants": 0,
+    "exact_setter_invocations": 0,
+    "exact_setter_bootstrap_handles": 0,
+    "bridge_field_writes": 1,
+    "factory_parameter_declarations_any_return": 1,
+    "declarations_mentioning_options_screen_type": 1,
+    "exact_factory_declarations": 1,
+    "exact_factory_code_providers": 0,
+    "exact_factory_invocations": 1,
+    "screen_allocations": 0
+  },
+  "identities": {
+    "bridge": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "holder": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+    "screen": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HHIICHROIRHHCIRCIIOCOOHICCRIOC",
+    "parent": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI",
+    "route": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+    "dispatcher": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+    "navigation": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+    "setterName": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "setterDescriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+    "factoryName": "CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+    "factoryDescriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HHIICHROIRHHCIRCIIOCOOHICCRIOC;",
+    "field": "IRIRROCOOOIICCOOORRRRRCOHCIOOO"
+  },
+  "findings": [
+    {
+      "id": "settings-function-provider",
+      "status": "PROVEN_STATIC_LINKAGE",
+      "owner": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+      "method": "<clinit>",
+      "descriptor": "()V",
+      "offsets": [
+        57,
+        61,
+        63,
+        64,
+        69,
+        70,
+        73
+      ],
+      "bootstrap_index": 3,
+      "target": {
+        "owner": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+        "name": "lambda$static$3",
+        "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;"
+      },
+      "facts": [
+        "SETTINGS ordinal 3",
+        "invokedynamic at 64 uses bootstrap 3",
+        "requiresAuthentication argument is iconst_0 at 69",
+        "SETTINGS field stored at 73"
+      ],
+      "evidence": [
+        "main-menu-route.javap.txt:458-465",
+        "main-menu-route.javap.txt:520-524",
+        "index-evidence.json"
+      ],
+      "source": {
+        "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO.java",
+        "lines": [
+          19,
+          24,
+          25,
+          27,
+          28,
+          29
+        ]
+      },
+      "confidence": "HIGH"
+    },
+    {
+      "id": "exact-factory-call",
+      "status": "PROVEN_INTERFACE_DISPATCH_BOUNDARY",
+      "owner": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+      "method": "lambda$static$3",
+      "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;",
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "invokestatic",
+          "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+          "name": "HIROCRRRRIOROOOCOHRIHICHCIRRIC",
+          "descriptor": "()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;"
+        },
+        {
+          "offset": 3,
+          "opcode": "aload_0"
+        },
+        {
+          "offset": 4,
+          "opcode": "invokeinterface",
+          "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+          "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HHIICHROIRHHCIRCIIOCOOHICCRIOC;"
+        },
+        {
+          "offset": 9,
+          "opcode": "areturn"
+        }
+      ],
+      "concrete_provider": null,
+      "evidence": [
+        "main-menu-route.javap.txt:344-354",
+        "bridge-interface.javap.txt:487-489",
+        "methods.csv:140732",
+        "references.csv:619285"
+      ],
+      "source": {
+        "path": "decompiled/render-complete/readable/com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "lines": [
+          138
+        ]
+      },
+      "confidence": "HIGH"
+    },
+    {
+      "id": "setter-and-storage",
+      "status": "PROVEN_BODY_CALLER_UNRESOLVED",
+      "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+      "offsets": {
+        "read_existing_field": 0,
+        "branch_if_null": 3,
+        "load_parameter": 16,
+        "store_parameter": 17,
+        "get_parameter_class": 24,
+        "get_class_name": 27,
+        "print": 35,
+        "read_field_for_enable": 38,
+        "invoke_enable": 41,
+        "return": 46
+      },
+      "field": {
+        "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+        "name": "IRIRROCOOOIICCOOORRRRRCOHCIOOO",
+        "descriptor": "Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;"
+      },
+      "supplied_value": "Unresolved incoming setter parameter; no invocation or supplying allocation in indexed main-JAR Code",
+      "evidence": [
+        "bridge-holder.javap.txt:497-526",
+        "references.csv:495602",
+        "index-evidence.json"
+      ],
+      "source": {
+        "path": "decompiled/render-complete/readable/com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+        "lines": [
+          69,
+          70,
+          71,
+          73,
+          74,
+          75,
+          76,
+          107,
+          108
+        ]
+      },
+      "confidence": "HIGH"
+    },
+    {
+      "id": "getter",
+      "status": "PROVEN_STORED_REFERENCE_RETURN",
+      "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "method": "HIROCRRRRIOROOOCOHRIHICHCIRRIC",
+      "descriptor": "()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;",
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "getstatic",
+          "name": "IRIRROCOOOIICCOOORRRRRCOHCIOOO",
+          "descriptor": "Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;"
+        },
+        {
+          "offset": 3,
+          "opcode": "areturn"
+        }
+      ],
+      "evidence": [
+        "bridge-holder.javap.txt:620-628"
+      ],
+      "confidence": "HIGH"
+    },
+    {
+      "id": "null-parent-display-flow",
+      "status": "PROVEN_STATIC_ARGUMENT_FLOW",
+      "owner": "com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+      "method": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "descriptor": "(Lcom/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO;)V",
+      "offsets": {
+        "get_init_screen": 4,
+        "null_parent": 7,
+        "function_apply": 8,
+        "cast_parent_screen": 13,
+        "bridge_display_screen": 16
+      },
+      "queueing_method": {
+        "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "descriptor": "(Lcom/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO;)V",
+        "runnable_offset": 73,
+        "queue_add_offset": 78,
+        "bootstrap_index": 57
+      },
+      "evidence": [
+        "screen-dispatcher.javap.txt:1575-1631",
+        "screen-dispatcher.javap.txt:2185-2199",
+        "screen-dispatcher.javap.txt:3150-3154"
+      ],
+      "source": {
+        "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java",
+        "lines": [
+          76,
+          77,
+          78,
+          86,
+          87,
+          88
+        ]
+      },
+      "confidence": "HIGH"
+    },
+    {
+      "id": "options-marker",
+      "status": "PROVEN_DEFAULT_MARKER_ONLY",
+      "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HHIICHROIRHHCIRCIIOCOOHICCRIOC",
+      "method": "IOCCCCHCCRCROCHROIRCHCHHHRIOHC",
+      "descriptor": "()Ljava/util/Optional;",
+      "generic_signature": "()Ljava/util/Optional<Ljava/lang/String;>;",
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "ldc",
+          "value": "Options"
+        },
+        {
+          "offset": 2,
+          "opcode": "invokestatic",
+          "owner": "java/util/Optional",
+          "name": "of",
+          "descriptor": "(Ljava/lang/Object;)Ljava/util/Optional;"
+        },
+        {
+          "offset": 5,
+          "opcode": "areturn"
+        }
+      ],
+      "proves_concrete_screen": false,
+      "evidence": [
+        "options-screen-interface.javap.txt:33-43"
+      ],
+      "source": {
+        "path": "decompiled/render-complete/readable/com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HHIICHROIRHHCIRCIIOCOOHICCRIOC.java",
+        "lines": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "confidence": "HIGH"
+    }
+  ],
+  "validation": {
+    "path": "decompiled/agent45-wave2/34-settings-bridge/validation.json",
+    "checks_passed": 24,
+    "checks_failed": 0
+  },
+  "caveats": [
+    "Absence is limited to untransformed declarations, Code operands, and bootstrap rows in the supplied 17,432-class main JAR. It is not absence across every version, loader, external archive, native entry point, reflection path, proxy, or runtime-generated/transformed class.",
+    "The setter parameter allocation, concrete bridge class, concrete Options-screen class, and factory body remain unknown.",
+    "Optional.of(\"Options\") is a screen marker; the SETTINGS factory itself returns the exact screen interface, not Optional.",
+    "The 13 module option controls and general native settings panel are a separate subsystem; no main-menu SETTINGS-to-panel edge was established or substituted.",
+    "No runtime registration, callback execution, queue consumption, screen activation, or visual parity was tested.",
+    "No recovery compilation or emitted target identities were attempted; strict recompilation comparison is not applicable to this flow task."
+  ],
+  "next_action": "Inspect an authorized local version/loader bridge archive with a verified identity relationship to this original main JAR; find the setter argument allocation and implementation of the exact factory descriptor before naming a concrete settings screen. Do not transfer aliases from differently obfuscated modern sources without proof.",
+  "changed_files": [
+    "decompiled/agent45-wave2/34-settings-bridge/REPORT.md",
+    "decompiled/agent45-wave2/34-settings-bridge/result.json",
+    "decompiled/agent45-wave2/34-settings-bridge/validation.json",
+    "decompiled/agent45-wave2/34-settings-bridge/trace-indexes.mjs",
+    "decompiled/agent45-wave2/34-settings-bridge/capture-bytecode.ps1",
+    "decompiled/agent45-wave2/34-settings-bridge/finish-report.mjs",
+    "decompiled/agent45-wave2/34-settings-bridge/index-evidence.json",
+    "decompiled/agent45-wave2/34-settings-bridge/original-bytecode-evidence.json",
+    "decompiled/agent45-wave2/34-settings-bridge/bridge-interface.javap.txt",
+    "decompiled/agent45-wave2/34-settings-bridge/bridge-holder.javap.txt",
+    "decompiled/agent45-wave2/34-settings-bridge/options-screen-interface.javap.txt",
+    "decompiled/agent45-wave2/34-settings-bridge/parent-screen-interface.javap.txt",
+    "decompiled/agent45-wave2/34-settings-bridge/main-menu-route.javap.txt",
+    "decompiled/agent45-wave2/34-settings-bridge/screen-dispatcher.javap.txt",
+    "decompiled/agent45-wave2/34-settings-bridge/main-menu-navigation.javap.txt"
+  ],
+  "commands": [
+    {
+      "command": "python --version",
+      "exit_code": 1,
+      "purpose": "Availability probe only; Python unavailable; no Python task script executed"
+    },
+    {
+      "command": "node decompiled/agent45-wave2/34-settings-bridge/trace-indexes.mjs",
+      "exit_code": 0,
+      "runs": 2,
+      "purpose": "First bounded trace, then expanded same-parameter/any-return and bootstrap-handle absence checks"
+    },
+    {
+      "command": "& decompiled/agent45-wave2/34-settings-bridge/capture-bytecode.ps1",
+      "exit_code": 0,
+      "purpose": "Seven javap -p -c -s -v commands, original ZIP entry hashes, JAR hash, and original bridge config inspection"
+    },
+    {
+      "command": "node decompiled/agent45-wave2/34-settings-bridge/finish-report.mjs",
+      "exit_code": 0,
+      "purpose": "Check saved static evidence and write report/result; this command is recorded by the script that successfully emits these outputs"
+    }
+  ],
+  "command_argv_evidence": "decompiled/agent45-wave2/34-settings-bridge/original-bytecode-evidence.json",
+  "diagnostics": {
+    "failed_tools": [
+      "Python availability probe only"
+    ],
+    "javap_failures": 0,
+    "index_hash_mismatches": 0,
+    "class_hash_mismatches": 0,
+    "compilation": "NOT_REQUESTED_FLOW_TASK",
+    "strict_comparison": "NOT_APPLICABLE_NO_RECOVERED_CLASSES"
+  }
+}

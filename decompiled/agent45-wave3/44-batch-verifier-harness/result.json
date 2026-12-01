@@ -1,0 +1,43 @@
+{
+  "schema": "wave3-task-result-v1",
+  "task": "44-batch-verifier-harness",
+  "status": "PASS_SYNTHETIC_FIXTURES_ONLY",
+  "deliverable": "decompiled/agent45-wave3/44-batch-verifier-harness/Run-BatchVerifier.ps1",
+  "manifest_schema": "batch-emitted-closures-v1",
+  "verifier_sources": {
+    "current": {
+      "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+      "sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87"
+    },
+    "historical": {
+      "path": "decompiled/agent45-wave2/52-buffered-stream-recovery/tools/historical/RecoveredClassVerifier.java",
+      "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991"
+    }
+  },
+  "proof": {
+    "kind": "synthetic-fixtures-only",
+    "run_root": "fabric-mod/build/agent45-wave3/44-batch-verifier-harness/20261201-121257-d9485bea",
+    "summary": "fabric-mod/build/agent45-wave3/44-batch-verifier-harness/20261201-121257-d9485bea/results/summary.json",
+    "self_test": "fabric-mod/build/agent45-wave3/44-batch-verifier-harness/20261201-121257-d9485bea/self-test.json",
+    "closures": 2,
+    "verifier_invocations": 4,
+    "matching_invocations": 2,
+    "negative_control_invocations": 2,
+    "negative_control_mismatches": 2,
+    "tool_errors": 0,
+    "target_classes_loaded_or_executed": false
+  },
+  "preservation": {
+    "oracle_policy_changed": false,
+    "admission_decision": "NOT_EVALUATED",
+    "sealed_trees_modified": false,
+    "admissions_modified": false,
+    "shared_tools_modified": false,
+    "verifier_sources_edited": false
+  },
+  "limitations": [
+    "The harness measures the explicitly declared emitted scope and does not certify closure completeness.",
+    "Structural MATCH is not runtime, source-text, byte-identity, JVM verification, or whole-client proof.",
+    "No sealed output was used for execution; only synthetic fixtures were validated."
+  ]
+}

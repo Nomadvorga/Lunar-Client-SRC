@@ -1,0 +1,16 @@
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\hud-editor-layout-v11-retry\proof.cjs:12
+function run(label,exe,args,inputs=[],allowed=[0]){const stem=own+'/evidence/commands/'+label,all=[...new Set([...inputs,__filename,process.argv[1],process.execPath])];json(stem+'.command.json',{label,executable:pin(exe,'executable-before-process'),argv:args,cwd:root,inputs:all.map(p=>pin(p,'process-input-before-execution')),environmentRemoved:['JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS','CLASSPATH','JDK_JAVAC_OPTIONS'],targetExecution:false});const env={...process.env};for(const k of ['JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS','CLASSPATH','JDK_JAVAC_OPTIONS'])delete env[k];const startedUtc=new Date().toISOString(),r=cp.spawnSync(exe,args,{cwd:root,encoding:'utf8',windowsHide:true,maxBuffer:128*1024*1024,timeout:120000,env});write(stem+'.stdout.log',r.stdout||'');write(stem+'.stderr.log',r.stderr||'');json(stem+'.result.json',{startedUtc,finishedUtc:new Date().toISOString(),exit:r.status,signal:r.signal,error:r.error?String(r.error):null,stdout:pin(stem+'.stdout.log','generated-output','after-process'),stderr:pin(stem+'.stderr.log','generated-output','after-process')});console.log(label+': '+r.status);if(!allowed.includes(r.status))throw Error(label+' exit '+r.status);return r.status;}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+
+Error: trial-03-namespace-view exit 2
+    at Object.run (D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\hud-editor-layout-v11-retry\proof.cjs:12:1180)
+    at Object.<anonymous> (D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\hud-editor-layout-v11-retry\trial-03.cjs:76:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.22.3

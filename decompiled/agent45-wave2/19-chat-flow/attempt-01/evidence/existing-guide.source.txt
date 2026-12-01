@@ -1,0 +1,32 @@
+# input: fabric-mod/docs/deobfuscation/REMAINING-MODULE-FLOWS.md
+# input SHA-256: 0b4a5c13f94d59f8ea6ed7fcdb8f607210771497b353e5e2b2a9c4c9cd1b6897
+
+46: ## HUD, chat, audio and input flows
+47: 
+48: | Module | Exact native owner | Required hook/provider | Concrete unresolved behavior |
+49: | --- | --- | --- | --- |
+50: | `audio-subtitles` | `P/OCHHHHHRIHRHHOORORCIHOOOIOHIRC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC` (N5) | Sound-subtitle event/resource provider; `GameSettings.isShowSubtitles`; subtitle text/location/alive-time data; font and HUD overlay renderer. Source `:39-198` resets on disable, warns when vanilla subtitles are off, and renders direction arrows/alpha. | Identify the sound-event producer and location vector cadence, exact subtitle list ordering/expiry and priority, and whether the vanilla subtitle renderer is suppressed or duplicated. |
+51: | `auto-text-actions` | `P/HRRIRIIHRHHHCHCRIHCRROCOOCOICI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC` (N6) | Chat-message hook at explicit priority `101`, render/tick hooks, action-list settings provider, notification/title/sound providers. Source `:35-91` matches triggers, cancels, notifies and queues title fades; `:137-219` owns UI/JSON add/clone/remove/load/save. | Prove trigger matching order when multiple actions match, cancellation timing, server-popup and tray availability, title fade tick units, and listener teardown after reload/disable. |
+52: | `auto-text-hotkey` | `P/HRHHIHCRCCIORIOOIIHROOIIRHIOHH/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC` (N7) | Keybind/input hook and tick cooldown; current-screen/container, using-item/blocking provider; player `sendChatMessage`/`sendCommand`; Apollo `BLOCK_*` option provider. Source `:57-63,177-213` creates 3–50 dynamic hotkeys and enforces 100 ms/1 s guards. | Recover the actual key event source and repeat behavior, server-popup notification path, command/chat blocked-input policy, and dynamic hotkey persistence/migration when IDs are sparse or exceed 50. |
+53: | `chat` | `P/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC` (N10) | Chat GUI message insertion/render/input hook; chat message content by Lunar ID, player/name, sound handler and current GUI providers. | Trace each 38-option branch to its message lifecycle: stack/time grouping, profanity/filter order, ping exact-match sound, image preview resource lifetime, copy keybind and chat-visibility state. |
+54: | `markers` | `P/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC` (N42) | Marker store/provider; chat notification insertion, keybind/middle-click input, path/position/UUID/system-time provider, world render and sound notification. | Recover marker creation parsers and ownership/team filtering, visible-duration expiry and animation, dimension/world transition cleanup, and exact render/notification ordering. |
+
+99: ## Evidence boundaries and highest-priority blockers
+100: 
+101: 1. The native trace has exact ID/owner and bridge evidence for these rows, but
+102:    `runtimeOwnershipProven=false` and the coverage matrix is false for every
+103:    requested module. The 1,037 static Class/callback bindings in the broader
+104:    event pass do not prove class initialization, event delivery, activation,
+105:    virtual dispatch, captured receivers, or teardown.
+106: 2. The first implementation blocker is hook ownership: map each source
+107:    `handle(...)`/render/input call to a Fabric event with ordering, cancellation,
+108:    version branch, enable/disable cleanup, and world/screen transition tests.
+109:    In particular this is unresolved for chat, block outline, chunk borders,
+110:    crosshair, cooldowns, hitbox/hitcolor, overlays, Waila and waypoint render
+111:    passes.
+112: 3. The second blocker is provider availability: server/Hypixel/Skyblock/team/
+113:    tier/WorldEdit data, replay/radio/rewind services, MumbleLink, external
+114:    sound playback and network commands have no local provider evidence and must
+115:    remain unavailable rather than be simulated with private configs or live
+116:    targets. `neu`, `sba`, and `uhc-overlay` remain unmatched native IDs; the
+117:    requested Skyblock flow must not silently adopt `sba`.

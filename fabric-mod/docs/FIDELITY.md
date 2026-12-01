@@ -51,8 +51,10 @@ anchor coordinates; при scale 2.5 **до grid-rounding** default FPS screen o
 равен `(75,51)`, при scale 1 — `(72,48)`. F9 использует aligned screen bounds,
 а drag прибавляет screen delta к grab-time offsets, не инвертирует rounded origin.
 18 FPS/11 Coordinates полей не менялись. Real canvas применяет pre-scale rounding
-по explicit **ALL-style Minecraft GUI grid**. Восстановленная pure scale policy
-не означает подключение original AUTO/high-DPI settings/cache/global transform.
+по resolved position grid из persisted AUTO/high-DPI settings и отдельного
+`OriginalScaledResolutionCache` Fabric adapter. Production callers передают
+`compensateGlobalScale=false`, поэтому original global transform не применяется;
+parity native cache/callback lifecycle остаётся неподтверждённой.
 Формулы и границы: [HUD-PLACEMENT.md](deobfuscation/HUD-PLACEMENT.md),
 [HUD-SCALE.md](deobfuscation/HUD-SCALE.md). Original editor route и offsets
 F3/Direction/Armor отдельно описаны в [HUD-EDITOR.md](deobfuscation/HUD-EDITOR.md)

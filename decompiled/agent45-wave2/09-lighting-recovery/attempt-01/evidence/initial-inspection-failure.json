@@ -1,0 +1,11 @@
+{
+  "command": "node decompiled/agent45-wave2/09-lighting-recovery/attempt-01/workflow.cjs inspect",
+  "exit": 1,
+  "sourceSnapshot": "evidence/workflow-initial.cjs",
+  "diagnostic": "Error: Admission union count differs: 674",
+  "cause": "Initial conservative string search counted historical class references embedded in admission evidence, instead of only top-level admitted classes/entries rows.",
+  "partialOutputs": ["evidence/input-pins.json", "evidence/original-closure.json", "original/"],
+  "targetCompilerOrVerifierInvoked": false,
+  "recovery": "Read explicit manifest schemas; follow predecessor/baseline/contribution references and collect only classes/entries rows. Preserve original input pins and resume before any compiler invocation.",
+  "streamCapture": "Diagnostic and exit transcribed from shell tool result; initial raw stderr was not separately captured."
+}

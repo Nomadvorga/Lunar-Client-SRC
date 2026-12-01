@@ -330,7 +330,7 @@ public final class RenderHudClient implements ClientModInitializer {
     void openModuleSettings(String id) { menus().openModuleSettings(id); }
     public Screen newLanguageMenu() { return LunarMenuScreen.language(menus(), MinecraftClient.getInstance().world == null); }
 
-    /** Called by the WorldRenderer mixin for one render-local time scope. */
+    /** Updates the time override from the client tick callback. */
     private void tickTimeChanger(MinecraftClient client) {
         boolean increase = timeIncreaseKey.isPressed();
         boolean decrease = timeDecreaseKey.isPressed();

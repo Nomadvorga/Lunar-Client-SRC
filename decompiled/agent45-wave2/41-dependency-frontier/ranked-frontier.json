@@ -1,0 +1,2767 @@
+{
+  "schema": "task41-ranked-unadmitted-source-owner-frontier-v2",
+  "status": "STATIC_FRONTIER_DERIVED",
+  "admitted_baseline": {
+    "ordinary": 331,
+    "adapted": 332,
+    "union": 663
+  },
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "ranking_policy": [
+    "Exclude admitted, historical reserved and task01-15 observed/topic owners.",
+    "Require zero missing/ambiguous direct typed dependencies and zero unadmitted original direct dependency identities.",
+    "Prefer no observed source repair barrier; among checked-exception helpers prefer the smaller one.",
+    "Keep source/compiler/strict-policy barriers separate from dependency bytes; selection is not recovery proof."
+  ],
+  "input_universe": {
+    "original_jar": {
+      "path": "lunar-original.jar",
+      "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+    },
+    "platform": {
+      "path": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/lib/modules",
+      "sha256": "61bd175675dd1218e823914ede0dc8351997a279f151b4bb2f203c6c8ddc5138"
+    },
+    "supplied_jars": [
+      {
+        "path": "decompiled/roundtrip-candidates/render-math-v11-retry/dependencies/lombok-1.18.30.jar",
+        "bytes": 2011339,
+        "sha256": "14151b47582d570b4de16a147ece3bdbd19ace4aee5bde3a5578c87db9ecb998"
+      }
+    ]
+  },
+  "measurement": {
+    "owners": 35,
+    "exact_original_classfiles_parsed": 39,
+    "jar_entry_enumeration": false,
+    "full_jar_reparse": false,
+    "target_execution": false,
+    "tool_entrypoint": "Task41ExactFrontier (owned exact-entry adapter)",
+    "reused_unchanged_classes": [
+      "RecoveryDependencyFrontier.Extractor",
+      "BytecodeIndex.Parser"
+    ],
+    "analysis_only_classpath": "decompiled/agent45-wave2/41-dependency-frontier/tool-classes",
+    "historical_tool_output_guard_preserved": true
+  },
+  "selections": [
+    {
+      "rank": 1,
+      "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+      "label": "Number parsing and display formatting helper",
+      "status": "UNADMITTED_STATIC_SELECTION_ONLY",
+      "source": {
+        "path": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR.java",
+        "bytes": 4358,
+        "sha256": "e68a81ac49a6794e30f2d470252ef66993d1cd7aad48bb86150efb8404376bd0"
+      },
+      "source_lines": 135,
+      "complete_source_owner_closure": [
+        {
+          "entry": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR.class",
+          "original_sha256": "64df7fe21f93e4a59571607f0303a064d399f9dace38b6ddfc2dc397b8301044",
+          "bytes": 3979
+        }
+      ],
+      "closure_basis": "Every owner.class and owner$*.class row in the pinned complete BytecodeIndex, re-read and rehashed by exact archive entry. Binary source-owner closure only; not transitive dependency closure.",
+      "metrics": {
+        "class_count": 1,
+        "typed_external_owners": 18,
+        "missing_typed_dependencies": 0,
+        "ambiguous_typed_dependencies": 0,
+        "unadmitted_original_dependency_identities": 0,
+        "admitted_original_dependencies": 1,
+        "platform_dependencies": 16,
+        "supplied_dependency_owners": 1,
+        "known_type_use_annotation_sites": 0,
+        "methods": 14,
+        "instructions": 149
+      },
+      "fields": [
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "CRHRROHCHHRCIHCRCRORCIIRHOOCRR",
+          "descriptor": "Ljava/text/NumberFormat;",
+          "access": "0x001a",
+          "constant_kind": ""
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "ORORRIOOCRHHOIIOOIRCCCIOIROOOO",
+          "descriptor": "Ljava/text/DecimalFormat;",
+          "access": "0x001a",
+          "constant_kind": ""
+        }
+      ],
+      "methods": [
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "OOIHOOIHORHROOCRHHCHIORHCRIHOO",
+          "descriptor": "(Ljava/lang/String;)J",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 6,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "HHRIHIHHRHHIHCHCRRCCROOCOOHRCO",
+          "descriptor": "(Ljava/lang/String;)D",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 6,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "COCHOCROIRHRRCOIHCHOHOHOOORCCH",
+          "descriptor": "(Ljava/lang/String;)I",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 6,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "IHRRIHORRHOCOIOROOCIHROHHCOIRH",
+          "descriptor": "(Ljava/lang/String;I)I",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 6,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "CCIICRHOIHHRCHOHCIIIOHCROCCOHC",
+          "descriptor": "(Ljava/lang/String;)I",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 7,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "IRORIHCOOIIIHOOIRHIORCHRRIRIIO",
+          "descriptor": "(Ljava/lang/String;)Ljava/util/Optional;",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 8,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "HHOORCIHRHIORIRIOCIRRCCRCOCROH",
+          "descriptor": "(Ljava/lang/String;)Ljava/util/Optional;",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 8,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "OHRHRORHIORRHHCRORCORIHIOIHCOH",
+          "descriptor": "(Ljava/lang/String;)Ljava/util/Optional;",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 8,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "RHRORICOIHIRRRRRHCCCCRROORICHI",
+          "descriptor": "(Ljava/lang/String;)I",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 58,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "RCOICIHIROCHHIHOICCIIOOIRHOHII",
+          "descriptor": "(J)Ljava/lang/String;",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 5,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(JII)Ljava/lang/String;",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 10,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "RHOOCIRCIOICHIOOOCHOIHRRROIIOC",
+          "descriptor": "(D)Ljava/lang/String;",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 4,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "<init>",
+          "descriptor": "()V",
+          "access": "0x0002",
+          "has_code": true,
+          "instructions": 7,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "access": "0x0008",
+          "has_code": true,
+          "instructions": 10,
+          "declared_exceptions": []
+        }
+      ],
+      "dependencies": [
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "CCIICRHOIHHRCHOHCIIIOHCROCCOHC(Ljava/lang/String;)I@1:invokestatic:invoke:owner",
+              "to": "com/moonsworth/lunar/client/util/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC"
+            }
+          ],
+          "exact_origins": [
+            "ORIGINAL:lunar-original.jar!/com/moonsworth/lunar/client/util/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 1,
+          "original_index_sha256": "cace8d7ed98c084b3d2730201036a0e782f3eadc7ab67ce45401d18984b451db",
+          "owner": "com/moonsworth/lunar/client/util/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC",
+          "resolution": "ORIGINAL",
+          "admission": {
+            "entry": "com/moonsworth/lunar/client/util/CHRCRHIHIIIHCRIHHOHHCCCHHHICOC.class",
+            "pipeline": "adapted",
+            "evidence": "decompiled/roundtrip-candidates/cycle-index-v8/class-index.json"
+          }
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@10:invokestatic:invoke:owner",
+              "to": "java/lang/Character"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/Character.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 1,
+          "original_index_sha256": null,
+          "owner": "java/lang/Character",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHRIHIHHRHHIHCHCRRCCROOCOOHRCO(Ljava/lang/String;)D@1:invokestatic:invoke:owner",
+              "to": "java/lang/Double"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;@1:invokestatic:invoke:owner",
+              "to": "java/lang/Double"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;@4:invokestatic:invoke:owner",
+              "to": "java/lang/Double"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;@4:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/Double"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/Double.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 4,
+          "original_index_sha256": null,
+          "owner": "java/lang/Double",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "CCIICRHOIHHRCHOHCIIIOHCROCCOHC(Ljava/lang/String;)I@handler:5",
+              "to": "java/lang/Exception"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/Exception.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 1,
+          "original_index_sha256": null,
+          "owner": "java/lang/Exception",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@59:invokestatic:invoke:owner",
+              "to": "java/lang/Float"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@82:invokestatic:invoke:owner",
+              "to": "java/lang/Float"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@105:invokestatic:invoke:owner",
+              "to": "java/lang/Float"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/Float.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 3,
+          "original_index_sha256": null,
+          "owner": "java/lang/Float",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "COCHOCROIRHRRCOIHCHOHOHOOORCCH(Ljava/lang/String;)I@1:invokestatic:invoke:owner",
+              "to": "java/lang/Integer"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IHRRIHORRHOCOIOROOCIHROHHCOIRH(Ljava/lang/String;I)I@1:invokestatic:invoke:owner",
+              "to": "java/lang/Integer"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;@1:invokestatic:invoke:owner",
+              "to": "java/lang/Integer"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;@4:invokestatic:invoke:owner",
+              "to": "java/lang/Integer"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;@4:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/Integer"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@125:invokestatic:invoke:owner",
+              "to": "java/lang/Integer"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/Integer.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 6,
+          "original_index_sha256": null,
+          "owner": "java/lang/Integer",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OOIHOOIHORHROOCRHHCHIORHCRIHOO(Ljava/lang/String;)J@1:invokestatic:invoke:owner",
+              "to": "java/lang/Long"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;@1:invokestatic:invoke:owner",
+              "to": "java/lang/Long"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;@4:invokestatic:invoke:owner",
+              "to": "java/lang/Long"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;@4:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/Long"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/Long.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 4,
+          "original_index_sha256": null,
+          "owner": "java/lang/Long",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@67:invokestatic:invoke:owner",
+              "to": "java/lang/Math"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@90:invokestatic:invoke:owner",
+              "to": "java/lang/Math"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@113:invokestatic:invoke:owner",
+              "to": "java/lang/Math"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/Math.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 3,
+          "original_index_sha256": null,
+          "owner": "java/lang/Math",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OOIHOOIHORHROOCRHHCHIORHCRIHOO(Ljava/lang/String;)J@handler:5",
+              "to": "java/lang/NumberFormatException"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHRIHIHHRHHIHCHCRRCCROOCOOHRCO(Ljava/lang/String;)D@handler:5",
+              "to": "java/lang/NumberFormatException"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "COCHOCROIRHRRCOIHCHOHOHOOORCCH(Ljava/lang/String;)I@handler:5",
+              "to": "java/lang/NumberFormatException"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IHRRIHORRHOCOIOROOCIHROHHCOIRH(Ljava/lang/String;I)I@handler:5",
+              "to": "java/lang/NumberFormatException"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;@handler:11",
+              "to": "java/lang/NumberFormatException"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;@handler:11",
+              "to": "java/lang/NumberFormatException"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;@handler:11",
+              "to": "java/lang/NumberFormatException"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/NumberFormatException.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 7,
+          "original_index_sha256": null,
+          "owner": "java/lang/NumberFormatException",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "inheritance",
+              "proves_runtime_use": false,
+              "site": "extends",
+              "to": "java/lang/Object"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;@7:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/Object"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;@7:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/Object"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;@7:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/Object"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>()V@1:invokespecial:invoke:owner",
+              "to": "java/lang/Object"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/Object.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 5,
+          "original_index_sha256": null,
+          "owner": "java/lang/Object",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:OOIHOOIHORHROOCRHHCHIORHCRIHOO(Ljava/lang/String;)J",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:HHRIHIHHRHHIHCHCRRCCROOCOOHRCO(Ljava/lang/String;)D",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:COCHOCROIRHRRCOIHCHOHOHOOORCCH(Ljava/lang/String;)I",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:IHRRIHORRHOCOIOROOCIHROHHCOIRH(Ljava/lang/String;I)I",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:CCIICRHOIHHRCHOHCIIIOHCROCCOHC(Ljava/lang/String;)I",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:RCOICIHIROCHHIHOICCIIOOIRHOHII(J)Ljava/lang/String;",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JII)Ljava/lang/String;",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:RHOOCIRCIOICHIOOOCHOIHRRROIIOC(D)Ljava/lang/String;",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OOIHOOIHORHROOCRHHCHIORHCRIHOO(Ljava/lang/String;)J@1:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHRIHIHHRHHIHCHCRRCCROOCOOHRCO(Ljava/lang/String;)D@1:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "COCHOCROIRHRRCOIHCHOHOHOOORCCH(Ljava/lang/String;)I@1:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IHRRIHORRHOCOIOROOCIHROHHCOIRH(Ljava/lang/String;I)I@1:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "CCIICRHOIHHRCHOHCIIIOHCROCCOHC(Ljava/lang/String;)I@1:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "CCIICRHOIHHRCHOHCIIIOHCROCCOHC(Ljava/lang/String;)I@7:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;@1:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;@1:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;@1:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@2:invokevirtual:invoke:owner",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@7:invokevirtual:invoke:owner",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@51:invokevirtual:invoke:owner",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@56:invokevirtual:invoke:owner",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@56:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@59:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@74:invokevirtual:invoke:owner",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@79:invokevirtual:invoke:owner",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@79:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@82:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@97:invokevirtual:invoke:owner",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@102:invokevirtual:invoke:owner",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@102:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@105:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@122:invokevirtual:invoke:owner",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@122:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@122:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@122:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHRORICOIHIRRRRRHCCCCRROORICHI(Ljava/lang/String;)I@125:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RCOICIHIROCHHIHOICCIIOOIRHOHII(J)Ljava/lang/String;@3:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JII)Ljava/lang/String;@18:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHOOCIRCIOICHIOOOCHOIHRRROIIOC(D)Ljava/lang/String;@4:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>()V@10:invokespecial:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@18:invokespecial:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/String.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 45,
+          "original_index_sha256": null,
+          "owner": "java/lang/String",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>()V@4:new:type:owner",
+              "to": "java/lang/UnsupportedOperationException"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>()V@4:new:type:operand-descriptor",
+              "to": "java/lang/UnsupportedOperationException"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>()V@10:invokespecial:invoke:owner",
+              "to": "java/lang/UnsupportedOperationException"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/UnsupportedOperationException.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 3,
+          "original_index_sha256": null,
+          "owner": "java/lang/UnsupportedOperationException",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "field:ORORRIOOCRHHOIIOOIRCCCIOIROOOO",
+              "to": "java/text/DecimalFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHOOCIRCIOICHIOOOCHOIHRRROIIOC(D)Ljava/lang/String;@0:getstatic:field_read:operand-descriptor",
+              "to": "java/text/DecimalFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHOOCIRCIOICHIOOOCHOIHRRROIIOC(D)Ljava/lang/String;@4:invokevirtual:invoke:owner",
+              "to": "java/text/DecimalFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@12:new:type:owner",
+              "to": "java/text/DecimalFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@12:new:type:operand-descriptor",
+              "to": "java/text/DecimalFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@18:invokespecial:invoke:owner",
+              "to": "java/text/DecimalFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@21:putstatic:field_write:operand-descriptor",
+              "to": "java/text/DecimalFormat"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/text/DecimalFormat.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 7,
+          "original_index_sha256": null,
+          "owner": "java/text/DecimalFormat",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "field:CRHRROHCHHRCIHCRCRORCIIRHOOCRR",
+              "to": "java/text/NumberFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JII)Ljava/lang/String;@0:getstatic:field_read:operand-descriptor",
+              "to": "java/text/NumberFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JII)Ljava/lang/String;@4:invokevirtual:invoke:owner",
+              "to": "java/text/NumberFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JII)Ljava/lang/String;@7:getstatic:field_read:operand-descriptor",
+              "to": "java/text/NumberFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JII)Ljava/lang/String;@11:invokevirtual:invoke:owner",
+              "to": "java/text/NumberFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JII)Ljava/lang/String;@14:getstatic:field_read:operand-descriptor",
+              "to": "java/text/NumberFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(JII)Ljava/lang/String;@18:invokevirtual:invoke:owner",
+              "to": "java/text/NumberFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@6:invokestatic:invoke:owner",
+              "to": "java/text/NumberFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@6:invokestatic:invoke:operand-descriptor",
+              "to": "java/text/NumberFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@9:putstatic:field_write:operand-descriptor",
+              "to": "java/text/NumberFormat"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "metadata",
+              "proves_runtime_use": false,
+              "site": "class:InnerClasses:outer",
+              "to": "java/text/NumberFormat"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/text/NumberFormat.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 11,
+          "original_index_sha256": null,
+          "owner": "java/text/NumberFormat",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@3:getstatic:field_read:owner",
+              "to": "java/text/NumberFormat$Style"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@3:getstatic:field_read:operand-descriptor",
+              "to": "java/text/NumberFormat$Style"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@6:invokestatic:invoke:operand-descriptor",
+              "to": "java/text/NumberFormat$Style"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "metadata",
+              "proves_runtime_use": false,
+              "site": "class:InnerClasses:inner",
+              "to": "java/text/NumberFormat$Style"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/text/NumberFormat$Style.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 4,
+          "original_index_sha256": null,
+          "owner": "java/text/NumberFormat$Style",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@0:getstatic:field_read:owner",
+              "to": "java/util/Locale"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@0:getstatic:field_read:operand-descriptor",
+              "to": "java/util/Locale"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<clinit>()V@6:invokestatic:invoke:operand-descriptor",
+              "to": "java/util/Locale"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/util/Locale.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 3,
+          "original_index_sha256": null,
+          "owner": "java/util/Locale",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;@7:invokestatic:invoke:owner",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;@7:invokestatic:invoke:operand-descriptor",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;@12:invokestatic:invoke:owner",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IRORIHCOOIIIHOOIRHIORCHRRIRIIO(Ljava/lang/String;)Ljava/util/Optional;@12:invokestatic:invoke:operand-descriptor",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;@7:invokestatic:invoke:owner",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;@7:invokestatic:invoke:operand-descriptor",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;@12:invokestatic:invoke:owner",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "HHOORCIHRHIORIRIOCIRRCCRCOCROH(Ljava/lang/String;)Ljava/util/Optional;@12:invokestatic:invoke:operand-descriptor",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;@7:invokestatic:invoke:owner",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;@7:invokestatic:invoke:operand-descriptor",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;@12:invokestatic:invoke:owner",
+              "to": "java/util/Optional"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "OHRHRORHIORRHHCRORCORIHIOIHCOH(Ljava/lang/String;)Ljava/util/Optional;@12:invokestatic:invoke:operand-descriptor",
+              "to": "java/util/Optional"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/util/Optional.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 15,
+          "original_index_sha256": null,
+          "owner": "java/util/Optional",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+              "kind": "annotation",
+              "proves_runtime_use": false,
+              "site": "method:<init>()V:RuntimeInvisibleAnnotations:type",
+              "to": "lombok/Generated"
+            }
+          ],
+          "exact_origins": [
+            "SUPPLIED:decompiled/roundtrip-candidates/render-math-v11-retry/dependencies/lombok-1.18.30.jar!/lombok/Generated.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 1,
+          "original_index_sha256": null,
+          "owner": "lombok/Generated",
+          "resolution": "SUPPLIED",
+          "admission": null
+        }
+      ],
+      "source_imports": [
+        "com.moonsworth.lunar.client.util.CHRCRHIHIIIHCRIHHOHHCCCHHHICOC",
+        "java.text.DecimalFormat",
+        "java.text.NumberFormat",
+        "java.util.Locale",
+        "java.util.Optional",
+        "lombok.Generated"
+      ],
+      "opaque_attributes": [
+        {
+          "entry": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR.class",
+          "attributes": [
+            "Signature",
+            "StackMapTable"
+          ]
+        }
+      ],
+      "source_barriers": [],
+      "prior_history": {
+        "candidate_metadata_files_screened": 110,
+        "indexed_compiler_scopes_screened": 29,
+        "older_plain_ledger_observations": [],
+        "hits": [],
+        "qualification": "Fresh within the recorded bounded history/peer screen; no exhaustive all-archive no-attempt claim."
+      },
+      "excluded_topic_overlap": [],
+      "admitted_overlap": [],
+      "reservation_snapshot_overlap": [],
+      "next_action": "In a newly assigned recovery tree, compile the exact single source with -proc:none, the pinned original bytes for already-admitted CHRCRHIHIIIHCRIHHOHHCCCHHHICOC, and genuine Lombok; then run the unchanged strict policy. This task performs no compilation of target sources.",
+      "recovery_proven": false,
+      "runtime_proven": false
+    },
+    {
+      "rank": 2,
+      "owner": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+      "label": "GZIP/Base64 string codec helper",
+      "status": "UNADMITTED_STATIC_SELECTION_ONLY",
+      "source": {
+        "path": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH.java",
+        "bytes": 1768,
+        "sha256": "4d7d27970f2e92f00b05bf6b7e2f84de249300ea779382acff5a34fa9bc098a9"
+      },
+      "source_lines": 47,
+      "complete_source_owner_closure": [
+        {
+          "entry": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH.class",
+          "original_sha256": "42bf871308d05483d353f8ecce8b62960bb2e0b65ee6c5ad7844000264494b7a",
+          "bytes": 1936
+        }
+      ],
+      "closure_basis": "Every owner.class and owner$*.class row in the pinned complete BytecodeIndex, re-read and rehashed by exact archive entry. Binary source-owner closure only; not transitive dependency closure.",
+      "metrics": {
+        "class_count": 1,
+        "typed_external_owners": 19,
+        "missing_typed_dependencies": 0,
+        "ambiguous_typed_dependencies": 0,
+        "unadmitted_original_dependency_identities": 0,
+        "admitted_original_dependencies": 0,
+        "platform_dependencies": 18,
+        "supplied_dependency_owners": 1,
+        "known_type_use_annotation_sites": 0,
+        "methods": 3,
+        "instructions": 65
+      },
+      "fields": [],
+      "methods": [
+        {
+          "owner": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+          "name": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 21,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+          "name": "IROICCIOOIIIRCIRICHOOOHCHCORIC",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "access": "0x0009",
+          "has_code": true,
+          "instructions": 37,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+          "name": "<init>",
+          "descriptor": "()V",
+          "access": "0x0002",
+          "has_code": true,
+          "instructions": 7,
+          "declared_exceptions": []
+        }
+      ],
+      "dependencies": [
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@25:new:type:owner",
+              "to": "java/io/BufferedReader"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@25:new:type:operand-descriptor",
+              "to": "java/io/BufferedReader"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@40:invokespecial:invoke:owner",
+              "to": "java/io/BufferedReader"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@53:invokevirtual:invoke:owner",
+              "to": "java/io/BufferedReader"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/io/BufferedReader.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 4,
+          "original_index_sha256": null,
+          "owner": "java/io/BufferedReader",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@4:new:type:owner",
+              "to": "java/io/ByteArrayInputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@4:new:type:operand-descriptor",
+              "to": "java/io/ByteArrayInputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@18:invokespecial:invoke:owner",
+              "to": "java/io/ByteArrayInputStream"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/io/ByteArrayInputStream.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 3,
+          "original_index_sha256": null,
+          "owner": "java/io/ByteArrayInputStream",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@0:new:type:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@0:new:type:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@4:invokespecial:invoke:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@36:invokevirtual:invoke:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/io/ByteArrayOutputStream.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 4,
+          "original_index_sha256": null,
+          "owner": "java/io/ByteArrayOutputStream",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@21:invokespecial:invoke:operand-descriptor",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@37:invokespecial:invoke:operand-descriptor",
+              "to": "java/io/InputStream"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/io/InputStream.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 2,
+          "original_index_sha256": null,
+          "owner": "java/io/InputStream",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@29:new:type:owner",
+              "to": "java/io/InputStreamReader"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@29:new:type:operand-descriptor",
+              "to": "java/io/InputStreamReader"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@37:invokespecial:invoke:owner",
+              "to": "java/io/InputStreamReader"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/io/InputStreamReader.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 3,
+          "original_index_sha256": null,
+          "owner": "java/io/InputStreamReader",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@13:invokespecial:invoke:operand-descriptor",
+              "to": "java/io/OutputStream"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/io/OutputStream.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 1,
+          "original_index_sha256": null,
+          "owner": "java/io/OutputStream",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@40:invokespecial:invoke:operand-descriptor",
+              "to": "java/io/Reader"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/io/Reader.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 1,
+          "original_index_sha256": null,
+          "owner": "java/io/Reader",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "inheritance",
+              "proves_runtime_use": false,
+              "site": "extends",
+              "to": "java/lang/Object"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>()V@1:invokespecial:invoke:owner",
+              "to": "java/lang/Object"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/Object.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 2,
+          "original_index_sha256": null,
+          "owner": "java/lang/Object",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@22:invokevirtual:invoke:owner",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@39:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@12:invokevirtual:invoke:owner",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@53:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@65:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@73:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>()V@10:invokespecial:invoke:operand-descriptor",
+              "to": "java/lang/String"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/String.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 11,
+          "original_index_sha256": null,
+          "owner": "java/lang/String",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@44:new:type:owner",
+              "to": "java/lang/StringBuilder"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@44:new:type:operand-descriptor",
+              "to": "java/lang/StringBuilder"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@48:invokespecial:invoke:owner",
+              "to": "java/lang/StringBuilder"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@65:invokevirtual:invoke:owner",
+              "to": "java/lang/StringBuilder"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@65:invokevirtual:invoke:operand-descriptor",
+              "to": "java/lang/StringBuilder"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@73:invokevirtual:invoke:owner",
+              "to": "java/lang/StringBuilder"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/StringBuilder.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 6,
+          "original_index_sha256": null,
+          "owner": "java/lang/StringBuilder",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>()V@4:new:type:owner",
+              "to": "java/lang/UnsupportedOperationException"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>()V@4:new:type:operand-descriptor",
+              "to": "java/lang/UnsupportedOperationException"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>()V@10:invokespecial:invoke:owner",
+              "to": "java/lang/UnsupportedOperationException"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/UnsupportedOperationException.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 3,
+          "original_index_sha256": null,
+          "owner": "java/lang/UnsupportedOperationException",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@19:getstatic:field_read:operand-descriptor",
+              "to": "java/nio/charset/Charset"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@22:invokevirtual:invoke:operand-descriptor",
+              "to": "java/nio/charset/Charset"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@34:getstatic:field_read:operand-descriptor",
+              "to": "java/nio/charset/Charset"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@37:invokespecial:invoke:operand-descriptor",
+              "to": "java/nio/charset/Charset"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/nio/charset/Charset.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 4,
+          "original_index_sha256": null,
+          "owner": "java/nio/charset/Charset",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@19:getstatic:field_read:owner",
+              "to": "java/nio/charset/StandardCharsets"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@34:getstatic:field_read:owner",
+              "to": "java/nio/charset/StandardCharsets"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/nio/charset/StandardCharsets.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 2,
+          "original_index_sha256": null,
+          "owner": "java/nio/charset/StandardCharsets",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@32:invokestatic:invoke:owner",
+              "to": "java/util/Base64"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@8:invokestatic:invoke:owner",
+              "to": "java/util/Base64"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "metadata",
+              "proves_runtime_use": false,
+              "site": "class:InnerClasses:outer",
+              "to": "java/util/Base64"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "metadata",
+              "proves_runtime_use": false,
+              "site": "class:InnerClasses:outer",
+              "to": "java/util/Base64"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/util/Base64.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 4,
+          "original_index_sha256": null,
+          "owner": "java/util/Base64",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@8:invokestatic:invoke:operand-descriptor",
+              "to": "java/util/Base64$Decoder"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@15:invokevirtual:invoke:owner",
+              "to": "java/util/Base64$Decoder"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "metadata",
+              "proves_runtime_use": false,
+              "site": "class:InnerClasses:inner",
+              "to": "java/util/Base64$Decoder"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/util/Base64$Decoder.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 3,
+          "original_index_sha256": null,
+          "owner": "java/util/Base64$Decoder",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@32:invokestatic:invoke:operand-descriptor",
+              "to": "java/util/Base64$Encoder"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@39:invokevirtual:invoke:owner",
+              "to": "java/util/Base64$Encoder"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "metadata",
+              "proves_runtime_use": false,
+              "site": "class:InnerClasses:inner",
+              "to": "java/util/Base64$Encoder"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/util/Base64$Encoder.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 3,
+          "original_index_sha256": null,
+          "owner": "java/util/Base64$Encoder",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@0:new:type:owner",
+              "to": "java/util/zip/GZIPInputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@0:new:type:operand-descriptor",
+              "to": "java/util/zip/GZIPInputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String;@21:invokespecial:invoke:owner",
+              "to": "java/util/zip/GZIPInputStream"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/util/zip/GZIPInputStream.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 3,
+          "original_index_sha256": null,
+          "owner": "java/util/zip/GZIPInputStream",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@8:new:type:owner",
+              "to": "java/util/zip/GZIPOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@8:new:type:operand-descriptor",
+              "to": "java/util/zip/GZIPOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@13:invokespecial:invoke:owner",
+              "to": "java/util/zip/GZIPOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@25:invokevirtual:invoke:owner",
+              "to": "java/util/zip/GZIPOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String;@29:invokevirtual:invoke:owner",
+              "to": "java/util/zip/GZIPOutputStream"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/util/zip/GZIPOutputStream.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 5,
+          "original_index_sha256": null,
+          "owner": "java/util/zip/GZIPOutputStream",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+              "kind": "annotation",
+              "proves_runtime_use": false,
+              "site": "method:<init>()V:RuntimeInvisibleAnnotations:type",
+              "to": "lombok/Generated"
+            }
+          ],
+          "exact_origins": [
+            "SUPPLIED:decompiled/roundtrip-candidates/render-math-v11-retry/dependencies/lombok-1.18.30.jar!/lombok/Generated.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 1,
+          "original_index_sha256": null,
+          "owner": "lombok/Generated",
+          "resolution": "SUPPLIED",
+          "admission": null
+        }
+      ],
+      "source_imports": [
+        "java.io.BufferedReader",
+        "java.io.ByteArrayInputStream",
+        "java.io.ByteArrayOutputStream",
+        "java.io.InputStream",
+        "java.io.InputStreamReader",
+        "java.nio.charset.StandardCharsets",
+        "java.util.Base64",
+        "java.util.zip.GZIPInputStream",
+        "java.util.zip.GZIPOutputStream",
+        "lombok.Generated"
+      ],
+      "opaque_attributes": [
+        {
+          "entry": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH.class",
+          "attributes": [
+            "StackMapTable"
+          ]
+        }
+      ],
+      "source_barriers": [
+        "The raw source calls checked-I/O APIs without throws clauses or explicit checked-exception handling. Original methods have empty declared Exceptions lists; adding throws IOException would alter structure."
+      ],
+      "prior_history": {
+        "candidate_metadata_files_screened": 110,
+        "indexed_compiler_scopes_screened": 29,
+        "older_plain_ledger_observations": [],
+        "hits": [],
+        "qualification": "Fresh within the recorded bounded history/peer screen; no exhaustive all-archive no-attempt claim."
+      },
+      "excluded_topic_overlap": [],
+      "admitted_overlap": [],
+      "reservation_snapshot_overlap": [],
+      "next_action": "Inspect original method Code and exception-handler lowering for RHHOHRCHRIOIHCHRICCRHRICIOHIIO(Ljava/lang/String;)Ljava/lang/String; and IROICCIOOIIIRCIRICHOOOHCHCORIC(Ljava/lang/String;)Ljava/lang/String; before attempting source repair. Preserve the original empty Exceptions lists.",
+      "recovery_proven": false,
+      "runtime_proven": false
+    },
+    {
+      "rank": 3,
+      "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+      "label": "Buffered rewindable InputStream helper",
+      "status": "UNADMITTED_STATIC_SELECTION_ONLY",
+      "source": {
+        "path": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR.java",
+        "bytes": 3311,
+        "sha256": "7174b975f959bfeb93e070a54ab0e442b5033bdef86e4bb2960041fb39b230b9"
+      },
+      "source_lines": 104,
+      "complete_source_owner_closure": [
+        {
+          "entry": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR.class",
+          "original_sha256": "25d372c1074e008f8bbf2a5bb35c6becc02c0a22f3b0acca495d0b719568d0fb",
+          "bytes": 1933
+        }
+      ],
+      "closure_basis": "Every owner.class and owner$*.class row in the pinned complete BytecodeIndex, re-read and rehashed by exact archive entry. Binary source-owner closure only; not transitive dependency closure.",
+      "metrics": {
+        "class_count": 1,
+        "typed_external_owners": 7,
+        "missing_typed_dependencies": 0,
+        "ambiguous_typed_dependencies": 0,
+        "unadmitted_original_dependency_identities": 0,
+        "admitted_original_dependencies": 0,
+        "platform_dependencies": 6,
+        "supplied_dependency_owners": 1,
+        "known_type_use_annotation_sites": 0,
+        "methods": 9,
+        "instructions": 195
+      },
+      "fields": [
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "IHRHIOCIHHHCCICRRIRHORCCRCHHHC",
+          "descriptor": "Ljava/io/InputStream;",
+          "access": "0x0012",
+          "constant_kind": ""
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "OROICOIHIORHICIOIRCHHCIHOROIRH",
+          "descriptor": "Ljava/io/ByteArrayOutputStream;",
+          "access": "0x0002",
+          "constant_kind": ""
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "RORCHHOOOOHOCOCRHHHCRCIOROHCOR",
+          "descriptor": "[B",
+          "access": "0x0002",
+          "constant_kind": ""
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "position",
+          "descriptor": "I",
+          "access": "0x0002",
+          "constant_kind": ""
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "mark",
+          "descriptor": "I",
+          "access": "0x0002",
+          "constant_kind": ""
+        }
+      ],
+      "methods": [
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "<init>",
+          "descriptor": "(Ljava/io/InputStream;)V",
+          "access": "0x0001",
+          "has_code": true,
+          "instructions": 20,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "read",
+          "descriptor": "()I",
+          "access": "0x0021",
+          "has_code": true,
+          "instructions": 20,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "read",
+          "descriptor": "([BII)I",
+          "access": "0x0021",
+          "has_code": true,
+          "instructions": 110,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "available",
+          "descriptor": "()I",
+          "access": "0x0001",
+          "has_code": true,
+          "instructions": 21,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "markSupported",
+          "descriptor": "()Z",
+          "access": "0x0001",
+          "has_code": true,
+          "instructions": 2,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "mark",
+          "descriptor": "(I)V",
+          "access": "0x0021",
+          "has_code": true,
+          "instructions": 5,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "reset",
+          "descriptor": "()V",
+          "access": "0x0021",
+          "has_code": true,
+          "instructions": 8,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "close",
+          "descriptor": "()V",
+          "access": "0x0001",
+          "has_code": true,
+          "instructions": 6,
+          "declared_exceptions": []
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "name": "getPosition",
+          "descriptor": "()I",
+          "access": "0x0001",
+          "has_code": true,
+          "instructions": 3,
+          "declared_exceptions": []
+        }
+      ],
+      "dependencies": [
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "field:OROICOIHIORHICIOIRCHHCIHOROIRH",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>(Ljava/io/InputStream;)V@5:new:type:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>(Ljava/io/InputStream;)V@5:new:type:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>(Ljava/io/InputStream;)V@9:invokespecial:invoke:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>(Ljava/io/InputStream;)V@12:putfield:field_write:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@23:getfield:field_read:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@32:getfield:field_read:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@35:invokevirtual:invoke:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@44:getfield:field_read:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@47:invokevirtual:invoke:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@66:getfield:field_read:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@69:invokevirtual:invoke:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@94:getfield:field_read:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@102:invokevirtual:invoke:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@109:getfield:field_read:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@112:invokevirtual:invoke:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@122:getfield:field_read:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@125:invokevirtual:invoke:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@140:putfield:field_write:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@144:getfield:field_read:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@158:getfield:field_read:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@161:invokevirtual:invoke:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "available()I@26:getfield:field_read:operand-descriptor",
+              "to": "java/io/ByteArrayOutputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "available()I@29:invokevirtual:invoke:owner",
+              "to": "java/io/ByteArrayOutputStream"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/io/ByteArrayOutputStream.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 24,
+          "original_index_sha256": null,
+          "owner": "java/io/ByteArrayOutputStream",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "inheritance",
+              "proves_runtime_use": false,
+              "site": "extends",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "field:IHRHIOCIHHHCCICRRIRHORCCRCHHHC",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "descriptor",
+              "proves_runtime_use": false,
+              "site": "method:<init>(Ljava/io/InputStream;)V",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>(Ljava/io/InputStream;)V@1:invokespecial:invoke:owner",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "<init>(Ljava/io/InputStream;)V@32:putfield:field_write:operand-descriptor",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@78:getfield:field_read:operand-descriptor",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@83:invokevirtual:invoke:owner",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@132:getfield:field_read:operand-descriptor",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@135:invokevirtual:invoke:owner",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "available()I@19:getfield:field_read:operand-descriptor",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "available()I@22:invokevirtual:invoke:owner",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "close()V@1:getfield:field_read:operand-descriptor",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "close()V@4:invokevirtual:invoke:owner",
+              "to": "java/io/InputStream"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "close()V@8:invokespecial:invoke:owner",
+              "to": "java/io/InputStream"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/io/InputStream.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 14,
+          "original_index_sha256": null,
+          "owner": "java/io/InputStream",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@58:invokestatic:invoke:owner",
+              "to": "java/lang/Math"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@187:invokestatic:invoke:owner",
+              "to": "java/lang/Math"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/Math.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 2,
+          "original_index_sha256": null,
+          "owner": "java/lang/Math",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@202:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/Object"
+            },
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@202:invokestatic:invoke:operand-descriptor",
+              "to": "java/lang/Object"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/Object.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 2,
+          "original_index_sha256": null,
+          "owner": "java/lang/Object",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@202:invokestatic:invoke:owner",
+              "to": "java/lang/System"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/lang/System.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 1,
+          "original_index_sha256": null,
+          "owner": "java/lang/System",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "methodcode",
+              "proves_runtime_use": false,
+              "site": "read([BII)I@4:invokestatic:invoke:owner",
+              "to": "java/util/Objects"
+            }
+          ],
+          "exact_origins": [
+            "jrt:/modules/java.base/java/util/Objects.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 1,
+          "original_index_sha256": null,
+          "owner": "java/util/Objects",
+          "resolution": "PLATFORM",
+          "admission": null
+        },
+        {
+          "evidence": [
+            {
+              "from": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+              "kind": "annotation",
+              "proves_runtime_use": false,
+              "site": "method:getPosition()I:RuntimeInvisibleAnnotations:type",
+              "to": "lombok/Generated"
+            }
+          ],
+          "exact_origins": [
+            "SUPPLIED:decompiled/roundtrip-candidates/render-math-v11-retry/dependencies/lombok-1.18.30.jar!/lombok/Generated.class"
+          ],
+          "internal_to_source_owner": false,
+          "occurrences": 1,
+          "original_index_sha256": null,
+          "owner": "lombok/Generated",
+          "resolution": "SUPPLIED",
+          "admission": null
+        }
+      ],
+      "source_imports": [
+        "java.io.ByteArrayOutputStream",
+        "java.io.InputStream",
+        "java.util.Objects",
+        "lombok.Generated"
+      ],
+      "opaque_attributes": [
+        {
+          "entry": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR.class",
+          "attributes": [
+            "StackMapTable"
+          ]
+        }
+      ],
+      "source_barriers": [
+        "The raw read/available/close methods call checked-I/O APIs without throws clauses or explicit checked-exception handling. Original methods have empty declared Exceptions lists."
+      ],
+      "prior_history": {
+        "candidate_metadata_files_screened": 110,
+        "indexed_compiler_scopes_screened": 29,
+        "older_plain_ledger_observations": [],
+        "hits": [],
+        "qualification": "Fresh within the recorded bounded history/peer screen; no exhaustive all-archive no-attempt claim."
+      },
+      "excluded_topic_overlap": [],
+      "admitted_overlap": [],
+      "reservation_snapshot_overlap": [],
+      "next_action": "Resolve checked-exception source lowering against original Code for read([BII)I, available()I and close()V before a compile attempt. Preserve synchronization, stream-state members and the empty original Exceptions lists.",
+      "recovery_proven": false,
+      "runtime_proven": false
+    }
+  ],
+  "limits": [
+    "Direct typed dependencies only; no transitive or runtime closure claim.",
+    "Generic Signature, stack-map/debug types and unknown attributes remain outside extraction. Source imports supplement but do not prove compiler resolution.",
+    "Platform resolution uses the pinned JDK 21 image; this does not prove API availability on all target JVM versions.",
+    "Missing means absent from the explicit original/platform/Lombok universe; other local JARs were not searched.",
+    "No target source compilation, strict comparison, JVM verification, transformation or execution was performed.",
+    "Admissions and reservation ledgers are untouched; selections create no reservation."
+  ]
+}

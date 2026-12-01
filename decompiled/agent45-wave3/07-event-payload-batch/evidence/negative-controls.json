@@ -1,0 +1,83 @@
+{
+  "schema": "strict-negative-controls-v1",
+  "target_execution_or_loading": false,
+  "acceptance_effect": "none",
+  "parser_rejection_probe": {
+    "tampered_entry": "com/lunarclient/apollo/evnt/v1/CharacterAbilityMessageOrBuilder.class",
+    "mutation": "minor_version byte changed from 0 to 1",
+    "current": {
+      "command": {
+        "path": "decompiled/agent45-wave3/07-event-payload-batch/commands/007-negative-current.json",
+        "bytes": 2072,
+        "sha256": "f27b4eef37e3c48e42e2be1ec16221d4ec5885b0887c225feb578fb75baeb566"
+      },
+      "report": {
+        "path": "decompiled/agent45-wave3/07-event-payload-batch/evidence/negative-current.json",
+        "bytes": 1779239,
+        "sha256": "40853f3020bf1f3a4033872d1a302abae129d79be98ee4f89d4903152c35516a"
+      },
+      "exit_code": 1,
+      "selected": 17,
+      "matched": 16,
+      "mismatched": 0,
+      "unresolved": 1
+    },
+    "historical": {
+      "command": {
+        "path": "decompiled/agent45-wave3/07-event-payload-batch/commands/008-negative-historical.json",
+        "bytes": 2199,
+        "sha256": "104ed3d9cf7fe551bf0a194fd655b73d1a2de0c1832fa1f3f7501c021f81875a"
+      },
+      "report": {
+        "path": "decompiled/agent45-wave3/07-event-payload-batch/evidence/negative-historical.json",
+        "bytes": 1779239,
+        "sha256": "f86be00b73edd46b5d46de309e1151253eca685ea52bddd67da6a32d4eab1cf6"
+      },
+      "exit_code": 1,
+      "selected": 17,
+      "matched": 16,
+      "mismatched": 0,
+      "unresolved": 1
+    },
+    "outcome": "fail-closed-unresolved"
+  },
+  "structural_mismatch_probe": {
+    "tampered_entry": "com/lunarclient/apollo/evnt/v1/CharacterAbilityMessageOrBuilder.class",
+    "mutation": "classfile ACC_ABSTRACT bit flipped from 1 to 0",
+    "current": {
+      "command": {
+        "path": "decompiled/agent45-wave3/07-event-payload-batch/commands/009-negative-access-current.json",
+        "bytes": 2120,
+        "sha256": "25ff27671f908f8b6b51f7165470877d093ac36d087d11bb06c118c71c69eebf"
+      },
+      "report": {
+        "path": "decompiled/agent45-wave3/07-event-payload-batch/evidence/negative-access-current.json",
+        "bytes": 1779510,
+        "sha256": "9eb4379b5b6d4f0e9b7e1647cc46f140e196af504aff0c8a4c7cce3a67674231"
+      },
+      "exit_code": 1,
+      "selected": 17,
+      "matched": 16,
+      "mismatched": 1,
+      "unresolved": 0
+    },
+    "historical": {
+      "command": {
+        "path": "decompiled/agent45-wave3/07-event-payload-batch/commands/010-negative-access-historical.json",
+        "bytes": 2247,
+        "sha256": "6af16ab71c0cc0cf6d2519f6ca3d233a322665c20de1ad8f9dc5cf07846467a9"
+      },
+      "report": {
+        "path": "decompiled/agent45-wave3/07-event-payload-batch/evidence/negative-access-historical.json",
+        "bytes": 1779510,
+        "sha256": "2440beaed88c4fd56af1233ce7aadcd14dbee2540dcb74d7bed88d4a359dbc20"
+      },
+      "exit_code": 1,
+      "selected": 17,
+      "matched": 16,
+      "mismatched": 1,
+      "unresolved": 0
+    },
+    "outcome": "mismatch-rejected"
+  }
+}

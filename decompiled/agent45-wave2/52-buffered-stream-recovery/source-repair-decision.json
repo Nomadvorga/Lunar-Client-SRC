@@ -1,0 +1,90 @@
+{
+  "status": "NO_FAITHFUL_SOURCE_ONLY_REPAIR_ESTABLISHED",
+  "raw_source": {
+    "path": "decompiled/agent45-wave2/52-buffered-stream-recovery/sources-raw/com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR.java",
+    "bytes": 3311,
+    "sha256": "7174b975f959bfeb93e070a54ab0e442b5033bdef86e4bb2960041fb39b230b9"
+  },
+  "raw_source_modified": false,
+  "repaired_source": null,
+  "diagnostic_to_original_calls": [
+    {
+      "source_line": 49,
+      "method": "read",
+      "descriptor": "([BII)I",
+      "original_pc": 83,
+      "opcode": "invokevirtual",
+      "callee": "java/io/InputStream.read:([B)I"
+    },
+    {
+      "source_line": 54,
+      "method": "read",
+      "descriptor": "([BII)I",
+      "original_pc": 135,
+      "opcode": "invokevirtual",
+      "callee": "java/io/InputStream.close:()V"
+    },
+    {
+      "source_line": 73,
+      "method": "available",
+      "descriptor": "()I",
+      "original_pc": 22,
+      "opcode": "invokevirtual",
+      "callee": "java/io/InputStream.available:()I"
+    },
+    {
+      "source_line": 94,
+      "method": "close",
+      "descriptor": "()V",
+      "original_pc": 4,
+      "opcode": "invokevirtual",
+      "callee": "java/io/InputStream.close:()V"
+    },
+    {
+      "source_line": 95,
+      "method": "close",
+      "descriptor": "()V",
+      "original_pc": 8,
+      "opcode": "invokespecial",
+      "callee": "java/io/InputStream.close:()V"
+    }
+  ],
+  "original_invariants": {
+    "declared_method_exceptions": "empty in all nine methods",
+    "exception_tables": "empty in all nine methods",
+    "synchronized_methods": [
+      "read()I",
+      "read([BII)I",
+      "mark(I)V",
+      "reset()V"
+    ]
+  },
+  "considered_but_not_executed": [
+    {
+      "change": "Add throws IOException",
+      "reason": "Would invent method Exceptions metadata absent from the pinned original; not applied."
+    },
+    {
+      "change": "Catch/wrap or sneaky-throw helper / @SneakyThrows lowering",
+      "reason": "Would introduce handler/helper instructions or members not present in the original; no such structural source repair is established."
+    },
+    {
+      "change": "Weaken platform signatures or supply replacement InputStream/owner stubs",
+      "reason": "Would replace genuine compiler inputs; prohibited and not used."
+    },
+    {
+      "change": "Use original target bytes as emitted output or copy original method/frame bytes",
+      "reason": "Would substitute original implementation for compiler output; prohibited and not used."
+    },
+    {
+      "change": "Suppress checked-exception errors / force emission despite compiler errors",
+      "reason": "Not an established faithful source repair or ordinary successful target compilation; not attempted or credited."
+    },
+    {
+      "change": "Frame pruning",
+      "reason": "No candidate class exists and the blocker is a source exception-check failure, so frame adaptation cannot be applied."
+    }
+  ],
+  "qualification": "This is a measured blocker for the exact standard JDK17 trial. It is not a proof that every possible compiler/source lowering is impossible.",
+  "next_action": "Any future separately authorized attempt must identify a faithful source/compiler lowering preserving empty original Exceptions/handler structure, retain this failure, use a distinct trial, and pass both unchanged exact-scope verifiers before recommending recovery."
+}

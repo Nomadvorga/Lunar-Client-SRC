@@ -1,0 +1,19 @@
+{
+  "label": "original-owner-closures",
+  "executable": {
+    "path": "C:/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe",
+    "bytes": 491520,
+    "sha256": "38777e32d696b46fe6a2468f1ea35d06fafec852e5fee0688e1c87379ef3f760"
+  },
+  "arguments": [
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; $r=[Console]::In.ReadToEnd()|ConvertFrom-Json; $z=[IO.Compression.ZipFile]::OpenRead($r.jar); $rows=@(); try{foreach($s in $r.selections){$o=$s.entry.Substring(0,$s.entry.Length-6);$pattern='^'+[regex]::Escape($o)+'(?:\\$[^/]*)?\\.class$';$closure=@($z.Entries|Where-Object{$_.FullName -match $pattern}|ForEach-Object FullName);if($closure.Count -ne 1 -or $closure[0] -ne $s.entry){throw 'Original owner closure mismatch'};$e=$z.GetEntry($s.entry);$stream=$e.Open();$h=[Security.Cryptography.SHA256]::Create();try{$v=([BitConverter]::ToString($h.ComputeHash($stream))).Replace('-','').ToLowerInvariant()}finally{$stream.Dispose();$h.Dispose()};if($v -ne $s.original_sha256){throw 'Original digest mismatch'};$rows += [ordered]@{entry=$s.entry;bytes=$e.Length;sha256=$v;complete_closure=$closure}}}finally{$z.Dispose()};ConvertTo-Json -InputObject @($rows) -Depth 6"
+  ],
+  "cwd": "D:\\projects\\Lunar-client-crack",
+  "start_utc": "2026-12-01T06:24:31.708Z",
+  "end_utc": "2026-12-01T06:24:32.309Z",
+  "exit": 0,
+  "error": null
+}

@@ -1,0 +1,29 @@
+# input: decompiled/render-complete/readable/com/lunarclient/apollo/module/chat/ChatModuleImpl.java
+# input SHA-256: 1afaf94b8c85e1da1cb939bdad45b69f5c6eca11cb03ff8d1b38bded4aa09be8
+
+18: public final class ChatModuleImpl
+19: extends ChatModule {
+20:     public ChatModuleImpl() {
+21:         super();
+22:     }
+23: 
+24:     @Override
+25:     public void displayLiveChatMessage(@NonNull Recipients recipients2, @NonNull Component component, int n) {
+26:         if (recipients2 == null) {
+27:             throw new NullPointerException("recipients is marked non-null but is null");
+28:         }
+29:         if (component == null) {
+30:             throw new NullPointerException("text is marked non-null but is null");
+31:         }
+32:         DisplayLiveChatMessageMessage displayLiveChatMessageMessage = DisplayLiveChatMessageMessage.newBuilder().setAdventureJsonLines(ApolloComponent.toJson(component)).setMessageId(n).com_lunarclient_apollo_chat_v1_DisplayLiveChatMessageMessage_build();
+33:         recipients2.forEach(recipients -> ((AbstractApolloPlayer)recipients).sendPacket(displayLiveChatMessageMessage));
+34:     }
+35: 
+36:     @Override
+37:     public void removeLiveChatMessage(@NonNull Recipients recipients2, int n) {
+38:         if (recipients2 == null) {
+39:             throw new NullPointerException("recipients is marked non-null but is null");
+40:         }
+41:         RemoveLiveChatMessageMessage removeLiveChatMessageMessage = RemoveLiveChatMessageMessage.newBuilder().setMessageId(n).com_lunarclient_apollo_chat_v1_RemoveLiveChatMessageMessage_build();
+42:         recipients2.forEach(recipients -> ((AbstractApolloPlayer)recipients).sendPacket(removeLiveChatMessageMessage));
+43:     }

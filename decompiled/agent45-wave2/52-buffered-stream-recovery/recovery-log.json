@@ -1,0 +1,35 @@
+{
+  "schema": "buffered-stream-recovery-failed-attempts-v1",
+  "target_failures": [
+    {
+      "trial": "raw-standard-jdk17",
+      "receipt": "commands/compile-raw-standard-jdk17.json",
+      "exit_code": 1,
+      "error_count": 5,
+      "emitted_classes": 0,
+      "status": "PRESERVED_COMPILER_BLOCKER",
+      "rerun": false
+    }
+  ],
+  "helper_failures": [
+    {
+      "command": "node decompiled/agent45-wave2/52-buffered-stream-recovery/inspect-platform.cjs",
+      "exit_code": 1,
+      "reason": "The final readback assertion expected a dotted RetentionPolicy descriptor; javap prints Ljava/lang/annotation/RetentionPolicy;.CLASS with slashes.",
+      "actual_error": "Error: Genuine Lombok CLASS retention",
+      "preserved_script": "inspect-platform.cjs",
+      "successful_native_calls_before_failure": [
+        "commands/javap-platform-io-jdk17.json",
+        "commands/javap-genuine-lombok-generated.json"
+      ],
+      "inspection": "Read the saved Lombok javap output: lines 40-43 show Retention with value=Ljava/lang/annotation/RetentionPolicy;.CLASS.",
+      "recovery": "finalize.cjs reads the completed native receipts and saved outputs, checks the actual slash descriptor, and records the success. No javap or target compiler invocation is repeated."
+    }
+  ],
+  "historical_failures": {
+    "evidence": "decompiled/agent45-wave2/41-dependency-frontier/prior-failure-evidence.json",
+    "target_hits": 0,
+    "status": "UNCHANGED_INPUT",
+    "qualification": "Task41 found no exact target attempt in its bounded history. Its unrelated failure records remain failures; they are neither replayed nor credited here."
+  }
+}

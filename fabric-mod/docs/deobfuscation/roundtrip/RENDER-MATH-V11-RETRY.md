@@ -1,0 +1,22 @@
+# Render/math v11 retry — sealed zero-addition handoff
+
+The retry adds **0 ordinary, 0 adapted, and 0 union identities**. Neither attempted complete source unit qualifies for admission under the unchanged `resolved-class-structure-v1` policy. Whole-client readiness remains **UNKNOWN**.
+
+| Attempt | Complete source owner (under `com/moonsworth/lunar/client/util/`) | Compilation | Strict result | Accepted |
+| --- | --- | --- | --- | --- |
+| 01 | `IIHCHIIHCOIICRRCIOCOIRHHHHHRHR` | javac 17.0.19, exit 0; exactly one expected class | `UNRESOLVED`: `unsupported method attribute RuntimeInvisibleTypeAnnotations` | 0 |
+| 02 | `OCHHHHHRIHRHHOORORCIHOOOIOHIRC` | javac 17.0.19, exit 1; seven errors; no generated classes | Not run after compilation failure | 0 |
+
+Attempt 01 selected 1 class: matched 0, mismatched 0, original missing 0, unresolved 1, verifier errors 0. Its empty differences list does not certify equivalence. Attempt 02 failed on obfuscated nested imports and dependent member/type resolution. Both official runner invocations exited 1. Each source was copied byte for byte from the raw tree, and each exact original owner closure contains one class with no nested siblings. Both closures have zero overlaps with admitted entries, pending v10 proposal entries, and reserved source owner roots.
+
+The reservation snapshot SHA-256 is `546ffb162d46a0ebc34923ecadccbd43c76afbc7f8557c95ecb7492db69c98fc`: 622 admitted entries, 43 pending proposal entries, and 517 reserved owner roots. Its original JAR pin is `6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441`; its verifier pin is `89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87`. These pins were checked against current files when sealing. Baseline counts remain 303 ordinary + 319 adapted = 622 union; this retry admits nothing.
+
+Dependencies are the pinned original JAR and locally copied genuine JOML 1.10.5 and Lombok 1.18.30 JARs. Source, dependency, manifest, original closure, runner and verifier hashes, explicit command argument arrays, working directory, compiler arguments, and outcomes are recorded in `decompiled/roundtrip-candidates/render-math-v11-retry/evidence/scope-audit.json`. The official compiler arguments use `-proc:none`, `-implicit:none`, `-g:none`, release 17, and an empty sourcepath. No source repair, annotation removal, stubs, class hiding, classfile rewriting, tool/policy edits, target execution, Git commands, downloads, or peer proposal content reads were used.
+
+Discovery was heuristic and bounded. Initial utility and broader raw-source scans used JOML/math/camera terms; a final compact-class scan limited source size to 16,000 bytes and displayed the first 50 eligible rows by size. Generic search terms also produce unrelated hits. Inspected rendering variants depended on broad game hierarchies; other hits were interfaces or unsuitable decompiler output. The matrix-conversion owner `RCOROIRCCIOOIOHIOICHOHIHCRIRRO` was excluded because its class and source root are already reserved/admitted. No files or runner attempt were created for that owner. No further qualifying complete source was established in this retry. This is **not an exhaustive absence claim**, and historical untried-source coverage is not proven.
+
+Both runner scratch directories remain under `fabric-mod/build/deobfuscation/original-roundtrip/render-math-v11-retry-*`. Reports, compiler commands/logs, verifier output, and original class bytes are also retained under this retry's `evidence/attempt-01` and `evidence/attempt-02`. The camera output class and compiled verifier classes remain in scratch and are covered by the terminal inventory.
+
+The prior `render-math-v11` seal and `RENDER-MATH-V11.md` were left untouched. Its inventory SHA-256 remains `36344eab07dd8ca5545cb9461c19f38b6c3d13a168822a1c8102c5a0150fadc8`; all 17 inventoried files were verified. Its matching document SHA-256 remains `f1b274d53ae67fea60d5b47a9e14536c90723e82472f987e72a1f9a2189dca84`.
+
+`decompiled/roundtrip-candidates/render-math-v11-retry/RESULT.json` is the machine-readable outcome. `inventory.json` is written last and covers every retry file, both scratch directories, and the matching retry document; it excludes itself. Neither this result nor its reproduction script should be rerun over the sealed artifact. The reservation snapshot is a selection boundary, not an admission: rebuild/recheck exclusions if its pinned ledgers or proposal manifests change before any future selection.

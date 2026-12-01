@@ -1,0 +1,87 @@
+{
+  "schema": "agent45-wave2-task41-result-v2",
+  "task": 41,
+  "status": "STATIC_FRONTIER_DERIVED_NO_NEW_RECOVERY_PROOF",
+  "owned_path": "decompiled/agent45-wave2/41-dependency-frontier",
+  "admitted_baseline": {
+    "ordinary": 331,
+    "adapted": 332,
+    "union": 663
+  },
+  "measurements": {
+    "indexed_original_classes": 17432,
+    "indexed_source_owner_groups": 10817,
+    "history_metadata_files": 110,
+    "history_compiler_scopes": 29,
+    "candidate_owners_measured": 35,
+    "exact_original_classfiles_parsed": 39,
+    "ranked_owners": 3,
+    "ranked_unadmitted_identities": 3,
+    "missing_typed_dependencies_in_selected_frontier": 0,
+    "ambiguous_typed_dependencies_in_selected_frontier": 0,
+    "unadmitted_original_dependency_identities_in_selected_frontier": 0,
+    "ranked_with_source_repair_caveats": 2,
+    "new_recovered_identities": 0,
+    "new_admissions": 0,
+    "reservations_written": 0,
+    "target_source_compilations": 0,
+    "target_executions": 0
+  },
+  "ranked_owners": [
+    {
+      "rank": 1,
+      "owner": "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR",
+      "class_entries": [
+        "com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR.class"
+      ],
+      "source": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/ORHCIRRHIIIOHOCOOIOIRORIOCCICR.java",
+      "source_barriers": []
+    },
+    {
+      "rank": 2,
+      "owner": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+      "class_entries": [
+        "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH.class"
+      ],
+      "source": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH.java",
+      "source_barriers": [
+        "The raw source calls checked-I/O APIs without throws clauses or explicit checked-exception handling. Original methods have empty declared Exceptions lists; adding throws IOException would alter structure."
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+      "class_entries": [
+        "com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR.class"
+      ],
+      "source": "decompiled/render-complete/raw/com/moonsworth/lunar/client/util/CRIHCRIRROOHHOHCCHOCIICHHIRRHR.java",
+      "source_barriers": [
+        "The raw read/available/close methods call checked-I/O APIs without throws clauses or explicit checked-exception handling. Original methods have empty declared Exceptions lists."
+      ]
+    }
+  ],
+  "evidence": {
+    "selections": "decompiled/agent45-wave2/41-dependency-frontier/ranked-frontier.json",
+    "exclusions": "decompiled/agent45-wave2/41-dependency-frontier/exclusions.json",
+    "history": "decompiled/agent45-wave2/41-dependency-frontier/history-screen.json",
+    "dependencies": "decompiled/agent45-wave2/41-dependency-frontier/exact-dependencies.json",
+    "admitted_identities": "decompiled/agent45-wave2/41-dependency-frontier/admitted663.json",
+    "prior_failures": "decompiled/agent45-wave2/41-dependency-frontier/prior-failure-evidence.json",
+    "deferred": "decompiled/agent45-wave2/41-dependency-frontier/deferred-frontier.json",
+    "screening": "decompiled/agent45-wave2/41-dependency-frontier/screened-candidates.json",
+    "commands": "decompiled/agent45-wave2/41-dependency-frontier/commands.json",
+    "preservation": "decompiled/agent45-wave2/41-dependency-frontier/input-preservation.json",
+    "finalization_recovery": "decompiled/agent45-wave2/41-dependency-frontier/finalization-recovery.json"
+  },
+  "shared_edits": false,
+  "no_network": true,
+  "no_nested_agents": true,
+  "qualifications": [
+    "New static dependency/selection evidence only; not recovered-source proof.",
+    "Ranks 2/3 retain inspected checked-exception source barriers.",
+    "Binary source-owner closure does not establish transitive dependency or runtime closure.",
+    "Freshness is bounded to the recorded history/peer screen.",
+    "Whole-client readiness remains UNKNOWN."
+  ],
+  "next_action": "In a newly assigned recovery tree, compile the exact single source with -proc:none, the pinned original bytes for already-admitted CHRCRHIHIIIHCRIHHOHHCCCHHHICOC, and genuine Lombok; then run the unchanged strict policy. This task performs no compilation of target sources."
+}

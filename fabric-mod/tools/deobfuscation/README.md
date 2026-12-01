@@ -12,6 +12,7 @@ java tools/deobfuscation/BytecodeIndex.java --self-test
 java tools/deobfuscation/NativeModuleTrace.java --self-test
 java tools/deobfuscation/LinkEvidence.java --self-test
 java -Xmx1200m tools/deobfuscation/ClassAnnotationIndex.java --self-test
+java -Xmx1200m tools/deobfuscation/MemberAnnotationIndex.java --self-test
 java -Xmx1200m tools/deobfuscation/LambdaLinks.java --self-test
 java -Xmx1200m tools/deobfuscation/EventResourceLinks.java --self-test
 java -Xmx1200m tools/deobfuscation/HudOffsetIndex.java --self-test
@@ -20,7 +21,7 @@ java -Xmx1500m tools/deobfuscation/SourceRecovery.java --self-test
 ```
 
 These are also `bytecodeIndexChecks`, `nativeModuleTraceChecks`,
-`deobfuscationLinkChecks`, `classAnnotationChecks`, `lambdaLinkChecks`,
+`deobfuscationLinkChecks`, `classAnnotationChecks`, `memberAnnotationChecks`, `lambdaLinkChecks`,
 `eventResourceLinkChecks`, `hudOffsetIndexChecks` (1200 MiB heap) and
 `eventRegistrationFlowChecks` (1500 MiB heap) in Gradle `check`, and therefore included in the
 project's normal `make test` after dependency setup. They use synthetic local
@@ -156,6 +157,7 @@ java -Xmx2G tools/deobfuscation/BytecodeIndex.java --jar ../lunar-original.jar -
 java -Xmx1200m tools/deobfuscation/NativeModuleTrace.java --source-root ../decompiled/render-complete/readable --options-csv docs/generated/module-options.csv --json docs/generated/native-module-traces.json --csv docs/generated/native-module-traces.csv
 java -Xmx1200m tools/deobfuscation/LinkEvidence.java --bytecode-dir build/deobfuscation/bytecode --module-traces docs/generated/native-module-traces.csv --symbols docs/deobfuscation/core-system-symbols.csv --output docs/generated/deobfuscation-links
 java -Xmx1200m tools/deobfuscation/ClassAnnotationIndex.java --jar ../lunar-original.jar --output docs/generated/class-annotations
+java -Xmx1200m tools/deobfuscation/MemberAnnotationIndex.java --jar ../lunar-original.jar --output docs/generated/member-annotations
 java -Xmx1200m tools/deobfuscation/LambdaLinks.java --bytecode-dir build/deobfuscation/bytecode --module-traces docs/generated/native-module-traces.csv --output docs/generated/lambda-links
 java -Xmx1200m tools/deobfuscation/EventResourceLinks.java --bytecode-dir build/deobfuscation/bytecode --annotation-dir docs/generated/class-annotations --lambda-sites docs/generated/lambda-links/invokedynamic-sites.csv --output docs/generated/event-resource-links
 java -Xmx1200m tools/deobfuscation/HudOffsetIndex.java --source-root ../decompiled/render-complete/readable --module-traces docs/generated/native-module-traces.csv --output docs/generated/hud-offsets
@@ -181,16 +183,22 @@ not only the committed summaries.
 4. **ClassAnnotationIndex:** separate bounded class-declaration visible/invisible
    annotation decoder. Field/method/type-use annotations stay opaque. See
    [CLASS-ANNOTATIONS.md](CLASS-ANNOTATIONS.md).
-5. **LambdaLinks:** all observed invokedynamic sites joined to exact bootstrap
+5. **MemberAnnotationIndex:** bounded field/method declaration annotation,
+   method-parameter annotation and `AnnotationDefault` decoder. A shortened
+   parameter table is retained as `parameter_attribute[n]`; JVMS does not
+   guarantee that table index aligns with a formal parameter descriptor. Type-use,
+   record-component and Code annotations remain opaque. See
+   [MEMBER-ANNOTATIONS.md](MEMBER-ANNOTATIONS.md).
+6. **LambdaLinks:** all observed invokedynamic sites joined to exact bootstrap
    metadata/implementation handles, with unresolved targets retained. See
    [LAMBDA-LINKS.md](LAMBDA-LINKS.md).
-6. **EventResourceLinks:** fingerprint-checked event annotations/hierarchy,
-    resource method declarations and selected reference/handle sites. See
-    [EVENT-RESOURCE-LINKS.md](EVENT-RESOURCE-LINKS.md).
-7. **HudOffsetIndex:** attempted parse-only source inventory with exact lexical
+7. **EventResourceLinks:** fingerprint-checked event annotations/hierarchy,
+   resource method declarations and selected reference/handle sites. See
+   [EVENT-RESOURCE-LINKS.md](EVENT-RESOURCE-LINKS.md).
+8. **HudOffsetIndex:** attempted parse-only source inventory with exact lexical
    ownership, raw field syntax, anchor/delegation candidates and render numeric
    facts. See [HUD-OFFSETS.md](HUD-OFFSETS.md).
-8. **EventRegistrationFlow:** original-Code normal-CFG fixed-point argument
+9. **EventRegistrationFlow:** original-Code normal-CFG fixed-point argument
    binding for exact registration/removal APIs, with hierarchy/exception/value
    boundaries retained. See [EVENT-REGISTRATION-FLOW.md](EVENT-REGISTRATION-FLOW.md).
 
@@ -279,5 +287,7 @@ Static constructors can be gated/unreachable. ID matching, exact declaration
 validation and Code operands are not resolved virtual dispatch, runtime
 activation or complete behavioral deobfuscation. Annotation/generic attributes
 remain explicitly opaque in BytecodeIndex; ClassAnnotationIndex separately
-decodes only class-declaration visible/invisible annotations. Full source parsing also includes
-recovered error trees, never silently repaired sources.
+decodes class-declaration annotations and MemberAnnotationIndex decodes bounded
+member/parameter annotations and defaults. Type-use, record-component and Code
+annotations remain opaque. Full source parsing also includes recovered error
+trees, never silently repaired sources.

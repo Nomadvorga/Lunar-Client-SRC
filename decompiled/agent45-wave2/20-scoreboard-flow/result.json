@@ -1,0 +1,276 @@
+{
+  "task": 20,
+  "topic": "scoreboard-flow",
+  "status": "STATIC_BOUNDARY_RESOLVED_PARTIAL_MODULE",
+  "new_proof_obtained": true,
+  "confidence": "HIGH for original bytecode operands, intraprocedural local/stack bindings, and ordinary direct HUD route; runtime remains unproved",
+  "summary": "Bound SCOREBOARD to its nested HUD renderer; resolved true-preview versus false-real objective selection and exact objective arguments passed to score collection/formatting bridge calls. The snapshot resource is a distinct path; no candidate-to-resource consumption proof is claimed.",
+  "owned_directory": "decompiled/agent45-wave2/20-scoreboard-flow",
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "source_files": {
+    "candidate_and_nested_renderer": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCIOHOHIHCHRRCORCCHRICCRRHICII/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "lines": [
+        "43-50",
+        "95-133",
+        "154-167",
+        "173-220"
+      ]
+    },
+    "common_hud": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "lines": [
+        "247-297"
+      ]
+    },
+    "snapshot_resource": {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/IHRRIHORRHOCOIOROOCIHROHHCOIRH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOOIOHCCCRHHIIRHHIORRIOIRORICO.java",
+      "lines": [
+        "30-73"
+      ]
+    }
+  },
+  "runtime_activation_proven": false,
+  "target_execution_performed": false,
+  "network_accessed": false,
+  "shared_edits": false,
+  "nested_agents_used": false,
+  "compilation_or_strict_roundtrip": "not applicable: static flow analysis; no recovered class emitted",
+  "measurements": {
+    "original_classes_disassembled": 8,
+    "original_class_bytes": 64645.0,
+    "selected_method_bodies": 13,
+    "checked_original_instruction_sites": 62,
+    "snapshot_resource_paths_statically_compared": 1
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "status": "PROVED_STATIC",
+      "claim": "SCOREBOARD constructor binds a new exact nested renderer to OIRHRHHCOOIOCRHOOCIHOOOROCHOIO; common HUD dispatch retrieves the same key.",
+      "methods": [
+        "candidate_init",
+        "candidate_id",
+        "hud_dispatch"
+      ],
+      "offsets": {
+        "candidate_init": [
+          156,
+          159,
+          164,
+          167
+        ],
+        "candidate_id": [
+          0
+        ],
+        "hud_dispatch": [
+          352,
+          355,
+          360,
+          398,
+          403,
+          411
+        ]
+      },
+      "source": "candidate Java lines 43-50; HUD base Java lines 265-286"
+    },
+    {
+      "id": "F2",
+      "status": "PROVED_STATIC",
+      "claim": "The same common HUD boolean reaches the gate and render callback. True permits preview without objective-cache assignment; false selects team-colored objective or slot 1 and stores only non-null results in RRCCORORCROHROHHCRCCROCICIOORR.",
+      "methods": [
+        "hud_dispatch",
+        "hud_gate",
+        "hud_draw",
+        "renderer_gate"
+      ],
+      "offsets": {
+        "hud_dispatch": [
+          97,
+          100,
+          144,
+          148,
+          149,
+          394,
+          398,
+          403,
+          409,
+          411
+        ],
+        "hud_gate": [
+          32,
+          33,
+          34
+        ],
+        "hud_draw": [
+          54,
+          55
+        ],
+        "renderer_gate": [
+          26,
+          27,
+          30,
+          31,
+          70,
+          89,
+          97,
+          100,
+          105,
+          116,
+          120,
+          123,
+          124,
+          145,
+          160,
+          164
+        ]
+      },
+      "source": "candidate Java lines 173-205; HUD base Java lines 259, 279-296"
+    },
+    {
+      "id": "F3",
+      "status": "PROVED_STATIC",
+      "claim": "True-preview render chooses current world slot 1 when available; otherwise it obtains scoreboard/objective factory results and configures sample display text and scores. Factory allocation/isolation is not proved. False-real render loads the gate-cached objective. All branches join in local 5.",
+      "methods": [
+        "renderer_render"
+      ],
+      "offsets": {
+        "renderer_render": [
+          21,
+          23,
+          26,
+          50,
+          55,
+          61,
+          66,
+          75,
+          80,
+          164,
+          179,
+          208,
+          213,
+          219,
+          222,
+          224
+        ]
+      },
+      "source": "candidate Java lines 95-110"
+    },
+    {
+      "id": "F4",
+      "status": "PROVED_STATIC_ARGUMENT_BINDING",
+      "claim": "Objective local 5 is receiver of getScoreboard, argument to getSortedScores, and argument to both score-component APIs. Score receiver objects come from that selected collection after filtering/list copying. This proves Java bridge call bindings, not backend adapter dispatch or objective-sensitive formatting.",
+      "methods": [
+        "renderer_render",
+        "score_default"
+      ],
+      "offsets": {
+        "renderer_render": [
+          255,
+          257,
+          262,
+          264,
+          266,
+          268,
+          273,
+          310,
+          313,
+          344,
+          355,
+          382,
+          385,
+          470,
+          473,
+          484,
+          495,
+          497,
+          499,
+          831,
+          836,
+          839,
+          914,
+          917,
+          919,
+          921,
+          926,
+          932,
+          968
+        ],
+        "score_default": [
+          0,
+          1,
+          6,
+          12,
+          17
+        ]
+      },
+      "source": "candidate Java lines 113-133, 154-167"
+    },
+    {
+      "id": "F5",
+      "status": "PROVED_STATIC_DISTINCTION",
+      "claim": "Snapshot resource independently takes slot 1, excludes scores without teams, and snapshots reversed team prefix/suffix Components. The inspected candidate and nested renderer have no direct member operand targeting this resource. No transitive absence is claimed.",
+      "methods": [
+        "snapshot_extract",
+        "renderer_gate",
+        "renderer_render"
+      ],
+      "offsets": {
+        "snapshot_extract": [
+          9,
+          10,
+          18,
+          66,
+          75,
+          84,
+          99,
+          103
+        ]
+      },
+      "source": "EVENT-RESOURCES.md lines 149-155; resource Java lines 48-59; candidate Java lines 95-133"
+    }
+  ],
+  "remaining_boundaries": [
+    "Candidate-to-ScoreboardTeamTextSnapshotResource consumption is not proved; this report proves an independent direct objective/score bridge route.",
+    "Concrete game-version scoreboard/objective/score bridge implementation and virtual dispatch remain unresolved; the score interface default ignores its objective parameter.",
+    "Preview factory allocation and object isolation from the live world scoreboard are not proved; only factory-result bindings and confinement of sample mutations to that control-flow branch are established.",
+    "All actual runtime activation, feature/module gates, callbacks delivered, game-version loading and framebuffer behavior remain unproved.",
+    "The special MinecraftVersion enum constant IOOHHIHIRCOIRRCRROCHIOHIHHRCCH is preserved symbolically; its friendly version label is not assigned.",
+    "Real objective cache is not cleared on a failed gate; direct callers that bypass the normal successful gate and cache/world lifecycle safety are not established."
+  ],
+  "next_action": "Use existing exact interface-implementation/reference tables to select concrete score and scoreboard bridge adapters for the supplied game version; inspect their original methods before claiming native objective consumption. Separately check direct HUD callers and cache reset/world transitions.",
+  "evidence": [
+    "REPORT.md",
+    "input-manifest.json",
+    "proof-sites.json",
+    "candidate.javap.txt",
+    "renderer.javap.txt",
+    "hud_base.javap.txt",
+    "hud_interface.javap.txt",
+    "snapshot_resource.javap.txt",
+    "scoreboard_bridge.javap.txt",
+    "objective_bridge.javap.txt",
+    "score_bridge.javap.txt"
+  ],
+  "commands_run": [
+    "& './decompiled/agent45-wave2/20-scoreboard-flow/capture.ps1'",
+    "& './decompiled/agent45-wave2/20-scoreboard-flow/build-evidence.ps1'"
+  ],
+  "command_details": "capture.ps1 records the exact eight javap -classpath lunar-original.jar -p -c -s -l owner invocations; only JDK javap and repository-file hashing/parsing ran. build-evidence.ps1 was rerun after correcting two manually recorded receiver-loop offsets from 834/837 to 831/836/839 and adding validation of all finding offsets. Read/grep/glob tools inspected the cited local inputs and owned outputs.",
+  "changed_files": [
+    "REPORT.md",
+    "result.json",
+    "capture.ps1",
+    "build-evidence.ps1",
+    "input-manifest.json",
+    "proof-sites.json",
+    "candidate.javap.txt",
+    "renderer.javap.txt",
+    "hud_base.javap.txt",
+    "hud_interface.javap.txt",
+    "snapshot_resource.javap.txt",
+    "scoreboard_bridge.javap.txt",
+    "objective_bridge.javap.txt",
+    "score_bridge.javap.txt"
+  ]
+}

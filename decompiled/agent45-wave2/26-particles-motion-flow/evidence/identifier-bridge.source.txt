@@ -1,0 +1,97 @@
+1: /*
+2:  * Decompiled with CFR 0.152.
+3:  * 
+4:  * Could not load the following classes:
+5:  *  org.apache.commons.lang3.StringUtils
+6:  */
+7: package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI;
+8: 
+9: import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+10: import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+11: import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+12: import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+13: import org.apache.commons.lang3.StringUtils;
+14: import org.jetbrains.annotations.Contract;
+15: 
+16: @CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHOHOHIRCCOIIRIRIHOROIIOCCRHHC={@HRIIORRRCCIIHRRIOHOHHIHROCIOHI(version=0, ICRIROOHCRHHCHROORRCROOIOOROOI={@ICOIIRIRRICCHHCCHRIHCHIROCOOHO(value={"net/minecraft/util/ResourceLocation"})}), @HRIIORRRCCIIHRRIOHOHHIHROCIOHI(version=6, ICRIROOHCRHHCHROORRCROOIOOROOI={@ICOIIRIRRICCHHCCHRIHCHIROCOOHO(value={"net/minecraft/resources/ResourceLocation"})}), @HRIIORRRCCIIHRRIOHOHHIHROCIOHI(version=35, ICRIROOHCRHHCHROORRCROOIOOROOI={@ICOIIRIRRICCHHCCHRIHCHIROCOOHO(value={"net/minecraft/resources/Identifier"})})})
+17: public interface HHHIHHHCCHIORIOORIHOICHOORCOOR {
+18:     @CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHOHOHIRCCOIIRIRIHOROIIOCCRHHC={@HRIIORRRCCIIHRRIOHOHHIHROCIOHI(version=0, ICRIROOHCRHHCHROORRCROOIOOROOI={@ICOIIRIRRICCHHCCHRIHCHIROCOOHO(value={"resourceDomain"})}), @HRIIORRRCCIIHRRIOHOHHIHROCIOHI(version=5, ICRIROOHCRHHCHROORRCROOIOOROOI={@ICOIIRIRRICCHHCCHRIHCHIROCOOHO(value={"namespace"})})})
+19:     public String bridge$getDomain();
+20: 
+21:     @CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHOHOHIRCCOIIRIRIHOROIIOCCRHHC={@HRIIORRRCCIIHRRIOHOHHIHROCIOHI(version=0, ICRIROOHCRHHCHROORRCROOIOOROOI={@ICOIIRIRRICCHHCCHRIHCHIROCOOHO(value={"resourcePath"})}), @HRIIORRRCCIIHRRIOHOHHIHROCIOHI(version=5, ICRIROOHCRHHCHROORRCROOIOOROOI={@ICOIIRIRRICCHHCCHRIHCHIROCOOHO(value={"path"})})})
+22:     public String bridge$getPath();
+23: 
+24:     @CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(value="<init>(Ljava/lang/String;Ljava/lang/String;)V")
+25:     @Contract(value="_, _ -> new")
+26:     public static HHHIHHHCCHIORIOORIHOICHOORCOOR create(String string, String string2) {
+27:         throw new CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC();
+28:     }
+29: 
+30:     @CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(RHOHOHIRCCOIIRIRIHOROIIOCCRHHC={@HRIIORRRCCIIHRRIOHOHHIHROCIOHI(version=0, ICRIROOHCRHHCHROORRCROOIOOROOI={@ICOIIRIRRICCHHCCHRIHCHIROCOOHO(value={"<init>(Ljava/lang/String;)V"})}), @HRIIORRRCCIIHRRIOHOHHIHROCIOHI(version=24, ICRIROOHCRHHCHROORRCROOIOOROOI={})})
+31:     @Contract(value="_ -> new")
+32:     public static HHHIHHHCCHIORIOORIHOICHOORCOOR create(String string) {
+33:         String[] stringArray = new String[]{"minecraft", string};
+34:         int n = string.indexOf(58);
+35:         if (n >= 0) {
+36:             stringArray[1] = string.substring(n + 1);
+37:             if (n >= 1) {
+38:                 stringArray[0] = string.substring(0, n);
+39:             }
+40:         }
+41:         return HHHIHHHCCHIORIOORIHOICHOORCOOR.create(stringArray[0], stringArray[1]);
+42:     }
+43: 
+44:     @Contract(value="_, _ -> new")
+45:     public static HHHIHHHCCHIORIOORIHOICHOORCOOR OOOIOHCCCRHHIIRHHIORRIOIRORICO(String string, String string2) {
+46:         if (string.contains(":")) {
+47:             return HHHIHHHCCHIORIOORIHOICHOORCOOR.create(string);
+48:         }
+49:         return HHHIHHHCCHIORIOORIHOICHOORCOOR.create(string2, string);
+50:     }
+51: 
+52:     public static boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(char c) {
+53:         return c >= '0' && c <= '9' || c >= 'a' && c <= 'z' || c == '_' || c == ':' || c == '/' || c == '.' || c == '-';
+54:     }
+55: 
+56:     public static boolean isValidPath(String string) {
+57:         for (int i = 0; i < string.length(); ++i) {
+58:             if (HHHIHHHCCHIORIOORIHOICHOORCOOR.validPathChar(string.charAt(i))) continue;
+59:             return false;
+60:         }
+61:         return true;
+62:     }
+63: 
+64:     public static boolean IRRRICRICIOHRRICOROHRIRIHRIOOI(String string) {
+65:         for (int i = 0; i < string.length(); ++i) {
+66:             if (HHHIHHHCCHIORIOORIHOICHOORCOOR.validNamespaceChar(string.charAt(i))) continue;
+67:             return false;
+68:         }
+69:         return true;
+70:     }
+71: 
+72:     public static boolean validPathChar(char c) {
+73:         return c == '_' || c == '-' || c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '/' || c == '.';
+74:     }
+75: 
+76:     public static boolean validNamespaceChar(char c) {
+77:         return c == '_' || c == '-' || c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '.';
+78:     }
+79: 
+80:     public static boolean ICIRCOCOCIOCCCOHHIHHOIRHICRCHC(String string) {
+81:         String[] stringArray = HHHIHHHCCHIORIOORIHOICHOORCOOR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(string, ':');
+82:         return HHHIHHHCCHIORIOORIHOICHOORCOOR.IRRRICRICIOHRRICOROHRIRIHRIOOI(StringUtils.isEmpty((CharSequence)stringArray[0]) ? "minecraft" : stringArray[0]) && HHHIHHHCCHIORIOORIHOICHOORCOOR.isValidPath(stringArray[1]);
+83:     }
+84: 
+85:     private static String[] CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(String string, char c) {
+86:         String[] stringArray = new String[]{"minecraft", string};
+87:         int n = string.indexOf(c);
+88:         if (n >= 0) {
+89:             stringArray[1] = string.substring(n + 1);
+90:             if (n >= 1) {
+91:                 stringArray[0] = string.substring(0, n);
+92:             }
+93:         }
+94:         return stringArray;
+95:     }
+96: }
+97: 

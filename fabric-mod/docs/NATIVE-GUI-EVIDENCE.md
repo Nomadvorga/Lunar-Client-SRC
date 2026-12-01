@@ -44,6 +44,13 @@ The independently registered web route is in
 The native browser construction above has its own Java mod list and settings
 navigation; it does not obtain its layout from `/hud`.
 
+The [native control ownership map](deobfuscation/NATIVE-SETTINGS-CONTROLS.md)
+separately records 13 option-factory-to-row mappings, render/input source sites,
+and the main-menu `SETTINGS` route through its exact `Options` bridge interface.
+The concrete route implementation and its connection to the general native
+settings panel remain unproven; the local FPS header callback described below
+does not establish that original route.
+
 ### Recovered colors used directly
 
 - Panel outlines `0x601E1E1E`, `0x401E1E1E`; fill `0xB21A1818`.
@@ -163,8 +170,9 @@ alphabetic and explicitly reports the local result count.
   shared `LocalHudSettingsScreen`; Armor Status uses `ArmorStatusSettingsScreen`.
   Playtime is scoped to elapsed time from the current client instance. F3 Display
   and Direction HUD use their source-derived state codecs and native settings
-  pages. Time Changer uses a render-local world-time accessor override and its
-  own atomic config. FPS and every advertised local module now open through the
+  pages. Time Changer currently updates a local world-time accessor override on
+  `END_CLIENT_TICK` and uses its own atomic config; a render-scoped hook is not
+  present in `src`. FPS and every advertised local module now open through the
   same Lunar-native settings shell; each page supplies only its source-backed
   option definition and existing persistence adapter. The FPS editor remains a
   separate native drag/release path. This is not a claim that the complete

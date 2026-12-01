@@ -418,9 +418,10 @@ public class MemberAnnotationIndex {
                     require(seen.add(attribute), "duplicate_parameter_annotation_attribute", "duplicate parameter annotation attribute");
                     String visibility = attribute.equals("RuntimeVisibleParameterAnnotations") ? "visible" : "invisible";
                     int parameters = a.u1();
-                    require(parameters == MemberDescriptor.parameterCount(descriptor), "parameter_count", "parameter annotation count differs from method descriptor");
+                    int descriptorParameters = MemberDescriptor.parameterCount(descriptor);
+                    require(parameters <= descriptorParameters, "parameter_count", "parameter annotation count exceeds method descriptor");
                     for (int parameter = 0; parameter < parameters; parameter++) {
-                        String parameterLocation = "parameter[" + parameter + "]";
+                        String parameterLocation = (parameters == descriptorParameters ? "parameter[" : "parameter_attribute[") + parameter + "]";
                         int annotations = a.u2();
                         for (int j = 0; j < annotations; j++)
                             annotation(a, parameterLocation, visibility, j, null, "", 0);
@@ -866,6 +867,11 @@ public class MemberAnnotationIndex {
                 && listing.contains("AnnotationDefault:"), "independent javap member cross-check");
         check(listing.contains(SECRET) && parsed.values.toString().indexOf(SECRET) < 0 && parsed.defaults.toString().indexOf(SECRET) < 0, "literal redaction");
 
+        byte[] shortParameterAnnotations = parameterAnnotationsFixture(2, 1);
+        Data shortened = new Parser(shortParameterAnnotations, "fixture/ShortParameters.class", 0).parse();
+        check(hasAnnotation(shortened, "parameter_attribute[0]", "visible", "Lfixture/Visible;"),
+                "short parameter annotation table preserves attribute index without guessing descriptor alignment");
+
         List<Spec> specs = new ArrayList<>();
         try (var stream = Files.walk(classes)) {
             for (Path f : stream.filter(Files::isRegularFile).sorted().toList())
@@ -901,6 +907,25 @@ public class MemberAnnotationIndex {
     static boolean hasAnnotation(Data data, String location, String visibility, String descriptor) {
         return data.annotations.stream().anyMatch(r -> r.get(5).equals(location) && r.get(6).equals(visibility) && r.get(8).equals(descriptor));
     }
+
+    static byte[] parameterAnnotationsFixture(int descriptorParameters, int annotatedParameters) throws Exception {
+        Raw raw = new Raw();
+        int attributeName = raw.utf("RuntimeVisibleParameterAnnotations");
+        int methodName = raw.utf("method");
+        StringBuilder descriptor = new StringBuilder("(");
+        for (int i = 0; i < descriptorParameters; i++) descriptor.append('I');
+        descriptor.append(")V");
+        int methodDescriptor = raw.utf(descriptor.toString());
+        byte[] parameterAttribute = binary(out -> {
+            out.writeByte(annotatedParameters);
+            for (int i = 0; i < annotatedParameters; i++) {
+                out.writeShort(1);
+                out.write(raw.ann('c', raw.resource));
+            }
+        });
+        byte[] methodAttribute = binary(out -> { out.writeShort(attributeName); out.writeInt(parameterAttribute.length); out.write(parameterAttribute); });
+        return raw.methodClass(methodName, methodDescriptor, methodAttribute);
+    }
     static boolean hasValue(Data data, String location, String root, String path, String kind, String reference, String constant) {
         return data.values.stream().anyMatch(r -> r.get(5).equals(location) && r.get(8).equals(root) && r.get(9).equals(path)
                 && r.get(10).equals(kind) && r.get(11).equals(reference) && r.get(12).equals(constant));
@@ -930,6 +955,12 @@ public class MemberAnnotationIndex {
             o.writeShort(0); o.writeShort(0); o.writeShort(0); o.writeShort(attrs.size()); for (Attr a : attrs) { o.writeShort(a.name()); o.writeInt(a.bytes().length); o.write(a.bytes()); }
         }); }
         Attr attr(byte[] annotation) throws IOException { return new Attr(visible, binary(o -> { o.writeShort(1); o.write(annotation); })); }
+        byte[] methodClass(int methodName, int methodDescriptor, byte[] attribute) throws IOException { return binary(o -> {
+            o.writeInt(0xcafebabe); o.writeShort(0); o.writeShort(65); o.writeShort(count); poolBytes.writeTo(o);
+            o.writeShort(0x21); o.writeShort(self); o.writeShort(object); o.writeShort(0); o.writeShort(0);
+            o.writeShort(1); o.writeShort(0x0009); o.writeShort(methodName); o.writeShort(methodDescriptor);
+            o.writeShort(1); o.write(attribute); o.writeShort(0);
+        }); }
         byte[] ann(int tag, int index) throws IOException { return binary(o -> { o.writeShort(root); o.writeShort(1); o.writeShort(value); o.writeByte(tag); o.writeShort(index); }); }
     }
     record Attr(int name, byte[] bytes) {}

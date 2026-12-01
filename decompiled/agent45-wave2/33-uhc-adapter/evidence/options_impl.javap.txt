@@ -1,0 +1,997 @@
+public class com.lunarclient.apollo.option.OptionsImpl implements com.lunarclient.apollo.option.Options {
+  protected final java.util.Map<java.lang.String, com.lunarclient.apollo.option.Option<?, ?, ?>> registry;
+    descriptor: Ljava/util/Map;
+
+  protected final java.util.Map<java.lang.String, java.lang.Object> options;
+    descriptor: Ljava/util/Map;
+
+  protected final java.util.Map<java.util.UUID, java.util.Map<java.lang.String, java.lang.Object>> playerOptions;
+    descriptor: Ljava/util/Map;
+
+  private final com.lunarclient.apollo.module.ApolloModule module;
+    descriptor: Lcom/lunarclient/apollo/module/ApolloModule;
+
+  public com.lunarclient.apollo.option.OptionsImpl(com.lunarclient.apollo.module.ApolloModule, java.util.Collection<com.lunarclient.apollo.option.Option<?, ?, ?>>);
+    descriptor: (Lcom/lunarclient/apollo/module/ApolloModule;Ljava/util/Collection;)V
+    Code:
+       0: aload_0
+       1: invokespecial #66                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #28                 // class java/util/HashMap
+       8: dup
+       9: invokespecial #72                 // Method java/util/HashMap."<init>":()V
+      12: putfield      #38                 // Field registry:Ljava/util/Map;
+      15: aload_0
+      16: new           #28                 // class java/util/HashMap
+      19: dup
+      20: invokespecial #72                 // Method java/util/HashMap."<init>":()V
+      23: invokestatic  #71                 // Method java/util/Collections.synchronizedMap:(Ljava/util/Map;)Ljava/util/Map;
+      26: putfield      #36                 // Field options:Ljava/util/Map;
+      29: aload_0
+      30: new           #28                 // class java/util/HashMap
+      33: dup
+      34: invokespecial #72                 // Method java/util/HashMap."<init>":()V
+      37: invokestatic  #71                 // Method java/util/Collections.synchronizedMap:(Ljava/util/Map;)Ljava/util/Map;
+      40: putfield      #37                 // Field playerOptions:Ljava/util/Map;
+      43: aload_0
+      44: aload_1
+      45: putfield      #35                 // Field module:Lcom/lunarclient/apollo/module/ApolloModule;
+      48: aload_2
+      49: invokeinterface #78,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      54: astore_3
+      55: aload_3
+      56: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      61: ifeq          95
+      64: aload_3
+      65: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      70: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      73: astore        4
+      75: aload_0
+      76: getfield      #38                 // Field registry:Ljava/util/Map;
+      79: aload         4
+      81: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      84: aload         4
+      86: invokeinterface #85,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      91: pop
+      92: goto          55
+      95: return
+    LineNumberTable:
+      line 70: 0
+      line 53: 4
+      line 56: 15
+      line 58: 29
+      line 59: 37
+      line 71: 43
+      line 73: 48
+      line 74: 75
+      line 75: 92
+      line 76: 95
+
+  public <T, C extends com.lunarclient.apollo.option.Option<T, ?, ?>> T get(C);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #1                  // String option is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: getfield      #38                 // Field registry:Ljava/util/Map;
+      18: aload_1
+      19: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      22: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      27: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      30: astore_1
+      31: aload_0
+      32: getfield      #36                 // Field options:Ljava/util/Map;
+      35: aload_1
+      36: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      39: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      44: astore_2
+      45: aload_2
+      46: ifnonnull     56
+      49: aload_1
+      50: invokevirtual #49                 // Method com/lunarclient/apollo/option/Option.getDefaultValue:()Ljava/lang/Object;
+      53: goto          57
+      56: aload_2
+      57: areturn
+    LineNumberTable:
+      line 80: 0
+      line 81: 14
+      line 82: 31
+      line 83: 45
+
+  public <T, C extends com.lunarclient.apollo.option.Option<T, ?, ?>> T get(com.lunarclient.apollo.player.ApolloPlayer, C);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #2                  // String player is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     28
+      18: new           #19                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc           #1                  // String option is marked non-null but is null
+      24: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      27: athrow
+      28: aload_0
+      29: getfield      #38                 // Field registry:Ljava/util/Map;
+      32: aload_2
+      33: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      36: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      41: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      44: astore_2
+      45: aload_0
+      46: getfield      #37                 // Field playerOptions:Ljava/util/Map;
+      49: aload_1
+      50: invokeinterface #76,  1           // InterfaceMethod com/lunarclient/apollo/player/ApolloPlayer.getUniqueId:()Ljava/util/UUID;
+      55: invokestatic  #69                 // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+      58: invokeinterface #84,  3           // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      63: checkcast     #31                 // class java/util/Map
+      66: aload_2
+      67: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      70: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      75: astore_3
+      76: aload_3
+      77: ifnonnull     88
+      80: aload_0
+      81: aload_2
+      82: invokevirtual #53                 // Method get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+      85: goto          89
+      88: aload_3
+      89: areturn
+    LineNumberTable:
+      line 88: 0
+      line 89: 28
+      line 90: 45
+      line 91: 76
+
+  public <T, C extends com.lunarclient.apollo.option.Option<T, ?, ?>> java.util.Optional<T> getDirect(C);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;)Ljava/util/Optional;
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #1                  // String option is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: getfield      #38                 // Field registry:Ljava/util/Map;
+      18: aload_1
+      19: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      22: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      27: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      30: astore_1
+      31: aload_0
+      32: getfield      #36                 // Field options:Ljava/util/Map;
+      35: aload_1
+      36: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      39: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      44: astore_2
+      45: aload_2
+      46: ifnonnull     55
+      49: invokestatic  #74                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+      52: goto          59
+      55: aload_2
+      56: invokestatic  #75                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      59: areturn
+    LineNumberTable:
+      line 96: 0
+      line 97: 14
+      line 98: 31
+      line 99: 45
+
+  public <T, C extends com.lunarclient.apollo.option.Option<T, ?, ?>> java.util.Optional<T> getDirect(com.lunarclient.apollo.player.ApolloPlayer, C);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;)Ljava/util/Optional;
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #2                  // String player is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     28
+      18: new           #19                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc           #1                  // String option is marked non-null but is null
+      24: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      27: athrow
+      28: aload_0
+      29: getfield      #38                 // Field registry:Ljava/util/Map;
+      32: aload_2
+      33: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      36: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      41: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      44: astore_2
+      45: aload_0
+      46: getfield      #37                 // Field playerOptions:Ljava/util/Map;
+      49: aload_1
+      50: invokeinterface #76,  1           // InterfaceMethod com/lunarclient/apollo/player/ApolloPlayer.getUniqueId:()Ljava/util/UUID;
+      55: invokestatic  #69                 // Method java/util/Collections.emptyMap:()Ljava/util/Map;
+      58: invokeinterface #84,  3           // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      63: checkcast     #31                 // class java/util/Map
+      66: aload_2
+      67: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      70: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      75: astore_3
+      76: aload_3
+      77: ifnonnull     88
+      80: aload_0
+      81: aload_2
+      82: invokevirtual #54                 // Method getDirect:(Lcom/lunarclient/apollo/option/Option;)Ljava/util/Optional;
+      85: goto          92
+      88: aload_3
+      89: invokestatic  #75                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      92: areturn
+    LineNumberTable:
+      line 104: 0
+      line 105: 28
+      line 106: 45
+      line 107: 76
+
+  public <T> void set(com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #1                  // String option is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: getfield      #38                 // Field registry:Ljava/util/Map;
+      18: aload_1
+      19: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      22: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      27: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      30: astore_1
+      31: aload_2
+      32: ifnonnull     42
+      35: aload_1
+      36: invokevirtual #49                 // Method com/lunarclient/apollo/option/Option.getDefaultValue:()Ljava/lang/Object;
+      39: goto          43
+      42: aload_2
+      43: astore_3
+      44: aload_0
+      45: aload_1
+      46: aconst_null
+      47: aload_3
+      48: invokevirtual #62                 // Method postEvent:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)Z
+      51: ifeq          55
+      54: return
+      55: aload_3
+      56: aload_1
+      57: invokevirtual #49                 // Method com/lunarclient/apollo/option/Option.getDefaultValue:()Ljava/lang/Object;
+      60: invokestatic  #73                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      63: ifeq          84
+      66: aload_0
+      67: getfield      #36                 // Field options:Ljava/util/Map;
+      70: aload_1
+      71: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      74: invokeinterface #86,  2           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      79: astore        4
+      81: goto          100
+      84: aload_0
+      85: getfield      #36                 // Field options:Ljava/util/Map;
+      88: aload_1
+      89: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      92: aload_2
+      93: invokeinterface #85,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      98: astore        4
+     100: aload         4
+     102: aload_2
+     103: invokestatic  #73                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     106: ifne          116
+     109: aload_0
+     110: aload_1
+     111: aconst_null
+     112: aload_3
+     113: invokevirtual #63                 // Method postPacket:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)V
+     116: return
+    LineNumberTable:
+      line 111: 0
+      line 112: 14
+      line 113: 31
+      line 114: 44
+      line 115: 54
+      line 119: 55
+      line 120: 66
+      line 122: 84
+      line 125: 100
+      line 126: 109
+      line 128: 116
+
+  public <T> void set(com.lunarclient.apollo.player.ApolloPlayer, com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #2                  // String player is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     28
+      18: new           #19                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc           #1                  // String option is marked non-null but is null
+      24: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      27: athrow
+      28: aload_0
+      29: getfield      #38                 // Field registry:Ljava/util/Map;
+      32: aload_2
+      33: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      36: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      41: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      44: astore_2
+      45: aload_0
+      46: aload_2
+      47: invokevirtual #53                 // Method get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+      50: astore        4
+      52: aload_3
+      53: ifnonnull     61
+      56: aload         4
+      58: goto          62
+      61: aload_3
+      62: astore        5
+      64: aload_0
+      65: aload_2
+      66: aload_1
+      67: aload         5
+      69: invokevirtual #62                 // Method postEvent:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)Z
+      72: ifeq          76
+      75: return
+      76: aload_3
+      77: aload         4
+      79: invokestatic  #73                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      82: ifeq          122
+      85: aload_0
+      86: getfield      #37                 // Field playerOptions:Ljava/util/Map;
+      89: aload_1
+      90: invokeinterface #76,  1           // InterfaceMethod com/lunarclient/apollo/player/ApolloPlayer.getUniqueId:()Ljava/util/UUID;
+      95: invokedynamic #91,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+     100: invokeinterface #82,  3           // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+     105: checkcast     #31                 // class java/util/Map
+     108: aload_2
+     109: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+     112: invokeinterface #86,  2           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+     117: astore        6
+     119: goto          157
+     122: aload_0
+     123: getfield      #37                 // Field playerOptions:Ljava/util/Map;
+     126: aload_1
+     127: invokeinterface #76,  1           // InterfaceMethod com/lunarclient/apollo/player/ApolloPlayer.getUniqueId:()Ljava/util/UUID;
+     132: invokedynamic #92,  0             // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+     137: invokeinterface #82,  3           // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+     142: checkcast     #31                 // class java/util/Map
+     145: aload_2
+     146: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+     149: aload_3
+     150: invokeinterface #85,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     155: astore        6
+     157: aload         6
+     159: aload_3
+     160: invokestatic  #73                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     163: ifne          174
+     166: aload_0
+     167: aload_2
+     168: aload_1
+     169: aload         5
+     171: invokevirtual #63                 // Method postPacket:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)V
+     174: return
+    LineNumberTable:
+      line 131: 0
+      line 132: 28
+      line 133: 45
+      line 134: 52
+      line 135: 64
+      line 136: 75
+      line 140: 76
+      line 141: 85
+      line 142: 109
+      line 144: 122
+      line 145: 146
+      line 148: 157
+      line 149: 166
+      line 151: 174
+
+  public <T> void add(com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #1                  // String option is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     28
+      18: new           #19                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc           #4                  // String value is marked non-null but is null
+      24: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      27: athrow
+      28: aload_0
+      29: getfield      #38                 // Field registry:Ljava/util/Map;
+      32: aload_1
+      33: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      36: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      41: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      44: astore_1
+      45: aload_0
+      46: aload_1
+      47: aconst_null
+      48: aload_2
+      49: invokevirtual #62                 // Method postEvent:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)Z
+      52: ifeq          56
+      55: return
+      56: aload_0
+      57: getfield      #36                 // Field options:Ljava/util/Map;
+      60: aload_1
+      61: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      64: aload_2
+      65: invokeinterface #85,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      70: astore_3
+      71: aload_3
+      72: aload_2
+      73: invokestatic  #73                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      76: ifne          86
+      79: aload_0
+      80: aload_1
+      81: aconst_null
+      82: aload_2
+      83: invokevirtual #63                 // Method postPacket:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)V
+      86: return
+    LineNumberTable:
+      line 154: 0
+      line 155: 28
+      line 156: 45
+      line 157: 55
+      line 160: 56
+      line 162: 71
+      line 163: 79
+      line 165: 86
+
+  public <T> void add(com.lunarclient.apollo.player.ApolloPlayer, com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #2                  // String player is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     28
+      18: new           #19                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc           #1                  // String option is marked non-null but is null
+      24: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      27: athrow
+      28: aload_3
+      29: ifnonnull     42
+      32: new           #19                 // class java/lang/NullPointerException
+      35: dup
+      36: ldc           #4                  // String value is marked non-null but is null
+      38: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      41: athrow
+      42: aload_0
+      43: getfield      #38                 // Field registry:Ljava/util/Map;
+      46: aload_2
+      47: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      50: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      55: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      58: astore_2
+      59: aload_0
+      60: aload_2
+      61: aload_1
+      62: aload_3
+      63: invokevirtual #62                 // Method postEvent:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)Z
+      66: ifeq          70
+      69: return
+      70: aload_0
+      71: getfield      #37                 // Field playerOptions:Ljava/util/Map;
+      74: aload_1
+      75: invokeinterface #76,  1           // InterfaceMethod com/lunarclient/apollo/player/ApolloPlayer.getUniqueId:()Ljava/util/UUID;
+      80: invokedynamic #93,  0             // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+      85: invokeinterface #82,  3           // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+      90: checkcast     #31                 // class java/util/Map
+      93: aload_2
+      94: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      97: aload_3
+      98: invokeinterface #85,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     103: astore        4
+     105: aload         4
+     107: aload_3
+     108: invokestatic  #73                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     111: ifne          121
+     114: aload_0
+     115: aload_2
+     116: aload_1
+     117: aload_3
+     118: invokevirtual #63                 // Method postPacket:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)V
+     121: return
+    LineNumberTable:
+      line 168: 0
+      line 169: 42
+      line 170: 59
+      line 171: 69
+      line 174: 70
+      line 175: 94
+      line 177: 105
+      line 178: 114
+      line 180: 121
+
+  public <T> void remove(com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #1                  // String option is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_0
+      15: getfield      #38                 // Field registry:Ljava/util/Map;
+      18: aload_1
+      19: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      22: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      27: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      30: astore_1
+      31: aload_0
+      32: aload_1
+      33: aconst_null
+      34: aload_1
+      35: invokevirtual #49                 // Method com/lunarclient/apollo/option/Option.getDefaultValue:()Ljava/lang/Object;
+      38: invokevirtual #62                 // Method postEvent:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)Z
+      41: ifeq          45
+      44: return
+      45: aload_0
+      46: getfield      #36                 // Field options:Ljava/util/Map;
+      49: aload_1
+      50: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      53: aload_2
+      54: invokeinterface #87,  3           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      59: ifeq          72
+      62: aload_0
+      63: aload_1
+      64: aconst_null
+      65: aload_1
+      66: invokevirtual #49                 // Method com/lunarclient/apollo/option/Option.getDefaultValue:()Ljava/lang/Object;
+      69: invokevirtual #63                 // Method postPacket:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)V
+      72: return
+    LineNumberTable:
+      line 183: 0
+      line 184: 14
+      line 185: 31
+      line 186: 44
+      line 189: 45
+      line 190: 62
+      line 192: 72
+
+  public <T> void remove(com.lunarclient.apollo.player.ApolloPlayer, com.lunarclient.apollo.option.Option<?, ?, ?>, T);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #2                  // String player is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     28
+      18: new           #19                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc           #1                  // String option is marked non-null but is null
+      24: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      27: athrow
+      28: aload_0
+      29: getfield      #38                 // Field registry:Ljava/util/Map;
+      32: aload_2
+      33: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      36: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      41: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      44: astore_2
+      45: aload_0
+      46: aload_2
+      47: aload_1
+      48: aload_0
+      49: aload_2
+      50: invokevirtual #53                 // Method get:(Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+      53: invokevirtual #62                 // Method postEvent:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)Z
+      56: ifeq          60
+      59: return
+      60: aload_0
+      61: getfield      #37                 // Field playerOptions:Ljava/util/Map;
+      64: aload_1
+      65: invokeinterface #76,  1           // InterfaceMethod com/lunarclient/apollo/player/ApolloPlayer.getUniqueId:()Ljava/util/UUID;
+      70: invokedynamic #94,  0             // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+      75: invokeinterface #82,  3           // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+      80: checkcast     #31                 // class java/util/Map
+      83: aload_2
+      84: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      87: aload_3
+      88: invokeinterface #87,  3           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      93: ifeq          106
+      96: aload_0
+      97: aload_2
+      98: aload_1
+      99: aload_2
+     100: invokevirtual #49                 // Method com/lunarclient/apollo/option/Option.getDefaultValue:()Ljava/lang/Object;
+     103: invokevirtual #63                 // Method postPacket:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)V
+     106: return
+    LineNumberTable:
+      line 195: 0
+      line 196: 28
+      line 197: 45
+      line 198: 59
+      line 201: 60
+      line 202: 96
+      line 204: 106
+
+  public <T> void replace(com.lunarclient.apollo.option.Option<?, ?, ?>, java.util.function.BiFunction<com.lunarclient.apollo.option.Option<?, ?, ?>, T, T>);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;Ljava/util/function/BiFunction;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #1                  // String option is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     28
+      18: new           #19                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc           #3                  // String remappingFunction is marked non-null but is null
+      24: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      27: athrow
+      28: aload_0
+      29: getfield      #38                 // Field registry:Ljava/util/Map;
+      32: aload_1
+      33: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      36: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      41: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      44: astore_3
+      45: aload_0
+      46: getfield      #36                 // Field options:Ljava/util/Map;
+      49: aload_0
+      50: aload_2
+      51: aload_3
+      52: invokedynamic #95,  0             // InvokeDynamic #4:apply:(Lcom/lunarclient/apollo/option/OptionsImpl;Ljava/util/function/BiFunction;Lcom/lunarclient/apollo/option/Option;)Ljava/util/function/BiFunction;
+      57: invokeinterface #88,  2           // InterfaceMethod java/util/Map.replaceAll:(Ljava/util/function/BiFunction;)V
+      62: return
+    LineNumberTable:
+      line 208: 0
+      line 209: 28
+      line 210: 45
+      line 226: 62
+
+  public <T> void replace(com.lunarclient.apollo.player.ApolloPlayer, com.lunarclient.apollo.option.Option<?, ?, ?>, java.util.function.BiFunction<com.lunarclient.apollo.option.Option<?, ?, ?>, T, T>);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;Ljava/util/function/BiFunction;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #19                 // class java/lang/NullPointerException
+       7: dup
+       8: ldc           #2                  // String player is marked non-null but is null
+      10: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_2
+      15: ifnonnull     28
+      18: new           #19                 // class java/lang/NullPointerException
+      21: dup
+      22: ldc           #1                  // String option is marked non-null but is null
+      24: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      27: athrow
+      28: aload_3
+      29: ifnonnull     42
+      32: new           #19                 // class java/lang/NullPointerException
+      35: dup
+      36: ldc           #3                  // String remappingFunction is marked non-null but is null
+      38: invokespecial #65                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      41: athrow
+      42: aload_0
+      43: getfield      #38                 // Field registry:Ljava/util/Map;
+      46: aload_2
+      47: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+      50: invokeinterface #83,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      55: checkcast     #13                 // class com/lunarclient/apollo/option/Option
+      58: astore        4
+      60: aload_0
+      61: getfield      #37                 // Field playerOptions:Ljava/util/Map;
+      64: aload_1
+      65: invokeinterface #76,  1           // InterfaceMethod com/lunarclient/apollo/player/ApolloPlayer.getUniqueId:()Ljava/util/UUID;
+      70: invokedynamic #96,  0             // InvokeDynamic #5:apply:()Ljava/util/function/Function;
+      75: invokeinterface #82,  3           // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+      80: checkcast     #31                 // class java/util/Map
+      83: aload_0
+      84: aload_3
+      85: aload         4
+      87: aload_1
+      88: invokedynamic #97,  0             // InvokeDynamic #6:apply:(Lcom/lunarclient/apollo/option/OptionsImpl;Ljava/util/function/BiFunction;Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;)Ljava/util/function/BiFunction;
+      93: invokeinterface #88,  2           // InterfaceMethod java/util/Map.replaceAll:(Ljava/util/function/BiFunction;)V
+      98: return
+    LineNumberTable:
+      line 230: 0
+      line 231: 42
+      line 232: 60
+      line 233: 93
+      line 249: 98
+
+  public <T, C extends com.lunarclient.apollo.option.Option<T, ?, ?>> void register(C);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;)V
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field registry:Ljava/util/Map;
+       4: aload_1
+       5: invokevirtual #50                 // Method com/lunarclient/apollo/option/Option.getKey:()Ljava/lang/String;
+       8: aload_1
+       9: invokeinterface #85,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      14: pop
+      15: return
+    LineNumberTable:
+      line 253: 0
+      line 254: 15
+
+  public java.util.Iterator<com.lunarclient.apollo.option.Option<?, ?, ?>> iterator();
+    descriptor: ()Ljava/util/Iterator;
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field registry:Ljava/util/Map;
+       4: invokeinterface #89,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       9: invokeinterface #78,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      14: areturn
+    LineNumberTable:
+      line 258: 0
+
+  protected boolean postEvent(com.lunarclient.apollo.option.Option<?, ?, ?>, com.lunarclient.apollo.player.ApolloPlayer, java.lang.Object);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)Z
+    Code:
+       0: invokestatic  #41                 // Method com/lunarclient/apollo/event/EventBus.getBus:()Lcom/lunarclient/apollo/event/EventBus;
+       3: new           #10                 // class com/lunarclient/apollo/event/option/ApolloUpdateOptionEvent
+       6: dup
+       7: aload_0
+       8: aload_2
+       9: aload_1
+      10: aload_3
+      11: invokespecial #45                 // Method com/lunarclient/apollo/event/option/ApolloUpdateOptionEvent."<init>":(Lcom/lunarclient/apollo/option/Options;Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V
+      14: invokevirtual #42                 // Method com/lunarclient/apollo/event/EventBus.post:(Lcom/lunarclient/apollo/event/Event;)Lcom/lunarclient/apollo/event/EventBus$EventResult;
+      17: astore        4
+      19: aload         4
+      21: invokevirtual #44                 // Method com/lunarclient/apollo/event/EventBus$EventResult.getThrowing:()Ljava/util/List;
+      24: invokeinterface #81,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      29: astore        5
+      31: aload         5
+      33: invokeinterface #79,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      38: ifeq          61
+      41: aload         5
+      43: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      48: checkcast     #22                 // class java/lang/Throwable
+      51: astore        6
+      53: aload         6
+      55: invokevirtual #67                 // Method java/lang/Throwable.printStackTrace:()V
+      58: goto          31
+      61: aload         4
+      63: invokevirtual #43                 // Method com/lunarclient/apollo/event/EventBus$EventResult.getEvent:()Lcom/lunarclient/apollo/event/Event;
+      66: checkcast     #10                 // class com/lunarclient/apollo/event/option/ApolloUpdateOptionEvent
+      69: invokevirtual #46                 // Method com/lunarclient/apollo/event/option/ApolloUpdateOptionEvent.isCancelled:()Z
+      72: ireturn
+    LineNumberTable:
+      line 262: 0
+      line 263: 14
+      line 265: 19
+      line 266: 53
+      line 267: 58
+      line 269: 61
+
+  protected void postPacket(com.lunarclient.apollo.option.Option<?, ?, ?>, com.lunarclient.apollo.player.ApolloPlayer, java.lang.Object);
+    descriptor: (Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)V
+    Code:
+       0: aload_1
+       1: invokevirtual #52                 // Method com/lunarclient/apollo/option/Option.isNotify:()Z
+       4: ifne          8
+       7: return
+       8: aload_2
+       9: ifnonnull     23
+      12: invokestatic  #40                 // Method com/lunarclient/apollo/Apollo.getPlayerManager:()Lcom/lunarclient/apollo/player/ApolloPlayerManager;
+      15: invokeinterface #77,  1           // InterfaceMethod com/lunarclient/apollo/player/ApolloPlayerManager.getPlayers:()Ljava/util/Collection;
+      20: goto          27
+      23: aload_2
+      24: invokestatic  #70                 // Method java/util/Collections.singleton:(Ljava/lang/Object;)Ljava/util/Set;
+      27: astore        4
+      29: invokestatic  #39                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
+      32: aload_1
+      33: invokevirtual #51                 // Method com/lunarclient/apollo/option/Option.getTypeToken:()Lio/leangen/geantyref/TypeToken;
+      36: invokevirtual #64                 // Method io/leangen/geantyref/TypeToken.getType:()Ljava/lang/reflect/Type;
+      39: aload_3
+      40: invokestatic  #48                 // Method com/lunarclient/apollo/network/NetworkOptions.wrapValue:(Lcom/google/protobuf/Value$Builder;Ljava/lang/reflect/Type;Ljava/lang/Object;)Lcom/google/protobuf/Value;
+      43: astore        5
+      45: aload_0
+      46: getfield      #35                 // Field module:Lcom/lunarclient/apollo/module/ApolloModule;
+      49: aload_1
+      50: aload         5
+      52: aload         4
+      54: invokestatic  #47                 // Method com/lunarclient/apollo/network/NetworkOptions.sendOption:(Lcom/lunarclient/apollo/module/ApolloModule;Lcom/lunarclient/apollo/option/Option;Lcom/google/protobuf/Value;Ljava/lang/Iterable;)V
+      57: return
+    LineNumberTable:
+      line 273: 0
+      line 274: 7
+      line 277: 8
+      line 278: 15
+      line 280: 29
+      line 281: 45
+      line 282: 57
+
+  public java.util.Map<java.lang.String, com.lunarclient.apollo.option.Option<?, ?, ?>> getRegistry();
+    descriptor: ()Ljava/util/Map;
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field registry:Ljava/util/Map;
+       4: areturn
+    LineNumberTable:
+      line 53: 0
+
+  public java.util.Map<java.util.UUID, java.util.Map<java.lang.String, java.lang.Object>> getPlayerOptions();
+    descriptor: ()Ljava/util/Map;
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field playerOptions:Ljava/util/Map;
+       4: areturn
+    LineNumberTable:
+      line 58: 0
+
+  private java.lang.Object lambda$replace$6(java.util.function.BiFunction, com.lunarclient.apollo.option.Option, com.lunarclient.apollo.player.ApolloPlayer, java.lang.String, java.lang.Object);
+    descriptor: (Ljava/util/function/BiFunction;Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload         5
+       4: invokeinterface #90,  3           // InterfaceMethod java/util/function/BiFunction.apply:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       9: astore        6
+      11: aload         6
+      13: ifnonnull     22
+      16: aload_2
+      17: invokevirtual #49                 // Method com/lunarclient/apollo/option/Option.getDefaultValue:()Ljava/lang/Object;
+      20: astore        6
+      22: aload_0
+      23: aload_2
+      24: aload_3
+      25: aload         6
+      27: invokevirtual #62                 // Method postEvent:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)Z
+      30: ifeq          35
+      33: aconst_null
+      34: areturn
+      35: aload         5
+      37: aload         6
+      39: invokestatic  #73                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      42: ifne          53
+      45: aload_0
+      46: aload_2
+      47: aload_3
+      48: aload         6
+      50: invokevirtual #63                 // Method postPacket:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)V
+      53: aload         6
+      55: areturn
+    LineNumberTable:
+      line 234: 0
+      line 235: 11
+      line 236: 16
+      line 239: 22
+      line 240: 33
+      line 243: 35
+      line 244: 45
+      line 247: 53
+
+  private static java.util.Map lambda$replace$5(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)Ljava/util/Map;
+    Code:
+       0: new           #28                 // class java/util/HashMap
+       3: dup
+       4: invokespecial #72                 // Method java/util/HashMap."<init>":()V
+       7: invokestatic  #71                 // Method java/util/Collections.synchronizedMap:(Ljava/util/Map;)Ljava/util/Map;
+      10: areturn
+    LineNumberTable:
+      line 232: 0
+
+  private java.lang.Object lambda$replace$4(java.util.function.BiFunction, com.lunarclient.apollo.option.Option, java.lang.String, java.lang.Object);
+    descriptor: (Ljava/util/function/BiFunction;Lcom/lunarclient/apollo/option/Option;Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload         4
+       4: invokeinterface #90,  3           // InterfaceMethod java/util/function/BiFunction.apply:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       9: astore        5
+      11: aload         5
+      13: ifnonnull     22
+      16: aload_2
+      17: invokevirtual #49                 // Method com/lunarclient/apollo/option/Option.getDefaultValue:()Ljava/lang/Object;
+      20: astore        5
+      22: aload_0
+      23: aload_2
+      24: aconst_null
+      25: aload         5
+      27: invokevirtual #62                 // Method postEvent:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)Z
+      30: ifeq          35
+      33: aconst_null
+      34: areturn
+      35: aload         4
+      37: aload         5
+      39: invokestatic  #73                 // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      42: ifne          53
+      45: aload_0
+      46: aload_2
+      47: aconst_null
+      48: aload         5
+      50: invokevirtual #63                 // Method postPacket:(Lcom/lunarclient/apollo/option/Option;Lcom/lunarclient/apollo/player/ApolloPlayer;Ljava/lang/Object;)V
+      53: aload         5
+      55: areturn
+    LineNumberTable:
+      line 211: 0
+      line 212: 11
+      line 213: 16
+      line 216: 22
+      line 217: 33
+      line 220: 35
+      line 221: 45
+      line 224: 53
+
+  private static java.util.Map lambda$remove$3(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)Ljava/util/Map;
+    Code:
+       0: new           #28                 // class java/util/HashMap
+       3: dup
+       4: invokespecial #72                 // Method java/util/HashMap."<init>":()V
+       7: invokestatic  #71                 // Method java/util/Collections.synchronizedMap:(Ljava/util/Map;)Ljava/util/Map;
+      10: areturn
+    LineNumberTable:
+      line 201: 0
+
+  private static java.util.Map lambda$add$2(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)Ljava/util/Map;
+    Code:
+       0: new           #28                 // class java/util/HashMap
+       3: dup
+       4: invokespecial #72                 // Method java/util/HashMap."<init>":()V
+       7: invokestatic  #71                 // Method java/util/Collections.synchronizedMap:(Ljava/util/Map;)Ljava/util/Map;
+      10: areturn
+    LineNumberTable:
+      line 174: 0
+
+  private static java.util.Map lambda$set$1(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)Ljava/util/Map;
+    Code:
+       0: new           #28                 // class java/util/HashMap
+       3: dup
+       4: invokespecial #72                 // Method java/util/HashMap."<init>":()V
+       7: invokestatic  #71                 // Method java/util/Collections.synchronizedMap:(Ljava/util/Map;)Ljava/util/Map;
+      10: areturn
+    LineNumberTable:
+      line 144: 0
+
+  private static java.util.Map lambda$set$0(java.util.UUID);
+    descriptor: (Ljava/util/UUID;)Ljava/util/Map;
+    Code:
+       0: new           #28                 // class java/util/HashMap
+       3: dup
+       4: invokespecial #72                 // Method java/util/HashMap."<init>":()V
+       7: invokestatic  #71                 // Method java/util/Collections.synchronizedMap:(Ljava/util/Map;)Ljava/util/Map;
+      10: areturn
+    LineNumberTable:
+      line 141: 0
+}

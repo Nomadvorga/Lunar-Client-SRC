@@ -1,0 +1,78 @@
+{
+  "schema": "wave4-bounded-recovery-result-v1",
+  "task": 17,
+  "scope": "17-recipients-async",
+  "status": "ZERO_RESULT",
+  "qualifiedCompleteSourceOwners": 0,
+  "selectedOwners": [],
+  "boundedInventoryOwners": [
+    {
+      "owner": "com/lunarclient/apollo/recipients/Recipients",
+      "source": "com/lunarclient/apollo/recipients/Recipients.java",
+      "entry": "com/lunarclient/apollo/recipients/Recipients.class",
+      "closureCount": 1,
+      "disposition": "EXCLUDED_CURRENT_ADMISSION_OR_RESERVATION",
+      "attempted": false
+    },
+    {
+      "owner": "com/lunarclient/apollo/recipients/ForwardingRecipients",
+      "source": "com/lunarclient/apollo/recipients/ForwardingRecipients.java",
+      "entry": "com/lunarclient/apollo/recipients/ForwardingRecipients.class",
+      "closureCount": 1,
+      "disposition": "PRIOR_FAILURE_BOUNDED_RETRY_REJECTED",
+      "attempted": true,
+      "compilerVariants": ["jdk8", "jdk21"],
+      "strictVerifierRuns": 4,
+      "matched": 0,
+      "mismatched": 4
+    },
+    {
+      "owner": "com/lunarclient/apollo/async/Handler",
+      "source": "com/lunarclient/apollo/async/Handler.java",
+      "entry": "com/lunarclient/apollo/async/Handler.class",
+      "closureCount": 1,
+      "disposition": "EXCLUDED_CURRENT_ADMISSION_OR_RESERVATION",
+      "attempted": false
+    },
+    {
+      "owner": "com/lunarclient/apollo/async/Future",
+      "source": "com/lunarclient/apollo/async/Future.java",
+      "entry": "com/lunarclient/apollo/async/Future.class",
+      "closureCount": 1,
+      "disposition": "EXCLUDED_CURRENT_ADMISSION_OR_RESERVATION",
+      "attempted": false
+    },
+    {
+      "owner": "com/lunarclient/apollo/async/future/UncertainFuture",
+      "source": "com/lunarclient/apollo/async/future/UncertainFuture.java",
+      "entry": "com/lunarclient/apollo/async/future/UncertainFuture.class",
+      "closureCount": 1,
+      "disposition": "EXCLUDED_CURRENT_ADMISSION_OR_RESERVATION",
+      "attempted": false
+    }
+  ],
+  "originalJar": {
+    "path": "lunar-original.jar",
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "retryHypothesis": "Changing the Java 8 target compiler from JDK 8 to JDK 21 could reproduce the original StackMapTable frame layout.",
+  "retryConclusion": "The hypothesis was not supported: both compiler variants produced the same structural mismatch under both unchanged verifiers.",
+  "strictReports": [
+    "evidence/strict/current-jdk8.json",
+    "evidence/strict/current-jdk21.json",
+    "evidence/strict/historical-jdk8.json",
+    "evidence/strict/historical-jdk21.json"
+  ],
+  "compilerReceipts": [
+    "evidence/commands/jdk8-compile.receipt.json",
+    "evidence/commands/jdk21-compile.receipt.json"
+  ],
+  "originalClosure": "evidence/original/owner-closure.json",
+  "compilerProvenance": "evidence/compiler-provenance.json",
+  "limitations": [
+    "No source-text or byte-identity claim",
+    "No runtime, target/client, native, or class-initialization execution",
+    "No whole-client readiness claim",
+    "No admission or shared-tool modification"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "independent-roundtrip-orchestrator-audit-v1",
+  "date": "2026-11-30",
+  "verdict": "STATIC_RETENTION_SUPPORTED_OPTIMIZED_REPLAY_UNVERIFIED_WHOLE_WRAPPER_GAIN_UNMEASURED",
+  "writes_only_under": "decompiled/roundtrip-candidates/review-accel-roundtrip-orchestrator-independent",
+  "project_execution": {
+    "javac": 0,
+    "strict_oracle": 0,
+    "git_write": 0,
+    "transforms": 0,
+    "accidental_read_only_git_discovery": 1,
+    "downloads": 0,
+    "targets": 0,
+    "shared_edits": 0
+  },
+  "syntax": {
+    "parse_errors": 0,
+    "method": "System.Management.Automation.Language.Parser.ParseFile",
+    "token_count": 1307
+  },
+  "sources": [
+    {
+      "bytes": 7814,
+      "path": "fabric-mod/tools/deobfuscation/Run-OriginalRoundtrip.ps1",
+      "sha256": "5e892363f26898760ab044fe4791692c5484b3d4045a6882bf6f7a9984d0a7e6",
+      "role": "published optimized script"
+    },
+    {
+      "bytes": 7870,
+      "path": "fabric-mod/build/deobfuscation/join-checks-98371bc4/fixture/fabric-mod/tools/deobfuscation/Run-OriginalRoundtrip.ps1",
+      "sha256": "0a5bde9b32c92b990fb40aade40b805d95e1365bedd414734820107279f66257",
+      "role": "saved pre-optimization comparison fixture"
+    }
+  ],
+  "saved_evidence": [
+    {
+      "observation": "3 selected, 2 structural matches, 1 verification failure, all_selected=false, tool_sources_unchanged=true",
+      "bytes": 1562,
+      "path": "fabric-mod/build/deobfuscation/roundtrip-self-test-18222474843740290416/fabric-mod/build/deobfuscation/original-roundtrip/20261129-165042-5ecc92a9/summary.json",
+      "sha256": "7f49b730ef3cbdf9584e553cd31b843ce3bc18352ff211ce1ec6463c1c7cac84"
+    },
+    {
+      "observation": "6 checks passed, 0 failed, target_classes_executed=false",
+      "bytes": 721,
+      "path": "fabric-mod/build/deobfuscation/join-checks-98371bc4/checks.json",
+      "sha256": "a7f22ac5b0e650d44a7fb18d4c72e4109fe5dc635c88d42270e33db7345f5f26"
+    },
+    {
+      "observation": "10 checks passed, whole_client_parity=false; historical receipt, not a published-wrapper replay",
+      "bytes": 42,
+      "path": "fabric-mod/build/deobfuscation/roundtrip-self-test-18222474843740290416/self-test.json",
+      "sha256": "8d17cbfe9938176e89cf9709be8a9f1d8db905c630069d5e21064a4cb61a0d4c"
+    }
+  ],
+  "independent_checks": {
+    "powershell_version": "7.6.10",
+    "command_exit": 0,
+    "hash_checks_passed": 3,
+    "json_value_checks_passed": 40,
+    "pinned_files": 117,
+    "saved_run_matches_baseline": true,
+    "saved_run_matches_published": false,
+    "result": {
+      "path": "decompiled/roundtrip-candidates/review-accel-roundtrip-orchestrator-independent/check-results.json",
+      "bytes": 41685,
+      "sha256": "f0f1340b331f5a914a1ad2835f3650519acf9dbe15ad3366d123da7316453e98"
+    },
+    "check_script": {
+      "path": "decompiled/roundtrip-candidates/review-accel-roundtrip-orchestrator-independent/verify-readonly.ps1",
+      "bytes": 4849,
+      "sha256": "e7111321d61ab6507f14880e84946fc2572ea7655fbc9fbc297e68725f91e06b"
+    }
+  },
+  "performance": {
+    "reason": "No saved comparable whole-wrapper timing receipt found; parser-only benchmark is out of scope",
+    "measured": false,
+    "whole_wrapper_gain": null
+  },
+  "equivalence_scope": [
+    "validation",
+    "hashes",
+    "manifest/report/comparison JSON parsing",
+    "native command arguments",
+    "launcher logs",
+    "process exit capture",
+    "status/exit classification",
+    "error/missing-report paths",
+    "summary outputs"
+  ]
+}

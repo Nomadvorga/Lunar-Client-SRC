@@ -1,11 +1,90 @@
 # Ninth-cycle independent admissions — 2026-11-30
 
-Verified ninth-, tenth- and eleventh-campaign admissions have added **150 new classes: 47 ordinary and 103 adapted**
-from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is
-**652 classes: 326 ordinary and 326 adapted**, approximately 3.74% of the 17,432 main-JAR
+Verified admissions through record021 have added **203 new classes: 80 ordinary and 123 adapted**
+from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network, render/resource and Apollo cosmetic-option proposals. The current disjoint total is
+**705 classes: 359 ordinary and 346 adapted**, approximately 4.04% of the 17,432 main-JAR
 class entries under `resolved-class-structure-v1`. Overall readiness is unknown.
 This is an incremental admission; the latest complete fifteen-workstream
 checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities.
+
+## December 1: event payloads and wave2 source owners
+
+The [sixteenth admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-016.json)
+adds eleven event-payload classes, five ordinary and six adapted, in two complete
+source owners. The coordinator checked the256-file proposal seal,305 independent
+review pins, contribution hashes and disjointness, preserving the saved strict11/11
+result and existing adaptations. It did not replay the compiler or verifier. The
+resulting historical total was663.
+
+The [seventeenth admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-017.json)
+adds four ordinary singleton helpers from Direction HUD, Chunk Borders, event
+support and cosmetic resource handles. Independent isolated compilation reproduced
+all four worker output hashes; both unchanged verifier versions returned MATCH
+for each helper, eight strict comparisons in total. The coordinator sealed95 files
+and reconstructed the667-identity union. Genuine compile-only suppliers and the
+lookup-only compiler namespace view contribute no recovered identities.
+
+The [eighteenth admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-018.json)
+adds one ordinary F3 profiler-list helper, independently recompiled through the
+unchanged lookup-filtering compiler helper. Both unchanged strict verifiers MATCH.
+The sealed123-file review also preserves a failed direct-javac F3 namespace probe
+and a numeric-utility probe with eight StackMapTable differences. That numeric
+utility contributes zero identities. The total after018 was668; a helper is not
+a complete F3 module.
+
+The [nineteenth admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-019.json)
+adds nine adapted Apollo cosmetic-option identities in five complete source owners.
+A fresh independent JDK8 compilation reproduces all nine raw hashes; both unchanged
+raw verifier scopes retain5 MATCH/4 MISMATCH. Candidate-only frame pruning changes
+four frames in four builders; nine independent byte audits preserve constant pools,
+opcodes and other non-frame bytes. Both adapted strict scopes return9 MATCH. All
+nine remain adapted under the whole-source-owner classification, including five
+members whose raw bytes require no pruning.
+
+The historical raw `.class` paths contained JSON Buffer envelopes because of an
+old writer defect. New independent evidence reconciles their decoded payloads,
+saved compiler inventories and fresh raw outputs; old malformed files, archives,
+receipts and seals remain unchanged. The coordinator rehashed the268-file proposal
+and235-file independent audit, checked all nine original ZIP entries and complete
+closures, and reconciled the audit's667 snapshot with the668 head before appending.
+It did not repeat the independent compiler or strict measurements. Only this
+proposal's nine known reservations are consumed by the append; historical
+reservation snapshots and missing-handoff qualifications remain preserved.
+
+The [twentieth admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-020.json)
+adds five adapted complete singleton owners: a Coordinates arithmetic utility,
+a Time Changer control helper, the numeric setting implementation, and migration
+slots24/25. Three separate independent audits reproduce both unchanged final
+verifier scopes; their raw and control failures remain preserved. Source repairs,
+compiler declaration views, identity restoration and candidate-derived frame
+pruning retain their per-unit qualifications. Five final byte audits cover67
+methods and preserve constant pools, opcodes and all non-frame bytes from each
+frame predecessor; this does not extend that preservation claim to earlier
+identity-restoration steps. The coordinator checked the220/241/264-entry upstream
+seals, all five original singleton closures and current disjointness at677 before
+appending. It did not repeat the auditors' compiler or strict measurements. The
+total after020 was682, comprising336 ordinary and346 adapted classes.
+
+The [twenty-first admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-021.json)
+adds 23 ordinary singleton source owners from wave3 Tasks07,17 and25: seventeen
+Apollo event-support interfaces, five chat/title/tab/bossbar classes and one event
+helper. The coordinator verified the complete worker inventories, source and
+compiler-output hashes, and all23 original-JAR owner closures. Both unchanged
+strict verifiers independently returned23 MATCH, zero mismatches and zero
+unresolved entries over the staged compiler outputs. No target compiler was
+replayed by the coordinator. The review and staged outputs are sealed together
+with40 files; a separate sealed contribution fills the original byte lengths from
+the independent JAR inspection while preserving the original review manifest.
+
+The historical v9 reservation contains ModBossbar. This overlap remains explicit
+in the audit; the later v11 snapshot and current head020 contain no selected owner
+or identity overlap. Append021 brings the disjoint total to705, comprising359
+ordinary and346 adapted classes. The pending five adapted Task13 candidates are
+outside this admission.
+
+These scoped structural admissions establish neither original source-text or
+byte identity, runtime equivalence, standalone buildability nor whole-client
+readiness. No target/client/native-library code was executed.
 
 ## Client values: v11 retry utility interface
 

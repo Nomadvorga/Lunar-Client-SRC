@@ -1,0 +1,772 @@
+{
+  "schema": "task19-native-chat-flow-v1",
+  "task": 19,
+  "date": "2026-12-01",
+  "attempt": "attempt-01",
+  "status": "NEW_STATIC_BOUNDARY_PROVEN",
+  "new_proof_obtained": true,
+  "resolved_boundaries_count": 1,
+  "confidence": "HIGH_FOR_ORIGINAL_CODE_OPERANDS_AND_LOCAL_FLOW",
+  "summary": "Native CHAT filter receives and mutates the callback event; true return cancels/exits before ping; otherwise ping tests the current transformed Component with player-name and cached-nickname operands.",
+  "owned_directory": "decompiled/agent45-wave2/19-chat-flow/attempt-01",
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "classes": [
+    {
+      "javap_output_lines": 2198,
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "original_jar_entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "source_sha256": "786d578536b7d9669e553ff940f2466f4aebfaa8ee8a6b078d62c6c6aa17630a",
+      "original_class_bytes": 47435,
+      "source_path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "evidence": "evidence/native-chat.javap.txt",
+      "original_class_sha256": "5904d7c7b2139940336d9e1476240b24cf77a6a5c627a8788ce1a1df56f2ccc8"
+    },
+    {
+      "javap_output_lines": 460,
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+      "original_jar_entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+      "source_sha256": "9ce42eb410d9a3159fa3261f9b06b353d6a4b92662371735443a2fc56aa71072",
+      "original_class_bytes": 13152,
+      "source_path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java",
+      "evidence": "evidence/native-filter.javap.txt",
+      "original_class_sha256": "16d22608de2d0c8100216ac1dd09d116dab0273e9aca2b35fed5405da6f7c4ac"
+    },
+    {
+      "javap_output_lines": 140,
+      "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+      "original_jar_entry": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class",
+      "source_sha256": "20484e676a418d1d7ea7b87cf5fecda25bf9143eb5e3d06a8e039a8fbe1ad07b",
+      "original_class_bytes": 3503,
+      "source_path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "evidence": "evidence/native-text-event.javap.txt",
+      "original_class_sha256": "4030bfdae0e8731225c76d588055fb0dac8edf6760dd0116d5c4328a66081cfd"
+    },
+    {
+      "javap_output_lines": 34,
+      "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "original_jar_entry": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+      "source_sha256": "3563c57a2ba5215fa9e7812df6dce9a0dc3e3a52c0e76d7f3cbcaca3ffb86d83",
+      "original_class_bytes": 602,
+      "source_path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "evidence": "evidence/native-cancellation.javap.txt",
+      "original_class_sha256": "0c9ed616824a3227556bba58c41ecdf02a62c884e0ee796788be7a465d3ca188"
+    },
+    {
+      "javap_output_lines": 22,
+      "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "original_jar_entry": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "source_sha256": "20484e676a418d1d7ea7b87cf5fecda25bf9143eb5e3d06a8e039a8fbe1ad07b",
+      "original_class_bytes": 979,
+      "source_path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "evidence": "evidence/native-incoming-event.javap.txt",
+      "original_class_sha256": "c84e1b1fc5b130233687d7008c86e70f2a392d9480320418b0e9b68c48dab7c0"
+    },
+    {
+      "javap_output_lines": 9,
+      "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "original_jar_entry": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "source_sha256": "20484e676a418d1d7ea7b87cf5fecda25bf9143eb5e3d06a8e039a8fbe1ad07b",
+      "original_class_bytes": 725,
+      "source_path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "evidence": "evidence/native-outgoing-event.javap.txt",
+      "original_class_sha256": "7cabf0098b079e9d1ed369eaec76301b4f381e2ece96053b234759a04d1a4528"
+    },
+    {
+      "javap_output_lines": 907,
+      "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+      "original_jar_entry": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.class",
+      "source_sha256": "292bdc285ca31623f292fb7f1d1eec57916ac596044ed16cf8b1eb93bd915693",
+      "original_class_bytes": 13909,
+      "source_path": "decompiled/render-complete/readable/com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java",
+      "evidence": "evidence/text-match-helpers.javap.txt",
+      "original_class_sha256": "021b62d4e50b91b2b8c939890ce219b9b8f2e974df9ad2d8147d1c703328d927"
+    },
+    {
+      "javap_output_lines": 206,
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CROHIIIHCIROOIIIRHORHOIIHOICHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "original_jar_entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CROHIIIHCIROOIIIRHORHOIIHOICHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class",
+      "source_sha256": "a16a4d0fbcfc240e230015ffcd2bbe4ee6dd3683f226fecb398de4bc77b9bf56",
+      "original_class_bytes": 6898,
+      "source_path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CROHIIIHCIROOIIIRHORHOIIHOICHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "evidence": "evidence/nickname-tracker.javap.txt",
+      "original_class_sha256": "939ac52e6be6ffeeeac210622bbe2f904bfcdeefb24381f1d0fd325c94e01d6e"
+    },
+    {
+      "javap_output_lines": 1749,
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CROHIIIHCIROOIIIRHORHOIIHOICHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "original_jar_entry": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CROHIIIHCIROOIIIRHORHOIIHOICHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+      "source_sha256": "f91914e646dbaa8f440c4be4937e86e476d278890ee4989758b20a16bc07ea13",
+      "original_class_bytes": 35544,
+      "source_path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CROHIIIHCIROOIIIRHORHOIIHOICHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "evidence": "evidence/nickname-owner-getter.javap.txt",
+      "original_class_sha256": "991186d9a51465d13b61837fdd6b3dac72fc001dd1c9e0d441d2aeb9551bf3a0"
+    },
+    {
+      "javap_output_lines": 85,
+      "owner": "com/lunarclient/adventure/matcher/ComponentMatcher",
+      "original_jar_entry": "com/lunarclient/adventure/matcher/ComponentMatcher.class",
+      "source_sha256": "a3686ae799ce30ae438c738e9d2b8290a5e298db377c4143c47c1b1beb39abe6",
+      "original_class_bytes": 2921,
+      "source_path": "decompiled/render-complete/readable/com/lunarclient/adventure/matcher/ComponentMatcher.java",
+      "evidence": "evidence/component-matcher.javap.txt",
+      "original_class_sha256": "e543b8c5b887d0487ecd7a0e7176ec4e1041c7b4987c88b4b05050f6e8453e57"
+    },
+    {
+      "javap_output_lines": 407,
+      "owner": "com/lunarclient/adventure/pattern/ComponentPattern$Builder",
+      "original_jar_entry": "com/lunarclient/adventure/pattern/ComponentPattern$Builder.class",
+      "source_sha256": "76afed7a0d8d3a7a820a540b46bc32bda7b82d5dc8efe0b8375fc0ad8efe3901",
+      "original_class_bytes": 9217,
+      "source_path": "decompiled/render-complete/readable/com/lunarclient/adventure/pattern/ComponentPattern.java",
+      "evidence": "evidence/component-pattern-builder.javap.txt",
+      "original_class_sha256": "31539107ce4a206836c6035bdb07d5c1fdf833f420c66727dd3c491fdd1d788f"
+    },
+    {
+      "javap_output_lines": 78,
+      "owner": "com/lunarclient/apollo/module/chat/ChatModuleImpl",
+      "original_jar_entry": "com/lunarclient/apollo/module/chat/ChatModuleImpl.class",
+      "source_sha256": "1afaf94b8c85e1da1cb939bdad45b69f5c6eca11cb03ff8d1b38bded4aa09be8",
+      "original_class_bytes": 3523,
+      "source_path": "decompiled/render-complete/readable/com/lunarclient/apollo/module/chat/ChatModuleImpl.java",
+      "evidence": "evidence/apollo-chat-network.javap.txt",
+      "original_class_sha256": "e18d73cb1ae7e7b6f1be2cc55df533f7e499515c7a256f3d89dc50146ea09b94"
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+      "evidence": "evidence/native-chat.source.txt",
+      "sha256": "786d578536b7d9669e553ff940f2466f4aebfaa8ee8a6b078d62c6c6aa17630a",
+      "ranges": [
+        [
+          48,
+          75
+        ],
+        [
+          103,
+          120
+        ],
+        [
+          207,
+          244
+        ],
+        [
+          283,
+          299
+        ],
+        [
+          390,
+          426
+        ],
+        [
+          594,
+          597
+        ]
+      ]
+    },
+    {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java",
+      "evidence": "evidence/native-filter.source.txt",
+      "sha256": "9ce42eb410d9a3159fa3261f9b06b353d6a4b92662371735443a2fc56aa71072",
+      "ranges": [
+        [
+          37,
+          104
+        ]
+      ]
+    },
+    {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+      "evidence": "evidence/native-text-event.source.txt",
+      "sha256": "20484e676a418d1d7ea7b87cf5fecda25bf9143eb5e3d06a8e039a8fbe1ad07b",
+      "ranges": [
+        [
+          19,
+          92
+        ],
+        [
+          132,
+          151
+        ]
+      ]
+    },
+    {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.java",
+      "evidence": "evidence/text-match-helpers.source.txt",
+      "sha256": "292bdc285ca31623f292fb7f1d1eec57916ac596044ed16cf8b1eb93bd915693",
+      "ranges": [
+        [
+          157,
+          171
+        ]
+      ]
+    },
+    {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "evidence": "evidence/native-cancellation.source.txt",
+      "sha256": "3563c57a2ba5215fa9e7812df6dce9a0dc3e3a52c0e76d7f3cbcaca3ffb86d83",
+      "ranges": [
+        [
+          12,
+          32
+        ]
+      ]
+    },
+    {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CROHIIIHCIROOIIIRHORHOIIHOICHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.java",
+      "evidence": "evidence/nickname-tracker.source.txt",
+      "sha256": "a16a4d0fbcfc240e230015ffcd2bbe4ee6dd3683f226fecb398de4bc77b9bf56",
+      "ranges": [
+        [
+          23,
+          35
+        ],
+        [
+          91,
+          99
+        ]
+      ]
+    },
+    {
+      "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CROHIIIHCIROOIIIRHORHOIIHOICHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.java",
+      "evidence": "evidence/nickname-owner-getter.source.txt",
+      "sha256": "f91914e646dbaa8f440c4be4937e86e476d278890ee4989758b20a16bc07ea13",
+      "ranges": [
+        [
+          505,
+          511
+        ]
+      ]
+    },
+    {
+      "path": "decompiled/render-complete/readable/com/lunarclient/apollo/module/chat/ChatModuleImpl.java",
+      "evidence": "evidence/apollo-chat-network.source.txt",
+      "sha256": "1afaf94b8c85e1da1cb939bdad45b69f5c6eca11cb03ff8d1b38bded4aa09be8",
+      "ranges": [
+        [
+          18,
+          43
+        ]
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/REMAINING-MODULE-FLOWS.md",
+      "evidence": "evidence/existing-guide.source.txt",
+      "sha256": "0b4a5c13f94d59f8ea6ed7fcdb8f607210771497b353e5e2b2a9c4c9cd1b6897",
+      "ranges": [
+        [
+          46,
+          54
+        ],
+        [
+          99,
+          117
+        ]
+      ]
+    },
+    {
+      "path": "decompiled/render-complete/readable/com/lunarclient/apollo/mods/impl/ModChat.java",
+      "evidence": "evidence/apollo-schema-comparison-only.source.txt",
+      "sha256": "91a5785bc3a1e99521685b6f742f03cebf105104303da95c0197d7012b53b909",
+      "ranges": [
+        [
+          22,
+          25
+        ],
+        [
+          41,
+          42
+        ]
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/generated/event-registration-flow/registration-sites.csv",
+      "selected_pc": 908,
+      "evidence": "evidence/existing-registration-site.json",
+      "sha256": "440bb167abcb543283cbda0b9c11e22d295fced82aad971ded6754bde7f7902b",
+      "selected_source_class": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+    }
+  ],
+  "methods": [
+    {
+      "member": "<init>",
+      "descriptor": "()V",
+      "relevant_pcs": [
+        900,
+        902,
+        903,
+        908
+      ],
+      "evidence": "evidence/native-chat.javap.txt",
+      "id": "constructor",
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+    },
+    {
+      "member": "ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+      "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+      "relevant_pcs": [
+        24,
+        67,
+        71,
+        74,
+        75,
+        78,
+        81,
+        97,
+        100,
+        120,
+        138,
+        159
+      ],
+      "evidence": "evidence/native-chat.javap.txt",
+      "id": "callback",
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+    },
+    {
+      "member": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z",
+      "relevant_pcs": [
+        286,
+        291,
+        294,
+        295,
+        308,
+        312,
+        319,
+        333,
+        336,
+        337,
+        338,
+        339
+      ],
+      "evidence": "evidence/native-filter.javap.txt",
+      "id": "filter",
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO"
+    },
+    {
+      "member": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lnet/kyori/adventure/text/Component;Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Lnet/kyori/adventure/text/Component;",
+      "relevant_pcs": [
+        7,
+        8,
+        47,
+        56,
+        63,
+        66,
+        70
+      ],
+      "evidence": "evidence/native-filter.javap.txt",
+      "id": "transform",
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO"
+    },
+    {
+      "member": "ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+      "descriptor": "(Lnet/kyori/adventure/text/Component;)V",
+      "relevant_pcs": [
+        2,
+        7,
+        20,
+        23
+      ],
+      "evidence": "evidence/native-text-event.javap.txt",
+      "id": "event_setter",
+      "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC"
+    },
+    {
+      "member": "HICRCRHCRIICORHHIRICCRCOOCOOOH",
+      "descriptor": "()Lnet/kyori/adventure/text/Component;",
+      "relevant_pcs": [
+        1,
+        4
+      ],
+      "evidence": "evidence/native-text-event.javap.txt",
+      "id": "event_current_component",
+      "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC"
+    },
+    {
+      "member": "CCRRROIROCHOHCCCHCIIICHRICCCRC",
+      "descriptor": "()Ljava/lang/String;",
+      "relevant_pcs": [
+        1,
+        4
+      ],
+      "evidence": "evidence/native-text-event.javap.txt",
+      "id": "event_original_plaintext",
+      "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC"
+    },
+    {
+      "member": "setCancelled",
+      "descriptor": "(Z)V",
+      "relevant_pcs": [
+        2,
+        5
+      ],
+      "evidence": "evidence/native-cancellation.javap.txt",
+      "id": "cancellation",
+      "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC"
+    },
+    {
+      "member": "HRIIORRRCCIIHRRIOHOHHIHROCIOHI",
+      "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+      "relevant_pcs": [
+        25,
+        34,
+        38,
+        50,
+        55,
+        59,
+        62,
+        65,
+        66,
+        74,
+        86,
+        91,
+        95,
+        98,
+        101,
+        102,
+        111,
+        120,
+        126,
+        131,
+        136,
+        139,
+        142,
+        157
+      ],
+      "evidence": "evidence/native-chat.javap.txt",
+      "id": "ping",
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+    },
+    {
+      "member": "doesComponentContain",
+      "descriptor": "(Lnet/kyori/adventure/text/Component;[Ljava/lang/String;)Z",
+      "relevant_pcs": [
+        22,
+        27,
+        38,
+        42,
+        51,
+        59
+      ],
+      "evidence": "evidence/text-match-helpers.javap.txt",
+      "id": "literal_helper",
+      "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO"
+    },
+    {
+      "member": "doesComponentContainWord",
+      "descriptor": "(Lnet/kyori/adventure/text/Component;[Ljava/lang/String;)Z",
+      "relevant_pcs": [
+        22,
+        30,
+        33,
+        38,
+        42,
+        51,
+        59
+      ],
+      "evidence": "evidence/text-match-helpers.javap.txt",
+      "id": "word_helper",
+      "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO"
+    },
+    {
+      "member": "CICIICHRIOIIOOIORHICORCRORCRRI",
+      "descriptor": "()Ljava/lang/String;",
+      "relevant_pcs": [
+        1,
+        4
+      ],
+      "evidence": "evidence/nickname-tracker.javap.txt",
+      "id": "nickname",
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CROHIIIHCIROOIIIRHORHOIIHOICHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO"
+    },
+    {
+      "member": "displayLiveChatMessage",
+      "descriptor": "(Lcom/lunarclient/apollo/recipients/Recipients;Lnet/kyori/adventure/text/Component;I)V",
+      "relevant_pcs": [
+        32,
+        35,
+        39,
+        42,
+        50,
+        55
+      ],
+      "evidence": "evidence/apollo-chat-network.javap.txt",
+      "id": "apollo_display",
+      "owner": "com/lunarclient/apollo/module/chat/ChatModuleImpl"
+    }
+  ],
+  "bootstrap": [
+    {
+      "implementation_descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+      "evidence": "evidence/native-chat.bootstrap.txt",
+      "descriptor": "()V",
+      "implementation_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "capture_descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)Ljava/util/function/Consumer;",
+      "method": "<init>",
+      "already_in_existing_index": true,
+      "erased_sam": "(Ljava/lang/Object;)V",
+      "handle_kind": "REF_invokeVirtual",
+      "instantiated_sam": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+      "implementation_member": "ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "constant_pool_index": 411,
+      "pc": 903,
+      "bootstrap_index": 2
+    },
+    {
+      "pc": 33,
+      "constant_pool_index": 126,
+      "recipe": "(^|\\W)\u0001(\\W|$)",
+      "bootstrap_owner": "java/lang/invoke/StringConcatFactory",
+      "newly_followed_for_this_flow": true,
+      "evidence": "evidence/text-match-helpers.bootstrap.txt",
+      "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+      "bootstrap_member": "makeConcatWithConstants",
+      "bootstrap_index": 0,
+      "descriptor": "(Lnet/kyori/adventure/text/Component;[Ljava/lang/String;)Z",
+      "method": "doesComponentContainWord"
+    }
+  ],
+  "resolved_boundary": {
+    "receiver_origin": "P.CIRCCOCOOORHIHORCHCRRHCOOHRHOH, constructed by P.<init>()V PCs 841-849",
+    "id": "native-chat-post-transform-cancel-ping",
+    "bypass": "Local 3 B is another native owner isEnabled() && RCHHROCCOHOHOCCIOCRRORRORIRHIH(); skips this filter and ping. Wider predicate meaning unexpanded.",
+    "cancellation_pcs": [
+      312,
+      319,
+      322,
+      325,
+      333,
+      336,
+      337
+    ],
+    "caller_method": "callback",
+    "call_pc": 75,
+    "ping_operand_component": "Current mutable event Component at ping PCs 38/74, not original component/plain snapshots",
+    "preexisting_filter_flag_caveat": "Public flag can be set before this filter invocation; setter does not clear it.",
+    "caller_consumption": "ifeq 82 at PC 78; true falls through to return at PC 81",
+    "continuation_order": [
+      "disableChat cancellation",
+      "ping at PC 120 if !B && chatPingSound",
+      "timestamp at PC 138 if configured",
+      "stack at PC 159 if configured"
+    ],
+    "callee_method": "filter",
+    "inner_arguments": [
+      "event current Component from E.HICRCRHCRIICORHHIRICCRCOOCOOOH() at PC 291",
+      "same E reference from local 1 at PC 294"
+    ],
+    "cancellation_predicate": "event.IROHCCCORIIRICOCIHHROIOCRRRHOO() && effective stopProfaneMessages",
+    "ping_name_array": [
+      {
+        "store_pcs": [
+          55,
+          91
+        ],
+        "producer": "player bridge$getName()",
+        "index": 0
+      },
+      {
+        "store_pcs": [
+          65,
+          101
+        ],
+        "producer": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CROHIIIHCIROOIIIRHORHOIIHOICHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RHRIOOCROOHCRCOHCROROOCOIIIHOI() -> com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CROHIIIHCIROOIIIRHORHOIIHOICHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CICIICHRIOIIOOIORHICORCRORCRRI()",
+        "index": 1
+      }
+    ],
+    "argument_origin": "callback local 1, unchanged event reference; upcast I to E",
+    "inner_call_pc": 295,
+    "changed_return": "Inner transform returns final Component only if structurally unequal; sets event ORIHRCOHCICICRHCIOHIIROOHRHOII=true at PC 66; outer filter applies Component using event setter at PC 308."
+  },
+  "defaults": [
+    {
+      "constructor_descriptor": "()V",
+      "construction_time_value": true,
+      "key": "chatPingSound",
+      "value_pc": 378,
+      "setting_constructor_pc": 382,
+      "effective_loaded_value_proven": false,
+      "native_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "native_field": "IOOOHRCOIIRROOHORIOCROCROCCHCR",
+      "field_store_pc": 385
+    },
+    {
+      "constructor_descriptor": "()V",
+      "construction_time_value": false,
+      "key": "chatPingExactMatch",
+      "value_pc": 395,
+      "setting_constructor_pc": 399,
+      "effective_loaded_value_proven": false,
+      "native_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "native_field": "RRRHOCCIHRRRCIRHHCHICIIOIHROOC",
+      "field_store_pc": 402
+    },
+    {
+      "constructor_descriptor": "()V",
+      "construction_time_value": "OFF",
+      "key": "profanity",
+      "value_pc": 318,
+      "setting_constructor_pc": 321,
+      "effective_loaded_value_proven": false,
+      "native_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "native_field": "HOOIIOHRIRIOOOCICICRCHOCCHIOOI",
+      "field_store_pc": 324
+    },
+    {
+      "constructor_descriptor": "()V",
+      "construction_time_value": false,
+      "key": "stopProfaneMessages",
+      "value_pc": 334,
+      "setting_constructor_pc": 338,
+      "effective_loaded_value_proven": false,
+      "native_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "native_field": "RRIHRROIRCRIRRICOCIIIORICOHCIR",
+      "field_store_pc": 341
+    },
+    {
+      "constructor_descriptor": "()V",
+      "construction_time_value": false,
+      "key": "disableChat",
+      "value_pc": 183,
+      "setting_constructor_pc": 187,
+      "effective_loaded_value_proven": false,
+      "native_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "native_field": "IOOOIHIICOCHRCCIIHIIRIHOHRCHII",
+      "field_store_pc": 190
+    },
+    {
+      "constructor_descriptor": "()V",
+      "construction_time_value": false,
+      "key": "chatTimestamps",
+      "value_pc": 456,
+      "setting_constructor_pc": 460,
+      "effective_loaded_value_proven": false,
+      "native_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "native_field": "IIHCCHIIOIRHOCCIIHOIOHOHCRHCRR",
+      "field_store_pc": 463
+    },
+    {
+      "constructor_descriptor": "()V",
+      "construction_time_value": false,
+      "key": "stackMessages",
+      "value_pc": 29,
+      "setting_constructor_pc": 33,
+      "effective_loaded_value_proven": false,
+      "native_owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "native_field": "CCRORIIOIRCROICOHIHIIHIORRCOIC",
+      "field_store_pc": 36
+    }
+  ],
+  "domain_separation": {
+    "apollo": "ChatModuleImpl builds protobuf live-chat messages from Recipients/Component/message ID and sends via AbstractApolloPlayer.sendPacket",
+    "evidence": [
+      "evidence/apollo-chat-network.javap.txt",
+      "evidence/apollo-chat-network.bootstrap.txt"
+    ],
+    "apollo_to_native_wiring_proven": false,
+    "native": "Local E/I Component transformation, cancellation, ping and sound bridge",
+    "schema_only_used_for_comparison": true
+  },
+  "validation": {
+    "original_classes": 12,
+    "final_javap_commands": 16,
+    "compiler_run": false,
+    "evidence": "evidence/checks.json",
+    "static_instruction_checks": 60,
+    "runtime_tests_performed": false,
+    "target_classes_loaded_or_executed": false,
+    "status": "PASS",
+    "total_checks": 74
+  },
+  "limits": [
+    "Static binding is not runtime activation or event delivery",
+    "No version-specific GUI producer, cross-listener order or lifecycle proven",
+    "Effective profile/server setting values and pattern resources unexamined",
+    "Complete matcher traversal, split sibling text, translation and Unicode/case edges not certified",
+    "Bypass predicate wider meaning and static exclusion-string producers unresolved",
+    "Apollo network-to-native event wiring unproven",
+    "No original source-text identity or whole-client readiness claim"
+  ],
+  "next_boundary": "Trace a native producer of com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC$OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.<init>(Lnet/kyori/adventure/text/Component;I)V through event dispatch, cancellation observation and final component storage, retaining version gate and listener order.",
+  "runtime_activation_proven": false,
+  "source_text_identity_proven": false,
+  "whole_client_readiness_proven": false,
+  "shared_files_modified": [],
+  "commands": "SESSION-COMMANDS.md and evidence/commands.json",
+  "evidence_paths": [
+    "evidence/apollo-chat-network.bootstrap.txt",
+    "evidence/apollo-chat-network.javap.txt",
+    "evidence/apollo-chat-network.source.txt",
+    "evidence/apollo-schema-comparison-only.source.txt",
+    "evidence/artifact-measurements.json",
+    "evidence/checks.json",
+    "evidence/commands.json",
+    "evidence/component-matcher.javap.txt",
+    "evidence/component-pattern-builder.javap.txt",
+    "evidence/existing-guide.source.txt",
+    "evidence/existing-native-chat-row.txt",
+    "evidence/existing-registration-site.json",
+    "evidence/inputs.json",
+    "evidence/native-cancellation.javap.txt",
+    "evidence/native-cancellation.source.txt",
+    "evidence/native-chat.bootstrap.txt",
+    "evidence/native-chat.javap.txt",
+    "evidence/native-chat.source.txt",
+    "evidence/native-filter.javap.txt",
+    "evidence/native-filter.source.txt",
+    "evidence/native-incoming-event.javap.txt",
+    "evidence/native-outgoing-event.javap.txt",
+    "evidence/native-text-event.javap.txt",
+    "evidence/native-text-event.source.txt",
+    "evidence/nickname-owner-getter.javap.txt",
+    "evidence/nickname-owner-getter.source.txt",
+    "evidence/nickname-tracker.javap.txt",
+    "evidence/nickname-tracker.source.txt",
+    "evidence/sources.json",
+    "evidence/text-match-helpers.bootstrap.txt",
+    "evidence/text-match-helpers.javap.txt",
+    "evidence/text-match-helpers.source.txt"
+  ],
+  "exact_changed_files": [
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/collect-evidence.ps1",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/apollo-chat-network.bootstrap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/apollo-chat-network.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/apollo-chat-network.source.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/apollo-schema-comparison-only.source.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/artifact-measurements.json",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/checks.json",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/commands.json",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/component-matcher.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/component-pattern-builder.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/existing-guide.source.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/existing-native-chat-row.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/existing-registration-site.json",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/inputs.json",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/native-cancellation.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/native-cancellation.source.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/native-chat.bootstrap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/native-chat.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/native-chat.source.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/native-filter.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/native-filter.source.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/native-incoming-event.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/native-outgoing-event.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/native-text-event.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/native-text-event.source.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/nickname-owner-getter.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/nickname-owner-getter.source.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/nickname-tracker.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/nickname-tracker.source.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/sources.json",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/text-match-helpers.bootstrap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/text-match-helpers.javap.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/evidence/text-match-helpers.source.txt",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/finalize-evidence.ps1",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/REPORT.md",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/result.json",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/SESSION-COMMANDS.md",
+    "decompiled/agent45-wave2/19-chat-flow/attempt-01/SHA256SUMS"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "strict-json-independent-audit-v1",
+  "status": "PASS_WITH_BENCHMARK_CAVEAT",
+  "scope": "Read-only correctness audit of published strict-json.cjs",
+  "tested": {
+    "frozen_test_command": "node --test fabric-mod/tools/deobfuscation/acceleration/strict-json.test.cjs",
+    "test_tap_sha256": "6c595a37d5fb226358a132620b66f2e2015797c9fb0cc8fb6c28fa8580649103",
+    "test_subtests": 19,
+    "test_failed": 0,
+    "differential_corpus": "Three saved JSON inputs, verified-source-bundle-v8.json, generated 5k/25k manifests, 28 explicit malformed/valid cases, and 512 seeded grammar-noise cases",
+    "semantic_areas": [
+      "malformed UTF-8",
+      "duplicate decoded keys",
+      "escapes and surrogates",
+      "byte/string/depth/token bounds",
+      "finite/nonfinite numbers",
+      "syntax",
+      "valid inputs"
+    ],
+    "test_passed": 19,
+    "test_tap": "strict-json.test.tap"
+  },
+  "explicit_boundary_probe": {
+    "passed": 21,
+    "cases": 21,
+    "areas": [
+      "BOM handling",
+      "lone and paired escaped surrogates",
+      "decoded surrogate-key duplicate detection",
+      "invalid UTF-8 forms",
+      "exact and exceeded limits",
+      "finite/nonfinite exponent",
+      "underflow",
+      "negative zero"
+    ]
+  },
+  "benchmark": {
+    "parser_worker_config": {
+      "instructionsPerClass": 8,
+      "jsonRecords": 2000,
+      "units": 128,
+      "orderBlocks": 6,
+      "iterations": 5
+    },
+    "parser_worker": "strict-json-only worker; no planner/source-order/event benchmark",
+    "synthetic_worker_output": "strict-json-synthetic-benchmark.json",
+    "saved_benchmark_observation": "The frozen test benchmark reported optimized speedups of 5.15x, 1.54x, 1.21x, 0.69x, 1.47x, and 1.25x respectively for the six inputs. The 2.48 MB verified-source-bundle-v8.json case was slower (0.69x speedup; 68.52 MB/s optimized) in this run.",
+    "published_test_limits": {
+      "iterations_for_smaller_inputs": 100,
+      "iterations_for_inputs_over_1000000_bytes": 3,
+      "synthetic_test_manifest_sizes": [
+        "5k records",
+        "25k records"
+      ]
+    }
+  },
+  "safety": {
+    "oracle_invocations": 0,
+    "downloads": 0,
+    "git_commands": 0,
+    "shared_files_modified": 0,
+    "target_classes_loaded_or_executed": 0,
+    "class_compiler_invocations": 0,
+    "writes_only_under_audit_directory": true
+  },
+  "source_pins": "pins.json"
+}

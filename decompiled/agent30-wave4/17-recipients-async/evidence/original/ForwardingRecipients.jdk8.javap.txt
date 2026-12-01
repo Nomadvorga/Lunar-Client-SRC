@@ -1,0 +1,97 @@
+Classfile /D:/projects/Lunar-client-crack/fabric-mod/build/agent30-wave4/17-recipients-async/classes-jdk8/com/lunarclient/apollo/recipients/ForwardingRecipients.class
+  Last modified 01.12.2026; size 957 bytes
+  MD5 checksum e43c465a1ce4dafe34ae632291f8e15f
+  Compiled from "ForwardingRecipients.java"
+public interface com.lunarclient.apollo.recipients.ForwardingRecipients extends com.lunarclient.apollo.recipients.Recipients
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_INTERFACE, ACC_ABSTRACT
+Constant pool:
+   #1 = InterfaceMethodref #7.#24         // com/lunarclient/apollo/recipients/ForwardingRecipients.recipients:()Ljava/lang/Iterable;
+   #2 = InterfaceMethodref #25.#26        // java/lang/Iterable.iterator:()Ljava/util/Iterator;
+   #3 = InterfaceMethodref #27.#28        // java/util/Iterator.hasNext:()Z
+   #4 = InterfaceMethodref #27.#29        // java/util/Iterator.next:()Ljava/lang/Object;
+   #5 = Class              #30            // com/lunarclient/apollo/recipients/Recipients
+   #6 = InterfaceMethodref #31.#32        // java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+   #7 = Class              #33            // com/lunarclient/apollo/recipients/ForwardingRecipients
+   #8 = Class              #34            // java/lang/Object
+   #9 = Utf8               recipients
+  #10 = Utf8               ()Ljava/lang/Iterable;
+  #11 = Utf8               Signature
+  #12 = Utf8               ()Ljava/lang/Iterable<+Lcom/lunarclient/apollo/recipients/Recipients;>;
+  #13 = Utf8               forEach
+  #14 = Utf8               (Ljava/util/function/Consumer;)V
+  #15 = Utf8               Code
+  #16 = Utf8               LineNumberTable
+  #17 = Utf8               StackMapTable
+  #18 = Class              #35            // java/util/Iterator
+  #19 = Utf8               (Ljava/util/function/Consumer<-Lcom/lunarclient/apollo/recipients/Recipients;>;)V
+  #20 = Utf8               SourceFile
+  #21 = Utf8               ForwardingRecipients.java
+  #22 = Utf8               RuntimeVisibleAnnotations
+  #23 = Utf8               Ljava/lang/FunctionalInterface;
+  #24 = NameAndType        #9:#10         // recipients:()Ljava/lang/Iterable;
+  #25 = Class              #36            // java/lang/Iterable
+  #26 = NameAndType        #37:#38        // iterator:()Ljava/util/Iterator;
+  #27 = Class              #35            // java/util/Iterator
+  #28 = NameAndType        #39:#40        // hasNext:()Z
+  #29 = NameAndType        #41:#42        // next:()Ljava/lang/Object;
+  #30 = Utf8               com/lunarclient/apollo/recipients/Recipients
+  #31 = Class              #43            // java/util/function/Consumer
+  #32 = NameAndType        #44:#45        // accept:(Ljava/lang/Object;)V
+  #33 = Utf8               com/lunarclient/apollo/recipients/ForwardingRecipients
+  #34 = Utf8               java/lang/Object
+  #35 = Utf8               java/util/Iterator
+  #36 = Utf8               java/lang/Iterable
+  #37 = Utf8               iterator
+  #38 = Utf8               ()Ljava/util/Iterator;
+  #39 = Utf8               hasNext
+  #40 = Utf8               ()Z
+  #41 = Utf8               next
+  #42 = Utf8               ()Ljava/lang/Object;
+  #43 = Utf8               java/util/function/Consumer
+  #44 = Utf8               accept
+  #45 = Utf8               (Ljava/lang/Object;)V
+{
+  public abstract java.lang.Iterable<? extends com.lunarclient.apollo.recipients.Recipients> recipients();
+    descriptor: ()Ljava/lang/Iterable;
+    flags: ACC_PUBLIC, ACC_ABSTRACT
+    Signature: #12                          // ()Ljava/lang/Iterable<+Lcom/lunarclient/apollo/recipients/Recipients;>;
+
+  public void forEach(java.util.function.Consumer<? super com.lunarclient.apollo.recipients.Recipients>);
+    descriptor: (Ljava/util/function/Consumer;)V
+    flags: ACC_PUBLIC
+    Code:
+      stack=2, locals=4, args_size=2
+         0: aload_0
+         1: invokeinterface #1,  1            // InterfaceMethod recipients:()Ljava/lang/Iterable;
+         6: invokeinterface #2,  1            // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+        11: astore_2
+        12: aload_2
+        13: invokeinterface #3,  1            // InterfaceMethod java/util/Iterator.hasNext:()Z
+        18: ifeq          41
+        21: aload_2
+        22: invokeinterface #4,  1            // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        27: checkcast     #5                  // class com/lunarclient/apollo/recipients/Recipients
+        30: astore_3
+        31: aload_1
+        32: aload_3
+        33: invokeinterface #6,  2            // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        38: goto          12
+        41: return
+      LineNumberTable:
+        line 16: 0
+        line 17: 31
+        line 18: 38
+        line 19: 41
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 12
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 28
+    Signature: #19                          // (Ljava/util/function/Consumer<-Lcom/lunarclient/apollo/recipients/Recipients;>;)V
+}
+SourceFile: "ForwardingRecipients.java"
+RuntimeVisibleAnnotations:
+  0: #23()

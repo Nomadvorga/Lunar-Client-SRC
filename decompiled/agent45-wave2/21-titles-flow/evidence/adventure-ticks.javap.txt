@@ -1,0 +1,64 @@
+Classfile jar:file:///D:/projects/Lunar-client-crack/lunar-original.jar!/net/kyori/adventure/util/Ticks.class
+  Last modified 1  эт. 1970?у.; size 479 bytes
+  SHA-256 checksum f4615e74e8321e1a006da9c681761dc340b84bd6b9ed7c547035c3018d9d27c0
+public interface net.kyori.adventure.util.Ticks
+  minor version: 0
+  major version: 52
+  flags: (0x0601) ACC_PUBLIC, ACC_INTERFACE, ACC_ABSTRACT
+  this_class: #4                          // net/kyori/adventure/util/Ticks
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 2, methods: 1, attributes: 0
+Constant pool:
+   #1 = Integer            20
+   #2 = Class              #21            // java/lang/Object
+   #3 = Class              #22            // java/time/Duration
+   #4 = Class              #23            // net/kyori/adventure/util/Ticks
+   #5 = Long               50l
+   #7 = Methodref          #3.#8          // java/time/Duration.ofMillis:(J)Ljava/time/Duration;
+   #8 = NameAndType        #24:#9         // ofMillis:(J)Ljava/time/Duration;
+   #9 = Utf8               (J)Ljava/time/Duration;
+  #10 = Utf8               Code
+  #11 = Utf8               ConstantValue
+  #12 = Utf8               I
+  #13 = Utf8               J
+  #14 = Utf8               LineNumberTable
+  #15 = Utf8               Lorg/jetbrains/annotations/NotNull;
+  #16 = Utf8               RuntimeInvisibleAnnotations
+  #17 = Utf8               RuntimeInvisibleTypeAnnotations
+  #18 = Utf8               SINGLE_TICK_DURATION_MS
+  #19 = Utf8               TICKS_PER_SECOND
+  #20 = Utf8               duration
+  #21 = Utf8               java/lang/Object
+  #22 = Utf8               java/time/Duration
+  #23 = Utf8               net/kyori/adventure/util/Ticks
+  #24 = Utf8               ofMillis
+{
+  public static final int TICKS_PER_SECOND;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 20
+
+  public static final long SINGLE_TICK_DURATION_MS;
+    descriptor: J
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: long 50l
+
+  public static java.time.Duration duration(long);
+    descriptor: (J)Ljava/time/Duration;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=2, args_size=1
+         0: lload_0
+         1: ldc2_w        #5                  // long 50l
+         4: lmul
+         5: invokestatic  #7                  // Method java/time/Duration.ofMillis:(J)Ljava/time/Duration;
+         8: areturn
+      LineNumberTable:
+        line 57: 0
+    RuntimeInvisibleAnnotations:
+      0: #15()
+        org.jetbrains.annotations.NotNull
+    RuntimeInvisibleTypeAnnotations:
+      0: #15(): METHOD_RETURN
+        org.jetbrains.annotations.NotNull
+}

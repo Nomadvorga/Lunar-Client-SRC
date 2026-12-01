@@ -1,0 +1,77 @@
+{
+  "schema": "append-only-recovery-admission-v1",
+  "status": "ADMITTED_WITH_PRESERVED_QUALIFICATIONS",
+  "previous": {
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-016.json",
+    "bytes": 3931,
+    "sha256": "06f504203e1337499b140a8fcb1720fe2086888f4fc1ef6aeb5ac00307642d90",
+    "ordinary": 331,
+    "adapted": 332,
+    "union": 663
+  },
+  "contribution": {
+    "scope": "agent45-wave2/coordinator-ordinary-batch01",
+    "path": "decompiled/agent45-wave2/coordinator-reviews/ordinary-batch01/run-01/accepted-classes.json",
+    "bytes": 15691,
+    "sha256": "781a14ef2e75c61a4e82fd7ba7bc09ea2e3f4200f0ccc0a3e3771d08f174b3c6",
+    "new_ordinary": 4,
+    "new_adapted": 0,
+    "new_union": 4,
+    "complete_source_units": 4,
+    "duplicate_identities": []
+  },
+  "coordinator_checks": {
+    "seals": [
+      {
+        "schema": "coordinator-recovery-seal-check-v1",
+        "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+        "inventory": "decompiled/agent45-wave2/coordinator-reviews/ordinary-batch01/inventory.json",
+        "inventory_sha256": "b845fd85716c80e52a78d4c3583679ea64c8707d2e9e5bc7fd6dffadb421888b",
+        "owned_paths": [
+          "decompiled/agent45-wave2/coordinator-reviews/ordinary-batch01",
+          "fabric-mod/build/agent45-wave2/coordinator-ordinary-batch01/run-01"
+        ],
+        "files": 95,
+        "bytes": 14458150,
+        "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+      }
+    ],
+    "pinned_evidence_references": 85,
+    "disjoint_union": true,
+    "proof_review": {
+      "path": "decompiled/agent45-wave2/coordinator-reviews/ordinary-batch01/AUDIT.md",
+      "bytes": 2987,
+      "sha256": "2fabfedc24dba5235421248074fccab9b46d611c898d2907d4635101ee6d2ee6",
+      "summary": {
+        "path": "decompiled/agent45-wave2/coordinator-reviews/ordinary-batch01/run-01/summary.json",
+        "bytes": 456,
+        "sha256": "11ddac8c8c1bb78ca294ed46f2ca07d002397c61ef7a8d9fa403fabf14ee7712"
+      },
+      "input_pins": {
+        "path": "decompiled/agent45-wave2/coordinator-reviews/ordinary-batch01/run-01/input-pins.json",
+        "bytes": 16436,
+        "sha256": "9cf899cded03e019e3a1812a3c6aad3195b35a504595077253315bf4a44e5dc9"
+      }
+    },
+    "compiler_invocations_replayed": 4,
+    "strict_verifier_invocations_replayed": 8,
+    "verifier_compilations": 2,
+    "raw_output_hashes_reproduced": 4,
+    "target_executions": 0
+  },
+  "current": {
+    "ordinary": 335,
+    "adapted": 332,
+    "union": 667
+  },
+  "main_jar_classes": 17432,
+  "whole_client_readiness": "UNKNOWN",
+  "qualifications": [
+    "Four complete singleton source owners, not four complete modules.",
+    "No post-compiler adapters. Task04 uses the pinned dependency-only namespace view; it was not independently regenerated. Compiler suppliers are excluded.",
+    "Historical and current unchanged verifiers both MATCH; comparison policy is structural, not byte-identical or original source-text identity.",
+    "No target/native execution; runtime activation, full runtime equivalence and standalone client readiness remain unproven.",
+    "Earlier failed worker attempts and worker limitations remain preserved in linked reports."
+  ],
+  "qualification": "Only these four disjoint ordinary identities are admitted. Broader modules, adapted candidates and the Apollo API nine require separate coordinator review."
+}

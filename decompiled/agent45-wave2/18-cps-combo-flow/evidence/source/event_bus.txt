@@ -1,0 +1,567 @@
+SOURCE: decompiled/render-complete/readable/com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java
+1: /*
+2:  * Decompiled with CFR 0.152.
+3:  * 
+4:  * Could not load the following classes:
+5:  *  it.unimi.dsi.fastutil.Pair
+6:  *  lombok.Generated
+7:  */
+8: package com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+9: 
+10: import com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+11: import com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+12: import com.moonsworth.lunar.client.util.COIRICIRIIORIRCORHOHICHOHHHRHO;
+13: import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+14: import it.unimi.dsi.fastutil.Pair;
+15: import java.lang.invoke.MethodHandle;
+16: import java.lang.runtime.ObjectMethods;
+17: import java.util.ArrayList;
+18: import java.util.Arrays;
+19: import java.util.Comparator;
+20: import java.util.HashMap;
+21: import java.util.List;
+22: import java.util.Optional;
+23: import java.util.concurrent.atomic.AtomicInteger;
+24: import java.util.concurrent.locks.ReentrantLock;
+25: import java.util.function.Consumer;
+26: import java.util.function.Function;
+27: import java.util.function.Supplier;
+28: import lombok.Generated;
+29: import org.jetbrains.annotations.Nullable;
+30: 
+31: public class CRRRHIIOROHIIOHRHHHRHOHIHCROHC {
+32:     final private static boolean RCCCOOHIHCHHIOORRRRRHCRCOHCHHH = !com.moonsworth.lunar.client.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC;
+33:     final private static boolean HRCCCHCOOICCRICRHIOOCICCCOCCRI = !OCCCRIOCCCOCOHHROCOICRIIHCICIC.RHHRHCIHOHICCRCRRCIOOCIHOCOCII && (!com.moonsworth.lunar.client.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC || COIRICIRIIORIRCORHOHICHOHHHRHO.CROIIORRHHRHRRICHHCIORICHCCHCO && com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.THROW_ON_WRONG_THREAD_BETA.isEnabled() || COIRICIRIIORIRCORHOHICHOHHHRHO.OCOIOIROIRCIHIOOIOCICCCROHIHCR && com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.THROW_ON_WRONG_THREAD_DEV.isEnabled());
+34:     final private static boolean HICIRORRHIRHHRCICHHRORHRCCOCOH = com.moonsworth.lunar.client.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC && (!COIRICIRIIORIRCORHOHICHOHHHRHO.CROIIORRHHRHRRICHHCIORICHCCHCO || com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IGNORE_EXTERNAL_THREAD_BETA.isEnabled());
+35:     final private static CRRRHIIOROHIIOHRHHHRHOHIHCROHC HCOIIRIRHOCIICORCHRIICOCCRCRCI = RCCCOOHIHCHHIOORRRRRHCRCOHCHHH ? new com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC() : new CRRRHIIOROHIIOHRHHHRHOHIHCROHC();
+36:     final private ReentrantLock RCCOICOIOCOHIROCIRHRHHRRRIRHRR = new ReentrantLock();
+37:     protected final List<CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<?>> CCICRHHRIORRRIICHIOIOHCIIICOHR = new ArrayList();
+38:     protected final AtomicInteger OOORHRIROCRCCIIROICHOHCHHHHRIH = new AtomicInteger();
+39:     protected final HashMap<Class<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO>, ICOIIRIRRICCHHCCHRIHCHIROCOOHO<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO>[]> COIRIOOCCIHHHCORHRIRRCRIRRICRR = new HashMap();
+40:     public final static int RCHCCCCOOIHRCIIOICHOROROIRIIOO = 100;
+41: 
+42:     public <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Class<T> clazz, Runnable runnable) {
+43:         this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(clazz, (T oOCOIOIHCHOOHHROIHHRIRHIOCCOHO) -> runnable.run());
+44:     }
+45: 
+46:     public <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Class<T> clazz, Consumer<T> consumer) {
+47:         this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(clazz, consumer, 100);
+48:     }
+49: 
+50:     public <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Class<T> clazz, Runnable runnable, int n) {
+51:         this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(clazz, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO -> runnable.run(), n);
+52:     }
+53: 
+54:     /*
+55:      * WARNING - Removed try catching itself - possible behaviour change.
+56:      */
+57:     public <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Class<T> clazz, Consumer<T> consumer, int n) {
+58:         if (this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.isHeldByCurrentThread()) {
+59:             this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(clazz, consumer, n);
+60:             return;
+61:         }
+62:         this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.lock();
+63:         try {
+64:             this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(clazz, consumer, n);
+65:         }
+66:         finally {
+67:             this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.unlock();
+68:         }
+69:     }
+70: 
+71:     private <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(Class<T> clazz2, Consumer<T> consumer, int n) {
+72:         if (this.OOORHRIROCRCCIIROICHOHCHHHHRIH.get() != 0) {
+73:             this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T>(true, clazz2, consumer, n));
+74:             return;
+75:         }
+76:         Object[] objectArray = this.COIRIOOCCIHHHCORHRIRRCRIRRICRR.get(clazz2);
+77:         if (objectArray == null || objectArray.length == 0) {
+78:             this.OHICCRROROHOORIOHHOIHIHHIRCOHC(clazz2);
+79:         }
+80:         this.COIRIOOCCIHHHCORHRIRRCRIRRICRR.compute(clazz2, (clazz, iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray) -> {
+81:             ICOIIRIRRICCHHCCHRIHCHIROCOOHO[] iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2 = new ICOIIRIRRICCHHCCHRIHCHIROCOOHO[(iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray == null ? 0 : ((ICOIIRIRRICCHHCCHRIHCHIROCOOHO[])iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray).length) + 1];
+82:             iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2[iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray == null ? 0 : iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray.length] = new ICOIIRIRRICCHHCCHRIHCHIROCOOHO(n, consumer);
+83:             if (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2.length > 1) {
+84:                 System.arraycopy(iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray, 0, iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2, 0, ((ICOIIRIRRICCHHCCHRIHCHIROCOOHO[])iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray).length);
+85:                 Arrays.sort(iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2, Comparator.comparingInt(iCOIIRIRRICCHHCCHRIHCHIROCOOHO -> -iCOIIRIRRICCHHCCHRIHCHIROCOOHO.priority()));
+86:             }
+87:             return iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2;
+88:         });
+89:     }
+90: 
+91:     public <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(Class<T> clazz, Consumer<T> consumer) {
+92:         if (this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.isHeldByCurrentThread()) {
+93:             this.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(clazz, consumer);
+94:             return;
+95:         }
+96:         this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.lock();
+97:         try {
+98:             this.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(clazz, consumer);
+99:         }
+100:         finally {
+101:             this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.unlock();
+102:         }
+103:     }
+104: 
+105:     private <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(Class<T> clazz2, Consumer<T> consumer) {
+106:         if (this.OOORHRIROCRCCIIROICHOHCHHHHRIH.get() != 0) {
+107:             this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T>(false, clazz2, consumer, 0));
+108:             return;
+109:         }
+110:         ICOIIRIRRICCHHCCHRIHCHIROCOOHO[] iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2 = this.COIRIOOCCIHHHCORHRIRRCRIRRICRR.computeIfPresent(clazz2, (clazz, iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray) -> {
+111:             ArrayList<ICOIIRIRRICCHHCCHRIHCHIROCOOHO> arrayList = new ArrayList<ICOIIRIRRICCHHCCHRIHCHIROCOOHO>();
+112:             for (ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO : iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray) {
+113:                 if (iCOIIRIRRICCHHCCHRIHCHIROCOOHO.CCOHOHHOORIICIHOICHORCHOHORHOR() == consumer) continue;
+114:                 arrayList.add(iCOIIRIRRICCHHCCHRIHCHIROCOOHO);
+115:             }
+116:             if (arrayList.isEmpty()) {
+117:                 return null;
+118:             }
+119:             return arrayList.toArray(new ICOIIRIRRICCHHCCHRIHCHIROCOOHO[0]);
+120:         });
+121:         if (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2 == null) {
+122:             this.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(clazz2);
+123:         }
+124:     }
+125: 
+126:     protected <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Class<T> clazz, @Nullable T object, @Nullable Supplier<T> supplier) {
+127:         int n;
+128:         if (object == null && supplier == null || this.CCICRHHRIORRRIICHIOIOHCIIICOHR.isEmpty()) {
+129:             return;
+130:         }
+131:         boolean bl = false;
+132:         int n2 = 0;
+133:         do {
+134:             n = this.CCICRHHRIORRRIICHIOIOHCIIICOHR.size();
+135:             for (int i = n2; i < n; ++i) {
+136:                 CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<?> cIOOHHCHIIHOOIIRRIIHHRCOICOIOC = this.CCICRHHRIORRRIICHIOIOHCIIICOHR.get(i);
+137:                 if (!cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICCICRCIHHHHOICIRCOORHIOOORROO || cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ORIROOCCIOCOHCHRHIIOCRCRHCHHRH != clazz) continue;
+138:                 try {
+139:                     if (object == null) {
+140:                         object = (com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)supplier.get();
+141:                         if (object == null) {
+142:                             return;
+143:                         }
+144:                         this.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(clazz);
+145:                         bl = true;
+146:                     }
+147:                     cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HOIOORHRCIIIOIHRRCOIRIRHICCOCR.accept(object);
+148:                     continue;
+149:                 }
+150:                 catch (Error | Exception throwable) {
+151:                     this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(throwable, clazz);
+152:                 }
+153:             }
+154:         } while (n != (n2 = this.CCICRHHRIORRRIICHIOIOHCIIICOHR.size()));
+155:         if (bl) {
+156:             this.ICCIRIHOICCOORCIHRIHIOCOOROHOI();
+157:         }
+158:     }
+159: 
+160:     private void OHICCRROROHOORIOHHOIHIHHIRCOHC(Class<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> clazz) {
+161:         this.COCIOCRRHIIRIROIHICIROOIIHCHIR(clazz).ifPresent(com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC::CIICCHIIIRCRICORICCOIIOOCRROHO);
+162:     }
+163: 
+164:     private void OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(Class<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> clazz) {
+165:         this.COCIOCRRHIIRIROIHICIROOIIHCHIR(clazz).ifPresent(com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC::IIIOCRHCCHCOCCICHOHRIHHHHROCCH);
+166:     }
+167: 
+168:     private Optional<com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC> COCIOCRRHIIRIROIHICIROOIIHCHIR(Class<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> clazz) {
+169:         com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC = clazz.getAnnotation(com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class);
+170:         if (!com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class.isAssignableFrom(clazz)) {
+171:             if (cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC != null) {
+172:                 throw new RuntimeException("Event " + clazz.getName() + " has a @TriggeredBy annotation, but does not extend DynamicListenerEvent");
+173:             }
+174:             return Optional.empty();
+175:         }
+176:         if (cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC == null) {
+177:             throw new RuntimeException("DynamicListenerEvent must be annotated with @TriggeredBy, " + clazz.getName());
+178:         }
+179:         return Optional.of(com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OCOIRIOIHHHOOIRICRIOCRORIIOROI(cIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.value()));
+180:     }
+181: 
+182:     /*
+183:      * WARNING - Removed try catching itself - possible behaviour change.
+184:      */
+185:     @Nullable
+186:     public <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> T CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Class<T> clazz, Supplier<T> supplier) {
+187:         this.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH(clazz);
+188:         if (this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.isHeldByCurrentThread()) {
+189:             return this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(clazz, supplier);
+190:         }
+191:         this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.lock();
+192:         try {
+193:             T t2 = this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(clazz, supplier);
+194:             return t2;
+195:         }
+196:         finally {
+197:             this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.unlock();
+198:         }
+199:     }
+200: 
+201:     @Nullable
+202:     private <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> T OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Class<T> clazz, Supplier<T> supplier) {
+203:         ICOIIRIRRICCHHCCHRIHCHIROCOOHO<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO>[] iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray = this.COIRIOOCCIHHHCORHRIRRCRIRRICRR.get(clazz);
+204:         com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = null;
+205:         if (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray != null) {
+206:             oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = (com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)supplier.get();
+207:             if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO != null) {
+208:                 this.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(clazz);
+209:                 try {
+210:                     for (ICOIIRIRRICCHHCCHRIHCHIROCOOHO<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> iCOIIRIRRICCHHCCHRIHCHIROCOOHO : iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray) {
+211:                         try {
+212:                             Consumer<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> consumer = iCOIIRIRRICCHHCCHRIHCHIROCOOHO.CCOHOHHOORIICIHOICHORCHOHORHOR();
+213:                             consumer.accept(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+214:                         }
+215:                         catch (Throwable throwable) {
+216:                             this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz, throwable);
+217:                         }
+218:                     }
+219:                 }
+220:                 catch (Error | Exception throwable) {
+221:                     this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(throwable, clazz);
+222:                 }
+223:             } else {
+224:                 return null;
+225:             }
+226:         }
+227:         this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, supplier);
+228:         if (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray != null) {
+229:             this.ICCIRIHOICCOORCIHRIHIOCOOROHOI();
+230:         }
+231:         return (T)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+232:     }
+233: 
+234:     public <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void ICOIIRIRRICCHHCCHRIHCHIROCOOHO(Class<T> clazz, Consumer<Consumer<T>> consumer) {
+235:         this.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH(clazz);
+236:         if (this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.isHeldByCurrentThread()) {
+237:             this.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(clazz, consumer);
+238:         } else {
+239:             this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.lock();
+240:             try {
+241:                 this.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(clazz, consumer);
+242:             }
+243:             finally {
+244:                 this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.unlock();
+245:             }
+246:         }
+247:     }
+248: 
+249:     private <T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void HRIIORRRCCIIHRRIOHOHHIHROCIOHI(Class<T> clazz, Consumer<Consumer<T>> consumer) {
+250:         ICOIIRIRRICCHHCCHRIHCHIROCOOHO[] iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray = this.COIRIOOCCIHHHCORHRIRRCRIRRICRR.get(clazz);
+251:         if (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray != null) {
+252:             this.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(clazz);
+253:             try {
+254:                 consumer.accept(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO -> {
+255:                     if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO != null) {
+256:                         for (ICOIIRIRRICCHHCCHRIHCHIROCOOHO iCOIIRIRRICCHHCCHRIHCHIROCOOHO : iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray) {
+257:                             try {
+258:                                 Consumer<com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> consumer = iCOIIRIRRICCHHCCHRIHCHIROCOOHO.CCOHOHHOORIICIHOICHORCHOHORHOR();
+259:                                 consumer.accept((com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+260:                             }
+261:                             catch (Throwable throwable) {
+262:                                 this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((Class<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO>)clazz, throwable);
+263:                             }
+264:                         }
+265:                     }
+266:                 });
+267:             }
+268:             catch (Error | Exception throwable) {
+269:                 this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(throwable, clazz);
+270:             }
+271:         }
+272:         if (!this.CCICRHHRIORRRIICHIOIOHCIIICOHR.isEmpty()) {
+273:             consumer.accept(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO -> this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, null));
+274:         }
+275:         if (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray != null) {
+276:             this.ICCIRIHOICCOORCIHRIHIOCOOROHOI();
+277:         }
+278:     }
+279: 
+280:     /*
+281:      * WARNING - Removed try catching itself - possible behaviour change.
+282:      */
+283:     public <PRE extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO, POST extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Class<PRE> clazz, Class<POST> clazz2, Function<OOCOIOIHCHOOHHROIHHRIRHIOCCOHO, Pair<PRE, POST>> function, Runnable runnable) {
+284:         this.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH(clazz);
+285:         this.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH(clazz2);
+286:         if (this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.isHeldByCurrentThread()) {
+287:             this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(clazz, clazz2, function, runnable);
+288:         } else {
+289:             this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.lock();
+290:             try {
+291:                 this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(clazz, clazz2, function, runnable);
+292:             }
+293:             finally {
+294:                 this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.unlock();
+295:             }
+296:         }
+297:     }
+298: 
+299:     private <PRE extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO, POST extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Class<PRE> clazz, Class<POST> clazz2, Function<OOCOIOIHCHOOHHROIHHRIRHIOCCOHO, Pair<PRE, POST>> function, Runnable runnable) {
+300:         block20: {
+301:             ICOIIRIRRICCHHCCHRIHCHIROCOOHO<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO>[] iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray = this.COIRIOOCCIHHHCORHRIRRCRIRRICRR.get(clazz);
+302:             ICOIIRIRRICCHHCCHRIHCHIROCOOHO<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO>[] iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2 = this.COIRIOOCCIHHHCORHRIRRCRIRRICRR.get(clazz2);
+303:             if (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray != null || iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2 != null) {
+304:                 try {
+305:                     Consumer<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> consumer;
+306:                     com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO oOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+307:                     Pair<PRE, POST> pair = function.apply(!this.CCICRHHRIORRRIICHIOIOHCIIICOHR.isEmpty() ? OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BOTH : (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray == null ? OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.POST : (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2 == null ? OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.PRE : OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BOTH)));
+308:                     if (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray != null) {
+309:                         oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = (com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)pair.first();
+310:                         if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO != null) {
+311:                             this.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(clazz);
+312:                             Object object = iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray;
+313:                             int n = ((ICOIIRIRRICCHHCCHRIHCHIROCOOHO<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO>[])object).length;
+314:                             for (int i = 0; i < n; ++i) {
+315:                                 ICOIIRIRRICCHHCCHRIHCHIROCOOHO<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> iCOIIRIRRICCHHCCHRIHCHIROCOOHO = object[i];
+316:                                 try {
+317:                                     consumer = iCOIIRIRRICCHHCCHRIHCHIROCOOHO.CCOHOHHOORIICIHOICHORCHOHORHOR();
+318:                                     consumer.accept(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+319:                                     continue;
+320:                                 }
+321:                                 catch (Throwable throwable) {
+322:                                     this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz, throwable);
+323:                                 }
+324:                             }
+325:                             this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz, oOCOIOIHCHOOHHROIHHRIRHIOCCOHO, null);
+326:                             this.ICCIRIHOICCOORCIHRIHIOCOOROHOI();
+327:                             if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO instanceof CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC && ((CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC)(object = (CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC)oOCOIOIHCHOOHHROIHHRIRHIOCCOHO)).isCancelled()) {
+328:                                 return;
+329:                             }
+330:                         }
+331:                     } else {
+332:                         this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz, (com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)pair.first(), null);
+333:                     }
+334:                     runnable.run();
+335:                     if (iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2 != null) {
+336:                         oOCOIOIHCHOOHHROIHHRIRHIOCCOHO = (com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)pair.second();
+337:                         if (oOCOIOIHCHOOHHROIHHRIRHIOCCOHO != null) {
+338:                             this.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(clazz2);
+339:                             for (ICOIIRIRRICCHHCCHRIHCHIROCOOHO<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> iCOIIRIRRICCHHCCHRIHCHIROCOOHO : iCOIIRIRRICCHHCCHRIHCHIROCOOHOArray2) {
+340:                                 try {
+341:                                     consumer = iCOIIRIRRICCHHCCHRIHCHIROCOOHO.CCOHOHHOORIICIHOICHORCHOHORHOR();
+342:                                     consumer.accept(oOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+343:                                 }
+344:                                 catch (Throwable throwable) {
+345:                                     this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz2, throwable);
+346:                                 }
+347:                             }
+348:                             this.ICCIRIHOICCOORCIHRIHIOCOOROHOI();
+349:                         }
+350:                         break block20;
+351:                     }
+352:                     this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz2, (com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)pair.second(), null);
+353:                 }
+354:                 catch (Error | Exception throwable) {
+355:                     if (!com.moonsworth.lunar.client.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC) {
+356:                         com.moonsworth.lunar.client.OICHIRCRICRRCCOCCIRIIOCOOHOHCR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC((Object)("EventBus [" + String.valueOf(clazz) + "][" + String.valueOf(clazz2) + "]"), new Object[0]);
+357:                         throw throwable;
+358:                     }
+359:                     if (throwable instanceof AbstractMethodError || throwable instanceof IllegalAccessError) {
+360:                         throw throwable;
+361:                     }
+362:                     com.moonsworth.lunar.client.OICHIRCRICRRCCOCCIRIIOCOOHOHCR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC((Object)("EventBus [" + String.valueOf(clazz) + "][" + String.valueOf(clazz2) + "]: " + String.valueOf(throwable.getClass()) + ":" + throwable.getMessage()), new Object[0]);
+363:                     throwable.printStackTrace();
+364:                 }
+365:             } else if (!this.CCICRHHRIORRRIICHIOIOHCIIICOHR.isEmpty()) {
+366:                 Pair<PRE, POST> pair = function.apply(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BOTH);
+367:                 this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz, (com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)pair.first(), null);
+368:                 runnable.run();
+369:                 this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(clazz2, (com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)pair.second(), null);
+370:             } else {
+371:                 runnable.run();
+372:             }
+373:         }
+374:     }
+375: 
+376:     protected void CRIHCRIRROOHHOHCCHOCIICHHIRRHR(Class<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> clazz) {
+377:         this.OOORHRIROCRCCIIROICHOHCHHHHRIH.incrementAndGet();
+378:     }
+379: 
+380:     protected void ICCIRIHOICCOORCIHRIHIOCOOROHOI() {
+381:         if (this.OOORHRIROCRCCIIROICHOHCHHHHRIH.decrementAndGet() == 0) {
+382:             this.OIHOIRCCRHOIIIRICRRRRCHOHIROOC();
+383:         }
+384:     }
+385: 
+386:     protected void OIHOIRCCRHOIIIRICRRRRCHOHIROOC() {
+387:         if (this.CCICRHHRIORRRIICHIOIOHCIIICOHR.isEmpty()) {
+388:             return;
+389:         }
+390:         for (CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<?> cIOOHHCHIIHOOIIRRIIHHRCOICOIOC : this.CCICRHHRIORRRIICHIOIOHCIIICOHR) {
+391:             if (cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICCICRCIHHHHOICIRCOORHIOOORROO) {
+392:                 this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ORIROOCCIOCOHCHRHIIOCRCRHCHHRH, cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HOIOORHRCIIIOIHRRCOIRIRHICCOCR, cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RHHOIRRHRIIRRHOCOHCHRRRIHRHORH);
+393:                 continue;
+394:             }
+395:             this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ORIROOCCIOCOHCHRHIIOCRCRHCHHRH, cIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HOIOORHRCIIIOIHRRCOIRIRHICCOCR);
+396:         }
+397:         this.CCICRHHRIORRRIICHIOIOHCIIICOHR.clear();
+398:     }
+399: 
+400:     protected void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<?> cIOOHHCHIIHOOIIRRIIHHRCOICOIOC) {
+401:         this.CCICRHHRIORRRIICHIOIOHCIIICOHR.add(cIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+402:     }
+403: 
+404:     private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Class<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> clazz, Throwable throwable) {
+405:         com.moonsworth.lunar.client.OICHIRCRICRRCCOCCIRIIOCOOHOHCR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC((Object)("EventBus [" + String.valueOf(clazz) + "]: " + throwable.getMessage()), new Object[0]);
+406:         com.moonsworth.lunar.client.ORROHCOIIRHIHRRRICICIHOOCIOIRO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(throwable, "EventBus", !com.moonsworth.lunar.client.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC, null);
+407:     }
+408: 
+409:     private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Throwable throwable, Class<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> clazz) {
+410:         if (!com.moonsworth.lunar.client.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC) {
+411:             com.moonsworth.lunar.client.OICHIRCRICRRCCOCCIRIIOCOOHOHCR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC((Object)("EventBus [" + String.valueOf(clazz) + "]"), new Object[0]);
+412:             throw throwable;
+413:         }
+414:         if (throwable instanceof AbstractMethodError || throwable instanceof IllegalAccessError) {
+415:             throw throwable;
+416:         }
+417:         com.moonsworth.lunar.client.OICHIRCRICRRCCOCCIRIIOCOOHOHCR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC((Object)("EventBus [" + String.valueOf(clazz) + "]: " + String.valueOf(throwable.getClass()) + ":" + throwable.getMessage()), new Object[0]);
+418:         throwable.printStackTrace();
+419:     }
+420: 
+421:     public void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(Runnable runnable) {
+422:         if (this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.isHeldByCurrentThread()) {
+423:             runnable.run();
+424:             return;
+425:         }
+426:         this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.lock();
+427:         try {
+428:             runnable.run();
+429:         }
+430:         finally {
+431:             this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.unlock();
+432:         }
+433:     }
+434: 
+435:     public <T> T CRRRHIIOROHIIOHRHHHRHOHIHCROHC(Supplier<T> supplier) {
+436:         if (this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.isHeldByCurrentThread()) {
+437:             return supplier.get();
+438:         }
+439:         this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.lock();
+440:         try {
+441:             T t2 = supplier.get();
+442:             return t2;
+443:         }
+444:         finally {
+445:             this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.unlock();
+446:         }
+447:     }
+448: 
+449:     public boolean OOIHCCRRCOHIIOHCHCCHCHOHIHOOCC() {
+450:         return this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR.isHeldByCurrentThread();
+451:     }
+452: 
+453:     private void HCOOHOOCIIIHOICIOCHCOCCOIIIIIH(Class<? extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> clazz) {
+454:         if (!HRCCCHCOOICCRICRHIOOCICCCOCCRI) {
+455:             return;
+456:         }
+457:         if (com.moonsworth.lunar.client.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.class.isAssignableFrom(clazz)) {
+458:             return;
+459:         }
+460:         if (!com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROHRCOCIOHCROOHCICRRCRHIHHOIOI().RHOIOHIHROOCRCOOHRHHRHHIOOOOOR()) {
+461:             com.moonsworth.lunar.client.OICHIRCRICRRCCOCCIRIIOCOOHOHCR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC((Object)("Event [" + clazz.getSimpleName() + "] was fired on the wrong thread! If this is intentional, make it implement ThreadedEvent"), new Object[0]);
+462:             Thread.dumpStack();
+463:         }
+464:     }
+465: 
+466:     @Generated
+467:     public CRRRHIIOROHIIOHRHHHRHOHIHCROHC() {
+468:         super();
+469:     }
+470: 
+471:     @Generated
+472:     public static CRRRHIIOROHIIOHRHHHRHOHIHCROHC CHICOCHHHIRRCIRCCRIIHRHRROICOH() {
+473:         return HCOIIRIRHOCIICORCHRIICOCCRCRCI;
+474:     }
+475: 
+476:     @Generated
+477:     public ReentrantLock ICRCCRROIHIOIRIHORIHIRRRIRHOOH() {
+478:         return this.RCCOICOIOCOHIROCIRHRHHRRRIRHRR;
+479:     }
+480: 
+481:     static {
+482:     }
+483: 
+484:     protected static final class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO>
+485:     extends Record {
+486:         final private boolean ICCICRCIHHHHOICIRCOORHIOOORROO;
+487:         final private Class<T> ORIROOCCIOCOHCHRHIIOCRCRHCHHRH;
+488:         final private Consumer<T> HOIOORHRCIIIOIHRRCOIRIRHICCOCR;
+489:         final private int RHHOIRRHRIIRRHOCOHCHRRRIHRHORH;
+490: 
+491:         protected CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(boolean bl, Class<T> clazz, Consumer<T> consumer, int n) {
+492:             super();
+493:             this.ICCICRCIHHHHOICIRCOORHIOOORROO = bl;
+494:             this.ORIROOCCIOCOHCHRHIIOCRCRHCHHRH = clazz;
+495:             this.HOIOORHRCIIIOIHRRCOIRIRHICCOCR = consumer;
+496:             this.RHHOIRRHRIIRRHOCOHCHRRRIHRHORH = n;
+497:         }
+498: 
+499:         @Override
+500:         public final String toString() {
+501:             return ObjectMethods.bootstrap("toString", new MethodHandle[]{CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class, "register;event;consumer;priority", "ICCICRCIHHHHOICIRCOORHIOOORROO", "ORIROOCCIOCOHCHRHIIOCRCRHCHHRH", "HOIOORHRCIIIOIHRRCOIRIRHICCOCR", "RHHOIRRHRIIRRHOCOHCHRRRIHRHORH"}, this);
+502:         }
+503: 
+504:         @Override
+505:         public final int hashCode() {
+506:             return (int)ObjectMethods.bootstrap("hashCode", new MethodHandle[]{CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class, "register;event;consumer;priority", "ICCICRCIHHHHOICIRCOORHIOOORROO", "ORIROOCCIOCOHCHRHIIOCRCRHCHHRH", "HOIOORHRCIIIOIHRRCOIRIRHICCOCR", "RHHOIRRHRIIRRHOCOHCHRRRIHRHORH"}, this);
+507:         }
+508: 
+509:         @Override
+510:         public final boolean equals(Object object) {
+511:             return (boolean)ObjectMethods.bootstrap("equals", new MethodHandle[]{CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class, "register;event;consumer;priority", "ICCICRCIHHHHOICIRCOORHIOOORROO", "ORIROOCCIOCOHCHRHIIOCRCRHCHHRH", "HOIOORHRCIIIOIHRRCOIRIRHICCOCR", "RHHOIRRHRIIRRHOCOHCHRRRIHRHORH"}, this, object);
+512:         }
+513: 
+514:         public boolean HOIHHHORRROHCRHICCIRIHCOHOCCCR() {
+515:             return this.ICCICRCIHHHHOICIRCOORHIOOORROO;
+516:         }
+517: 
+518:         public Class<T> HIIOOOHRHIORIOHCIROICORICICCIH() {
+519:             return this.ORIROOCCIOCOHCHRHIIOCRCRHCHHRH;
+520:         }
+521: 
+522:         public Consumer<T> CCOHOHHOORIICIHOICHORCHOHORHOR() {
+523:             return this.HOIOORHRCIIIOIHRRCOIRIRHICCOCR;
+524:         }
+525: 
+526:         public int priority() {
+527:             return this.RHHOIRRHRIIRRHOCOHCHRRRIHRHORH;
+528:         }
+529:     }
+530: 
+531:     public static enum OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+532:         PRE(true, false),
+533:         POST(false, true),
+534:         BOTH(true, true);
+535: 
+536:         final private boolean pre;
+537:         final private boolean post;
+538: 
+539:         public <PRE extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO, POST extends com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> Pair<PRE, POST> wrapEvents(Supplier<PRE> supplier, Supplier<POST> supplier2) {
+540:             if (this == BOTH) {
+541:                 return Pair.of((Object)((com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)supplier.get()), (Object)((com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)supplier2.get()));
+542:             }
+543:             return this == PRE ? Pair.of((Object)((com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)supplier.get()), null) : Pair.of(null, (Object)((com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO)supplier2.get()));
+544:         }
+545: 
+546:         @Generated
+547:         public boolean isPre() {
+548:             return this.pre;
+549:         }
+550: 
+551:         @Generated
+552:         public boolean isPost() {
+553:             return this.post;
+554:         }
+555: 
+556:         @Generated
+557:         private OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(boolean bl, boolean bl2) {
+558:             this.pre = bl;
+559:             this.post = bl2;
+560:         }
+561: 
+562:         static {
+563:         }
+564:     }
+565: }
+566: 

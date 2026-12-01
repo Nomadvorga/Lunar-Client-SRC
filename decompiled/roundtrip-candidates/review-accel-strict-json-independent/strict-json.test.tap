@@ -1,0 +1,125 @@
+TAP version 13
+# strict-json benchmark [{"name":"network-rules-v7-ordinary.json","bytes":1007,"iterations":100,"baselineMs":4.921,"optimizedMs":0.942,"baselineMsPerParse":0.049,"optimizedMsPerParse":0.009,"speedup":5.23,"optimizedMbPerSecond":102},{"name":"lifecycle-v4.json","bytes":744,"iterations":100,"baselineMs":1.017,"optimizedMs":0.751,"baselineMsPerParse":0.01,"optimizedMsPerParse":0.008,"speedup":1.35,"optimizedMbPerSecond":94.52},{"name":"config-v4.json","bytes":1307,"iterations":100,"baselineMs":1.301,"optimizedMs":0.999,"baselineMsPerParse":0.013,"optimizedMsPerParse":0.01,"speedup":1.3,"optimizedMbPerSecond":124.81},{"name":"verified-source-bundle-v8.json","bytes":2475130,"iterations":3,"baselineMs":70.305,"optimizedMs":51.264,"baselineMsPerParse":23.435,"optimizedMsPerParse":17.088,"speedup":1.37,"optimizedMbPerSecond":138.13},{"name":"synthetic-manifest-5k.json","bytes":1055364,"iterations":3,"baselineMs":62.769,"optimizedMs":51.728,"baselineMsPerParse":20.923,"optimizedMsPerParse":17.243,"speedup":1.21,"optimizedMbPerSecond":58.37},{"name":"synthetic-manifest-25k.json","bytes":5334694,"iterations":3,"baselineMs":402.845,"optimizedMs":277.267,"baselineMsPerParse":134.282,"optimizedMsPerParse":92.422,"speedup":1.45,"optimizedMbPerSecond":55.05}]
+# Subtest: retains native JSON values, escaped keys and one historical UTF-8 BOM
+ok 1 - retains native JSON values, escaped keys and one historical UTF-8 BOM
+  ---
+  duration_ms: 2.2083
+  type: 'test'
+  ...
+# Subtest: rejects duplicate root key
+ok 2 - rejects duplicate root key
+  ---
+  duration_ms: 0.3953
+  type: 'test'
+  ...
+# Subtest: rejects escaped duplicate key
+ok 3 - rejects escaped duplicate key
+  ---
+  duration_ms: 0.1379
+  type: 'test'
+  ...
+# Subtest: rejects nested duplicate key
+ok 4 - rejects nested duplicate key
+  ---
+  duration_ms: 0.0849
+  type: 'test'
+  ...
+# Subtest: rejects non-finite exponent
+ok 5 - rejects non-finite exponent
+  ---
+  duration_ms: 0.1821
+  type: 'test'
+  ...
+# Subtest: rejects unterminated string
+ok 6 - rejects unterminated string
+  ---
+  duration_ms: 0.0807
+  type: 'test'
+  ...
+# Subtest: rejects invalid Unicode escape
+ok 7 - rejects invalid Unicode escape
+  ---
+  duration_ms: 0.1145
+  type: 'test'
+  ...
+# Subtest: rejects invalid string escape
+ok 8 - rejects invalid string escape
+  ---
+  duration_ms: 0.0642
+  type: 'test'
+  ...
+# Subtest: rejects raw control character
+ok 9 - rejects raw control character
+  ---
+  duration_ms: 0.243
+  type: 'test'
+  ...
+# Subtest: rejects array trailing comma
+ok 10 - rejects array trailing comma
+  ---
+  duration_ms: 0.2989
+  type: 'test'
+  ...
+# Subtest: rejects object trailing comma
+ok 11 - rejects object trailing comma
+  ---
+  duration_ms: 0.1259
+  type: 'test'
+  ...
+# Subtest: rejects leading numeric zero
+ok 12 - rejects leading numeric zero
+  ---
+  duration_ms: 0.0602
+  type: 'test'
+  ...
+# Subtest: rejects trailing content
+ok 13 - rejects trailing content
+  ---
+  duration_ms: 0.0458
+  type: 'test'
+  ...
+# Subtest: rejects non-JSON whitespace
+ok 14 - rejects non-JSON whitespace
+  ---
+  duration_ms: 0.0419
+  type: 'test'
+  ...
+# Subtest: rejects empty input
+ok 15 - rejects empty input
+  ---
+  duration_ms: 0.0428
+  type: 'test'
+  ...
+# Subtest: rejects incomplete literal
+ok 16 - rejects incomplete literal
+  ---
+  duration_ms: 0.0427
+  type: 'test'
+  ...
+# Subtest: rejects malformed UTF-8 rather than replacing bytes
+ok 17 - rejects malformed UTF-8 rather than replacing bytes
+  ---
+  duration_ms: 0.2815
+  type: 'test'
+  ...
+# Subtest: enforces byte, string, depth and token bounds
+ok 18 - enforces byte, string, depth and token bounds
+  ---
+  duration_ms: 0.1944
+  type: 'test'
+  ...
+# Subtest: matches the current behavior corpus and reports bounded-manifest throughput
+ok 19 - matches the current behavior corpus and reports bounded-manifest throughput
+  ---
+  duration_ms: 2000.4156
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2087.8357

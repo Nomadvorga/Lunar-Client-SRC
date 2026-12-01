@@ -1,0 +1,161 @@
+{
+  "schema": "agent45-wave3-profile-storage-batch-result-v1",
+  "status": "BLOCKED_NO_QUALIFIED_RECOVERIES",
+  "task": "41-profile-storage-batch",
+  "generated_utc": "2026-12-01T10:36:03Z",
+  "scope": "Static local profile metadata/settings storage helpers; user/account/session/profile payloads excluded",
+  "admission_baseline": {
+    "head": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-020.json",
+    "ordinary": 336,
+    "adapted": 346,
+    "union": 682,
+    "head_sha256": "4d43a3f4a0c0769f2c8e195026763dd963db021c08a94c1697f92a400b85d4a4"
+  },
+  "ownership": {
+    "check": "evidence/ownership-check-final.json",
+    "exact_admission_hits": 0,
+    "reserved_admitted_hits": 0,
+    "proposal_hits": 0,
+    "reserved_owner_root_hits": 0,
+    "admission_chain_hash_errors": 0,
+    "all_targets_unadmitted": true
+  },
+  "original_jar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+    "class_entry_count_reported_by_jar_tf": 17432
+  },
+  "candidate_counts": {
+    "candidates": 3,
+    "singleton_original_closures": 3,
+    "qualified_recoveries": 0,
+    "admitted_classes": 0,
+    "successful_profile_compile_variants": 4,
+    "emitted_class_entries_across_successful_variants": 4,
+    "distinct_emitted_class_entries": 1
+  },
+  "candidates": [
+    {
+      "id": "config-root-utility",
+      "owner": "com.moonsworth.lunar.client.util.COIRICIRIIORIRCORHOHICHOHHHRHO",
+      "entry": "com/moonsworth/lunar/client/util/COIRICIRIIORIRCORHOHICHOHHHRHO.class",
+      "classification": "blocked-compile",
+      "original_closure_entries": [
+        "com/moonsworth/lunar/client/util/COIRICIRIIORIRCORHOHICHOHHHRHO.class"
+      ],
+      "original_class_sha256": "f8630b31341d81f951e1535ecfe91e91f6e1549608aa768302fea092a0a93512",
+      "compiler": {
+        "receipt": "evidence/commands/config-root-utility-compile.json",
+        "exit_code": 1,
+        "generated": []
+      },
+      "blocker": "Missing nested profile-adapter symbols plus an ImmutableList.of generic-inference error",
+      "strict_verifiers": "not-run-no-emitted-class"
+    },
+    {
+      "id": "profile-metadata-holder",
+      "owner": "com.moonsworth.lunar.client.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "entry": "com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+      "classification": "strict-mismatch",
+      "original_closure_entries": [
+        "com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class"
+      ],
+      "original_class_sha256": "cb5643ad3ed83b628cb358e2856637b46187c02f53def768900a2de489047404",
+      "compiler_receipts": [
+        "evidence/commands/compile-retry.json",
+        "evidence/commands/profile-metadata-adapted-compile.json",
+        "evidence/commands/profile-metadata-adapted-v2-compile.json",
+        "evidence/commands/profile-metadata-jdk21-compile.json"
+      ],
+      "successful_emitted_variants": [
+        {
+          "variant": "compile-retry",
+          "bytes": 6667,
+          "sha256": "603719bc326551fcdda9edab6a89a2296a975f80461dc6412d1dc6913d2ec33e"
+        },
+        {
+          "variant": "bytecode-shaped-equals-hashCode",
+          "bytes": 6643,
+          "sha256": "5c73e25c4197ec79ca4ccd207921e1b3d00969d6c4fd0c124a50723bbe3564a2"
+        },
+        {
+          "variant": "bytecode-shaped-equals-hashCode-v2",
+          "bytes": 6657,
+          "sha256": "500ea12c05712c3c3b57a2a6b619344be9457aa393c3874c40991d8946266d19"
+        },
+        {
+          "variant": "bytecode-shaped-jdk21",
+          "bytes": 6671,
+          "sha256": "ffbf0326070e46dd05ad1aa308b74e85ac63d2e69ab1fbe35fa2b984dfaf5781"
+        }
+      ],
+      "strict_verifier_runs": [
+        {
+          "run": "verifier-harness-retry",
+          "current": {"selected": 1, "matched": 0, "mismatched": 1, "unresolved": 0},
+          "historical": {"selected": 1, "matched": 0, "mismatched": 1, "unresolved": 0}
+        },
+        {
+          "run": "verifier-adapted",
+          "current": {"selected": 1, "matched": 0, "mismatched": 1, "unresolved": 0},
+          "historical": {"selected": 1, "matched": 0, "mismatched": 1, "unresolved": 0}
+        },
+        {
+          "run": "verifier-adapted-v2",
+          "current": {"selected": 1, "matched": 0, "mismatched": 1, "unresolved": 0},
+          "historical": {"selected": 1, "matched": 0, "mismatched": 1, "unresolved": 0}
+        },
+        {
+          "run": "verifier-jdk21",
+          "current": {"selected": 1, "matched": 0, "mismatched": 1, "unresolved": 0},
+          "historical": {"selected": 1, "matched": 0, "mismatched": 1, "unresolved": 0}
+        }
+      ],
+      "target_classes_loaded_or_executed": false,
+      "admission_decision": "not-admitted"
+    },
+    {
+      "id": "abstract-settings-loader",
+      "owner": "com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+      "entry": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class",
+      "classification": "blocked-compile",
+      "original_closure_entries": [
+        "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class"
+      ],
+      "original_class_sha256": "193054a7bb18796c92baf6ddff5c374282162789144741af46151057525600c3",
+      "compiler": {
+        "receipt": "evidence/commands/abstract-settings-loader-compile-retry.json",
+        "exit_code": 1,
+        "generated": []
+      },
+      "blocker": "Unresolved nested adapter/type collision, abstract adapter construction, and missing adapter methods/fields",
+      "strict_verifiers": "not-run-no-emitted-class"
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "jdk8-profile-metadata-compiler-probe",
+      "receipt": "evidence/commands/compile-jdk8.json",
+      "exit_code": 1,
+      "generated": [],
+      "diagnostic": "class file has wrong version 61.0, should be 52.0"
+    }
+  ],
+  "qualification": {
+    "current_and_historical_verifiers_unchanged": true,
+    "target_execution": false,
+    "source_stubs": false,
+    "bytecode_rewriting": false,
+    "coordinator_admission_written": false,
+    "runtime_equivalence_claimed": false
+  },
+  "evidence": {
+    "original_closures": "evidence/original-closures-final.json",
+    "source_inputs": "evidence/source-inputs-final.json",
+    "ownership": "evidence/ownership-check-final.json",
+    "javap_receipt": "evidence/commands/original-static-final.json",
+    "inventory": "inventory.json",
+    "report": "REPORT.md"
+  }
+}

@@ -1,0 +1,42 @@
+public abstract class com.lunarclient.apollo.module.modsetting.ModSettingModule extends com.lunarclient.apollo.module.ApolloModule {
+  public com.lunarclient.apollo.module.modsetting.ModSettingModule();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #10                 // Method com/lunarclient/apollo/module/ApolloModule."<init>":()V
+       4: return
+    LineNumberTable:
+      line 46: 0
+
+  public java.util.Collection<com.lunarclient.apollo.ApolloPlatform$Kind> getSupportedPlatforms();
+    descriptor: ()Ljava/util/Collection;
+    Code:
+       0: iconst_2
+       1: anewarray     #2                  // class com/lunarclient/apollo/ApolloPlatform$Kind
+       4: dup
+       5: iconst_0
+       6: getstatic     #9                  // Field com/lunarclient/apollo/ApolloPlatform$Kind.SERVER:Lcom/lunarclient/apollo/ApolloPlatform$Kind;
+       9: aastore
+      10: dup
+      11: iconst_1
+      12: getstatic     #8                  // Field com/lunarclient/apollo/ApolloPlatform$Kind.PROXY:Lcom/lunarclient/apollo/ApolloPlatform$Kind;
+      15: aastore
+      16: invokestatic  #11                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      19: areturn
+    LineNumberTable:
+      line 50: 0
+
+  public boolean isClientNotify();
+    descriptor: ()Z
+    Code:
+       0: iconst_1
+       1: ireturn
+    LineNumberTable:
+      line 55: 0
+
+  public abstract <T, C extends com.lunarclient.apollo.option.Option<T, ?, ?>> T getStatus(com.lunarclient.apollo.player.ApolloPlayer, C);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;Lcom/lunarclient/apollo/option/Option;)Ljava/lang/Object;
+
+  public abstract com.lunarclient.apollo.async.Future<com.lunarclient.apollo.module.modsetting.InstalledModsResponse> requestInstalledMods(com.lunarclient.apollo.player.ApolloPlayer);
+    descriptor: (Lcom/lunarclient/apollo/player/ApolloPlayer;)Lcom/lunarclient/apollo/async/Future;
+}

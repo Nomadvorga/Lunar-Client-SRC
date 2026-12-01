@@ -72,11 +72,13 @@ the same point with different labels. They must not be collapsed to a ninth anch
 
 The original cache aligns these coordinates to its selected grid before draw.
 `HudPlacement.pixelAligned(gridFactor)` recovers that operation with an explicit
-positive finite factor. [HUD-SCALE.md](HUD-SCALE.md) now recovers G **267–310**
-as a pure policy model. The real Minecraft canvas explicitly chooses **ALL-style
-GUI units** and applies its GUI-factor grid before draw; this is not a fixed-two
-grid or integration of original raw AUTO/high-DPI settings. The HUD compensation
-hook can separately select factor 1 (source common renderer **108–109**).
+positive finite factor. [HUD-SCALE.md](HUD-SCALE.md) recovers G **267–310** as a
+pure policy model. The Fabric adapter persists raw AUTO/high-DPI settings,
+captures Minecraft resolution inputs, and refreshes its own cached resolution
+and policy decision on tick/render. Canvas alignment uses the decision's position
+grid. Production HUD renderers currently pass `compensateGlobalScale=false`, so
+this does not apply the recovered global render transform; the compensation hook
+can separately select factor 1 (source common renderer **108–109**).
 
 ## Port correction and compatibility
 

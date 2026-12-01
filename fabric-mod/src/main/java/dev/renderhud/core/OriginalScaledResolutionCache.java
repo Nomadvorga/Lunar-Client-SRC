@@ -5,8 +5,8 @@ import java.util.Optional;
 
 /**
  * Minecraft-independent cache/lifecycle boundary for a scaled-resolution
- * snapshot. A future runtime adapter can refresh it after resize or setting
- * changes and invalidate it when its owning client lifecycle ends.
+ * snapshot. The runtime adapter refreshes it after resize or setting changes
+ * and invalidates it when its owning client lifecycle ends.
  */
 public final class OriginalScaledResolutionCache {
     private Entry entry;

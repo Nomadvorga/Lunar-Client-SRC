@@ -1,0 +1,233 @@
+"""Task08: bounded, offline TIME_CHANGER setting-widget recovery evidence.
+
+Only writes this task's directory and its optional owned build directory.
+Never imports, loads, initializes, or executes target classes.
+"""
+from pathlib import Path
+import collections
+import datetime
+import difflib
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[3]
+OWN = Path(__file__).resolve().parent
+BUILD = ROOT / "fabric-mod/build/agent45-wave2/08-time-changer-recovery"
+EV = OWN / "evidence"
+J21 = Path("C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot")
+J17 = Path("C:/Program Files/Eclipse Adoptium/jdk-17.0.19.10-hotspot")
+JAR = ROOT / "lunar-original.jar"
+JAR_SHA = "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+NATIVE = "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/OCCCRIOCCCOCOHHROCOICRIIHCICIC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+SETTING = "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/HRHHIHCRCCIORIOOIIHROOIIRHIOHH"
+OWNER = "com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HHRORCOIORCORROCIRORIIOROOCOHC"
+VERIFIER = ROOT / "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java"
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def rel(path):
+    p = Path(path).resolve()
+    return p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p)
+
+
+def owned(path):
+    p = Path(path).resolve()
+    assert p.is_relative_to(OWN) or p.is_relative_to(BUILD), str(p)
+    return p
+
+
+def write(path, data):
+    p = owned(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("xb") as f:
+        f.write(data)
+
+
+def save(path, value):
+    write(path, (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+
+
+def record(path):
+    p = Path(path)
+    b = p.read_bytes()
+    return {"path": rel(p), "sha256": sha(b), "bytes": len(b)}
+
+
+def pin(path, role):
+    p = Path(path)
+    b = p.read_bytes()
+    EV.mkdir(parents=True, exist_ok=True)
+    with (EV / "input-observations.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps({**record(p), "role": role, "observedUtc": now(),
+                            "timing": "before scripted use; exploratory tool reads may precede pin"}) + "\n")
+    return b
+
+
+def load(path, role="saved evidence"):
+    return json.loads(pin(path, role).decode("utf-8-sig"))
+
+
+def native(label, argv, inputs=()):
+    folder = EV / "commands" / label
+    assert not folder.exists(), "Never replay a completed invocation"
+    folder.mkdir(parents=True)
+    argv = [str(a) for a in argv]
+    pin(argv[0], "native executable")
+    for path in inputs:
+        pin(path, "explicit invocation input")
+    driver = Path(__file__).read_bytes()
+    snap = EV / "driver-revisions" / (sha(driver) + ".py")
+    if not snap.exists():
+        write(snap, driver)
+    start = now()
+    tick = time.perf_counter()
+    proc = subprocess.run(argv, cwd=ROOT, capture_output=True, timeout=300)
+    write(folder / "stdout.log", proc.stdout)
+    write(folder / "stderr.log", proc.stderr)
+    save(folder / "receipt.json", {"argv": argv, "cwd": str(ROOT), "startedUtc": start,
+        "finishedUtc": now(), "elapsedSeconds": time.perf_counter() - tick,
+        "exitCode": proc.returncode, "stdoutSha256": sha(proc.stdout),
+        "stderrSha256": sha(proc.stderr), "driver": record(snap), "shell": False,
+        "targetClassesLoadedOrExecuted": False})
+    print(json.dumps({"command": label, "exitCode": proc.returncode}), flush=True)
+    return proc
+
+
+def manifest_classes(doc):
+    for key in ["classes", "accepted", "entries", "rows"]:
+        rows = doc.get(key)
+        if isinstance(rows, list):
+            assert all(isinstance(r, dict) and "entry" in r for r in rows), key
+            return rows
+    return []
+
+
+def audit_admissions():
+    tip = ROOT / "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-016.json"
+    v10 = []
+    path = tip
+    while "coordinator-admissions-v10" in path.as_posix():
+        d = load(path, "append-only admission ledger")
+        c = d["contribution"]
+        cp = ROOT / c["path"]
+        cd = load(cp, "admitted contribution manifest")
+        assert record(cp)["sha256"] == c["sha256"]
+        v10.append((path, d, cp, cd))
+        prev = d["previous"]
+        path = ROOT / prev["path"]
+        assert record(path)["sha256"] == prev["sha256"]
+    v9 = load(path, "v9 cumulative admission boundary")
+    baseline = v9["baseline"]
+    bp = ROOT / baseline["path"]
+    bd = load(bp, "frozen 502-identity baseline")
+    assert record(bp)["sha256"] == baseline["sha256"]
+    admitted = {}
+    stages = []
+
+    def add(rows, origin):
+        for row in rows:
+            e = row["entry"]
+            assert e not in admitted, "Duplicate admission: " + e
+            pipeline = row.get("pipeline", row.get("classification"))
+            if pipeline == "ordinary-untouched-javac-output":
+                pipeline = "ordinary"
+            admitted[e] = {"entry": e, "pipeline": pipeline,
+                           "manifest": rel(origin)}
+
+    add(manifest_classes(bd), bp)
+    assert len(admitted) == 502
+    for c in v9["contributions"]:
+        cp = ROOT / c["path"]
+        cd = load(cp, "v9 admitted manifest")
+        rows = manifest_classes(cd)
+        assert len(rows) == c["new_ordinary"] + c["new_adapted"]
+        add(rows, cp)
+        stages.append({"scope": c["scope"], "manifest": record(cp), "count": len(rows)})
+    assert len(admitted) == v9["current"]["union"] == 598
+    for ledger, d, cp, cd in reversed(v10):
+        assert len(admitted) == d["previous"]["union"]
+        rows = manifest_classes(cd)
+        assert len(rows) == d["contribution"]["new_union"]
+        add(rows, cp)
+        assert len(admitted) == d["current"]["union"]
+        stages.append({"ledger": record(ledger), "manifest": record(cp), "count": len(rows)})
+    assert len(admitted) == 663
+    pipelines = dict(collections.Counter(r["pipeline"] for r in admitted.values()))
+    assert pipelines == {"ordinary": 331, "adapted": 332}, pipelines
+    assert OWNER + ".class" not in admitted
+    assert SETTING + ".class" in admitted
+    selected = {OWNER, NATIVE, SETTING}
+    candidate_mentions = []
+    for cp in sorted((ROOT / "decompiled/roundtrip-candidates").glob("*/accepted-classes.json")):
+        cd = json.loads(cp.read_text(encoding="utf-8-sig"))
+        rows = manifest_classes(cd)
+        matches = [r["entry"] for r in rows if r.get("entry", "").removesuffix(".class") in selected]
+        if matches:
+            pin(cp, "relevant existing candidate acceptance record")
+            candidate_mentions.append({"manifest": record(cp), "selectedMentions": matches,
+                                       "status": cd.get("status")})
+    save(EV / "admission-audit.json", {"tip": record(tip), "baseline": record(bp),
+        "reconstructedUnion": len(admitted), "pipelines": pipelines, "stages": stages,
+        "admittedIdentities": sorted(admitted.values(), key=lambda x: x["entry"]),
+        "selectedWidgetAdmitted": False, "nativeModuleAdmitted": NATIVE + ".class" in admitted,
+        "existingTimeSettingAdmission": admitted[SETTING + ".class"],
+        "existingCandidateMentions": candidate_mentions,
+        "limit": "Audits saved admission identities, not the original validity of every historical proof."})
+
+
+def inspect():
+    assert not BUILD.exists() and not (EV / "selection.json").exists()
+    audit_admissions()
+    assert sha(pin(JAR, "original archive")) == JAR_SHA
+    with zipfile.ZipFile(JAR) as z:
+        names = z.namelist()
+        assert len(names) == len(set(names))
+        closure = sorted(n for n in names if n == OWNER + ".class" or
+                         n.startswith(OWNER + "$") and n.endswith(".class"))
+        assert closure == [OWNER + ".class"], closure
+        original = []
+        for n in closure:
+            b = z.read(n)
+            write(OWN / "original-closure" / n, b)
+            original.append({"entry": n, "sha256": sha(b), "bytes": len(b),
+                             "majorVersion": int.from_bytes(b[6:8], "big")})
+    sources = []
+    for role, owner in [("widget", OWNER), ("native-module-navigation", NATIVE), ("admitted-time-setting-navigation", SETTING)]:
+        for kind in ["raw", "readable"]:
+            p = ROOT / "decompiled/render-complete" / kind / (owner + ".java")
+            b = pin(p, role + " " + kind + " source")
+            dest = OWN / "source-inputs" / kind / (owner + ".java")
+            write(dest, b)
+            sources.append({"role": role, "kind": kind, "input": record(p), "snapshot": record(dest)})
+    save(EV / "selection.json", {"moduleId": "TIME_CHANGER", "selectedOwner": OWNER,
+        "selectionReason": "Dedicated native DATE/time setting widget reached from the TIME_CHANGER timeChangerTime setting; complete unadmitted one-class helper closure.",
+        "completeOriginalClosure": original, "sources": sources,
+        "excludedAdmittedSetting": SETTING, "nativeModule": NATIVE,
+        "noRuntimeOrFabricParityClaim": True})
+    BUILD.mkdir(parents=True)
+    (BUILD / "empty-sourcepath").mkdir()
+    (BUILD / "tools").mkdir()
+    for jdk in [J17, J21]:
+        for part in ["release", "bin/java.exe", "bin/javac.exe", "bin/javap.exe", "lib/modules", "lib/ct.sym"]:
+            pin(jdk / part, "local JDK input")
+    native("01-javac-version", [J17 / "bin/javac.exe", "-version"])
+    native("02-java-version", [J21 / "bin/java.exe", "-version"])
+    for label, owner in [("03-original-widget-javap", OWNER), ("04-original-setting-javap", SETTING), ("05-original-module-javap", NATIVE)]:
+        assert native(label, [J21 / "bin/javap.exe", "-J-Xmx256m", "-p", "-c", "-s", "-v", "-classpath", JAR, owner.replace("/", ".")], [JAR]).returncode == 0
+    print("inspection complete", flush=True)
+
+
+if __name__ == "__main__":
+    {"inspect": inspect}[sys.argv[1]]()

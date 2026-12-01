@@ -1,0 +1,480 @@
+{
+  "task": 37,
+  "topic": "shader-bridge",
+  "status": "STATIC_FLOW_RESOLVED_BACKEND_UNRESOLVED",
+  "new_proof_obtained": true,
+  "runtime_proof": false,
+  "source_recovery_attempted": false,
+  "admitted_identities_added": 0,
+  "scope": "decompiled/agent45-wave2/37-shader-bridge/ only; original provider and consumer flow, excluding Task09 gamma/source helper implementation",
+  "original_jar": {
+    "path": "lunar-original.jar",
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "claims": [
+    {
+      "id": "two-original-predicates",
+      "statement": "Lighting evaluates both paths before OR. Path A reads config.hasShaders; path B requires enabledInConfig and a pack unequal to exact (off). Both absence defaults are false; backend errors are not caught by these consumers.",
+      "confidence": "HIGH_STATIC_CODE",
+      "boundaries": [
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "method": "HIHIOORROORIICRIHCRIIHRRHIRHOR",
+          "descriptor": "(Z)V",
+          "offsets": [
+            4,
+            7,
+            12,
+            15,
+            19,
+            28,
+            29,
+            31,
+            34,
+            39,
+            42,
+            46,
+            55,
+            57,
+            61
+          ],
+          "evidence": "evidence/lighting.javap.txt"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "method": "CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Ljava/lang/Boolean;",
+          "offsets": [
+            1,
+            6,
+            11,
+            14
+          ],
+          "evidence": "evidence/lighting.javap.txt"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "method": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+          "descriptor": "(Lcom/moonsworth/lunar/client/RRHICHRIRRRCORIIIOICHIOIROCCRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)Ljava/lang/Boolean;",
+          "offsets": [
+            1,
+            6,
+            9,
+            12,
+            17,
+            20,
+            27,
+            28,
+            31
+          ],
+          "evidence": "evidence/lighting.javap.txt"
+        }
+      ],
+      "source": {
+        "path": "decompiled/render-complete/readable/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+        "lines": [
+          47,
+          51
+        ]
+      }
+    },
+    {
+      "id": "nullable-config-provider",
+      "statement": "Path A presence is a nullable static field, externally replaceable or clearable by an unguarded setter. The shader status has no interface default body.",
+      "confidence": "HIGH_STATIC_CODE_AND_DECLARATIONS",
+      "boundaries": [
+        {
+          "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+          "method": "OHHIIRHIHORROIHCOCCRIHCRRHRCHC",
+          "descriptor": "()Ljava/util/Optional;",
+          "offsets": [
+            0,
+            3,
+            6
+          ],
+          "evidence": "evidence/bridge-facade.javap.txt"
+        },
+        {
+          "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+          "method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V",
+          "offsets": [
+            0,
+            1,
+            4
+          ],
+          "evidence": "evidence/bridge-facade.javap.txt"
+        }
+      ]
+    },
+    {
+      "id": "external-key-registration",
+      "statement": "External registration selects the last marker-compatible direct interface and stores under that exact Class key. Lighting's X.class lookup is Map.get followed by Optional.ofNullable; it does not discover classes or search assignable values.",
+      "confidence": "HIGH_STATIC_CODE",
+      "boundaries": [
+        {
+          "owner": "com/moonsworth/lunar/client/RRHICHRIRRRCORIIIOICHIOIROCCRO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+          "method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+          "offsets": [
+            6,
+            32,
+            40,
+            48,
+            70,
+            104
+          ],
+          "evidence": "evidence/external-registry.javap.txt"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/RRHICHRIRRRCORIIIOICHIOIROCCRO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+          "method": "ROHRORIOICHORHHHCRCIIRRHCCCOIR",
+          "descriptor": "(Ljava/lang/Class;)Ljava/util/Optional;",
+          "offsets": [
+            4,
+            9,
+            12,
+            15
+          ],
+          "evidence": "evidence/external-registry.javap.txt"
+        }
+      ]
+    },
+    {
+      "id": "disable-priority-and-return",
+      "statement": "Confirmation captures only A. A true wins over B and relooks up A, sets pack OFF, and discards the boolean result. Otherwise X is relooked up and toggled false through a void API. Empty lookup is a skipped disable; either normal branch continues to the existing apply helper. There is no cross-provider fallback or success recheck.",
+      "confidence": "HIGH_STATIC_CODE_AND_BOOTSTRAPS",
+      "boundaries": [
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "method": "HIHIOORROORIICRIHCRIIHRRHIRHOR",
+          "descriptor": "(Z)V",
+          "offsets": [
+            78,
+            79
+          ],
+          "evidence": "evidence/lighting.javap.txt"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(ZLjava/lang/Boolean;)V",
+          "offsets": [
+            32,
+            35,
+            43,
+            46,
+            47,
+            50,
+            52,
+            60,
+            64
+          ],
+          "evidence": "evidence/lighting.javap.txt"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "method": "OOOIOHCCCRHHIIRHHIORRIOIRORICO",
+          "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Ljava/lang/Boolean;",
+          "offsets": [
+            1,
+            6,
+            8,
+            13,
+            16
+          ],
+          "evidence": "evidence/lighting.javap.txt"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/RRHICHRIRRRCORIIIOICHIOIROCCRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+          "offsets": [
+            1,
+            2,
+            7
+          ],
+          "evidence": "evidence/lighting.javap.txt"
+        }
+      ]
+    },
+    {
+      "id": "inverse-guard-return",
+      "statement": "The external default conflict guard checks DISABLE_SHADERS before Lighting; true means intercepted/handled, with first Runnable invoked, while no conflict returns false. It is not a shader-status query. Concrete provider dispatch to this default remains unproved.",
+      "confidence": "HIGH_STATIC_DEFAULT_CODE_ONLY",
+      "boundaries": [
+        {
+          "owner": "com/moonsworth/lunar/client/RRHICHRIRRRCORIIIOICHIOIROCCRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Ljava/lang/Runnable;Ljava/lang/Runnable;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;)Z",
+          "offsets": [
+            43,
+            51,
+            54,
+            61,
+            102,
+            107,
+            108,
+            111,
+            207,
+            212,
+            213,
+            214,
+            215
+          ],
+          "evidence": "evidence/external-shader.javap.txt"
+        }
+      ]
+    },
+    {
+      "id": "visual-gate-consumers",
+      "statement": "Gecko compute selection separately excludes X's config-plus-pack predicate and a nested capability gate's config-provider hasShaders predicate. WorldEdit CUI gates shader program operations through config-provider hasShaders alone.",
+      "confidence": "HIGH_STATIC_CODE_NOT_ACTIVATION",
+      "boundaries": [
+        {
+          "owner": "com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH",
+          "method": "HCORIIHCICCOCIHRCIIHRRCHIOOORH",
+          "descriptor": "()Z",
+          "offsets": [
+            7,
+            20,
+            37,
+            42,
+            52,
+            53
+          ],
+          "evidence": "evidence/gecko-gate.javap.txt"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH",
+          "method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOOIOHCCCRHHIIRHHIORRIOIRORICO;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;",
+          "offsets": [
+            8,
+            14,
+            17,
+            44,
+            47,
+            48
+          ],
+          "evidence": "evidence/gecko-gate.javap.txt"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+          "method": "IHHCRIICIIOHOROIIHOIIHHIOORIRI",
+          "descriptor": "()Z",
+          "offsets": [
+            77,
+            80,
+            83,
+            95,
+            100,
+            105,
+            108,
+            112,
+            113
+          ],
+          "evidence": "evidence/visual-gate-rrh.javap.txt"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCROIIRROOIHHCRIHOIOCRHRCHRORH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+          "method": "IHRRIHORRHOCOIOROOCIHROHHCOIRH",
+          "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V",
+          "offsets": [
+            6,
+            11,
+            23,
+            28
+          ],
+          "evidence": "evidence/worldedit-cui.javap.txt"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HCROIIRROOIHHCRIHOIOCRHRCHRORH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+          "method": "CRHICOOOCRHRIIHHOHHCRHICHIHROC",
+          "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V",
+          "offsets": [
+            6,
+            11,
+            22
+          ],
+          "evidence": "evidence/worldedit-cui.javap.txt"
+        }
+      ]
+    },
+    {
+      "id": "backend-implementation-not-in-original-jar",
+      "statement": "All 17432 original class headers parsed without failure. No original transitive subtype of config-provider, config, shader-commands or external-shader exists. Five relevant shader-method names have only public abstract declarations with no Code. No indexed symbolic invocation/handle operand calls either provider setter/registration method. Runtime transforms/reflection/additional artifacts are outside this claim.",
+      "confidence": "HIGH_BOUNDED_ORIGINAL_JAR_AUDIT",
+      "evidence": [
+        "evidence/original-jar-audit.json",
+        "evidence/selected-methods.json",
+        "evidence/selected-references.json",
+        "evidence/selected-inheritance.json",
+        "evidence/verified-boundaries.json"
+      ]
+    }
+  ],
+  "resolved_defaults": {
+    "config_provider_absent": false,
+    "external_provider_absent": false,
+    "external_disabled_config": false,
+    "external_enabled_exact_off_pack": false,
+    "external_enabled_null_pack": true,
+    "config_backend_disable_boolean": "ignored, including false",
+    "external_disable_return_descriptor": "V",
+    "both_predicates_true_disable_route": "config provider only",
+    "provider_exception_to_false": false,
+    "inverse_enable_guard_no_conflict": false,
+    "inverse_enable_guard_handled_conflict": true
+  },
+  "unresolved_edges": [
+    {
+      "edge": "external or version-specific registration/transformation -> concrete config-provider/config/shader-commands/external-shader implementations",
+      "methods": [
+        {
+          "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+          "name": "hasShaders",
+          "descriptor": "()Z"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/RRHICHRIRRRCORIIIOICHIOIROCCRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "lunar$areShadersEnabledInConfig",
+          "descriptor": "()Z"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/RRHICHRIRRRCORIIIOICHIOIROCCRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "lunar$getShaderPack",
+          "descriptor": "()Ljava/lang/String;"
+        },
+        {
+          "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/RRHICHRIRRRCORIIIOICHIOIROCCRO",
+          "name": "setShaderPack",
+          "descriptor": "(Ljava/lang/String;)Z"
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/RRHICHRIRRRCORIIIOICHIOIROCCRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "lunar$toggleShaders",
+          "descriptor": "(Z)V"
+        }
+      ],
+      "unknowns": [
+        "concrete classes and backend brand/version",
+        "backend field read and timing semantics",
+        "actual boolean return values and exceptions",
+        "toggle or pack change reload/save/lifecycle effects",
+        "runtime wiring and default-method activation"
+      ],
+      "next_action": "Inspect a supplied repository version-adapter/transform artifact that populates the exact setter/registration entry points; identify concrete Code before claiming Iris/OptiFine equivalence."
+    }
+  ],
+  "fabric_comparison": {
+    "path": "fabric-mod/src/client/java/dev/renderhud/modules/lighting/LightingShaderIntegration.java",
+    "active_lines": [
+      13,
+      21
+    ],
+    "disable_lines": [
+      29,
+      37
+    ],
+    "finding": "Single reflected IrisApi.isShaderPackInUse query and best-effort setter probes do not establish equivalence to the two original config/provider paths; original consumer errors are not converted to false.",
+    "modified": false
+  },
+  "measurements": {
+    "original_class_headers_parsed": 17432,
+    "original_header_parse_failures": 0,
+    "provider_interfaces_audited": 4,
+    "original_provider_subtypes": 0,
+    "named_shader_method_declarations": 5,
+    "named_shader_method_code_bodies": 0,
+    "indexed_registration_operands": 0,
+    "retained_methods": 230,
+    "retained_references": 3240,
+    "retained_inheritance": 18,
+    "javap_owners": 13,
+    "static_checks_passed": 55,
+    "static_checks_failed": 0,
+    "instruction_sites_checked": 47,
+    "bootstrap_handles_checked": 5,
+    "changed_files": 38
+  },
+  "validation": {
+    "kind": "static evidence consistency only",
+    "command": "py decompiled/agent45-wave2/37-shader-bridge/verify_evidence.py",
+    "details": "evidence/verified-boundaries.json",
+    "target_executed": false,
+    "compiler_invoked": false,
+    "strict_roundtrip": "not attempted"
+  },
+  "commands": {
+    "cwd": "D:/projects/Lunar-client-crack",
+    "successful_main": [
+      "py --version",
+      "py decompiled/agent45-wave2/37-shader-bridge/gather_evidence.py",
+      "py decompiled/agent45-wave2/37-shader-bridge/verify_evidence.py"
+    ],
+    "gather_passes": 2,
+    "javap_argv_and_exit_codes": "evidence/commands.json",
+    "initial_failed_launcher": {
+      "command": "python decompiled/agent45-wave2/37-shader-bridge/gather_evidence.py",
+      "exit_code": 1,
+      "reason": "unconfigured Windows Store python alias; py launcher used successfully"
+    }
+  },
+  "tools": {
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "java": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)",
+    "javap": "21.0.11"
+  },
+  "input_manifest": "evidence/inputs.json",
+  "output_manifest": "evidence/output-hashes.json",
+  "changed_files": [
+    "decompiled/agent45-wave2/37-shader-bridge/REPORT.md",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/bridge-facade.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/bridge-facade.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/commands.json",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/config-provider.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/config-provider.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/config.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/config.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/external-marker.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/external-marker.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/external-registry.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/external-registry.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/external-shader.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/external-shader.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/gecko-gate.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/gecko-gate.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/inputs.json",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/lighting.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/lighting.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/original-jar-audit.json",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/output-hashes.json",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/selected-inheritance.json",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/selected-methods.json",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/selected-references.json",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/shader-commands.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/shader-commands.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/verified-boundaries.json",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/visual-gate-cri.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/visual-gate-cri.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/visual-gate-oco.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/visual-gate-oco.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/visual-gate-rrh.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/visual-gate-rrh.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/worldedit-cui.javap.stderr.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/evidence/worldedit-cui.javap.txt",
+    "decompiled/agent45-wave2/37-shader-bridge/gather_evidence.py",
+    "decompiled/agent45-wave2/37-shader-bridge/result.json",
+    "decompiled/agent45-wave2/37-shader-bridge/verify_evidence.py"
+  ],
+  "shared_edits": false,
+  "network_used": false,
+  "nested_agents_used": false,
+  "caveats": [
+    "Static original-bytecode facts do not establish runtime reachability, transformed hierarchy or GPU behavior.",
+    "No concrete external/version adapter body was recovered; no brand/version-equivalence claim is made.",
+    "Only repository research inputs were read; no client, native library, service, credentials or real profile data was executed or accessed.",
+    "Task09 gamma ownership/restoration and confirmation-screen lifecycle were not implemented or duplicated."
+  ]
+}

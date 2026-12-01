@@ -1,0 +1,99 @@
+{
+  "task": 16,
+  "topic": "crosshair-flow",
+  "status": "NEW_STATIC_PROOF_PARTIAL_BOUNDARY",
+  "new_proof_obtained": true,
+  "selected_path": "generated_texture_lifetime",
+  "owned_directory": "decompiled/agent45-wave2/16-crosshair-flow",
+  "original_jar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "confidence": "HIGH_FOR_RECORDED_STATIC_ARGUMENT_AND_LOCAL_STATE_FLOW",
+  "new_findings": [
+    {
+      "id": "CROSSHAIR_TEXTURE_ARGUMENTS",
+      "finding": "Original constructor/bootstrap operands bind distinct base and outline suppliers. H.update reads its stable identifier at 46 and current image at 53, converts at 56, and passes identifier plus converted texture to bridge$loadTexture at 61.",
+      "proof_ids": ["TEX-01", "TEX-02", "TEX-06", "TEX-07", "TEX-10"]
+    },
+    {
+      "id": "CROSSHAIR_TEXTURE_SUBMISSION",
+      "finding": "Base generation/update is synchronous in the caller; outline generation is submitted to a ThreadPoolExecutor, whose lambda passes this::update through utility offset 4 to bridge$submit(Runnable). This proves submission only.",
+      "proof_ids": ["TEX-01", "TEX-06", "TEX-07", "TEX-08", "TEX-09"]
+    },
+    {
+      "id": "CROSSHAIR_TEXTURE_READINESS",
+      "finding": "The getter requires loaded && !building && pendingTime == -1. Stable outline reload hides the getter during its poll-driven 500 ms promotion window while the old registration is retained. Initially dirty first acquisition need not wait 500 ms.",
+      "proof_ids": ["TEX-02", "TEX-03", "TEX-04", "TEX-05", "TEX-06", "TEX-15"]
+    },
+    {
+      "id": "CROSSHAIR_TEXTURE_BOOLEAN",
+      "finding": "H.update discards bridge$loadTexture's boolean result at 66 and sets loaded=true at 69. Its loaded flag does not establish native upload success.",
+      "proof_ids": ["TEX-10"]
+    },
+    {
+      "id": "CROSSHAIR_TEXTURE_CLEANUP_LIMIT",
+      "finding": "Cleanup clears the building flag and conditionally deletes the same identifier. A queued update returns at 7 while the flag remains false, but workers are not cancelled and no generation token protects overlap after a new build.",
+      "proof_ids": ["TEX-07", "TEX-10", "TEX-11", "TEX-12", "TEX-13", "TEX-14"]
+    },
+    {
+      "id": "CROSSHAIR_TWO_IMAGE_LIFETIMES",
+      "finding": "The child stores the generated base bitmap in a separate volatile cache; the outline supplier reads/regenerates and clears it. Clearing the helper's upload image is not proof that the child no longer retains the bitmap.",
+      "proof_ids": ["TEX-16", "TEX-17"]
+    }
+  ],
+  "measurements": {
+    "original_classes_captured": 8,
+    "proof_rows": 17,
+    "offset_checks": 101,
+    "bootstrap_checks": 4,
+    "final_checks_passed": 113,
+    "final_checks_failed": 0,
+    "verifier_development_failures": 2,
+    "target_executions": 0,
+    "compilations": 0,
+    "shared_edits": 0,
+    "nested_agents": 0,
+    "network_requests": 0
+  },
+  "runtime_activation_proven": false,
+  "native_render_success_proven": false,
+  "generation_safe_cancellation_proven": false,
+  "apollo_options_equated_with_native_rendering": false,
+  "unresolved_boundary": [
+    "Concrete version-specific image-to-texture factory and texture-manager implementation",
+    "Actual callback invocation, bridge$submit thread identity and ordering",
+    "Native upload success, GPU texture residency and disposal behavior",
+    "Old worker/update overlap after disable/re-enable and a new build",
+    "Module and option-listener lifecycle invocation order"
+  ],
+  "next_action": "Statically trace original version-provider/mixin implementations behind the BufferedImage factory and bridge$submit(Runnable), then determine whether callers prevent overlapping helper generations.",
+  "evidence": {
+    "report": "REPORT.md",
+    "input_hashes": "evidence/input-manifest.json",
+    "full_method_descriptors_and_offsets": "evidence/flow-proof.json",
+    "validation": "evidence/validation.json",
+    "javap_commands": "evidence/commands.txt",
+    "actual_shell_entrypoints_and_diagnostics": "evidence/run-log.md"
+  },
+  "changed_files": [
+    "decompiled/agent45-wave2/16-crosshair-flow/REPORT.md",
+    "decompiled/agent45-wave2/16-crosshair-flow/result.json",
+    "decompiled/agent45-wave2/16-crosshair-flow/capture.ps1",
+    "decompiled/agent45-wave2/16-crosshair-flow/verify-evidence.ps1",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/input-manifest.json",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/commands.txt",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/run-log.md",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/flow-proof.json",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/validation.json",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/texture-lifetime.javap.txt",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/crosshair-child.javap.txt",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/dispatch.javap.txt",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/texture-manager.javap.txt",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/texture-factory.javap.txt",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/dynamic-texture.javap.txt",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/identifier.javap.txt",
+    "decompiled/agent45-wave2/16-crosshair-flow/evidence/bridge-accessor.javap.txt"
+  ]
+}

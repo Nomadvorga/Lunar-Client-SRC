@@ -1,0 +1,27 @@
+{
+  "retainedAuditSetupFailures": [
+    {
+      "evidence": "evidence/blocker-provenance.json",
+      "cause": "Initial auditor assertion applied the decompiled-only prior seal to both trees.",
+      "resolution": "Check the seal against its stated tree and the matching separate archived build against its own members.",
+      "supplierModified": false
+    },
+    {
+      "evidence": "commands/restore-namespace-repaired03-jdk17/receipt.json",
+      "cause": "Missing new output parent.",
+      "resolution": "Create the new audit parent; retry only the rejected, uncompleted operation.",
+      "supplierModified": false
+    },
+    {
+      "evidence": "commands/snapshot-candidate-frames/receipt.json",
+      "cause": "Existing tool requires new destinations under fabric-mod/build.",
+      "resolution": "Use the matching optional audit build root already authorized. Tool unchanged.",
+      "supplierModified": false
+    }
+  ],
+  "orientation": "Several initial evidence/guide reads preceded their first scripted pin. Those reads are not claimed to have pre-read pins.",
+  "controllerDevelopment": "Later native receipts retain exact controller byte versions and per-command input before/after pins. The first 14 native receipts retain exact argv, exits and streams; their external suppliers were pinned before use and are rechecked at terminal sealing, but earlier controller development versions were not all snapshotted.",
+  "retrospectiveClaimsAvoided": true,
+  "completedNativeCallsRepeated": 0,
+  "substantiveBlocker": null
+}

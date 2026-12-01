@@ -1,0 +1,35 @@
+{
+  "schema": "independent-admission-audit-v1",
+  "admission": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-010.json",
+  "scope": "network-protocol-v11-retry",
+  "status": "PASS_EVIDENCE_INTEGRITY_WITH_PRESERVED_WORKER_METADATA_ERRATUM",
+  "worker_metadata_is_historical": true,
+  "worker_files_rewritten": false,
+  "current_admission_status": "ADMITTED_WITH_PRESERVED_QUALIFICATIONS",
+  "current": {"ordinary": 307, "adapted": 320, "union": 627, "main_jar_classes": 17432},
+  "contribution": {"ordinary": 4, "adapted": 0, "source_units": 4, "strict_selected": 4, "strict_match": 4, "strict_mismatch": 0},
+  "terminal_inventory": {"durable_files": 44, "ignored_build_files": 60, "files": 104, "inventory_sha256": "dc59b49a380672065adc69b5a3347ac8054a7176d579f28b99941819e9b3649e"},
+  "pins": {
+    "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+    "verifier_source_sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87",
+    "reservation_sha256": "546ffb162d46a0ebc34923ecadccbd43c76afbc7f8557c95ecb7492db69c98fc",
+    "accepted_manifest_sha256": "5a5d76042216cdb199b2e9a1f3b116f7d2814fb4f5c983b37a7d725b2a20c01e",
+    "result_sha256": "2ed28ed849cfba2629be3a20a135edaa93c8d2f5284df4bc89dab003c487bb82",
+    "accepted_archive_sha256": "2a001aaeb439558825bd897aeac0720e1d5b7e0619b01b25f0e8412d03fe6e84"
+  },
+  "checks": [
+    "previous admission and contribution hashes match the append-only ledger",
+    "all four source/compiler-input identities match live bytes",
+    "all four original and emitted closures are complete singleton classes",
+    "selected original JAR members and accepted archive members match recorded digests",
+    "release-8 strict report is 4 MATCH with no mismatch/unresolved/missing/errors",
+    "release-17 version-only failure is preserved and excluded from acceptance",
+    "all 104 terminal inventory records match live hashes and sizes",
+    "accepted identities have zero overlap with admitted, pending-proposal and reserved-owner sets"
+  ],
+  "limitations": [
+    "The audit did not rerun javac, the strict oracle, transforms or target code.",
+    "Structural admission does not establish source-text identity, runtime/network behavior, standalone buildability or whole-client readiness."
+  ],
+  "source_report": "Coordinator transcription of the independent read-only audit handoff supplied after admission-010 publication."
+}

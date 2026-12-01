@@ -1,0 +1,124 @@
+{
+  "schema": "agent45-wave3-chat-text-batch-v1",
+  "task": 17,
+  "date": "2026-12-01",
+  "status": "FIVE_ORDINARY_STRUCTURAL_MATCHES_THREE_EXCLUSIONS",
+  "ownedPath": "decompiled/agent45-wave3/17-chat-text-batch",
+  "baseline": {
+    "path": "decompiled/agent45-wave2/52-buffered-stream-recovery/admitted-identities-head020.json",
+    "sha256": "a31129c17912d7a34500b12271e510f9dc003e8b191c8af17d27a31a9b5f8305",
+    "ordinary": 336,
+    "adapted": 346,
+    "total": 682
+  },
+  "originalJar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+    "classEntries": 17432
+  },
+  "selection": "evidence/selection-and-inputs.json",
+  "compileClasspathView": "evidence/dependencies/original-classpath-excluding-eight-candidates.jar",
+  "completeOriginalClosures": [
+    ["com/lunarclient/apollo/chat/v1/DisplayLiveChatMessageMessageOrBuilder.class"],
+    ["com/lunarclient/apollo/chat/v1/RemoveLiveChatMessageMessageOrBuilder.class"],
+    ["com/lunarclient/apollo/title/v1/DisplayTitleMessageOrBuilder.class"],
+    ["com/lunarclient/apollo/title/v1/ResetTitlesMessageOrBuilder.class"],
+    ["com/lunarclient/websocket/cosmetic/v1/LoadTabLogosRequestOrBuilder.class"],
+    ["com/lunarclient/apollo/mods/impl/ModBossbar.class"],
+    ["com/lunarclient/adventure/utils/ComponentType.class"],
+    ["com/lunarclient/adventure/viewer/ComponentCarry.class"]
+  ],
+  "recommendation": {
+    "count": 5,
+    "ordinary": 5,
+    "adapted": 0,
+    "qualified": [
+      "com/lunarclient/apollo/chat/v1/DisplayLiveChatMessageMessageOrBuilder.class",
+      "com/lunarclient/apollo/chat/v1/RemoveLiveChatMessageMessageOrBuilder.class",
+      "com/lunarclient/apollo/title/v1/ResetTitlesMessageOrBuilder.class",
+      "com/lunarclient/websocket/cosmetic/v1/LoadTabLogosRequestOrBuilder.class",
+      "com/lunarclient/apollo/mods/impl/ModBossbar.class"
+    ],
+    "reason": "Unchanged CFR raw sources compiled in isolation and all five exact classes match both unchanged strict structural verifiers."
+  },
+  "excluded": [
+    {
+      "entry": "com/lunarclient/apollo/title/v1/DisplayTitleMessageOrBuilder.class",
+      "reason": "Strict mismatch: three existing Deprecated annotations produce metadata absent from the original class; no repair attempted."
+    },
+    {
+      "entry": "com/lunarclient/adventure/utils/ComponentType.class",
+      "reason": "Strict verifier unresolved on original RuntimeInvisibleTypeAnnotations; no adaptation attempted."
+    },
+    {
+      "entry": "com/lunarclient/adventure/viewer/ComponentCarry.class",
+      "reason": "Strict verifier unresolved on original RuntimeInvisibleTypeAnnotations; no adaptation attempted."
+    }
+  ],
+  "verifiers": {
+    "current": {
+      "source": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+      "sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87",
+      "broadEightScope": "strict/cfr-raw-current.json",
+      "narrowFiveScope": "strict/five-current.json",
+      "narrowFiveSummary": {"selected": 5, "matched": 5, "mismatched": 0, "unresolved": 0, "selectedScopeMatches": true, "wholeOriginalJarProven": false}
+    },
+    "historical": {
+      "source": "decompiled/agent45-wave2/52-buffered-stream-recovery/tools/historical/RecoveredClassVerifier.java",
+      "sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+      "broadEightScope": "strict/cfr-raw-historical.json",
+      "narrowFiveScope": "strict/five-historical.json",
+      "narrowFiveSummary": {"selected": 5, "matched": 5, "mismatched": 0, "unresolved": 0, "selectedScopeMatches": true, "wholeOriginalJarProven": false}
+    },
+    "broadEightCfrSummary": {"selected": 8, "matched": 5, "mismatched": 1, "unresolved": 2},
+    "vineflowerEmittedScope": {"selected": 5, "matched": 4, "mismatched": 1, "unresolved": 0}
+  },
+  "compiler": {
+    "jdk": "Temurin 17.0.19+10",
+    "releaseByOriginalClassfile": true,
+    "options": ["-encoding", "UTF-8", "-proc:none", "-implicit:none", "-g:none", "--release", "<8-or-17>", "-sourcepath", "<owned-empty-sourcepath>", "-classpath", "<original-classpath-view-excluding-eight-candidates>;<local-lombok-1.18.30>", "-d", "<owned-output>", "<owned-selected-sources>"],
+    "cfrRawRelease8Exit": 0,
+    "cfrRawRelease17Exit": 0,
+    "vineflowerRelease8Exit": 1,
+    "vineflowerRelease17Exit": 1,
+    "targetClassOnCompilerClasspath": false,
+    "annotationProcessing": false,
+    "implicitSourceCompilation": false,
+    "targetExecution": false
+  },
+  "vineflower": {
+    "path": "decompiled/tools/vineflower/vineflower-1.12.0.jar",
+    "bytes": 1633863,
+    "sha256": "1dfcfe974395734fa467ce620661c7623d05ba83670de0529b1fbd63ff548b9d",
+    "output": "sources/vineflower",
+    "failuresPreserved": [
+      "ModBossbar: OptionBuilder.min(float) cannot be resolved in Java 8 source output.",
+      "ComponentType: emitted casts reference non-static type variable B from static constants in Java 17 source output."
+    ]
+  },
+  "evidence": {
+    "originalJavap": "commands/javap-*.stdout.txt",
+    "compilerAndVerifierReceipts": "commands/*.json",
+    "toolchainPins": "evidence/toolchain-pins.json",
+    "originalAndCfrHashes": "evidence/selection-and-inputs.json",
+    "compilerClasspathPins": "evidence/compiler-classpath-pins.json",
+    "candidateHashes": "evidence/candidate-five.json",
+    "inventory": "inventory.json",
+    "report": "REPORT.md"
+  },
+  "admissionsWritten": 0,
+  "reservationsConsumed": 0,
+  "sharedWrites": 0,
+  "network": false,
+  "targetExecution": false,
+  "nativeLibraryExecution": false,
+  "nestedAgents": false,
+  "installations": false,
+  "limitations": [
+    "Structural MATCH is not runtime proof or whole-JAR equivalence.",
+    "Three of the eight selected owners are explicitly excluded by preserved strict mismatch or unsupported verifier attributes.",
+    "Vineflower source failures are retained; no source repair or bytecode adaptation was attempted.",
+    "No identity is admitted by this task."
+  ]
+}

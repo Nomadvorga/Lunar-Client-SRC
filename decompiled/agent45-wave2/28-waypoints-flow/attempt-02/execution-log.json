@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "workingDirectory": "D:/projects/Lunar-client-crack",
+  "scope": "All writes remain within decompiled/agent45-wave2/28-waypoints-flow/; repository inputs are read only.",
+  "primaryShellInvocations": [
+    {
+      "command": "$taskJar = Get-Item -LiteralPath 'lunar-original.jar'; $taskJar | Select-Object FullName,Length; & 'C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/javap.exe' -version; python --version; git status --short -- 'decompiled/agent45-wave2/28-waypoints-flow'",
+      "result": "JAR 58984756 bytes; javap 21.0.11; Python app alias unavailable; owned path initially absent from git status. No Python program was run or installed."
+    },
+    {
+      "command": "& './decompiled/agent45-wave2/28-waypoints-flow/collect-evidence.ps1'",
+      "exitCode": 0,
+      "result": "Earlier partial collection retained. Exact five javap argument arrays and exit codes are in ../evidence/javap-commands.json. Its Select-Object summary displayed empty properties for OrderedDictionary rows, while the JSON and javap artifacts were written successfully."
+    },
+    {
+      "command": "& './decompiled/agent45-wave2/28-waypoints-flow/attempt-02/collect-evidence.ps1'",
+      "exitCode": 0,
+      "result": "Four original class entries; five successful static javap invocations including verbose renderer bootstrap evidence. Exact argument arrays are in evidence/javap-commands.json."
+    },
+    {
+      "command": "& './decompiled/agent45-wave2/28-waypoints-flow/attempt-02/verify-static.ps1'",
+      "exitCode": 1,
+      "result": "First verifier pass failed in six grouped instruction checks because OrderedDictionary integer keys were read with its positional indexer. Preserved as evidence/assertions.first-pass-failed.json and evidence/verify-static.first-pass.ps1. This was a harness error, not an original-bytecode mismatch."
+    },
+    {
+      "command": "$taskAssertions = Get-Content -LiteralPath './decompiled/agent45-wave2/28-waypoints-flow/attempt-02/evidence/assertions.json' -Raw | ConvertFrom-Json; $taskAssertions.assertions | Where-Object { -not $_.passed } | ForEach-Object { [pscustomobject]@{ id = $_.id; failedInstructions = @($_.evidence.instructions | Where-Object { -not $_.passed }) } } | ConvertTo-Json -Depth 8",
+      "exitCode": 0,
+      "result": "Read-back identified shifted expected patterns caused by the indexer bug."
+    },
+    {
+      "command": "Copy-Item -LiteralPath './decompiled/agent45-wave2/28-waypoints-flow/attempt-02/evidence/assertions.json' -Destination './decompiled/agent45-wave2/28-waypoints-flow/attempt-02/evidence/assertions.first-pass-failed.json'; Copy-Item -LiteralPath './decompiled/agent45-wave2/28-waypoints-flow/attempt-02/verify-static.ps1' -Destination './decompiled/agent45-wave2/28-waypoints-flow/attempt-02/evidence/verify-static.first-pass.ps1'",
+      "exitCode": 0,
+      "result": "Preserved failure output and exact failing verifier before correcting only its enumeration and display code."
+    },
+    {
+      "command": "& './decompiled/agent45-wave2/28-waypoints-flow/attempt-02/verify-static.ps1'",
+      "exitCode": 0,
+      "result": "PASS_STATIC_ASSERTIONS; 44 checks passed; zero failed; eleven selected exact methods; 187 explicitly checked instruction sites."
+    },
+    {
+      "command": "$taskRoot = './decompiled/agent45-wave2/28-waypoints-flow'; $taskAssertions = Get-Content -LiteralPath \"$taskRoot/attempt-02/evidence/assertions.json\" -Raw | ConvertFrom-Json; [pscustomobject]@{ Checks = $taskAssertions.checks; Passed = $taskAssertions.passed; Failed = $taskAssertions.failed; InstructionSites = @($taskAssertions.assertions | ForEach-Object { $_.evidence.instructions }).Count; SelectedMethods = $taskAssertions.selectedMethods }; Get-ChildItem -LiteralPath $taskRoot -File -Recurse | Select-Object FullName,Length; git status --short -- $taskRoot",
+      "exitCode": 0,
+      "result": "Read back counts and owned-file list; git reports only the scoped untracked task tree. No shared-state cleanliness claim is made."
+    },
+    {
+      "command": "& './decompiled/agent45-wave2/28-waypoints-flow/attempt-02/write-result.ps1'",
+      "invocations": 2,
+      "exitCode": 0,
+      "result": "Wrote matching task-root and attempt-02 result.json; two exact bootstrap edges; 44 checks and 187 instruction sites. Repeated to encode unobserved runtime activation as null, rather than implying proven inactivity."
+    }
+  ],
+  "readTools": {
+    "tools": ["read", "glob", "grep"],
+    "purpose": "Read the wave/deobfuscation instructions, locate relevant existing module/profile evidence, read exact waypoint/minimap repository source files and owned javap evidence, and read back JSON outputs.",
+    "privateDataInspected": false,
+    "networkUsed": false
+  },
+  "writeTools": {
+    "tools": ["patch", "shell"],
+    "purpose": "Create task-owned collector/verifier/report/result files; shell scripts capture javap output, hashes, and static assertions only."
+  },
+  "finalInventoryInvocations": [
+    "& './decompiled/agent45-wave2/28-waypoints-flow/attempt-02/verify-inventory.ps1'",
+    "& './decompiled/agent45-wave2/28-waypoints-flow/attempt-02/verify-inventory.ps1' -VerifyOnly"
+  ],
+  "nativeTargetExecuted": false,
+  "targetLookupOrCallbackAttempted": false,
+  "compilerInvocations": 0,
+  "emittedTargetIdentities": 0
+}

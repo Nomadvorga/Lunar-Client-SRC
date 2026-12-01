@@ -33,7 +33,7 @@ not that integration. Pixel-perfect parity is still unverified.
   Class/callback bindings. Module-wide source offsets remain evidence candidates,
   not a claim that all module HUDs are implemented.
 - `fabric-mod/docs/deobfuscation/HUD-SCALE.md` with recovered scale/grid branches,
-  high-DPI/settings callback evidence and explicit ALL-style Fabric grid wiring;
+  high-DPI/settings callback evidence and limited Fabric resolution/cache/grid wiring;
 - `fabric-mod/docs/deobfuscation/HUD-EDITOR.md` with the original input/drag/snap/
   reanchor/save route, not a runtime editor port;
 - `fabric-mod/docs/deobfuscation/HUD-MODULE-OFFSETS.md` with F3 Display, Direction
@@ -80,10 +80,10 @@ and whole-client parity. UI byte checks are documented in
 Current acceleration tooling and the correction of earlier unsupported readiness
 estimates are documented in
 `fabric-mod/docs/deobfuscation/roundtrip/ACCELERATION-RESEARCH.md`. The current
-coordinator-verified structural confirmation covers 652 of 17,432 original classes
-(approximately 3.74%); whole-client readiness remains unknown. The latest
+coordinator-verified structural confirmation covers 705 of 17,432 original classes
+(359 ordinary + 346 adapted, approximately 4.04%); whole-client readiness remains unknown. The latest
 append-only admission is
-`decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-015.json`.
+`decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-021.json`.
 Incremental
 ninth-cycle admissions are recorded in
 `fabric-mod/docs/deobfuscation/roundtrip/NINTH-CYCLE-ADMISSIONS.md`.

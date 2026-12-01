@@ -1,0 +1,760 @@
+Classfile jar:file:///D:/projects/Lunar-client-crack/lunar-original.jar!/com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.class
+  Last modified 1 ���. 1970?�.; size 7149 bytes
+  SHA-256 checksum cbd7cebaecbb3a6170fc14e0734d994a911182455a6a888c5bb2de97a9c29e4b
+public final class com.moonsworth.lunar.client.util.IOOIRIRICCIHRCHRIRIROHIRHICROH
+  minor version: 0
+  major version: 61
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #11                         // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH
+  super_class: #15                        // java/lang/Object
+  interfaces: 0, fields: 5, methods: 21, attributes: 3
+Constant pool:
+    #1 = String             #229          // This is a utility class and cannot be instantiated
+    #2 = String             #230          // Took longer than 100ms to shut down background executor!
+    #3 = String             #231          // Took longer than 100ms to shut down background scheduler!
+    #4 = String             #271          // lunar-background-scheduler-task-%d
+    #5 = String             #272          // lunar-background-task-%d
+    #6 = Class              #237          // com/google/common/util/concurrent/ThreadFactoryBuilder
+    #7 = Class              #238          // com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/RHRIIIOICIOOICOHOIHHIIRORHORIR
+    #8 = Class              #239          // com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO
+    #9 = Class              #240          // com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+   #10 = Class              #241          // com/moonsworth/lunar/client/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+   #11 = Class              #242          // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH
+   #12 = Class              #243          // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+   #13 = Class              #244          // com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC
+   #14 = Class              #253          // java/lang/Math
+   #15 = Class              #254          // java/lang/Object
+   #16 = Class              #255          // java/lang/Runnable
+   #17 = Class              #256          // java/lang/Runtime
+   #18 = Class              #257          // java/lang/UnsupportedOperationException
+   #19 = Class              #258          // java/lang/invoke/LambdaMetafactory
+   #20 = Class              #259          // java/lang/invoke/MethodHandles
+   #21 = Class              #260          // java/lang/invoke/MethodHandles$Lookup
+   #22 = Class              #261          // java/util/Iterator
+   #23 = Class              #262          // java/util/Queue
+   #24 = Class              #263          // java/util/concurrent/CompletableFuture
+   #25 = Class              #264          // java/util/concurrent/ConcurrentLinkedDeque
+   #26 = Class              #265          // java/util/concurrent/Executor
+   #27 = Class              #266          // java/util/concurrent/LinkedBlockingQueue
+   #28 = Class              #267          // java/util/concurrent/ScheduledExecutorService
+   #29 = Class              #268          // java/util/concurrent/ScheduledThreadPoolExecutor
+   #30 = Class              #269          // java/util/concurrent/ThreadPoolExecutor
+   #31 = Class              #270          // java/util/concurrent/TimeUnit
+   #32 = Long               5l
+   #34 = Long               100l
+   #36 = Fieldref           #11.#103      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.CCCHROHROCCHRCROIOCIROCOCOOIIC:Ljava/util/concurrent/ScheduledExecutorService;
+   #37 = Fieldref           #11.#112      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.HIIIHOIORCRHCIHCROCRIHHIHRIOIH:Ljava/util/concurrent/ThreadPoolExecutor;
+   #38 = Fieldref           #11.#117      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.OCHCOHOICROOCIRCCHOHIHOIHHOORO:Ljava/util/Queue;
+   #39 = Fieldref           #11.#121      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.OROHORRRRHHCHCCCHICOOORHRRRRRR:Ljava/util/concurrent/Executor;
+   #40 = Fieldref           #11.#124      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.ROROCCCHRROOIIHHROOIRIICHCOICI:Ljava/util/concurrent/Executor;
+   #41 = Fieldref           #12.#113      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICRCOICIOIRHHRCICOIHCIOHHICRCI:I
+   #42 = Fieldref           #12.#118      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OCHCRORRCIRIOHIORIIIHHCCOORROR:Ljava/util/concurrent/CompletableFuture;
+   #43 = Fieldref           #12.#123      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ROOHHHRCHOHCORCROCCRCRHOIRCHRH:Ljava/lang/Runnable;
+   #44 = Fieldref           #12.#132      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.counter:I
+   #45 = Fieldref           #31.#115      // java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+   #46 = Fieldref           #31.#116      // java/util/concurrent/TimeUnit.MINUTES:Ljava/util/concurrent/TimeUnit;
+   #47 = Methodref          #6.#98        // com/google/common/util/concurrent/ThreadFactoryBuilder."<init>":()V
+   #48 = Methodref          #6.#130       // com/google/common/util/concurrent/ThreadFactoryBuilder.build:()Ljava/util/concurrent/ThreadFactory;
+   #49 = Methodref          #6.#145       // com/google/common/util/concurrent/ThreadFactoryBuilder.setNameFormat:(Ljava/lang/String;)Lcom/google/common/util/concurrent/ThreadFactoryBuilder;
+   #50 = Methodref          #9.#122       // com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROHRCOCIOHCROOHCICRRCRHIHHOIOI:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/RHRIIIOICIOOICOHOIHHIIRORHORIR;
+   #51 = Methodref          #10.#109      // com/moonsworth/lunar/client/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC:(Ljava/lang/Object;[Ljava/lang/Object;)V
+   #52 = Methodref          #11.#104      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(ILjava/lang/Runnable;)V
+   #53 = Methodref          #11.#105      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/lang/Runnable;I)Ljava/util/concurrent/Future;
+   #54 = Methodref          #11.#106      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/lang/Runnable;II)Ljava/util/concurrent/Future;
+   #55 = Methodref          #11.#107      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.COCIRCOHCRCOIOHOOHRICOIIOICRRO:()Ljava/util/concurrent/ThreadPoolExecutor;
+   #56 = Methodref          #11.#108      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Ljava/lang/Runnable;)V
+   #57 = Methodref          #11.#110      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.HICOHOOHHOCICHIRROIROIROOICRRC:(I)I
+   #58 = Methodref          #11.#111      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.HIHIOORROORIICRIHCRIIHRRHIRHOR:(Ljava/lang/Runnable;)V
+   #59 = Methodref          #11.#114      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.IOIOICICIOHIHOIHRIHICCORHOIOCC:()Ljava/util/concurrent/ScheduledExecutorService;
+   #60 = Methodref          #11.#119      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.OHIHHHHHHCHIOHCRHIIICORHHICOOI:()Ljava/util/concurrent/Executor;
+   #61 = Methodref          #12.#101      // com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC."<init>":(Ljava/lang/Runnable;II)V
+   #62 = Methodref          #13.#125      // com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+   #63 = Methodref          #14.#140      // java/lang/Math.max:(II)I
+   #64 = Methodref          #15.#98       // java/lang/Object."<init>":()V
+   #65 = Methodref          #17.#127      // java/lang/Runtime.availableProcessors:()I
+   #66 = Methodref          #17.#136      // java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+   #67 = Methodref          #18.#102      // java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+   #68 = Methodref          #19.#141      // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #69 = Methodref          #24.#131      // java/util/concurrent/CompletableFuture.complete:(Ljava/lang/Object;)Z
+   #70 = Methodref          #24.#138      // java/util/concurrent/CompletableFuture.isCancelled:()Z
+   #71 = Methodref          #25.#98       // java/util/concurrent/ConcurrentLinkedDeque."<init>":()V
+   #72 = Methodref          #27.#98       // java/util/concurrent/LinkedBlockingQueue."<init>":()V
+   #73 = Methodref          #29.#100      // java/util/concurrent/ScheduledThreadPoolExecutor."<init>":(ILjava/util/concurrent/ThreadFactory;)V
+   #74 = Methodref          #30.#99       // java/util/concurrent/ThreadPoolExecutor."<init>":(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;Ljava/util/concurrent/ThreadFactory;)V
+   #75 = Methodref          #30.#128      // java/util/concurrent/ThreadPoolExecutor.awaitTermination:(JLjava/util/concurrent/TimeUnit;)Z
+   #76 = Methodref          #30.#135      // java/util/concurrent/ThreadPoolExecutor.execute:(Ljava/lang/Runnable;)V
+   #77 = Methodref          #30.#146      // java/util/concurrent/ThreadPoolExecutor.shutdown:()V
+   #78 = InterfaceMethodref #7.#120       // com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/RHRIIIOICIOOICOHOIHHIIRORHORIR.OIHRCRHROHCOHOHHRIOIHOCIOOCRIC:()Z
+   #79 = InterfaceMethodref #8.#129       // com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$submit:(Ljava/lang/Runnable;)V
+   #80 = InterfaceMethodref #16.#144      // java/lang/Runnable.run:()V
+   #81 = InterfaceMethodref #22.#137      // java/util/Iterator.hasNext:()Z
+   #82 = InterfaceMethodref #22.#142      // java/util/Iterator.next:()Ljava/lang/Object;
+   #83 = InterfaceMethodref #22.#143      // java/util/Iterator.remove:()V
+   #84 = InterfaceMethodref #23.#126      // java/util/Queue.add:(Ljava/lang/Object;)Z
+   #85 = InterfaceMethodref #23.#139      // java/util/Queue.iterator:()Ljava/util/Iterator;
+   #86 = InterfaceMethodref #26.#135      // java/util/concurrent/Executor.execute:(Ljava/lang/Runnable;)V
+   #87 = InterfaceMethodref #28.#128      // java/util/concurrent/ScheduledExecutorService.awaitTermination:(JLjava/util/concurrent/TimeUnit;)Z
+   #88 = InterfaceMethodref #28.#146      // java/util/concurrent/ScheduledExecutorService.shutdown:()V
+   #89 = InvokeDynamic      #0:#133       // #0:execute:()Ljava/util/concurrent/Executor;
+   #90 = InvokeDynamic      #1:#134       // #1:execute:(I)Ljava/util/concurrent/Executor;
+   #91 = InvokeDynamic      #2:#133       // #2:execute:()Ljava/util/concurrent/Executor;
+   #92 = InvokeDynamic      #3:#133       // #3:execute:()Ljava/util/concurrent/Executor;
+   #93 = MethodHandle       6:#52         // REF_invokeStatic com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(ILjava/lang/Runnable;)V
+   #94 = MethodHandle       6:#56         // REF_invokeStatic com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Ljava/lang/Runnable;)V
+   #95 = MethodHandle       6:#58         // REF_invokeStatic com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.HIHIOORROORIICRIHCRIIHRRHIRHOR:(Ljava/lang/Runnable;)V
+   #96 = MethodHandle       6:#68         // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+   #97 = MethodHandle       9:#80         // REF_invokeInterface java/lang/Runnable.run:()V
+   #98 = NameAndType        #182:#158     // "<init>":()V
+   #99 = NameAndType        #182:#163     // "<init>":(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;Ljava/util/concurrent/ThreadFactory;)V
+  #100 = NameAndType        #182:#165     // "<init>":(ILjava/util/concurrent/ThreadFactory;)V
+  #101 = NameAndType        #182:#177     // "<init>":(Ljava/lang/Runnable;II)V
+  #102 = NameAndType        #182:#179     // "<init>":(Ljava/lang/String;)V
+  #103 = NameAndType        #184:#208     // CCCHROHROCCHRCROIOCIROCOCOOIIC:Ljava/util/concurrent/ScheduledExecutorService;
+  #104 = NameAndType        #185:#164     // CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(ILjava/lang/Runnable;)V
+  #105 = NameAndType        #185:#173     // CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/lang/Runnable;I)Ljava/util/concurrent/Future;
+  #106 = NameAndType        #185:#175     // CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/lang/Runnable;II)Ljava/util/concurrent/Future;
+  #107 = NameAndType        #186:#157     // COCIRCOHCRCOIOHOOHRICOIIOICRRO:()Ljava/util/concurrent/ThreadPoolExecutor;
+  #108 = NameAndType        #187:#171     // COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Ljava/lang/Runnable;)V
+  #109 = NameAndType        #189:#168     // CRRRHIIOROHIIOHRHHHRHOHIHCROHC:(Ljava/lang/Object;[Ljava/lang/Object;)V
+  #110 = NameAndType        #192:#160     // HICOHOOHHOCICHIRROIROIROOICRRC:(I)I
+  #111 = NameAndType        #193:#171     // HIHIOORROORIICRIHCRIIHRRHIRHOR:(Ljava/lang/Runnable;)V
+  #112 = NameAndType        #194:#209     // HIIIHOIORCRHCIHCROCRIHHIHRIOIH:Ljava/util/concurrent/ThreadPoolExecutor;
+  #113 = NameAndType        #199:#198     // ICRCOICIOIRHHRCICOIHCIOHHICRCI:I
+  #114 = NameAndType        #200:#155     // IOIOICICIOHIHOIHRIHICCORHOIOCC:()Ljava/util/concurrent/ScheduledExecutorService;
+  #115 = NameAndType        #213:#210     // MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+  #116 = NameAndType        #214:#210     // MINUTES:Ljava/util/concurrent/TimeUnit;
+  #117 = NameAndType        #216:#204     // OCHCOHOICROOCIRCCHOHIHOIHHOORO:Ljava/util/Queue;
+  #118 = NameAndType        #217:#206     // OCHCRORRCIRIOHIORIIIHHCCOORROR:Ljava/util/concurrent/CompletableFuture;
+  #119 = NameAndType        #218:#154     // OHIHHHHHHCHIOHCRHIIICORHHICOOI:()Ljava/util/concurrent/Executor;
+  #120 = NameAndType        #219:#159     // OIHRCRHROHCOHOHHRIOIHOCIOOCRIC:()Z
+  #121 = NameAndType        #221:#207     // OROHORRRRHHCHCCCHICOOORHRRRRRR:Ljava/util/concurrent/Executor;
+  #122 = NameAndType        #222:#149     // ROHRCOCIOHCROOHCICRRCRHIHHOIOI:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/RHRIIIOICIOOICOHOIHHIIRORHORIR;
+  #123 = NameAndType        #223:#203     // ROOHHHRCHOHCORCROCCRCRHOIRCHRH:Ljava/lang/Runnable;
+  #124 = NameAndType        #224:#207     // ROROCCCHRROOIIHHROOIRIICHCOICI:Ljava/util/concurrent/Executor;
+  #125 = NameAndType        #225:#150     // RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+  #126 = NameAndType        #232:#167     // add:(Ljava/lang/Object;)Z
+  #127 = NameAndType        #233:#148     // availableProcessors:()I
+  #128 = NameAndType        #234:#166     // awaitTermination:(JLjava/util/concurrent/TimeUnit;)Z
+  #129 = NameAndType        #235:#171     // bridge$submit:(Ljava/lang/Runnable;)V
+  #130 = NameAndType        #236:#156     // build:()Ljava/util/concurrent/ThreadFactory;
+  #131 = NameAndType        #245:#167     // complete:(Ljava/lang/Object;)Z
+  #132 = NameAndType        #246:#198     // counter:I
+  #133 = NameAndType        #248:#154     // execute:()Ljava/util/concurrent/Executor;
+  #134 = NameAndType        #248:#161     // execute:(I)Ljava/util/concurrent/Executor;
+  #135 = NameAndType        #248:#171     // execute:(Ljava/lang/Runnable;)V
+  #136 = NameAndType        #249:#152     // getRuntime:()Ljava/lang/Runtime;
+  #137 = NameAndType        #250:#159     // hasNext:()Z
+  #138 = NameAndType        #251:#159     // isCancelled:()Z
+  #139 = NameAndType        #252:#153     // iterator:()Ljava/util/Iterator;
+  #140 = NameAndType        #273:#162     // max:(II)I
+  #141 = NameAndType        #274:#180     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #142 = NameAndType        #275:#151     // next:()Ljava/lang/Object;
+  #143 = NameAndType        #276:#158     // remove:()V
+  #144 = NameAndType        #277:#158     // run:()V
+  #145 = NameAndType        #278:#178     // setNameFormat:(Ljava/lang/String;)Lcom/google/common/util/concurrent/ThreadFactoryBuilder;
+  #146 = NameAndType        #279:#158     // shutdown:()V
+  #147 = MethodType         #171          //  (Ljava/lang/Runnable;)V
+  #148 = Utf8               ()I
+  #149 = Utf8               ()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/RHRIIIOICIOOICOHOIHHIIRORHORIR;
+  #150 = Utf8               ()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+  #151 = Utf8               ()Ljava/lang/Object;
+  #152 = Utf8               ()Ljava/lang/Runtime;
+  #153 = Utf8               ()Ljava/util/Iterator;
+  #154 = Utf8               ()Ljava/util/concurrent/Executor;
+  #155 = Utf8               ()Ljava/util/concurrent/ScheduledExecutorService;
+  #156 = Utf8               ()Ljava/util/concurrent/ThreadFactory;
+  #157 = Utf8               ()Ljava/util/concurrent/ThreadPoolExecutor;
+  #158 = Utf8               ()V
+  #159 = Utf8               ()Z
+  #160 = Utf8               (I)I
+  #161 = Utf8               (I)Ljava/util/concurrent/Executor;
+  #162 = Utf8               (II)I
+  #163 = Utf8               (IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;Ljava/util/concurrent/ThreadFactory;)V
+  #164 = Utf8               (ILjava/lang/Runnable;)V
+  #165 = Utf8               (ILjava/util/concurrent/ThreadFactory;)V
+  #166 = Utf8               (JLjava/util/concurrent/TimeUnit;)Z
+  #167 = Utf8               (Ljava/lang/Object;)Z
+  #168 = Utf8               (Ljava/lang/Object;[Ljava/lang/Object;)V
+  #169 = Utf8               (Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
+  #170 = Utf8               (Ljava/lang/Runnable;)Ljava/util/concurrent/Future<Ljava/lang/Void;>;
+  #171 = Utf8               (Ljava/lang/Runnable;)V
+  #172 = Utf8               (Ljava/lang/Runnable;)Z
+  #173 = Utf8               (Ljava/lang/Runnable;I)Ljava/util/concurrent/Future;
+  #174 = Utf8               (Ljava/lang/Runnable;I)Ljava/util/concurrent/Future<Ljava/lang/Void;>;
+  #175 = Utf8               (Ljava/lang/Runnable;II)Ljava/util/concurrent/Future;
+  #176 = Utf8               (Ljava/lang/Runnable;II)Ljava/util/concurrent/Future<Ljava/lang/Void;>;
+  #177 = Utf8               (Ljava/lang/Runnable;II)V
+  #178 = Utf8               (Ljava/lang/String;)Lcom/google/common/util/concurrent/ThreadFactoryBuilder;
+  #179 = Utf8               (Ljava/lang/String;)V
+  #180 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #181 = Utf8               <clinit>
+  #182 = Utf8               <init>
+  #183 = Utf8               BootstrapMethods
+  #184 = Utf8               CCCHROHROCCHRCROIOCIROCOCOOIIC
+  #185 = Utf8               CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+  #186 = Utf8               COCIRCOHCRCOIOHOOHRICOIIOICRRO
+  #187 = Utf8               COCRHOOHOCCIIRORRHHCRCHOHHCHCI
+  #188 = Utf8               COIRRRROHOIIRRIRCCRHIOIOCOHIHR
+  #189 = Utf8               CRRRHIIOROHIIOHRHHHRHOHIHCROHC
+  #190 = Utf8               Code
+  #191 = Utf8               HHOROIOROHOCRHCRCCCHORRCIORIRI
+  #192 = Utf8               HICOHOOHHOCICHIRROIROIROOICRRC
+  #193 = Utf8               HIHIOORROORIICRIHCRIIHRRHIRHOR
+  #194 = Utf8               HIIIHOIORCRHCIHCROCRIHHIHRIOIH
+  #195 = Utf8               HRCICHRCOCCRCOIHIHHCRHRRIOCRHH
+  #196 = Utf8               HRIIOROOCHRHROOIRCRCIICCHROHHH
+  #197 = Utf8               HRIOHIIRHHRHHCRORHHIIIICCRRICC
+  #198 = Utf8               I
+  #199 = Utf8               ICRCOICIOIRHHRCICOIHCIOHHICRCI
+  #200 = Utf8               IOIOICICIOHIHOIHRIHICCORHOIOCC
+  #201 = Utf8               InnerClasses
+  #202 = Utf8               LineNumberTable
+  #203 = Utf8               Ljava/lang/Runnable;
+  #204 = Utf8               Ljava/util/Queue;
+  #205 = Utf8               Ljava/util/Queue<Lcom/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;>;
+  #206 = Utf8               Ljava/util/concurrent/CompletableFuture;
+  #207 = Utf8               Ljava/util/concurrent/Executor;
+  #208 = Utf8               Ljava/util/concurrent/ScheduledExecutorService;
+  #209 = Utf8               Ljava/util/concurrent/ThreadPoolExecutor;
+  #210 = Utf8               Ljava/util/concurrent/TimeUnit;
+  #211 = Utf8               Llombok/Generated;
+  #212 = Utf8               Lookup
+  #213 = Utf8               MILLISECONDS
+  #214 = Utf8               MINUTES
+  #215 = Utf8               NestMembers
+  #216 = Utf8               OCHCOHOICROOCIRCCHOHIHOIHHOORO
+  #217 = Utf8               OCHCRORRCIRIOHIORIIIHHCCOORROR
+  #218 = Utf8               OHIHHHHHHCHIOHCRHIIICORHHICOOI
+  #219 = Utf8               OIHRCRHROHCOHOHHRIOIHOCIOOCRIC
+  #220 = Utf8               ORHHHIOORROROCCHCIRHHCIHHHIHRC
+  #221 = Utf8               OROHORRRRHHCHCCCHICOOORHRRRRRR
+  #222 = Utf8               ROHRCOCIOHCROOHCICRRCRHIHHOIOI
+  #223 = Utf8               ROOHHHRCHOHCORCROCCRCRHOIRCHRH
+  #224 = Utf8               ROROCCCHRROOIIHHROOIRIICHCOICI
+  #225 = Utf8               RRIRCRRRHHHIICOCHRICIICRRRIHII
+  #226 = Utf8               RuntimeInvisibleAnnotations
+  #227 = Utf8               Signature
+  #228 = Utf8               StackMapTable
+  #229 = Utf8               This is a utility class and cannot be instantiated
+  #230 = Utf8               Took longer than 100ms to shut down background executor!
+  #231 = Utf8               Took longer than 100ms to shut down background scheduler!
+  #232 = Utf8               add
+  #233 = Utf8               availableProcessors
+  #234 = Utf8               awaitTermination
+  #235 = Utf8               bridge$submit
+  #236 = Utf8               build
+  #237 = Utf8               com/google/common/util/concurrent/ThreadFactoryBuilder
+  #238 = Utf8               com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/RHRIIIOICIOOICOHOIHHIIRORHORIR
+  #239 = Utf8               com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO
+  #240 = Utf8               com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+  #241 = Utf8               com/moonsworth/lunar/client/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+  #242 = Utf8               com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH
+  #243 = Utf8               com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+  #244 = Utf8               com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC
+  #245 = Utf8               complete
+  #246 = Utf8               counter
+  #247 = Utf8               directExecutor
+  #248 = Utf8               execute
+  #249 = Utf8               getRuntime
+  #250 = Utf8               hasNext
+  #251 = Utf8               isCancelled
+  #252 = Utf8               iterator
+  #253 = Utf8               java/lang/Math
+  #254 = Utf8               java/lang/Object
+  #255 = Utf8               java/lang/Runnable
+  #256 = Utf8               java/lang/Runtime
+  #257 = Utf8               java/lang/UnsupportedOperationException
+  #258 = Utf8               java/lang/invoke/LambdaMetafactory
+  #259 = Utf8               java/lang/invoke/MethodHandles
+  #260 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #261 = Utf8               java/util/Iterator
+  #262 = Utf8               java/util/Queue
+  #263 = Utf8               java/util/concurrent/CompletableFuture
+  #264 = Utf8               java/util/concurrent/ConcurrentLinkedDeque
+  #265 = Utf8               java/util/concurrent/Executor
+  #266 = Utf8               java/util/concurrent/LinkedBlockingQueue
+  #267 = Utf8               java/util/concurrent/ScheduledExecutorService
+  #268 = Utf8               java/util/concurrent/ScheduledThreadPoolExecutor
+  #269 = Utf8               java/util/concurrent/ThreadPoolExecutor
+  #270 = Utf8               java/util/concurrent/TimeUnit
+  #271 = Utf8               lunar-background-scheduler-task-%d
+  #272 = Utf8               lunar-background-task-%d
+  #273 = Utf8               max
+  #274 = Utf8               metafactory
+  #275 = Utf8               next
+  #276 = Utf8               remove
+  #277 = Utf8               run
+  #278 = Utf8               setNameFormat
+  #279 = Utf8               shutdown
+  #280 = Utf8               tick
+{
+  private static final java.util.concurrent.ScheduledExecutorService CCCHROHROCCHRCROIOCIROCOCOOIIC;
+    descriptor: Ljava/util/concurrent/ScheduledExecutorService;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.util.concurrent.ThreadPoolExecutor HIIIHOIORCRHCIHCROCRIHHIHRIOIH;
+    descriptor: Ljava/util/concurrent/ThreadPoolExecutor;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.util.concurrent.Executor OROHORRRRHHCHCCCHICOOORHRRRRRR;
+    descriptor: Ljava/util/concurrent/Executor;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.util.concurrent.Executor ROROCCCHRROOIIHHROOIRIICHCOICI;
+    descriptor: Ljava/util/concurrent/Executor;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.util.Queue<com.moonsworth.lunar.client.util.IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> OCHCOHOICROOCIRCCHOHIHOIHHOORO;
+    descriptor: Ljava/util/Queue;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Signature: #205                         // Ljava/util/Queue<Lcom/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;>;
+
+  private static java.util.concurrent.ScheduledExecutorService IOIOICICIOHIHOIHRIHICCORHOIOCC();
+    descriptor: ()Ljava/util/concurrent/ScheduledExecutorService;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=4, locals=1, args_size=0
+         0: new           #6                  // class com/google/common/util/concurrent/ThreadFactoryBuilder
+         3: dup
+         4: invokespecial #47                 // Method com/google/common/util/concurrent/ThreadFactoryBuilder."<init>":()V
+         7: ldc           #4                  // String lunar-background-scheduler-task-%d
+         9: invokevirtual #49                 // Method com/google/common/util/concurrent/ThreadFactoryBuilder.setNameFormat:(Ljava/lang/String;)Lcom/google/common/util/concurrent/ThreadFactoryBuilder;
+        12: invokevirtual #48                 // Method com/google/common/util/concurrent/ThreadFactoryBuilder.build:()Ljava/util/concurrent/ThreadFactory;
+        15: astore_0
+        16: new           #29                 // class java/util/concurrent/ScheduledThreadPoolExecutor
+        19: dup
+        20: iconst_4
+        21: aload_0
+        22: invokespecial #73                 // Method java/util/concurrent/ScheduledThreadPoolExecutor."<init>":(ILjava/util/concurrent/ThreadFactory;)V
+        25: areturn
+      LineNumberTable:
+        line 23: 0
+        line 24: 9
+        line 25: 12
+        line 27: 16
+
+  private static java.util.concurrent.ThreadPoolExecutor COCIRCOHCRCOIOHOOHRICOIIOICRRO();
+    descriptor: ()Ljava/util/concurrent/ThreadPoolExecutor;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=9, locals=1, args_size=0
+         0: new           #6                  // class com/google/common/util/concurrent/ThreadFactoryBuilder
+         3: dup
+         4: invokespecial #47                 // Method com/google/common/util/concurrent/ThreadFactoryBuilder."<init>":()V
+         7: ldc           #5                  // String lunar-background-task-%d
+         9: invokevirtual #49                 // Method com/google/common/util/concurrent/ThreadFactoryBuilder.setNameFormat:(Ljava/lang/String;)Lcom/google/common/util/concurrent/ThreadFactoryBuilder;
+        12: invokevirtual #48                 // Method com/google/common/util/concurrent/ThreadFactoryBuilder.build:()Ljava/util/concurrent/ThreadFactory;
+        15: astore_0
+        16: new           #30                 // class java/util/concurrent/ThreadPoolExecutor
+        19: dup
+        20: iconst_4
+        21: iconst_4
+        22: invokestatic  #57                 // Method HICOHOOHHOCICHIRROIROIROOICRRC:(I)I
+        25: ldc2_w        #32                 // long 5l
+        28: getstatic     #46                 // Field java/util/concurrent/TimeUnit.MINUTES:Ljava/util/concurrent/TimeUnit;
+        31: new           #27                 // class java/util/concurrent/LinkedBlockingQueue
+        34: dup
+        35: invokespecial #72                 // Method java/util/concurrent/LinkedBlockingQueue."<init>":()V
+        38: aload_0
+        39: invokespecial #74                 // Method java/util/concurrent/ThreadPoolExecutor."<init>":(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;Ljava/util/concurrent/ThreadFactory;)V
+        42: areturn
+      LineNumberTable:
+        line 31: 0
+        line 32: 9
+        line 33: 12
+        line 35: 16
+        line 36: 22
+        line 35: 42
+
+  private static int HICOHOOHHOCICHIRROIROIROOICRRC(int);
+    descriptor: (I)I
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=1
+         0: invokestatic  #66                 // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+         3: invokevirtual #65                 // Method java/lang/Runtime.availableProcessors:()I
+         6: istore_1
+         7: iload_0
+         8: iload_1
+         9: iconst_2
+        10: idiv
+        11: invokestatic  #63                 // Method java/lang/Math.max:(II)I
+        14: ireturn
+      LineNumberTable:
+        line 44: 0
+        line 45: 7
+
+  public static void tick();
+    descriptor: ()V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=0
+         0: getstatic     #38                 // Field OCHCOHOICROOCIRCCHOHIHOIHHOORO:Ljava/util/Queue;
+         3: invokeinterface #85,  1           // InterfaceMethod java/util/Queue.iterator:()Ljava/util/Iterator;
+         8: astore_0
+         9: aload_0
+        10: invokeinterface #81,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          109
+        18: aload_0
+        19: invokeinterface #82,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #12                 // class com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+        27: astore_1
+        28: aload_1
+        29: getfield      #42                 // Field com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OCHCRORRCIRIOHIORIIIHHCCOORROR:Ljava/util/concurrent/CompletableFuture;
+        32: invokevirtual #70                 // Method java/util/concurrent/CompletableFuture.isCancelled:()Z
+        35: ifeq          47
+        38: aload_0
+        39: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.remove:()V
+        44: goto          9
+        47: aload_1
+        48: getfield      #44                 // Field com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.counter:I
+        51: ifgt          71
+        54: aload_1
+        55: getfield      #43                 // Field com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ROOHHHRCHOHCORCROCCRCRHOIRCHRH:Ljava/lang/Runnable;
+        58: invokeinterface #80,  1           // InterfaceMethod java/lang/Runnable.run:()V
+        63: aload_1
+        64: aload_1
+        65: getfield      #41                 // Field com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICRCOICIOIRHHRCICOIHCIOHHICRCI:I
+        68: putfield      #44                 // Field com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.counter:I
+        71: aload_1
+        72: getfield      #44                 // Field com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.counter:I
+        75: ifgt          96
+        78: aload_1
+        79: getfield      #42                 // Field com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OCHCRORRCIRIOHIORIIIHHCCOORROR:Ljava/util/concurrent/CompletableFuture;
+        82: aconst_null
+        83: invokevirtual #69                 // Method java/util/concurrent/CompletableFuture.complete:(Ljava/lang/Object;)Z
+        86: pop
+        87: aload_0
+        88: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.remove:()V
+        93: goto          9
+        96: aload_1
+        97: dup
+        98: getfield      #44                 // Field com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.counter:I
+       101: iconst_1
+       102: isub
+       103: putfield      #44                 // Field com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.counter:I
+       106: goto          9
+       109: return
+      LineNumberTable:
+        line 49: 0
+        line 51: 9
+        line 52: 18
+        line 53: 28
+        line 54: 38
+        line 55: 44
+        line 58: 47
+        line 59: 54
+        line 60: 63
+        line 63: 71
+        line 64: 78
+        line 65: 87
+        line 66: 93
+        line 69: 96
+        line 70: 106
+        line 71: 109
+      StackMapTable: number_of_entries = 5
+        frame_type = 252 /* append */
+          offset_delta = 9
+          locals = [ class java/util/Iterator ]
+        frame_type = 252 /* append */
+          offset_delta = 37
+          locals = [ class com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC ]
+        frame_type = 23 /* same */
+        frame_type = 24 /* same */
+        frame_type = 249 /* chop */
+          offset_delta = 12
+
+  public static void shutdown();
+    descriptor: ()V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=0, args_size=0
+         0: getstatic     #36                 // Field CCCHROHROCCHRCROIOCIROCOCOOIIC:Ljava/util/concurrent/ScheduledExecutorService;
+         3: invokeinterface #88,  1           // InterfaceMethod java/util/concurrent/ScheduledExecutorService.shutdown:()V
+         8: getstatic     #36                 // Field CCCHROHROCCHRCROIOCIROCOCOOIIC:Ljava/util/concurrent/ScheduledExecutorService;
+        11: ldc2_w        #34                 // long 100l
+        14: getstatic     #45                 // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+        17: invokeinterface #87,  4           // InterfaceMethod java/util/concurrent/ScheduledExecutorService.awaitTermination:(JLjava/util/concurrent/TimeUnit;)Z
+        22: ifne          34
+        25: ldc           #3                  // String Took longer than 100ms to shut down background scheduler!
+        27: iconst_0
+        28: anewarray     #15                 // class java/lang/Object
+        31: invokestatic  #51                 // Method com/moonsworth/lunar/client/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC:(Ljava/lang/Object;[Ljava/lang/Object;)V
+        34: getstatic     #37                 // Field HIIIHOIORCRHCIHCROCRIHHIHRIOIH:Ljava/util/concurrent/ThreadPoolExecutor;
+        37: invokevirtual #77                 // Method java/util/concurrent/ThreadPoolExecutor.shutdown:()V
+        40: getstatic     #37                 // Field HIIIHOIORCRHCIHCROCRIHHIHRIOIH:Ljava/util/concurrent/ThreadPoolExecutor;
+        43: ldc2_w        #34                 // long 100l
+        46: getstatic     #45                 // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+        49: invokevirtual #75                 // Method java/util/concurrent/ThreadPoolExecutor.awaitTermination:(JLjava/util/concurrent/TimeUnit;)Z
+        52: ifne          64
+        55: ldc           #2                  // String Took longer than 100ms to shut down background executor!
+        57: iconst_0
+        58: anewarray     #15                 // class java/lang/Object
+        61: invokestatic  #51                 // Method com/moonsworth/lunar/client/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC:(Ljava/lang/Object;[Ljava/lang/Object;)V
+        64: return
+      LineNumberTable:
+        line 74: 0
+        line 75: 8
+        line 76: 25
+        line 79: 34
+        line 80: 40
+        line 81: 55
+        line 83: 64
+      StackMapTable: number_of_entries = 2
+        frame_type = 34 /* same */
+        frame_type = 29 /* same */
+
+  public static void ORHHHIOORROROCCHCIRHHCIHHHIHRC(java.lang.Runnable);
+    descriptor: (Ljava/lang/Runnable;)V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: getstatic     #37                 // Field HIIIHOIORCRHCIHCROCRIHHIHRIOIH:Ljava/util/concurrent/ThreadPoolExecutor;
+         3: aload_0
+         4: invokevirtual #76                 // Method java/util/concurrent/ThreadPoolExecutor.execute:(Ljava/lang/Runnable;)V
+         7: return
+      LineNumberTable:
+        line 86: 0
+        line 87: 7
+
+  public static java.util.concurrent.ScheduledExecutorService HRCICHRCOCCRCOIHIHHCRHRRIOCRHH();
+    descriptor: ()Ljava/util/concurrent/ScheduledExecutorService;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #36                 // Field CCCHROHROCCHRCROIOCIROCOCOOIIC:Ljava/util/concurrent/ScheduledExecutorService;
+         3: areturn
+      LineNumberTable:
+        line 90: 0
+
+  public static java.util.concurrent.ThreadPoolExecutor COIRRRROHOIIRRIRCCRHIOIOCOHIHR();
+    descriptor: ()Ljava/util/concurrent/ThreadPoolExecutor;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #37                 // Field HIIIHOIORCRHCIHCROCRIHHIHRIOIH:Ljava/util/concurrent/ThreadPoolExecutor;
+         3: areturn
+      LineNumberTable:
+        line 94: 0
+
+  public static void COCRHOOHOCCIIRORRHHCRCHOHHCHCI(java.lang.Runnable);
+    descriptor: (Ljava/lang/Runnable;)V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: invokestatic  #62                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+         3: aload_0
+         4: invokeinterface #79,  2           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$submit:(Ljava/lang/Runnable;)V
+         9: return
+      LineNumberTable:
+        line 98: 0
+        line 99: 9
+
+  public static java.util.concurrent.Executor OHIHHHHHHCHIOHCRHIIICORHHICOOI();
+    descriptor: ()Ljava/util/concurrent/Executor;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: invokedynamic #89,  0             // InvokeDynamic #0:execute:()Ljava/util/concurrent/Executor;
+         5: areturn
+      LineNumberTable:
+        line 102: 0
+
+  public static java.util.concurrent.Executor OIHRCRHROHCOHOHHRIOIHOCIOOCRIC(int);
+    descriptor: (I)Ljava/util/concurrent/Executor;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: iload_0
+         1: invokedynamic #90,  0             // InvokeDynamic #1:execute:(I)Ljava/util/concurrent/Executor;
+         6: areturn
+      LineNumberTable:
+        line 106: 0
+
+  public static java.util.concurrent.Executor HRIIOROOCHRHROOIRCRCIICCHROHHH();
+    descriptor: ()Ljava/util/concurrent/Executor;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #39                 // Field OROHORRRRHHCHCCCHICOOORHRRRRRR:Ljava/util/concurrent/Executor;
+         3: areturn
+      LineNumberTable:
+        line 110: 0
+
+  public static java.util.concurrent.Executor directExecutor();
+    descriptor: ()Ljava/util/concurrent/Executor;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #40                 // Field ROROCCCHRROOIIHHROOIRIICHCOICI:Ljava/util/concurrent/Executor;
+         3: areturn
+      LineNumberTable:
+        line 114: 0
+
+  public static java.util.concurrent.Future<java.lang.Void> HRIOHIIRHHRHHCRORHHIIIICCRRICC(java.lang.Runnable);
+    descriptor: (Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: iconst_0
+         2: invokestatic  #53                 // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/lang/Runnable;I)Ljava/util/concurrent/Future;
+         5: areturn
+      LineNumberTable:
+        line 118: 0
+    Signature: #170                         // (Ljava/lang/Runnable;)Ljava/util/concurrent/Future<Ljava/lang/Void;>;
+
+  public static java.util.concurrent.Future<java.lang.Void> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(java.lang.Runnable, int);
+    descriptor: (Ljava/lang/Runnable;I)Ljava/util/concurrent/Future;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: iconst_0
+         3: invokestatic  #54                 // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/lang/Runnable;II)Ljava/util/concurrent/Future;
+         6: areturn
+      LineNumberTable:
+        line 122: 0
+    Signature: #174                         // (Ljava/lang/Runnable;I)Ljava/util/concurrent/Future<Ljava/lang/Void;>;
+
+  public static java.util.concurrent.Future<java.lang.Void> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(java.lang.Runnable, int, int);
+    descriptor: (Ljava/lang/Runnable;II)Ljava/util/concurrent/Future;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=5, locals=4, args_size=3
+         0: new           #12                 // class com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+         3: dup
+         4: aload_0
+         5: iload_1
+         6: iload_2
+         7: invokespecial #61                 // Method com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC."<init>":(Ljava/lang/Runnable;II)V
+        10: astore_3
+        11: getstatic     #38                 // Field OCHCOHOICROOCIRCCHOHIHOIHHOORO:Ljava/util/Queue;
+        14: aload_3
+        15: invokeinterface #84,  2           // InterfaceMethod java/util/Queue.add:(Ljava/lang/Object;)Z
+        20: pop
+        21: aload_3
+        22: getfield      #42                 // Field com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OCHCRORRCIRIOHIORIIIHHCCOORROR:Ljava/util/concurrent/CompletableFuture;
+        25: areturn
+      LineNumberTable:
+        line 126: 0
+        line 127: 11
+        line 128: 21
+    Signature: #176                         // (Ljava/lang/Runnable;II)Ljava/util/concurrent/Future<Ljava/lang/Void;>;
+
+  public static boolean HHOROIOROHOCRHCRCCCHORRCIORIRI(java.lang.Runnable);
+    descriptor: (Ljava/lang/Runnable;)Z
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: invokestatic  #50                 // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROHRCOCIOHCROOHCICRRCRHIHHOIOI:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/RHRIIIOICIOOICOHOIHHIIRORHORIR;
+         3: invokeinterface #78,  1           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/RHRIIIOICIOOICOHOIHHIIRORHORIR.OIHRCRHROHCOHOHHRIOIHOCIOOCRIC:()Z
+         8: ifne          22
+        11: invokestatic  #60                 // Method OHIHHHHHHCHIOHCRHIIICORHHICOOI:()Ljava/util/concurrent/Executor;
+        14: aload_0
+        15: invokeinterface #86,  2           // InterfaceMethod java/util/concurrent/Executor.execute:(Ljava/lang/Runnable;)V
+        20: iconst_0
+        21: ireturn
+        22: iconst_1
+        23: ireturn
+      LineNumberTable:
+        line 133: 0
+        line 134: 11
+        line 135: 20
+        line 138: 22
+      StackMapTable: number_of_entries = 1
+        frame_type = 250 /* chop */
+          offset_delta = 22
+
+  private com.moonsworth.lunar.client.util.IOOIRIRICCIHRCHRIRIROHIRHICROH();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #64                 // Method java/lang/Object."<init>":()V
+         4: new           #18                 // class java/lang/UnsupportedOperationException
+         7: dup
+         8: ldc           #1                  // String This is a utility class and cannot be instantiated
+        10: invokespecial #67                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+        13: athrow
+      LineNumberTable:
+        line 13: 0
+    RuntimeInvisibleAnnotations:
+      0: #211()
+        lombok.Generated
+
+  private static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(int, java.lang.Runnable);
+    descriptor: (ILjava/lang/Runnable;)V
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: iload_0
+         2: invokestatic  #53                 // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/lang/Runnable;I)Ljava/util/concurrent/Future;
+         5: pop
+         6: return
+      LineNumberTable:
+        line 106: 0
+
+  private static void HIHIOORROORIICRIHCRIIHRRHIRHOR(java.lang.Runnable);
+    descriptor: (Ljava/lang/Runnable;)V
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=0, locals=1, args_size=1
+         0: return
+      LineNumberTable:
+        line 17: 0
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: invokestatic  #59                 // Method IOIOICICIOHIHOIHRIHICCORHOIOCC:()Ljava/util/concurrent/ScheduledExecutorService;
+         3: putstatic     #36                 // Field CCCHROHROCCHRCROIOCIROCOCOOIIC:Ljava/util/concurrent/ScheduledExecutorService;
+         6: invokestatic  #55                 // Method COCIRCOHCRCOIOHOOHRICOIIOICRRO:()Ljava/util/concurrent/ThreadPoolExecutor;
+         9: putstatic     #37                 // Field HIIIHOIORCRHCIHCROCRIHHIHRIOIH:Ljava/util/concurrent/ThreadPoolExecutor;
+        12: invokedynamic #91,  0             // InvokeDynamic #2:execute:()Ljava/util/concurrent/Executor;
+        17: putstatic     #39                 // Field OROHORRRRHHCHCCCHICOOORHRRRRRR:Ljava/util/concurrent/Executor;
+        20: invokedynamic #92,  0             // InvokeDynamic #3:execute:()Ljava/util/concurrent/Executor;
+        25: putstatic     #40                 // Field ROROCCCHRROOIIHHROOIRIICHCOICI:Ljava/util/concurrent/Executor;
+        28: new           #25                 // class java/util/concurrent/ConcurrentLinkedDeque
+        31: dup
+        32: invokespecial #71                 // Method java/util/concurrent/ConcurrentLinkedDeque."<init>":()V
+        35: putstatic     #38                 // Field OCHCOHOICROOCIRCCHOHIHOIHHOORO:Ljava/util/Queue;
+        38: return
+      LineNumberTable:
+        line 14: 0
+        line 15: 6
+        line 17: 12
+        line 18: 20
+        line 20: 28
+}
+NestMembers:
+  com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+BootstrapMethods:
+  0: #96 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #147 (Ljava/lang/Runnable;)V
+      #94 REF_invokeStatic com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Ljava/lang/Runnable;)V
+      #147 (Ljava/lang/Runnable;)V
+  1: #96 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #147 (Ljava/lang/Runnable;)V
+      #93 REF_invokeStatic com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(ILjava/lang/Runnable;)V
+      #147 (Ljava/lang/Runnable;)V
+  2: #96 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #147 (Ljava/lang/Runnable;)V
+      #95 REF_invokeStatic com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.HIHIOORROORIICRIHCRIIHRRHIRHOR:(Ljava/lang/Runnable;)V
+      #147 (Ljava/lang/Runnable;)V
+  3: #96 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #147 (Ljava/lang/Runnable;)V
+      #97 REF_invokeInterface java/lang/Runnable.run:()V
+      #147 (Ljava/lang/Runnable;)V
+InnerClasses:
+  private static #185= #12 of #11;        // CIOOHHCHIIHOOIIRRIIHHRCOICOIOC=class com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC of class com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH
+  public static final #212= #21 of #20;   // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles

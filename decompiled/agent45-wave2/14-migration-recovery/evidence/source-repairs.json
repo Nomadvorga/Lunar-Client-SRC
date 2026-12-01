@@ -1,0 +1,53 @@
+{
+  "status": "BYTECODE_GROUNDED_MINIMAL_CFR_REPAIRS",
+  "applied": [
+    {
+      "slot": 24,
+      "old": "        if (!(jsonObject = jsonObject.getAsJsonObject(\"options\")).has(\"barColor\")) {",
+      "replacement": "        jsonObject = jsonObject.getAsJsonObject(\"options\");\n        if (!jsonObject.has(\"barColor\")) {",
+      "evidence": "javap-original-24.stdout.txt PCs 18-31: getAsJsonObject, astore_3, aload_3; no dup"
+    },
+    {
+      "slot": 25,
+      "old": "        JsonObject jsonObject2;\n",
+      "replacement": "",
+      "evidence": "Remove forward declaration; introduce the local at its single store below"
+    },
+    {
+      "slot": 25,
+      "old": "        JsonObject jsonObject3 = jsonObject2 = jsonObject.has(\"options\") ? jsonObject.getAsJsonObject(\"options\") : null;",
+      "replacement": "        JsonObject jsonObject2 = jsonObject.has(\"options\") ? jsonObject.getAsJsonObject(\"options\") : null;",
+      "evidence": "javap-original-25.stdout.txt PCs 8-34: one astore 4; max_locals 13, no duplicate alias"
+    }
+  ],
+  "sources": [
+    {
+      "slot": 24,
+      "raw": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/sources-raw/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "bytes": 1420,
+        "sha256": "07e73c21278ce9bb5567a068426e0315514683dc601ecb5002c4b1f17707f012"
+      },
+      "repaired": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/sources-repaired/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.java",
+        "bytes": 1438,
+        "sha256": "2f1b1e4f9aaaab2e37fe9d0a6a01a3240aabc19e825c368c44dca02472d428c1"
+      }
+    },
+    {
+      "slot": 25,
+      "raw": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/sources-raw/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.java",
+        "bytes": 12294,
+        "sha256": "7bd89894a99913b47400bcd6807b119a42fd43546fe77a00ad31a83faa6bd43d"
+      },
+      "repaired": {
+        "path": "decompiled/agent45-wave2/14-migration-recovery/sources-repaired/com/moonsworth/lunar/client/IROOICRHIOHHCHCHOCCRCROCRRCOHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CCIHRCIHIIRIRCCRORROORHRRRICCC.java",
+        "bytes": 12248,
+        "sha256": "e8f979822e622d77bad499e5b4d32b504fe75ad19fc77fa918057dc1885e5da3"
+      }
+    }
+  ],
+  "identitiesChanged": false,
+  "bodiesInvented": false
+}

@@ -1,0 +1,76 @@
+{
+  "status": "ONE_NEW_PINNED_RAW_TRIAL_AUTHORIZED",
+  "sourceSha256": "4d7d27970f2e92f00b05bf6b7e2f84de249300ea779382acff5a34fa9bc098a9",
+  "repairsApplied": [],
+  "originalOwner": "com/moonsworth/lunar/client/util/HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH",
+  "methods": [
+    {
+      "name": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO",
+      "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+      "declaredExceptions": [],
+      "exceptionHandlers": []
+    },
+    {
+      "name": "IROICCIOOIIIRCIRICHOOOHCHCORIC",
+      "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+      "declaredExceptions": [],
+      "exceptionHandlers": []
+    },
+    {
+      "name": "<init>",
+      "descriptor": "()V",
+      "declaredExceptions": [],
+      "exceptionHandlers": []
+    }
+  ],
+  "checkedExceptionSites": [
+    {
+      "method": "RHHOHRCHRIOIHCHRICCRHRICIOHIIO",
+      "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+      "sites": [
+        {
+          "pc": 13,
+          "owner": "java/util/zip/GZIPOutputStream",
+          "name": "<init>",
+          "descriptor": "(Ljava/io/OutputStream;)V"
+        },
+        {
+          "pc": 25,
+          "owner": "java/util/zip/GZIPOutputStream",
+          "name": "write",
+          "descriptor": "([B)V"
+        },
+        {
+          "pc": 29,
+          "owner": "java/util/zip/GZIPOutputStream",
+          "name": "close",
+          "descriptor": "()V"
+        }
+      ]
+    },
+    {
+      "method": "IROICCIOOIIIRCIRICHOOOHCHCORIC",
+      "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+      "sites": [
+        {
+          "pc": 21,
+          "owner": "java/util/zip/GZIPInputStream",
+          "name": "<init>",
+          "descriptor": "(Ljava/io/InputStream;)V"
+        },
+        {
+          "pc": 53,
+          "owner": "java/io/BufferedReader",
+          "name": "readLine",
+          "descriptor": "()Ljava/lang/String;"
+        }
+      ]
+    }
+  ],
+  "rejectedUngroundedChanges": [
+    "Do not add throws IOException: original Exceptions attributes are absent.",
+    "Do not invent checked-exception handling or helper methods: original exception tables are empty and full class has exactly three methods.",
+    "Do not replace genuine platform/supplied declarations or load selected original implementation as a compiler supplier."
+  ],
+  "onCompilerFailure": "Retain exact diagnostics and complete emitted census; stop at the concrete pinned checked-exception blocker with recommendation 0. Do not replay an equivalent failure under another JDK or invent throws metadata."
+}

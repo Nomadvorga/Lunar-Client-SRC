@@ -1,0 +1,15 @@
+D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\hud-editor-layout-v11\inspect.cjs:6
+const rows=[];for(const o of d.unreserved){const simple=o.entry.slice(o.entry.lastIndexOf('/')+1,-6),isInteresting=selectedSuffixes.has(simple);if(!isInteresting)continue;const info=o.classes[0],attrs=[...info.attributes,...info.fields.flatMap(f=>f.attributes.map(a=>({...a,member:'field:'+f.name}))),...info.methods.flatMap(m=>m.attributes.map(a=>({...a,member:'method:'+m.name+m.descriptor})))],barriers=attrs.filter(a=>/TypeAnnotations|Record/.test(a.name)),sourcePath=o.source;w.pin(sourcePath,'selected-frontier-source','before-local-source-inspection-after-earlier-existence-discovery');const text=w.read(sourcePath).toString('utf8');const methodLines=text.split(/\r?\n/).filter(line=>/^\s*(public|protected|private)\s/.test(line)||/^\s*(?:static\s+)?(?:class|interface|enum)\s/.test(line));rows.push({entry:o.entry,root:o.root,closure:o.closure,source:sourcePath,sourceBytes:Buffer.byteLength(text),sourceSha256:w.sha(Buffer.from(text)),barriers,methods:info.methods.map(m=>({name:m.name,descriptor:m.descriptor,attributes:m.attributes.map(a=>a.name)})),refs:info.declarationReferences,sourceDeclarationLines:methodLines.slice(0,80),preview:Buffer.byteLength(text)<=12000?text:null});}
+                                                                                                                                                                                               ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at Object.<anonymous> (D:\projects\Lunar-client-crack\decompiled\roundtrip-candidates\hud-editor-layout-v11\inspect.cjs:6:192)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.22.3

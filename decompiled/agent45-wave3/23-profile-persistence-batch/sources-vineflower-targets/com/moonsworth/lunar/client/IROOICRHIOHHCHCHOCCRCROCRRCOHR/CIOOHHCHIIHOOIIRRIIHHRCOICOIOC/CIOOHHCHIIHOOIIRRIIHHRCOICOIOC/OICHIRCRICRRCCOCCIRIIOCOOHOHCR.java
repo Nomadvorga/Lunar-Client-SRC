@@ -1,0 +1,22 @@
+package com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.gson.JsonObject;
+import com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import com.moonsworth.lunar.client.IROOICRHIOHHCHCHOCCRCROCRRCOHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OCCCRIOCCCOCOHHROCOICRIIHCICIC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+public class OICHIRCRICRRCCOCCIRIIOCOOHOHCR implements CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+   public OICHIRCRICRRCCOCCIRIIOCOOHOHCR() {
+   }
+
+   public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1, Object var2, JsonObject var3) {
+      if (var2 instanceof CIOOHHCHIIHOOIIRRIIHHRCOICOIOC && var3.has("options")) {
+         var3 = var3.getAsJsonObject("options");
+         String var4 = "timeChangerTime";
+         if (var3.has(var4) && !var3.get(var4).isJsonNull()) {
+            int var5 = var3.get(var4).getAsInt();
+            var3.addProperty(var4, var5 + 24000);
+         }
+      }
+   }
+}

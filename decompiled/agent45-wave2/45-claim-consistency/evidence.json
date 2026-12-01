@@ -1,0 +1,4557 @@
+{
+  "schema": "agent45-claim-consistency-static-audit-v1",
+  "observed_at_utc": "2026-12-01T06:06:15.738Z",
+  "task_date": "2026-12-01",
+  "root": "D:/projects/Lunar-client-crack",
+  "owned": "decompiled/agent45-wave2/45-claim-consistency",
+  "invocation": "node decompiled/agent45-wave2/45-claim-consistency/audit.cjs",
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "node_version": "v22.22.3",
+  "pin_timing": "These current-byte pins follow initial read/grep/schema exploration. They are not retrospective pre-read or historical-execution pins.",
+  "target_execution": false,
+  "native_execution": false,
+  "compiler_or_oracle_invocations": 0,
+  "network": false,
+  "shared_writes": [],
+  "excerpts": [
+    {
+      "path": "README.md",
+      "first_line": 35,
+      "last_line": 38,
+      "lines": [
+        {
+          "line": 35,
+          "text": "- `fabric-mod/docs/deobfuscation/HUD-SCALE.md` with recovered scale/grid branches,"
+        },
+        {
+          "line": 36,
+          "text": "  high-DPI/settings callback evidence and explicit ALL-style Fabric grid wiring;"
+        },
+        {
+          "line": 37,
+          "text": "- `fabric-mod/docs/deobfuscation/HUD-EDITOR.md` with the original input/drag/snap/"
+        },
+        {
+          "line": 38,
+          "text": "  reanchor/save route, not a runtime editor port;"
+        }
+      ]
+    },
+    {
+      "path": "README.md",
+      "first_line": 80,
+      "last_line": 99,
+      "lines": [
+        {
+          "line": 80,
+          "text": "Current acceleration tooling and the correction of earlier unsupported readiness"
+        },
+        {
+          "line": 81,
+          "text": "estimates are documented in"
+        },
+        {
+          "line": 82,
+          "text": "`fabric-mod/docs/deobfuscation/roundtrip/ACCELERATION-RESEARCH.md`. The current"
+        },
+        {
+          "line": 83,
+          "text": "coordinator-verified structural confirmation covers 652 of 17,432 original classes"
+        },
+        {
+          "line": 84,
+          "text": "(approximately 3.74%); whole-client readiness remains unknown. The latest"
+        },
+        {
+          "line": 85,
+          "text": "append-only admission is"
+        },
+        {
+          "line": 86,
+          "text": "`decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-015.json`."
+        },
+        {
+          "line": 87,
+          "text": "Incremental"
+        },
+        {
+          "line": 88,
+          "text": "ninth-cycle admissions are recorded in"
+        },
+        {
+          "line": 89,
+          "text": "`fabric-mod/docs/deobfuscation/roundtrip/NINTH-CYCLE-ADMISSIONS.md`."
+        },
+        {
+          "line": 90,
+          "text": "The latest sealed fifteen-workstream checkpoint and deduplicated progress ledger are"
+        },
+        {
+          "line": 91,
+          "text": "indexed in `fabric-mod/docs/deobfuscation/roundtrip/EIGHTH-CYCLE.md`. Ordinary"
+        },
+        {
+          "line": 92,
+          "text": "compilation, adapted class proofs and the separate WebOSR archive retain distinct"
+        },
+        {
+          "line": 93,
+          "text": "evidence. The durable source selection under"
+        },
+        {
+          "line": 94,
+          "text": "`decompiled/roundtrip-candidates/verified-source-bundle-v8/` covers the"
+        },
+        {
+          "line": 95,
+          "text": "preceding 251 ordinary plus 198 adapted identities, with 363 lexical source units"
+        },
+        {
+          "line": 96,
+          "text": "and explicit historical source-version qualifications. New eighth-cycle additions"
+        },
+        {
+          "line": 97,
+          "text": "remain in their separate candidate scopes. The earlier"
+        },
+        {
+          "line": 98,
+          "text": "`decompiled/verified-source-bundles/fourth-cycle-baseline/` archive and all earlier"
+        },
+        {
+          "line": 99,
+          "text": "checkpoints are preserved."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/FIDELITY.md",
+      "first_line": 47,
+      "last_line": 57,
+      "lines": [
+        {
+          "line": 47,
+          "text": "Восстановлены все **10** common anchors, в том числе `BOTTOM_CENTER_L/R` с"
+        },
+        {
+          "line": 48,
+          "text": "разными формулами ±30. Общая модель `HudPlacement` сохраняет float boundaries"
+        },
+        {
+          "line": 49,
+          "text": "оригинального Code. Исправлен порядок canvas: **scale → translate** с unscaled"
+        },
+        {
+          "line": 50,
+          "text": "anchor coordinates; при scale 2.5 **до grid-rounding** default FPS screen origin"
+        },
+        {
+          "line": 51,
+          "text": "равен `(75,51)`, при scale 1 — `(72,48)`. F9 использует aligned screen bounds,"
+        },
+        {
+          "line": 52,
+          "text": "а drag прибавляет screen delta к grab-time offsets, не инвертирует rounded origin."
+        },
+        {
+          "line": 53,
+          "text": "18 FPS/11 Coordinates полей не менялись. Real canvas применяет pre-scale rounding"
+        },
+        {
+          "line": 54,
+          "text": "по explicit **ALL-style Minecraft GUI grid**. Восстановленная pure scale policy"
+        },
+        {
+          "line": 55,
+          "text": "не означает подключение original AUTO/high-DPI settings/cache/global transform."
+        },
+        {
+          "line": 56,
+          "text": "Формулы и границы: [HUD-PLACEMENT.md](deobfuscation/HUD-PLACEMENT.md),"
+        },
+        {
+          "line": 57,
+          "text": "[HUD-SCALE.md](deobfuscation/HUD-SCALE.md). Original editor route и offsets"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/HUD-SCALE.md",
+      "first_line": 9,
+      "last_line": 17,
+      "lines": [
+        {
+          "line": 9,
+          "text": "**The running Fabric HUD now captures the original scaled-resolution inputs and"
+        },
+        {
+          "line": 10,
+          "text": "refreshes a cached resolution on the client tick/resize lifecycle.** Raw AUTO and"
+        },
+        {
+          "line": 11,
+          "text": "high-DPI settings are persisted in `renderhud-scale.json`; the Fabric adapter"
+        },
+        {
+          "line": 12,
+          "text": "uses its `OriginalScaledResolutionCache` to cache its own resolution model."
+        },
+        {
+          "line": 13,
+          "text": "`MinecraftHudCanvas` uses the resolved position grid and module scale. Production"
+        },
+        {
+          "line": 14,
+          "text": "call sites pass `compensateGlobalScale=false`, so the canvas does **not** apply"
+        },
+        {
+          "line": 15,
+          "text": "the recovered global render transform. The pure model remains the proof boundary"
+        },
+        {
+          "line": 16,
+          "text": "for constructor arithmetic, while native screen predicates and exact input"
+        },
+        {
+          "line": 17,
+          "text": "dispatch are still adapter-level limitations."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/HUD-SCALE.md",
+      "first_line": 388,
+      "last_line": 412,
+      "lines": [
+        {
+          "line": 388,
+          "text": "## Actual Fabric integration and compatibility boundaries"
+        },
+        {
+          "line": 389,
+          "text": ""
+        },
+        {
+          "line": 390,
+          "text": "The implementation inspected is:"
+        },
+        {
+          "line": 391,
+          "text": ""
+        },
+        {
+          "line": 392,
+          "text": "| Port file | Lines | Current role |"
+        },
+        {
+          "line": 393,
+          "text": "| --- | --- | --- |"
+        },
+        {
+          "line": 394,
+          "text": "| [HudScalePolicy.java](../../src/main/java/dev/renderhud/core/HudScalePolicy.java) | **13–17**, **29–41**, **48–101** | Raw/resolved modes, input contract, decisions, evaluator, gate/ratio helpers and explicit compatibility factory |"
+        },
+        {
+          "line": 395,
+          "text": "| [MinecraftHudCanvas.java](../../src/client/java/dev/renderhud/client/MinecraftHudCanvas.java) | **16–58** | Consume the cached decision; apply effective module scale and alignment grid; compensation hook is disabled at production call sites |"
+        },
+        {
+          "line": 396,
+          "text": "| [MinecraftHudScaleRuntime.java](../../src/client/java/dev/renderhud/client/MinecraftHudScaleRuntime.java) | **20–88** | Capture window/options, refresh the port's resolution cache from original-style inputs, resolve AUTO/OFF/MODS/ALL and high-DPI gate |"
+        },
+        {
+          "line": 397,
+          "text": "| [RenderHudClient.java](../../src/client/java/dev/renderhud/client/RenderHudClient.java) | **80–170** | Refresh scale lifecycle on tick/render; pass cached resolution/decision to FPS and Coordinates |"
+        },
+        {
+          "line": 398,
+          "text": "| [HudPlacement.java](../../src/main/java/dev/renderhud/core/HudPlacement.java) | **51–59** | `pixelAligned` validates its factor, rounds using double products and stores float positions |"
+        },
+        {
+          "line": 399,
+          "text": ""
+        },
+        {
+          "line": 400,
+          "text": "For supported ordinary Minecraft GUI factors, the compatibility constructor still"
+        },
+        {
+          "line": 401,
+          "text": "produces `Decision(1.0f, n)`, corresponding to original G's ALL branch at r = n."
+        },
+        {
+          "line": 402,
+          "text": "The live adapter additionally refreshes its `OriginalScaledResolutionCache` from"
+        },
+        {
+          "line": 403,
+          "text": "framebuffer dimensions, GUI-scale and high-DPI settings, then routes both render"
+        },
+        {
+          "line": 404,
+          "text": "and alignment through that decision. The separate `HudScaleConfigStore` keeps raw"
+        },
+        {
+          "line": 405,
+          "text": "AUTO/high-DPI values instead of collapsing AUTO to ALL."
+        },
+        {
+          "line": 406,
+          "text": ""
+        },
+        {
+          "line": 407,
+          "text": "The adapter is intentionally explicit rather than a claim that Fabric has"
+        },
+        {
+          "line": 408,
+          "text": "Lunar's native settings manager. It persists the raw mode/high-DPI snapshot,"
+        },
+        {
+          "line": 409,
+          "text": "refreshes the cache on resize/tick and routes renderers through the decision."
+        },
+        {
+          "line": 410,
+          "text": "The exact native screen-wrapper predicates, settings callback delivery and"
+        },
+        {
+          "line": 411,
+          "text": "mouse-dispatch implementation remain outside the adapter; a numerical match to"
+        },
+        {
+          "line": 412,
+          "text": "ALL at factors 1–6 still does not prove those additional flows."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/HUD-SCALE.md",
+      "first_line": 436,
+      "last_line": 441,
+      "lines": [
+        {
+          "line": 436,
+          "text": "Other boundaries are intentional representational differences: model input"
+        },
+        {
+          "line": 437,
+          "text": "exceptions replace no original validation; one stable snapshot replaces repeated"
+        },
+        {
+          "line": 438,
+          "text": "global reads; a separate `usable()` guard is introduced for geometry consumers;"
+        },
+        {
+          "line": 439,
+          "text": "and the runtime selects Minecraft units explicitly. Treating any of these as"
+        },
+        {
+          "line": 440,
+          "text": "original null/nonfinite guards or full native-scale restoration would overstate"
+        },
+        {
+          "line": 441,
+          "text": "the recovered behavior."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/HUD-PLACEMENT.md",
+      "first_line": 73,
+      "last_line": 81,
+      "lines": [
+        {
+          "line": 73,
+          "text": "The original cache aligns these coordinates to its selected grid before draw."
+        },
+        {
+          "line": 74,
+          "text": "`HudPlacement.pixelAligned(gridFactor)` recovers that operation with an explicit"
+        },
+        {
+          "line": 75,
+          "text": "positive finite factor. [HUD-SCALE.md](HUD-SCALE.md) recovers G **267–310** as a"
+        },
+        {
+          "line": 76,
+          "text": "pure policy model. The Fabric adapter persists raw AUTO/high-DPI settings,"
+        },
+        {
+          "line": 77,
+          "text": "captures Minecraft resolution inputs, and refreshes its own cached resolution"
+        },
+        {
+          "line": 78,
+          "text": "and policy decision on tick/render. Canvas alignment uses the decision's position"
+        },
+        {
+          "line": 79,
+          "text": "grid. Production HUD renderers currently pass `compensateGlobalScale=false`, so"
+        },
+        {
+          "line": 80,
+          "text": "this does not apply the recovered global render transform; the compensation hook"
+        },
+        {
+          "line": 81,
+          "text": "can separately select factor 1 (source common renderer **108–109**)."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/ONE-TO-ONE-GATES.md",
+      "first_line": 79,
+      "last_line": 86,
+      "lines": [
+        {
+          "line": 79,
+          "text": "**Current result and blocker**"
+        },
+        {
+          "line": 80,
+          "text": ""
+        },
+        {
+          "line": 81,
+          "text": "`docs/deobfuscation/HUD-SCALE.md` records that runtime persists/resolves AUTO and"
+        },
+        {
+          "line": 82,
+          "text": "high-DPI settings, refreshes its own resolution cache, and uses the resolved"
+        },
+        {
+          "line": 83,
+          "text": "position grid. Production renderers pass `compensateGlobalScale=false`, so the"
+        },
+        {
+          "line": 84,
+          "text": "canvas does not apply the recovered global transform. Native cache/callback"
+        },
+        {
+          "line": 85,
+          "text": "parity and original framebuffer comparison remain open; the implemented adapter"
+        },
+        {
+          "line": 86,
+          "text": "does not close one-to-one scale parity."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/TIME-CHANGER-IMPLEMENTATION.md",
+      "first_line": 3,
+      "last_line": 7,
+      "lines": [
+        {
+          "line": 3,
+          "text": "This document records native evidence and the current client-only implementation"
+        },
+        {
+          "line": 4,
+          "text": "in `dev.renderhud.modules.timechanger`. The native world-time calculation is"
+        },
+        {
+          "line": 5,
+          "text": "recovered below. The current Fabric wiring is not render-scoped: it updates the"
+        },
+        {
+          "line": 6,
+          "text": "local override from `END_CLIENT_TICK`, and `World.getTimeOfDay()` reads it when"
+        },
+        {
+          "line": 7,
+          "text": "present. No render-scope begin/end hook is currently present in `src`."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/TIME-CHANGER-IMPLEMENTATION.md",
+      "first_line": 71,
+      "last_line": 93,
+      "lines": [
+        {
+          "line": 71,
+          "text": "The native bridge interface declares `bridge$setWorldTime(long, boolean)` as a"
+        },
+        {
+          "line": 72,
+          "text": "default that delegates to `bridge$setWorldTime(long)`, and"
+        },
+        {
+          "line": 73,
+          "text": "`bridge$resetWorldTime()` as a default no-op. Those are shared world-state"
+        },
+        {
+          "line": 74,
+          "text": "mutation surfaces, not a safe Fabric render override. The new client adapter"
+        },
+        {
+          "line": 75,
+          "text": "therefore accepts only a parent-provided `TimeChangerRenderHook` with"
+        },
+        {
+          "line": 76,
+          "text": "`applyRenderTime`/`restoreRenderTime`; it has no Minecraft world reference,"
+        },
+        {
+          "line": 77,
+          "text": "network API, packet path, or global state write. Settings are copied on update"
+        },
+        {
+          "line": 78,
+          "text": "and readback. The config store writes through a temporary file and atomic move,"
+        },
+        {
+          "line": 79,
+          "text": "then tests read the final file back."
+        },
+        {
+          "line": 80,
+          "text": ""
+        },
+        {
+          "line": 81,
+          "text": "## Current Fabric integration boundary"
+        },
+        {
+          "line": 82,
+          "text": ""
+        },
+        {
+          "line": 83,
+          "text": "`RenderHudClient` calls `tickTimeChanger` from its `END_CLIENT_TICK` callback."
+        },
+        {
+          "line": 84,
+          "text": "`TimeChangerWorldMixin` intercepts `World.getTimeOfDay()` while the volatile"
+        },
+        {
+          "line": 85,
+          "text": "override is present. There is no `TimeChangerWorldRendererMixin` or paired"
+        },
+        {
+          "line": 86,
+          "text": "render-scope begin/end call in the current `src` tree, despite an earlier"
+        },
+        {
+          "line": 87,
+          "text": "render-local design comment. This is a tick-updated accessor override, not a"
+        },
+        {
+          "line": 88,
+          "text": "verified one-render scope; this note does not change implementation behavior."
+        },
+        {
+          "line": 89,
+          "text": "The adapter avoids `World.setTimeOfDay`, the native bridge, packets and"
+        },
+        {
+          "line": 90,
+          "text": "persistent world-time writes. The browser card/settings page persists the six"
+        },
+        {
+          "line": 91,
+          "text": "recovered settings through `config/renderhud-time-changer.json`; the production"
+        },
+        {
+          "line": 92,
+          "text": "smoke exercises toggle and readback. Full visual parity of sky/shader consumers"
+        },
+        {
+          "line": 93,
+          "text": "remains a separate gate."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/README.md",
+      "first_line": 21,
+      "last_line": 27,
+      "lines": [
+        {
+          "line": 21,
+          "text": "| Class-declaration annotations | 2 717 annotations из всех 17 432 class-файлов, failed 0 | Member declarations/defaults покрывает отдельный MemberAnnotationIndex; type-use остаются вне обоих индексов |"
+        },
+        {
+          "line": 22,
+          "text": "| Member annotations/defaults | 17 432 / 17 432 classes parsed; 23 987 field/method/parameter annotations, 6 998 value rows, 270 defaults | Type-use, class-declaration, record-component и Code annotations остаются вне этого индекса; сокращённые parameter tables индексируются отдельно без guessed formal-parameter alignment |"
+        },
+        {
+          "line": 23,
+          "text": "| Dynamic event → resource | 33 explicit runtime-visible links к 19 resource owners; ещё 7 abstract bases retained | Не доказаны runtime activation и полный producer/consumer argument flow |"
+        },
+        {
+          "line": 24,
+          "text": "| Lambda implementation handles | 9 619 статических связей из 14 723 dynamic sites; 9 236 exact declarations, 383 unresolved owners | Не исполнения; для 36 altMetafactory extension layout не восстановлен |"
+        },
+        {
+          "line": 25,
+          "text": "| Event semantic aliases | Ещё 25 reviewed aliases с одной declaration, 99 member operands | Отдельный catalog, исходные имена не восстановлены |"
+        },
+        {
+          "line": 26,
+          "text": "| HUD placement | Все 10 common anchors восстановлены по source и Code; общая модель подключена к FPS/Coordinates | Не все module offsets и не оригинальный editor |"
+        },
+        {
+          "line": 27,
+          "text": "| HUD scale/grid | Original branches восстановлены в pure model; runtime persists/resolves AUTO/high-DPI settings, refreshes its own resolution cache and uses the resolved position grid | Не доказана parity с native cache/callback lifecycle; production canvas disables global-transform compensation; framebuffer parity не проверена |"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/README.md",
+      "first_line": 188,
+      "last_line": 192,
+      "lines": [
+        {
+          "line": 188,
+          "text": "1. Class- и member-declaration/parameter annotations plus method defaults"
+        },
+        {
+          "line": 189,
+          "text": "   извлечены отдельными индексами. Следующий annotation gap — type-use,"
+        },
+        {
+          "line": 190,
+          "text": "   record-component и Code annotations; сокращённые parameter-annotation tables"
+        },
+        {
+          "line": 191,
+          "text": "   оставлены в их собственном индексном пространстве, потому что JVMS не"
+        },
+        {
+          "line": 192,
+          "text": "   гарантирует alignment с descriptor. Продолжить unresolved argument flow."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/EVENT-RESOURCES.md",
+      "first_line": 73,
+      "last_line": 76,
+      "lines": [
+        {
+          "line": 73,
+          "text": "- Fields/methods/parameter annotations and `AnnotationDefault` are covered by the"
+        },
+        {
+          "line": 74,
+          "text": "  separate `MemberAnnotationIndex`; see"
+        },
+        {
+          "line": 75,
+          "text": "  [MEMBER-ANNOTATIONS.md](../../tools/deobfuscation/MEMBER-ANNOTATIONS.md)."
+        },
+        {
+          "line": 76,
+          "text": "  Type-use, record-component and Code annotations remain outside both indexes."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/NINTH-CYCLE-ADMISSIONS.md",
+      "first_line": 1,
+      "last_line": 8,
+      "lines": [
+        {
+          "line": 1,
+          "text": "# Ninth-cycle independent admissions — 2026-11-30"
+        },
+        {
+          "line": 2,
+          "text": ""
+        },
+        {
+          "line": 3,
+          "text": "Verified ninth-, tenth- and eleventh-campaign admissions have added **150 new classes: 47 ordinary and 103 adapted**"
+        },
+        {
+          "line": 4,
+          "text": "from the sealed event, mathematical, input-control, lifecycle, HUD-editor, common, configuration, client-value, HUD-module, network and render/resource proposals. The current disjoint total is"
+        },
+        {
+          "line": 5,
+          "text": "**652 classes: 326 ordinary and 326 adapted**, approximately 3.74% of the 17,432 main-JAR"
+        },
+        {
+          "line": 6,
+          "text": "class entries under `resolved-class-structure-v1`. Overall readiness is unknown."
+        },
+        {
+          "line": 7,
+          "text": "This is an incremental admission; the latest complete fifteen-workstream"
+        },
+        {
+          "line": 8,
+          "text": "checkpoint remains [the eighth cycle](EIGHTH-CYCLE.md), at 502 identities."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/NINTH-CYCLE-ADMISSIONS.md",
+      "first_line": 82,
+      "last_line": 97,
+      "lines": [
+        {
+          "line": 82,
+          "text": "## Render/resource admitted during the tenth campaign"
+        },
+        {
+          "line": 83,
+          "text": ""
+        },
+        {
+          "line": 84,
+          "text": "The [fifteenth coordinator admission](../../../../decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-015.json)"
+        },
+        {
+          "line": 85,
+          "text": "adds seventeen complete render/resource singleton source units: twelve ordinary"
+        },
+        {
+          "line": 86,
+          "text": "compiler outputs and five namespace-adapted outputs. Independent saved-evidence"
+        },
+        {
+          "line": 87,
+          "text": "review passed 357,570 assertions, including compiler inputs, genuine suppliers,"
+        },
+        {
+          "line": 88,
+          "text": "selected implementation exclusions, archive CRC/member hashes and namespace gates."
+        },
+        {
+          "line": 89,
+          "text": "The coordinator rechecked the complete 199-file seal, all 47 audit pins, source and"
+        },
+        {
+          "line": 90,
+          "text": "compiler input hashes, closures and strict rows. Raw strict results are 12 MATCH /"
+        },
+        {
+          "line": 91,
+          "text": "5 MISMATCH; inverse results are 17 MATCH with no unresolved or missing entries."
+        },
+        {
+          "line": 92,
+          "text": "The accepted archive selects twelve raw outputs and five inverse outputs, each"
+        },
+        {
+          "line": 93,
+          "text": "bound to its passing strict row. All inverse outputs were reserialized, including"
+        },
+        {
+          "line": 94,
+          "text": "zero-type-visit cases. The independently checked admission chain confirms no"
+        },
+        {
+          "line": 95,
+          "text": "overlap with the previous 635 identities. Historical timing, wrapper-receipt and"
+        },
+        {
+          "line": 96,
+          "text": "tooling limits remain preserved. Worker PENDING labels describe the sealed"
+        },
+        {
+          "line": 97,
+          "text": "handoff and are superseded by admission-015; whole-client readiness stays unknown."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudScaleSettings.java",
+      "first_line": 5,
+      "last_line": 12,
+      "lines": [
+        {
+          "line": 5,
+          "text": "/** Persisted raw settings that feed the original global HUD scale policy. */"
+        },
+        {
+          "line": 6,
+          "text": "public final class HudScaleSettings {"
+        },
+        {
+          "line": 7,
+          "text": "    public static final int CURRENT_VERSION = 1;"
+        },
+        {
+          "line": 8,
+          "text": ""
+        },
+        {
+          "line": 9,
+          "text": "    /** AUTO is deliberately retained here; HudScalePolicy resolves it separately. */"
+        },
+        {
+          "line": 10,
+          "text": "    public HudScalePolicy.Mode mode = HudScalePolicy.Mode.AUTO;"
+        },
+        {
+          "line": 11,
+          "text": "    /** Original high-DPI setting default. */"
+        },
+        {
+          "line": 12,
+          "text": "    public boolean highDpiScale = true;"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudScalePolicy.java",
+      "first_line": 53,
+      "last_line": 80,
+      "lines": [
+        {
+          "line": 53,
+          "text": "        public float effectiveHudScale(float configuredScale, boolean compensateGlobalScale) {"
+        },
+        {
+          "line": 54,
+          "text": "            return configuredScale / (compensateGlobalScale ? globalScale : 1.0f);"
+        },
+        {
+          "line": 55,
+          "text": "        }"
+        },
+        {
+          "line": 56,
+          "text": ""
+        },
+        {
+          "line": 57,
+          "text": "        public int positionGrid(boolean compensateGlobalScale) {"
+        },
+        {
+          "line": 58,
+          "text": "            return compensateGlobalScale ? 1 : gridFactor;"
+        },
+        {
+          "line": 59,
+          "text": "        }"
+        },
+        {
+          "line": 60,
+          "text": "    }"
+        },
+        {
+          "line": 61,
+          "text": ""
+        },
+        {
+          "line": 62,
+          "text": "    public static Decision resolve(Inputs input) {"
+        },
+        {
+          "line": 63,
+          "text": "        Objects.requireNonNull(input, \"input\");"
+        },
+        {
+          "line": 64,
+          "text": "        if (!input.resolutionAvailable()) return new Decision(1.0f, 2);"
+        },
+        {
+          "line": 65,
+          "text": "        Mode mode = input.configuredMode().resolved();"
+        },
+        {
+          "line": 66,
+          "text": "        boolean minecraftContext = input.settingsAvailable() && (mode == Mode.ALL"
+        },
+        {
+          "line": 67,
+          "text": "                || mode == Mode.MODS && (input.screen() == ScreenContext.NONE"
+        },
+        {
+          "line": 68,
+          "text": "                || input.screen() == ScreenContext.HUD_EDITOR"
+        },
+        {
+          "line": 69,
+          "text": "                || input.version() >= 7 && input.screen() == ScreenContext.SPECIAL_BRIDGE_SCREEN));"
+        },
+        {
+          "line": 70,
+          "text": "        float globalScale;"
+        },
+        {
+          "line": 71,
+          "text": "        if (minecraftContext) {"
+        },
+        {
+          "line": 72,
+          "text": "            globalScale = 1.0f;"
+        },
+        {
+          "line": 73,
+          "text": "        } else {"
+        },
+        {
+          "line": 74,
+          "text": "            float base = input.clientStarted() && input.configuredMode() == Mode.AUTO"
+        },
+        {
+          "line": 75,
+          "text": "                    && input.resolutionScale() > 4 ? 4.0f : 2.0f;"
+        },
+        {
+          "line": 76,
+          "text": "            float dpi = input.highDpiActive() ? (float) input.deviceScale() : 1.0f;"
+        },
+        {
+          "line": 77,
+          "text": "            // Keep fdiv -> f2i -> i2f -> fdiv; replacing this with real division is wrong."
+        },
+        {
+          "line": 78,
+          "text": "            globalScale = base / (float) ((int) ((float) input.resolutionScale() / dpi));"
+        },
+        {
+          "line": 79,
+          "text": "        }"
+        },
+        {
+          "line": 80,
+          "text": "        return new Decision(globalScale, (int) ((float) input.resolutionScale() * globalScale));"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/MinecraftHudScaleRuntime.java",
+      "first_line": 32,
+      "last_line": 65,
+      "lines": [
+        {
+          "line": 32,
+          "text": "    HudScalePolicy.Decision refresh(MinecraftClient client) {"
+        },
+        {
+          "line": 33,
+          "text": "        Objects.requireNonNull(client, \"client\");"
+        },
+        {
+          "line": 34,
+          "text": "        Window window = client.getWindow();"
+        },
+        {
+          "line": 35,
+          "text": "        int framebufferWidth = Math.max(1, window.getFramebufferWidth());"
+        },
+        {
+          "line": 36,
+          "text": "        int framebufferHeight = Math.max(1, window.getFramebufferHeight());"
+        },
+        {
+          "line": 37,
+          "text": "        int logicalHeight = Math.max(1, window.getHeight());"
+        },
+        {
+          "line": 38,
+          "text": "        double deviceScale = HudScalePolicy.deviceScale(true, framebufferHeight, logicalHeight);"
+        },
+        {
+          "line": 39,
+          "text": "        boolean highDpi = settings.highDpiScale;"
+        },
+        {
+          "line": 40,
+          "text": "        OriginalScaledResolution.Inputs inputs = new OriginalScaledResolution.Inputs("
+        },
+        {
+          "line": 41,
+          "text": "                framebufferWidth,"
+        },
+        {
+          "line": 42,
+          "text": "                framebufferHeight,"
+        },
+        {
+          "line": 43,
+          "text": "                guiScale(client),"
+        },
+        {
+          "line": 44,
+          "text": "                forceUnicodeFont(client),"
+        },
+        {
+          "line": 45,
+          "text": "                RECOVERED_INTERNAL_VERSION,"
+        },
+        {
+          "line": 46,
+          "text": "                highDpi,"
+        },
+        {
+          "line": 47,
+          "text": "                deviceScale);"
+        },
+        {
+          "line": 48,
+          "text": "        OriginalScaledResolution resolution = resolutionCache.refresh(inputs);"
+        },
+        {
+          "line": 49,
+          "text": "        HudScalePolicy.ScreenContext screen = client.currentScreen == null"
+        },
+        {
+          "line": 50,
+          "text": "                ? HudScalePolicy.ScreenContext.NONE"
+        },
+        {
+          "line": 51,
+          "text": "                : client.currentScreen instanceof HudEditorScreen"
+        },
+        {
+          "line": 52,
+          "text": "                ? HudScalePolicy.ScreenContext.HUD_EDITOR"
+        },
+        {
+          "line": 53,
+          "text": "                : HudScalePolicy.ScreenContext.OTHER;"
+        },
+        {
+          "line": 54,
+          "text": "        decision = HudScalePolicy.resolve(new HudScalePolicy.Inputs("
+        },
+        {
+          "line": 55,
+          "text": "                settings.mode,"
+        },
+        {
+          "line": 56,
+          "text": "                true,"
+        },
+        {
+          "line": 57,
+          "text": "                true,"
+        },
+        {
+          "line": 58,
+          "text": "                true,"
+        },
+        {
+          "line": 59,
+          "text": "                resolution.scaleFactor(),"
+        },
+        {
+          "line": 60,
+          "text": "                screen,"
+        },
+        {
+          "line": 61,
+          "text": "                RECOVERED_INTERNAL_VERSION,"
+        },
+        {
+          "line": 62,
+          "text": "                HudScalePolicy.highDpiActive(false, RECOVERED_INTERNAL_VERSION, true, true, highDpi),"
+        },
+        {
+          "line": 63,
+          "text": "                deviceScale));"
+        },
+        {
+          "line": 64,
+          "text": "        lastInputs = inputs;"
+        },
+        {
+          "line": 65,
+          "text": "        return decision;"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/MinecraftHudCanvas.java",
+      "first_line": 39,
+      "last_line": 53,
+      "lines": [
+        {
+          "line": 39,
+          "text": "    @Override"
+        },
+        {
+          "line": 40,
+          "text": "    public HudPlacement align(HudPlacement placement) {"
+        },
+        {
+          "line": 41,
+          "text": "        return placement.pixelAligned(scalePolicy.positionGrid(compensateGlobalScale));"
+        },
+        {
+          "line": 42,
+          "text": "    }"
+        },
+        {
+          "line": 43,
+          "text": ""
+        },
+        {
+          "line": 44,
+          "text": "    @Override"
+        },
+        {
+          "line": 45,
+          "text": "    public HudPlacement transform(HudPlacement placement) {"
+        },
+        {
+          "line": 46,
+          "text": "        // The common transform is represented as one effective local matrix so"
+        },
+        {
+          "line": 47,
+          "text": "        // the returned placement bounds and editor hitboxes use the same scale."
+        },
+        {
+          "line": 48,
+          "text": "        // With compensation enabled the original global factor is cancelled;"
+        },
+        {
+          "line": 49,
+          "text": "        // otherwise it is part of the final module scale."
+        },
+        {
+          "line": 50,
+          "text": "        float effectiveScale = scalePolicy.effectiveHudScale(placement.scale(), compensateGlobalScale)"
+        },
+        {
+          "line": 51,
+          "text": "                * (compensateGlobalScale ? scalePolicy.globalScale() : 1.0f);"
+        },
+        {
+          "line": 52,
+          "text": "        return new HudPlacement(placement.x(), placement.y(), effectiveScale,"
+        },
+        {
+          "line": 53,
+          "text": "                placement.width(), placement.height());"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/RenderHudClient.java",
+      "first_line": 127,
+      "last_line": 128,
+      "lines": [
+        {
+          "line": 127,
+          "text": "        scaleStore = new HudScaleConfigStore("
+        },
+        {
+          "line": 128,
+          "text": "                FabricLoader.getInstance().getConfigDir().resolve(\"renderhud-scale.json\"));"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/RenderHudClient.java",
+      "first_line": 161,
+      "last_line": 169,
+      "lines": [
+        {
+          "line": 161,
+          "text": "        HudScaleSettings scaleSettings;"
+        },
+        {
+          "line": 162,
+          "text": "        try {"
+        },
+        {
+          "line": 163,
+          "text": "            scaleSettings = scaleStore.load();"
+        },
+        {
+          "line": 164,
+          "text": "        } catch (IOException failure) {"
+        },
+        {
+          "line": 165,
+          "text": "            LOGGER.error(\"Cannot read renderhud-scale.json; using original defaults\", failure);"
+        },
+        {
+          "line": 166,
+          "text": "            scaleSettings = new HudScaleSettings();"
+        },
+        {
+          "line": 167,
+          "text": "        }"
+        },
+        {
+          "line": 168,
+          "text": "        scaleRuntime = new MinecraftHudScaleRuntime(scaleSettings);"
+        },
+        {
+          "line": 169,
+          "text": "        timeChangerAdapter = new TimeChangerClientAdapter();"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/RenderHudClient.java",
+      "first_line": 216,
+      "last_line": 234,
+      "lines": [
+        {
+          "line": 216,
+          "text": "        ClientTickEvents.END_CLIENT_TICK.register(client -> {"
+        },
+        {
+          "line": 217,
+          "text": "            localHudRuntime.tick(client, localHudState(LocalHudModule.PING).settings());"
+        },
+        {
+          "line": 218,
+          "text": "            DamageTintClient.tick(client);"
+        },
+        {
+          "line": 219,
+          "text": "            // The production smoke starts from the real client lifecycle but"
+        },
+        {
+          "line": 220,
+          "text": "            // does not synthesize a key press. Create its controller on the"
+        },
+        {
+          "line": 221,
+          "text": "            // first tick so it can open the same Lunar screen explicitly."
+        },
+        {
+          "line": 222,
+          "text": "            if (menus == null && Boolean.getBoolean(\"renderhud.gameSmoke\")) menus = new MenuController(this);"
+        },
+        {
+          "line": 223,
+          "text": "            if (menus != null) menus.smokeTick();"
+        },
+        {
+          "line": 224,
+          "text": "            LunarTranslations.setMinecraftLanguage(client.options.language);"
+        },
+        {
+          "line": 225,
+          "text": "            scaleRuntime.refresh(client);"
+        },
+        {
+          "line": 226,
+          "text": "            if (client.currentScreen != zoomScreen) {"
+        },
+        {
+          "line": 227,
+          "text": "                if (client.currentScreen != null) zoomRuntime.screenOpened();"
+        },
+        {
+          "line": 228,
+          "text": "                zoomRuntime.screenChanged();"
+        },
+        {
+          "line": 229,
+          "text": "                zoomScreen = client.currentScreen;"
+        },
+        {
+          "line": 230,
+          "text": "            }"
+        },
+        {
+          "line": 231,
+          "text": "            zoomRuntime.key(zoomKey.isPressed(), System.currentTimeMillis());"
+        },
+        {
+          "line": 232,
+          "text": "            zoomRuntime.tick();"
+        },
+        {
+          "line": 233,
+          "text": "            tickTimeChanger(client);"
+        },
+        {
+          "line": 234,
+          "text": "            while (fullBrightKey.wasPressed()) {"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/RenderHudClient.java",
+      "first_line": 333,
+      "last_line": 342,
+      "lines": [
+        {
+          "line": 333,
+          "text": "    /** Updates the time override from the client tick callback. */"
+        },
+        {
+          "line": 334,
+          "text": "    private void tickTimeChanger(MinecraftClient client) {"
+        },
+        {
+          "line": 335,
+          "text": "        boolean increase = timeIncreaseKey.isPressed();"
+        },
+        {
+          "line": 336,
+          "text": "        boolean decrease = timeDecreaseKey.isPressed();"
+        },
+        {
+          "line": 337,
+          "text": "        if (timeChangerAdapter.tick(increase, decrease, client.world != null)) {"
+        },
+        {
+          "line": 338,
+          "text": "            timeChangerSettings.timeChangerTime = timeChangerAdapter.readback().timeChangerTime;"
+        },
+        {
+          "line": 339,
+          "text": "            timeChangerDirty = true;"
+        },
+        {
+          "line": 340,
+          "text": "        }"
+        },
+        {
+          "line": 341,
+          "text": "        if (timeChangerDirty && !increase && !decrease && !timeChangerSettings.timePassage) saveTimeChanger();"
+        },
+        {
+          "line": 342,
+          "text": "    }"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/RenderHudClient.java",
+      "first_line": 358,
+      "last_line": 365,
+      "lines": [
+        {
+          "line": 358,
+          "text": "    FpsHudLayout.Layout render(DrawContext context, boolean preview) {"
+        },
+        {
+          "line": 359,
+          "text": "        MinecraftClient client = MinecraftClient.getInstance();"
+        },
+        {
+          "line": 360,
+          "text": "        HudScalePolicy.Decision decision = scaleRuntime.refresh(client);"
+        },
+        {
+          "line": 361,
+          "text": "        var resolution = scaleRuntime.resolution().orElse(null);"
+        },
+        {
+          "line": 362,
+          "text": "        int width = resolution == null ? context.getScaledWindowWidth() : resolution.scaledWidth();"
+        },
+        {
+          "line": 363,
+          "text": "        int height = resolution == null ? context.getScaledWindowHeight() : resolution.scaledHeight();"
+        },
+        {
+          "line": 364,
+          "text": "        return painter.paint(new MinecraftHudCanvas(context, client.textRenderer, decision, false), settings,"
+        },
+        {
+          "line": 365,
+          "text": "                client.getCurrentFps(), width, height, preview);"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/RenderHudClient.java",
+      "first_line": 368,
+      "last_line": 395,
+      "lines": [
+        {
+          "line": 368,
+          "text": "    private dev.renderhud.core.CoordinatesHudLayout.Layout renderCoordinates(DrawContext context, boolean preview) {"
+        },
+        {
+          "line": 369,
+          "text": "        MinecraftClient client = MinecraftClient.getInstance();"
+        },
+        {
+          "line": 370,
+          "text": "        HudScalePolicy.Decision decision = scaleRuntime.refresh(client);"
+        },
+        {
+          "line": 371,
+          "text": "        var player = client.player;"
+        },
+        {
+          "line": 372,
+          "text": "        var view = client.getCameraEntity() == null ? player : client.getCameraEntity();"
+        },
+        {
+          "line": 373,
+          "text": "        var box = player.getBoundingBox();"
+        },
+        {
+          "line": 374,
+          "text": "        var providers = dev.renderhud.core.CoordinatesSnapshotProviders.of("
+        },
+        {
+          "line": 375,
+          "text": "                () -> dev.renderhud.core.CoordinatesSnapshotProviders.Position.of("
+        },
+        {
+          "line": 376,
+          "text": "                        player.getX(), box.minY, player.getZ()),"
+        },
+        {
+          "line": 377,
+          "text": "                () -> OptionalDouble.of(view.getYaw()),"
+        },
+        {
+          "line": 378,
+          "text": "                null,"
+        },
+        {
+          "line": 379,
+          "text": "                () -> biomeName(client),"
+        },
+        {
+          "line": 380,
+          "text": "                null,"
+        },
+        {
+          "line": 381,
+          "text": "                null);"
+        },
+        {
+          "line": 382,
+          "text": "        var snapshot = providers.snapshot();"
+        },
+        {
+          "line": 383,
+          "text": "        var rows = EnumSet.of("
+        },
+        {
+          "line": 384,
+          "text": "                dev.renderhud.core.CoordinatesHudLayout.Row.X,"
+        },
+        {
+          "line": 385,
+          "text": "                dev.renderhud.core.CoordinatesHudLayout.Row.Y,"
+        },
+        {
+          "line": 386,
+          "text": "                dev.renderhud.core.CoordinatesHudLayout.Row.Z,"
+        },
+        {
+          "line": 387,
+          "text": "                dev.renderhud.core.CoordinatesHudLayout.Row.DIRECTION);"
+        },
+        {
+          "line": 388,
+          "text": "        if (snapshot.biome().isPresent()) rows.add(dev.renderhud.core.CoordinatesHudLayout.Row.BIOME);"
+        },
+        {
+          "line": 389,
+          "text": "        return coordinatesPainter.paint(new MinecraftHudCanvas(context, client.textRenderer, decision, false),"
+        },
+        {
+          "line": 390,
+          "text": "                coordinates, snapshot,"
+        },
+        {
+          "line": 391,
+          "text": "                new dev.renderhud.core.CoordinatesHudLayout.Rows(rows,"
+        },
+        {
+          "line": 392,
+          "text": "                        snapshot.biome().map(ignored -> LunarTranslations.feature(\"COORDINATES\", \"biome\"))),"
+        },
+        {
+          "line": 393,
+          "text": "                dev.renderhud.core.CoordinatesHudLayout.Orientation.VERTICAL, preview,"
+        },
+        {
+          "line": 394,
+          "text": "                coordinatesPlacement, context.getScaledWindowWidth(), context.getScaledWindowHeight(),"
+        },
+        {
+          "line": 395,
+          "text": "                drawn -> HudEditorFrame.report(HudEditorElements.COORDINATES, drawn));"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/timechanger/TimeChangerClientAdapter.java",
+      "first_line": 11,
+      "last_line": 64,
+      "lines": [
+        {
+          "line": 11,
+          "text": "public final class TimeChangerClientAdapter {"
+        },
+        {
+          "line": 12,
+          "text": "    static final int KEY_STEP = 100;"
+        },
+        {
+          "line": 13,
+          "text": "    static final long REAL_TIME_CACHE_MILLIS = 3600L;"
+        },
+        {
+          "line": 14,
+          "text": ""
+        },
+        {
+          "line": 15,
+          "text": "    private final Clock clock;"
+        },
+        {
+          "line": 16,
+          "text": "    private final ZoneId zone;"
+        },
+        {
+          "line": 17,
+          "text": "    private TimeChangerSettings settings = new TimeChangerSettings();"
+        },
+        {
+          "line": 18,
+          "text": "    private int realTimeTicks;"
+        },
+        {
+          "line": 19,
+          "text": "    private long realTimeAt;"
+        },
+        {
+          "line": 20,
+          "text": "    private boolean worldPresent;"
+        },
+        {
+          "line": 21,
+          "text": ""
+        },
+        {
+          "line": 22,
+          "text": "    public TimeChangerClientAdapter() {"
+        },
+        {
+          "line": 23,
+          "text": "        this(Clock.systemDefaultZone());"
+        },
+        {
+          "line": 24,
+          "text": "    }"
+        },
+        {
+          "line": 25,
+          "text": ""
+        },
+        {
+          "line": 26,
+          "text": "    public TimeChangerClientAdapter(Clock clock) {"
+        },
+        {
+          "line": 27,
+          "text": "        this.clock = Objects.requireNonNull(clock, \"clock\");"
+        },
+        {
+          "line": 28,
+          "text": "        this.zone = clock.getZone();"
+        },
+        {
+          "line": 29,
+          "text": "    }"
+        },
+        {
+          "line": 30,
+          "text": ""
+        },
+        {
+          "line": 31,
+          "text": "    public synchronized void updateSettings(TimeChangerSettings next) {"
+        },
+        {
+          "line": 32,
+          "text": "        TimeChangerSettings copy = Objects.requireNonNull(next, \"next\").copy();"
+        },
+        {
+          "line": 33,
+          "text": "        copy.normalize();"
+        },
+        {
+          "line": 34,
+          "text": "        settings = copy;"
+        },
+        {
+          "line": 35,
+          "text": "        refresh();"
+        },
+        {
+          "line": 36,
+          "text": "    }"
+        },
+        {
+          "line": 37,
+          "text": ""
+        },
+        {
+          "line": 38,
+          "text": "    public synchronized TimeChangerSettings readback() {"
+        },
+        {
+          "line": 39,
+          "text": "        return settings.copy();"
+        },
+        {
+          "line": 40,
+          "text": "    }"
+        },
+        {
+          "line": 41,
+          "text": ""
+        },
+        {
+          "line": 42,
+          "text": "    /** One client tick; returns true when the stored fixed time changed. */"
+        },
+        {
+          "line": 43,
+          "text": "    public synchronized boolean tick(boolean increase, boolean decrease, boolean worldPresent) {"
+        },
+        {
+          "line": 44,
+          "text": "        this.worldPresent = worldPresent;"
+        },
+        {
+          "line": 45,
+          "text": "        int before = settings.timeChangerTime;"
+        },
+        {
+          "line": 46,
+          "text": "        if (settings.enabled) {"
+        },
+        {
+          "line": 47,
+          "text": "            if (increase) settings.timeChangerTime = Math.min(TimeChangerSettings.TIME_MAX, settings.timeChangerTime + KEY_STEP);"
+        },
+        {
+          "line": 48,
+          "text": "            if (decrease) settings.timeChangerTime = Math.max(TimeChangerSettings.TIME_MIN, settings.timeChangerTime - KEY_STEP);"
+        },
+        {
+          "line": 49,
+          "text": "            if (settings.mode() == TimeChangerMode.DAY_CYCLE) {"
+        },
+        {
+          "line": 50,
+          "text": "                settings.timeChangerTime = TimeChangerCalculator.advanceDayCycle(settings.timeChangerTime, settings.speed);"
+        },
+        {
+          "line": 51,
+          "text": "            }"
+        },
+        {
+          "line": 52,
+          "text": "        }"
+        },
+        {
+          "line": 53,
+          "text": "        refresh();"
+        },
+        {
+          "line": 54,
+          "text": "        return settings.timeChangerTime != before;"
+        },
+        {
+          "line": 55,
+          "text": "    }"
+        },
+        {
+          "line": 56,
+          "text": ""
+        },
+        {
+          "line": 57,
+          "text": "    private void refresh() {"
+        },
+        {
+          "line": 58,
+          "text": "        if (!settings.enabled || !worldPresent) {"
+        },
+        {
+          "line": 59,
+          "text": "            TimeChangerRenderOverride.clear();"
+        },
+        {
+          "line": 60,
+          "text": "            return;"
+        },
+        {
+          "line": 61,
+          "text": "        }"
+        },
+        {
+          "line": 62,
+          "text": "        long time = settings.useRealTime ? realTime() : TimeChangerCalculator.offsetWorldTime(settings.timeChangerTime);"
+        },
+        {
+          "line": 63,
+          "text": "        TimeChangerRenderOverride.apply(time, settings.horizonYLevel, settings.overworldSky.fogColor());"
+        },
+        {
+          "line": 64,
+          "text": "    }"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/timechanger/TimeChangerRenderOverride.java",
+      "first_line": 3,
+      "last_line": 34,
+      "lines": [
+        {
+          "line": 3,
+          "text": "/** Client-world overrides read by the Time Changer mixins; nothing is sent to the server. */"
+        },
+        {
+          "line": 4,
+          "text": "public final class TimeChangerRenderOverride {"
+        },
+        {
+          "line": 5,
+          "text": "    private static volatile Long timeOfDay;"
+        },
+        {
+          "line": 6,
+          "text": "    private static volatile Double horizonHeight;"
+        },
+        {
+          "line": 7,
+          "text": "    private static volatile float[] fogColor;"
+        },
+        {
+          "line": 8,
+          "text": ""
+        },
+        {
+          "line": 9,
+          "text": "    private TimeChangerRenderOverride() {"
+        },
+        {
+          "line": 10,
+          "text": "    }"
+        },
+        {
+          "line": 11,
+          "text": ""
+        },
+        {
+          "line": 12,
+          "text": "    public static void apply(long ticks, double horizon, float[] fog) {"
+        },
+        {
+          "line": 13,
+          "text": "        timeOfDay = ticks;"
+        },
+        {
+          "line": 14,
+          "text": "        horizonHeight = horizon;"
+        },
+        {
+          "line": 15,
+          "text": "        fogColor = fog;"
+        },
+        {
+          "line": 16,
+          "text": "    }"
+        },
+        {
+          "line": 17,
+          "text": ""
+        },
+        {
+          "line": 18,
+          "text": "    public static void clear() {"
+        },
+        {
+          "line": 19,
+          "text": "        timeOfDay = null;"
+        },
+        {
+          "line": 20,
+          "text": "        horizonHeight = null;"
+        },
+        {
+          "line": 21,
+          "text": "        fogColor = null;"
+        },
+        {
+          "line": 22,
+          "text": "    }"
+        },
+        {
+          "line": 23,
+          "text": ""
+        },
+        {
+          "line": 24,
+          "text": "    public static Long value() {"
+        },
+        {
+          "line": 25,
+          "text": "        return timeOfDay;"
+        },
+        {
+          "line": 26,
+          "text": "    }"
+        },
+        {
+          "line": 27,
+          "text": ""
+        },
+        {
+          "line": 28,
+          "text": "    public static Double horizonHeight() {"
+        },
+        {
+          "line": 29,
+          "text": "        return horizonHeight;"
+        },
+        {
+          "line": 30,
+          "text": "    }"
+        },
+        {
+          "line": 31,
+          "text": ""
+        },
+        {
+          "line": 32,
+          "text": "    public static float[] fogColor() {"
+        },
+        {
+          "line": 33,
+          "text": "        return fogColor;"
+        },
+        {
+          "line": 34,
+          "text": "    }"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/TimeChangerWorldMixin.java",
+      "first_line": 11,
+      "last_line": 20,
+      "lines": [
+        {
+          "line": 11,
+          "text": "/** Lunar sets the client world's time; the integrated server's worlds are never affected. */"
+        },
+        {
+          "line": 12,
+          "text": "@Mixin(World.class)"
+        },
+        {
+          "line": 13,
+          "text": "abstract class TimeChangerWorldMixin {"
+        },
+        {
+          "line": 14,
+          "text": "    @Inject(method = \"getTimeOfDay\", at = @At(\"HEAD\"), cancellable = true)"
+        },
+        {
+          "line": 15,
+          "text": "    private void renderhud$timeChangerTime(CallbackInfoReturnable<Long> callback) {"
+        },
+        {
+          "line": 16,
+          "text": "        if (!((Object) this instanceof ClientWorld)) return;"
+        },
+        {
+          "line": 17,
+          "text": "        Long override = TimeChangerRenderOverride.value();"
+        },
+        {
+          "line": 18,
+          "text": "        if (override != null) callback.setReturnValue(override);"
+        },
+        {
+          "line": 19,
+          "text": "    }"
+        },
+        {
+          "line": 20,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/src/main/resources/renderhud.client.mixins.json",
+      "first_line": 1,
+      "last_line": 8,
+      "lines": [
+        {
+          "line": 1,
+          "text": "{"
+        },
+        {
+          "line": 2,
+          "text": "  \"required\": true,"
+        },
+        {
+          "line": 3,
+          "text": "  \"package\": \"dev.renderhud.client.mixin\","
+        },
+        {
+          "line": 4,
+          "text": "  \"compatibilityLevel\": \"JAVA_21\","
+        },
+        {
+          "line": 5,
+          "text": "  \"refmap\": \"renderhud.refmap.json\","
+        },
+        {
+          "line": 6,
+          "text": "  \"client\": [\"TitleScreenMixin\", \"TimeChangerWorldMixin\", \"TimeChangerHorizonMixin\", \"TimeChangerFogMixin\", \"ChunkBordersDebugRendererMixin\", \"ZoomGameRendererMixin\", \"ZoomMouseMixin\", \"LightingLightmapMixin\", \"HitboxEntityRenderDispatcherMixin\", \"WorldRendererEntityCountAccessor\", \"F3DisplayDebugHudMixin\", \"CrosshairInGameHudMixin\", \"LocalHudMouseMixin\", \"LocalHudDamageMixin\", \"HurtCamGameRendererMixin\", \"DamageTintInGameHudMixin\"],"
+        },
+        {
+          "line": 7,
+          "text": "  \"injectors\": {\"defaultRequire\": 1}"
+        },
+        {
+          "line": 8,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/MEMBER-ANNOTATIONS.md",
+      "first_line": 40,
+      "last_line": 56,
+      "lines": [
+        {
+          "line": 40,
+          "text": "`location` distinguishes member declarations and parameter annotations. A"
+        },
+        {
+          "line": 41,
+          "text": "parameter-annotation attribute whose table is shorter than the method descriptor"
+        },
+        {
+          "line": 42,
+          "text": "is recorded as `parameter_attribute[n]`. JVMS 21 does not guarantee that this"
+        },
+        {
+          "line": 43,
+          "text": "table index aligns with a formal parameter, so the extractor deliberately does"
+        },
+        {
+          "line": 44,
+          "text": "not guess that mapping. Type-use, class-declaration, record-component, and Code"
+        },
+        {
+          "line": 45,
+          "text": "annotations remain opaque; use `ClassAnnotationIndex` for class-declaration"
+        },
+        {
+          "line": 46,
+          "text": "annotations."
+        },
+        {
+          "line": 47,
+          "text": ""
+        },
+        {
+          "line": 48,
+          "text": "## Current extraction"
+        },
+        {
+          "line": 49,
+          "text": ""
+        },
+        {
+          "line": 50,
+          "text": "For the supplied JAR (SHA-256"
+        },
+        {
+          "line": 51,
+          "text": "`6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441`), the"
+        },
+        {
+          "line": 52,
+          "text": "dedicated output at `docs/generated/member-annotations/` contains 17,432 of"
+        },
+        {
+          "line": 53,
+          "text": "17,432 parsed classes, 23,987 annotations, 4,047 parameter annotations, 6,998"
+        },
+        {
+          "line": 54,
+          "text": "value rows, and 270 default rows; there were no failed classes. These are"
+        },
+        {
+          "line": 55,
+          "text": "structural index counts, not proof that any annotated member was reached at"
+        },
+        {
+          "line": 56,
+          "text": "runtime."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/MemberAnnotationIndex.java",
+      "first_line": 403,
+      "last_line": 440,
+      "lines": [
+        {
+          "line": 403,
+          "text": ""
+        },
+        {
+          "line": 404,
+          "text": "        void attributes(Reader r, String scope, String name, String descriptor, String location) throws Problem {"
+        },
+        {
+          "line": 405,
+          "text": "            int count = r.u2(); Set<String> seen = new HashSet<>();"
+        },
+        {
+          "line": 406,
+          "text": "            for (int i = 0; i < count; i++) {"
+        },
+        {
+          "line": 407,
+          "text": "                String attribute = cp.utf(r.u2()); Reader a = r.slice(r.u4());"
+        },
+        {
+          "line": 408,
+          "text": "                boolean member = scope.equals(\"field\") || scope.equals(\"method\");"
+        },
+        {
+          "line": 409,
+          "text": "                if (member && (attribute.equals(\"RuntimeVisibleAnnotations\") || attribute.equals(\"RuntimeInvisibleAnnotations\"))) {"
+        },
+        {
+          "line": 410,
+          "text": "                    require(seen.add(attribute), \"duplicate_annotation_attribute\", \"duplicate member annotation attribute\");"
+        },
+        {
+          "line": 411,
+          "text": "                    String visibility = attribute.equals(\"RuntimeVisibleAnnotations\") ? \"visible\" : \"invisible\";"
+        },
+        {
+          "line": 412,
+          "text": "                    int annotations = a.u2();"
+        },
+        {
+          "line": 413,
+          "text": "                    for (int j = 0; j < annotations; j++) annotation(a, location, visibility, j, null, \"\", 0);"
+        },
+        {
+          "line": 414,
+          "text": "                    if (visibility.equals(\"visible\")) data.visible += annotations; else data.invisible += annotations;"
+        },
+        {
+          "line": 415,
+          "text": "                    a.done();"
+        },
+        {
+          "line": 416,
+          "text": "                } else if (scope.equals(\"method\") &&"
+        },
+        {
+          "line": 417,
+          "text": "                        (attribute.equals(\"RuntimeVisibleParameterAnnotations\") || attribute.equals(\"RuntimeInvisibleParameterAnnotations\"))) {"
+        },
+        {
+          "line": 418,
+          "text": "                    require(seen.add(attribute), \"duplicate_parameter_annotation_attribute\", \"duplicate parameter annotation attribute\");"
+        },
+        {
+          "line": 419,
+          "text": "                    String visibility = attribute.equals(\"RuntimeVisibleParameterAnnotations\") ? \"visible\" : \"invisible\";"
+        },
+        {
+          "line": 420,
+          "text": "                    int parameters = a.u1();"
+        },
+        {
+          "line": 421,
+          "text": "                    int descriptorParameters = MemberDescriptor.parameterCount(descriptor);"
+        },
+        {
+          "line": 422,
+          "text": "                    require(parameters <= descriptorParameters, \"parameter_count\", \"parameter annotation count exceeds method descriptor\");"
+        },
+        {
+          "line": 423,
+          "text": "                    for (int parameter = 0; parameter < parameters; parameter++) {"
+        },
+        {
+          "line": 424,
+          "text": "                        String parameterLocation = (parameters == descriptorParameters ? \"parameter[\" : \"parameter_attribute[\") + parameter + \"]\";"
+        },
+        {
+          "line": 425,
+          "text": "                        int annotations = a.u2();"
+        },
+        {
+          "line": 426,
+          "text": "                        for (int j = 0; j < annotations; j++)"
+        },
+        {
+          "line": 427,
+          "text": "                            annotation(a, parameterLocation, visibility, j, null, \"\", 0);"
+        },
+        {
+          "line": 428,
+          "text": "                        data.parameterAnnotations += annotations;"
+        },
+        {
+          "line": 429,
+          "text": "                    }"
+        },
+        {
+          "line": 430,
+          "text": "                    a.done();"
+        },
+        {
+          "line": 431,
+          "text": "                } else if (scope.equals(\"method\") && attribute.equals(\"AnnotationDefault\")) {"
+        },
+        {
+          "line": 432,
+          "text": "                    require(seen.add(attribute), \"duplicate_annotation_default\", \"duplicate method annotation default\");"
+        },
+        {
+          "line": 433,
+          "text": "                    defaultValue(a, \"\", 0, location);"
+        },
+        {
+          "line": 434,
+          "text": "                    a.done();"
+        },
+        {
+          "line": 435,
+          "text": "                } else {"
+        },
+        {
+          "line": 436,
+          "text": "                    String label = KNOWN_ATTRIBUTES.contains(attribute) ? attribute : \"<unrecognized>\";"
+        },
+        {
+          "line": 437,
+          "text": "                    data.opaque.merge(scope + \".\" + label, 1L, Long::sum);"
+        },
+        {
+          "line": 438,
+          "text": "                    a.skip(a.end - a.p);"
+        },
+        {
+          "line": 439,
+          "text": "                }"
+        },
+        {
+          "line": 440,
+          "text": "            }"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/TypeAnnotationAudit.java",
+      "first_line": 633,
+      "last_line": 651,
+      "lines": [
+        {
+          "line": 633,
+          "text": "    static Map<String, Object> compare(byte[] left, byte[] right, String owner, String selection) {"
+        },
+        {
+          "line": 634,
+          "text": "        Map<String, Object> result = map(\"schema\", \"type-annotations-v4\", \"class_owner\", owner, \"selection\", selection,"
+        },
+        {
+          "line": 635,
+          "text": "                \"strict_match_proven\", false, \"runtime\", false, \"whole\", false, \"target_classes_loaded_or_executed\", false,"
+        },
+        {
+          "line": 636,
+          "text": "                \"annotation_equal\", false, \"status\", \"UNRESOLVED\");"
+        },
+        {
+          "line": 637,
+          "text": "        List<Object> errors = new ArrayList<>(); Model a = null, b = null;"
+        },
+        {
+          "line": 638,
+          "text": "        try { a = parse(left, owner, selection); result.put(\"original\", a.record()); }"
+        },
+        {
+          "line": 639,
+          "text": "        catch (Invalid e) { errors.add(map(\"side\", \"original\", \"reason\", e.getMessage())); }"
+        },
+        {
+          "line": 640,
+          "text": "        try { b = parse(right, owner, selection); result.put(\"generated\", b.record()); }"
+        },
+        {
+          "line": 641,
+          "text": "        catch (Invalid e) { errors.add(map(\"side\", \"generated\", \"reason\", e.getMessage())); }"
+        },
+        {
+          "line": 642,
+          "text": "        result.put(\"errors\", errors); List<Object> differences = new ArrayList<>();"
+        },
+        {
+          "line": 643,
+          "text": "        if (a != null && b != null) {"
+        },
+        {
+          "line": 644,
+          "text": "            try { diff(\"selected_inventory\", a.scopes, b.scopes, differences, new Budget(), 0); }"
+        },
+        {
+          "line": 645,
+          "text": "            catch (Invalid e) {"
+        },
+        {
+          "line": 646,
+          "text": "                errors.add(map(\"side\", \"comparison\", \"reason\", e.getMessage()));"
+        },
+        {
+          "line": 647,
+          "text": "                result.put(\"entire_selected_inventory_parsed\", true); result.put(\"differences\", differences); return result;"
+        },
+        {
+          "line": 648,
+          "text": "            }"
+        },
+        {
+          "line": 649,
+          "text": "            boolean same = differences.isEmpty(); result.put(\"annotation_equal\", same);"
+        },
+        {
+          "line": 650,
+          "text": "            result.put(\"status\", same ? \"SUPPLEMENTAL_ANNOTATION_EQUAL\" : \"ANNOTATION_DIFFERENT\");"
+        },
+        {
+          "line": 651,
+          "text": "            result.put(\"entire_selected_inventory_parsed\", true);"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/RecordStructureAudit.java",
+      "first_line": 448,
+      "last_line": 465,
+      "lines": [
+        {
+          "line": 448,
+          "text": "        return obj(\"schema_version\",1,\"tool\",\"RecordStructureAudit\",\"policy\",\"supplemental-record-structure-v4\",\"mode\",mode,"
+        },
+        {
+          "line": 449,
+          "text": "            \"strict_match_proven\",false,\"runtime\",false,\"whole\",false,\"runtime_proven\",false,\"whole_original_jar_proven\",false,"
+        },
+        {
+          "line": 450,
+          "text": "            \"target_classes_loaded_or_executed\",false,\"supplemental_record_facts_only\",true,"
+        },
+        {
+          "line": 451,
+          "text": "            \"bounds\",obj(\"class_bytes\",MAX_BYTES,\"selected_classes\",MAX_CLASSES,\"nesting_depth\",MAX_DEPTH,\"zip_entries\",200000,\"major_version_range\",\"45..65; Record only >=60\"),"
+        },
+        {
+          "line": 452,
+          "text": "            \"limitations\",List.of(\"Not the existing strict oracle; no runtime, verifier, whole-jar or source-equivalence proof\", \"Preserves ordered components, annotation elements, labels and handles; never invents missing components or accessors\", \"Unknown attributes retain complete raw bytes and block supplemental equivalence\", \"Signature syntax is checked for components; type-variable resolution, erasure compatibility and annotation type-path semantics are not proven\", \"Accessor proof accepts only exact three-instruction field getters without handlers; all other code remains explicit, not guessed\", \"Constructor stores are adjacency observations, not dataflow proof\", \"Code offsets, opcode widths, max stack/locals, exception handlers and bootstrap order remain conservative comparison facts\", \"Source/debug/StackMapTable excluded from supplemental comparison; use unchanged strict oracle for those and all other strict facts\", \"Parser checks selected structural constraints; it is not a complete JVMS verifier\"));"
+        },
+        {
+          "line": 453,
+          "text": "    }"
+        },
+        {
+          "line": 454,
+          "text": "    static void differences(Object a,Object b,String path,List<Object> result) {"
+        },
+        {
+          "line": 455,
+          "text": "        if(Objects.equals(a,b))return;"
+        },
+        {
+          "line": 456,
+          "text": "        if(a instanceof Map<?,?> am&&b instanceof Map<?,?> bm){Set<String> keys=new TreeSet<>();am.keySet().forEach(k->keys.add(k.toString()));bm.keySet().forEach(k->keys.add(k.toString()));for(String key:keys)differences(am.get(key),bm.get(key),path+\"/\"+key,result);}"
+        },
+        {
+          "line": 457,
+          "text": "        else if(a instanceof List<?> al&&b instanceof List<?> bl){int n=Math.max(al.size(),bl.size());for(int i=0;i<n;i++)differences(i<al.size()?al.get(i):null,i<bl.size()?bl.get(i):null,path+\"/\"+i,result);}"
+        },
+        {
+          "line": 458,
+          "text": "        else result.add(obj(\"fact\",path,\"original\",a,\"generation\",b));"
+        },
+        {
+          "line": 459,
+          "text": "    }"
+        },
+        {
+          "line": 460,
+          "text": "    static Map<String,Object> compare(String original,String generation,String entry) {"
+        },
+        {
+          "line": 461,
+          "text": "        Map<String,Object> a=audit(spec(original,entry),entry),b=audit(spec(generation,entry),entry);List<Object> diffs=new ArrayList<>();"
+        },
+        {
+          "line": 462,
+          "text": "        String status;"
+        },
+        {
+          "line": 463,
+          "text": "        if(!a.get(\"status\").equals(\"PARSED\")||!b.get(\"status\").equals(\"PARSED\"))status=\"UNPROVEN_INPUT\";"
+        },
+        {
+          "line": 464,
+          "text": "        else {differences(a.get(\"facts\"),b.get(\"facts\"),\"facts\",diffs);status=diffs.isEmpty()?\"SUPPLEMENTAL_FACTS_EQUAL\":\"MISMATCH\";}"
+        },
+        {
+          "line": 465,
+          "text": "        return obj(\"entry\",entry,\"status\",status,\"strict_match_proven\",false,\"original\",a,\"generation\",b,\"differences\",diffs);"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+      "first_line": 680,
+      "last_line": 700,
+      "lines": [
+        {
+          "line": 680,
+          "text": "                    case \"RuntimeVisibleAnnotations\", \"RuntimeInvisibleAnnotations\" -> {"
+        },
+        {
+          "line": 681,
+          "text": "                        check(!context.equals(\"code\"), \"misplaced annotations\");"
+        },
+        {
+          "line": 682,
+          "text": "                        List<Object> annotations = new ArrayList<>();"
+        },
+        {
+          "line": 683,
+          "text": "                        for (int count = r.u2(); count > 0; count--) annotations.add(annotation(r, 0));"
+        },
+        {
+          "line": 684,
+          "text": "                        fact(attributeKey, annotations);"
+        },
+        {
+          "line": 685,
+          "text": "                    }"
+        },
+        {
+          "line": 686,
+          "text": "                    case \"RuntimeVisibleParameterAnnotations\", \"RuntimeInvisibleParameterAnnotations\" -> {"
+        },
+        {
+          "line": 687,
+          "text": "                        check(context.equals(\"method\"), \"misplaced parameter annotations\");"
+        },
+        {
+          "line": 688,
+          "text": "                        List<Object> parameters = new ArrayList<>();"
+        },
+        {
+          "line": 689,
+          "text": "                        for (int count = r.u1(); count > 0; count--) {"
+        },
+        {
+          "line": 690,
+          "text": "                            List<Object> annotations = new ArrayList<>();"
+        },
+        {
+          "line": 691,
+          "text": "                            for (int size = r.u2(); size > 0; size--) annotations.add(annotation(r, 0));"
+        },
+        {
+          "line": 692,
+          "text": "                            parameters.add(annotations);"
+        },
+        {
+          "line": 693,
+          "text": "                        }"
+        },
+        {
+          "line": 694,
+          "text": "                        fact(attributeKey, parameters);"
+        },
+        {
+          "line": 695,
+          "text": "                    }"
+        },
+        {
+          "line": 696,
+          "text": "                    case \"AnnotationDefault\" -> {"
+        },
+        {
+          "line": 697,
+          "text": "                        check(context.equals(\"method\"), \"misplaced AnnotationDefault\"); fact(attributeKey, element(r, 0));"
+        },
+        {
+          "line": 698,
+          "text": "                    }"
+        },
+        {
+          "line": 699,
+          "text": "                    default -> throw new Problem(\"unsupported \" + context + \" attribute \" + attr);"
+        },
+        {
+          "line": 700,
+          "text": "                }"
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/CLASS-EQUIVALENCE.md",
+      "first_line": 65,
+      "last_line": 67,
+      "lines": [
+        {
+          "line": 65,
+          "text": ""
+        },
+        {
+          "line": 66,
+          "text": "- Nonpreview classfile versions 45 through 69 are accepted (45 also permits minor versions 1–3). Later versions and preview minor versions are unresolved."
+        },
+        {
+          "line": 67,
+          "text": "- Every unrecognized attribute is unresolved, including type annotations, `Record`, module structures, legacy `StackMap`, and vendor extensions. There is no opaque-attribute equality shortcut."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/type-annotations-v4.md",
+      "first_line": 3,
+      "last_line": 5,
+      "lines": [
+        {
+          "line": 3,
+          "text": "The new standalone `fabric-mod/tools/deobfuscation/TypeAnnotationAudit.java` parses and compares selected `RuntimeVisibleTypeAnnotations` and `RuntimeInvisibleTypeAnnotations` inventories without loading client classes. It uses only the JDK. It does not call, modify, or replace `RecoveredClassVerifier.java`."
+        },
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 5,
+          "text": "Two saved lifecycle-v3 trial-03 classes were measured, once each, with selection `all`. Both supplemental results are **ANNOTATION_DIFFERENT**, `annotation_equal:false`. The saved strict results remain **UNRESOLVED**. Every report carries `strict_match_proven:false`, `runtime:false`, and `whole:false`; supplemental annotation equality never grants strict MATCH."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/type-annotations-v4.md",
+      "first_line": 103,
+      "last_line": 108,
+      "lines": [
+        {
+          "line": 103,
+          "text": "| Trial and exact owner | Original class SHA-256 | Generated class SHA-256 | Original / generated inventory | Result |"
+        },
+        {
+          "line": 104,
+          "text": "| --- | --- | --- | --- | --- |"
+        },
+        {
+          "line": 105,
+          "text": "| `01-lifecycle-controller`; `com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OHICCRROROHOORIOHHOIHIHHIRCOHC` | `22c2cdf8e5d4d832ad845d0ff1c8aff61fe0353c1e5f5faa4d9ecaf72bc87b49` | `fb3bf85a7a12009e2e695d5dfb014753d3d60cb3cbe8ab7fd7e3168708a91a20` | Attributes 3 / 0; annotations 7 / 0 | ANNOTATION_DIFFERENT; 15 retained differences. |"
+        },
+        {
+          "line": 106,
+          "text": "| `02-lifecycle-subscription`; `com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR` | `53776902aeb665f5a2ebcef091c93a6061fa0589ac5af8ba3fc95ffb348399d6` | `50a6b7d26aab2fc57a69b18eea3b9dbc8ca03a105d817a817fc6695234551d5b` | Attributes 1 / 0; annotations 2 / 0 | ANNOTATION_DIFFERENT; one retained difference. |"
+        },
+        {
+          "line": 107,
+          "text": ""
+        },
+        {
+          "line": 108,
+          "text": "Both entire selected type-annotation inventories were parsed, with no parser errors. The absent annotations are `Lorg/jetbrains/annotations/Nullable;` formal-parameter targets (`0x16`). The controller also retains twelve inventory differences from three original synthetic method names versus three saved generated `lambda$...` names, each present as a method scope and a Code scope. No aliasing or attribute suppression was applied to hide them. The real scopes do not contain Code type annotations; Code normalization is demonstrated by synthetic tests, not claimed as a real-client measurement."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/record-structure-v4.md",
+      "first_line": 3,
+      "last_line": 11,
+      "lines": [
+        {
+          "line": 3,
+          "text": "This is an independent, JDK-only, offline audit of selected class-file facts. It does not modify or replace `fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java`. Every audit report states `strict_match_proven:false`, `runtime:false`, `whole:false`, and `target_classes_loaded_or_executed:false`. A parsed class is not a verified or executed class. No original/client classes were defined, reflected on, initialized, or executed."
+        },
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 5,
+          "text": "Authored source: `fabric-mod/tools/deobfuscation/RecordStructureAudit.java`. Durable scope: `decompiled/roundtrip-candidates/record-structure-v4/`. Ephemeral build: `fabric-mod/build/deobfuscation/roundtrip-agent-record-structure-v4/`. This document's path follows the coordinator's corrected instruction. No Git, network, Gradle, agents, previous-trial compilation, oracle changes, or writes into previous scopes were used."
+        },
+        {
+          "line": 6,
+          "text": ""
+        },
+        {
+          "line": 7,
+          "text": "## Main finding: the originals do not contain Record attributes"
+        },
+        {
+          "line": 8,
+          "text": ""
+        },
+        {
+          "line": 9,
+          "text": "All four selected originals have superclass `java/lang/Record` and no class-level `Record` attribute. The two event classes have class-file version **61.0**; the two WebOSR classes have version **60.0**. Therefore the exact `Record` component list is **absent**, not an empty list and not a list reconstructed from bootstrap strings. There are no original record-component Signature/annotation/unknown-attribute values to recover. Field, method, constructor, class Signature, nesting, bytecode and bootstrap facts remain independently observable."
+        },
+        {
+          "line": 10,
+          "text": ""
+        },
+        {
+          "line": 11,
+          "text": "The original inputs are saved files from existing scopes. `evidence/original-container-binding.json` binds each selected original's complete SHA-256 to its entry in the unchanged original container. The full reports retain selected canonical facts without string truncation; `evidence/*-original-javap.stdout.log` supplies independent offline JDK disassembly. Durable copies of all six present selected class files are under `evidence/selected-inputs/`; they are evidence bytes only, never classpath inputs for execution."
+        }
+      ]
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/record-structure-v4.md",
+      "first_line": 98,
+      "last_line": 106,
+      "lines": [
+        {
+          "line": 98,
+          "text": "The tool reads class files or explicit `JAR!entry.class` byte streams using only the JDK. It resolves constant-pool references, bootstrap handles/arguments, fields and methods into canonical JSON. Fields/methods sort by exact name+descriptor; attributes sort by name; component order, annotation element order, type paths, recipes, bootstrap order, offsets, opcode widths, max stack/locals and exception handlers remain conservative facts. An unused constant-pool UTF entry does not change canonical facts. No type is loaded from audited inputs."
+        },
+        {
+          "line": 99,
+          "text": ""
+        },
+        {
+          "line": 100,
+          "text": "Record parsing retains the exact ordered component name and descriptor, nullable-vs-empty Record distinction, Signature, runtime visible/invisible annotations and type annotations. Component Signature syntax is checked as a field-type signature; component annotation targets must be `0x13`. Known attributes illegal on components are rejected. Unknown attributes retain complete raw hex, SHA-256 and an explicit CP-sensitive marker and make the input `UNSUPPORTED`; even identical unknown payloads cannot earn supplemental equality. Malformed input yields `INVALID`, an error, raw class bytes and SHA-256. Missing bytes yield `MISSING`. Structural equality is only named `SUPPLEMENTAL_FACTS_EQUAL` and never upgrades the three false proof claims."
+        },
+        {
+          "line": 101,
+          "text": ""
+        },
+        {
+          "line": 102,
+          "text": "Component correlations demand exact name+descriptor field/accessor identities and the component-derived constructor descriptor. For ObjectMethods, labels, owner, handle kind/owner/name/descriptor, arity, duplicate labels/fields and dynamic call signatures are checked independently. A non-field getter recipe is reported `AMBIGUOUS` and not translated into a guessed field. Conflicting identities report `MISMATCH`. Field getter candidates are an explicit list, not a choice made by type or ordinal. Constructor writes report exact instructions and adjacent parameter slots only; this is not control-flow/dataflow equivalence. Bootstrap strings are never promoted to missing Record metadata."
+        },
+        {
+          "line": 103,
+          "text": ""
+        },
+        {
+          "line": 104,
+          "text": "Bounds: 8 MiB per input class, 1..32 selected inputs, 200,000 ZIP directory entries, constant-pool/index/count constraints, Code length <=65,535, nesting <=64 and a fact-token budget. Parsing rejects incomplete reads, oversized declared lengths, duplicate attributes/members/components, bad CP tags/indices, annotation tags/targets/paths, unsupported versions, truncated instruction operands and invalid branch boundaries. Supported class major versions are 45..65; this audit accepts Record only at >=60 and does not claim preview-version support. The 128 MiB output-length guard runs after serialization; use the saved `-Xmx512m` launcher bound for untrusted inputs. The parser is deliberately bounded and conservative, not a complete JVM verifier."
+        },
+        {
+          "line": 105,
+          "text": ""
+        },
+        {
+          "line": 106,
+          "text": "Limitations: field/method/class generic Signatures are retained, but only component field-Signature syntax is checked; type-variable resolution/erasure compatibility and annotation type-path semantic applicability are unproven. SourceFile, source/debug attributes, local tables and StackMapTable are excluded from supplemental comparison. Full byte hashes bind them, and the existing strict oracle remains responsible for strict comparison. Nontrivial accessor bodies are retained as instructions without asserted getter equivalence. General bytecode verification, runtime behavior, native code, callers, other classes, all-jar coverage and source equivalence remain unproven. JSON list diffs can be noisy after member/attribute insertions."
+        }
+      ]
+    }
+  ],
+  "timechanger_hook_search": {
+    "root": "fabric-mod/src",
+    "java_files": 258,
+    "pattern": "TimeChangerRenderHook|applyRenderTime|restoreRenderTime",
+    "hits": []
+  },
+  "scale_example": {
+    "kind": "Java-float arithmetic emulated in JavaScript; no Java target invoked",
+    "inputs": {
+      "mode": "AUTO",
+      "started": true,
+      "resolution_factor": 3,
+      "device_scale": 1
+    },
+    "resolved_mode": "OFF",
+    "global_scale": 0.6666666865348816,
+    "grid": 2,
+    "ALL_grid_at_same_factor": 3,
+    "production_compensateGlobalScale": false,
+    "conclusion": "Resolved grid can differ from ALL; this does not establish a global matrix integration."
+  },
+  "recovery": {
+    "chain": [
+      {
+        "stage": "v8 baseline",
+        "ordinary": 279,
+        "adapted": 223,
+        "union": 502
+      },
+      {
+        "stage": "v9 admissions-008",
+        "ordinary": 286,
+        "adapted": 312,
+        "union": 598
+      },
+      {
+        "stage": "v10 admissions-001",
+        "ordinary": 291,
+        "adapted": 313,
+        "union": 604
+      },
+      {
+        "stage": "v10 admissions-002",
+        "ordinary": 291,
+        "adapted": 315,
+        "union": 606
+      },
+      {
+        "stage": "v10 admissions-003",
+        "ordinary": 298,
+        "adapted": 316,
+        "union": 614
+      },
+      {
+        "stage": "v10 admissions-004",
+        "ordinary": 299,
+        "adapted": 317,
+        "union": 616
+      },
+      {
+        "stage": "v10 admissions-005",
+        "ordinary": 301,
+        "adapted": 317,
+        "union": 618
+      },
+      {
+        "stage": "v10 admissions-006",
+        "ordinary": 302,
+        "adapted": 318,
+        "union": 620
+      },
+      {
+        "stage": "v10 admissions-007",
+        "ordinary": 302,
+        "adapted": 319,
+        "union": 621
+      },
+      {
+        "stage": "v10 admissions-008",
+        "ordinary": 303,
+        "adapted": 319,
+        "union": 622
+      },
+      {
+        "stage": "v10 admissions-009",
+        "ordinary": 303,
+        "adapted": 320,
+        "union": 623
+      },
+      {
+        "stage": "v10 admissions-010",
+        "ordinary": 307,
+        "adapted": 320,
+        "union": 627
+      },
+      {
+        "stage": "v10 admissions-011",
+        "ordinary": 308,
+        "adapted": 320,
+        "union": 628
+      },
+      {
+        "stage": "v10 admissions-012",
+        "ordinary": 309,
+        "adapted": 320,
+        "union": 629
+      },
+      {
+        "stage": "v10 admissions-013",
+        "ordinary": 310,
+        "adapted": 320,
+        "union": 630
+      },
+      {
+        "stage": "v10 admissions-014",
+        "ordinary": 314,
+        "adapted": 321,
+        "union": 635
+      },
+      {
+        "stage": "v10 admissions-015",
+        "ordinary": 326,
+        "adapted": 326,
+        "union": 652
+      },
+      {
+        "stage": "v10 admissions-016",
+        "ordinary": 331,
+        "adapted": 332,
+        "union": 663
+      }
+    ],
+    "contributions": [
+      {
+        "scope": "events-order-v9",
+        "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/events-order-v9/accepted-classes.json",
+        "ordinary": 0,
+        "adapted": 54,
+        "union": 54
+      },
+      {
+        "scope": "render-math-v9",
+        "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/render-math-v9/accepted-classes.json",
+        "ordinary": 0,
+        "adapted": 33,
+        "union": 33
+      },
+      {
+        "scope": "input-controls-v9",
+        "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/input-controls-v9/accepted-classes.json",
+        "ordinary": 3,
+        "adapted": 0,
+        "union": 3
+      },
+      {
+        "scope": "lifecycle-settings-v9",
+        "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/lifecycle-settings-v9/accepted-classes.json",
+        "ordinary": 3,
+        "adapted": 0,
+        "union": 3
+      },
+      {
+        "scope": "apollo-api-v9",
+        "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/zero-admission-blocks/apollo-api-v9-accepted-classes.json",
+        "ordinary": 0,
+        "adapted": 0,
+        "union": 0
+      },
+      {
+        "scope": "apollo-runtime-v9",
+        "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/zero-admission-blocks/apollo-runtime-v9-accepted-classes.json",
+        "ordinary": 0,
+        "adapted": 0,
+        "union": 0
+      },
+      {
+        "scope": "client-session-v9",
+        "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/zero-admission-blocks/client-session-v9-accepted-classes.json",
+        "ordinary": 0,
+        "adapted": 0,
+        "union": 0
+      },
+      {
+        "scope": "hud-editor-v9",
+        "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/hud-editor-v9/accepted-classes.json",
+        "ordinary": 1,
+        "adapted": 0,
+        "union": 1
+      },
+      {
+        "scope": "apollo-common-v9",
+        "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/apollo-common-v9/accepted-classes.json",
+        "ordinary": 0,
+        "adapted": 1,
+        "union": 1
+      },
+      {
+        "scope": "config-values-v9",
+        "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/config-values-v9/accepted-classes.json",
+        "ordinary": 0,
+        "adapted": 1,
+        "union": 1
+      },
+      {
+        "scope": "client-values-v9",
+        "path": "decompiled/roundtrip-candidates/review-client-values-v9/accepted-classes.json",
+        "ordinary": 5,
+        "adapted": 1,
+        "union": 6
+      },
+      {
+        "scope": "hud-modules-v9",
+        "path": "decompiled/roundtrip-candidates/review-hud-modules-v9/accepted-classes.json",
+        "ordinary": 0,
+        "adapted": 2,
+        "union": 2
+      },
+      {
+        "scope": "render-resource-v9",
+        "path": "decompiled/roundtrip-candidates/review-render-resource-v9/accepted-classes.json",
+        "ordinary": 7,
+        "adapted": 1,
+        "union": 8
+      },
+      {
+        "scope": "network-rules-v9",
+        "path": "decompiled/roundtrip-candidates/review-network-rules-v9/accepted-classes.json",
+        "ordinary": 1,
+        "adapted": 1,
+        "union": 2
+      },
+      {
+        "scope": "input-controls-v10",
+        "path": "decompiled/roundtrip-candidates/input-controls-v10/accepted-classes.json",
+        "ordinary": 2,
+        "adapted": 0,
+        "union": 2
+      },
+      {
+        "scope": "lifecycle-settings-v10",
+        "path": "decompiled/roundtrip-candidates/lifecycle-settings-v10/accepted-classes.json",
+        "ordinary": 1,
+        "adapted": 1,
+        "union": 2
+      },
+      {
+        "scope": "hud-modules-v10",
+        "path": "decompiled/roundtrip-candidates/hud-modules-v10/accepted-classes.json",
+        "ordinary": 0,
+        "adapted": 1,
+        "union": 1
+      },
+      {
+        "scope": "hud-editor-v10",
+        "path": "decompiled/roundtrip-candidates/hud-editor-v10/accepted-classes.json",
+        "ordinary": 1,
+        "adapted": 0,
+        "union": 1
+      },
+      {
+        "scope": "apollo-runtime-v10",
+        "path": "decompiled/roundtrip-candidates/apollo-runtime-v10/accepted-classes.json",
+        "ordinary": 0,
+        "adapted": 1,
+        "union": 1
+      },
+      {
+        "scope": "network-protocol-v11-retry",
+        "path": "decompiled/roundtrip-candidates/network-protocol-v11-retry/accepted-classes.json",
+        "ordinary": 4,
+        "adapted": 0,
+        "union": 4
+      },
+      {
+        "scope": "input-controls-extensions-v11-retry",
+        "path": "decompiled/roundtrip-candidates/input-controls-extensions-v11-retry/accepted-classes.json",
+        "ordinary": 1,
+        "adapted": 0,
+        "union": 1
+      },
+      {
+        "scope": "render-resource-extensions-v11-retry",
+        "path": "decompiled/roundtrip-candidates/render-resource-extensions-v11-retry/accepted-classes.json",
+        "ordinary": 1,
+        "adapted": 0,
+        "union": 1
+      },
+      {
+        "scope": "client-values-extensions-v11-retry",
+        "path": "decompiled/roundtrip-candidates/client-values-extensions-v11-retry/accepted-classes.json",
+        "ordinary": 1,
+        "adapted": 0,
+        "union": 1
+      },
+      {
+        "scope": "client-values-v10",
+        "path": "decompiled/roundtrip-candidates/client-values-v10/accepted-classes.json",
+        "ordinary": 4,
+        "adapted": 1,
+        "union": 5
+      },
+      {
+        "scope": "render-resource-v10",
+        "path": "decompiled/roundtrip-candidates/render-resource-v10/accepted-classes.json",
+        "ordinary": 12,
+        "adapted": 5,
+        "union": 17
+      },
+      {
+        "scope": "events-payload-v10",
+        "path": "decompiled/roundtrip-candidates/events-payload-v10/accepted-classes.json",
+        "ordinary": 5,
+        "adapted": 6,
+        "union": 11
+      }
+    ],
+    "current": {
+      "ordinary": 331,
+      "adapted": 332,
+      "union": 663
+    },
+    "duplicate_identities": 0,
+    "main_jar_classes": 17432,
+    "percent": 3.8033501606241393,
+    "new_since_v8": {
+      "ordinary": 52,
+      "adapted": 109,
+      "union": 161
+    },
+    "latest_admission_at_observation": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-016.json",
+    "qualification": "Manifest/hash/count/disjointness verification only; no saved compiler/oracle replay and no renewed semantic or runtime proof."
+  },
+  "annotations": {
+    "counters": {
+      "archive_entries": 18610,
+      "directories": 0,
+      "non_class_entries": 1178,
+      "class_entries": 17432,
+      "parsed_classes": 17432,
+      "failed_classes": 0,
+      "physical_multi_release_classes": 0,
+      "member_annotations": 23987,
+      "visible_annotations": 7183,
+      "invisible_annotations": 12757,
+      "parameter_annotations": 4047,
+      "annotation_value_rows": 6998,
+      "annotation_default_rows": 270
+    },
+    "csv_rows": {
+      "annotation-defaults.csv": 270,
+      "member-annotation-values.csv": 6998,
+      "member-annotations.csv": 23987,
+      "member-coverage.csv": 17432
+    },
+    "source_sha256": "4339f2054d09a0d123c550daf583a619c9a666696272e5d56f52d8fe5640c22d",
+    "type_use_and_record_tooling_exists": true,
+    "strict_oracle_still_has_no_type_annotation_or_Record_case": true,
+    "new_issue": false,
+    "qualification": "The guides correctly limit the class/member indexes and strict verifier. Supplemental selected-class tools do not establish all-JAR coverage."
+  },
+  "inputs": [
+    {
+      "path": "decompiled/roundtrip-candidates/apollo-runtime-v10/accepted-classes.json",
+      "bytes": 3706,
+      "sha256": "b49107342c3605fd15e96767ec14757b06662beeca8fcdb058d7d67e23d90942"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/client-values-extensions-v11-retry/accepted-classes.json",
+      "bytes": 5195,
+      "sha256": "02458edd5868fc4ff553a886ad65a39f332137edca6df6e699924c37385b63c0"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/client-values-v10/accepted-classes.json",
+      "bytes": 60739,
+      "sha256": "f2dc6fc6c6f271ccb3fa799933d5eb0d7afbaf3ec54a416e1a3bfc6e286817e0"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-001.json",
+      "bytes": 2553,
+      "sha256": "e8ca2274e05485caa1fee00daf815518b2689c44857821ecf69c2c0bfad34780"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-002.json",
+      "bytes": 3409,
+      "sha256": "fc11f6d8f64990d566dfb0e0e4136ffeb033b84be034ce230efdcec59d741a1e"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-003.json",
+      "bytes": 4067,
+      "sha256": "2763b22a0000c8d08166d9cb52a4d0bebc80c446d0e48e83ec7e5b3f24359f7a"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-004.json",
+      "bytes": 4069,
+      "sha256": "e6a6a94af4c9340883dc69bad28fc98f95453d6ff19fa56964d2350fbda962f6"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-005.json",
+      "bytes": 3169,
+      "sha256": "ab9df8d18b6df71c9143012d6e3a4b503d6d7fe93cb2506f042568bd5f1154d4"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-006.json",
+      "bytes": 3214,
+      "sha256": "3997bb6ee96206e41a3d15ac1a6c66e7ed276453d35658d262e25bcfa2c84f5b"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-007.json",
+      "bytes": 3499,
+      "sha256": "a45368236c080d7ad9f64dc8e74efc766cacb6374bccba634155d871e0b7b17f"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-008.json",
+      "bytes": 3110,
+      "sha256": "f8cdea538ae4fe7d90560b3fb4c9ead411e5187bfa5a51297aff2318cfb7f1b7"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-009.json",
+      "bytes": 3538,
+      "sha256": "badce02107f31000e83ca68489abaa552cf16427dfd12ecf2539c5e7e844b82f"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-010.json",
+      "bytes": 3355,
+      "sha256": "f2df1c5b372d7c6fd89a53a50225ad9906b4fdbdeb0c9554542a68b8786c1720"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-011.json",
+      "bytes": 3292,
+      "sha256": "61c9674456b7100b5c865e4b2331f36174c10441c9969910eb8a6ccc0b4ac347"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-012.json",
+      "bytes": 3497,
+      "sha256": "b36887906cd1b298f7bce27bb681eaf3acef9536ea5c3c2db8bfee2eab67550a"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-013.json",
+      "bytes": 3389,
+      "sha256": "89898dfcb36489d58ed7c75a553b08c782fc3e822e95401b6559ab0a858a2b4c"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-014.json",
+      "bytes": 4035,
+      "sha256": "39ac0a9de7de4b2ac46aaf901894912c7cf7a17593fb490ba71b54262cb2a6fd"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-015.json",
+      "bytes": 3945,
+      "sha256": "0e0124eeeefe21e0a7af4bd14e2330f67db9cf079f050f861605284e3988c45b"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-016.json",
+      "bytes": 3931,
+      "sha256": "06f504203e1337499b140a8fcb1720fe2086888f4fc1ef6aeb5ac00307642d90"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/admissions-008.json",
+      "bytes": 3702,
+      "sha256": "a5156db927befb952fc8325e43ebb0b51f23cd1f88ba8ec405f177e44b7d16fd"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/apollo-common-v9/accepted-classes.json",
+      "bytes": 12941,
+      "sha256": "11fb0b9693377818cbc66189f55e087f4b7dcaec9db088023b444042b28846df"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/config-values-v9/accepted-classes.json",
+      "bytes": 13258,
+      "sha256": "0b4416f497f1604da9fcd0f32994b4b75b335639b42b945868f6cccaeab06fc4"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/events-order-v9/accepted-classes.json",
+      "bytes": 173483,
+      "sha256": "545caf21c9610f40ada6f82a3a1ea3825d254db3c5138c417a31f7966878c880"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/hud-editor-v9/accepted-classes.json",
+      "bytes": 9803,
+      "sha256": "d4ddb60afe4013be5f317de4e3dc71d160267d62d9b189755a3f44483dc7a7e8"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/input-controls-v9/accepted-classes.json",
+      "bytes": 15741,
+      "sha256": "1c3657af1c0e0b0d3f2f27c5cab35103875bf21137e0b0a8cd155102f3288b9d"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/lifecycle-settings-v9/accepted-classes.json",
+      "bytes": 32986,
+      "sha256": "075fed1292eb5b48a336620661b34a07ec8c115cf90ad25b4cb90786531f72c5"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/render-math-v9/accepted-classes.json",
+      "bytes": 44397,
+      "sha256": "b5cf5938fa3333cf66dda2c551d4a74fed8e90afbeecc8c0df748c14f1b830ce"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/zero-admission-blocks/apollo-api-v9-accepted-classes.json",
+      "bytes": 2759,
+      "sha256": "c3cfd722820cecf2ed0b9e114ff65a0fc99453f7d5c13c9c729190d9cc40778d"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/zero-admission-blocks/apollo-runtime-v9-accepted-classes.json",
+      "bytes": 3440,
+      "sha256": "8c70b99688293f110d1e6eb7b1b9ed9c43f0e8d1c4e3e7cb78c44e9340902175"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/coordinator-admissions-v9/zero-admission-blocks/client-session-v9-accepted-classes.json",
+      "bytes": 3959,
+      "sha256": "84bf0e888dcf39324e63fe79ccdbc40f4807e43c1483c1a6c891cd9534541afb"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/cycle-index-v8/class-index.json",
+      "bytes": 4679943,
+      "sha256": "ca8ebfcab61997a429643673ffbe77854f894c797e582b5fdb2f3b5598ad5e86"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/events-payload-v10/accepted-classes.json",
+      "bytes": 41348,
+      "sha256": "9fd7a821ecf525408990a4c732768a7bd068c3fc14e2b08529baac8b86e515ea"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/hud-editor-v10/accepted-classes.json",
+      "bytes": 5782,
+      "sha256": "2c9aafbf2c6f37a40505f896a95c6189cbbef740220b2f762fe2bd758eeb2fef"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/hud-modules-v10/accepted-classes.json",
+      "bytes": 4822,
+      "sha256": "03a4ccd2b1ff1373bfb2ef7b397c4b3e4a5370bcb5babc52585e5425971d5479"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/input-controls-extensions-v11-retry/accepted-classes.json",
+      "bytes": 2459,
+      "sha256": "8b26fe05e08a21c3e9344c6182a485ca5655ffc0163cd1f6be93fa55c373e415"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/input-controls-v10/accepted-classes.json",
+      "bytes": 7620,
+      "sha256": "74e6c4db27a0c3bbfa0d2c7f7bbbbb80a8f97884fd6d0778e24ef21c9dcc8d01"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/lifecycle-settings-v10/accepted-classes.json",
+      "bytes": 7044,
+      "sha256": "e84e563bdcfce9d500a2550c39004be96c550d1464db88b7213a1b6f7f02a0e7"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/network-protocol-v11-retry/accepted-classes.json",
+      "bytes": 7202,
+      "sha256": "5a5d76042216cdb199b2e9a1f3b116f7d2814fb4f5c983b37a7d725b2a20c01e"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-extensions-v11-retry/accepted-classes.json",
+      "bytes": 4519,
+      "sha256": "22b20719493497186cd4af0715ee5161badfb774164635fcf4f53b3fe17b165c"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/render-resource-v10/accepted-classes.json",
+      "bytes": 59595,
+      "sha256": "ef5f71aff02ef2d08430b94b8327b9bc1190b81c6494a0a600bacd8eafd01422"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/review-client-values-v9/accepted-classes.json",
+      "bytes": 88632,
+      "sha256": "7b05d875c887fbf842db4c274ccb680e28487a96e7308d69808a0c1d7d29369c"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/review-hud-modules-v9/accepted-classes.json",
+      "bytes": 43375,
+      "sha256": "e588c30c4c3e52bf03624be1005efcc0e141462e05856f7bba84f157956e13ba"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/review-network-rules-v9/accepted-classes.json",
+      "bytes": 24506,
+      "sha256": "c4263c9e2bb2146c44bf3f38f1fa9b51cce27f047f96f0978b89e1871d5b9deb"
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/review-render-resource-v9/accepted-classes.json",
+      "bytes": 103683,
+      "sha256": "6cc7bb6a2a2375e735bbc3071e75f8452f95505bfed8bdba75346a29ba1fdfb5"
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/CLASS-EQUIVALENCE.md",
+      "bytes": 26671,
+      "sha256": "570c2c311bd99b8f33f9a62f7ae8c9bb2db5ccff9219bb00f8a49b6bfbf5a1af"
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/EVENT-RESOURCES.md",
+      "bytes": 13322,
+      "sha256": "8c93979e618c872a44c9bae89791fcc86f1b4c25c2958a6c7bbaf141d284883a"
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/HUD-PLACEMENT.md",
+      "bytes": 10080,
+      "sha256": "c87dc4fab0b02c24c986ee84f024c431ef9bdf16949b7e1665c1fa704b50c7f8"
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/HUD-SCALE.md",
+      "bytes": 33523,
+      "sha256": "a15057ab0a6d52634cd167818691992670a4035ba4730cafed602c7c0c6b2133"
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/ONE-TO-ONE-GATES.md",
+      "bytes": 21214,
+      "sha256": "47a649d2ba11c6ba5a12cabc2f97e81cf77e3af75238d38f9df5188c0844e563"
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/README.md",
+      "bytes": 19969,
+      "sha256": "047b3818708eceb3b7e633906fd613e9001d4f5795d3c2fc6f17ea41915bfa6b"
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/NINTH-CYCLE-ADMISSIONS.md",
+      "bytes": 36345,
+      "sha256": "2c6f5a662350ae7d51925024b5b6f7b3197326771fe3e06bd477d2572b1743ed"
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/record-structure-v4.md",
+      "bytes": 18953,
+      "sha256": "6a56a961befc70fd8c0d8f518ae7520b660c94ce6da57d96dd78b08bf415fba7"
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/roundtrip/type-annotations-v4.md",
+      "bytes": 18301,
+      "sha256": "4e866653dcf8de84d918445993e4a3182c889db6be001019d53487fdab03f7c6"
+    },
+    {
+      "path": "fabric-mod/docs/deobfuscation/TIME-CHANGER-IMPLEMENTATION.md",
+      "bytes": 5206,
+      "sha256": "40864e2c19a2169558c376f1e6f4e2e0960d338a6819f17e2c56bea490393dac"
+    },
+    {
+      "path": "fabric-mod/docs/FIDELITY.md",
+      "bytes": 10394,
+      "sha256": "9b0d2504c607eb6feebcc6bd133056a2d031706677e64881b99c929aa7434d9c"
+    },
+    {
+      "path": "fabric-mod/docs/generated/member-annotations/annotation-defaults.csv",
+      "bytes": 81312,
+      "sha256": "3cbaebcfef2c2cd021a71fdc0f799384e3323975a83bfa3cd8ca851736aed77e"
+    },
+    {
+      "path": "fabric-mod/docs/generated/member-annotations/member-annotation-values.csv",
+      "bytes": 2818362,
+      "sha256": "d4d90010b39b788999a71da080db0c81385e827d1e356d524c0811365d839834"
+    },
+    {
+      "path": "fabric-mod/docs/generated/member-annotations/member-annotations.csv",
+      "bytes": 9471015,
+      "sha256": "cbe348a4d16dfbce41e4da3208f3d27981288ab4ee34737a5e71fe4c51a961bb"
+    },
+    {
+      "path": "fabric-mod/docs/generated/member-annotations/member-coverage.csv",
+      "bytes": 5063084,
+      "sha256": "4b85014d23a36542e5672ea91d2da264befa00c3f2010400dae59023b2143b72"
+    },
+    {
+      "path": "fabric-mod/docs/generated/member-annotations/report.json",
+      "bytes": 4205,
+      "sha256": "f6abfc69bd2abe95fb59352bffd07612dba1e668324f1b4764ed7033fe8a332f"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/ArmorStatusSettingsScreen.java",
+      "bytes": 10624,
+      "sha256": "e221ca354b5ea3aa93a1fad38d3b9dbece4a71a42714a3e28e1126a362b10b04"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/CooldownHudRenderer.java",
+      "bytes": 5470,
+      "sha256": "605899f3201c2de2ae731576f9e8a1c5af6f79e23659edd17b2ed01a15e3c8b1"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/CoordinatesSettingsScreen.java",
+      "bytes": 8264,
+      "sha256": "a40b79ff5bfbcaa86d65d439a43d4c5636d19be0cbf01e3f5d9d9dd92f0e8219"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/DamageTintClient.java",
+      "bytes": 2528,
+      "sha256": "b88537a587551bc0a8667d8565b3b8409a544ae205fe4a0ede2c9e8f74185df3"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/DirectionHudSettingsScreen.java",
+      "bytes": 7962,
+      "sha256": "26013c263b7f3a3bb2d34deb2b093657d76b2b4d8d69d800185a618231294725"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/F3DisplaySettingsScreen.java",
+      "bytes": 7948,
+      "sha256": "806294436b7bcd66fae5008ce18034706c8d11f52361d229a7eef6254e559b7c"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/HudEditorElements.java",
+      "bytes": 10254,
+      "sha256": "9d1aba16a11535a69de94532bebba7a2bb5cc0b8c404d4b0bc9088ae2af99ecd"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/HudEditorFrame.java",
+      "bytes": 836,
+      "sha256": "a4519f2717aec673b593af635b12aad34529c5aae7da18fff8d596568f305aca"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/HudEditorScreen.java",
+      "bytes": 39434,
+      "sha256": "5eb1f553491e561ae57f5e492afaf1a8c94413a3b9a2fe62d13d7c2dcf1d9366"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/LocalHudClientRuntime.java",
+      "bytes": 8198,
+      "sha256": "a5322fe7b906235bcf558ab7daf9d9edce44f87ca5caf4a05dc7e8be3cf45e70"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/LocalHudSettingsScreen.java",
+      "bytes": 13143,
+      "sha256": "7f52b0764af1376e2fcf843dcb94ac258335602b3fed9d620b0a938476cd4ed0"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/LunarMenuScreen.java",
+      "bytes": 5769,
+      "sha256": "d7adc69c1d574209371b1fd53d2a9e1999e66ad424609cada8705203b77cae8c"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/LunarModsScreen.java",
+      "bytes": 91233,
+      "sha256": "da5cb628d2c4772baafc5fca3ab1bce7c4bb1703eb4e2151a0e7a6369a264a0c"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/LunarUiFont.java",
+      "bytes": 7327,
+      "sha256": "e4b951bd58de48aa8bb5d777dafd64bd05a45d616387afe6a75a5a7b62e188f8"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/MenuController.java",
+      "bytes": 10383,
+      "sha256": "b80dd8701a49677f8c79e87d8f2915f0d2006e1f5428fcfc7efffc0b06f50137"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/MenuSmoke.java",
+      "bytes": 34667,
+      "sha256": "6aafafbdb74846876ca11ca16c9355931d1d1d38b0695172f443e4b2482a593e"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/MinecraftHudCanvas.java",
+      "bytes": 3655,
+      "sha256": "859b6d5d83ba6e3395b5cd64510c8e5de011fcad2157dadf28879c59bfcfdd27"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/MinecraftHudModuleRenderer.java",
+      "bytes": 34356,
+      "sha256": "80b1c773548a91d523567ecbb94b10a001d8a9ce55d687248cd7d497664ca989"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/MinecraftHudScaleRuntime.java",
+      "bytes": 3823,
+      "sha256": "2d4e2d063108c0390ee95ec665219656c36d09ddd09b5b45daa01088cb7b1685"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/MinecraftMenuHost.java",
+      "bytes": 5312,
+      "sha256": "165ff3f01dc8e4e79887d9369f784d2e92b076e926f636508a07f7cdc32c6c44"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/ChunkBordersDebugRendererMixin.java",
+      "bytes": 934,
+      "sha256": "56bc3630bfbae567ceb8928dc2a22113a1bd79ab6a45f74487ba28c2b7876856"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/CrosshairInGameHudMixin.java",
+      "bytes": 1513,
+      "sha256": "2c1558e7e9d7e97e46c9aa5e92f5a89afb3b7d40d32d51bb5158a07d5570c04b"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/DamageTintInGameHudMixin.java",
+      "bytes": 734,
+      "sha256": "868172ca582466be1a6c4676d7d1b328f559825267d49ba70dae23065b9da7dd"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/F3DisplayDebugHudMixin.java",
+      "bytes": 841,
+      "sha256": "1968eabefe1b57cba03d5def375febb506068dbff41a0d6ee8c26ddaf99fea18"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/HitboxEntityRenderDispatcherMixin.java",
+      "bytes": 1540,
+      "sha256": "d0025802cb51aef412175a24edbc7a3a59be630e52e85beecc771d3ab7093520"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/HurtCamGameRendererMixin.java",
+      "bytes": 1228,
+      "sha256": "33f5f15d2cf6500a62a4aa93769174d055c50673e4c96473156756fb77f4d0a0"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/LightingLightmapMixin.java",
+      "bytes": 1028,
+      "sha256": "5287092b0ca67be7cbe703e3bb53b83b2417b5f813a465cd1a177cf4c49c8081"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/LocalHudDamageMixin.java",
+      "bytes": 944,
+      "sha256": "c5ee5b5e76e74b19d9345956f8563a28dafd0d559bfa2aea45242a8e7ace7c3a"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/LocalHudMouseMixin.java",
+      "bytes": 676,
+      "sha256": "5e4953a0ed98c59929447ccb3f5431ab7ca408c8e8fd2b3a15af9227dc641e1d"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/TimeChangerFogMixin.java",
+      "bytes": 1236,
+      "sha256": "080347bae2fa3871b0d5613083c64659341b38548de396293a2176f3280d14f4"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/TimeChangerHorizonMixin.java",
+      "bytes": 834,
+      "sha256": "59dbd20ce8bc0a6ba17c2bd6b6f410751f06fcec63f52e792bc26bfef4f5a279"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/TimeChangerWorldMixin.java",
+      "bytes": 914,
+      "sha256": "64ef4c299a05779147654c4975273d8d0cd3b81260627afb4fb4a3a3d5a24e34"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/TitleScreenMixin.java",
+      "bytes": 1180,
+      "sha256": "3ade0599d4656f615823fcf939b2d847266ce6b8d81842ccd448ce9b23774781"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/WorldRendererEntityCountAccessor.java",
+      "bytes": 343,
+      "sha256": "7ebf3446dad916dec33f8611539c87cef9b29ae1a672c7dd4cce73be4332dd1c"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/ZoomGameRendererMixin.java",
+      "bytes": 997,
+      "sha256": "f18df003ce52a00ab59872d3b114a992e787bdd9736a97df17643b07c0321c19"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/mixin/ZoomMouseMixin.java",
+      "bytes": 1521,
+      "sha256": "48a521278c34a2cc6b323fdd5425ebd30f7953bb9c64482681a24abeebf817f4"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/NativeModuleSettingsPages.java",
+      "bytes": 69364,
+      "sha256": "4ed88e3ab66bdbded0740b375f4fff4cc129fab3d52328c9370f79150d99b6a6"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/RenderHudClient.java",
+      "bytes": 42679,
+      "sha256": "86aa6c881ca50c61b99f911ff815129b07e37e65741a8a1b8d7d9fa4567e3cf0"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/SimpleModules.java",
+      "bytes": 9112,
+      "sha256": "8cb4c127704469e7b8a77473e52015d65e3340c1c22fabb7b537c96a4a135b8a"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/TimeChangerSettingsScreen.java",
+      "bytes": 6554,
+      "sha256": "c67815bc8b0bfd275e3fbaf93c242bfdc3c69fda610018fecc910248ac11ea87"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/web/LocalUiFileSystem.java",
+      "bytes": 4625,
+      "sha256": "86888c1588ecdacc1ce1db384e0dda5ed827e5c50e64d2107828c3c86d792723"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/web/SoftwareTextures.java",
+      "bytes": 4232,
+      "sha256": "1a4874fc2bda10a7e06fa8593eaed5fd54e39b051ec7ccd52f3c47e096e80dff"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/web/WebOsrBackend.java",
+      "bytes": 21658,
+      "sha256": "b37bc55cf23389a438c0294e7a10c14a431802e98fe7cd5bed5bdfea39786741"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/web/WebOsrInput.java",
+      "bytes": 2109,
+      "sha256": "a08bfb7e958dc081f90d2dcb96b74f56ff727ba5ef4b8e8222353d9bcbcc4be6"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/web/WebOsrRuntime.java",
+      "bytes": 5945,
+      "sha256": "fff04a3429a50ec7c79b5429804a9fda5179eab90dbd8f69677a08191f9b8cfd"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/ZoomRuntime.java",
+      "bytes": 4506,
+      "sha256": "3ed7fe8cdc7980fa2ee5f2ec30bf1b6aaa1bc4d5c6e9b3b60a079c6506036bf1"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/client/ZoomSettingsScreen.java",
+      "bytes": 6430,
+      "sha256": "4a4a4f8af6807b3a0b0e9c60d76610d1a3bb9fa168ed99a647792230faf55fe0"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/chunkborders/ChunkBordersRuntime.java",
+      "bytes": 6798,
+      "sha256": "56f0c6f464dc1b3d604a63144d0565df2f62d64f38bf05ab234df728dc5c66b8"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/crosshair/CrosshairRenderer.java",
+      "bytes": 7255,
+      "sha256": "b0a4b67640733368e19d3763ebf14c65f0af6c1efdeda98646127dcbf687256d"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/crosshair/CrosshairTextureLifecycle.java",
+      "bytes": 3708,
+      "sha256": "a2a4aa66b495a99a6f64b482144d7cf399749ef7ca52957082f0355e56b4602d"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/hitbox/HitboxClient.java",
+      "bytes": 892,
+      "sha256": "5520ebfecb40cbb19788a07e45137be558216a5cacf8f53edceb756d79930e5b"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/hitbox/HitboxRenderer.java",
+      "bytes": 4731,
+      "sha256": "19032fb2a7b64eb0a64bd135afcf284d403c5d764e16825307ac714fa1c37262"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/hitbox/HitboxRuntime.java",
+      "bytes": 3207,
+      "sha256": "152fbb46aa10abc6c3c9e1cc746b72734b04e0d7c413a0d55f5536d5225ff45c"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/lighting/ClientLightingGammaBridge.java",
+      "bytes": 610,
+      "sha256": "b9d031d10db9b52131fc9d15b0ff9a1332779c452fad6de6e706de45f6780a35"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/lighting/LightingClientRuntime.java",
+      "bytes": 3758,
+      "sha256": "820b43da0f554035a3493ec6f2288b2625ac245316f45b9dacfd93bbad424c55"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/lighting/LightingShaderIntegration.java",
+      "bytes": 2274,
+      "sha256": "3e156ad1c063c092dba728c43b8eb4d511e7eee60c93d4579307ec5b457e0560"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/lighting/LightingWarning.java",
+      "bytes": 863,
+      "sha256": "0767046e78d0b9f3c21f75dc56131a3cfa80c707c7875d05a33ebbd3e99fe6d7"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/timechanger/TimeChangerClientAdapter.java",
+      "bytes": 2763,
+      "sha256": "90a4392f89674d701021ba08ed28831ce4390d7d20a34d72168d69af6e562095"
+    },
+    {
+      "path": "fabric-mod/src/client/java/dev/renderhud/modules/timechanger/TimeChangerRenderOverride.java",
+      "bytes": 877,
+      "sha256": "b0983d28c4a98c5e10724332f40bf85137fb8b06d94775cbd8ea85b2bef2a311"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/ArmorStatusInput.java",
+      "bytes": 3158,
+      "sha256": "4f2aed05934d58b55b0ba8f560b26fbbe08bc0cd8aa6bb703217e961ce4dd452"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/ArmorStatusLayout.java",
+      "bytes": 15714,
+      "sha256": "cabd32c548b9ed4c56cb9ce5c8c3cb671e4ef909be3dbe5e8f1901b6955f979a"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/ArmorStatusRenderData.java",
+      "bytes": 2675,
+      "sha256": "a0f70cea030223491a8e8211ff8c94716fa7e53e29cc570792b704a02a9529d0"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/ArmorStatusSettings.java",
+      "bytes": 4953,
+      "sha256": "dfaba7902df48398e0b8c438dba57aa791f866abce97f31ab45f5546ba8ba6bb"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/ArmorStatusSlot.java",
+      "bytes": 878,
+      "sha256": "1ddd2bdfe188bd032e9fb3c81be6ece569b46dcaeee17d814515eb599dd6b4b0"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/ArmorStatusState.java",
+      "bytes": 3943,
+      "sha256": "191c263eebbebeb89df745ecaa205a3dd091b1d8fc8580796578299fb5ce1e51"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/ArmorStatusStateConfig.java",
+      "bytes": 8990,
+      "sha256": "342b75b7b4e843083b25dcbc8e6bf764f3c470f422af57c8df47c2e61c60a83b"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/ComboTracker.java",
+      "bytes": 1664,
+      "sha256": "929741afde3a7683168956a4da6682cd5c8a2560b8018c1c1117542901d674f1"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CoordinatesChildPlacementState.java",
+      "bytes": 6109,
+      "sha256": "f1f469059847c6f50e33ca2c614d26eb9489d6447192c2774bf5ae8e57d5b4f6"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CoordinatesConfigStore.java",
+      "bytes": 3260,
+      "sha256": "6833c4cdfb77d03016d8ef993a3d12edf8e9f6557179d84e7da0e9976c47449a"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CoordinatesFormatter.java",
+      "bytes": 1966,
+      "sha256": "3d768af2bbbd92ee0b9482cbceab445c132d60fa9d08fac0416df8cf305dbe4f"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CoordinatesHudLayout.java",
+      "bytes": 19549,
+      "sha256": "1dfa252b3ec16700c38d3b5e7eaa75136bb98bf8f9b3cc1dfed564829bf6fa43"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CoordinatesHudPainter.java",
+      "bytes": 7601,
+      "sha256": "4abcf697936fa2cbd8eefda56b75b9e7c27a491e88ef6ba89e76f9efa50c384a"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CoordinatesHudRenderData.java",
+      "bytes": 1187,
+      "sha256": "6ec8d5ba0fbf1d03bb22fd35c2606eed99be9ec5b1ca68e3abcf08b46906fd2f"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CoordinatesHudRenderDataBuilder.java",
+      "bytes": 3877,
+      "sha256": "dcf43d50926886dc564bc7489ba413778959ee034203e9ed866060bc9b9143bc"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CoordinatesSettings.java",
+      "bytes": 1269,
+      "sha256": "0c80bdac91aa57263bac84435fc1a7d4fe06b308ff868832d838f1d4bd8a3539"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CoordinatesSnapshotProviders.java",
+      "bytes": 5592,
+      "sha256": "0727871003f3917889b4a8c6df55650784440cfe2f9c3454ba0b87363edb9e04"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CoordinatesStateConfig.java",
+      "bytes": 7803,
+      "sha256": "f5c7a38139f6f57e87044a3d969df96c3704039aa393aa9e7ccf9cdd876245fe"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CoordinatesStateConfigStore.java",
+      "bytes": 2657,
+      "sha256": "e7b1c8fcf26c56188fbd3a27818718a3eea880658d136469187fed6e8e01bfc4"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/CpsTracker.java",
+      "bytes": 1610,
+      "sha256": "7d975d328b13a258012416fa59abd5c7c68a9cc428893d433fbf116e7b774f94"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/DirectionHudInput.java",
+      "bytes": 3148,
+      "sha256": "39702da1437944dc9f2747157c0ef814ea494636e2e61db7a21ce23070ee2953"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/DirectionHudLayout.java",
+      "bytes": 8421,
+      "sha256": "2c9b26f9037e02ef7a3db6c671e5e009716397694d321410d9277b8bb9ef2835"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/DirectionHudRenderData.java",
+      "bytes": 1244,
+      "sha256": "7bee67f23be114fc2c76d2ebde1d5e6d922c7adbc29982e1af915c3ae640464e"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/DirectionHudRenderPlan.java",
+      "bytes": 9295,
+      "sha256": "d0567222f8dc76ef0a761171bb7cee31eb5e667579700c33e8b2a4372a978532"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/DirectionHudSettings.java",
+      "bytes": 4693,
+      "sha256": "00e8edd29282756db37188228acc1eb368c1d97b39399a1d4a4a7efeefc7da82"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/DirectionHudState.java",
+      "bytes": 2093,
+      "sha256": "209d8fb84c1c845c05b475565d3b8067acbf7f5744dee480efc5c5cc2f96a811"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/DirectionHudStateConfig.java",
+      "bytes": 7072,
+      "sha256": "ca13f96e9583c1d3dc5fb308a3c7c4e6540a68282a6f92101695da80f49a5eef"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/F3DisplayChild.java",
+      "bytes": 3252,
+      "sha256": "4657d09226f336c1e78c95da1c1c3e658a9e016115f7127922cad5a6f2e0788a"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/F3DisplayElement.java",
+      "bytes": 2419,
+      "sha256": "5e46ad29044b1a324bc2c5bd5ae656abf351d9fd576a2abdc64ead6dcbdaaecb"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/F3DisplayInput.java",
+      "bytes": 3271,
+      "sha256": "a32f2ab12747315de4c2e196f1aced2d89ad4a6270d85f0a14095e94b0084448"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/F3DisplayLayout.java",
+      "bytes": 4370,
+      "sha256": "4bef38c2ddd2d334e832c9f704c2c6ddf0ba00a936d5559961432942b477dbce"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/F3DisplayRenderData.java",
+      "bytes": 2506,
+      "sha256": "c2c5372ace623a6936c68381e2a97fd2af61db2342dbca932c6f717730be81e6"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/F3DisplaySettings.java",
+      "bytes": 2516,
+      "sha256": "5c652b36df01fa8f7557c8ff17515575faddf492519c1a8674c457727027ba84"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/F3DisplayState.java",
+      "bytes": 2833,
+      "sha256": "6b019648193313e1a78254844b5dc2e59cbaf060c5d3c9c81a2444e706443cdf"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/F3DisplayStateConfig.java",
+      "bytes": 4843,
+      "sha256": "c528ba825f961115c3da15737375a706670f8d171ee5c9b29640a7b81a391fff"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/F3DisplayStyle.java",
+      "bytes": 1230,
+      "sha256": "640bc0790f02c1dfc2498206ee49d694cd717406365b4bf8fa0db847fd9c6443"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/F3DisplayText.java",
+      "bytes": 3084,
+      "sha256": "4739061cd470506c3d1c611398b8f40ad56b5e3eb70460784426abc1a2f8502b"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/FpsHudLayout.java",
+      "bytes": 2882,
+      "sha256": "f21f7a9a0d2c06172c4ed66ada17af4377e243903836545b752bdf359daf3c7f"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/FpsHudPainter.java",
+      "bytes": 2568,
+      "sha256": "bf54025f7b1cca2f12d805673f06fd737164937ab8472688a3f4b21ce0d6e48e"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudAnchor.java",
+      "bytes": 1019,
+      "sha256": "d22ecc7cb682071c2477b1cebf652bab9460ffec01a35a6c08665db1f87f9e65"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudCanvas.java",
+      "bytes": 996,
+      "sha256": "934ef83fe3f65695cbc96e6f84ccc62110607126687e272fec545f347c35811f"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudConfigStore.java",
+      "bytes": 3898,
+      "sha256": "92ae5cdb3d0c2ab4a8972de3ecd33da6438be2c149949eb9a696cbfb72e53b91"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudEditorModel.java",
+      "bytes": 26099,
+      "sha256": "84d9e63daa4f2c73f17b5fe2b5e7a117336340f9e582f2c5f4276fa6742b43be"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudJson.java",
+      "bytes": 5558,
+      "sha256": "ae60ec1ef8ff4a69b4d9b52fc5cf2aee2ece540de73aef8218d2501f64871d63"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudLifecycleReducer.java",
+      "bytes": 2612,
+      "sha256": "190a7d0a1c27f96d9f2c544e5eef80d105732ae4e57a90d4ccd8797bc2980e50"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudPlacement.java",
+      "bytes": 5122,
+      "sha256": "d4a8e88d907e66b55014d827ec2a66a88ed32ee5cbe5fee31c3aa448db8b6bd6"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudReanchor.java",
+      "bytes": 4909,
+      "sha256": "2c62293f0f51c853ffc9d2cde403d1e72ed5840cbe229093e1e370aa8cd498cb"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudScaleConfigStore.java",
+      "bytes": 3681,
+      "sha256": "27d9cbc62cd6f9d15189eeb887839000b4208d627deafae8d062bb5abc674459"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudScalePolicy.java",
+      "bytes": 5126,
+      "sha256": "d21932c1481c1b704959e003fb1ae4cdbcd1c538f6a640477630a044db7f9293"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudScaleSettings.java",
+      "bytes": 1086,
+      "sha256": "6bd06af87ea3751ba88391cf2c269148fda3d9f7c187d5230c68bfefd612dff5"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudSettings.java",
+      "bytes": 1783,
+      "sha256": "365f5d343ba57c711c58fe54e62b045798726d10f3becf95ed146e67772fda04"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/HudWidgetPlacement.java",
+      "bytes": 1214,
+      "sha256": "4a68cf5127ad192dfa881158bbdf894aeb863b77aeabef91faa27d77d0eb476a"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/LocalHudLayout.java",
+      "bytes": 4489,
+      "sha256": "f66091dc0529ee73e52a5149553c91632765d12150fac2f1f572774cdfd99b27"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/LocalHudModule.java",
+      "bytes": 3430,
+      "sha256": "727cfd0c1143ebfde269769bd34e4d321cf3d55636501370aebcd209d7037846"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/LocalHudPainter.java",
+      "bytes": 2409,
+      "sha256": "ccdefc1a9f551aba6430ea6f24af9ef039f0435eee402f51a241723815e825d7"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/LocalHudRenderData.java",
+      "bytes": 14353,
+      "sha256": "761a80ff8672c0d305674d64b474ff9d87a96bffed9eb872bb76fa7dbcfb3594"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/LocalHudSettings.java",
+      "bytes": 13403,
+      "sha256": "93b9342c9586fc20dc8af3eeb1606c47532107f5028672070b57e7d62657c82b"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/LocalHudState.java",
+      "bytes": 2263,
+      "sha256": "5386e8aef4431f83e478b8bab0234b5dd51177454c51b24535e37e5f72d3f0f2"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/LocalHudStateConfig.java",
+      "bytes": 15504,
+      "sha256": "217eed3262e6df80bcca58a9f623f33c78f99cd39ff17523fbc460e3c9408c5b"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/LocalHudStateConfigStore.java",
+      "bytes": 2978,
+      "sha256": "7c660024449f88072dbbc1a4420508f6eedc1abb1cf33d0e2ba7295dd3994837"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/LunarTranslations.java",
+      "bytes": 5297,
+      "sha256": "86889d03353ce952ba700511ffbc4ce47443e6ebc9b0dd4a2d7b895cdba58adf"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/OriginalScaledResolution.java",
+      "bytes": 5350,
+      "sha256": "ad231caf8a5819d0fd1f18f9bcd225bd4e56875d8399345f424173d746c90f41"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/OriginalScaledResolutionCache.java",
+      "bytes": 2632,
+      "sha256": "938ffec60cc7380dc9ea9684bb6e080d6c1e4fffeeba6147457efd6c2c258a9d"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/PingHudLayout.java",
+      "bytes": 5680,
+      "sha256": "3db1c8ce7adcf8fe0bfecc0d1d2727221b8ef7c6ed3bb318a7fe45e22a841783"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/PingHudPainter.java",
+      "bytes": 1653,
+      "sha256": "52c78009627fa1dab86c65d4046a6e6554b2468f5bd8466188be82307e3d27e3"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/PingTracker.java",
+      "bytes": 2768,
+      "sha256": "f32910c74fdcceed8303867f3aa53b8de21057cbe160bfd85dd74af7567b494a"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/core/ReachTracker.java",
+      "bytes": 1455,
+      "sha256": "8130d12d8c94fda12e1320d14ae6762d9eb9d454e5b00578c2536445134ecd82"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/BridgeJson.java",
+      "bytes": 2388,
+      "sha256": "e51dea2cd950300a331cb938c6942b301edb35e0a79ce1968b2de87a69260d89"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/BundledWebRuntime.java",
+      "bytes": 6327,
+      "sha256": "f5e46c26ee0eb5764b0d177be120259a300380dcfee59df869b7c989bc02e24d"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/FpsSettingsModel.java",
+      "bytes": 8694,
+      "sha256": "207eca0cede244a90390ed10ab263edcbc98a79832d6dc4b0332bf3e40e60859"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/LocalModuleRegistry.java",
+      "bytes": 10919,
+      "sha256": "fd0ce2d0a6d72f722cf0abb26d639e2f4401e873b497865f7c69fc0ba61a62f2"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/LunarShapeGeometry.java",
+      "bytes": 26733,
+      "sha256": "80bc02104f22a57628a9aed799ada7af9edef2745cdcf08855cf54a79a0876ef"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/MenuBridge.java",
+      "bytes": 21400,
+      "sha256": "abc25155c5dee2b0fda76d623c2573a2cae212e68baa0a61f84002b6c0babd01"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/MenuPayloads.java",
+      "bytes": 10424,
+      "sha256": "7cce193641ff7829dc0e3dac585307afb30e2679da5f58b5efc1a35e42cd5919"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/ModBrowserLayout.java",
+      "bytes": 13555,
+      "sha256": "6419f83e6d2f765137bfedfec5670b2f922516cf4822439ef48bcc31feaa5287"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/NativeCoordinatesSettings.java",
+      "bytes": 11007,
+      "sha256": "3fc6702fce0a8559a08690c76f11ff75cb62b48b7e5ac0b3b7f47a1207d23f25"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/NativeFpsSettings.java",
+      "bytes": 5273,
+      "sha256": "ea8532c6027b3252b4d9a56d8f146f83ebf3c6dce9b5836e3b8ebfdccfe48d88"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/NativeFpsSettingsLayout.java",
+      "bytes": 19994,
+      "sha256": "46c2e3a1e64a34caebf437b123b94f162a34a78c1b00bd49275cd741a233296a"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/NativeModuleSettings.java",
+      "bytes": 4924,
+      "sha256": "f4c730aff3954d8d84516ce53fc29edd3dedced0ef77de0f33efca1d8eb7fb86"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/NativeModuleSettingsLayout.java",
+      "bytes": 22192,
+      "sha256": "c5db8d4d8a1a185747b6cc9ad13b31f42f1b2f8bb4b863a0036c973a08e47b03"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/package-info.java",
+      "bytes": 6311,
+      "sha256": "acc8dc3b7e62269d198221125c28cab32b7d35fb7412d619b01f97e5ee7100f8"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/SourceDerivedModuleCatalog.java",
+      "bytes": 7286,
+      "sha256": "39206a4ed034554c3ba4df40206a64d7871c6f03e851fca805f235cd53688253"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/UiStateStore.java",
+      "bytes": 1541,
+      "sha256": "7c53000a3fb5752eb735fff5a040e237b89f279f5171b8c912cc75ad4d647cbb"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/menu/WebFrameColors.java",
+      "bytes": 604,
+      "sha256": "5c1559e92d966b4080f813c1cfea22c58282452d8d0d64ea4a32913751328999"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/chunkborders/ChunkBordersConfigStore.java",
+      "bytes": 2257,
+      "sha256": "5a78c6c52e612f76ab8320deaedbf5725658f8196fea915f0e6838baaa3c07d9"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/chunkborders/ChunkBordersGeometry.java",
+      "bytes": 5410,
+      "sha256": "d65a0e8aa13d999f648db64aa544f39d557fb3bca35752c355ce0f795787da6d"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/chunkborders/ChunkBordersSettings.java",
+      "bytes": 1888,
+      "sha256": "3ce6a30e8e5acf8c18a0342318aec8860fb5341d97616ae3c91b9820527a9d13"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/cooldown/ApolloCooldownStyle.java",
+      "bytes": 721,
+      "sha256": "27ebdf0ff44dbba8d6f82f29f2df59517a432ed05cd69613cacbaff71673a504"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/cooldown/CooldownConfigStore.java",
+      "bytes": 2233,
+      "sha256": "8fbd6ec869a780d7ba8b7215601b57dbb5a3c5e28c9e00d473d778e339239890"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/cooldown/CooldownEntry.java",
+      "bytes": 1163,
+      "sha256": "04b5acc555b8e8bab61be57b453517fe24fb05611024ec6d002677429070b7f6"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/cooldown/CooldownMessage.java",
+      "bytes": 621,
+      "sha256": "62888d6c60f3c3b3edbfed3f4a242af347af564c988b93eca6b02ba99e38de25"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/cooldown/CooldownRenderPlan.java",
+      "bytes": 6618,
+      "sha256": "49e995066e6b98bae8954b93917ebf04846846cb2c02adeecef26b432173ed31"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/cooldown/CooldownSettings.java",
+      "bytes": 1237,
+      "sha256": "f80428f28d272be5887dde3ed6d0773f16f88617f440970da9b7f80987ba66ea"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/cooldown/CooldownStore.java",
+      "bytes": 3055,
+      "sha256": "5dce8d514b6b8b6ef993ec0fbd32dec644a17b3403abac35619ba89decc153e2"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/crosshair/CrosshairBitmapGenerator.java",
+      "bytes": 4539,
+      "sha256": "02c50377acc588e8ba46b3de4df381742a8d77364cb6f58fcf3ed86dda8501af"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/crosshair/CrosshairConfigStore.java",
+      "bytes": 8276,
+      "sha256": "666c341a5b4dd06a59d84de35a2ce281a179bacf7c5ad9134377885c0f522a42"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/crosshair/CrosshairLegacyMigrationAdapter.java",
+      "bytes": 3019,
+      "sha256": "04f0e05ffd12efbe9c5c710fae82c1df3fee457b7c40e402f53fbe13b0a7ae3b"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/crosshair/CrosshairPresets.java",
+      "bytes": 3970,
+      "sha256": "84c12cfe24d7b10eac89779bc15bd8d3b2e1fed455c3750b3bff1d7f63ec1879"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/crosshair/CrosshairSettings.java",
+      "bytes": 5915,
+      "sha256": "36cd0787202f81665d96d4b2436e5cef132d5de341517480c5dfb8dff80c3e89"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/damagetint/DamageTint.java",
+      "bytes": 1918,
+      "sha256": "a152d90daf3b79416b59d1f05f0d2ddc5fc62fcfbe8b6e41ac6803732cc2c3e2"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/damagetint/DamageTintSettings.java",
+      "bytes": 839,
+      "sha256": "58417feaabe633973790baea565918739c9f35804f887416de47dfec2517b465"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/freelook/FreelookCamera.java",
+      "bytes": 3953,
+      "sha256": "ea6472c14f05fb283965f1f0b93b5e18557615e9a36cd6b1da70a0f968ef5e47"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/freelook/FreelookConfigStore.java",
+      "bytes": 2461,
+      "sha256": "d0670b848d4b5a4ae4ff29b725686fbfc6655c6bbb47e1abe6ac5b9fffb1462a"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/freelook/FreelookMode.java",
+      "bytes": 865,
+      "sha256": "c2a78b12eb4fe3b88a081cc5c564b6e072e256895fdf37826d9849559dca8233"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/freelook/FreelookSettings.java",
+      "bytes": 1021,
+      "sha256": "2fe65ff0385b948ab2f631bf2c09e11c4e9ffe4bfa755b04d40a1de1e11a5054"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/hitbox/HitboxConfigStore.java",
+      "bytes": 2189,
+      "sha256": "ac0329a6fbb6becbddacc03cb0f137b1bfe58ca35d18d89c853c6e84f92b8774"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/hitbox/HitboxDistance.java",
+      "bytes": 590,
+      "sha256": "17a517468e0f16403051b34933fcfe845206fac5f090a9b281f29caedbdc6ce4"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/hitbox/HitboxEntityFamily.java",
+      "bytes": 2396,
+      "sha256": "508eb4aa98f99dcb75b04adcea9ae11c3f0a49c5710cf51b94ff6f3681c3416d"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/hitbox/HitboxLinePattern.java",
+      "bytes": 1084,
+      "sha256": "2e912b609cdf509758d3eaf3a9d8f87b53380800b0b5ce895c56d5178e86ab58"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/hitbox/HitboxSettings.java",
+      "bytes": 2014,
+      "sha256": "c215f301db1c6496fa4e6d3417bbe07a2c369e8916a06e374a7e33b8f4ac844b"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/hurtcam/HurtCamSettings.java",
+      "bytes": 793,
+      "sha256": "715e299e659985d519e1fa0db261526eb57505e585f69a8afb2b5ca404657b96"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/lighting/LightingConfigStore.java",
+      "bytes": 4384,
+      "sha256": "8417daefd7d6e9cc55becd62745d985f19f9a2a8045dc07d68a1d1deaaf7286a"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/lighting/LightingGamma.java",
+      "bytes": 550,
+      "sha256": "2ee57c95593754bfc5772f76e75f4f2d577fcc35e0bfec705791236447eecac3"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/lighting/LightingGammaBridge.java",
+      "bytes": 343,
+      "sha256": "b69e541b82ef6b5f43a305e5db8c245e48ebca4f0582ba8475034dfc4d3c2386"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/lighting/LightingSettings.java",
+      "bytes": 1992,
+      "sha256": "d6cf09571f708df1cc3b80388e685d58f8830e7a96a467e4cd3f049b161121fd"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/lighting/LightingShaderFlow.java",
+      "bytes": 1256,
+      "sha256": "9ddfcc635aaaf3c1be6c6d71830e417ddef168a1d74ff2d90fca3f47dae61260"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/nickhider/NickHiderConfigStore.java",
+      "bytes": 2477,
+      "sha256": "548167fd1de38a4eefa6a7c676991a8373f227c792c7f5864e8085f6732e0430"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/nickhider/NickHiderSettings.java",
+      "bytes": 2519,
+      "sha256": "2ce04a4f296f74f10debcf94ecd3f7ea6564599e5949d74f6a9e1735571fdd39"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/SimpleModuleSettings.java",
+      "bytes": 307,
+      "sha256": "a5a89426511a8589c627974119d502b8c68b10aeb05b733e69426301891fd796"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/SimpleModuleStore.java",
+      "bytes": 2919,
+      "sha256": "dff4429b01dc32d1e43800f4185f47d6affb7a67292085bc15827b4f686c0d2f"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/timechanger/TimeChangerCalculator.java",
+      "bytes": 2711,
+      "sha256": "f6489c8b7ee252f64b2ae75cccbae2d74106de4311272ef79166406f1821e80f"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/timechanger/TimeChangerConfigStore.java",
+      "bytes": 5722,
+      "sha256": "9239404a6181b65a4ae16e0f09feae11e7280bb789b627ab6a74b272ec941772"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/timechanger/TimeChangerLifecycle.java",
+      "bytes": 1846,
+      "sha256": "0c59ee6db9a2be657cd2573f5a7ac54320980f39f8574379111e9d0c88ab4224"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/timechanger/TimeChangerMode.java",
+      "bytes": 277,
+      "sha256": "ffd0915a982cd16f8fe22fded8471f81cb60810085d9342b182e26b1dddd7d4e"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/timechanger/TimeChangerSettings.java",
+      "bytes": 3249,
+      "sha256": "39ac126e27f76c0d4f2db3683b7f5bea794b768edb064b7584d602766c202020"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/togglesneak/ToggleSneakConfigStore.java",
+      "bytes": 2505,
+      "sha256": "2c8163310c306f4b3a600c72fc9ed07f99b86edb9c8070ea754331c1f3b0e946"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/togglesneak/ToggleSneakSettings.java",
+      "bytes": 1519,
+      "sha256": "c0761e95a368f6a5fd07f6f1be8adb085021889af3fc7a0534d722f9185da83f"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/weatherchanger/WeatherChangerConfigStore.java",
+      "bytes": 2547,
+      "sha256": "2e21e8a38c8bc6d6d7b896257d7421dc26a5bf2d574bc69eb7307f66f75e1389"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/weatherchanger/WeatherChangerSettings.java",
+      "bytes": 2458,
+      "sha256": "a65c7983d4ab59ee515c95ba91c9a6a6f09a2c8dba116819e2df7dcfc5f15246"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/zoom/ZoomConfigStore.java",
+      "bytes": 2405,
+      "sha256": "6363422bcb053ac8774ea44632337fee613b49086002aa4d2d0ac4100bad22ac"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/modules/zoom/ZoomSettings.java",
+      "bytes": 1690,
+      "sha256": "5a9a559c5bc481a05b6f227136814043099e5ce544ac20a1189887d7d637406e"
+    },
+    {
+      "path": "fabric-mod/src/main/java/dev/renderhud/profiles/LocalProfiles.java",
+      "bytes": 16988,
+      "sha256": "d527650a3f2df6999240a92c94f2bafe03890d79979983fd0f9b90395fa8845e"
+    },
+    {
+      "path": "fabric-mod/src/main/resources/renderhud.client.mixins.json",
+      "bytes": 614,
+      "sha256": "92ba6d33ce99e93a5643826e5e395dda95864713679cf3588bfd1014aa6f3f49"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/client/MinecraftHudCanvasTest.java",
+      "bytes": 4655,
+      "sha256": "4c7c5daaff9d18bdd17e4c89be897354f0c96f2125fd3e83e5a355393fc5c865"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/client/ZoomRuntimeTest.java",
+      "bytes": 3687,
+      "sha256": "1a22a9dcb6d4c16de75310631b1b97215f95c22917058e2f2a16c6f284e4c436"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/ArmorStatusVerticalSliceTest.java",
+      "bytes": 6589,
+      "sha256": "20acfc151fcdf4bda90dec7df2f7b0e9efcd2fc81b819cb87485ebadd9b40556"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/CombatHudModulesTest.java",
+      "bytes": 6866,
+      "sha256": "d17783594b25618d14d743130936285a30dc5dc2cb56dd73e206cc756594618d"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/CoordinatesAnchorTest.java",
+      "bytes": 2296,
+      "sha256": "47293c6ff00b72b0bd52801faa565eafcaa7cc3b92684ac9838a0377ed5a376b"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/CoordinatesConfigStoreTest.java",
+      "bytes": 1750,
+      "sha256": "1329cba9c552636ef3b617d8ed9c6c6c094fa36a2ed79c06e0919fef46a7a79f"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/CoordinatesFormatterTest.java",
+      "bytes": 1444,
+      "sha256": "22fb5754e48f844a991059c58f1a15429a92170418d8d7ec757216d9a14b2504"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/CoordinatesHudLayoutTest.java",
+      "bytes": 10764,
+      "sha256": "9e11bce1f294d3a780775fb4da9a521540313ca9c2f99dfe174c2f2d7d8b03ac"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/CoordinatesHudPainterTest.java",
+      "bytes": 5895,
+      "sha256": "69a67c3a36f4336cb9fae11aa1e54579353dde967ade52539cc057a35c1d7482"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/CoordinatesRuntimeSliceTest.java",
+      "bytes": 6776,
+      "sha256": "c5bb8af50ef347f2773dce2fcd36c8b68ae87787ee5f22eef393dff03d7031cf"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/CoordinatesSettingsTest.java",
+      "bytes": 2975,
+      "sha256": "f5c842c9447403d0d07c9c535c0c1f5713ed8211287e74336b70d79f1010b288"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/CoordinatesStateConfigStoreTest.java",
+      "bytes": 767,
+      "sha256": "9348a01faecc759937bbdbb1c8b4417f6ddbe7b3950a6c437e45d8e522a1715f"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/DirectionHudVerticalSliceTest.java",
+      "bytes": 10270,
+      "sha256": "1e6ab555660ee48fee4d64cc9fa1a22ec4c0ec99b7054cd6aa9f9a4a15ec2a81"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/F3DisplayTextTest.java",
+      "bytes": 4379,
+      "sha256": "34a5ae41c10a660143d856a2df49d58a7ffbcd4c25bf439225d4328c76c97de9"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/F3DisplayVerticalSliceTest.java",
+      "bytes": 5210,
+      "sha256": "fc515045fa43f89e65a567a4ada36bfffb3501e7e830719c47504d59ee5f8abf"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/FpsHudLayoutTest.java",
+      "bytes": 8471,
+      "sha256": "6cd5e5733c65eacc5b8a1bafbc4b4a30eaf0cb7c7ccde71e06b6a506978aae30"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/FpsHudPainterTest.java",
+      "bytes": 5135,
+      "sha256": "977600e146af8505127b4e6573986a3655b923fcab2d107a4b8632f2ffe9ea7d"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/HudConfigStoreTest.java",
+      "bytes": 11424,
+      "sha256": "f762a1094d529e61473d25f377b8fc6b8137ec5c20701a1b2306f148c2ef6cd0"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/HudEditorModelTest.java",
+      "bytes": 7766,
+      "sha256": "599d5e80c65b25b33a95dcedef16ec4601f3762b0e437324dd46f69738133867"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/HudPlacementTest.java",
+      "bytes": 9275,
+      "sha256": "456c73ebbb79b40f73d0f4b0d443567ddb8add387f96de1124f80664cae87051"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/HudReanchorTest.java",
+      "bytes": 3942,
+      "sha256": "941e0d9b28bac18ff93ffc37525e58594295016a93bd9d89a9fe04bcd552c3d3"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/HudScaleConfigStoreTest.java",
+      "bytes": 1285,
+      "sha256": "56903f82f4c5b3d3a1727acae5c228f96794d6c5e75a7678b5b3ce3ae6eb6e70"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/HudScalePolicyTest.java",
+      "bytes": 6017,
+      "sha256": "f2673f2bcd803f4f8f32265cf7e60c2a0c13cd39ccedad2fc615339dea3dd244"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/HudSettingsTest.java",
+      "bytes": 5223,
+      "sha256": "9ebabd0dd280b44720ec47f9d5f7a197beca192d9fcb5312fa30d563d12b9379"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/HudVerticalSliceLifecycleTest.java",
+      "bytes": 2344,
+      "sha256": "4f3e83004f6c66b484be7c56becea95046174820e3c81de498d15db449100714"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/LocalHudPainterTest.java",
+      "bytes": 2280,
+      "sha256": "a378b720016d5ae0343867c28d6ca3d8dd10828eb1932761e6c4f59f4da7df7b"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/LocalHudVerticalSliceTest.java",
+      "bytes": 10851,
+      "sha256": "ebbe7151e67030933b77b982892e3a9e9e34c0b8365336e4a72409d1e4e53479"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/LunarTranslationsTest.java",
+      "bytes": 2307,
+      "sha256": "7858f19265122918be70b8f78a3c378058b1f350757bbd2e56acb8c46e76ecf4"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/OriginalScaledResolutionCacheTest.java",
+      "bytes": 1887,
+      "sha256": "36960925543237eb5a508c92a323d5f6e92fc1f1ef6d815004f5aae828924376"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/OriginalScaledResolutionTest.java",
+      "bytes": 4165,
+      "sha256": "96d3c6f119b4d57ec55942e8cf13da1acbb357dede613f243baf5765a2c1067a"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/core/PingHudTest.java",
+      "bytes": 4869,
+      "sha256": "1f210d2623a3ac059d150cc7262d4ca4ae74949d7fd93af9d4be2eaf6537c2a8"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/BundledWebRuntimeTest.java",
+      "bytes": 3555,
+      "sha256": "bdc217144fccb94d4366e19df8d5e2787a89a3e033680d47988a40a5cabb2141"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/LocalModuleRegistryTest.java",
+      "bytes": 4149,
+      "sha256": "2610ef9821b7de344d3db38586173ae623d2b46c2aa48a074ef33b9d5bf63f7e"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/LunarShapeGeometryTest.java",
+      "bytes": 29802,
+      "sha256": "8811b44db71fb18197afb82c03689822ab3efd5e2f7b572a4f8f6d928478609b"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/MenuBridgeHarness.java",
+      "bytes": 1422,
+      "sha256": "bf7e50687ab2292e18ff63c01041f81560e1a6864560aa129cb7169b5115de75"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/MenuBridgeTest.java",
+      "bytes": 18458,
+      "sha256": "4313fdf80f6115f44d6e9c07e711829212ed4d56561047a927cab887b66e963e"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/ModBrowserLayoutTest.java",
+      "bytes": 13648,
+      "sha256": "38f58100d2132a8aed2555b1ef09bec4ca3bb844fd0f1379bce4d5d82b1db215"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/NativeCoordinatesSettingsTest.java",
+      "bytes": 22476,
+      "sha256": "93c8e78a9a7f178671491ddea64f0a4ea351a7b470a60465b3a118171f960c62"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/NativeFpsSettingsLayoutTest.java",
+      "bytes": 35298,
+      "sha256": "8413133b9cbddc8d9d1da1430f7ceaaf90c9082599217e0d22cee7eb8139b043"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/NativeFpsSettingsTest.java",
+      "bytes": 16909,
+      "sha256": "4b178b49ad3af29455b8193fd83b2bd085d71e71aef3fe1069e03f7ddc75d55e"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/NativeMenuCheck.java",
+      "bytes": 3117,
+      "sha256": "1333350edc396edd05b8fc1c212a88989bb44852487999fb4cae8f1bfbe92bb4"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/NativeModuleSettingsLayoutTest.java",
+      "bytes": 7584,
+      "sha256": "5298336e9e35d9de715e6047ece35b5b6c6267f13c5e56a17a2e8b06bcd80332"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/ProductionRefmapTest.java",
+      "bytes": 1561,
+      "sha256": "367995c71cd8b43f97385ab053363376dac563d62cc2b3ad20d1ffabefeae800"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/SourceDerivedModuleCatalogTest.java",
+      "bytes": 7343,
+      "sha256": "eb0eaf06cf8fc6077fb1e5e4f033d9f172bac4e4b5a812c57f401b0ccc89a351"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/TestHost.java",
+      "bytes": 2519,
+      "sha256": "596e3bf79b981bd3040b6ec5f202d0ef408d179fb0394bfd82a3d0bf28a597da"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/menu/WebFrameColorsTest.java",
+      "bytes": 947,
+      "sha256": "6e7cba010069d2a44ebb06e87cd16d128f62f7a5aee914014fb3b1d981ecd6cb"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/Batch02ConfigStoresTest.java",
+      "bytes": 3730,
+      "sha256": "9423c8d570f666a5112c9dad4724a6453f6f1a57ddbe8b483378cf97c52ce7e7"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/chunkborders/ChunkBordersGeometryTest.java",
+      "bytes": 2901,
+      "sha256": "d072532930863754c9a2b689a9da7257beff53f218831e817b450f403b6c9a3e"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/cooldown/CooldownRenderPlanTest.java",
+      "bytes": 3071,
+      "sha256": "db457fbaf16303ff6e4addf0622e16a134c08d8f39dbb3c17f2ffc3b0cafd93f"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/cooldown/CooldownStoreTest.java",
+      "bytes": 1666,
+      "sha256": "4586c51740f623b9df99bf18c0405ee229e06fe7b8c866834f9011e36601d862"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/crosshair/CrosshairBitmapGeneratorTest.java",
+      "bytes": 1156,
+      "sha256": "4c57c838259c485822d47191bbcce08d4b9cdf99940a8f32468495b8a4fc3eeb"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/crosshair/CrosshairLegacyMigrationAdapterTest.java",
+      "bytes": 2196,
+      "sha256": "2b8ada49bdd3cd5fd0ccc6ff2c8c4325a7aeed2012268c0f528178aa3d297e8d"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/crosshair/CrosshairPresetsTest.java",
+      "bytes": 2751,
+      "sha256": "b770d00a258a5b7217ac03cdb0c40171d5d0d9a65ce290338d58c05b5b8f82a3"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/freelook/FreelookCameraTest.java",
+      "bytes": 3985,
+      "sha256": "29b94a0f5fd5490d67e83c12b42b49825652a0ca7a2457578afbd8d7581a9353"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/hitbox/HitboxDistanceTest.java",
+      "bytes": 447,
+      "sha256": "f7d356f2015cfd96fd90b03801f483f5478e868e5274cbf26a0f341d3fa9de84"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/hitbox/HitboxEntityFamilyTest.java",
+      "bytes": 480,
+      "sha256": "05e2d5edcbd6231437ac0742a50e884806bfa7e9861a9a838ef5171034920285"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/hitbox/HitboxLinePatternTest.java",
+      "bytes": 892,
+      "sha256": "92fde72040a10a170bbf5d6425e5a73ea9f7b4dbe41b951bafdfba6bc316c735"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/lighting/LightingConfigStoreTest.java",
+      "bytes": 1540,
+      "sha256": "26cbb846aba0da0f743caea51b3bc713be94a3857b022adb20af65d59b81f68a"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/lighting/LightingGammaTest.java",
+      "bytes": 1034,
+      "sha256": "a84da987ec79185df8564429d54e96f0cedaa87396f37e19d0264178ee15fcae"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/lighting/LightingSettingsTest.java",
+      "bytes": 650,
+      "sha256": "2f6d84d8738d1b8d6b37086a9b227f04c84db08fb34dd9ab47cc4c9c410b1179"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/lighting/LightingShaderFlowTest.java",
+      "bytes": 931,
+      "sha256": "368f6743e8b26aeaa96be643adc9dd3c6d29255e4e658879ea254e06814e9f00"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/SimpleModulesTest.java",
+      "bytes": 3292,
+      "sha256": "80a4b1bce2097de88c34cea578c976ca2fcd704782f6674ccd5190fdbd5fd9ec"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/timechanger/TimeChangerCalculatorTest.java",
+      "bytes": 1884,
+      "sha256": "947bed664d4039521c3521b41767352360bcd136a8ff2f99e559ab415dd8a53d"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/timechanger/TimeChangerClientAdapterTest.java",
+      "bytes": 3904,
+      "sha256": "2e88420059d34e6b634f2ae6ebd6ad03ad7980abfc59d5abcd8658c2c0c69c70"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/timechanger/TimeChangerConfigStoreTest.java",
+      "bytes": 2966,
+      "sha256": "953ef6a4dfe5e49dd7489d87688eee01a162ddec74f335e3da4c9b33726d9030"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/modules/timechanger/TimeChangerLifecycleTest.java",
+      "bytes": 1983,
+      "sha256": "c40c8969507c9dfd2a94701f68c61a55ea817c9eef3b211aeec21454f963e2f8"
+    },
+    {
+      "path": "fabric-mod/src/test/java/dev/renderhud/profiles/LocalProfilesTest.java",
+      "bytes": 4700,
+      "sha256": "78798952827e15f27be4f0b20da726366b794f1f1fefca35483c46fa2a2a808f"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/MEMBER-ANNOTATIONS.md",
+      "bytes": 2904,
+      "sha256": "edc993cb0916bdd42db3dfa10f930e2fd93fb31e11342121be2ff267c1683367"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/MemberAnnotationIndex.java",
+      "bytes": 71426,
+      "sha256": "4339f2054d09a0d123c550daf583a619c9a666696272e5d56f52d8fe5640c22d"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/RecordStructureAudit.java",
+      "bytes": 50717,
+      "sha256": "51811db1ee7f3c5a8f149c692bf0f648b7a1a68617f1e12e775f5283d2377e93"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/RecoveredClassVerifier.java",
+      "bytes": 73393,
+      "sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87"
+    },
+    {
+      "path": "fabric-mod/tools/deobfuscation/TypeAnnotationAudit.java",
+      "bytes": 48436,
+      "sha256": "09ebadd1df3761d7b1d9b27663fcd4ea065a9e8f0f749015778a99ed5a725bc3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5844,
+      "sha256": "5802632889d62a81246c705abc6a753f55462f1492e14ce2a32c66b31abb7c29"
+    }
+  ],
+  "preservation": {
+    "pinned_files": 325,
+    "unchanged": 325,
+    "drift": [],
+    "timing": "Audit-script entry-to-exit only, after initial exploration."
+  },
+  "assertions": 3671
+}

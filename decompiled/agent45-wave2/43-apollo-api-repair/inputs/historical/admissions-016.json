@@ -1,0 +1,64 @@
+{
+  "schema": "append-only-recovery-admission-v1",
+  "status": "ADMITTED_WITH_PRESERVED_QUALIFICATIONS",
+  "previous": {
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-015.json",
+    "sha256": "0e0124eeeefe21e0a7af4bd14e2330f67db9cf079f050f861605284e3988c45b",
+    "bytes": 3945,
+    "ordinary": 326,
+    "adapted": 326,
+    "union": 652
+  },
+  "contribution": {
+    "scope": "events-payload-v10",
+    "path": "decompiled/roundtrip-candidates/events-payload-v10/accepted-classes.json",
+    "sha256": "9fd7a821ecf525408990a4c732768a7bd068c3fc14e2b08529baac8b86e515ea",
+    "new_ordinary": 5,
+    "new_adapted": 6,
+    "new_union": 11,
+    "complete_source_units": 2,
+    "duplicate_identities": []
+  },
+  "reviewed_evidence": [
+    {
+      "path": "decompiled/roundtrip-candidates/review-events-payload-v10-independent/AUDIT.md",
+      "sha256": "e0d50cef4f103c8398d97eeffb286ed5fb9425a5d59a0f1daba1cd2d0e4abccc",
+      "bytes": 8512
+    },
+    {
+      "path": "decompiled/roundtrip-candidates/review-events-payload-v10-independent/pins.json",
+      "sha256": "7811e12d03d7cbebc520b29c97a0e1214f5da6738e7f5325777063a45e3f910c",
+      "bytes": 105899
+    }
+  ],
+  "coordinator_checks": {
+    "seals": [
+      {
+        "schema": "coordinator-recovery-seal-check-v1",
+        "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+        "inventory": "decompiled/roundtrip-candidates/events-payload-v10/inventory.json",
+        "inventory_sha256": "94e717e37774f817ec2d6bf839eb66e9a3993e69d556518d8dcc64bbedb5c9e2",
+        "owned_paths": [
+          "decompiled/roundtrip-candidates/events-payload-v10",
+          "fabric-mod/build/events-payload-v10"
+        ],
+        "files": 256,
+        "bytes": 35126721,
+        "qualification": "Current file integrity and explicit ownership completeness only; compiler, strict-match, source-fidelity and runtime claims come only from separately pinned evidence."
+      }
+    ],
+    "pinned_evidence_references": 2,
+    "disjoint_union": true,
+    "proof_review": "Independently rehashed all 305 paths in review-events-payload-v10-independent/pins.json and the audit report; independently verified the complete 256-file candidate seal. Reconstructed the v9 baseline and v10 admissions 001-015 from their contribution manifests and verified hashes, totals and zero duplicate identities. The proposed 5 ordinary + 6 adapted identities are disjoint from the 652-class admitted set. The independent audit reconciled both complete source-owner closures, original JAR members and hashes, compiler inputs, emission archives, saved receipts and strict rows; the final namespace-restored strict report is 11 MATCH, 0 MISMATCH, 0 UNRESOLVED, while H3 raw is 5 MATCH/6 MISMATCH. No compiler, transform, verifier, target or client was rerun for this admission.",
+    "native_measurements_replayed": 0
+  },
+  "current": {
+    "ordinary": 331,
+    "adapted": 332,
+    "union": 663
+  },
+  "main_jar_classes": 17432,
+  "whole_client_readiness": "UNKNOWN",
+  "qualifications": "Two complete source units: five ordinary and six adapted. Preserve H1 compile failure, H2 raw 4 MATCH/7 MISMATCH and H2 restored 9 MATCH/2 MISMATCH; H3 raw full-scope 5 MATCH/6 MISMATCH; only the complete namespace-restored H3 scope passes 11/11. The six-class owner requires the existing candidate-only namespace adapter. Some source/orientation reads preceded first script pins, so current hashes are not retrospective timing proof; direct Node helper-wrapper numeric exits were unavailable. Structural equality does not establish original source-text identity, runtime equivalence, JVM verification, standalone buildability, or whole-client readiness. Whole-client readiness remains UNKNOWN.",
+  "qualification": "The independent audit recommends admission with preserved qualifications. Structural class recovery is not proof of runtime behavior, source-text identity or a complete client build."
+}

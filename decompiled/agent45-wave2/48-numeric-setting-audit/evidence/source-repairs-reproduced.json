@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "owner": "com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/CCIHRCIHIIRIRCCRORROORHRRRICCC",
+  "rawSha256": "75a9f93ab2ccf8f9c260f0ea173febdd4993eae1bc003852127c9a769462acee",
+  "finalSha256": "264ceb0a0aad129684a0f30068b4eb76fd97e7ee5ad88e56e378b6d4d2edc73b",
+  "exactPriorStagesReproduced": [
+    "repaired01",
+    "repaired02",
+    "repaired03"
+  ],
+  "changes": [
+    {
+      "label": "original generic Signature bound",
+      "occurrences": 1,
+      "old": "<T extends Number>",
+      "replacement": "<T extends Number & Comparable<T>>"
+    },
+    {
+      "label": "let javac generate the original bridge shape",
+      "occurrences": 1,
+      "old": "    @Override\n    public /* synthetic */ void RCOOHCHOIROIOIOHIOHIHIOOIRHOOR(Object object) {\n        this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((Number)object);\n    }\n",
+      "replacement": ""
+    },
+    {
+      "label": "compiler implementation method-name view",
+      "occurrences": 1,
+      "old": "public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(T t2) {",
+      "replacement": "@Override\n    public void RCOOHCHOIROIOIOHIOHIHIOOIRHOOR(T t2) {"
+    },
+    {
+      "label": "restore erased generic invocation casts",
+      "occurrences": 3,
+      "old": "this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this.OOOIOHCCCRHHIIRHHIORRIOIRORICO(",
+      "replacement": "this.RCOOHCHOIROIOIOHIOHIHIOOIRHOOR(this.<T>OOOIOHCCCRHHIIRHHIORRIOIRORICO("
+    },
+    {
+      "label": "Float erasure cast",
+      "occurrences": 1,
+      "old": "super.RCOOHCHOIROIOIOHIOHIHIOOIRHOOR(Float.valueOf(f))",
+      "replacement": "super.RCOOHCHOIROIOIOHIOHIHIOOIRHOOR((T)Float.valueOf(f))"
+    },
+    {
+      "label": "Double erasure cast",
+      "occurrences": 1,
+      "old": "super.RCOOHCHOIROIOIOHIOHIHIOOIRHOOR(d)",
+      "replacement": "super.RCOOHCHOIROIOIOHIOHIHIOOIRHOOR((T)Double.valueOf(d))"
+    },
+    {
+      "label": "Codec erasure cast",
+      "occurrences": 3,
+      "old": "return Codec.",
+      "replacement": "return (Codec<T>)(Codec<?>)Codec."
+    },
+    {
+      "label": "qualify original utility against inherited type shadow",
+      "occurrences": 3,
+      "old": "return CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.",
+      "replacement": "return (Codec<T>)(Codec<?>)com.moonsworth.lunar.client.util.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC."
+    },
+    {
+      "label": "original branch-local numeric assignments",
+      "occurrences": 1,
+      "old": "        Number number = clazz == Integer.class ? (Number)((int)Math.round(d)) : (Number)(clazz == Float.class ? (Number)Float.valueOf(d.floatValue()) : (Number)(clazz == Byte.class ? (Number)((byte)Math.round(d)) : (Number)(clazz == Long.class ? (Number)Math.round(d) : (Number)(clazz == Short.class ? (Number)((short)Math.round(d)) : (Number)d))));",
+      "replacement": "        Number number;\n        if (clazz == Integer.class) {\n            number = Integer.valueOf((int)Math.round(d));\n        } else if (clazz == Float.class) {\n            number = Float.valueOf(d.floatValue());\n        } else if (clazz == Byte.class) {\n            number = Byte.valueOf((byte)Math.round(d));\n        } else if (clazz == Long.class) {\n            number = Long.valueOf(Math.round(d));\n        } else if (clazz == Short.class) {\n            number = Short.valueOf((short)Math.round(d));\n        } else {\n            number = d;\n        }"
+    },
+    {
+      "label": "retain original CHECKCAST Number at conversion pc116",
+      "occurrences": 1,
+      "old": "return (K)number;",
+      "replacement": "return (K)(Object)number;"
+    }
+  ],
+  "noInventedMethods": true,
+  "compilerMethodIdentityView": true,
+  "booleanSourceReadForCompilation": false,
+  "sourceIdentityClaim": false
+}

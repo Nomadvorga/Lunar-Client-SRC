@@ -1,0 +1,661 @@
+{
+  "task": 26,
+  "ownerDirectory": "decompiled/agent45-wave2/26-particles-motion-flow",
+  "status": "NEW_BOUNDED_STATIC_PROOF",
+  "newProofObtained": true,
+  "primaryModule": "MOTION_BLUR",
+  "originalJarSha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "boundaries": [
+    {
+      "id": "MOTION_BLUR_PENDING_UPDATE_SCREEN_AND_WORLD_GATES",
+      "newProof": true,
+      "confidence": "HIGH_STATIC",
+      "finding": "Both setting callbacks set the pending flag; the event pending path bypasses screen/other-effect checks. The apply world guard returns before clearing the flag.",
+      "offsets": {
+        "applyWorld": [
+          0,
+          3,
+          6,
+          8,
+          9
+        ],
+        "event": [
+          45,
+          48,
+          52,
+          56,
+          59,
+          66,
+          78,
+          81,
+          84,
+          86,
+          89
+        ],
+        "optionCallbacks": [
+          1,
+          2,
+          9,
+          14,
+          18,
+          21
+        ]
+      },
+      "methods": [
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO/OICHIRCRICRRCCOCCIRIIOCOOHOHCR;)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 409,
+          "evidenceLastLine": 472
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "IIOIIHIICRCHCIHHRHOROIROCHOCIO",
+          "descriptor": "()V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 564,
+          "evidenceLastLine": 703
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 704,
+          "evidenceLastLine": 742
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "OCOCOCCRHCHOHCCHOROCHRHOIIIIRR",
+          "descriptor": "(Ljava/lang/Integer;)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 797,
+          "evidenceLastLine": 820
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 773,
+          "evidenceLastLine": 796
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(FLcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 821,
+          "evidenceLastLine": 851
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC",
+          "name": "HIRRCRCOOCOCCIIHOOIOCCIICIRROO",
+          "descriptor": "()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;",
+          "evidence": "evidence/world-reference.javap.txt",
+          "evidenceFirstLine": 974,
+          "evidenceLastLine": 992
+        }
+      ]
+    },
+    {
+      "id": "MOTION_BLUR_SINGLE_LOAD_CALL_AND_IOEXCEPTION_EXIT",
+      "newProof": true,
+      "confidence": "HIGH_STATIC",
+      "finding": "Pending flag clears before one three-identifier bridge load; IOException from [19,54) branches to 57, logs, and returns at 64 without uniform updates or local retry. Provider fallback policy remains unknown.",
+      "offsets": [
+        9,
+        13,
+        16,
+        30,
+        32,
+        37,
+        39,
+        44,
+        46,
+        49,
+        57,
+        59,
+        61,
+        64
+      ],
+      "methods": {
+        "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+        "name": "IIOIIHIICRCHCIHHRHOROIROCHOCIO",
+        "descriptor": "()V",
+        "evidence": "evidence/motion-module.javap.txt",
+        "evidenceFirstLine": 564,
+        "evidenceLastLine": 703
+      }
+    },
+    {
+      "id": "MOTION_BLUR_DEFAULT_UNIFORM_FACTOR_MODE_TUPLE",
+      "newProof": true,
+      "confidence": "HIGH_STATIC",
+      "finding": "Literal value=5 and type=V3 produce Phosphor (0.5f,2.0f,0.0f); the archived core fragment shader consumes factor from r and mode from g. Persisted settings and runtime variant are not proved.",
+      "defaultTuple": [
+        0.5,
+        2.0,
+        0.0
+      ],
+      "offsets": {
+        "setter": [
+          6,
+          8,
+          15,
+          30,
+          33,
+          34,
+          35
+        ],
+        "enumIds": [
+          9,
+          25,
+          41
+        ],
+        "constructor": [
+          12,
+          16,
+          20,
+          38
+        ],
+        "factor": [
+          65,
+          81,
+          90,
+          112,
+          115,
+          119,
+          133,
+          145,
+          150
+        ]
+      },
+      "methods": [
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "<init>",
+          "descriptor": "()V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 358,
+          "evidenceLastLine": 398
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "IIOIIHIICRCHCIHHRHOROIROCHOCIO",
+          "descriptor": "()V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 564,
+          "evidenceLastLine": 703
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 704,
+          "evidenceLastLine": 742
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 773,
+          "evidenceLastLine": 796
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(FLcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 821,
+          "evidenceLastLine": 851
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "evidence": "evidence/motion-type.javap.txt",
+          "evidenceFirstLine": 192,
+          "evidenceLastLine": 228
+        }
+      ],
+      "resourceEvidence": "evidence/resources/assets/minecraft/shaders/program/lunar_motionblur_core.fsh"
+    },
+    {
+      "id": "MOTION_BLUR_ENABLED_DISPATCH_TO_UNOWNED_SHADER_STOP",
+      "newProof": true,
+      "confidence": "HIGH_STATIC",
+      "finding": "Shared enabled dispatcher invokes updateEnabled before the override. False plus shader-active triggers stopUseShader without motion-owner/name check.",
+      "offsets": {
+        "dispatcher": [
+          321,
+          378,
+          384,
+          385
+        ],
+        "hook": [
+          1,
+          13,
+          18,
+          30,
+          35
+        ]
+      },
+      "methods": [
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "HIHIOORROORIICRIHCRIIHRRHIRHOR",
+          "descriptor": "(Z)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 538,
+          "evidenceLastLine": 563
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 704,
+          "evidenceLastLine": 742
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 773,
+          "evidenceLastLine": 796
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HIHIOORROORIICRIHCRIIHRRHIRHOR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(FLcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+          "evidence": "evidence/motion-module.javap.txt",
+          "evidenceFirstLine": 821,
+          "evidenceLastLine": 851
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OHICCRROROHOORIOHHOIHIHHIRCOHC",
+          "name": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+          "descriptor": "(Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;Z)V",
+          "evidence": "evidence/enabled-dispatch.javap.txt",
+          "evidenceFirstLine": 312,
+          "evidenceLastLine": 646
+        }
+      ]
+    },
+    {
+      "id": "PARTICLE_DEFAULT_IDENTIFIER_NOT_SUCCESSFUL_TEXTURE_LOAD",
+      "newProof": true,
+      "confidence": "HIGH_STATIC_BOUNDED",
+      "finding": "Generic particle definition constructs/stores a default identifier; constructor copies it to texture. Original archive has no default_particles entry. No file-read, successful load, downstream missing-texture fallback, or linkage to PARTICLE_CHANGER is proved.",
+      "offsets": {
+        "initializer": [
+          10,
+          12,
+          14,
+          17
+        ],
+        "staticSetter": [
+          1
+        ],
+        "constructor": [
+          18,
+          21
+        ],
+        "untransformedIdentifierFactory": [
+          0,
+          4,
+          7
+        ]
+      },
+      "methods": [
+        {
+          "owner": "com/moonsworth/lunar/client/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+          "name": "<init>",
+          "descriptor": "()V",
+          "evidence": "evidence/particle-definition.javap.txt",
+          "evidenceFirstLine": 416,
+          "evidenceLastLine": 456
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "evidence": "evidence/particle-definition.javap.txt",
+          "evidenceFirstLine": 1041,
+          "evidenceLastLine": 1058
+        },
+        {
+          "owner": "com/moonsworth/lunar/client/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO",
+          "name": "CHHOCHRCRRORIOIHOOCCCHIHRIHROC",
+          "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;)V",
+          "evidence": "evidence/particle-definition.javap.txt",
+          "evidenceFirstLine": 457,
+          "evidenceLastLine": 468
+        },
+        {
+          "owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR",
+          "name": "create",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;",
+          "evidence": "evidence/identifier-bridge.javap.txt",
+          "evidenceFirstLine": 156,
+          "evidenceLastLine": 177
+        }
+      ],
+      "successfulLoadProven": false,
+      "downstreamFallbackProven": false,
+      "particleChangerLinkProven": false
+    }
+  ],
+  "measurements": {
+    "originalClassesDisassembled": 7,
+    "selectedMethods": 16,
+    "staticChecks": 114,
+    "staticChecksPassed": 114,
+    "staticChecksFailed": 0,
+    "originalArchiveEntries": 18610,
+    "matchingArchiveEntries": 14,
+    "copiedMotionTextResources": 13,
+    "defaultParticleArchiveMatches": 0,
+    "existingRegistrationRows": 1,
+    "exactDirectRendererInheritanceRows": 0,
+    "artifactBytesExcludingResult": 764127.0
+  },
+  "evidence": [
+    "REPORT.md",
+    "evidence/input-manifest.json",
+    "evidence/related-inputs.json",
+    "evidence/method-map.json",
+    "evidence/archive-resources.json",
+    "evidence/verification.json",
+    "evidence/existing-registration.txt",
+    "evidence/renderer-direct-implementations.txt"
+  ],
+  "commandsActuallyRun": [
+    {
+      "outcome": "FAILED: Python not installed; no target code executed",
+      "command": "python -c <bounded original archive inventory; exact source recorded in REPORT.md>"
+    },
+    {
+      "command": "& ./decompiled/agent45-wave2/26-particles-motion-flow/collect-proof.ps1",
+      "executions": 3,
+      "outcome": "SUCCESS; seven javap commands and exit codes in final input-manifest.json"
+    },
+    {
+      "outcome": "SUCCESS: 114/114 saved static evidence checks",
+      "command": "& ./decompiled/agent45-wave2/26-particles-motion-flow/verify-proof.ps1"
+    },
+    {
+      "outcome": "Creates this result only after validating saved proof results and artifact paths",
+      "command": "& ./decompiled/agent45-wave2/26-particles-motion-flow/finalize-result.ps1"
+    }
+  ],
+  "limitations": [
+    "Static call/argument/control-flow proof is not runtime activation.",
+    "Three load identifiers are arguments of one abstract bridge call; selection and fallback implementation unresolved.",
+    "Identifier factory contains an untransformed throw stub.",
+    "Bundled shader presence is not load/upload success.",
+    "Particle default texture consumer/fallback and linkage to PARTICLE_CHANGER unresolved.",
+    "No source recovery, emitted class comparison, runtime, framebuffer, or whole-client readiness claim."
+  ],
+  "nextAction": "Inspect the applicable supplied renderer transformation/provider for bridge$loadPostEffectShader and bridge$getShaderGroupName, if available; independently trace the generic particle texture consumer.",
+  "safety": {
+    "dependenciesInstalled": false,
+    "networkUsed": false,
+    "gitWrites": false,
+    "targetExecuted": false,
+    "sharedFilesEdited": false,
+    "nestedAgentsUsed": false
+  },
+  "changedFiles": [
+    "decompiled/agent45-wave2/26-particles-motion-flow/collect-proof.ps1",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/archive-resources.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/enabled-dispatch.javap.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/enabled-dispatch.source.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/existing-registration.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/existing-resource-guide.source.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/identifier-bridge.javap.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/identifier-bridge.source.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/input-manifest.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/javap-version.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/method-map.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/motion-module.javap.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/motion-module.source.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/motion-type.javap.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/particle-default-constructor.source.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/particle-default-static.source.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/particle-definition.javap.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/related-inputs.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/renderer-bridge.javap.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/renderer-bridge.source.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/renderer-direct-implementations.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/post_effect/lunar_motionblur_core_v1_21_5.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/post_effect/lunar_motionblur_core_v1_21_6.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/post_effect/lunar_motionblur_core_v1_21_9.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/post_effect/lunar_motionblur_core.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/post/lunar_motionblur_core.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/post/lunar_motionblur.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/program/lunar_motionblur_core.fsh",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/program/lunar_motionblur_core.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/program/lunar_motionblur.fsh",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/program/lunar_motionblur.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/v1_21_2/program/lunar_motionblur_core.fsh",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/v1_21_2/program/lunar_motionblur_core.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/v1_21_6/program/lunar_motionblur_core.fsh",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/verification.json",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/world-reference.javap.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/evidence/world-reference.source.txt",
+    "decompiled/agent45-wave2/26-particles-motion-flow/finalize-result.ps1",
+    "decompiled/agent45-wave2/26-particles-motion-flow/REPORT.md",
+    "decompiled/agent45-wave2/26-particles-motion-flow/verify-proof.ps1",
+    "decompiled/agent45-wave2/26-particles-motion-flow/result.json"
+  ],
+  "artifactHashes": [
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/collect-proof.ps1",
+      "bytes": 9949,
+      "sha256": "d085c3eae26a7f173c92b090a97bc183d8f373694fff38868885fdad84bcbf1a"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/archive-resources.json",
+      "bytes": 6498,
+      "sha256": "abb3b83814b324b90d6570bf99830642d9722c81408f940dcd50251165205b2f"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/enabled-dispatch.javap.txt",
+      "bytes": 69862,
+      "sha256": "90113ff39178d689d6425b327453fa20a99955de3f1e65ca6bd344dd1fc5f28f"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/enabled-dispatch.source.txt",
+      "bytes": 6298,
+      "sha256": "91d65d9fcda88d87dd435fec1b570f9bd2b496829e7c13b9ac9959b8d75e054b"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/existing-registration.txt",
+      "bytes": 1957,
+      "sha256": "07f4188617c0aa3d8d9ad2703c002085ccb3e69c6ed4b72382ec981477791349"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/existing-resource-guide.source.txt",
+      "bytes": 286,
+      "sha256": "fe336376e11b3c90e5ba77416c3a08c5e1e40b940ab47534f20ab6fe2102af52"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/identifier-bridge.javap.txt",
+      "bytes": 28230,
+      "sha256": "5b0706ef9af90d50da23a046ee9c047d10ce553565f3828a5b6cfa7655e3e00f"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/identifier-bridge.source.txt",
+      "bytes": 5809,
+      "sha256": "d2ae1d7f4c99fe7d58e52f1c8b945063433ecbff92ecc5621d14b232adfd4da9"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/input-manifest.json",
+      "bytes": 10948,
+      "sha256": "412d4fa893415a873f1302a520c1a46bc233d0f4352b9764baf0b542998d6cd8"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/javap-version.txt",
+      "bytes": 8,
+      "sha256": "515c1f2f71e7a50c1f550a61a8a30755c83426fd0db47cc721ee8c2e0c118daf"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/method-map.json",
+      "bytes": 103697,
+      "sha256": "bc83b929addf6e7274fe6cebfed697a4abb06897d8e0308d782b3afbc2b11887"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/motion-module.javap.txt",
+      "bytes": 96353,
+      "sha256": "a18465d48f25d183aab95b51f41dd5bf662bdf95f081bf6d8ba4ee1fdeeafaca"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/motion-module.source.txt",
+      "bytes": 7438,
+      "sha256": "2272a76bbe4c850a17a0f76ec8a85d177d8dfcdff46ff21880661dbc4e8a9aa6"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/motion-type.javap.txt",
+      "bytes": 22127,
+      "sha256": "2567be8ff00397dd344696f18072dbe56a1e535afd1a505d0cc2f3dabb196419"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/particle-default-constructor.source.txt",
+      "bytes": 3412,
+      "sha256": "db97efd832b6a4ebe178214e75a286a9ad8115a716e73c4a3f81c1d90e91dc9e"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/particle-default-static.source.txt",
+      "bytes": 2307,
+      "sha256": "67999fe8c1354a43dfab3f66f3571f3b4956bbcc1431e479bf7bb96367652a00"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/particle-definition.javap.txt",
+      "bytes": 93718,
+      "sha256": "6df29171aeab93582b5ea2370da1903a661545790997e521a043721803bd4780"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/related-inputs.json",
+      "bytes": 1091,
+      "sha256": "9df52f2869455ed056e6eb75fd51923b1d03b8aa0dec1e7123d37b04c806f1e1"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/renderer-bridge.javap.txt",
+      "bytes": 8984,
+      "sha256": "f646faa0617c0ca960b1d75b99f067c4f6623c90632c48918f32c8925896cf66"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/renderer-bridge.source.txt",
+      "bytes": 511,
+      "sha256": "c96db57693f1d2c290b8188cff8b2ee2026546804ef139ba7675cda90f9d9c60"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/renderer-direct-implementations.txt",
+      "bytes": 244,
+      "sha256": "3a9d0fc375aff32d89e5e23cea43280e0f7dac87d800556c2cc6a30c7596f044"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/post_effect/lunar_motionblur_core_v1_21_5.json",
+      "bytes": 1620,
+      "sha256": "615c073dc871e09682a2208613c6e8d8407e474d4c7c6cf080d0b740c9e6df73"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/post_effect/lunar_motionblur_core_v1_21_6.json",
+      "bytes": 1644,
+      "sha256": "9c339f55c2cf8abb0331f0b248e4567c885c22e082f18b72d7148fbb7a4d506b"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/post_effect/lunar_motionblur_core_v1_21_9.json",
+      "bytes": 1661,
+      "sha256": "af6c0104946c2993814d362a266c8c2d23f10dfdc3e001655122baa6b7c42dfc"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/post_effect/lunar_motionblur_core.json",
+      "bytes": 793,
+      "sha256": "323507374ac4ca30fd2b41f5f9270f3e7eb7b3b21df265d133e4bcde59b1c68f"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/post/lunar_motionblur_core.json",
+      "bytes": 634,
+      "sha256": "2bfb4b3b3389983572d6096a66193064bd4cd63f9349e8cc0b0232e233277d5e"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/post/lunar_motionblur.json",
+      "bytes": 596,
+      "sha256": "4df37305baf1bb9a910f36729f7313d96c200620468a475c8205c727b77d209d"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/program/lunar_motionblur_core.fsh",
+      "bytes": 822,
+      "sha256": "9b81de1f867266f5c4688f09e32996e1949c4afae4fc4cdedc63dd70c2d8f867"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/program/lunar_motionblur_core.json",
+      "bytes": 698,
+      "sha256": "1c3c92e7b9cbc6c17835a826ebe9da9ae6fb5d608363654250bfa8dc488d64a3"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/program/lunar_motionblur.fsh",
+      "bytes": 824,
+      "sha256": "426152add4513dc13e65703bea02f3ee4457e88a2a351b27885d59312a1d9883"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/program/lunar_motionblur.json",
+      "bytes": 693,
+      "sha256": "83bd0e6cad0a57d3c025c9c8fd63dc18671bccc2ad9e9cb4f8801e5da21259d8"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/v1_21_2/program/lunar_motionblur_core.fsh",
+      "bytes": 854,
+      "sha256": "e806a82556aa9792b497c401af687ce73225628262e401debe9f6cc4fb83268a"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/v1_21_2/program/lunar_motionblur_core.json",
+      "bytes": 739,
+      "sha256": "9a5a5a775f0eecd9e60e61327dcc1a8039ea07c82b90d74a47335db6560ae129"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/resources/assets/minecraft/shaders/v1_21_6/program/lunar_motionblur_core.fsh",
+      "bytes": 900,
+      "sha256": "2de3a7c94b7eb0e4f50ce50c74e781617e907c6960d2c29b0e1854f39d96e652"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/verification.json",
+      "bytes": 17820,
+      "sha256": "67e4da64dfabaf728795c5593e3ba4a719e74b3a1e1fce996d2a388ed89dbe48"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/world-reference.javap.txt",
+      "bytes": 213671,
+      "sha256": "d6b9020b6581f9e08cfb976a5ad0efcd2739acaf3a875159dfaf72b9faa52b85"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/evidence/world-reference.source.txt",
+      "bytes": 734,
+      "sha256": "3a9f0765d4af031caff204eaca7185c49c8deb0da5cca24de2b397ec880c92be"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/finalize-result.ps1",
+      "bytes": 9593,
+      "sha256": "f143e17c7e3dc5be75fbb824cc09201d055bc711ecde49518eac2baa30360752"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/REPORT.md",
+      "bytes": 16873,
+      "sha256": "dbcfb663030a3e3d6589b79d39a78c4a395102e4a8c2bba2b4337b07f3719c0d"
+    },
+    {
+      "path": "decompiled/agent45-wave2/26-particles-motion-flow/verify-proof.ps1",
+      "bytes": 13231,
+      "sha256": "218bd69c07b903e0ad87836c945bcc717462b255dff320de12c6f0502c3dd1cd"
+    }
+  ],
+  "selfHashOmitted": true
+}

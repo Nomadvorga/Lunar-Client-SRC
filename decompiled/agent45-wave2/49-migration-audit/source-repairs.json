@@ -1,0 +1,21 @@
+{
+  "repairs": [
+    {
+      "slot": 24,
+      "old": "        if (!(jsonObject = jsonObject.getAsJsonObject(\"options\")).has(\"barColor\")) {",
+      "replacement": "        jsonObject = jsonObject.getAsJsonObject(\"options\");\n        if (!jsonObject.has(\"barColor\")) {"
+    },
+    {
+      "slot": 25,
+      "old": "        JsonObject jsonObject2;\n",
+      "replacement": ""
+    },
+    {
+      "slot": 25,
+      "old": "        JsonObject jsonObject3 = jsonObject2 = jsonObject.has(\"options\") ? jsonObject.getAsJsonObject(\"options\") : null;",
+      "replacement": "        JsonObject jsonObject2 = jsonObject.has(\"options\") ? jsonObject.getAsJsonObject(\"options\") : null;"
+    }
+  ],
+  "independently_reconstructed": true,
+  "worker_repaired_bytes_reproduced": true
+}

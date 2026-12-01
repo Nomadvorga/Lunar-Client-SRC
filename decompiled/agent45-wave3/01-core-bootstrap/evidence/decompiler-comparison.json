@@ -1,0 +1,95 @@
+{
+  "qualification": "Static source comparison only; compilation produced no bytecode for strict comparison.",
+  "sources": [
+    {
+      "variant": "cfr-readable",
+      "source": "decompiled/agent45-wave3/01-core-bootstrap/sources/cfr-readable/com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.java",
+      "exists": true,
+      "sha256": "025165f161a76e0721e0f56612fadc96e22f5925dab2540b7c1c4c0e91d2a7e0",
+      "bytes": 7275
+    },
+    {
+      "variant": "cfr-raw",
+      "source": "decompiled/agent45-wave3/01-core-bootstrap/sources/cfr-raw/com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.java",
+      "exists": true,
+      "sha256": "1cc5a553ccf797b9f6edee454b1d8fcdd3f37a8093af26038fa5fbe20703c350",
+      "bytes": 7275
+    },
+    {
+      "variant": "vineflower",
+      "source": "decompiled/agent45-wave3/01-core-bootstrap/sources/vineflower/com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.java",
+      "exists": true,
+      "sha256": "6b27bb363d76e86b2547cf5db0e5baf0c8f1c24fb4141694d93495082f7111af",
+      "bytes": 6373
+    }
+  ],
+  "cfr_readable_equals_raw": false,
+  "syntax_differences": [
+    "CFR uses explicit enclosing-owner qualification, explicit generic constructor arguments, and super() calls; Vineflower generally elides them.",
+    "CFR includes an empty static initializer; Vineflower omits it.",
+    "Local and lambda parameter names differ; both retain the no-op executor lambda and Runnable::run."
+  ],
+  "control_flow_observations": [
+    {
+      "method": "tick()V",
+      "cfr": "Cancellation and completed one-shot branches use continue; the final branch decrements the counter.",
+      "vineflower": "Nested else branches guard the same run/reset, completion/removal and decrement operations.",
+      "original_receipt": "javap-owner",
+      "qualification": "Corresponding operations observed statically; no compiled equivalence claim."
+    },
+    {
+      "method": "shutdown()V",
+      "cfr": "Scheduler shutdown, 100ms await and timeout logging precede executor shutdown, 100ms await and timeout logging.",
+      "vineflower": "The same operation ordering and both unhandled checked calls.",
+      "original_receipt": "javap-owner",
+      "original_offsets": [
+        17,
+        49
+      ],
+      "source_call_lines": {
+        "cfr_readable": [
+          72,
+          76
+        ],
+        "cfr_raw": [
+          72,
+          76
+        ],
+        "vineflower": [
+          66,
+          73
+        ]
+      }
+    },
+    {
+      "method": "HHOROIOROHOCRHCRCCCHORRCIORIRI(Ljava/lang/Runnable;)Z",
+      "cfr": "Dispatch and false return under the stage-context predicate; final true return.",
+      "vineflower": "The true return is in an explicit else branch.",
+      "original_receipt": "javap-owner"
+    }
+  ],
+  "complete_scope": [
+    "com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH.class",
+    "com/moonsworth/lunar/client/util/IOOIRIRICCIHRCHRIRIROHIRHICROH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class"
+  ],
+  "compile_variants": [
+    {
+      "variant": "cfr-readable",
+      "compiler_exit": 1,
+      "diagnostic_count": 2,
+      "emitted": []
+    },
+    {
+      "variant": "cfr-raw",
+      "compiler_exit": 1,
+      "diagnostic_count": 2,
+      "emitted": []
+    },
+    {
+      "variant": "vineflower",
+      "compiler_exit": 1,
+      "diagnostic_count": 2,
+      "emitted": []
+    }
+  ]
+}

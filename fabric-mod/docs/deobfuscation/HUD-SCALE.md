@@ -8,10 +8,13 @@ with exact original identities, arithmetic and proof limits.
 
 **The running Fabric HUD now captures the original scaled-resolution inputs and
 refreshes a cached resolution on the client tick/resize lifecycle.** Raw AUTO and
-high-DPI settings are persisted in `renderhud-scale.json`; `MinecraftHudCanvas`
-applies the recovered global render transform and grid/compensation hook. The
-pure model remains the proof boundary for constructor arithmetic, while native
-screen predicates and exact input dispatch are still adapter-level limitations.
+high-DPI settings are persisted in `renderhud-scale.json`; the Fabric adapter
+uses its `OriginalScaledResolutionCache` to cache its own resolution model.
+`MinecraftHudCanvas` uses the resolved position grid and module scale. Production
+call sites pass `compensateGlobalScale=false`, so the canvas does **not** apply
+the recovered global render transform. The pure model remains the proof boundary
+for constructor arithmetic, while native screen predicates and exact input
+dispatch are still adapter-level limitations.
 A large-factor compatibility discrepancy was found and corrected with a
 failing-then-passing regression below.
 
@@ -378,8 +381,9 @@ callbacks. The source and Code evidence of a settings-driven cache assignment
 does not establish every constructor call site, resize producer, startup ordering,
 cache owner, frame-to-frame freshness, suppression-field writer, or full
 render/input/matrix lifetime. These remain explicit gaps, including for AUTO
-and high-DPI behavior. No original scaled-resolution cache is installed by the
-Fabric compatibility adapter.
+and high-DPI behavior. The Fabric adapter has a separate
+`OriginalScaledResolutionCache` implementation, but does not install or reuse
+the original client's cache object.
 
 ## Actual Fabric integration and compatibility boundaries
 
@@ -388,14 +392,14 @@ The implementation inspected is:
 | Port file | Lines | Current role |
 | --- | --- | --- |
 | [HudScalePolicy.java](../../src/main/java/dev/renderhud/core/HudScalePolicy.java) | **13–17**, **29–41**, **48–101** | Raw/resolved modes, input contract, decisions, evaluator, gate/ratio helpers and explicit compatibility factory |
-| [MinecraftHudCanvas.java](../../src/client/java/dev/renderhud/client/MinecraftHudCanvas.java) | **16–58** | Consume the cached decision; apply global scale, effective module scale, alignment grid and compensation hook |
-| [MinecraftHudScaleRuntime.java](../../src/client/java/dev/renderhud/client/MinecraftHudScaleRuntime.java) | **20–88** | Capture window/options, refresh the original resolution cache, resolve AUTO/OFF/MODS/ALL and high-DPI gate |
+| [MinecraftHudCanvas.java](../../src/client/java/dev/renderhud/client/MinecraftHudCanvas.java) | **16–58** | Consume the cached decision; apply effective module scale and alignment grid; compensation hook is disabled at production call sites |
+| [MinecraftHudScaleRuntime.java](../../src/client/java/dev/renderhud/client/MinecraftHudScaleRuntime.java) | **20–88** | Capture window/options, refresh the port's resolution cache from original-style inputs, resolve AUTO/OFF/MODS/ALL and high-DPI gate |
 | [RenderHudClient.java](../../src/client/java/dev/renderhud/client/RenderHudClient.java) | **80–170** | Refresh scale lifecycle on tick/render; pass cached resolution/decision to FPS and Coordinates |
 | [HudPlacement.java](../../src/main/java/dev/renderhud/core/HudPlacement.java) | **51–59** | `pixelAligned` validates its factor, rounds using double products and stores float positions |
 
 For supported ordinary Minecraft GUI factors, the compatibility constructor still
 produces `Decision(1.0f, n)`, corresponding to original G's ALL branch at r = n.
-The live adapter additionally refreshes `OriginalScaledResolutionCache` from
+The live adapter additionally refreshes its `OriginalScaledResolutionCache` from
 framebuffer dimensions, GUI-scale and high-DPI settings, then routes both render
 and alignment through that decision. The separate `HudScaleConfigStore` keeps raw
 AUTO/high-DPI values instead of collapsing AUTO to ALL.
@@ -432,7 +436,8 @@ or a real Fabric window ever chooses such a large factor.
 Other boundaries are intentional representational differences: model input
 exceptions replace no original validation; one stable snapshot replaces repeated
 global reads; a separate `usable()` guard is introduced for geometry consumers;
-and the runtime selects Minecraft units explicitly. Treating any of these as
+and the live adapter resolves its persisted raw mode/high-DPI snapshot.
+`minecraftUnits` remains an explicit compatibility factory. Treating any of these as
 original null/nonfinite guards or full native-scale restoration would overstate
 the recovered behavior.
 

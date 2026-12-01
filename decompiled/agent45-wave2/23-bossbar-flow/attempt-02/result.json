@@ -1,0 +1,111 @@
+{
+  "task": 23,
+  "topic": "bossbar-flow",
+  "attempt": "attempt-02",
+  "status": "NEW_STATIC_PROOF",
+  "new_proof_obtained": true,
+  "scope": "Bossbar cancellation callback arguments, shared HUD delivery operands, external-entry reference retention, eligibility-time counter mutation, live RGB draw arguments, and bounded health delivery limits",
+  "owned_directory": "decompiled/agent45-wave2/23-bossbar-flow/attempt-02",
+  "preserved_partial_directory": "decompiled/agent45-wave2/23-bossbar-flow",
+  "baseline_context": {
+    "identities": 667,
+    "manifest": "admissions-017",
+    "source": "user retry instructions",
+    "independently_recounted": false,
+    "recovery_or_admission_changes": 0
+  },
+  "original_jar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "toolchain": {
+    "javap": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/javap.exe",
+    "version": "21.0.11",
+    "options": ["-p", "-c", "-s", "-l", "-v", "-classpath", "lunar-original.jar"],
+    "compiler_invoked": false,
+    "target_classes_emitted": 0,
+    "strict_comparison": "not applicable: flow task; no recovered class emitted"
+  },
+  "verification": {
+    "status": "PASS",
+    "original_owners": 12,
+    "assertion_groups": 43,
+    "exact_pc_instruction_assertions": 164,
+    "failed_groups": 0,
+    "evidence": "evidence/static-assertions.json",
+    "source_class_and_capture_hashes": "evidence/owners.json",
+    "input_hashes": "evidence/input-manifest.json",
+    "verified_inventory": "verified-inventory.json",
+    "inventory_excludes_itself": true,
+    "historical_failures_retained": ["evidence/static-assertions.failed-01.json", "evidence/static-assertions.failed-02.json"]
+  },
+  "facts": [
+    {
+      "id": "cancellation-argument",
+      "proof": "Constructor binds exact event Class and captured module receiver; callback contains only aload_1, iconst_1, setCancelled(Z)V, return. The inherited handle default pushes priority 100.",
+      "pcs": {"constructor_class": 120, "consumer_producer": 123, "registration": 128, "callback_setCancelled": 2, "priority_constant": 3},
+      "assertions": ["module-registers-own-receiver", "cancel-true-without-option-reads", "default-registration-priority-100", "callback-shape-and-original-bootstrap-handle"],
+      "runtime_delivery_proven": false
+    },
+    {
+      "id": "retained-entry-lifetime",
+      "proof": "Non-preview eligibility clears the module list, iterates externally supplied entries, validates before decrement, and adds the same slot-3 entry reference after calling its decrement helper. Preview returns before all refresh/mutation. Counter -1 suppresses the setter.",
+      "pcs": {"preview_return": 5, "clear": 13, "provider_list": 21, "predicate": 53, "decrement_helper": 89, "same_reference_add": 100, "decrement_setter": 16},
+      "assertions": ["preview-does-not-refresh-or-age", "accept-before-aging-and-retain-same-reference", "counter-acceptance-predicate", "counter-minus-one-sentinel-preserved"],
+      "cadence_proven": false,
+      "concurrency_or_getter_stability_proven": false
+    },
+    {
+      "id": "live-render-operands",
+      "proof": "The original invokeinterface at PC 207 receives retained entry, matrix, X, rowY+9, R, G, B. Each custom channel getter receives X+rowY; RGB normalization is established in the original color setting methods.",
+      "callee_owner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "callee_member": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "callee_descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFFF)V",
+      "assertions": ["live-entry-draw-is-matrix-x-yplus9-rgb", "live-rgb-read-at-current-x-plus-row-y", "red-channel-normalized", "green-channel-normalized", "blue-channel-normalized"],
+      "concrete_receiver_resolved": false,
+      "health_argument_supplied_here": false
+    },
+    {
+      "id": "separate-text-color",
+      "proof": "Live text uses the optional provider's getBossTextColor(I)I with white 16777215; absent provider falls back to white. The original interface default returns its input. Component draw receives this integer independently of bar RGB.",
+      "assertions": ["text-color-separate-optional-provider", "text-provider-receives-white-default", "default-text-provider-passthrough", "live-text-bridge-receives-component-centeredxy-color-shadow"]
+    }
+  ],
+  "measurements": {
+    "selected_references": 284,
+    "selected_inheritance_rows": 4,
+    "selected_methods": 32,
+    "selected_fields": 13,
+    "selected_bootstrap_rows": 24,
+    "selected_existing_registration_sites": 2,
+    "display_methods_checked_for_direct_float_accessor_calls": 11,
+    "display_direct_entry_interface_calls": 7,
+    "display_direct_entry_float_accessor_calls": 0,
+    "existing_index_direct_event_new_sites": 0,
+    "existing_index_direct_entry_implementors": 0
+  },
+  "runtime": {
+    "target_execution": false,
+    "native_execution": false,
+    "activation_proven": false,
+    "event_delivery_proven": false,
+    "health_rendering_proven": false,
+    "framebuffer_parity_proven": false
+  },
+  "changed_files": {
+    "exact_listing": "verified-inventory.json#/files",
+    "all_paths_relative_to": "decompiled/agent45-wave2/23-bossbar-flow/attempt-02",
+    "all_listed_files_new_in_this_attempt": true,
+    "shared_files_modified": [],
+    "parent_partial_files_modified_by_retry": [],
+    "additional_inventory_file": "verified-inventory.json"
+  },
+  "commands": "COMMANDS.md and evidence/commands.txt",
+  "limits": "LIMITS.md",
+  "migration24": "EXCLUDED_ALREADY_DOCUMENTED",
+  "network_used": false,
+  "private_data_accessed": false,
+  "nested_agents_spawned": false,
+  "next_action": "Trace a repository-provided version adapter/transformation implementing the boss-entry interface and emitting/checking the cancellation event, with concrete health storage/fill arithmetic. Do not infer runtime activation from the present static path."
+}

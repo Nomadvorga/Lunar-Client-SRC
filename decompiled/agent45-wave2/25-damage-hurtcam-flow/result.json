@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "task": 25,
+  "topic": "damage-hurtcam-flow",
+  "status": "STATIC_GATING_RESOLVED",
+  "newProofObtained": true,
+  "satisfiedTaskBranch": "HIT_COLOR gating argument",
+  "hurtCamExternalProviderResolved": false,
+  "runtimeActivationProven": false,
+  "sourceRecoveryOrAdmissionClaimed": false,
+  "report": "decompiled/agent45-wave2/25-damage-hurtcam-flow/REPORT.md",
+  "scope": {
+    "ownedDirectory": "decompiled/agent45-wave2/25-damage-hurtcam-flow/",
+    "sharedFilesEdited": false,
+    "nestedAgents": false,
+    "networkUsed": false,
+    "targetExecuted": false,
+    "nativeOrServiceExecuted": false,
+    "dependenciesInstalled": false
+  },
+  "originalJar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "baseline": {
+    "inspected": [
+      "decompiled/agent45-wave2/README.md",
+      "fabric-mod/docs/deobfuscation/README.md",
+      "fabric-mod/docs/deobfuscation/REMAINING-MODULE-FLOWS.md:37,42,101-110",
+      "fabric-mod/docs/deobfuscation/roundtrip/hud-modules-v8.md:23,31-32,53-55",
+      "fabric-mod/docs/generated/native-module-traces.csv:19,28,31"
+    ],
+    "separateVisualEffectsGuideFound": false,
+    "noveltyScope": "Beyond the exact available local baselines; coordinator visual-effects guide was not located and its overlap remains unknown."
+  },
+  "findings": [
+    {
+      "id": "hit-color-overlay-precedence",
+      "confidence": "HIGH_STATIC",
+      "summary": "Overlay.isEnabled AND disableDamageOverlay controls an early return before HIT_COLOR enablement: int -16777216; four float helpers 1,1,1,0. With gate false and HIT_COLOR disabled, helpers preserve caller input.",
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "method": "HIICRROROOHOHROORCHHCIIRRCIORC",
+      "descriptor": "(I)I",
+      "offsets": [25, 28, 31, 33, 40, 44, 47, 50, 51, 53],
+      "evidence": [
+        "evidence/hit_color.javap.txt",
+        "evidence/overlay.javap.txt",
+        "evidence/method-facts.json",
+        "sources/hit_color.java.txt:42-105",
+        "sources/overlay.java.txt:107,327-328"
+      ],
+      "limits": "External version-specific renderer consumers and final color-packing/render interpretation are unresolved. Float helpers have no singleton/registry null guard."
+    },
+    {
+      "id": "glint-argument-excludes-hit-color-armor",
+      "confidence": "HIGH_STATIC",
+      "summary": "All three explicit main-JAR glint-event factories pass ITEM and a null fourth/entity argument. Constructor field stores/accessors connect those arguments to the HIT_COLOR callback, which requires EQUIPPED_ARMOR, non-null living bridge, shouldColorArmor, and positive hurt/death time. Those three factories cannot trigger its cancellation.",
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "method": "HRIIORRRCCIIHRRIOHOHHIHROCIOHI",
+      "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI;)V",
+      "offsets": [1, 4, 7, 11, 14, 18, 21, 27, 34, 39, 44, 48, 55, 60, 63],
+      "factoryArgumentOffsets": {"itemEnum": 4, "nullArgumentsTwoThroughFive": [7, 8, 9, 10], "matrixArgument": 11, "constructorCall": 12},
+      "fullFactoryAndEnclosingDescriptors": "evidence/METHODS.md and evidence/selected-lambda-links.csv",
+      "evidence": [
+        "evidence/glint_event.javap.txt:75-98",
+        "evidence/held_cosmetic.javap.txt:425-457,521-533",
+        "evidence/cosmetic.javap.txt",
+        "evidence/reference-measurements.json",
+        "evidence/selected-lambda-links.csv",
+        "sources/hit_color.java.txt:25-35",
+        "sources/glint_event.java.txt:31-34,47-50,63-70",
+        "sources/held_cosmetic.java.txt:179-192",
+        "sources/cosmetic.java.txt:167-170,269-272"
+      ],
+      "limits": "Actual external equipped-armor event construction, generic module lifecycle enabled gate, execution priority and final engine-layer effects remain unknown."
+    }
+  ],
+  "separatePaths": {
+    "hurtCam": "Camera intensity helper only; reused baseline computation, no new external consumer proof.",
+    "damageTint": "Local-health vignette and heartbeat; kept separate and no new scheduling/render-lifecycle claim made.",
+    "hitColor": "Overlay-gated color helpers and equipped-armor glint cancellation predicate; new findings are static gates/arguments."
+  },
+  "measurements": {
+    "indexedMainJarClasses": 17432,
+    "indexFailures": 0,
+    "wholeJarReferenceRows": 1139661,
+    "referenceIndexBytes": 569468608,
+    "referenceIndexSha256": "114fd44d2131c45a372fce54b5db68366723a667e517e3adfca572ff5a801d52",
+    "disassembledOriginalClasses": 10,
+    "unmodifiedSourceSnapshots": 9,
+    "selectedReferenceRows": 2885,
+    "exactMethodDescriptorOffsetFacts": 14,
+    "selectedLambdaRows": 4,
+    "explicitGlintEventConstructorSites": 3,
+    "explicitHurtIntensityInvocationSites": 0,
+    "externalHitColorOwnerInvocations": 3,
+    "explicitExternalHitColorColorHelperInvocations": 0,
+    "emittedOrAdmittedClasses": 0
+  },
+  "tooling": {
+    "javapVersion": "21.0.11",
+    "jdk": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot",
+    "options": ["-classpath", "lunar-original.jar", "-p", "-s", "-c"],
+    "executedScripts": [
+      "& './decompiled/agent45-wave2/25-damage-hurtcam-flow/collect-evidence.ps1'",
+      "& './decompiled/agent45-wave2/25-damage-hurtcam-flow/analyze-evidence.ps1'"
+    ],
+    "commandsDetail": "evidence/commands.txt; REPORT.md measurements section",
+    "diagnostics": [
+      "Python executable unavailable (Windows Store shim); no Python used.",
+      "Initial collector console projection showed nulls from Select-Object on OrderedDictionary. Saved measurement JSON was correct; console projection was corrected and saved data read back.",
+      "No compilation, strict comparison, target loading or target execution performed."
+    ],
+    "verification": "evidence/verification.json"
+  },
+  "unknowns": [
+    "Exact separate visual-effects baseline guide unavailable in this checkout; coordinator overlap comparison still needed.",
+    "Version-specific external HURT_CAM camera consumer/provider.",
+    "Version-specific EQUIPPED_ARMOR glint-event producer with a living entity.",
+    "Actual external callers and packing/rendering semantics of HIT_COLOR int/float helpers.",
+    "Generic subscription lifecycle enabled guard, priority order, runtime event delivery and final entity-layer cancellation scope.",
+    "Damage Tint event cadence, heartbeat cleanup, shader interaction and framebuffer parity remain separate existing unknowns."
+  ],
+  "nextAction": "Compare these specific gate/argument findings against the coordinator's visual-effects guide, then inspect supplied version-specific armor/camera hook inputs for the unresolved external producers/consumers.",
+  "changedFiles": [
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/REPORT.md",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/result.json",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/collect-evidence.ps1",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/analyze-evidence.ps1",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/commands.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/cosmetic.javap.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/damage_tint.javap.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/glint_event.javap.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/glint_kind.javap.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/held_cosmetic.javap.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/hit_color.javap.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/hurt_cam.javap.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/input-manifest.json",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/method-facts.json",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/METHODS.md",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/old_glint.javap.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/overlay.javap.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/reference-measurements.json",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/registry.javap.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/selected-lambda-links.csv",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/selected-reference-locations.json",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/selected-references.csv",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/evidence/verification.json",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/sources/cosmetic.java.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/sources/damage_tint.java.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/sources/glint_event.java.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/sources/held_cosmetic.java.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/sources/hit_color.java.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/sources/hurt_cam.java.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/sources/old_glint.java.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/sources/overlay.java.txt",
+    "decompiled/agent45-wave2/25-damage-hurtcam-flow/sources/registry.java.txt"
+  ]
+}

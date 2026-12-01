@@ -1,0 +1,142 @@
+{
+  "schema": "coordinator-wave3-review-23-v1",
+  "status": "PASS",
+  "before": {
+    "ordinary": 336,
+    "adapted": 346,
+    "union": 682
+  },
+  "projection": {
+    "ordinary": 359,
+    "adapted": 346,
+    "union": 705
+  },
+  "inventory_checks": [
+    {
+      "schema": "coordinator-recovery-seal-check-v1",
+      "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+      "inventory": "decompiled/agent45-wave3/07-event-payload-batch/inventory.json",
+      "inventory_sha256": "3b38f311fcff674c53b4452c93e2bdc38271593a4dac20792de8f58436da4398",
+      "owned_paths": [
+        "decompiled/agent45-wave3/07-event-payload-batch"
+      ],
+      "files": 143,
+      "bytes": 15374094,
+      "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+    },
+    {
+      "inventory": "decompiled/agent45-wave3/17-chat-text-batch/inventory.json",
+      "files": 313,
+      "bytes": 43011756,
+      "inventory_sha256": "37503ed9ac263e2b37e6bceda5c4e94c2cd5c91f4ceac63f579596dc4289ecad"
+    },
+    {
+      "schema": "coordinator-recovery-seal-check-v1",
+      "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+      "inventory": "decompiled/agent45-wave3/25-module-event-batch/inventory.json",
+      "inventory_sha256": "37129b3f288868bcf0859a0266d0e138f8a13554c955b205cf9725a67433c8b7",
+      "owned_paths": [
+        "decompiled/agent45-wave3/25-module-event-batch"
+      ],
+      "files": 69,
+      "bytes": 3647607,
+      "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+    },
+    {
+      "schema": "coordinator-recovery-seal-check-v1",
+      "status": "INTEGRITY_AND_COMPLETENESS_PASS",
+      "inventory": "decompiled/agent45-wave3/25-module-event-batch/build-inventory.json",
+      "inventory_sha256": "501776ffd82bd1a1ca57ff9835b6d01f6c0c1b19398d76b2b1349fff9eba06e1",
+      "owned_paths": [
+        "fabric-mod/build/agent45-wave3/25-module-event-batch"
+      ],
+      "files": 27,
+      "bytes": 71414638,
+      "qualification": "Current file integrity and explicit ownership completeness only; no compiler, structural-match, historical timing or source-fidelity admission is implied."
+    }
+  ],
+  "original_jar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "head020": {
+    "path": "decompiled/agent45-wave2/52-buffered-stream-recovery/admitted-identities-head020.json",
+    "bytes": 178046,
+    "sha256": "a31129c17912d7a34500b12271e510f9dc003e8b191c8af17d27a31a9b5f8305"
+  },
+  "selected_entries": 23,
+  "singleton_closures": 23,
+  "original_closure_check": {
+    "path": "decompiled/agent45-wave3/coordinator-review-23/original-closure-check.json",
+    "bytes": 6653,
+    "sha256": "9bbe1fb78144f7a784e88f9d7f92b0c34143844c6131fdc6bd9999b5182af9cd"
+  },
+  "disjoint_admission_entries": true,
+  "disjoint_admission_owners": true,
+  "reservation_reconciliation": {
+    "historical_v9": {
+      "path": "decompiled/roundtrip-candidates/cycle-v9-coordination/reserved-inputs.json",
+      "bytes": 237499,
+      "sha256": "1af9d1e5955c3447f9461da4c34e9eda0d631501c02bd299a332d65acf15272a",
+      "overlaps": [
+        "com/lunarclient/apollo/mods/impl/ModBossbar.class"
+      ]
+    },
+    "snapshot_v11": {
+      "path": "decompiled/roundtrip-candidates/cycle-v11-coordination/reserved-inputs.json",
+      "bytes": 266845,
+      "sha256": "546ffb162d46a0ebc34923ecadccbd43c76afbc7f8557c95ecb7492db69c98fc",
+      "overlaps": [],
+      "baseline": {
+        "ordinary": 303,
+        "adapted": 319,
+        "union": 622,
+        "whole_client_readiness": "UNKNOWN"
+      }
+    },
+    "note": "One Task17 ModBossbar entry appears in the older v9 reservation snapshot. It is absent from the v11 unadmitted/reserved sets and current admissions-020/head020; retained as historical provenance and reconciled rather than hidden."
+  },
+  "verifier_results": [
+    {
+      "label": "current",
+      "report": {
+        "path": "decompiled/agent45-wave3/coordinator-review-23/current-strict.json",
+        "bytes": 1780558,
+        "sha256": "137e729cd5e1fd707f539db4036e4bd9b28208cd89cdb387ac7fd0e519020e76"
+      },
+      "command": {
+        "path": "decompiled/agent45-wave3/coordinator-review-23/current-strict.command.json",
+        "bytes": 741,
+        "sha256": "942cab3fd7d72a87bfd101fe42cbe744917f181aedc48e2c809d5c6cacb83de0"
+      },
+      "selected": 23,
+      "matched": 23,
+      "mismatched": 0,
+      "unresolved": 0,
+      "target_classes_loaded_or_executed": false
+    },
+    {
+      "label": "historical",
+      "report": {
+        "path": "decompiled/agent45-wave3/coordinator-review-23/historical-strict.json",
+        "bytes": 1780558,
+        "sha256": "79ffe955787f022ab6166aa75f9ee599e56a4ae2ee4cca75bea15a31d5367175"
+      },
+      "command": {
+        "path": "decompiled/agent45-wave3/coordinator-review-23/historical-strict.command.json",
+        "bytes": 856,
+        "sha256": "b5cc8c8de755554bc8ece4aba970ef0e7390999e9379d94a18f1bb6395f3f4cf"
+      },
+      "selected": 23,
+      "matched": 23,
+      "mismatched": 0,
+      "unresolved": 0,
+      "target_classes_loaded_or_executed": false
+    }
+  ],
+  "coordinator_compiler_replays": 0,
+  "coordinator_strict_replays": 2,
+  "target_executions": 0,
+  "runtime_proof": false
+}

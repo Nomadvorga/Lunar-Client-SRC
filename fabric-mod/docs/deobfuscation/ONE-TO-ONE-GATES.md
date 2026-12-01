@@ -78,11 +78,12 @@ evidence.
 
 **Current result and blocker**
 
-`docs/deobfuscation/HUD-SCALE.md` says the pure model is tested, while runtime
-uses explicit ALL-style Minecraft GUI units/grid and does not wire original
-AUTO, high-DPI settings, cache lifecycle, callbacks, or global transform. The
-documented scale cases therefore do not close one-to-one scale parity. The
-original framebuffer comparison and original cache/runtime evidence are open.
+`docs/deobfuscation/HUD-SCALE.md` records that runtime persists/resolves AUTO and
+high-DPI settings, refreshes its own resolution cache, and uses the resolved
+position grid. Production renderers pass `compensateGlobalScale=false`, so the
+canvas does not apply the recovered global transform. Native cache/callback
+parity and original framebuffer comparison remain open; the implemented adapter
+does not close one-to-one scale parity.
 
 ### 2. Editor, drag, snap, reanchor, and save
 

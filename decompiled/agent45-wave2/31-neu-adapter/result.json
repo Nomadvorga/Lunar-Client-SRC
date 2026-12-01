@@ -1,0 +1,125 @@
+{
+  "task": 31,
+  "topic": "neu-adapter",
+  "status": "COMPLETED_UNRESOLVED",
+  "module_id": "neu",
+  "identity_status": "UNMATCHED",
+  "native_owner": null,
+  "new_identity_proof_obtained": false,
+  "new_static_boundary_evidence_obtained": true,
+  "new_registration_links": 0,
+  "baseline": {
+    "apollo_modules": 92,
+    "candidate_constructor_links": 89,
+    "unmatched_ids": ["neu", "sba", "uhc-overlay"],
+    "shared_outputs_modified": false
+  },
+  "owned_directory": "decompiled/agent45-wave2/31-neu-adapter",
+  "exact_changed_files_manifest": "artifact-manifest.json",
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "measurements": {
+    "reference_rows_scanned": 1139661,
+    "classes_indexed": 17432,
+    "registry_constructor_sites": 107,
+    "registry_constructor_owners": 107,
+    "previous_candidate_links": 89,
+    "other_constructor_sites": 18,
+    "literal_getId_returns": 107,
+    "independent_javap_getId_checks": 18,
+    "normalized_neu_matches": 0,
+    "neu_incoming_index_references": 1,
+    "concrete_availability_setter_references": 3,
+    "ordinary_availability_setter_caller_owners": 1,
+    "original_bootstrap_blocks_verified": 3,
+    "successful_javap_invocations": 33
+  },
+  "findings": [
+    {
+      "id": "schema_only_reference",
+      "confidence": "high_static",
+      "owner": "com/lunarclient/apollo/mods/Mods",
+      "method": "<clinit>",
+      "descriptor": "()V",
+      "offset": 452,
+      "opcode": "ldc",
+      "target_owner": "com/lunarclient/apollo/mods/impl/ModNeu",
+      "conclusion": "Only indexed incoming ModNeu reference is an Apollo schema class literal, not native construction.",
+      "evidence": ["index-neuAll.csv", "javap/neu.txt", "javap/apolloInventory.txt", "javap/apolloManager.txt"]
+    },
+    {
+      "id": "registry_ids_excluded",
+      "confidence": "high_static_bounded",
+      "owner": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC",
+      "method": "OOOCIICRRROIHORCROOOOOIRIHCHRO",
+      "descriptor": "()Ljava/util/Set;",
+      "id_method": "getId",
+      "id_descriptor": "()Ljava/lang/String;",
+      "other_constructor_offsets": [1320, 1338, 1354, 1372, 1386, 1400, 1414, 1436, 1451, 1469, 1483, 1497, 1511, 1525, 1539, 1582, 1601, 1620],
+      "normalization": "UPPER_UNDERSCORE to LOWER_HYPHEN; all IDs validated as uppercase ASCII letters, digits and underscores",
+      "conclusion": "All 107 constructed owners return literal IDs; zero normalize to neu, including all 18 owners outside prior candidate links.",
+      "evidence": ["registry-constructors.csv", "registry-id-bytecode.json", "registry-id-normalization.json", "registry-unlinked-summary.csv", "javap/registry-unlinked-getId.txt", "javap/registry.txt"]
+    },
+    {
+      "id": "exact_option_dispatch",
+      "confidence": "high_static_bounded",
+      "owner": "com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lcom/lunarclient/apollo/option/Option;Ljava/lang/Object;)V",
+      "offsets": {"option_path": 1, "registry_set": 21, "predicate": 31, "filter": 36, "consumer": 47, "for_each": 52, "telemetry_tail": 78},
+      "predicate_method": "OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "predicate_descriptor": "(Ljava/lang/String;Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Z",
+      "predicate_offsets": {"native_getId": 8, "case_format_to": 13, "equalsIgnoreCase": 16},
+      "bootstrap_indices": [13, 14],
+      "conclusion": "Observed option handler scans normalized native IDs and has no neu-specific alias or external fallback. Its unconditional tail is feature-adoption telemetry.",
+      "evidence": ["javap/apolloAdapter.txt", "javap/selected-bootstrap.txt", "index-selected-bootstrap.csv", "javap/adoption-telemetry.txt"]
+    },
+    {
+      "id": "availability_filters_existing_entries",
+      "confidence": "high_static",
+      "owner": "com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "method": "ROIOOIHCHOICRHIOIICRIIHCOCCORR",
+      "descriptor": "()Ljava/util/Set;",
+      "offsets": {"population": 1, "predicate": 6, "remove_if": 11, "initialize_survivors": 24, "metadata_hook": 31},
+      "conclusion": "Availability removal operates after construction. Only ordinary direct caller of the two concrete module-name setters passes replaymod; two additional callers are builder bridges.",
+      "evidence": ["javap/registryBase.txt", "javap/availabilityBuilder.txt", "javap/replay-availability.txt", "index-availabilityModuleCallers.csv", "javap/selected-bootstrap.txt"]
+    },
+    {
+      "id": "external_hasModule_body_absent",
+      "confidence": "high_static_input_boundary",
+      "owner": "com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC",
+      "method": "hasModule",
+      "descriptor": "(Ljava/lang/String;)Z",
+      "offset": 10,
+      "target_owner": "com/moonsworth/lunar/ichor/CRIHCRIRROOHHOHCCHOCIICHHIRRHR",
+      "target_name": "hasModule",
+      "target_descriptor": "(Ljava/lang/String;)Z",
+      "target_in_main_classes_index": false,
+      "target_in_original_jar": false,
+      "conclusion": "Pipeline implementation is absent from the supplied main JAR and its class index; no neu adapter identity follows from this call.",
+      "evidence": ["javap/utility.txt", "external-boundary.json", "index-hasModule.csv", "index-pipelineIncoming.csv"]
+    }
+  ],
+  "commands": {
+    "successful_analysis": [
+      "node 'decompiled/agent45-wave2/31-neu-adapter/investigate.mjs'",
+      "node 'decompiled/agent45-wave2/31-neu-adapter/complete-evidence.mjs'"
+    ],
+    "javap_commands_and_exit_statuses": ["commands.json", "supplemental-commands.json"],
+    "validation": "node 'decompiled/agent45-wave2/31-neu-adapter/verify-artifacts.mjs'",
+    "earlier_failures": [
+      "Python unavailable; switched to Node without installing dependencies.",
+      "First complete-evidence.mjs run rejected leading-digit IDs before writing outputs; exact 3D_SKINS and 2D_ITEMS values were inspected, validation shape corrected, and rerun succeeded."
+    ]
+  },
+  "evidence_manifests": ["input-manifest.json", "source-manifest.json", "supplemental-manifest.json", "artifact-manifest.json"],
+  "validation_evidence": "validation.json",
+  "caveats": [
+    "No new native neu identity or registration proof was obtained.",
+    "Static operands and literal-return extraction do not prove runtime activation, installed external modules, or source recovery.",
+    "Subsequent mutations of the exposed native registry set and every external callback were not exhaustively audited.",
+    "The concrete setter caller count does not resolve all interface or reflective dispatch.",
+    "Genesis Ichor sources have different obfuscated identities; no exact version/hash bridge was established.",
+    "No target client/classes, native libraries, services, network operations, or nested agents were executed."
+  ],
+  "next_action": "Locate a repository-supplied version-matched Ichor/runtime or NEU adapter input, establish exact class hashes and owners, then trace explicit neu registration and option-control forwarding. Keep neu UNMATCHED until that evidence exists."
+}

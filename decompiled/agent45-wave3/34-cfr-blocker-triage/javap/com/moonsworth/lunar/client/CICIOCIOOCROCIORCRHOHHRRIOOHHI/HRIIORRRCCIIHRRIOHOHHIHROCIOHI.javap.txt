@@ -1,0 +1,152 @@
+public interface com.moonsworth.lunar.client.CICIOCIOOCROCIORCRHOHHRRIOOHHI.HRIIORRRCCIIHRRIOHOHHIHROCIOHI {
+  public static final com.moonsworth.lunar.client.CICIOCIOOCROCIORCRHOHHRRIOOHHI.HRIIORRRCCIIHRRIOHOHHIHROCIOHI EMPTY;
+    descriptor: Lcom/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+
+  public abstract java.util.Optional<com.moonsworth.lunar.client.CICIOCIOOCROCIORCRHOHHRRIOOHHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC> lookupRedirect(com.moonsworth.lunar.client.CICIOCIOOCROCIORCRHOHHRRIOOHHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+    descriptor: (Lcom/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Ljava/util/Optional;
+
+  public static com.moonsworth.lunar.client.CICIOCIOOCROCIORCRHOHHRRIOOHHI.HRIIORRRCCIIHRRIOHOHHIHROCIOHI createDnsSrvRedirectHandler();
+    descriptor: ()Lcom/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+    Code:
+         0: ldc           #6                  // String com.sun.jndi.dns.DnsContextFactory
+         2: invokestatic  #34                 // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+         5: pop
+         6: new           #23                 // class java/util/Hashtable
+         9: dup
+        10: invokespecial #39                 // Method java/util/Hashtable."<init>":()V
+        13: astore_1
+        14: aload_1
+        15: ldc           #9                  // String java.naming.factory.initial
+        17: ldc           #6                  // String com.sun.jndi.dns.DnsContextFactory
+        19: invokevirtual #40                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        22: pop
+        23: aload_1
+        24: ldc           #10                 // String java.naming.provider.url
+        26: ldc           #8                  // String dns:
+        28: invokevirtual #40                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        31: pop
+        32: aload_1
+        33: ldc           #7                  // String com.sun.jndi.dns.timeout.retries
+        35: ldc           #2                  // String 1
+        37: invokevirtual #40                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        40: pop
+        41: new           #27                 // class javax/naming/directory/InitialDirContext
+        44: dup
+        45: aload_1
+        46: invokespecial #43                 // Method javax/naming/directory/InitialDirContext."<init>":(Ljava/util/Hashtable;)V
+        49: astore_0
+        50: goto          64
+        53: astore_1
+        54: ldc           #3                  // String Failed to initialize SRV redirect resolved, some servers might not work
+        56: aload_1
+        57: invokestatic  #33                 // Method com/moonsworth/lunar/client/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        60: getstatic     #28                 // Field EMPTY:Lcom/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+        63: areturn
+        64: aload_0
+        65: invokedynamic #51,  0             // InvokeDynamic #0:lookupRedirect:(Ljavax/naming/directory/InitialDirContext;)Lcom/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+        70: areturn
+      Exception table:
+         from    to  target type
+             0    50    53   Class java/lang/Throwable
+      LineNumberTable:
+        line 23: 0
+        line 24: 6
+        line 25: 14
+        line 26: 23
+        line 27: 32
+        line 28: 41
+        line 32: 50
+        line 29: 53
+        line 30: 54
+        line 31: 60
+        line 34: 64
+
+  private static java.util.Optional lambda$createDnsSrvRedirectHandler$1(javax.naming.directory.InitialDirContext, com.moonsworth.lunar.client.CICIOCIOOCROCIORCRHOHHRRIOOHHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+    descriptor: (Ljavax/naming/directory/InitialDirContext;Lcom/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Ljava/util/Optional;
+    Code:
+         0: aload_1
+         1: invokevirtual #32                 // Method com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.getPort:()I
+         4: sipush        25565
+         7: if_icmpne     108
+        10: new           #27                 // class javax/naming/directory/InitialDirContext
+        13: dup
+        14: aload_0
+        15: invokevirtual #46                 // Method javax/naming/directory/InitialDirContext.getEnvironment:()Ljava/util/Hashtable;
+        18: invokespecial #43                 // Method javax/naming/directory/InitialDirContext."<init>":(Ljava/util/Hashtable;)V
+        21: astore_2
+        22: aload_2
+        23: aload_1
+        24: invokevirtual #31                 // Method com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.getHost:()Ljava/lang/String;
+        27: invokedynamic #52,  0             // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        32: iconst_1
+        33: anewarray     #17                 // class java/lang/String
+        36: dup
+        37: iconst_0
+        38: ldc           #4                  // String SRV
+        40: aastore
+        41: invokevirtual #45                 // Method javax/naming/directory/InitialDirContext.getAttributes:(Ljava/lang/String;[Ljava/lang/String;)Ljavax/naming/directory/Attributes;
+        44: astore_3
+        45: aload_2
+        46: invokevirtual #44                 // Method javax/naming/directory/InitialDirContext.close:()V
+        49: aload_3
+        50: ldc           #11                 // String srv
+        52: invokeinterface #50,  2           // InterfaceMethod javax/naming/directory/Attributes.get:(Ljava/lang/String;)Ljavax/naming/directory/Attribute;
+        57: astore        4
+        59: aload         4
+        61: ifnull        104
+        64: aload         4
+        66: invokeinterface #49,  1           // InterfaceMethod javax/naming/directory/Attribute.get:()Ljava/lang/Object;
+        71: invokevirtual #35                 // Method java/lang/Object.toString:()Ljava/lang/String;
+        74: ldc           #1                  // String
+        76: iconst_4
+        77: invokevirtual #36                 // Method java/lang/String.split:(Ljava/lang/String;I)[Ljava/lang/String;
+        80: astore        5
+        82: new           #12                 // class com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC
+        85: dup
+        86: aload         5
+        88: iconst_3
+        89: aaload
+        90: aload         5
+        92: iconst_2
+        93: aaload
+        94: invokestatic  #30                 // Method com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.RICIHICOHHHCIHOHOIHHRRHCRRCRRC:(Ljava/lang/String;)I
+        97: invokespecial #29                 // Method com/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC."<init>":(Ljava/lang/String;I)V
+       100: invokestatic  #42                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       103: areturn
+       104: goto          108
+       107: astore_2
+       108: invokestatic  #41                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+       111: areturn
+      Exception table:
+         from    to  target type
+            10   103   107   Class java/lang/Throwable
+      LineNumberTable:
+        line 35: 0
+        line 38: 10
+        line 39: 22
+        line 40: 45
+        line 42: 49
+        line 43: 59
+        line 44: 64
+        line 45: 82
+        line 49: 104
+        line 47: 107
+        line 52: 108
+
+  private static java.util.Optional lambda$static$0(com.moonsworth.lunar.client.CICIOCIOOCROCIORCRHOHHRRIOOHHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+    descriptor: (Lcom/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)Ljava/util/Optional;
+    Code:
+         0: invokestatic  #41                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+         3: areturn
+      LineNumberTable:
+        line 16: 0
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: invokedynamic #53,  0             // InvokeDynamic #2:lookupRedirect:()Lcom/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+         5: putstatic     #28                 // Field EMPTY:Lcom/moonsworth/lunar/client/CICIOCIOOCROCIORCRHOHHRRIOOHHI/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+         8: return
+      LineNumberTable:
+        line 16: 0
+}

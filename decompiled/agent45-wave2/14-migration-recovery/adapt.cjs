@@ -1,0 +1,34 @@
+'use strict';
+const {fs,path,own,build,jdk21,targets,abs,rel,pin,json,write,save,run,files} = require('./lib.cjs');
+const deps = ['asm-9.8.jar','asm-tree-9.8.jar','asm-analysis-9.8.jar'].map(n=>abs('decompiled/roundtrip-candidates/apollo-api-frame-v5/dependencies/'+n));
+const source = abs('fabric-mod/tools/deobfuscation/PruneDeadFrameLocals.java');
+const toolClasses = path.join(build,'tool-classes/pruner');
+const input = path.join(build,'repaired/classes');
+const output = path.join(build,'pruned/classes');
+const snapshot = path.join(build,'pruned-input.tsv');
+const audit = path.join(build,'pruning.json');
+const java = path.join(jdk21,'bin/java.exe');
+const raw = json(path.join(own,'evidence/repaired-strict-summary.json'));
+if(raw.selected!==2 || raw.results.some(r=>r.status!=='MISMATCH' || r.differences.some(d=>!d.fact.endsWith('/Code/StackMapTable')))) throw Error('Unexpected non-frame strict differences');
+save(path.join(own,'evidence/adapter-inputs-before.json'),{source:pin(source),dependencies:deps.map(pin),inputClasses:files(input).map(pin),jdk:pin(java),policy:'unchanged shared PruneDeadFrameLocals, compact uniformly; no original input to transformation'});
+const built = run('compile-pruner',path.join(jdk21,'bin/javac.exe'),['-proc:none','-implicit:none','-g:none','-encoding','UTF-8','-classpath',deps.join(';'),'-d',toolClasses,source]);
+if(built.exit!==0)throw Error('Pruner build failed');
+const cp=[toolClasses,...deps].join(';');
+const s=run('prune-input-snapshot',java,['-Xmx768m','-cp',cp,'PruneDeadFrameLocals','--snapshot','--input',input,'--report',snapshot]);
+if(s.exit!==0)throw Error('Snapshot failed');
+const a=run('prune-candidate-frames',java,['-Xmx768m','-cp',cp,'PruneDeadFrameLocals','--input',input,'--expect-input',snapshot,'--source',source,'--encoding','compact','--output',output,'--report',audit]);
+if(a.exit!==0)throw Error('Pruner failed');
+write(path.join(own,'evidence/pruning.json'),fs.readFileSync(audit));
+write(path.join(own,'evidence/pruned-input.tsv'),fs.readFileSync(snapshot));
+const emitted=files(output).filter(p=>p.endsWith('.class')).map(p=>({entry:path.relative(output,p).replaceAll('\\','/'),...pin(p)}));
+for(const c of emitted)write(path.join(own,'artifacts/pruned',c.entry),fs.readFileSync(abs(c.path)));
+save(path.join(own,'evidence/pruned-emission.json'),{expected:targets.map(t=>t.owner+'.class').sort(),actual:emitted.map(c=>c.entry),completeClosure:JSON.stringify(targets.map(t=>t.owner+'.class').sort())===JSON.stringify(emitted.map(c=>c.entry)),emitted,adapterReceipt:a.receipt});
+for(const [label,original] of [['pruned',abs('lunar-original.jar')],['frame-preservation',input]]){
+  const report=path.join(own,'evidence',label+'-strict-full.json');
+  const r=run('strict-'+label,java,['-Xmx768m','-cp',path.join(build,'tool-classes/verifier'),'RecoveredClassVerifier','--original',original,'--recompiled',output,'--output',report]);
+  const d=json(report);
+  const summary={exit:r.exit,receipt:r.receipt,report:pin(report),selected:d.selected,matched:d.matched,mismatched:d.mismatched,unresolved:d.unresolved,scopeMatches:d.selected_scope_matches,results:d.results,errors:d.errors};
+  save(path.join(own,'evidence',label+'-strict-summary.json'),summary);
+  console.log(JSON.stringify(summary,null,2));
+}
+for(const t of targets)run('javap-pruned-'+t.slot,path.join(jdk21,'bin/javap.exe'),['-classpath',output,'-p','-c','-s','-v',t.owner.replaceAll('/','.')]);

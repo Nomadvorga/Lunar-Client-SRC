@@ -1,0 +1,120 @@
+{
+  "schema": "agent30-wave4-world-render-audit-result-v1",
+  "task": "01-audit-world-render",
+  "status": "PASS_WITH_ADAPTED_CLASSIFICATION_RATIONALE_UNDOCUMENTED",
+  "recommendation": "Five adapted identities are independently disjoint, have complete singleton closures, compile in isolation and match structurally under both unchanged verifiers. Preserve adapted classification; defer classification rationale to coordinator because no source-level patch or separate transformation is recorded.",
+  "baseline": {
+    "path": "decompiled/roundtrip-candidates/coordinator-admissions-v10/admissions-021.json",
+    "ordinary": 359,
+    "adapted": 346,
+    "union": 705,
+    "reconstructed": 705,
+    "duplicateAppendRows": 0,
+    "candidateAdmissionOverlap": 0
+  },
+  "reservations": {
+    "snapshotsChecked": 2,
+    "candidateReservedOwnerOrEntryOverlaps": 0,
+    "snapshotsPredateAdmission021": true
+  },
+  "candidates": [
+    {
+      "owner": "com/lunarclient/apollo/beam/v1/ResetBeaconBeamsMessageOrBuilder",
+      "entry": "com/lunarclient/apollo/beam/v1/ResetBeaconBeamsMessageOrBuilder.class",
+      "pipeline": "adapted",
+      "closure": [
+        "com/lunarclient/apollo/beam/v1/ResetBeaconBeamsMessageOrBuilder.class"
+      ],
+      "source": "decompiled/agent30-wave4/01-audit-world-render/sources/readable/com/lunarclient/apollo/beam/v1/ResetBeaconBeamsMessageOrBuilder.java",
+      "jdk17Match": true,
+      "jdk21Match": true,
+      "currentVerifierMatch": true,
+      "historicalVerifierMatch": true
+    },
+    {
+      "owner": "com/lunarclient/apollo/border/v1/ResetBordersMessageOrBuilder",
+      "entry": "com/lunarclient/apollo/border/v1/ResetBordersMessageOrBuilder.class",
+      "pipeline": "adapted",
+      "closure": [
+        "com/lunarclient/apollo/border/v1/ResetBordersMessageOrBuilder.class"
+      ],
+      "source": "decompiled/agent30-wave4/01-audit-world-render/sources/readable/com/lunarclient/apollo/border/v1/ResetBordersMessageOrBuilder.java",
+      "jdk17Match": true,
+      "jdk21Match": true,
+      "currentVerifierMatch": true,
+      "historicalVerifierMatch": true
+    },
+    {
+      "owner": "com/lunarclient/apollo/hologram/v1/ResetHologramsMessageOrBuilder",
+      "entry": "com/lunarclient/apollo/hologram/v1/ResetHologramsMessageOrBuilder.class",
+      "pipeline": "adapted",
+      "closure": [
+        "com/lunarclient/apollo/hologram/v1/ResetHologramsMessageOrBuilder.class"
+      ],
+      "source": "decompiled/agent30-wave4/01-audit-world-render/sources/readable/com/lunarclient/apollo/hologram/v1/ResetHologramsMessageOrBuilder.java",
+      "jdk17Match": true,
+      "jdk21Match": true,
+      "currentVerifierMatch": true,
+      "historicalVerifierMatch": true
+    },
+    {
+      "owner": "com/lunarclient/apollo/nametag/v1/ResetNametagsMessageOrBuilder",
+      "entry": "com/lunarclient/apollo/nametag/v1/ResetNametagsMessageOrBuilder.class",
+      "pipeline": "adapted",
+      "closure": [
+        "com/lunarclient/apollo/nametag/v1/ResetNametagsMessageOrBuilder.class"
+      ],
+      "source": "decompiled/agent30-wave4/01-audit-world-render/sources/readable/com/lunarclient/apollo/nametag/v1/ResetNametagsMessageOrBuilder.java",
+      "jdk17Match": true,
+      "jdk21Match": true,
+      "currentVerifierMatch": true,
+      "historicalVerifierMatch": true
+    },
+    {
+      "owner": "com/lunarclient/apollo/vignette/v1/ResetVignetteMessageOrBuilder",
+      "entry": "com/lunarclient/apollo/vignette/v1/ResetVignetteMessageOrBuilder.class",
+      "pipeline": "adapted",
+      "closure": [
+        "com/lunarclient/apollo/vignette/v1/ResetVignetteMessageOrBuilder.class"
+      ],
+      "source": "decompiled/agent30-wave4/01-audit-world-render/sources/readable/com/lunarclient/apollo/vignette/v1/ResetVignetteMessageOrBuilder.java",
+      "jdk17Match": true,
+      "jdk21Match": true,
+      "currentVerifierMatch": true,
+      "historicalVerifierMatch": true
+    }
+  ],
+  "compilation": {
+    "jdk17Release8Exit": 0,
+    "jdk21Release8Exit": 0,
+    "sourcesPerJdk": 5,
+    "emittedClassesPerJdk": 5,
+    "crossCompilerClassHashesIdentical": true,
+    "dependencyClassFilesUsed": 0,
+    "sourcePatches": 0
+  },
+  "strictVerification": {
+    "verifierSources": 2,
+    "compilerBuilds": 2,
+    "matrixRuns": 4,
+    "eachRunSelected": 5,
+    "eachRunMatched": 5,
+    "eachRunMismatched": 0,
+    "eachRunUnresolved": 0,
+    "toolPolicy": "resolved-class-structure-v1"
+  },
+  "adaptedRationale": "The proposal labels all five rows adapted and its result records sourcePatches=[]; readable/raw sources are byte-identical. No adaptation operation or reason is identified in the reviewed artifacts. This audit preserves the upstream adapted label and does not silently reclassify.",
+  "qualifications": [
+    "Structural matching is limited to the five selected entries and is not classfile byte identity or proof of original source-text identity.",
+    "No runtime behavior, target execution, whole-client readiness or dependency completeness claim.",
+    "Admission and reservation snapshots were read-only; no admission ledger was changed."
+  ],
+  "evidence": {
+    "report": "REPORT.md",
+    "selectedEntries": "selected-entries.txt",
+    "provenanceAndAdmission": "evidence/provenance-and-admission-reconstruction.json",
+    "sourceAndClosure": "evidence/original-closure-replay.json",
+    "replay": "evidence/independent-replay.json",
+    "inventory": "inventory.json"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "task": 21,
+  "attempt": "attempt-02",
+  "subsystem": "TITLES",
+  "status": "BOUNDED_STATIC_EDGES_RESOLVED_CONCRETE_BRIDGE_LIFETIME_UNRESOLVED",
+  "newProofObtained": true,
+  "scope": "decompiled/agent45-wave2/21-titles-flow/attempt-02/",
+  "originalJar": {
+    "path": "lunar-original.jar",
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "admissionBaseline": {
+    "identities": 667,
+    "record": "record017",
+    "authority": "user retry instruction",
+    "sharedReadmeStillStates": "663 / admissions-016",
+    "revalidated": false,
+    "usedForRecoverySelection": false,
+    "admissionsChanged": false
+  },
+  "priorWork": {
+    "preservedPartialFiles": 14,
+    "completedOwnedReportBeforeRetry": false,
+    "preservationEvidence": "evidence/preservation-check.json",
+    "documentationDelta": "Existing ModTitles ledger leaves event/UI integration required; fresh original bytecode supplies exact message component slots, duration/scale arguments, local setter-before-event ordering, false reset-option default, and preview/live timing selection. Auto Text shared GUI state is not treated as a direct TITLES call."
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "HUD true branch selects configured preview field plus literal 30; false branch selects bridge current Title and timer. Eligibility is separate and requires live timer > 0.",
+      "witnesses": ["W01", "W02", "W03"],
+      "pcs": {"previewFieldRead": 63, "liveTitleGetter": 81, "previewTimerLiteral": 99, "liveTimerGetter": 116, "liveEligibilityPositiveCheck": 89},
+      "confidence": "HIGH_STATIC_ONLY"
+    },
+    {
+      "id": "F2",
+      "claim": "Apollo display callback forwards TITLE component only in slot one, SUBTITLE only in slot two; forwards fade-in/display/fade-out Java Durations and scale/interpolationScale/interpolationRate floats to bridge$displayTitle. Unequal types yield two null slots after successful component decoding.",
+      "witnesses": ["W05", "W10"],
+      "sourceMethod": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "sourceDescriptor": "(Lcom/lunarclient/apollo/title/v1/DisplayTitleMessage;)V",
+      "setterPc": 86,
+      "targetOwner": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/RHRIIIOICIOOICOHOIHHIIRORHORIR",
+      "targetName": "bridge$displayTitle",
+      "targetDescriptor": "(Lnet/kyori/adventure/text/Component;Lnet/kyori/adventure/text/Component;Lnet/kyori/adventure/title/Title$Times;FFF)V",
+      "confidence": "HIGH_STATIC_ONLY"
+    },
+    {
+      "id": "F3",
+      "claim": "Normal control flow reaches the setter at PC 86 before TITLE-only Class/Supplier event request at PC 109; factory captures decoded component and original APOLLO constant. Supplier execution/event delivery are not proved.",
+      "witnesses": ["W05"],
+      "evidence": "evidence/apollo-title-adapter.javap.txt",
+      "eventConditionPc": 95,
+      "eventRequestPc": 109,
+      "factoryInvokeSpecialPc": 8,
+      "confidence": "HIGH_STATIC_LOCAL_ORDER_ONLY"
+    },
+    {
+      "id": "F4",
+      "claim": "ResetTitlesMessage callback calls clear helper without switch-option gating. Switch event callback clears only for true CLEAR_TITLE_ON_SERVER_SWITCH; declared default is false.",
+      "witnesses": ["W06", "W07", "W08", "W09"],
+      "resetHelperDescriptor": "()V",
+      "clearBridgeDescriptor": "()V",
+      "pcs": {"resetCallbackToHelper": 1, "helperToBridgeClear": 8, "switchFalseBranch": 18, "switchTrueHelperCall": 22, "declaredDefaultFalse": 37, "defaultValueCall": 41},
+      "effectiveRuntimeOptionValueProved": false,
+      "confidence": "HIGH_STATIC_ONLY"
+    },
+    {
+      "id": "F5",
+      "claim": "Bundled Ticks.duration multiplies by 50 ms. Preview times are 0/1500/0 ms but each preview paint supplies literal timer 30 and bypasses alpha timing. Live renderer truncates each Duration.toMillis()/50L to int, computes fades and clamps alpha; bridge title scale is used only on non-preview equality with current title.",
+      "witnesses": ["W01", "W04", "W11", "W13"],
+      "timerCadenceProved": false,
+      "confidence": "HIGH_STATIC_ARITHMETIC_ONLY"
+    },
+    {
+      "id": "F6",
+      "claim": "Inspected Auto Text render method clears GUI title at PC 204 and performs its own String font-bridge draw at PC 307 after alpha > 8. Captured class has no symbolic TITLES owner-package reference; shared state does not prove a direct TITLES call.",
+      "witnesses": ["W12"],
+      "sourceDescriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V",
+      "directTitlesCallProved": false,
+      "confidence": "HIGH_FOR_INSPECTED_SYMBOLIC_PATH_ONLY"
+    }
+  ],
+  "measurements": {
+    "selectedOriginalClasses": 11,
+    "javapVersion": "21.0.11",
+    "javapInvocationsIncludingVersion": 12,
+    "javapNonzeroExits": 0,
+    "verifiedMethods": 13,
+    "verifiedPcOperands": 67,
+    "frozenInputFiles": 17,
+    "frozenIndexFiles": 2,
+    "preservedPartialFiles": 14,
+    "failedPreservationChecks": 0,
+    "candidateMethodDeclarationRows": 7,
+    "exactGuiBridgeDeclarations": 6,
+    "exactGuiBridgeDeclarationsWithCode": 0,
+    "candidateReferenceRows": 20,
+    "exactGuiBridgeReferenceRows": 14,
+    "exactPreviewFieldReferences": 4,
+    "exactPreviewFieldWrites": 1,
+    "interpolateTitleReferenceRows": 0,
+    "classfilesWritten": 0,
+    "admissions": 0
+  },
+  "remainingUnknowns": [
+    "Concrete version-specific implementation of bridge$displayTitle, bridge$clearTitle, bridge$titlesTimer and bridge$interpolateTitle is not supplied by these abstract declarations.",
+    "Null-slot semantics, preserving other title parts, initial timer value, decrement cadence, scale interpolation and clear mutation remain unresolved.",
+    "Static callback bindings do not prove registration activation, received network messages, supplier execution, event delivery, current option values or listener teardown.",
+    "Relative ordering against Auto Text and other renderers, version activation and framebuffer fidelity remain unproved.",
+    "The no-interpolate-reference finding is bounded by the frozen supplied reference index; it does not exclude external/generated/native callers."
+  ],
+  "failuresAndRecovery": [
+    {
+      "command": "& './decompiled/agent45-wave2/21-titles-flow/attempt-02/capture.ps1'",
+      "exitCode": 1,
+      "reason": "Final hash verification joined an absolute C: JDK path to D: repository root; all javap outputs and extracts already saved.",
+      "recovery": "Separate verify-capture.ps1 succeeded with rooted-path handling; capture not replayed.",
+      "receipt": "evidence/capture-run.json"
+    },
+    {
+      "command": "& './decompiled/agent45-wave2/21-titles-flow/attempt-02/verify-findings.ps1'",
+      "firstExitCode": 1,
+      "reason": "Single-expectation PowerShell array flattened at W06; no witness JSON was written.",
+      "recovery": "Preserved exact failed helper, normalized the single array, reran successfully without changing bytecode captures.",
+      "receipt": "evidence/findings-first-run.json"
+    }
+  ],
+  "evidence": {
+    "report": "REPORT.md",
+    "classHashesAndDisassemblyPaths": "evidence/class-inputs.json",
+    "frozenInputs": "evidence/inputs-before.json",
+    "frozenIndexes": "evidence/index-inputs-before.json",
+    "fullDescriptorsAndPcOperands": "evidence/method-witnesses.json",
+    "javapCommandReceipts": "evidence/command-receipts.json",
+    "preservation": "evidence/preservation-check.json",
+    "preservationReceipt": "evidence/verification-receipt.json",
+    "findingsReceipt": "evidence/findings-verification-receipt.json",
+    "changedFilesAndHashes": "inventory.json",
+    "verifiedInventory": "inventory-verification.json"
+  },
+  "changedFilesManifest": "inventory.json",
+  "changedFilesScope": "All fresh-attempt files are new under decompiled/agent45-wave2/21-titles-flow/attempt-02/. Exact path list and payload hashes are in inventory.json; earlier partial files were preserved and are not counted as fresh changes.",
+  "nextAction": "Obtain a supplied repository-local concrete version bridge or its injection and statically trace setter/null handling, clear, timer decrement and interpolate bodies using original descriptors and PCs. Do not replace these missing bodies with Minecraft conventions or Auto Text's independent counter.",
+  "constraints": {
+    "staticOnly": true,
+    "networkUsed": false,
+    "targetOrNativeExecution": false,
+    "privateFilesRead": false,
+    "nestedAgents": false,
+    "sharedEdits": false,
+    "admissionsChanged": false,
+    "compilerOrVerifierRun": false,
+    "originalSourceIdentityClaimed": false,
+    "wholeClientReadinessClaimed": false
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schema": "task09-static-boundaries-v1",
+  "originalJar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "source": {
+    "path": "decompiled/agent45-wave2/09-lighting-recovery/attempt-01/sources/com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.java",
+    "bytes": 10974,
+    "sha256": "f829d2d94803a13b202507ff58ff40ac1b6677ea791631294548e492516e5009"
+  },
+  "boundaries": [
+    {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "method": "<init>",
+      "descriptor": "()V",
+      "offsets": [
+        10,
+        12,
+        16,
+        19,
+        27,
+        29,
+        33,
+        37,
+        42,
+        45,
+        53,
+        55,
+        58,
+        59,
+        62
+      ],
+      "sourceLines": [
+        16,
+        18
+      ],
+      "finding": "Constructor literal/argument order is fullBright=true; brightnessBoost=(Float 1, Float 1, Float 10); fullBrightToggle=(KEY_NONE,true). These are constructor operands, not a claim about downstream clamping or persistence.",
+      "javap": "javap-original-1.stdout.log:505-546"
+    },
+    {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V",
+      "offsets": [
+        4,
+        9,
+        17,
+        22,
+        30,
+        35,
+        44,
+        49,
+        58,
+        63,
+        72,
+        77
+      ],
+      "sourceLines": [
+        104,
+        118
+      ],
+      "finding": "Two option sections and four listener bindings: a noncapturing fullBright warning consumer; captured fullBright and brightnessBoost consumers that apply gamma; and a captured fullBrightToggle Runnable. No listener invocation or activation is proved.",
+      "javap": "javap-original-1.stdout.log:803-850"
+    },
+    {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "method": "ICRHCICCICHRHRCCICOHIRRIRHRCRR",
+      "descriptor": "()V",
+      "offsets": [
+        8,
+        11,
+        14,
+        17,
+        21,
+        22,
+        25,
+        29
+      ],
+      "sourceLines": [
+        115,
+        117
+      ],
+      "finding": "Original private synthetic Runnable implementation negates the boxed fullBright value, invokes its Object setter at offset 25, then calls the apply helper at 29.",
+      "javap": "javap-original-1.stdout.log:891-921"
+    },
+    {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "method": "CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "descriptor": "(ZLjava/lang/Boolean;)V",
+      "offsets": [
+        2,
+        6,
+        9,
+        23,
+        32,
+        64,
+        71
+      ],
+      "sourceLines": [
+        52,
+        64
+      ],
+      "finding": "Original private synthetic confirmation consumer writes the handled flag before inspecting the boxed response; rejection calls setEnabled(false), acceptance eventually calls the gamma helper, then the normal return path displays null. The flag and display sequencing are bytecode facts; screen-close dispatch and exception behavior of invoked providers are not established.",
+      "javap": "javap-original-1.stdout.log:1040-1094"
+    },
+    {
+      "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$1",
+      "method": "close",
+      "descriptor": "()V",
+      "offsets": [
+        1,
+        8,
+        11,
+        28,
+        38,
+        41
+      ],
+      "sourceLines": [
+        68,
+        74
+      ],
+      "finding": "Calls superclass close first. If handled=false it obtains the module-enabled handle and invokes setEnabled(false); on the normal path it then resets handled=false. No finally/exception handler protects the reset. Thus close does not repeat disable after a normally completed handled response while the flag remains true; no runtime ordering is asserted.",
+      "javap": "javap-original-0.stdout.log:80-110"
+    }
+  ],
+  "confidence": "Exact descriptors/instruction offsets from saved static javap, corroborated by original-name CFR source. No target loading or execution.",
+  "remainingUnknowns": [
+    "Actual confirmation-screen close dispatch and runtime ordering",
+    "Provider exception and second-override restoration behavior",
+    "Whether the original client activates these settings/listeners",
+    "Dependency completeness and source compilability after namespace repair"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "migration-audit-recovery-log-v1",
+  "failures": [
+    {
+      "command": "node decompiled/agent45-wave2/49-migration-audit/adapt.cjs control",
+      "wrapper_exit": 1,
+      "native_receipt": "commands/control-pruned-snapshot.json",
+      "native_exit": 2,
+      "reason": "PruneDeadFrameLocals requires report destinations below fabric-mod/build; the first attempted report was in the new owned decompiled directory.",
+      "inspection": "Read the saved stderr before changing paths. No snapshot or adapted classes were produced.",
+      "recovery": "Use the matching owned fabric-mod/build/agent45-wave2/49-migration-audit paths accepted by the unchanged tool, then copy its outputs into the owned evidence directory. Preserve the failed receipt and use distinct command labels."
+    },
+    {
+      "command": "node decompiled/agent45-wave2/49-migration-audit/adapt.cjs control",
+      "wrapper_exit": 1,
+      "native_receipt": "commands/auditframebytes-control-pruned-24.json",
+      "native_exit": 1,
+      "reason": "AuditFrameBytes completed its byte checks but could not save its report because the new byte-audit parent directory was absent.",
+      "inspection": "Read the saved NoSuchFileException. Snapshot, pruning and both strict controls had completed successfully and their receipts were retained.",
+      "recovery": "Create the owned byte-audit directory. complete-control.cjs reads and verifies completed outputs, reruns only the unsaved byte audit with a distinct label, and completes the remaining checks. No successful compiler, pruner or strict invocation is repeated."
+    }
+  ]
+}

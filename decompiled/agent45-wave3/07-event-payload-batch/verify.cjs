@@ -1,0 +1,17 @@
+'use strict';
+const L = require('./lib.cjs');
+const {fs, abs, TASK, JDK, assert, write, json, load, pin, run} = L;
+const selection = load(TASK + '/selection.json');
+const output = TASK + '/build/classes';
+const currentSource = selection.current_verifier.path;
+const historicalSource = selection.historical_verifier.path;
+const args = src => ['-Xmx768m', src === currentSource ? abs(currentSource) : abs(historicalSource), '--original', abs('lunar-original.jar'), '--recompiled', abs(output), '--output', abs(TASK + '/evidence/' + (src === currentSource ? 'current-strict.json' : 'historical-strict.json'))];
+const current = run('005-current-strict', JDK + '/bin/java.exe', args(currentSource), 'unchanged current strict structural verifier source launcher', [TASK + '/evidence/current-strict.json']);
+const historical = run('006-historical-strict', JDK + '/bin/java.exe', args(historicalSource), 'unchanged historical strict structural verifier source launcher', [TASK + '/evidence/historical-strict.json']);
+assert(current.exit_code === 0 && historical.exit_code === 0, 'strict verification did not pass');
+const cr = load(TASK + '/evidence/current-strict.json');
+const hr = load(TASK + '/evidence/historical-strict.json');
+assert(cr.selected === 17 && cr.matched === 17 && cr.mismatched === 0 && cr.unresolved === 0 && cr.original_missing === 0 && cr.errors.length === 0, 'current strict counts');
+assert(hr.selected === 17 && hr.matched === 17 && hr.mismatched === 0 && hr.unresolved === 0 && hr.original_missing === 0 && hr.errors.length === 0, 'historical strict counts');
+json(TASK + '/evidence/strict-result.json', {schema: 'dual-unchanged-strict-result-v1', current: {command: pin(TASK + '/commands/005-current-strict.json'), report: pin(TASK + '/evidence/current-strict.json'), exit_code: current.exit_code, selected: cr.selected, matched: cr.matched, mismatched: cr.mismatched, unresolved: cr.unresolved, original_missing: cr.original_missing, errors: cr.errors.length}, historical: {command: pin(TASK + '/commands/006-historical-strict.json'), report: pin(TASK + '/evidence/historical-strict.json'), exit_code: historical.exit_code, selected: hr.selected, matched: hr.matched, mismatched: hr.mismatched, unresolved: hr.unresolved, original_missing: hr.original_missing, errors: hr.errors.length}, target_execution_or_loading: false, status: 'PASS'});
+console.log(JSON.stringify({current: {exit: current.exit_code, selected: cr.selected, matched: cr.matched, mismatched: cr.mismatched, unresolved: cr.unresolved}, historical: {exit: historical.exit_code, selected: hr.selected, matched: hr.matched, mismatched: hr.mismatched, unresolved: hr.unresolved}}));

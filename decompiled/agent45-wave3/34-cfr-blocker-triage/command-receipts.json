@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-01T09:52:38.272Z",
+  "receipts": [
+    {
+      "id": "javap-top-level-source-classes",
+      "purpose": "Static original-bytecode inspection for every owned syntax-error source",
+      "workingDirectory": "D:\\projects\\Lunar-client-crack",
+      "executable": "javap",
+      "argumentTemplate": [
+        "-classpath",
+        "lunar-original.jar",
+        "-p",
+        "-c",
+        "-l",
+        "-s",
+        "<fully-qualified-class>"
+      ],
+      "count": 48,
+      "exitCodeHistogram": {
+        "0": 48
+      },
+      "perSourceReceipt": "javap-receipts.json",
+      "outputsDirectory": "javap/",
+      "noExecutionOfClasses": true
+    },
+    {
+      "id": "input-hash-capture",
+      "purpose": "Hash capture for authoritative trace, original JAR, bytecode indexes, exception table, and readable verification",
+      "workingDirectory": "D:\\projects\\Lunar-client-crack",
+      "command": "Get-FileHash fabric-mod/docs/generated/native-module-traces.json,lunar-original.jar,fabric-mod/build/deobfuscation/bytecode/report.json,fabric-mod/build/deobfuscation/bytecode/classes.csv,fabric-mod/build/deobfuscation/bytecode/methods.csv,fabric-mod/build/deobfuscation/bytecode/exception-handlers.csv,decompiled/render-complete/verification.json -Algorithm SHA256",
+      "recordedIn": "owned-inventory.json",
+      "status": "recorded"
+    }
+  ]
+}

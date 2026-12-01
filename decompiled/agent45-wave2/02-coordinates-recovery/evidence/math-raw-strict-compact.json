@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "tool": "RecoveredClassVerifier",
+  "policy": "resolved-class-structure-v1",
+  "scope": "exact relative .class entries present in recompiled directory; no multi-release overlay",
+  "target_classes_loaded_or_executed": false,
+  "selected_scope_matches": false,
+  "whole_original_jar_proven": false,
+  "original_jar_sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+  "original_class_entries": 17432,
+  "selected": 1,
+  "matched": 0,
+  "mismatched": 1,
+  "original_missing": 0,
+  "unresolved": 0,
+  "original_only_count": 17431,
+  "errors": [],
+  "results": [
+    {
+      "differences": [
+        {
+          "original": "[[248,9,[],[]],[1,10,[],[[1]]]]",
+          "fact": "method/[\"CCHRCIIOCOOCHICHORRHRRORCHOIOH\",\"(DDD)Z\"]/Code/StackMapTable",
+          "recompiled": "[[0,9,[],[]],[1,10,[],[[1]]]]"
+        },
+        {
+          "original": "[[255,12,[[0],[0],[1]],[]],[255,13,[],[[1]]]]",
+          "fact": "method/[\"CHHOCHRCRRORIOIHOOCCCHIHRIHROC\",\"(D)I\"]/Code/StackMapTable",
+          "recompiled": "[[252,12,[[1]],[]],[1,13,[],[[1]]]]"
+        },
+        {
+          "original": "[[255,12,[[0],[0],[1]],[]],[255,13,[],[[1]]]]",
+          "fact": "method/[\"CRIHCRIRROOHHOHCCHOCIICHHIRRHR\",\"(D)I\"]/Code/StackMapTable",
+          "recompiled": "[[252,12,[[1]],[]],[1,13,[],[[1]]]]"
+        },
+        {
+          "original": "[[255,6,[[2],[0],[2]],[]],[249,12,[],[]],[255,13,[],[[2]]]]",
+          "fact": "method/[\"HRCICCIHHCRCROOIHHCIIHRHOIHOOI\",\"(FFF)F\"]/Code/StackMapTable",
+          "recompiled": "[[0,6,[],[]],[0,12,[],[]],[1,13,[],[[2]]]]"
+        },
+        {
+          "original": "[67,[]]",
+          "fact": "method/[\"IHRRIHORRHOCOIOROOCIHROHHCOIRH\",\"(F)F\"]/Code/instruction/00003",
+          "recompiled": "[89,[]]"
+        },
+        {
+          "original": "[34,[]]",
+          "fact": "method/[\"IHRRIHORRHOCOIOROOCIHROHHCOIRH\",\"(F)F\"]/Code/instruction/00004",
+          "recompiled": "[67,[]]"
+        },
+        {
+          "original": "[71,[]]",
+          "fact": "method/[\"OHICCRROROHOORIOHHOIHIHHIRCOHC\",\"(D)D\"]/Code/instruction/00003",
+          "recompiled": "[92,[]]"
+        },
+        {
+          "original": "[38,[]]",
+          "fact": "method/[\"OHICCRROROHOORIOHHOIHIHHIRCOHC\",\"(D)D\"]/Code/instruction/00004",
+          "recompiled": "[71,[]]"
+        },
+        {
+          "original": "[[0,6,[],[]],[0,12,[],[]],[255,20,[],[[3]]]]",
+          "fact": "method/[\"OOCOIOIHCHOOHHROIHHRIRHIOCCOHO\",\"(DDF)D\"]/Code/StackMapTable",
+          "recompiled": "[[0,6,[],[]],[0,12,[],[]],[1,20,[],[[3]]]]"
+        },
+        {
+          "original": "[[255,12,[[0],[0],[1]],[]],[255,13,[],[[1]]]]",
+          "fact": "method/[\"ORHCIRRHIIIOHOCOOIOIRORIOCCICR\",\"(D)I\"]/Code/StackMapTable",
+          "recompiled": "[[252,12,[[1]],[]],[1,13,[],[[1]]]]"
+        },
+        {
+          "original": "[[0,6,[],[]],[0,12,[],[]],[255,19,[],[[2]]]]",
+          "fact": "method/[\"lerp\",\"(FFF)F\"]/Code/StackMapTable",
+          "recompiled": "[[0,6,[],[]],[0,12,[],[]],[1,19,[],[[2]]]]"
+        }
+      ],
+      "recompiled_sha256": "51aa147d19956d7a925c6628c675b41792c254b5976a0d2119e2ad79fd7476b3",
+      "original_sha256": "25b656cf79f0826efc676811fe94e671344f0144b55349d330a910999629e832",
+      "entry": "com/moonsworth/lunar/client/util/COCOIIIHIRCIHIRRROHHRIRIHHOOCR.class",
+      "reason": "canonical class structure differs (first 40 differing facts retained)",
+      "status": "MISMATCH"
+    }
+  ],
+  "ignored": [
+    "SourceFile",
+    "SourceDebugExtension",
+    "LineNumberTable",
+    "LocalVariableTable",
+    "LocalVariableTypeTable",
+    "unused constant-pool entries",
+    "constant-pool numbering",
+    "member declaration order",
+    "ldc versus ldc_w encoding",
+    "switch padding"
+  ],
+  "limits": [
+    "Strict structural equality under the stated policy, not general behavioral equivalence or source identity.",
+    "No JVM type-flow verification, dependency resolution, target execution, resources or native implementation comparison.",
+    "Unknown attributes, record/module/type-annotation structures, preview classfiles, legacy jsr/ret and cyclic dynamic constants are unresolved.",
+    "Original-only entries are retained but not parsed or verified. A subset match does not establish full parity."
+  ],
+  "full_report": {
+    "path": "decompiled/agent45-wave2/02-coordinates-recovery/evidence/math-raw-strict.json",
+    "bytes": 1777482,
+    "sha256": "b0390a98803519682efb0ac0c43b3ae4f1a1de6bb8282a8917a524c8759e6fbe"
+  },
+  "omitted_only": "original_only name array"
+}

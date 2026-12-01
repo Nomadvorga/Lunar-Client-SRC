@@ -1,0 +1,14 @@
+const E = require('./evidence.cjs');
+const { fs, path, abs, own, build, jdk, write, json, pin, run } = E;
+const selected = JSON.parse(fs.readFileSync(path.join(own, 'selection.json'))).candidates[0];
+const owner = selected.owner;
+if (selected.admitted) throw Error('Selected identity already admitted');
+const source = 'decompiled/render-complete/readable/' + owner + '.java';
+const fork = 'sources-h1/' + owner + '.java';
+if (fs.existsSync(path.join(own, fork)) || fs.existsSync(path.join(build, 'h1-raw'))) throw Error('Use fresh attempt');
+write(fork, fs.readFileSync(abs(source)));
+for (const d of ['h1-raw', 'empty-sourcepath']) fs.mkdirSync(path.join(build, d), { recursive: true });
+const deps = ['lunar-original.jar', 'decompiled/roundtrip-candidates/events/dependencies/lombok-1.18.30.jar'];
+json('evidence/h1-inputs.json', { source: pin(source), compilerInput: pin(path.relative(E.root, path.join(own, fork))), dependencies: deps.map(pin), options: '--release 17 -proc:none -implicit:none -g:none -encoding UTF-8 -sourcepath <empty>' });
+const result = run('h1-compile', jdk + '/bin/javac.exe', ['-J-Xmx512m', '--release', '17', '-proc:none', '-implicit:none', '-g:none', '-encoding', 'UTF-8', '-Xmaxerrs', '60', '-sourcepath', path.join(build, 'empty-sourcepath'), '-classpath', deps.map(abs).join(';'), '-d', path.join(build, 'h1-raw'), path.join(own, fork)], 'Isolated original-name complete one-class event source; no target execution');
+json('evidence/h1-summary.json', { compilerExitCode: result.exitCode, owner, expectedClosure: [owner + '.class'] });

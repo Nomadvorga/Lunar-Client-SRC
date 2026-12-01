@@ -1,0 +1,10 @@
+{
+  "executable": "pwsh",
+  "args": [
+    "-NoProfile",
+    "-Command",
+    "Add-Type -AssemblyName System.IO.Compression.FileSystem\n$z=[IO.Compression.ZipFile]::OpenRead('D:\\projects\\Lunar-client-crack\\lunar-original.jar')\ntry { $entries=@($z.Entries | Where-Object { $_.FullName -eq 'com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.class' -or $_.FullName.StartsWith('com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC$') }); foreach($e in $entries){$dest=Join-Path 'D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\01-fps-recovery\\original-closure' $e.FullName; [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dest))|Out-Null;[IO.Compression.ZipFileExtensions]::ExtractToFile($e,$dest,$false)}; $entries | Select-Object FullName,Length | ConvertTo-Json } finally {$z.Dispose()}"
+  ],
+  "cwd": "D:\\projects\\Lunar-client-crack",
+  "started_at": "2026-12-01T05:25:53.459Z"
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "task15-bootstrap-support-selection-v1",
+  "selected_owner": "com/moonsworth/lunar/genesis/OROIHROHIRIOOOCCICOOOICHRCOCHI",
+  "selected_source": "decompiled/genesis/com/moonsworth/lunar/genesis/OROIHROHIRIOOOCCICOOOICHRCOCHI.java",
+  "selection_reason": "Small JDK-only classloader support owner directly referenced in Genesis navigation source. One lexical source unit, 68 lines, no nested declarations in that source. No launcher, client or native execution is required for compilation or byte comparison.",
+  "selected_admitted": false,
+  "admitted_membership_evidence": "evidence/admission-membership.json",
+  "expected_source_owner_closure": [
+    "com/moonsworth/lunar/genesis/OROIHROHIRIOOOCCICOOOICHRCOCHI.class"
+  ],
+  "original_owner_closure": null,
+  "original_owner_closure_verified": false,
+  "original_class_sha256": null,
+  "source_sha256": "67972700f17f37b497fd94edb10b0b369b7382bb081855e5b2cd50b22184d678",
+  "source_derived_members_not_bytecode_verified": [
+    {
+      "name": "<init>",
+      "descriptor": "(Ljava/lang/String;[Ljava/net/URL;Ljava/lang/ClassLoader;)V",
+      "source_lines": [18, 22]
+    },
+    {
+      "name": "addURL",
+      "descriptor": "(Ljava/net/URL;)V",
+      "source_lines": [24, 27]
+    },
+    {
+      "name": "OROIHROHIRIOOOCCICOOOICHRCOCHI",
+      "descriptor": "(Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/Object;",
+      "source_lines": [29, 49]
+    },
+    {
+      "name": "findClass",
+      "descriptor": "(Ljava/lang/String;)Ljava/lang/Class;",
+      "source_lines": [51, 58]
+    },
+    {
+      "name": "getName",
+      "descriptor": "()Ljava/lang/String;",
+      "source_lines": [60, 63]
+    },
+    {
+      "name": "<clinit>",
+      "descriptor": "()V",
+      "source_lines": [14, 14, 65, 67]
+    }
+  ],
+  "screened_sources": [
+    {
+      "path": "decompiled/genesis/com/moonsworth/lunar/genesis/Genesis.java",
+      "role": "bootstrap navigation entry; references selected classloader at lines 156, 176 and 181",
+      "selected": false
+    },
+    {
+      "path": "decompiled/genesis/com/moonsworth/lunar/genesis/ClientGameBootstrap.java",
+      "role": "game bootstrap navigation entry with large runtime dependency and record closure",
+      "selected": false
+    },
+    {
+      "path": "decompiled/genesis/com/moonsworth/lunar/genesis/ORHIICHHOORORCHROCCICIIICCRHHI.java",
+      "role": "build-data support; includes nested enum and Genesis logger dependency",
+      "selected": false
+    },
+    {
+      "path": "decompiled/genesis/com/moonsworth/lunar/genesis/CIHOHRHCCIIHROIICOIICCHCHRHHOH.java",
+      "role": "larger game classloader with Ichor dependencies and nested record",
+      "selected": false
+    },
+    {
+      "path": "decompiled/genesis/com/moonsworth/lunar/genesis/OROIHROHIRIOOOCCICOOOICHRCOCHI.java",
+      "role": "bounded bootstrap reflection/classloader support",
+      "selected": true
+    }
+  ],
+  "proof_boundary": "All member descriptors in this selection are source-derived erasures, not original-bytecode facts. No original Genesis class is present as a base entry in readable scanned repository archives. No original class hash, offsets, method flags, hidden/nested closure, exception table or stack-map proof is asserted."
+}

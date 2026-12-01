@@ -192,6 +192,13 @@ Write contract:
 Fabric stores сохраняют отдельно documented atomic-write/invalid-backup
 поведение. Нельзя называть его byte-for-byte копией original persistence.
 
+Уточнённые profile paths, sparse defaults, current version 26 и отдельный
+разбор исторических bundled presets находятся в
+[PROFILE-SETTINGS.md](PROFILE-SETTINGS.md). Profile directory —
+`<dataDir>/settings/game/<profileName>`, а не непосредственно `<dataDir>/game`.
+Version выше 26 не отклоняется dispatch: loop пропускается, но результат
+`true` может вызвать forced save с текущей version.
+
 ## 6. Keybind values, modifiers и activation guards
 
 Evidence: `KeybindValue:17–60, 116–122`;

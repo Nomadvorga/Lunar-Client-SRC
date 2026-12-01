@@ -1,0 +1,470 @@
+{
+  "schema": "agent45-texture-image-recovery-result-v1",
+  "status": "BLOCKED_NO_CANDIDATE_PASSED_BOTH_VERIFIERS",
+  "scope": "Static JAR analysis and isolated compilation/verifier comparisons only; target code was not loaded or executed.",
+  "original_jar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+    "class_entries": 17432
+  },
+  "admission_reconciliation": {
+    "status": "PASS",
+    "ordinary": 336,
+    "adapted": 346,
+    "union": 682,
+    "exact_pinned_head_match": true,
+    "evidence": "decompiled/agent45-wave3/21-texture-image-batch/evidence/admission-reconciliation.json"
+  },
+  "candidates": [
+    {
+      "owner": "com.moonsworth.lunar.client.util.RRIRRIHICRHRRHORRCIRIRRCRHHROR",
+      "admitted": false,
+      "closure_count": 1,
+      "closure_sha256": [
+        "0d15ceeda70645087fd1fae8cc1fe36ca8d3bb8fb60e9e2dbeeaad266061aa9c"
+      ],
+      "attempts": [
+        "attempt-03-mime-unmodified",
+        "attempt-09-mime-throws-repair"
+      ],
+      "disposition": "Not recovered: unchanged source is rejected for an unhandled checked exception; the compile repair adds Exceptions metadata and does not pass either strict verifier."
+    },
+    {
+      "owner": "com.moonsworth.lunar.client.util.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO",
+      "admitted": false,
+      "closure_count": 1,
+      "closure_sha256": [
+        "27c7fa0426909cc319ce9154f68a98c4db7653aa76d3a037fe3462e1e6867175"
+      ],
+      "attempts": [
+        "attempt-04-resize-initial",
+        "attempt-04-resize-retry"
+      ],
+      "disposition": "Not recovered: initial dependency-type resolution failed; with genuine original class references excluded from lookup, compilation succeeds but current and historical strict comparisons reject structural differences."
+    },
+    {
+      "owner": "com.moonsworth.lunar.client.util.RCIHRICOHHRRCHICIICHOHCCIROROH",
+      "admitted": false,
+      "closure_count": 1,
+      "closure_sha256": [
+        "793a075f36206f6f18fcf3020c147909249b947ac3d00de30b4baded897e51fe"
+      ],
+      "attempts": [
+        "attempt-05-decoder-original",
+        "attempt-08-decoder-object-array",
+        "attempt-10-decoder-array-cast-repair"
+      ],
+      "disposition": "Not recovered: source requires syntax and checked-exception/control-flow repairs; the final preserved repair still fails compilation."
+    },
+    {
+      "owner": "com.moonsworth.lunar.client.util.OIOOOOOHIHOOOCOOOIOHCIIRROHIOI",
+      "admitted": false,
+      "closure_count": 1,
+      "closure_sha256": [
+        "e35e55d9e23488e3aea3d0465e7151c78dcc614839024a8bce48fa544c8810d7"
+      ],
+      "attempts": [
+        "attempt-06-download-invalid-classpath",
+        "attempt-06-download-retry",
+        "attempt-11-download-genuine-sentry"
+      ],
+      "disposition": "Not recovered: after local genuine Netty and Sentry dependencies were supplied, decompiled checked-exception mismatches remain and compilation fails."
+    },
+    {
+      "owner": "com.moonsworth.lunar.client.util.IHRRIHORRHOCOIOROOCIHROHHCOIRH",
+      "admitted": false,
+      "closure_count": 2,
+      "closure_sha256": [
+        "d7b5d9538e81a76f5f9a604ae729e7267b8f894987650a861d2538af0de45f06",
+        "00dcff4d1f3b024f76643ef977609f5064bcdd7cec5493a7d8e459a7198639a3"
+      ],
+      "attempts": [
+        "attempt-07-cursor-invalid-exclusion",
+        "attempt-07-cursor-retry"
+      ],
+      "disposition": "Not recovered: outer cursor manager has instruction and stack-map differences; its generated enum matches, but the owner closure fails both strict verifier runs."
+    }
+  ],
+  "attempts": [
+    {
+      "name": "attempt-01-full-batch",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-01/batch.json",
+      "manifest_sha256": "2dfe27addc3b01fd66fcf41ac166506d7dc6c4d607a9e29c399bfc95bb467dce",
+      "output": "current",
+      "status": "COMPILE_FAILED",
+      "compile_exit": 1,
+      "verification_exit": null,
+      "generated_class_entries": [],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/current/report.json",
+      "report_sha256": "521580ba4d49ef3ed108b004123b66a514bbef3af386163f3ef07601e6825ea7",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/current/compile.log",
+      "compiler_log_sha256": "45335feec063bdf886079b9f0ad58793da7d5f607868ff61bf36f97aca1688b3",
+      "runner_log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-current.log",
+      "runner_log_sha256": "c1892d3f5e94ee3d6ebd9236a43554ca281a51112efeebb0f428b78cd81cfe6e"
+    },
+    {
+      "name": "attempt-02-admitted-alpha",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-02/batch.json",
+      "manifest_sha256": "1d4a8def701a9c401a67b6ffaceb4fa5a63059568135b04a505f05fd86c94291",
+      "output": "attempt-02-current",
+      "status": "VERIFICATION_FAILED",
+      "compile_exit": 0,
+      "verification_exit": 1,
+      "generated_class_entries": [
+        "com/moonsworth/lunar/client/util/COCCOICCHCIOHCHHOHOCIHOHOICIIH.class"
+      ],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-02-current/report.json",
+      "report_sha256": "7982d51af493d983ce18b977f996c537030ae285f56572c8e104af3acfb3fe9d",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-02-current/compile.log",
+      "compiler_log_sha256": "20061a8daf85e5e41eefd9b566c49335c3b0501d09d59cf1ae847263ca1e707f",
+      "current_verifier": {
+        "selected": 1,
+        "matched": 0,
+        "mismatched": 1,
+        "unresolved": 0,
+        "selected_scope_matches": false,
+        "result_sha256": "637068e75b70b21ceeeeca2fc6b1dc4a248bc8b0e1a589d9d03dba9e74be5f90"
+      },
+      "runner_log": null,
+      "runner_log_sha256": null
+    },
+    {
+      "name": "attempt-03-mime-unmodified",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-03/batch.json",
+      "manifest_sha256": "efb6b091bbd3a3da5221b69b09724a3a4d35576286d2a957debfaa1bab399359",
+      "output": "attempt-03-current",
+      "status": "COMPILE_FAILED",
+      "compile_exit": 1,
+      "verification_exit": null,
+      "generated_class_entries": [],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-03-current/report.json",
+      "report_sha256": "d7214a22ec893eed7f4234acd2eb67bbb373cb3c461e07b3c153ac4003268eb0",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-03-current/compile.log",
+      "compiler_log_sha256": "7a65c6a1133f0dc59155801aef585e561829206152eb217661f14a4c0b3b660c",
+      "runner_log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-attempt-03-current.log",
+      "runner_log_sha256": "1ee4d17d3af39e9bc9f3bb32940eb7b58edafa105de4e1cde95a3d33e477dd8f"
+    },
+    {
+      "name": "attempt-04-resize-initial",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-04/batch.json",
+      "manifest_sha256": "9a1a1ca422d259bb36077d91fa3cb7b7a997dbf0aa61f0866c633ddd2ef27f9a",
+      "output": "attempt-04-current",
+      "status": "COMPILE_FAILED",
+      "compile_exit": 1,
+      "verification_exit": null,
+      "generated_class_entries": [],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-04-current/report.json",
+      "report_sha256": "f482f0c3f44ab4efa12af54e0e9a1fc06e4ba6f2b168e2799112f30fcc035721",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-04-current/compile.log",
+      "compiler_log_sha256": "0e69462a3845ceb0351ff62be877f3058c975451378db07fd29ce1d9fde9d624",
+      "runner_log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-attempt-04-current.log",
+      "runner_log_sha256": "69fa235b1295c472129309480f83a64eb984fc155983029b8f5d79b42cdf28d9"
+    },
+    {
+      "name": "attempt-04-resize-retry",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-04/batch.json",
+      "manifest_sha256": "9a1a1ca422d259bb36077d91fa3cb7b7a997dbf0aa61f0866c633ddd2ef27f9a",
+      "output": "attempt-04-retry-current",
+      "status": "VERIFICATION_FAILED",
+      "compile_exit": 0,
+      "verification_exit": 1,
+      "generated_class_entries": [
+        "com/moonsworth/lunar/client/util/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.class"
+      ],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-04-retry-current/report.json",
+      "report_sha256": "c786377bbfa5bd71807b4a1b38491209a456f941f9fce08c3e036d763a038087",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-04-retry-current/compile.log",
+      "compiler_log_sha256": "855cede75b23938d62437dec839c57f221a35c4502cea92c3d8e59684b1f3545",
+      "current_verifier": {
+        "selected": 1,
+        "matched": 0,
+        "mismatched": 1,
+        "unresolved": 0,
+        "selected_scope_matches": false,
+        "result_sha256": "b1d1dadeaceee4816aa56a723c1df5981c8c07be63019e3c0aa5b59ce594719b"
+      },
+      "runner_log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-attempt-04-retry-current.log",
+      "runner_log_sha256": "af21de6ef32c78a648a4f17f5daf4bfb3dd426687a76dd3974b46b4e2bd94f6e"
+    },
+    {
+      "name": "attempt-05-decoder-original",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-05/batch.json",
+      "manifest_sha256": "6804de10b193f4a15810a22731f3a461a87261f65bcc8ea8928a40cb9d423662",
+      "output": "attempt-05-current",
+      "status": "COMPILE_FAILED",
+      "compile_exit": 1,
+      "verification_exit": null,
+      "generated_class_entries": [],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-05-current/report.json",
+      "report_sha256": "0dcee6b970a287e9af2cc74c245d5e5f4abf17107a6a81bfac78d2a04f47bafb",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-05-current/compile.log",
+      "compiler_log_sha256": "876dd557aee94d05238e5456283133e23f97a3cbabc6507c4140f22f000903eb",
+      "runner_log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-attempt-05-current.log",
+      "runner_log_sha256": "08285466987d9fd2e9d63a616db9161fe18af729850981aee61f1ad10ec1e421"
+    },
+    {
+      "name": "attempt-06-download-invalid-classpath",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-06/batch.json",
+      "manifest_sha256": "1a0da5897dea6c3f97a8f696e248256bc3649fbb05c5d6ae82a80b0dad583268",
+      "output": "attempt-06-current",
+      "status": "TOOL_ARGUMENT_REJECTED",
+      "exit_code": 2,
+      "diagnostic": "missing or escaping path: D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave3\\21-texture-image-batch\\dependencies\\netty-buffer-4.1.115.Final.jar"
+    },
+    {
+      "name": "attempt-06-download-retry",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-06/batch.json",
+      "manifest_sha256": "1a0da5897dea6c3f97a8f696e248256bc3649fbb05c5d6ae82a80b0dad583268",
+      "output": "attempt-06-retry-current",
+      "status": "COMPILE_FAILED",
+      "compile_exit": 1,
+      "verification_exit": null,
+      "generated_class_entries": [],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-06-retry-current/report.json",
+      "report_sha256": "33c8774ef0ee9ec3741fb99113393211e0f45307571c9b3c607050c596830162",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-06-retry-current/compile.log",
+      "compiler_log_sha256": "ac5aaca2c246b4ae76a7b2cbff5ca928ca1b07e953248a07b11588b4c04563d3",
+      "runner_log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-attempt-06-retry-current.log",
+      "runner_log_sha256": "ac780a2d486ee35473ac314102f310b858e7ce056f19d73f2016a018e0e906de"
+    },
+    {
+      "name": "attempt-07-cursor-invalid-exclusion",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-07/batch.json",
+      "manifest_sha256": "46d3230a62148540db379c74024a581a97e6b87e75a716fd6ff91571adcee73b",
+      "output": "attempt-07-current",
+      "status": "TOOL_ARGUMENT_REJECTED",
+      "exit_code": 2,
+      "diagnostic": "excluded class is absent from original JAR: com.moonsworth.lunar.client.util.IHRRIHORRHOCOIOROOCIHROHHCOIRH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC"
+    },
+    {
+      "name": "attempt-07-cursor-retry",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-07/batch.json",
+      "manifest_sha256": "46d3230a62148540db379c74024a581a97e6b87e75a716fd6ff91571adcee73b",
+      "output": "attempt-07-retry-current",
+      "status": "VERIFICATION_FAILED",
+      "compile_exit": 0,
+      "verification_exit": 1,
+      "generated_class_entries": [
+        "com/moonsworth/lunar/client/util/IHRRIHORRHOCOIOROOCIHROHHCOIRH$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.class",
+        "com/moonsworth/lunar/client/util/IHRRIHORRHOCOIOROOCIHROHHCOIRH.class"
+      ],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-07-retry-current/report.json",
+      "report_sha256": "62313cde55c89fa3aaec1fe2e788c74e97f3198d0cfc6bc2173aad5775348c3b",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-07-retry-current/compile.log",
+      "compiler_log_sha256": "5b9b64b3bde51e47f4353d5f14d39cbd2c361b65e750de4b34906ec857aa887d",
+      "current_verifier": {
+        "selected": 2,
+        "matched": 1,
+        "mismatched": 1,
+        "unresolved": 0,
+        "selected_scope_matches": false,
+        "result_sha256": "031b04356dbeac0c985dee01118d218bc93f9eea20ad7a5bd603ac92c3d5ac1f"
+      },
+      "runner_log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-attempt-07-retry-current.log",
+      "runner_log_sha256": "51e0803b8e7aaabba76f24b63c38f5d5775364518140fa35b7a3582d3e744bfa"
+    },
+    {
+      "name": "attempt-08-decoder-object-array",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-08/batch.json",
+      "manifest_sha256": "911f9ed98f8c53119e51195b9de63ba22df5091560293448e3540150b18a6a3e",
+      "output": "attempt-08-current",
+      "status": "COMPILE_FAILED",
+      "compile_exit": 1,
+      "verification_exit": null,
+      "generated_class_entries": [],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-08-current/report.json",
+      "report_sha256": "e6d46bc2d89c1470d30d1046d0300a35cd2f126e3045c2163791155eaca70bbf",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-08-current/compile.log",
+      "compiler_log_sha256": "5d248db66378c33a6998c0a033d1180a5016f68f3663c8c6eabda3e78564c854",
+      "runner_log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-attempt-08-current.log",
+      "runner_log_sha256": "e4d07d7fa3679e6de6e277b8e5e1a9ed25cff0dffdb113d8b7ea3ea64b07c434"
+    },
+    {
+      "name": "attempt-09-mime-throws-repair",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-09/batch.json",
+      "manifest_sha256": "2a52fe61a327e9ba5075dfa4d80bf867d33c211092584c01501997c1f88c59da",
+      "output": "attempt-09-current",
+      "status": "VERIFICATION_FAILED",
+      "compile_exit": 0,
+      "verification_exit": 1,
+      "generated_class_entries": [
+        "com/moonsworth/lunar/client/util/RRIRRIHICRHRRHORRCIRIRRCRHHROR.class"
+      ],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-09-current/report.json",
+      "report_sha256": "3fe3f18a55b6142db250e89fb1f5565265c07dd4436fd8ed8b39bbadcd7270a6",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-09-current/compile.log",
+      "compiler_log_sha256": "43b663a5d0b9c44e6c018d5eddf72c787ce86179fd03a030700d7b31480f2ee9",
+      "current_verifier": {
+        "selected": 1,
+        "matched": 0,
+        "mismatched": 1,
+        "unresolved": 0,
+        "selected_scope_matches": false,
+        "result_sha256": "5f180d724c9339793640f70003ebbc7bb85563dff810ba7c1dfd9636fc211c35"
+      },
+      "runner_log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-attempt-09-current.log",
+      "runner_log_sha256": "8183670625acccd43ffbf90b483281a8a3d03527bec6db9386126d96bf5547fb"
+    },
+    {
+      "name": "attempt-10-decoder-array-cast-repair",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-10/batch.json",
+      "manifest_sha256": "5120c57f877b70cd5072ab99f4a6a44069135950332715a50fb302b6ca487a9d",
+      "output": "attempt-10-current",
+      "status": "COMPILE_FAILED",
+      "compile_exit": 1,
+      "verification_exit": null,
+      "generated_class_entries": [],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-10-current/report.json",
+      "report_sha256": "ebc33150139bef5c1d49ca6914b18677736af2a7d466fce32da77a8fed0ac094",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-10-current/compile.log",
+      "compiler_log_sha256": "c543db201c8b9dd580d34d449e6426d21607740550b9ede3a964ac6763c89050",
+      "runner_log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-attempt-10-current.log",
+      "runner_log_sha256": "59da39dc21c6d5b96cb5edea255949f97e0e68f0ab753b2ed8e048bb8ad976ff"
+    },
+    {
+      "name": "attempt-11-download-genuine-sentry",
+      "manifest": "decompiled/agent45-wave3/21-texture-image-batch/attempt-11/batch.json",
+      "manifest_sha256": "d3ff90ebddbb08c7be954c2835ac6a7805d02b05898bc7dd3f0833fa0b339fb4",
+      "output": "attempt-11-current",
+      "status": "COMPILE_FAILED",
+      "compile_exit": 1,
+      "verification_exit": null,
+      "generated_class_entries": [],
+      "report": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-11-current/report.json",
+      "report_sha256": "1ba7768d1fef7afa591dbd24ee63ed98b37acea857d619cbcd768b6894d170f3",
+      "compiler_log": "fabric-mod/build/agent45-wave3/21-texture-image-batch/attempt-11-current/compile.log",
+      "compiler_log_sha256": "115ca11850a750e8d99880419c2aade2065f91b3a644cf417ddd0be3261831d4",
+      "runner_log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-attempt-11-current.log",
+      "runner_log_sha256": "b6c5b2441263ce0c3b9d86f1ad9d2426613cd2de9fe3dcb9e2772e3992b63087"
+    }
+  ],
+  "historical_verifier_runs": [
+    {
+      "attempt": "02",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave3\\21-texture-image-batch\\evidence\\historical-tools\\classes",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave3\\21-texture-image-batch\\attempt-02-current\\classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave3\\21-texture-image-batch\\evidence\\historical-attempt-02.json"
+      ],
+      "exit_code": 1,
+      "selected": 1,
+      "matched": 0,
+      "mismatched": 1,
+      "unresolved": 0,
+      "selected_scope_matches": false,
+      "result": "decompiled/agent45-wave3/21-texture-image-batch/evidence/historical-attempt-02.json",
+      "result_sha256": "3ae072cf562640a62a521467f6d4a84f54cc74d4993af1af360a9d150e6c11d1",
+      "log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-historical-attempt-02.log",
+      "log_sha256": "0e12105af9c7967b81f6d3d6fce9dcd87c989f704cd1846e3258b1f2829e3063"
+    },
+    {
+      "attempt": "04",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave3\\21-texture-image-batch\\evidence\\historical-tools\\classes",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave3\\21-texture-image-batch\\attempt-04-retry-current\\classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave3\\21-texture-image-batch\\evidence\\historical-attempt-04.json"
+      ],
+      "exit_code": 1,
+      "selected": 1,
+      "matched": 0,
+      "mismatched": 1,
+      "unresolved": 0,
+      "selected_scope_matches": false,
+      "result": "decompiled/agent45-wave3/21-texture-image-batch/evidence/historical-attempt-04.json",
+      "result_sha256": "47ee194aeb1c45d0c83f3918a1ae13bd059db78fc2445f09efd36098fd187498",
+      "log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-historical-attempt-04.log",
+      "log_sha256": "0e12105af9c7967b81f6d3d6fce9dcd87c989f704cd1846e3258b1f2829e3063"
+    },
+    {
+      "attempt": "07",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave3\\21-texture-image-batch\\evidence\\historical-tools\\classes",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave3\\21-texture-image-batch\\attempt-07-retry-current\\classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave3\\21-texture-image-batch\\evidence\\historical-attempt-07.json"
+      ],
+      "exit_code": 1,
+      "selected": 2,
+      "matched": 1,
+      "mismatched": 1,
+      "unresolved": 0,
+      "selected_scope_matches": false,
+      "result": "decompiled/agent45-wave3/21-texture-image-batch/evidence/historical-attempt-07.json",
+      "result_sha256": "f4aa6bd333a3ebabdcfe9c4b00212af7c5ab8692a428c9908b9c62c60ec94354",
+      "log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-historical-attempt-07.log",
+      "log_sha256": "d409ea37d87d675960d8d5cc5fa2ca8f8099f6411d587293b2b667ced720575a"
+    },
+    {
+      "attempt": "09",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+        "-Xmx768m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave3\\21-texture-image-batch\\evidence\\historical-tools\\classes",
+        "RecoveredClassVerifier",
+        "--original",
+        "D:\\projects\\Lunar-client-crack\\lunar-original.jar",
+        "--recompiled",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave3\\21-texture-image-batch\\attempt-09-current\\classes",
+        "--output",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave3\\21-texture-image-batch\\evidence\\historical-attempt-09.json"
+      ],
+      "exit_code": 1,
+      "selected": 1,
+      "matched": 0,
+      "mismatched": 1,
+      "unresolved": 0,
+      "selected_scope_matches": false,
+      "result": "decompiled/agent45-wave3/21-texture-image-batch/evidence/historical-attempt-09.json",
+      "result_sha256": "5f180d724c9339793640f70003ebbc7bb85563dff810ba7c1dfd9636fc211c35",
+      "log": "decompiled/agent45-wave3/21-texture-image-batch/evidence/run-historical-attempt-09.log",
+      "log_sha256": "0e12105af9c7967b81f6d3d6fce9dcd87c989f704cd1846e3258b1f2829e3063"
+    }
+  ],
+  "excluded_admitted_owner": {
+    "owner": "com.moonsworth.lunar.client.util.COCCOICCHCIOHCHHOHOCIHOHOICIIH",
+    "admitted": true,
+    "credited": false,
+    "current_verifier_status": "VERIFICATION_FAILED",
+    "reason": "Owner is already in the reconciled admission head."
+  },
+  "outcome": {
+    "credited_candidates": 0,
+    "current_verifier_passes": 0,
+    "historical_verifier_passes": 0,
+    "runtime_tested": false,
+    "whole_client_parity_proven": false,
+    "source_text_identity_proven": false,
+    "recommendation": "Do not admit a candidate from this batch. Preserve the attempts as blockers; further source reconstruction is needed before either verifier gate can pass."
+  },
+  "verifier_pins": {
+    "current_sha256": "89cd6ce77f5dbca60d9143058d3910cf3dc2960272c827733d6163aef6ce5d87",
+    "historical_source_sha256": "cc5ece2fe41871c1fb51f63e1d3dde288f7afb86328164e0ee2d3e1f5b91e991",
+    "historical_compiled_class_sha256": "0d1670aa8e0f2a2e97ecb8d79131b565ec0fdc189513adc167ba8b5db0bb49f5"
+  },
+  "inventory": "decompiled/agent45-wave3/21-texture-image-batch/evidence/inventory.json"
+}

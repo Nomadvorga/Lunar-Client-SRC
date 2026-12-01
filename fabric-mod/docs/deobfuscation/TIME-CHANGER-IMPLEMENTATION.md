@@ -1,9 +1,10 @@
 # Time Changer implementation evidence
 
-This document records the client-only implementation in
-`dev.renderhud.modules.timechanger` and its parent Fabric render wiring. The
-override is render-local: it is read through a client mixin for one
-`WorldRenderer.render` scope and never writes persistent world time.
+This document records native evidence and the current client-only implementation
+in `dev.renderhud.modules.timechanger`. The native world-time calculation is
+recovered below. The current Fabric wiring is not render-scoped: it updates the
+local override from `END_CLIENT_TICK`, and `World.getTimeOfDay()` reads it when
+present. No render-scope begin/end hook is currently present in `src`.
 
 ## Recovered settings
 
@@ -70,21 +71,24 @@ ordinal gates; it does not guess a current ordinal from `1.21.4`.
 The native bridge interface declares `bridge$setWorldTime(long, boolean)` as a
 default that delegates to `bridge$setWorldTime(long)`, and
 `bridge$resetWorldTime()` as a default no-op. Those are shared world-state
-mutation surfaces, not a safe Fabric render override. The new client adapter
-therefore accepts only a parent-provided `TimeChangerRenderHook` with
-`applyRenderTime`/`restoreRenderTime`; it has no Minecraft world reference,
-network API, packet path, or global state write. Settings are copied on update
+mutation surfaces, not a safe Fabric render override. The current client adapter
+accepts a `Clock` and publishes shared volatile values through
+`TimeChangerRenderOverride`; it has no Minecraft world reference,
+network API or packet path. The client tick refreshes the override; there is no
+paired render-scope restoration hook. Settings are copied on update
 and readback. The config store writes through a temporary file and atomic move,
 then tests read the final file back.
 
-## Parent render-local hook
+## Current Fabric integration boundary
 
-The parent now supplies `TimeChangerRenderHook` from
-`RenderHudClient`, while `TimeChangerWorldRendererMixin` opens/closes the
-render scope. `TimeChangerWorldMixin` intercepts `World.getTimeOfDay()` only
-while the volatile render override is present. This avoids
-`World.setTimeOfDay`, the native bridge, packets and global state writes.
-The browser card/settings page persists the six recovered settings through
-`config/renderhud-time-changer.json`; the production smoke exercises toggle
-and readback. Full visual parity of sky/shader consumers remains a separate
-gate.
+`RenderHudClient` calls `tickTimeChanger` from its `END_CLIENT_TICK` callback.
+`TimeChangerWorldMixin` intercepts `World.getTimeOfDay()` while the volatile
+override is present. There is no `TimeChangerWorldRendererMixin` or paired
+render-scope begin/end call in the current `src` tree, despite an earlier
+render-local design comment. This is a tick-updated accessor override, not a
+verified one-render scope; this note does not change implementation behavior.
+The adapter avoids `World.setTimeOfDay`, the native bridge, packets and
+persistent world-time writes. The browser card/settings page persists the six
+recovered settings through `config/renderhud-time-changer.json`; the production
+smoke exercises toggle and readback. Full visual parity of sky/shader consumers
+remains a separate gate.

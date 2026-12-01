@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "task": 29,
+  "topic": "freelook-snaplook-input-camera-release-lifetime",
+  "status": "BOUNDED_NEW_PROOF",
+  "new_proof_obtained": true,
+  "scope": "decompiled/agent45-wave2/29-freelook-flow/",
+  "attempt": "gateway retry; root captures preserved, new checks in attempt-02",
+  "admitted_baseline_context": {
+    "identities": 667,
+    "record": "017",
+    "provenance": "user-supplied; not audited or changed"
+  },
+  "original_jar": {
+    "path": "lunar-original.jar",
+    "bytes": 58984756,
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441"
+  },
+  "findings": [
+    {
+      "id": "release-boolean-producer",
+      "confidence": "high-original-bytecode",
+      "claim": "Dispatcher release BooleanConsumer argument is currentTimeMillis minus stored timestamp <= sampled integer threshold; constructor default 200 ms, inclusive comparison, no lower-bound test.",
+      "method_alias": "dispatcher.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+      "pcs": [
+        143,
+        157,
+        162,
+        165,
+        169,
+        172,
+        174,
+        178,
+        179,
+        225,
+        226,
+        278,
+        279
+      ]
+    },
+    {
+      "id": "freelook-duration-flag-to-camera-restore-call",
+      "confidence": "high-original-bytecode-and-bootstrap",
+      "claim": "Bound FREELOOK release target returns only for toggle option && duration flag, otherwise calls stop; an already-active press writes timestamp 0L. stop passes saved perspective to bridge$setThirdPersonView(I)V before clearing active.",
+      "press_target": "RIIIIOOIHRIROOICRROHCHCHOOOCRC()V",
+      "press_pcs": [
+        1,
+        4,
+        8,
+        18,
+        19
+      ],
+      "release_target": "IIHCHIIHCOIICRRCIOCOIRHHHHHRHR(Z)V",
+      "release_pcs": [
+        1,
+        10,
+        13,
+        14,
+        17,
+        19
+      ],
+      "stop_target": "stop()V",
+      "stop_pcs": [
+        10,
+        13,
+        20,
+        33,
+        41
+      ]
+    },
+    {
+      "id": "snaplook-opposite-provider-key-query",
+      "confidence": "high-original-bytecode-and-bootstrap",
+      "claim": "Both bound SNAPLOOK release callbacks ignore boolean slot 1; in hold mode they query the opposite key through isKeyDown()Z, retain state while that query is true, otherwise clear active and pass saved perspective to the bridge setter.",
+      "targets": [
+        "CCCIIRCCRROOHRROOHRICOCRRIIHOO(Z)V",
+        "IIHCHIIHCOIICRRCIOCOIRHHHHHRHR(Z)V"
+      ],
+      "pcs": [
+        10,
+        14,
+        17,
+        20,
+        25,
+        41,
+        56,
+        64
+      ]
+    }
+  ],
+  "verification": {
+    "tool": "javap 21.0.11, PowerShell/.NET",
+    "static_only": true,
+    "frozen_primary_inputs": 16,
+    "original_class_entries": 5,
+    "final_verified_methods": 19,
+    "final_assertions_per_run": 142,
+    "final_failed_assertions": 0,
+    "final_runs": [
+      "attempt-02/check-3/summary.json",
+      "attempt-02/check-4/summary.json"
+    ],
+    "earlier_runs": [
+      {
+        "path": "attempt-02/check-1/FAILURE.md",
+        "status": "FAIL_CHECKER_PARSER",
+        "preserved": true
+      },
+      {
+        "path": "attempt-02/check-2/summary.json",
+        "status": "PASS",
+        "assertions": 120,
+        "verified_methods": 14
+      }
+    ],
+    "full_method_descriptors_and_instructions": "attempt-02/check-4/verified-method-inventory.json",
+    "repeat_command": "& './decompiled/agent45-wave2/29-freelook-flow/attempt-02/verify.ps1' -RunId new-run-id",
+    "input_hashes": "inputs.json",
+    "artifact_hashes": "verified-inventory.json"
+  },
+  "external_implementation_status": "UNKNOWN",
+  "runtime_activation_status": "UNPROVEN",
+  "runtime_cadence_status": "UNKNOWN",
+  "open_boundaries": [
+    "Concrete external input-provider and perspective/chunk-update bridge implementations",
+    "Producer execution, event order, repeats and priority",
+    "Renderer consumption of FREELOOK rotation fields",
+    "Disable/disconnect/reset release delivery and exception-safe cleanup",
+    "Replay helper defaults and broader dispatch semantics"
+  ],
+  "constraints_observed": {
+    "target_execution": false,
+    "client_or_native_execution": false,
+    "network": false,
+    "private_data": false,
+    "nested_agents": false,
+    "shared_edits": false,
+    "admission_changes": false,
+    "zoom_fov_changes": false,
+    "prior_artifacts_preserved": true
+  },
+  "report": "REPORT.md",
+  "verified_inventory": "verified-inventory.json",
+  "changed_files": [
+    "attempt-02/check-1/dispatcher.javap.txt",
+    "attempt-02/check-1/FAILURE.md",
+    "attempt-02/check-1/freelook.javap.txt",
+    "attempt-02/check-1/keybase.javap.txt",
+    "attempt-02/check-1/keysetting.javap.txt",
+    "attempt-02/check-1/snaplook.javap.txt",
+    "attempt-02/check-1/verify.failed.ps1",
+    "attempt-02/check-2/checks.json",
+    "attempt-02/check-2/commands.json",
+    "attempt-02/check-2/dispatcher.javap.txt",
+    "attempt-02/check-2/freelook.javap.txt",
+    "attempt-02/check-2/keybase.javap.txt",
+    "attempt-02/check-2/keysetting.javap.txt",
+    "attempt-02/check-2/snaplook.javap.txt",
+    "attempt-02/check-2/summary.json",
+    "attempt-02/check-2/verified-method-inventory.json",
+    "attempt-02/check-2/verify.ps1",
+    "attempt-02/check-3/checks.json",
+    "attempt-02/check-3/commands.json",
+    "attempt-02/check-3/dispatcher.javap.txt",
+    "attempt-02/check-3/freelook.javap.txt",
+    "attempt-02/check-3/keybase.javap.txt",
+    "attempt-02/check-3/keysetting.javap.txt",
+    "attempt-02/check-3/snaplook.javap.txt",
+    "attempt-02/check-3/summary.json",
+    "attempt-02/check-3/verified-method-inventory.json",
+    "attempt-02/check-4/checks.json",
+    "attempt-02/check-4/commands.json",
+    "attempt-02/check-4/dispatcher.javap.txt",
+    "attempt-02/check-4/freelook.javap.txt",
+    "attempt-02/check-4/keybase.javap.txt",
+    "attempt-02/check-4/keysetting.javap.txt",
+    "attempt-02/check-4/snaplook.javap.txt",
+    "attempt-02/check-4/summary.json",
+    "attempt-02/check-4/verified-method-inventory.json",
+    "attempt-02/seal.ps1",
+    "attempt-02/verify.ps1",
+    "capture.ps1",
+    "commands.json",
+    "dispatcher.javap.txt",
+    "freelook.javap.txt",
+    "inputs.json",
+    "keybase.javap.txt",
+    "keysetting.javap.txt",
+    "REPORT.md",
+    "result.json",
+    "snaplook.javap.txt",
+    "verified-inventory.json"
+  ],
+  "next_action": "Separately trace exact external/version input and camera bridge consumers or a specific disable/disconnect producer; retain unknown runtime cadence and activation."
+}

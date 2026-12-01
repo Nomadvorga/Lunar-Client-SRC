@@ -1,0 +1,357 @@
+[
+  {
+    "label": "overlay",
+    "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHRORCOIORCORROCIRORIIOROOCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+    "name": "IHCRRIIOHHHCOROCCORCHHRIIRROIR",
+    "descriptor": "()Z",
+    "offsets": [
+      1,
+      4,
+      8,
+      11,
+      17,
+      20,
+      24,
+      25
+    ],
+    "meaning": "Overlay enabled AND disableDamageOverlay effective Boolean.",
+    "source": "sources/overlay.java.txt",
+    "sourceLines": [
+      107,
+      327,
+      328
+    ],
+    "disassembly": "evidence/overlay.javap.txt",
+    "body": "       0: aload_0\r\n       1: invokevirtual #355                // Method isEnabled:()Z\r\n       4: ifeq          24\r\n       7: aload_0\r\n       8: getfield      #228                // Field IOOCRCCCHHOHIHOOIICHORHCIIHCRO:Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;\r\n      11: invokevirtual #282                // Method com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRROCOHOCHOCHHCOCRCRHCOROOIIIR:()Ljava/lang/Boolean;\r\n      14: invokevirtual #374                // Method java/lang/Boolean.booleanValue:()Z\r\n      17: ifeq          24\r\n      20: iconst_1\r\n      21: goto          25\r\n      24: iconst_0\r\n      25: ireturn"
+  },
+  {
+    "label": "hit_color",
+    "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "name": "HIICRROROOHOHROORCHHCIIRRCIORC",
+    "descriptor": "(I)I",
+    "offsets": [
+      5,
+      9,
+      16,
+      20,
+      25,
+      28,
+      31,
+      33,
+      40,
+      44,
+      47,
+      51,
+      53,
+      56
+    ],
+    "meaning": "Input int fallback; Overlay suppression wins before HIT_COLOR enabled guard.",
+    "source": "sources/hit_color.java.txt",
+    "sourceLines": [
+      42,
+      59
+    ],
+    "disassembly": "evidence/hit_color.javap.txt",
+    "body": "       0: invokestatic  #57                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       3: astore_1\r\n       4: aload_1\r\n       5: ifnonnull     10\r\n       8: iload_0\r\n       9: ireturn\r\n      10: aload_1\r\n      11: invokevirtual #33                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;\r\n      14: astore_2\r\n      15: aload_2\r\n      16: ifnonnull     21\r\n      19: iload_0\r\n      20: ireturn\r\n      21: aload_2\r\n      22: invokevirtual #43                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HCCCHHRHRCCRHROICCCIHHRIOOORRC:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHRORCOIORCORROCIRORIIOROOCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;\r\n      25: invokevirtual #45                 // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHRORCOIORCORROCIRORIIOROOCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHCRRIIOHHHCOROCCORCHHRIIRROIR:()Z\r\n      28: ifeq          34\r\n      31: ldc           #1                  // int -16777216\r\n      33: ireturn\r\n      34: aload_2\r\n      35: invokevirtual #44                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.OHIIOOCHCRHHOCCRICCHCRCOHRIRIO:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n      38: astore_3\r\n      39: aload_3\r\n      40: ifnull        50\r\n      43: aload_3\r\n      44: invokevirtual #50                 // Method isEnabled:()Z\r\n      47: ifne          52\r\n      50: iload_0\r\n      51: ireturn\r\n      52: aload_3\r\n      53: invokevirtual #48                 // Method HRRIHOCIICCRHRCOCHCCRHOOCCHCOH:()I\r\n      56: ireturn"
+  },
+  {
+    "label": "hit_color",
+    "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "name": "RCOROIRCCIOOIOHIOICHOHIHCRIRRO",
+    "descriptor": "(F)F",
+    "offsets": [
+      9,
+      12,
+      15,
+      16,
+      18,
+      21,
+      24,
+      25,
+      30,
+      31,
+      34
+    ],
+    "meaning": "Overlay suppression wins; first three helpers return 1f, last returns 0f; otherwise disabled module preserves caller float and enabled uses setting sample 0f.",
+    "source": "sources/hit_color.java.txt",
+    "sourceLines": [
+      67,
+      105
+    ],
+    "disassembly": "evidence/hit_color.javap.txt",
+    "body": "       0: invokestatic  #57                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       3: invokevirtual #33                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;\r\n       6: invokevirtual #43                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HCCCHHRHRCCRHROICCCIHHRIOOORRC:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHRORCOIORCORROCIRORIIOROOCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;\r\n       9: invokevirtual #45                 // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHRORCOIORCORROCIRORIIOROOCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHCRRIIOHHHCOROCCORCHHRIIRROIR:()Z\r\n      12: ifeq          17\r\n      15: fconst_1\r\n      16: freturn\r\n      17: aload_0\r\n      18: invokevirtual #50                 // Method isEnabled:()Z\r\n      21: ifne          26\r\n      24: fload_1\r\n      25: freturn\r\n      26: aload_0\r\n      27: getfield      #30                 // Field CCHICORCROIHHHRIRRROIRRIIORCCO:Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO;\r\n      30: fconst_0\r\n      31: invokevirtual #40                 // Method com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO.RCOROIRCCIOOIOHIOICHOHIHCRIRRO:(F)F\r\n      34: freturn"
+  },
+  {
+    "label": "hit_color",
+    "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "name": "ROOHICICCOOOCHOHCCRCCIRHCHOHCI",
+    "descriptor": "(F)F",
+    "offsets": [
+      9,
+      12,
+      15,
+      16,
+      18,
+      21,
+      24,
+      25,
+      30,
+      31,
+      34
+    ],
+    "meaning": "Overlay suppression wins; first three helpers return 1f, last returns 0f; otherwise disabled module preserves caller float and enabled uses setting sample 0f.",
+    "source": "sources/hit_color.java.txt",
+    "sourceLines": [
+      67,
+      105
+    ],
+    "disassembly": "evidence/hit_color.javap.txt",
+    "body": "       0: invokestatic  #57                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       3: invokevirtual #33                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;\r\n       6: invokevirtual #43                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HCCCHHRHRCCRHROICCCIHHRIOOORRC:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHRORCOIORCORROCIRORIIOROOCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;\r\n       9: invokevirtual #45                 // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHRORCOIORCORROCIRORIIOROOCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHCRRIIOHHHCOROCCORCHHRIIRROIR:()Z\r\n      12: ifeq          17\r\n      15: fconst_1\r\n      16: freturn\r\n      17: aload_0\r\n      18: invokevirtual #50                 // Method isEnabled:()Z\r\n      21: ifne          26\r\n      24: fload_1\r\n      25: freturn\r\n      26: aload_0\r\n      27: getfield      #30                 // Field CCHICORCROIHHHRIRRROIRRIIORCCO:Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO;\r\n      30: fconst_0\r\n      31: invokevirtual #41                 // Method com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO.ROOHICICCOOOCHOHCCRCCIRHCHOHCI:(F)F\r\n      34: freturn"
+  },
+  {
+    "label": "hit_color",
+    "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "name": "RRIRRIHICRHRRHORRCIRIRRCRHHROR",
+    "descriptor": "(F)F",
+    "offsets": [
+      9,
+      12,
+      15,
+      16,
+      18,
+      21,
+      24,
+      25,
+      30,
+      31,
+      34
+    ],
+    "meaning": "Overlay suppression wins; first three helpers return 1f, last returns 0f; otherwise disabled module preserves caller float and enabled uses setting sample 0f.",
+    "source": "sources/hit_color.java.txt",
+    "sourceLines": [
+      67,
+      105
+    ],
+    "disassembly": "evidence/hit_color.javap.txt",
+    "body": "       0: invokestatic  #57                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       3: invokevirtual #33                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;\r\n       6: invokevirtual #43                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HCCCHHRHRCCRHROICCCIHHRIOOORRC:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHRORCOIORCORROCIRORIIOROOCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;\r\n       9: invokevirtual #45                 // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHRORCOIORCORROCIRORIIOROOCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHCRRIIOHHHCOROCCORCHHRIIRROIR:()Z\r\n      12: ifeq          17\r\n      15: fconst_1\r\n      16: freturn\r\n      17: aload_0\r\n      18: invokevirtual #50                 // Method isEnabled:()Z\r\n      21: ifne          26\r\n      24: fload_1\r\n      25: freturn\r\n      26: aload_0\r\n      27: getfield      #30                 // Field CCHICORCROIHHHRIRRROIRRIIORCCO:Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO;\r\n      30: fconst_0\r\n      31: invokevirtual #42                 // Method com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO.RRIRRIHICRHRRHORRCIRIRRCRHHROR:(F)F\r\n      34: freturn"
+  },
+  {
+    "label": "hit_color",
+    "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "name": "HCIOHOHIHCHRRCORCCHRICCRRHICII",
+    "descriptor": "(F)F",
+    "offsets": [
+      9,
+      12,
+      15,
+      16,
+      18,
+      21,
+      24,
+      25,
+      30,
+      31,
+      34
+    ],
+    "meaning": "Overlay suppression wins; first three helpers return 1f, last returns 0f; otherwise disabled module preserves caller float and enabled uses setting sample 0f.",
+    "source": "sources/hit_color.java.txt",
+    "sourceLines": [
+      67,
+      105
+    ],
+    "disassembly": "evidence/hit_color.javap.txt",
+    "body": "       0: invokestatic  #57                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       3: invokevirtual #33                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;\r\n       6: invokevirtual #43                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HCCCHHRHRCCRHROICCCIHHRIOOORRC:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHRORCOIORCORROCIRORIIOROOCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;\r\n       9: invokevirtual #45                 // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HHRORCOIORCORROCIRORIIOROOCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHCRRIIOHHHCOROCCORCHHRIIRROIR:()Z\r\n      12: ifeq          17\r\n      15: fconst_0\r\n      16: freturn\r\n      17: aload_0\r\n      18: invokevirtual #50                 // Method isEnabled:()Z\r\n      21: ifne          26\r\n      24: fload_1\r\n      25: freturn\r\n      26: aload_0\r\n      27: getfield      #30                 // Field CCHICORCROIHHHRIRRROIRRIIORCCO:Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO;\r\n      30: fconst_0\r\n      31: invokevirtual #38                 // Method com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO.HCIOHOHIHCHRRCORCCHRICCRRHICII:(F)F\r\n      34: freturn"
+  },
+  {
+    "label": "hit_color",
+    "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "name": "HRRIHOCIICCRHRCOCHCCRHOOCCHCOH",
+    "descriptor": "()I",
+    "offsets": [
+      1,
+      4,
+      12,
+      22,
+      29,
+      38,
+      42,
+      47,
+      50
+    ],
+    "meaning": "Private transformed-color calculation; its disabled fallback is downstream of public enable guard, not public disabled output.",
+    "source": "sources/hit_color.java.txt",
+    "sourceLines": [
+      61,
+      65
+    ],
+    "disassembly": "evidence/hit_color.javap.txt",
+    "body": "       0: aload_0\r\n       1: invokevirtual #50                 // Method isEnabled:()Z\r\n       4: ifeq          22\r\n       7: aload_0\r\n       8: getfield      #30                 // Field CCHICORCROIHHHRIRRROIRRIIORCCO:Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO;\r\n      11: fconst_0\r\n      12: invokevirtual #39                 // Method com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOOIOHCCCRHHIIRHHIORRIOIRORICO.HHOOHHCICIICOHRRCORRHIOOCORHII:(F)Ljava/lang/Integer;\r\n      15: invokevirtual #64                 // Method java/lang/Integer.intValue:()I\r\n      18: istore_1\r\n      19: goto          33\r\n      22: sipush        255\r\n      25: iconst_0\r\n      26: iconst_0\r\n      27: bipush        77\r\n      29: invokestatic  #58                 // Method com/moonsworth/lunar/client/util/ROHRORIOICHORHHHCRCIIRRHCCCOIR.HHIICHROIRHHCIRCIIOCOOHICCRIOC:(IIII)I\r\n      32: istore_1\r\n      33: iload_1\r\n      34: sipush        255\r\n      37: iload_1\r\n      38: invokestatic  #59                 // Method com/moonsworth/lunar/client/util/ROHRORIOICHORHHHCRCIIRRHCCCOIR.OIIRHIIOIORCIRIOHCHIOOICRHRHIR:(I)I\r\n      41: isub\r\n      42: invokestatic  #60                 // Method com/moonsworth/lunar/client/util/ROHRORIOICHORHHHCRCIIRRHCCCOIR.ORHCIRRHIIIOHOCOOIOIRORIOCCICR:(II)I\r\n      45: istore_2\r\n      46: iload_2\r\n      47: invokestatic  #61                 // Method com/moonsworth/lunar/client/util/ROHRORIOICHORHHHCRCIIRRHCCCOIR.RCOHCIHCCCHCRORRCRIIIRHRRHORIR:(I)I\r\n      50: ireturn"
+  },
+  {
+    "label": "hit_color",
+    "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "name": "HRIIORRRCCIIHRRIOHOHHIHROCIOHI",
+    "descriptor": "(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI;)V",
+    "offsets": [
+      1,
+      4,
+      7,
+      11,
+      14,
+      18,
+      21,
+      27,
+      34,
+      39,
+      44,
+      48,
+      55,
+      60,
+      63
+    ],
+    "meaning": "Cancellation requires EQUIPPED_ARMOR, non-null entity, shouldColorArmor and positive hurt/death time. No isEnabled check inside this callback body.",
+    "source": "sources/hit_color.java.txt",
+    "sourceLines": [
+      30,
+      35
+    ],
+    "disassembly": "evidence/hit_color.javap.txt",
+    "body": "       0: aload_1\r\n       1: invokevirtual #55                 // Method com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI.COCRRRICRRROHHRROIIHOCRCICIRRH:()Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       4: getstatic     #32                 // Field com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.EQUIPPED_ARMOR:Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       7: if_acmpne     63\r\n      10: aload_1\r\n      11: invokevirtual #54                 // Method com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI.CHIICOIHCROIIOIICRCHCCHORROIIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;\r\n      14: ifnull        63\r\n      17: aload_0\r\n      18: invokevirtual #49                 // Method ICHRIIRRIIHOCCIOIROOHIHHIRICOO:()Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;\r\n      21: invokevirtual #35                 // Method com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRROCOHOCHOCHHCOCRCRHCOROOIIIR:()Ljava/lang/Boolean;\r\n      24: invokevirtual #62                 // Method java/lang/Boolean.booleanValue:()Z\r\n      27: ifeq          63\r\n      30: aload_1\r\n      31: invokevirtual #54                 // Method com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI.CHIICOIHCROIIOIICRCHCCHORROIIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;\r\n      34: checkcast     #7                  // class com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/RRHICHRIRRRCORIIIOICHIOIROCCRO\r\n      37: astore_2\r\n      38: aload_2\r\n      39: invokeinterface #67,  1           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/RRHICHRIRRRCORIIIOICHIOIROCCRO.bridge$getHurtTime:()I\r\n      44: ifgt          58\r\n      47: aload_2\r\n      48: invokeinterface #66,  1           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/RRHICHRIRRRCORIIIOICHIOIROCCRO.bridge$getDeathTime:()F\r\n      53: fconst_0\r\n      54: fcmpl\r\n      55: ifle          63\r\n      58: aload_1\r\n      59: iconst_1\r\n      60: invokevirtual #56                 // Method com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI.setCancelled:(Z)V\r\n      63: return"
+  },
+  {
+    "label": "hurt_cam",
+    "owner": "com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRIIHIRHRCOROIRHHIRRIROHCOCRRH/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC",
+    "name": "IHHORIOHRRIOROCHHRCOICOCHIOHHO",
+    "descriptor": "()F",
+    "offsets": [
+      0,
+      11,
+      14,
+      26,
+      29,
+      32,
+      35,
+      38,
+      52,
+      55,
+      61,
+      66
+    ],
+    "meaning": "Supporting baseline only: intensity defaults to 1f, then enabled-module disable/intensity selection. No explicit caller found in main-JAR index.",
+    "source": "sources/hurt_cam.java.txt",
+    "sourceLines": [
+      43,
+      49
+    ],
+    "disassembly": "evidence/hurt_cam.javap.txt",
+    "body": "       0: fconst_1\r\n       1: fstore_1\r\n       2: invokestatic  #49                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       5: invokevirtual #33                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;\r\n       8: invokevirtual #41                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HCORCICHICHICCIHCIOHOOOOHCIRCR:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRIIHIRHRCOROIRHHIRRIROHCOCRRH/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n      11: invokevirtual #44                 // Method isEnabled:()Z\r\n      14: ifeq          65\r\n      17: invokestatic  #49                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n      20: invokevirtual #33                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;\r\n      23: invokevirtual #41                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HCORCICHICHICCIHCIOHOOOOHCIRCR:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRIIHIRHRCOROIRHHIRRIROHCOCRRH/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n      26: invokevirtual #42                 // Method CRIOHHOHOROORIHORCCCCIHCIOIOIC:()Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;\r\n      29: invokevirtual #37                 // Method com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRROCOHOCHOCHHCOCRCRHCOROOIIIR:()Ljava/lang/Boolean;\r\n      32: invokevirtual #50                 // Method java/lang/Boolean.booleanValue:()Z\r\n      35: ifeq          43\r\n      38: fconst_0\r\n      39: fstore_1\r\n      40: goto          65\r\n      43: invokestatic  #49                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n      46: invokevirtual #33                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;\r\n      49: invokevirtual #41                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HCORCICHICHICCIHCIOHOOOOHCIRCR:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRIIHIRHRCOROIRHHIRRIROHCOCRRH/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n      52: invokevirtual #43                 // Method ICRICHCICOHRRCCRORHHOOIOIRIIRH:()Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/CCIHRCIHIIRIRCCRORROORHRRRICCC;\r\n      55: invokevirtual #35                 // Method com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/CCIHRCIHIIRIRCCRORROORHRRRICCC.get:()Ljava/lang/Object;\r\n      58: checkcast     #23                 // class java/lang/Float\r\n      61: invokevirtual #52                 // Method java/lang/Float.floatValue:()F\r\n      64: fstore_1\r\n      65: fload_1\r\n      66: freturn"
+  },
+  {
+    "label": "glint_event",
+    "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI",
+    "name": "COCRRRICRRROHHRROIIHOCRCICIRRH",
+    "descriptor": "()Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;",
+    "offsets": [
+      1,
+      4
+    ],
+    "meaning": "Reads enum field set from constructor argument 1.",
+    "source": "sources/glint_event.java.txt",
+    "sourceLines": [
+      31,
+      34
+    ],
+    "disassembly": "evidence/glint_event.javap.txt",
+    "body": "       0: aload_0\r\n       1: getfield      #15                 // Field HIOCRRICHHIRIIIOICHCIIIIOORCIO:Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       4: areturn"
+  },
+  {
+    "label": "glint_event",
+    "owner": "com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI",
+    "name": "CHIICOIHCROIIOIICRCHCCHORROIIC",
+    "descriptor": "()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;",
+    "offsets": [
+      1,
+      4
+    ],
+    "meaning": "Reads entity field set from constructor argument 4.",
+    "source": "sources/glint_event.java.txt",
+    "sourceLines": [
+      47,
+      50
+    ],
+    "disassembly": "evidence/glint_event.javap.txt",
+    "body": "       0: aload_0\r\n       1: getfield      #14                 // Field COOHOHORCCRRCRHIHCIIRIRCOIORII:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;\r\n       4: areturn"
+  },
+  {
+    "label": "held_cosmetic",
+    "owner": "com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC",
+    "name": "HHHIHHHCCHIORIOORIHOICHOORCOOR",
+    "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;)Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI;",
+    "offsets": [
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      15
+    ],
+    "meaning": "Concrete event arguments: ITEM, null IntConsumer, null model, null entity, null item-state, supplied matrix/context.",
+    "source": "sources/held_cosmetic.java.txt",
+    "sourceLines": [
+      179,
+      191
+    ],
+    "disassembly": "evidence/held_cosmetic.javap.txt",
+    "body": "       0: new           #60                 // class com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI\r\n       3: dup\r\n       4: getstatic     #101                // Field com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ITEM:Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       7: aconst_null\r\n       8: aconst_null\r\n       9: aconst_null\r\n      10: aconst_null\r\n      11: aload_0\r\n      12: invokespecial #183                // Method com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI.\"<init>\":(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;Ljava/util/function/IntConsumer;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;)V\r\n      15: areturn"
+  },
+  {
+    "label": "cosmetic",
+    "owner": "com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+    "name": "HRIIORRRCCIIHRRIOHOHHIHROCIOHI",
+    "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH;)Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI;",
+    "offsets": [
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      15
+    ],
+    "meaning": "Concrete event arguments: ITEM, null IntConsumer, null model, null entity, null item-state, supplied matrix/context.",
+    "source": "sources/cosmetic.java.txt",
+    "sourceLines": [
+      269,
+      272
+    ],
+    "disassembly": "evidence/cosmetic.javap.txt",
+    "body": "       0: new           #58                 // class com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI\r\n       3: dup\r\n       4: getstatic     #97                 // Field com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ITEM:Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       7: aconst_null\r\n       8: aconst_null\r\n       9: aconst_null\r\n      10: aconst_null\r\n      11: aload_0\r\n      12: invokespecial #189                // Method com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI.\"<init>\":(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;Ljava/util/function/IntConsumer;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;)V\r\n      15: areturn"
+  },
+  {
+    "label": "cosmetic",
+    "owner": "com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC",
+    "name": "IROOICRHIOHHCHCHOCCRCROCRRCOHR",
+    "descriptor": "(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;)Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI;",
+    "offsets": [
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      15
+    ],
+    "meaning": "Concrete event arguments: ITEM, null IntConsumer, null model, null entity, null item-state, supplied matrix/context.",
+    "source": "sources/cosmetic.java.txt",
+    "sourceLines": [
+      167,
+      170
+    ],
+    "disassembly": "evidence/cosmetic.javap.txt",
+    "body": "       0: new           #58                 // class com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI\r\n       3: dup\r\n       4: getstatic     #97                 // Field com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ITEM:Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;\r\n       7: aconst_null\r\n       8: aconst_null\r\n       9: aconst_null\r\n      10: aconst_null\r\n      11: aload_0\r\n      12: invokespecial #189                // Method com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI.\"<init>\":(Lcom/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OCOIRIOIHHHOOIRICRIOCRORIIOROI$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;Ljava/util/function/IntConsumer;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;)V\r\n      15: areturn"
+  }
+]

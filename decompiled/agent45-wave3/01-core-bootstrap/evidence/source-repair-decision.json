@@ -1,0 +1,112 @@
+{
+  "status": "NO_FAITHFUL_EXCEPTION_PRESERVING_SOURCE_REPAIR_ESTABLISHED",
+  "raw_sources_modified": false,
+  "source_repairs_applied": [],
+  "original_method": {
+    "name": "shutdown",
+    "descriptor": "()V",
+    "access": "ACC_PUBLIC, ACC_STATIC",
+    "declared_Exceptions_attribute": [],
+    "exception_table_entries": 0,
+    "Code_offsets": {
+      "scheduler_awaitTermination": 17,
+      "executor_awaitTermination": 49
+    }
+  },
+  "compiler_diagnostics": [
+    {
+      "variant": "cfr-readable",
+      "trials": [
+        {
+          "receipt": "compile-cfr-readable",
+          "exit_code": 1,
+          "diagnostic_count": 2,
+          "stderr": {
+            "path": "decompiled/agent45-wave3/01-core-bootstrap/commands/compile-cfr-readable.stderr.txt",
+            "bytes": 1102,
+            "sha256": "93589fd53027fea0d5b9e372d599aea6dcf6e9bfb72e7e0665c07fd075d5eb38"
+          }
+        },
+        {
+          "receipt": "compile-cfr-readable-retry-02",
+          "exit_code": 1,
+          "diagnostic_count": 2,
+          "stderr": {
+            "path": "decompiled/agent45-wave3/01-core-bootstrap/commands/compile-cfr-readable-retry-02.stderr.txt",
+            "bytes": 1102,
+            "sha256": "93589fd53027fea0d5b9e372d599aea6dcf6e9bfb72e7e0665c07fd075d5eb38"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "cfr-raw",
+      "trials": [
+        {
+          "receipt": "compile-cfr-raw",
+          "exit_code": 1,
+          "diagnostic_count": 2,
+          "stderr": {
+            "path": "decompiled/agent45-wave3/01-core-bootstrap/commands/compile-cfr-raw.stderr.txt",
+            "bytes": 1087,
+            "sha256": "6da01e4fa068d2d5aa54311bd23e7f29a14c9a2cf491ad4e59a9179c2fb2bf89"
+          }
+        },
+        {
+          "receipt": "compile-cfr-raw-retry-02",
+          "exit_code": 1,
+          "diagnostic_count": 2,
+          "stderr": {
+            "path": "decompiled/agent45-wave3/01-core-bootstrap/commands/compile-cfr-raw-retry-02.stderr.txt",
+            "bytes": 1087,
+            "sha256": "6da01e4fa068d2d5aa54311bd23e7f29a14c9a2cf491ad4e59a9179c2fb2bf89"
+          }
+        }
+      ]
+    },
+    {
+      "variant": "vineflower",
+      "trials": [
+        {
+          "receipt": "compile-vineflower",
+          "exit_code": 1,
+          "diagnostic_count": 2,
+          "stderr": {
+            "path": "decompiled/agent45-wave3/01-core-bootstrap/commands/compile-vineflower.stderr.txt",
+            "bytes": 830,
+            "sha256": "3fe90806acdbe9e304f368c431ae185685751a99f04190f00afa86d9ea10e5ab"
+          }
+        },
+        {
+          "receipt": "compile-vineflower-retry-02",
+          "exit_code": 1,
+          "diagnostic_count": 2,
+          "stderr": {
+            "path": "decompiled/agent45-wave3/01-core-bootstrap/commands/compile-vineflower-retry-02.stderr.txt",
+            "bytes": 830,
+            "sha256": "3fe90806acdbe9e304f368c431ae185685751a99f04190f00afa86d9ea10e5ab"
+          }
+        }
+      ]
+    }
+  ],
+  "considered_but_not_applied": [
+    {
+      "change": "Add throws InterruptedException",
+      "reason": "Would add a declared exception absent from original shutdown()V."
+    },
+    {
+      "change": "Catch, wrap, or suppress interruption",
+      "reason": "Would add exception handler or altered control-flow instructions absent from the original method."
+    },
+    {
+      "change": "Use a sneaky-throw helper or generated auxiliary method",
+      "reason": "Would introduce source semantics or emitted members not evidenced in the original complete owner closure."
+    },
+    {
+      "change": "Alter compiler platform signatures or provide replacement stubs",
+      "reason": "Would no longer use genuine JDK compile-time contracts and is not an admissible recovery."
+    }
+  ],
+  "qualification": "Measured barrier for the three decompiler outputs and the configured JDK 17 compiler only; not a universal proof that no future faithful lowering exists."
+}

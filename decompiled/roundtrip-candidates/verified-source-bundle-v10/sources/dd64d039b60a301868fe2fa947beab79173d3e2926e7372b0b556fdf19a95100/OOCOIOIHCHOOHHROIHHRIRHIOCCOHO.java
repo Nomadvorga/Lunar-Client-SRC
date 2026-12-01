@@ -1,0 +1,17 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.IHRRIHORRHOCOIOROOCIHROHHCOIRH;
+
+public enum OOCOIOIHCHOOHHROIHHRIRHIOCCOHO {
+    SERVERBOUND,
+    CLIENTBOUND;
+
+
+    private OOCOIOIHCHOOHHROIHHRIRHIOCCOHO() {
+    }
+
+    static {
+    }
+}
+

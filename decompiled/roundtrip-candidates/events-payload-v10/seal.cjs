@@ -1,0 +1,7 @@
+const L=require('./lib.cjs'),B=require('./binary.cjs'),R=require('./run.cjs'),S=R.S;
+B.need(!L.fs.existsSync(L.abs(S+'inventory.json')),'terminal inventory already exists');
+const result=JSON.parse(L.fs.readFileSync(L.abs(S+'result.json'))),accepted=JSON.parse(L.fs.readFileSync(L.abs(S+'accepted-classes.json')));B.need(result.new_ordinary===5&&result.new_adapted===6&&accepted.classes.length===11,'handoff counts');
+const files=[];for(const dir of[S,R.build])for(const [rel,b]of R.tree(dir))if(dir+rel!==S+'inventory.json')files.push({path:dir+rel,bytes:b.length,sha256:L.sha(b)});files.sort((a,b)=>a.path.localeCompare(b.path));
+const inventory={schema:'terminal-owned-files-sha256-v1',sealedAt:new Date().toISOString(),scope:'events-payload-v10',covers:[S,R.build],excludes:[S+'inventory.json'],backgroundWrites:false,files};L.save(S+'inventory.json',inventory);
+for(const f of files){const b=L.fs.readFileSync(L.abs(f.path));B.need(b.length===f.bytes&&L.sha(b)===f.sha256,'terminal hash changed '+f.path);}const actual=[...R.tree(S).keys()].filter(x=>x!=='inventory.json').map(x=>S+x).concat([...R.tree(R.build).keys()].map(x=>R.build+x)).sort();B.need(JSON.stringify(actual)===JSON.stringify(files.map(x=>x.path).sort()),'terminal coverage');
+console.log(JSON.stringify({scope:'events-payload-v10',ordinary:5,adapted:6,completeSourceUnits:2,inventorySha256:L.sha(L.fs.readFileSync(L.abs(S+'inventory.json'))),files:files.length,terminalCoverageAndHashesVerified:true}));

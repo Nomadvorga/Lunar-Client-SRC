@@ -1,0 +1,43 @@
+# javap -p -c -s; original JAR, selected method blocks only
+# owner: com/lunarclient/adventure/matcher/ComponentMatcher
+public interface com.lunarclient.adventure.matcher.ComponentMatcher extends net.kyori.examination.Examinable {
+
+# original javap output lines 2-10
+  public default boolean matches(net.kyori.adventure.text.Component);
+    descriptor: (Lnet/kyori/adventure/text/Component;)Z
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iconst_0
+       3: invokeinterface #13,  3           // InterfaceMethod matches:(Lnet/kyori/adventure/text/Component;Z)Z
+       8: ireturn
+
+
+# original javap output lines 11-13
+  public abstract boolean matches(net.kyori.adventure.text.Component, boolean);
+    descriptor: (Lnet/kyori/adventure/text/Component;Z)Z
+
+
+# original javap output lines 21-30
+  public static com.lunarclient.adventure.matcher.ComponentMatcher literal(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/lunarclient/adventure/matcher/ComponentMatcher;
+    Code:
+       0: invokestatic  #12                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/matcher/ComponentMatcher$Builder;
+       3: aload_0
+       4: invokestatic  #15                 // InterfaceMethod com/lunarclient/adventure/pattern/ComponentPattern.literal:(Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+       7: invokevirtual #9                  // Method com/lunarclient/adventure/matcher/ComponentMatcher$Builder.pattern:(Lcom/lunarclient/adventure/pattern/ComponentPattern;)Lcom/lunarclient/adventure/matcher/ComponentMatcher$Builder;
+      10: invokevirtual #8                  // Method com/lunarclient/adventure/matcher/ComponentMatcher$Builder.build:()Lcom/lunarclient/adventure/matcher/ComponentMatcher;
+      13: areturn
+
+
+# original javap output lines 31-40
+  public static com.lunarclient.adventure.matcher.ComponentMatcher regex(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/lunarclient/adventure/matcher/ComponentMatcher;
+    Code:
+       0: invokestatic  #12                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/matcher/ComponentMatcher$Builder;
+       3: aload_0
+       4: invokestatic  #17                 // InterfaceMethod com/lunarclient/adventure/pattern/ComponentPattern.regex:(Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+       7: invokevirtual #9                  // Method com/lunarclient/adventure/matcher/ComponentMatcher$Builder.pattern:(Lcom/lunarclient/adventure/pattern/ComponentPattern;)Lcom/lunarclient/adventure/matcher/ComponentMatcher$Builder;
+      10: invokevirtual #8                  // Method com/lunarclient/adventure/matcher/ComponentMatcher$Builder.build:()Lcom/lunarclient/adventure/matcher/ComponentMatcher;
+      13: areturn
+

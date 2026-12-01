@@ -1,0 +1,364 @@
+public interface com.lunarclient.adventure.pattern.ComponentPattern extends com.lunarclient.adventure.matcher.Matchable,net.kyori.examination.Examinable {
+  public static final com.lunarclient.adventure.pattern.ComponentPattern WILDCARD;
+    descriptor: Lcom/lunarclient/adventure/pattern/ComponentPattern;
+
+  public static final com.lunarclient.adventure.pattern.ComponentPattern HAS_STYLING;
+    descriptor: Lcom/lunarclient/adventure/pattern/ComponentPattern;
+
+  public static final com.lunarclient.adventure.pattern.ComponentPattern HAS_COLOR;
+    descriptor: Lcom/lunarclient/adventure/pattern/ComponentPattern;
+
+  public static final com.lunarclient.adventure.pattern.ComponentPattern HAS_SHADOW_COLOR;
+    descriptor: Lcom/lunarclient/adventure/pattern/ComponentPattern;
+
+  public static final com.lunarclient.adventure.pattern.ComponentPattern HAS_CLICK_EVENT;
+    descriptor: Lcom/lunarclient/adventure/pattern/ComponentPattern;
+
+  public static final com.lunarclient.adventure.pattern.ComponentPattern HAS_HOVER_EVENT;
+    descriptor: Lcom/lunarclient/adventure/pattern/ComponentPattern;
+
+  public static final com.lunarclient.adventure.pattern.ComponentPattern HAS_INSERTION;
+    descriptor: Lcom/lunarclient/adventure/pattern/ComponentPattern;
+
+  public static final com.lunarclient.adventure.pattern.ComponentPattern IS_TEXT_COMPONENT;
+    descriptor: Lcom/lunarclient/adventure/pattern/ComponentPattern;
+
+  public static final com.lunarclient.adventure.pattern.ComponentPattern IS_EMPTY;
+    descriptor: Lcom/lunarclient/adventure/pattern/ComponentPattern;
+
+  public default com.lunarclient.adventure.pattern.ComponentPatternResult shouldMatch(java.util.regex.MatchResult, int, int, int);
+    descriptor: (Ljava/util/regex/MatchResult;III)Lcom/lunarclient/adventure/pattern/ComponentPatternResult;
+    Code:
+         0: getstatic     #27                 // Field com/lunarclient/adventure/pattern/ComponentPatternResult.RUN:Lcom/lunarclient/adventure/pattern/ComponentPatternResult;
+         3: areturn
+      LineNumberTable:
+        line 77: 0
+
+  public default com.lunarclient.adventure.pattern.ComponentPatternResult shouldTraverse(int, int, int);
+    descriptor: (III)Lcom/lunarclient/adventure/pattern/ComponentPatternResult;
+    Code:
+         0: getstatic     #27                 // Field com/lunarclient/adventure/pattern/ComponentPatternResult.RUN:Lcom/lunarclient/adventure/pattern/ComponentPatternResult;
+         3: areturn
+      LineNumberTable:
+        line 90: 0
+
+  public abstract boolean matches(net.kyori.adventure.text.Component);
+    descriptor: (Lnet/kyori/adventure/text/Component;)Z
+
+  public default java.util.regex.Pattern getPattern();
+    descriptor: ()Ljava/util/regex/Pattern;
+    Code:
+         0: aconst_null
+         1: areturn
+      LineNumberTable:
+        line 108: 0
+
+  public default java.util.regex.Pattern getIgnorePattern();
+    descriptor: ()Ljava/util/regex/Pattern;
+    Code:
+         0: aconst_null
+         1: areturn
+      LineNumberTable:
+        line 118: 0
+
+  public default com.lunarclient.adventure.matcher.ComponentMatcher toMatcher();
+    descriptor: ()Lcom/lunarclient/adventure/matcher/ComponentMatcher;
+    Code:
+         0: aload_0
+         1: invokestatic  #38                 // InterfaceMethod com/lunarclient/adventure/matcher/ComponentMatcher.pattern:(Lcom/lunarclient/adventure/pattern/ComponentPattern;)Lcom/lunarclient/adventure/matcher/ComponentMatcher;
+         4: areturn
+      LineNumberTable:
+        line 123: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern literal(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #30                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.literal:(Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        10: areturn
+      LineNumberTable:
+        line 142: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern regex(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #32                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.regex:(Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        10: areturn
+      LineNumberTable:
+        line 156: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern pattern(java.util.regex.Pattern);
+    descriptor: (Ljava/util/regex/Pattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #31                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.pattern:(Ljava/util/regex/Pattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        10: areturn
+      LineNumberTable:
+        line 170: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern literal(java.lang.String, com.lunarclient.adventure.pattern.StylePattern);
+    descriptor: (Ljava/lang/String;Lcom/lunarclient/adventure/pattern/StylePattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #30                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.literal:(Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: aload_1
+         8: invokevirtual #34                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.style:(Lcom/lunarclient/adventure/pattern/StylePattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+        11: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        14: areturn
+      LineNumberTable:
+        line 186: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern regex(java.lang.String, com.lunarclient.adventure.pattern.StylePattern);
+    descriptor: (Ljava/lang/String;Lcom/lunarclient/adventure/pattern/StylePattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #32                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.regex:(Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: aload_1
+         8: invokevirtual #34                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.style:(Lcom/lunarclient/adventure/pattern/StylePattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+        11: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        14: areturn
+      LineNumberTable:
+        line 202: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern pattern(java.util.regex.Pattern, com.lunarclient.adventure.pattern.StylePattern);
+    descriptor: (Ljava/util/regex/Pattern;Lcom/lunarclient/adventure/pattern/StylePattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #31                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.pattern:(Ljava/util/regex/Pattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: aload_1
+         8: invokevirtual #34                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.style:(Lcom/lunarclient/adventure/pattern/StylePattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+        11: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        14: areturn
+      LineNumberTable:
+        line 218: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern literal(java.lang.String, com.lunarclient.adventure.pattern.StylePattern$Builder);
+    descriptor: (Ljava/lang/String;Lcom/lunarclient/adventure/pattern/StylePattern$Builder;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #30                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.literal:(Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: aload_1
+         8: invokevirtual #33                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.style:(Lcom/lunarclient/adventure/pattern/StylePattern$Builder;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+        11: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        14: areturn
+      LineNumberTable:
+        line 234: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern regex(java.lang.String, com.lunarclient.adventure.pattern.StylePattern$Builder);
+    descriptor: (Ljava/lang/String;Lcom/lunarclient/adventure/pattern/StylePattern$Builder;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #32                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.regex:(Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: aload_1
+         8: invokevirtual #33                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.style:(Lcom/lunarclient/adventure/pattern/StylePattern$Builder;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+        11: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        14: areturn
+      LineNumberTable:
+        line 250: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern pattern(java.util.regex.Pattern, com.lunarclient.adventure.pattern.StylePattern$Builder);
+    descriptor: (Ljava/util/regex/Pattern;Lcom/lunarclient/adventure/pattern/StylePattern$Builder;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #31                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.pattern:(Ljava/util/regex/Pattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: aload_1
+         8: invokevirtual #33                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.style:(Lcom/lunarclient/adventure/pattern/StylePattern$Builder;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+        11: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        14: areturn
+      LineNumberTable:
+        line 266: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern literal(java.lang.String, net.kyori.adventure.text.format.TextColor);
+    descriptor: (Ljava/lang/String;Lnet/kyori/adventure/text/format/TextColor;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #30                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.literal:(Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: aload_1
+         8: invokestatic  #48                 // InterfaceMethod com/lunarclient/adventure/pattern/StylePattern.color:(Lnet/kyori/adventure/text/format/TextColor;)Lcom/lunarclient/adventure/pattern/StylePattern;
+        11: invokevirtual #34                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.style:(Lcom/lunarclient/adventure/pattern/StylePattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+        14: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        17: areturn
+      LineNumberTable:
+        line 281: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern regex(java.lang.String, net.kyori.adventure.text.format.TextColor);
+    descriptor: (Ljava/lang/String;Lnet/kyori/adventure/text/format/TextColor;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #32                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.regex:(Ljava/lang/String;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: aload_1
+         8: invokestatic  #48                 // InterfaceMethod com/lunarclient/adventure/pattern/StylePattern.color:(Lnet/kyori/adventure/text/format/TextColor;)Lcom/lunarclient/adventure/pattern/StylePattern;
+        11: invokevirtual #34                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.style:(Lcom/lunarclient/adventure/pattern/StylePattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+        14: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        17: areturn
+      LineNumberTable:
+        line 296: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern pattern(java.util.regex.Pattern, net.kyori.adventure.text.format.TextColor);
+    descriptor: (Ljava/util/regex/Pattern;Lnet/kyori/adventure/text/format/TextColor;)Lcom/lunarclient/adventure/pattern/ComponentPattern;
+    Code:
+         0: invokestatic  #39                 // InterfaceMethod builder:()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         3: aload_0
+         4: invokevirtual #31                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.pattern:(Ljava/util/regex/Pattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+         7: aload_1
+         8: invokestatic  #48                 // InterfaceMethod com/lunarclient/adventure/pattern/StylePattern.color:(Lnet/kyori/adventure/text/format/TextColor;)Lcom/lunarclient/adventure/pattern/StylePattern;
+        11: invokevirtual #34                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.style:(Lcom/lunarclient/adventure/pattern/StylePattern;)Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+        14: invokevirtual #29                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder.build:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        17: areturn
+      LineNumberTable:
+        line 311: 0
+
+  public static com.lunarclient.adventure.pattern.ComponentPattern$Builder builder();
+    descriptor: ()Lcom/lunarclient/adventure/pattern/ComponentPattern$Builder;
+    Code:
+         0: new           #4                  // class com/lunarclient/adventure/pattern/ComponentPattern$Builder
+         3: dup
+         4: invokespecial #28                 // Method com/lunarclient/adventure/pattern/ComponentPattern$Builder."<init>":()V
+         7: areturn
+      LineNumberTable:
+        line 325: 0
+
+  private static boolean lambda$static$7(net.kyori.adventure.text.Component);
+    descriptor: (Lnet/kyori/adventure/text/Component;)Z
+    Code:
+         0: aload_0
+         1: invokestatic  #51                 // InterfaceMethod net/kyori/adventure/text/Component.empty:()Lnet/kyori/adventure/text/TextComponent;
+         4: invokevirtual #35                 // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+         7: ireturn
+      LineNumberTable:
+        line 60: 0
+
+  private static boolean lambda$static$6(net.kyori.adventure.text.Component);
+    descriptor: (Lnet/kyori/adventure/text/Component;)Z
+    Code:
+         0: aload_0
+         1: instanceof    #16                 // class net/kyori/adventure/text/TextComponent
+         4: ireturn
+      LineNumberTable:
+        line 59: 0
+
+  private static boolean lambda$static$5(net.kyori.adventure.text.Component);
+    descriptor: (Lnet/kyori/adventure/text/Component;)Z
+    Code:
+         0: aload_0
+         1: invokeinterface #54,  1           // InterfaceMethod net/kyori/adventure/text/Component.insertion:()Ljava/lang/String;
+         6: ifnull        25
+         9: aload_0
+        10: invokeinterface #54,  1           // InterfaceMethod net/kyori/adventure/text/Component.insertion:()Ljava/lang/String;
+        15: invokevirtual #36                 // Method java/lang/String.isEmpty:()Z
+        18: ifne          25
+        21: iconst_1
+        22: goto          26
+        25: iconst_0
+        26: ireturn
+      LineNumberTable:
+        line 58: 0
+
+  private static boolean lambda$static$4(net.kyori.adventure.text.Component);
+    descriptor: (Lnet/kyori/adventure/text/Component;)Z
+    Code:
+         0: aload_0
+         1: invokeinterface #53,  1           // InterfaceMethod net/kyori/adventure/text/Component.hoverEvent:()Lnet/kyori/adventure/text/event/HoverEvent;
+         6: ifnull        13
+         9: iconst_1
+        10: goto          14
+        13: iconst_0
+        14: ireturn
+      LineNumberTable:
+        line 57: 0
+
+  private static boolean lambda$static$3(net.kyori.adventure.text.Component);
+    descriptor: (Lnet/kyori/adventure/text/Component;)Z
+    Code:
+         0: aload_0
+         1: invokeinterface #49,  1           // InterfaceMethod net/kyori/adventure/text/Component.clickEvent:()Lnet/kyori/adventure/text/event/ClickEvent;
+         6: ifnull        13
+         9: iconst_1
+        10: goto          14
+        13: iconst_0
+        14: ireturn
+      LineNumberTable:
+        line 56: 0
+
+  private static boolean lambda$static$2(net.kyori.adventure.text.Component);
+    descriptor: (Lnet/kyori/adventure/text/Component;)Z
+    Code:
+         0: aload_0
+         1: invokeinterface #55,  1           // InterfaceMethod net/kyori/adventure/text/Component.shadowColor:()Lnet/kyori/adventure/text/format/ShadowColor;
+         6: ifnull        13
+         9: iconst_1
+        10: goto          14
+        13: iconst_0
+        14: ireturn
+      LineNumberTable:
+        line 55: 0
+
+  private static boolean lambda$static$1(net.kyori.adventure.text.Component);
+    descriptor: (Lnet/kyori/adventure/text/Component;)Z
+    Code:
+         0: aload_0
+         1: invokeinterface #50,  1           // InterfaceMethod net/kyori/adventure/text/Component.color:()Lnet/kyori/adventure/text/format/TextColor;
+         6: ifnull        13
+         9: iconst_1
+        10: goto          14
+        13: iconst_0
+        14: ireturn
+      LineNumberTable:
+        line 54: 0
+
+  private static boolean lambda$static$0(net.kyori.adventure.text.Component);
+    descriptor: (Lnet/kyori/adventure/text/Component;)Z
+    Code:
+         0: iconst_1
+         1: ireturn
+      LineNumberTable:
+        line 51: 0
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: invokedynamic #56,  0             // InvokeDynamic #0:matches:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+         5: putstatic     #26                 // Field WILDCARD:Lcom/lunarclient/adventure/pattern/ComponentPattern;
+         8: invokedynamic #57,  0             // InvokeDynamic #1:matches:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        13: putstatic     #23                 // Field HAS_STYLING:Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        16: invokedynamic #58,  0             // InvokeDynamic #2:matches:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        21: putstatic     #19                 // Field HAS_COLOR:Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        24: invokedynamic #59,  0             // InvokeDynamic #3:matches:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        29: putstatic     #22                 // Field HAS_SHADOW_COLOR:Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        32: invokedynamic #60,  0             // InvokeDynamic #4:matches:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        37: putstatic     #18                 // Field HAS_CLICK_EVENT:Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        40: invokedynamic #61,  0             // InvokeDynamic #5:matches:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        45: putstatic     #20                 // Field HAS_HOVER_EVENT:Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        48: invokedynamic #62,  0             // InvokeDynamic #6:matches:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        53: putstatic     #21                 // Field HAS_INSERTION:Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        56: invokedynamic #63,  0             // InvokeDynamic #7:matches:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        61: putstatic     #25                 // Field IS_TEXT_COMPONENT:Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        64: invokedynamic #64,  0             // InvokeDynamic #8:matches:()Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        69: putstatic     #24                 // Field IS_EMPTY:Lcom/lunarclient/adventure/pattern/ComponentPattern;
+        72: return
+      LineNumberTable:
+        line 51: 0
+        line 53: 8
+        line 54: 16
+        line 55: 24
+        line 56: 32
+        line 57: 40
+        line 58: 48
+        line 59: 56
+        line 60: 64
+}

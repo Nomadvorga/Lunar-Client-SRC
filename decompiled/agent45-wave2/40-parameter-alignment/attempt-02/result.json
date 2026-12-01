@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "task": 40,
+  "status": "COMPLETE_BOUNDED_ORIGINAL_AMBIGUITY_AND_SYNTHETIC_REGRESSION",
+  "counts": {
+    "existing_index_parsed_classes": 17432,
+    "existing_index_parameter_annotations": 4047,
+    "shortened_annotation_rows": 26,
+    "selected_original_classes": 17,
+    "selected_original_constructors": 25,
+    "shortened_parameter_attributes": 25,
+    "selected_method_parameters_attributes": 0,
+    "selected_local_variable_tables": 0,
+    "enum_classes": 14,
+    "enum_constructors": 22,
+    "enum_annotation_rows": 23,
+    "direct_enum_constructor_proofs": 14,
+    "delegated_enum_constructor_proofs": 8,
+    "enclosing_instance_classes": 3,
+    "enclosing_instance_constructors": 3,
+    "enclosing_instance_annotation_rows": 3,
+    "signature_suffix_corroborations": 23,
+    "proven_alignment_rows": 0,
+    "ambiguous_alignment_rows": 26,
+    "fresh_parser_regression_cases": 44,
+    "original_class_regression_cases": 17,
+    "synthetic_parser_regression_cases": 27,
+    "synthetic_structural_checks": 5,
+    "protected_files_unchanged": 15
+  },
+  "new_proof_obtained": true,
+  "new_original_annotation_alignment_proof_obtained": false,
+  "proof_scope": [
+    "17 original classes matched the existing per-class SHA-256 coverage records.",
+    "22 enum constructor prefix roles and 3 enclosing-instance prefix roles established from exact original metadata/bytecode.",
+    "No original shortened-table annotation row promoted to a formal parameter.",
+    "Fresh unchanged-parser regressions and controlled compiler metadata expose prefix/suffix omission ambiguity."
+  ],
+  "original_jar": {
+    "path": "lunar-original.jar",
+    "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441",
+    "bytes": 58984756,
+    "selected_classes_inflated": 17
+  },
+  "artifacts": {
+    "resolved": "decompiled/agent45-wave2/40-parameter-alignment/attempt-02/resolved.json",
+    "ambiguous": "decompiled/agent45-wave2/40-parameter-alignment/attempt-02/ambiguous.json",
+    "tables": "decompiled/agent45-wave2/40-parameter-alignment/attempt-02/parameter-tables.json",
+    "role_proofs": "decompiled/agent45-wave2/40-parameter-alignment/attempt-02/constructor-role-proofs.json",
+    "original_evidence": "decompiled/agent45-wave2/40-parameter-alignment/attempt-02/constructor-evidence.json",
+    "tests": "decompiled/agent45-wave2/40-parameter-alignment/attempt-02/regression-results.json",
+    "synthetic_evidence": "decompiled/agent45-wave2/40-parameter-alignment/attempt-02/synthetic-inventory.json",
+    "input_hashes": "decompiled/agent45-wave2/40-parameter-alignment/attempt-02/input-hashes.json"
+  },
+  "commands": [
+    {
+      "label": "node-version",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "java-version",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "arguments": [
+        "-version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "javac-version",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/javac.exe",
+      "arguments": [
+        "-version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "compile-parser-and-harness",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/javac.exe",
+      "arguments": [
+        "--release",
+        "21",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-implicit:none",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\40-parameter-alignment\\attempt-02\\tool-classes",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\tools\\deobfuscation\\MemberAnnotationIndex.java",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave2\\40-parameter-alignment\\attempt-02\\tests\\ParameterRegression.java"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "compile-fixtures-without-parameters",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/javac.exe",
+      "arguments": [
+        "--release",
+        "21",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\40-parameter-alignment\\attempt-02\\without-parameters",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave2\\40-parameter-alignment\\attempt-02\\tests\\ParameterFixtures.java"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "compile-fixtures-with-parameters",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/javac.exe",
+      "arguments": [
+        "--release",
+        "21",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-implicit:none",
+        "-g:none",
+        "-parameters",
+        "-d",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\40-parameter-alignment\\attempt-02\\with-parameters",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave2\\40-parameter-alignment\\attempt-02\\tests\\ParameterFixtures.java"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "parser-regressions",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java.exe",
+      "arguments": [
+        "-Xmx256m",
+        "-cp",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\40-parameter-alignment\\attempt-02\\tool-classes",
+        "ParameterRegression",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave2\\40-parameter-alignment\\attempt-02\\regression-plan.tsv",
+        "D:\\projects\\Lunar-client-crack\\decompiled\\agent45-wave2\\40-parameter-alignment\\attempt-02\\regression-results.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "synthetic-javap",
+      "executable": "C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/javap.exe",
+      "arguments": [
+        "-p",
+        "-v",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\40-parameter-alignment\\attempt-02\\with-parameters\\ParameterFixtures$EnumCase.class",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\40-parameter-alignment\\attempt-02\\with-parameters\\ParameterFixtures$InnerCase.class",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\40-parameter-alignment\\attempt-02\\with-parameters\\ParameterFixtures$1LocalCase.class",
+        "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\40-parameter-alignment\\attempt-02\\mutants\\synthetic-middle.class"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "boundaries": [
+    "The original producer/obfuscator omission policy is unknown. Synthetic/mandated MethodParameters flags are absent for all 25 original target constructors.",
+    "Hidden-prefix bytecode roles and Signature suffixes do not encode annotation-table-to-descriptor correspondence.",
+    "Conditional conventional candidates and order-preserving candidate ranges are explanatory only; mappings remain null.",
+    "Only existing nonempty shortened-table rows were selected. No full-JAR scan for empty shortened attributes was performed.",
+    "The custom reader is a bounded static evidence extractor, not a full JVM verifier. Synthetic mutants are parser inputs, not asserted executable classes.",
+    "No original or fixture class was defined, initialized or executed. Only tooling/test code ran.",
+    "No shared parser/index/admission edits, network, native execution, nested agents or dependency installation."
+  ],
+  "next_action": "Retain parameter_attribute[n]. Require independently authenticated producer rules or original source/metadata directly binding each table entry before resolving any original row."
+}

@@ -1,0 +1,5121 @@
+{
+  "schema_version": 1,
+  "tool": "RecordStructureAudit",
+  "policy": "supplemental-record-structure-v4",
+  "mode": "inspect",
+  "strict_match_proven": false,
+  "runtime": false,
+  "whole": false,
+  "runtime_proven": false,
+  "whole_original_jar_proven": false,
+  "target_classes_loaded_or_executed": false,
+  "supplemental_record_facts_only": true,
+  "bounds": {
+    "class_bytes": 8388608,
+    "selected_classes": 32,
+    "nesting_depth": 64,
+    "zip_entries": 200000,
+    "major_version_range": "45..65; Record only >=60"
+  },
+  "limitations": [
+    "Not the existing strict oracle; no runtime, verifier, whole-jar or source-equivalence proof",
+    "Preserves ordered components, annotation elements, labels and handles; never invents missing components or accessors",
+    "Unknown attributes retain complete raw bytes and block supplemental equivalence",
+    "Signature syntax is checked for components; type-variable resolution, erasure compatibility and annotation type-path semantics are not proven",
+    "Accessor proof accepts only exact three-instruction field getters without handlers; all other code remains explicit, not guessed",
+    "Constructor stores are adjacency observations, not dataflow proof",
+    "Code offsets, opcode widths, max stack/locals, exception handlers and bootstrap order remain conservative comparison facts",
+    "Source/debug/StackMapTable excluded from supplemental comparison; use unchanged strict oracle for those and all other strict facts",
+    "Parser checks selected structural constraints; it is not a complete JVMS verifier"
+  ],
+  "results": [
+    {
+      "input": "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\39-record-components\\attempt-02\\fixtures\\ValuesRecord39.class",
+      "status": "PARSED",
+      "bytes": 1703,
+      "sha256": "809ceb71f0be8452ca86b1c42ac654894e067ed090163a9ae5911e7643307ef4",
+      "facts": {
+        "minor": 0,
+        "major": 61,
+        "access": 48,
+        "name": "ValuesRecord39",
+        "superclass": "java/lang/Record",
+        "interfaces": [],
+        "record_attribute_present": true,
+        "record_components": [
+          {
+            "name": "count",
+            "descriptor": "I",
+            "attributes": [
+              {
+                "name": "RuntimeInvisibleAnnotations",
+                "value": [
+                  {
+                    "type": "LHidden39;",
+                    "elements": [
+                      {
+                        "name": "value",
+                        "value": {
+                          "tag": "s",
+                          "value": "invisible"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "RuntimeVisibleAnnotations",
+                "value": [
+                  {
+                    "type": "LValues39;",
+                    "elements": [
+                      {
+                        "name": "b",
+                        "value": {
+                          "tag": "B",
+                          "value": {
+                            "tag": 3,
+                            "value": "fffffff9"
+                          }
+                        }
+                      },
+                      {
+                        "name": "ch",
+                        "value": {
+                          "tag": "C",
+                          "value": {
+                            "tag": 3,
+                            "value": "000020ac"
+                          }
+                        }
+                      },
+                      {
+                        "name": "d",
+                        "value": {
+                          "tag": "D",
+                          "value": {
+                            "tag": 6,
+                            "value": "c029000000000000"
+                          }
+                        }
+                      },
+                      {
+                        "name": "f",
+                        "value": {
+                          "tag": "F",
+                          "value": {
+                            "tag": 4,
+                            "value": "80000000"
+                          }
+                        }
+                      },
+                      {
+                        "name": "i",
+                        "value": {
+                          "tag": "I",
+                          "value": {
+                            "tag": 3,
+                            "value": "ffed2979"
+                          }
+                        }
+                      },
+                      {
+                        "name": "j",
+                        "value": {
+                          "tag": "J",
+                          "value": {
+                            "tag": 5,
+                            "value": "8000000000000000"
+                          }
+                        }
+                      },
+                      {
+                        "name": "sh",
+                        "value": {
+                          "tag": "S",
+                          "value": {
+                            "tag": 3,
+                            "value": "fffffb2e"
+                          }
+                        }
+                      },
+                      {
+                        "name": "z",
+                        "value": {
+                          "tag": "Z",
+                          "value": {
+                            "tag": 3,
+                            "value": "00000001"
+                          }
+                        }
+                      },
+                      {
+                        "name": "text",
+                        "value": {
+                          "tag": "s",
+                          "value": "record-\u0000-€-\ud83d\ude80"
+                        }
+                      },
+                      {
+                        "name": "choice",
+                        "value": {
+                          "tag": "e",
+                          "value": {
+                            "type": "LChoice39;",
+                            "name": "SECOND"
+                          }
+                        }
+                      },
+                      {
+                        "name": "cls",
+                        "value": {
+                          "tag": "c",
+                          "value": "[[Ljava/lang/String;"
+                        }
+                      },
+                      {
+                        "name": "nested",
+                        "value": {
+                          "tag": "@",
+                          "value": {
+                            "type": "LNested39;",
+                            "elements": [
+                              {
+                                "name": "value",
+                                "value": {
+                                  "tag": "s",
+                                  "value": "inside"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "name": "ints",
+                        "value": {
+                          "tag": "[",
+                          "value": [
+                            {
+                              "tag": "I",
+                              "value": {
+                                "tag": 3,
+                                "value": "00000003"
+                              }
+                            },
+                            {
+                              "tag": "I",
+                              "value": {
+                                "tag": 3,
+                                "value": "fffffffb"
+                              }
+                            },
+                            {
+                              "tag": "I",
+                              "value": {
+                                "tag": 3,
+                                "value": "00000008"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "nestedArray",
+                        "value": {
+                          "tag": "[",
+                          "value": [
+                            {
+                              "tag": "@",
+                              "value": {
+                                "type": "LNested39;",
+                                "elements": [
+                                  {
+                                    "name": "value",
+                                    "value": {
+                                      "tag": "s",
+                                      "value": "first"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "tag": "@",
+                              "value": {
+                                "type": "LNested39;",
+                                "elements": [
+                                  {
+                                    "name": "value",
+                                    "value": {
+                                      "tag": "s",
+                                      "value": "second"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "empty",
+                        "value": {
+                          "tag": "[",
+                          "value": []
+                        }
+                      },
+                      {
+                        "name": "voidClass",
+                        "value": {
+                          "tag": "c",
+                          "value": "V"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "LTags39;",
+                    "elements": [
+                      {
+                        "name": "value",
+                        "value": {
+                          "tag": "[",
+                          "value": [
+                            {
+                              "tag": "@",
+                              "value": {
+                                "type": "LTag39;",
+                                "elements": [
+                                  {
+                                    "name": "value",
+                                    "value": {
+                                      "tag": "s",
+                                      "value": "alpha"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "tag": "@",
+                              "value": {
+                                "type": "LTag39;",
+                                "elements": [
+                                  {
+                                    "name": "value",
+                                    "value": {
+                                      "tag": "s",
+                                      "value": "beta"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "label",
+            "descriptor": "Ljava/lang/String;",
+            "attributes": []
+          }
+        ],
+        "class_attributes": [
+          {
+            "name": "BootstrapMethods",
+            "value": "see resolved bootstraps"
+          },
+          {
+            "name": "InnerClasses",
+            "value": [
+              [
+                "java/lang/invoke/MethodHandles$Lookup",
+                "java/lang/invoke/MethodHandles",
+                "Lookup",
+                25
+              ]
+            ]
+          },
+          {
+            "name": "Record",
+            "value": "see ordered record_components"
+          }
+        ],
+        "fields": [
+          {
+            "name": "count",
+            "descriptor": "I",
+            "access": 18,
+            "attributes": []
+          },
+          {
+            "name": "label",
+            "descriptor": "Ljava/lang/String;",
+            "access": 18,
+            "attributes": []
+          }
+        ],
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(ILjava/lang/String;)V",
+            "access": 0,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              },
+              {
+                "name": "MethodParameters",
+                "value": [
+                  [
+                    "count",
+                    0
+                  ],
+                  [
+                    "label",
+                    0
+                  ]
+                ]
+              }
+            ],
+            "code": {
+              "max_stack": 2,
+              "max_locals": 3,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 183,
+                  "operands": [],
+                  "constant": {
+                    "tag": 10,
+                    "value": {
+                      "owner": "java/lang/Record",
+                      "name": "<init>",
+                      "descriptor": "()V"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 5,
+                  "opcode": 27,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 6,
+                  "opcode": 181,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "ValuesRecord39",
+                      "name": "count",
+                      "descriptor": "I"
+                    }
+                  }
+                },
+                {
+                  "offset": 9,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 10,
+                  "opcode": 44,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 11,
+                  "opcode": 181,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "ValuesRecord39",
+                      "name": "label",
+                      "descriptor": "Ljava/lang/String;"
+                    }
+                  }
+                },
+                {
+                  "offset": 14,
+                  "opcode": 177,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "count",
+            "descriptor": "()I",
+            "access": 1,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 180,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "ValuesRecord39",
+                      "name": "count",
+                      "descriptor": "I"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 172,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "equals",
+            "descriptor": "(Ljava/lang/Object;)Z",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 2,
+              "max_locals": 2,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 43,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 2,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "equals",
+                      "descriptor": "(LValuesRecord39;Ljava/lang/Object;)Z",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "ValuesRecord39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": "count;label"
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "ValuesRecord39",
+                                  "name": "count",
+                                  "descriptor": "I"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "ValuesRecord39",
+                                  "name": "label",
+                                  "descriptor": "Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 7,
+                  "opcode": 172,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "hashCode",
+            "descriptor": "()I",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "hashCode",
+                      "descriptor": "(LValuesRecord39;)I",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "ValuesRecord39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": "count;label"
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "ValuesRecord39",
+                                  "name": "count",
+                                  "descriptor": "I"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "ValuesRecord39",
+                                  "name": "label",
+                                  "descriptor": "Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 6,
+                  "opcode": 172,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "label",
+            "descriptor": "()Ljava/lang/String;",
+            "access": 1,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 180,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "ValuesRecord39",
+                      "name": "label",
+                      "descriptor": "Ljava/lang/String;"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "toString",
+            "descriptor": "()Ljava/lang/String;",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "toString",
+                      "descriptor": "(LValuesRecord39;)Ljava/lang/String;",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "ValuesRecord39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": "count;label"
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "ValuesRecord39",
+                                  "name": "count",
+                                  "descriptor": "I"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "ValuesRecord39",
+                                  "name": "label",
+                                  "descriptor": "Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 6,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          }
+        ],
+        "bootstraps": [
+          {
+            "handle": {
+              "tag": 15,
+              "value": {
+                "reference_kind": 6,
+                "reference": {
+                  "tag": 10,
+                  "value": {
+                    "owner": "java/lang/runtime/ObjectMethods",
+                    "name": "bootstrap",
+                    "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                  }
+                }
+              }
+            },
+            "arguments": [
+              {
+                "tag": 7,
+                "value": "ValuesRecord39"
+              },
+              {
+                "tag": 8,
+                "value": "count;label"
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "ValuesRecord39",
+                      "name": "count",
+                      "descriptor": "I"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "ValuesRecord39",
+                      "name": "label",
+                      "descriptor": "Ljava/lang/String;"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "unsupported": [],
+      "representation": "RECORD_ATTRIBUTE_PRESENT",
+      "component_identity_correlations": [
+        {
+          "component": "count",
+          "descriptor": "I",
+          "exact_fields": [
+            {
+              "name": "count",
+              "descriptor": "I",
+              "access": 18
+            }
+          ],
+          "exact_accessors": [
+            {
+              "name": "count",
+              "descriptor": "()I",
+              "access": 1
+            }
+          ],
+          "canonical_constructor_descriptor": "(ILjava/lang/String;)V",
+          "canonical_constructor_identity_count": 1,
+          "status": "EXACT_IDENTITIES_PRESENT",
+          "issues": []
+        },
+        {
+          "component": "label",
+          "descriptor": "Ljava/lang/String;",
+          "exact_fields": [
+            {
+              "name": "label",
+              "descriptor": "Ljava/lang/String;",
+              "access": 18
+            }
+          ],
+          "exact_accessors": [
+            {
+              "name": "label",
+              "descriptor": "()Ljava/lang/String;",
+              "access": 1
+            }
+          ],
+          "canonical_constructor_descriptor": "(ILjava/lang/String;)V",
+          "canonical_constructor_identity_count": 1,
+          "status": "EXACT_IDENTITIES_PRESENT",
+          "issues": []
+        }
+      ],
+      "field_accessor_correlations": [
+        {
+          "field": {
+            "name": "count",
+            "descriptor": "I",
+            "access": 18
+          },
+          "exact_getter_methods": [
+            {
+              "name": "count",
+              "descriptor": "()I",
+              "access": 1,
+              "evidence": "exact aload_0/getfield/typed-return; no handlers"
+            }
+          ]
+        },
+        {
+          "field": {
+            "name": "label",
+            "descriptor": "Ljava/lang/String;",
+            "access": 18
+          },
+          "exact_getter_methods": [
+            {
+              "name": "label",
+              "descriptor": "()Ljava/lang/String;",
+              "access": 1,
+              "evidence": "exact aload_0/getfield/typed-return; no handlers"
+            }
+          ]
+        }
+      ],
+      "constructor_store_recipes": [
+        {
+          "descriptor": "(ILjava/lang/String;)V",
+          "access": 0,
+          "putfields": [
+            {
+              "offset": 6,
+              "field": {
+                "tag": 9,
+                "value": {
+                  "owner": "ValuesRecord39",
+                  "name": "count",
+                  "descriptor": "I"
+                }
+              },
+              "adjacent_this_parameter_slot": 1,
+              "evidence": "adjacency only; no control-flow or semantic constructor proof"
+            },
+            {
+              "offset": 11,
+              "field": {
+                "tag": 9,
+                "value": {
+                  "owner": "ValuesRecord39",
+                  "name": "label",
+                  "descriptor": "Ljava/lang/String;"
+                }
+              },
+              "adjacent_this_parameter_slot": 2,
+              "evidence": "adjacency only; no control-flow or semantic constructor proof"
+            }
+          ]
+        }
+      ],
+      "object_methods_recipes": [
+        {
+          "bootstrap_index_evidence_only": 0,
+          "resolved_bootstrap": {
+            "handle": {
+              "tag": 15,
+              "value": {
+                "reference_kind": 6,
+                "reference": {
+                  "tag": 10,
+                  "value": {
+                    "owner": "java/lang/runtime/ObjectMethods",
+                    "name": "bootstrap",
+                    "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                  }
+                }
+              }
+            },
+            "arguments": [
+              {
+                "tag": 7,
+                "value": "ValuesRecord39"
+              },
+              {
+                "tag": 8,
+                "value": "count;label"
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "ValuesRecord39",
+                      "name": "count",
+                      "descriptor": "I"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "ValuesRecord39",
+                      "name": "label",
+                      "descriptor": "Ljava/lang/String;"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "labels": [
+            "count",
+            "label"
+          ],
+          "bindings": [
+            {
+              "ordinal": 0,
+              "bootstrap_label": "count",
+              "handle": {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "ValuesRecord39",
+                      "name": "count",
+                      "descriptor": "I"
+                    }
+                  }
+                }
+              },
+              "resolved_instance_field": {
+                "name": "count",
+                "descriptor": "I",
+                "access": 18
+              },
+              "exact_getter_methods": [
+                {
+                  "name": "count",
+                  "descriptor": "()I",
+                  "access": 1,
+                  "evidence": "exact aload_0/getfield/typed-return; no handlers"
+                }
+              ],
+              "issues": []
+            },
+            {
+              "ordinal": 1,
+              "bootstrap_label": "label",
+              "handle": {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "ValuesRecord39",
+                      "name": "label",
+                      "descriptor": "Ljava/lang/String;"
+                    }
+                  }
+                }
+              },
+              "resolved_instance_field": {
+                "name": "label",
+                "descriptor": "Ljava/lang/String;",
+                "access": 18
+              },
+              "exact_getter_methods": [
+                {
+                  "name": "label",
+                  "descriptor": "()Ljava/lang/String;",
+                  "access": 1,
+                  "evidence": "exact aload_0/getfield/typed-return; no handlers"
+                }
+              ],
+              "issues": []
+            }
+          ],
+          "invokedynamic_uses": [
+            {
+              "method": "toString()Ljava/lang/String;",
+              "offset": 1,
+              "name": "toString",
+              "descriptor": "(LValuesRecord39;)Ljava/lang/String;"
+            },
+            {
+              "method": "hashCode()I",
+              "offset": 1,
+              "name": "hashCode",
+              "descriptor": "(LValuesRecord39;)I"
+            },
+            {
+              "method": "equals(Ljava/lang/Object;)Z",
+              "offset": 2,
+              "name": "equals",
+              "descriptor": "(LValuesRecord39;Ljava/lang/Object;)Z"
+            }
+          ],
+          "correlation_status": "CORRELATED_EXACT_IDENTITIES",
+          "issues": [],
+          "component_names_recovered": false,
+          "note": "Record component identities are independently preserved"
+        }
+      ],
+      "record_component_names_inferred": false
+    },
+    {
+      "input": "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\39-record-components\\attempt-02\\fixtures\\PathsRecord39.class",
+      "status": "PARSED",
+      "bytes": 3086,
+      "sha256": "258a0233d8896c2928bc5a8eefd38a831d1239cce00f49eef221452a7a02eaed",
+      "facts": {
+        "minor": 0,
+        "major": 61,
+        "access": 48,
+        "name": "PathsRecord39",
+        "superclass": "java/lang/Record",
+        "interfaces": [],
+        "record_attribute_present": true,
+        "record_components": [
+          {
+            "name": "arguments",
+            "descriptor": "Ljava/util/List;",
+            "attributes": [
+              {
+                "name": "RuntimeInvisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LHiddenPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "hidden-argument"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "argument"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "Ljava/util/List<Ljava/lang/String;>;"
+              }
+            ]
+          },
+          {
+            "name": "wildcard",
+            "descriptor": "Ljava/util/List;",
+            "attributes": [
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "wildcard"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "Ljava/util/List<+Ljava/lang/Number;>;"
+              }
+            ]
+          },
+          {
+            "name": "inner",
+            "descriptor": "LOuter39$Inner39;",
+            "attributes": [
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "inner"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "LOuter39<Ljava/lang/String;>.Inner39<Ljava/lang/Integer;>;"
+              }
+            ]
+          },
+          {
+            "name": "array",
+            "descriptor": "[Ljava/lang/String;",
+            "attributes": [
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "array"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "elements",
+            "descriptor": "[Ljava/lang/String;",
+            "attributes": [
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [
+                      [
+                        0,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "element"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "variable",
+            "descriptor": "Ljava/lang/Object;",
+            "attributes": [
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "variable"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "TT;"
+              }
+            ]
+          }
+        ],
+        "class_attributes": [
+          {
+            "name": "BootstrapMethods",
+            "value": "see resolved bootstraps"
+          },
+          {
+            "name": "InnerClasses",
+            "value": [
+              [
+                "Outer39$Inner39",
+                "Outer39",
+                "Inner39",
+                0
+              ],
+              [
+                "java/lang/invoke/MethodHandles$Lookup",
+                "java/lang/invoke/MethodHandles",
+                "Lookup",
+                25
+              ]
+            ]
+          },
+          {
+            "name": "Record",
+            "value": "see ordered record_components"
+          },
+          {
+            "name": "Signature",
+            "value": "<T:Ljava/lang/Object;>Ljava/lang/Record;"
+          }
+        ],
+        "fields": [
+          {
+            "name": "arguments",
+            "descriptor": "Ljava/util/List;",
+            "access": 18,
+            "attributes": [
+              {
+                "name": "RuntimeInvisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LHiddenPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "hidden-argument"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "argument"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "Ljava/util/List<Ljava/lang/String;>;"
+              }
+            ]
+          },
+          {
+            "name": "array",
+            "descriptor": "[Ljava/lang/String;",
+            "access": 18,
+            "attributes": [
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "array"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "elements",
+            "descriptor": "[Ljava/lang/String;",
+            "access": 18,
+            "attributes": [
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [
+                      [
+                        0,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "element"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "inner",
+            "descriptor": "LOuter39$Inner39;",
+            "access": 18,
+            "attributes": [
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "inner"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "LOuter39<Ljava/lang/String;>.Inner39<Ljava/lang/Integer;>;"
+              }
+            ]
+          },
+          {
+            "name": "variable",
+            "descriptor": "Ljava/lang/Object;",
+            "access": 18,
+            "attributes": [
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "variable"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "TT;"
+              }
+            ]
+          },
+          {
+            "name": "wildcard",
+            "descriptor": "Ljava/util/List;",
+            "access": 18,
+            "attributes": [
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 19,
+                    "target": [],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "wildcard"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "Ljava/util/List<+Ljava/lang/Number;>;"
+              }
+            ]
+          }
+        ],
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Ljava/util/List;Ljava/util/List;LOuter39$Inner39;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/Object;)V",
+            "access": 0,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              },
+              {
+                "name": "MethodParameters",
+                "value": [
+                  [
+                    "arguments",
+                    0
+                  ],
+                  [
+                    "wildcard",
+                    0
+                  ],
+                  [
+                    "inner",
+                    0
+                  ],
+                  [
+                    "array",
+                    0
+                  ],
+                  [
+                    "elements",
+                    0
+                  ],
+                  [
+                    "variable",
+                    0
+                  ]
+                ]
+              },
+              {
+                "name": "RuntimeInvisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 22,
+                    "target": [
+                      0
+                    ],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LHiddenPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "hidden-argument"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 22,
+                    "target": [
+                      4
+                    ],
+                    "path": [
+                      [
+                        0,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "element"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "target_type": 22,
+                    "target": [
+                      5
+                    ],
+                    "path": [],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "variable"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "target_type": 22,
+                    "target": [
+                      0
+                    ],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "argument"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "target_type": 22,
+                    "target": [
+                      1
+                    ],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "wildcard"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "target_type": 22,
+                    "target": [
+                      2
+                    ],
+                    "path": [
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "inner"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "target_type": 22,
+                    "target": [
+                      3
+                    ],
+                    "path": [],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "array"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "(Ljava/util/List<Ljava/lang/String;>;Ljava/util/List<+Ljava/lang/Number;>;LOuter39<Ljava/lang/String;>.Inner39<Ljava/lang/Integer;>;[Ljava/lang/String;[Ljava/lang/String;TT;)V"
+              }
+            ],
+            "code": {
+              "max_stack": 2,
+              "max_locals": 7,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 183,
+                  "operands": [],
+                  "constant": {
+                    "tag": 10,
+                    "value": {
+                      "owner": "java/lang/Record",
+                      "name": "<init>",
+                      "descriptor": "()V"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 5,
+                  "opcode": 43,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 6,
+                  "opcode": 181,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "arguments",
+                      "descriptor": "Ljava/util/List;"
+                    }
+                  }
+                },
+                {
+                  "offset": 9,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 10,
+                  "opcode": 44,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 11,
+                  "opcode": 181,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "wildcard",
+                      "descriptor": "Ljava/util/List;"
+                    }
+                  }
+                },
+                {
+                  "offset": 14,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 15,
+                  "opcode": 45,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 16,
+                  "opcode": 181,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "inner",
+                      "descriptor": "LOuter39$Inner39;"
+                    }
+                  }
+                },
+                {
+                  "offset": 19,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 20,
+                  "opcode": 25,
+                  "operands": [
+                    4
+                  ],
+                  "constant": null
+                },
+                {
+                  "offset": 22,
+                  "opcode": 181,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "array",
+                      "descriptor": "[Ljava/lang/String;"
+                    }
+                  }
+                },
+                {
+                  "offset": 25,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 26,
+                  "opcode": 25,
+                  "operands": [
+                    5
+                  ],
+                  "constant": null
+                },
+                {
+                  "offset": 28,
+                  "opcode": 181,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "elements",
+                      "descriptor": "[Ljava/lang/String;"
+                    }
+                  }
+                },
+                {
+                  "offset": 31,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 32,
+                  "opcode": 25,
+                  "operands": [
+                    6
+                  ],
+                  "constant": null
+                },
+                {
+                  "offset": 34,
+                  "opcode": 181,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "variable",
+                      "descriptor": "Ljava/lang/Object;"
+                    }
+                  }
+                },
+                {
+                  "offset": 37,
+                  "opcode": 177,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "arguments",
+            "descriptor": "()Ljava/util/List;",
+            "access": 1,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              },
+              {
+                "name": "RuntimeInvisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 20,
+                    "target": [],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LHiddenPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "hidden-argument"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 20,
+                    "target": [],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "argument"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "()Ljava/util/List<Ljava/lang/String;>;"
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 180,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "arguments",
+                      "descriptor": "Ljava/util/List;"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "array",
+            "descriptor": "()[Ljava/lang/String;",
+            "access": 1,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              },
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 20,
+                    "target": [],
+                    "path": [],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "array"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 180,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "array",
+                      "descriptor": "[Ljava/lang/String;"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "elements",
+            "descriptor": "()[Ljava/lang/String;",
+            "access": 1,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              },
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 20,
+                    "target": [],
+                    "path": [
+                      [
+                        0,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "element"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 180,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "elements",
+                      "descriptor": "[Ljava/lang/String;"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "equals",
+            "descriptor": "(Ljava/lang/Object;)Z",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 2,
+              "max_locals": 2,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 43,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 2,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "equals",
+                      "descriptor": "(LPathsRecord39;Ljava/lang/Object;)Z",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "PathsRecord39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": "arguments;wildcard;inner;array;elements;variable"
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "arguments",
+                                  "descriptor": "Ljava/util/List;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "wildcard",
+                                  "descriptor": "Ljava/util/List;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "inner",
+                                  "descriptor": "LOuter39$Inner39;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "array",
+                                  "descriptor": "[Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "elements",
+                                  "descriptor": "[Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "variable",
+                                  "descriptor": "Ljava/lang/Object;"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 7,
+                  "opcode": 172,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "hashCode",
+            "descriptor": "()I",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "hashCode",
+                      "descriptor": "(LPathsRecord39;)I",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "PathsRecord39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": "arguments;wildcard;inner;array;elements;variable"
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "arguments",
+                                  "descriptor": "Ljava/util/List;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "wildcard",
+                                  "descriptor": "Ljava/util/List;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "inner",
+                                  "descriptor": "LOuter39$Inner39;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "array",
+                                  "descriptor": "[Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "elements",
+                                  "descriptor": "[Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "variable",
+                                  "descriptor": "Ljava/lang/Object;"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 6,
+                  "opcode": 172,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "inner",
+            "descriptor": "()LOuter39$Inner39;",
+            "access": 1,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              },
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 20,
+                    "target": [],
+                    "path": [
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "inner"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "()LOuter39<Ljava/lang/String;>.Inner39<Ljava/lang/Integer;>;"
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 180,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "inner",
+                      "descriptor": "LOuter39$Inner39;"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "toString",
+            "descriptor": "()Ljava/lang/String;",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "toString",
+                      "descriptor": "(LPathsRecord39;)Ljava/lang/String;",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "PathsRecord39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": "arguments;wildcard;inner;array;elements;variable"
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "arguments",
+                                  "descriptor": "Ljava/util/List;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "wildcard",
+                                  "descriptor": "Ljava/util/List;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "inner",
+                                  "descriptor": "LOuter39$Inner39;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "array",
+                                  "descriptor": "[Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "elements",
+                                  "descriptor": "[Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "PathsRecord39",
+                                  "name": "variable",
+                                  "descriptor": "Ljava/lang/Object;"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 6,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "variable",
+            "descriptor": "()Ljava/lang/Object;",
+            "access": 1,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              },
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 20,
+                    "target": [],
+                    "path": [],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "variable"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "()TT;"
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 180,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "variable",
+                      "descriptor": "Ljava/lang/Object;"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "wildcard",
+            "descriptor": "()Ljava/util/List;",
+            "access": 1,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              },
+              {
+                "name": "RuntimeVisibleTypeAnnotations",
+                "value": [
+                  {
+                    "target_type": 20,
+                    "target": [],
+                    "path": [
+                      [
+                        3,
+                        0
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "annotation": {
+                      "type": "LPath39;",
+                      "elements": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "tag": "s",
+                            "value": "wildcard"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "Signature",
+                "value": "()Ljava/util/List<+Ljava/lang/Number;>;"
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 180,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "wildcard",
+                      "descriptor": "Ljava/util/List;"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          }
+        ],
+        "bootstraps": [
+          {
+            "handle": {
+              "tag": 15,
+              "value": {
+                "reference_kind": 6,
+                "reference": {
+                  "tag": 10,
+                  "value": {
+                    "owner": "java/lang/runtime/ObjectMethods",
+                    "name": "bootstrap",
+                    "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                  }
+                }
+              }
+            },
+            "arguments": [
+              {
+                "tag": 7,
+                "value": "PathsRecord39"
+              },
+              {
+                "tag": 8,
+                "value": "arguments;wildcard;inner;array;elements;variable"
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "arguments",
+                      "descriptor": "Ljava/util/List;"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "wildcard",
+                      "descriptor": "Ljava/util/List;"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "inner",
+                      "descriptor": "LOuter39$Inner39;"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "array",
+                      "descriptor": "[Ljava/lang/String;"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "elements",
+                      "descriptor": "[Ljava/lang/String;"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "variable",
+                      "descriptor": "Ljava/lang/Object;"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "unsupported": [],
+      "representation": "RECORD_ATTRIBUTE_PRESENT",
+      "component_identity_correlations": [
+        {
+          "component": "arguments",
+          "descriptor": "Ljava/util/List;",
+          "exact_fields": [
+            {
+              "name": "arguments",
+              "descriptor": "Ljava/util/List;",
+              "access": 18
+            }
+          ],
+          "exact_accessors": [
+            {
+              "name": "arguments",
+              "descriptor": "()Ljava/util/List;",
+              "access": 1
+            }
+          ],
+          "canonical_constructor_descriptor": "(Ljava/util/List;Ljava/util/List;LOuter39$Inner39;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/Object;)V",
+          "canonical_constructor_identity_count": 1,
+          "status": "EXACT_IDENTITIES_PRESENT",
+          "issues": []
+        },
+        {
+          "component": "wildcard",
+          "descriptor": "Ljava/util/List;",
+          "exact_fields": [
+            {
+              "name": "wildcard",
+              "descriptor": "Ljava/util/List;",
+              "access": 18
+            }
+          ],
+          "exact_accessors": [
+            {
+              "name": "wildcard",
+              "descriptor": "()Ljava/util/List;",
+              "access": 1
+            }
+          ],
+          "canonical_constructor_descriptor": "(Ljava/util/List;Ljava/util/List;LOuter39$Inner39;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/Object;)V",
+          "canonical_constructor_identity_count": 1,
+          "status": "EXACT_IDENTITIES_PRESENT",
+          "issues": []
+        },
+        {
+          "component": "inner",
+          "descriptor": "LOuter39$Inner39;",
+          "exact_fields": [
+            {
+              "name": "inner",
+              "descriptor": "LOuter39$Inner39;",
+              "access": 18
+            }
+          ],
+          "exact_accessors": [
+            {
+              "name": "inner",
+              "descriptor": "()LOuter39$Inner39;",
+              "access": 1
+            }
+          ],
+          "canonical_constructor_descriptor": "(Ljava/util/List;Ljava/util/List;LOuter39$Inner39;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/Object;)V",
+          "canonical_constructor_identity_count": 1,
+          "status": "EXACT_IDENTITIES_PRESENT",
+          "issues": []
+        },
+        {
+          "component": "array",
+          "descriptor": "[Ljava/lang/String;",
+          "exact_fields": [
+            {
+              "name": "array",
+              "descriptor": "[Ljava/lang/String;",
+              "access": 18
+            }
+          ],
+          "exact_accessors": [
+            {
+              "name": "array",
+              "descriptor": "()[Ljava/lang/String;",
+              "access": 1
+            }
+          ],
+          "canonical_constructor_descriptor": "(Ljava/util/List;Ljava/util/List;LOuter39$Inner39;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/Object;)V",
+          "canonical_constructor_identity_count": 1,
+          "status": "EXACT_IDENTITIES_PRESENT",
+          "issues": []
+        },
+        {
+          "component": "elements",
+          "descriptor": "[Ljava/lang/String;",
+          "exact_fields": [
+            {
+              "name": "elements",
+              "descriptor": "[Ljava/lang/String;",
+              "access": 18
+            }
+          ],
+          "exact_accessors": [
+            {
+              "name": "elements",
+              "descriptor": "()[Ljava/lang/String;",
+              "access": 1
+            }
+          ],
+          "canonical_constructor_descriptor": "(Ljava/util/List;Ljava/util/List;LOuter39$Inner39;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/Object;)V",
+          "canonical_constructor_identity_count": 1,
+          "status": "EXACT_IDENTITIES_PRESENT",
+          "issues": []
+        },
+        {
+          "component": "variable",
+          "descriptor": "Ljava/lang/Object;",
+          "exact_fields": [
+            {
+              "name": "variable",
+              "descriptor": "Ljava/lang/Object;",
+              "access": 18
+            }
+          ],
+          "exact_accessors": [
+            {
+              "name": "variable",
+              "descriptor": "()Ljava/lang/Object;",
+              "access": 1
+            }
+          ],
+          "canonical_constructor_descriptor": "(Ljava/util/List;Ljava/util/List;LOuter39$Inner39;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/Object;)V",
+          "canonical_constructor_identity_count": 1,
+          "status": "EXACT_IDENTITIES_PRESENT",
+          "issues": []
+        }
+      ],
+      "field_accessor_correlations": [
+        {
+          "field": {
+            "name": "arguments",
+            "descriptor": "Ljava/util/List;",
+            "access": 18
+          },
+          "exact_getter_methods": [
+            {
+              "name": "arguments",
+              "descriptor": "()Ljava/util/List;",
+              "access": 1,
+              "evidence": "exact aload_0/getfield/typed-return; no handlers"
+            }
+          ]
+        },
+        {
+          "field": {
+            "name": "wildcard",
+            "descriptor": "Ljava/util/List;",
+            "access": 18
+          },
+          "exact_getter_methods": [
+            {
+              "name": "wildcard",
+              "descriptor": "()Ljava/util/List;",
+              "access": 1,
+              "evidence": "exact aload_0/getfield/typed-return; no handlers"
+            }
+          ]
+        },
+        {
+          "field": {
+            "name": "inner",
+            "descriptor": "LOuter39$Inner39;",
+            "access": 18
+          },
+          "exact_getter_methods": [
+            {
+              "name": "inner",
+              "descriptor": "()LOuter39$Inner39;",
+              "access": 1,
+              "evidence": "exact aload_0/getfield/typed-return; no handlers"
+            }
+          ]
+        },
+        {
+          "field": {
+            "name": "array",
+            "descriptor": "[Ljava/lang/String;",
+            "access": 18
+          },
+          "exact_getter_methods": [
+            {
+              "name": "array",
+              "descriptor": "()[Ljava/lang/String;",
+              "access": 1,
+              "evidence": "exact aload_0/getfield/typed-return; no handlers"
+            }
+          ]
+        },
+        {
+          "field": {
+            "name": "elements",
+            "descriptor": "[Ljava/lang/String;",
+            "access": 18
+          },
+          "exact_getter_methods": [
+            {
+              "name": "elements",
+              "descriptor": "()[Ljava/lang/String;",
+              "access": 1,
+              "evidence": "exact aload_0/getfield/typed-return; no handlers"
+            }
+          ]
+        },
+        {
+          "field": {
+            "name": "variable",
+            "descriptor": "Ljava/lang/Object;",
+            "access": 18
+          },
+          "exact_getter_methods": [
+            {
+              "name": "variable",
+              "descriptor": "()Ljava/lang/Object;",
+              "access": 1,
+              "evidence": "exact aload_0/getfield/typed-return; no handlers"
+            }
+          ]
+        }
+      ],
+      "constructor_store_recipes": [
+        {
+          "descriptor": "(Ljava/util/List;Ljava/util/List;LOuter39$Inner39;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/Object;)V",
+          "access": 0,
+          "putfields": [
+            {
+              "offset": 6,
+              "field": {
+                "tag": 9,
+                "value": {
+                  "owner": "PathsRecord39",
+                  "name": "arguments",
+                  "descriptor": "Ljava/util/List;"
+                }
+              },
+              "adjacent_this_parameter_slot": 1,
+              "evidence": "adjacency only; no control-flow or semantic constructor proof"
+            },
+            {
+              "offset": 11,
+              "field": {
+                "tag": 9,
+                "value": {
+                  "owner": "PathsRecord39",
+                  "name": "wildcard",
+                  "descriptor": "Ljava/util/List;"
+                }
+              },
+              "adjacent_this_parameter_slot": 2,
+              "evidence": "adjacency only; no control-flow or semantic constructor proof"
+            },
+            {
+              "offset": 16,
+              "field": {
+                "tag": 9,
+                "value": {
+                  "owner": "PathsRecord39",
+                  "name": "inner",
+                  "descriptor": "LOuter39$Inner39;"
+                }
+              },
+              "adjacent_this_parameter_slot": 3,
+              "evidence": "adjacency only; no control-flow or semantic constructor proof"
+            },
+            {
+              "offset": 22,
+              "field": {
+                "tag": 9,
+                "value": {
+                  "owner": "PathsRecord39",
+                  "name": "array",
+                  "descriptor": "[Ljava/lang/String;"
+                }
+              },
+              "adjacent_this_parameter_slot": 4,
+              "evidence": "adjacency only; no control-flow or semantic constructor proof"
+            },
+            {
+              "offset": 28,
+              "field": {
+                "tag": 9,
+                "value": {
+                  "owner": "PathsRecord39",
+                  "name": "elements",
+                  "descriptor": "[Ljava/lang/String;"
+                }
+              },
+              "adjacent_this_parameter_slot": 5,
+              "evidence": "adjacency only; no control-flow or semantic constructor proof"
+            },
+            {
+              "offset": 34,
+              "field": {
+                "tag": 9,
+                "value": {
+                  "owner": "PathsRecord39",
+                  "name": "variable",
+                  "descriptor": "Ljava/lang/Object;"
+                }
+              },
+              "adjacent_this_parameter_slot": 6,
+              "evidence": "adjacency only; no control-flow or semantic constructor proof"
+            }
+          ]
+        }
+      ],
+      "object_methods_recipes": [
+        {
+          "bootstrap_index_evidence_only": 0,
+          "resolved_bootstrap": {
+            "handle": {
+              "tag": 15,
+              "value": {
+                "reference_kind": 6,
+                "reference": {
+                  "tag": 10,
+                  "value": {
+                    "owner": "java/lang/runtime/ObjectMethods",
+                    "name": "bootstrap",
+                    "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                  }
+                }
+              }
+            },
+            "arguments": [
+              {
+                "tag": 7,
+                "value": "PathsRecord39"
+              },
+              {
+                "tag": 8,
+                "value": "arguments;wildcard;inner;array;elements;variable"
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "arguments",
+                      "descriptor": "Ljava/util/List;"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "wildcard",
+                      "descriptor": "Ljava/util/List;"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "inner",
+                      "descriptor": "LOuter39$Inner39;"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "array",
+                      "descriptor": "[Ljava/lang/String;"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "elements",
+                      "descriptor": "[Ljava/lang/String;"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "variable",
+                      "descriptor": "Ljava/lang/Object;"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "labels": [
+            "arguments",
+            "wildcard",
+            "inner",
+            "array",
+            "elements",
+            "variable"
+          ],
+          "bindings": [
+            {
+              "ordinal": 0,
+              "bootstrap_label": "arguments",
+              "handle": {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "arguments",
+                      "descriptor": "Ljava/util/List;"
+                    }
+                  }
+                }
+              },
+              "resolved_instance_field": {
+                "name": "arguments",
+                "descriptor": "Ljava/util/List;",
+                "access": 18
+              },
+              "exact_getter_methods": [
+                {
+                  "name": "arguments",
+                  "descriptor": "()Ljava/util/List;",
+                  "access": 1,
+                  "evidence": "exact aload_0/getfield/typed-return; no handlers"
+                }
+              ],
+              "issues": []
+            },
+            {
+              "ordinal": 1,
+              "bootstrap_label": "wildcard",
+              "handle": {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "wildcard",
+                      "descriptor": "Ljava/util/List;"
+                    }
+                  }
+                }
+              },
+              "resolved_instance_field": {
+                "name": "wildcard",
+                "descriptor": "Ljava/util/List;",
+                "access": 18
+              },
+              "exact_getter_methods": [
+                {
+                  "name": "wildcard",
+                  "descriptor": "()Ljava/util/List;",
+                  "access": 1,
+                  "evidence": "exact aload_0/getfield/typed-return; no handlers"
+                }
+              ],
+              "issues": []
+            },
+            {
+              "ordinal": 2,
+              "bootstrap_label": "inner",
+              "handle": {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "inner",
+                      "descriptor": "LOuter39$Inner39;"
+                    }
+                  }
+                }
+              },
+              "resolved_instance_field": {
+                "name": "inner",
+                "descriptor": "LOuter39$Inner39;",
+                "access": 18
+              },
+              "exact_getter_methods": [
+                {
+                  "name": "inner",
+                  "descriptor": "()LOuter39$Inner39;",
+                  "access": 1,
+                  "evidence": "exact aload_0/getfield/typed-return; no handlers"
+                }
+              ],
+              "issues": []
+            },
+            {
+              "ordinal": 3,
+              "bootstrap_label": "array",
+              "handle": {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "array",
+                      "descriptor": "[Ljava/lang/String;"
+                    }
+                  }
+                }
+              },
+              "resolved_instance_field": {
+                "name": "array",
+                "descriptor": "[Ljava/lang/String;",
+                "access": 18
+              },
+              "exact_getter_methods": [
+                {
+                  "name": "array",
+                  "descriptor": "()[Ljava/lang/String;",
+                  "access": 1,
+                  "evidence": "exact aload_0/getfield/typed-return; no handlers"
+                }
+              ],
+              "issues": []
+            },
+            {
+              "ordinal": 4,
+              "bootstrap_label": "elements",
+              "handle": {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "elements",
+                      "descriptor": "[Ljava/lang/String;"
+                    }
+                  }
+                }
+              },
+              "resolved_instance_field": {
+                "name": "elements",
+                "descriptor": "[Ljava/lang/String;",
+                "access": 18
+              },
+              "exact_getter_methods": [
+                {
+                  "name": "elements",
+                  "descriptor": "()[Ljava/lang/String;",
+                  "access": 1,
+                  "evidence": "exact aload_0/getfield/typed-return; no handlers"
+                }
+              ],
+              "issues": []
+            },
+            {
+              "ordinal": 5,
+              "bootstrap_label": "variable",
+              "handle": {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "PathsRecord39",
+                      "name": "variable",
+                      "descriptor": "Ljava/lang/Object;"
+                    }
+                  }
+                }
+              },
+              "resolved_instance_field": {
+                "name": "variable",
+                "descriptor": "Ljava/lang/Object;",
+                "access": 18
+              },
+              "exact_getter_methods": [
+                {
+                  "name": "variable",
+                  "descriptor": "()Ljava/lang/Object;",
+                  "access": 1,
+                  "evidence": "exact aload_0/getfield/typed-return; no handlers"
+                }
+              ],
+              "issues": []
+            }
+          ],
+          "invokedynamic_uses": [
+            {
+              "method": "toString()Ljava/lang/String;",
+              "offset": 1,
+              "name": "toString",
+              "descriptor": "(LPathsRecord39;)Ljava/lang/String;"
+            },
+            {
+              "method": "hashCode()I",
+              "offset": 1,
+              "name": "hashCode",
+              "descriptor": "(LPathsRecord39;)I"
+            },
+            {
+              "method": "equals(Ljava/lang/Object;)Z",
+              "offset": 2,
+              "name": "equals",
+              "descriptor": "(LPathsRecord39;Ljava/lang/Object;)Z"
+            }
+          ],
+          "correlation_status": "CORRELATED_EXACT_IDENTITIES",
+          "issues": [],
+          "component_names_recovered": false,
+          "note": "Record component identities are independently preserved"
+        }
+      ],
+      "record_component_names_inferred": false
+    },
+    {
+      "input": "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\39-record-components\\attempt-02\\fixtures\\Plain39.class",
+      "status": "PARSED",
+      "bytes": 1077,
+      "sha256": "b508396dc9e81686d7ec47f233ee18d59459e882bfd0a30acd95087730acfc15",
+      "facts": {
+        "minor": 0,
+        "major": 61,
+        "access": 48,
+        "name": "Plain39",
+        "superclass": "java/lang/Record",
+        "interfaces": [],
+        "record_attribute_present": true,
+        "record_components": [
+          {
+            "name": "count",
+            "descriptor": "I",
+            "attributes": []
+          },
+          {
+            "name": "text",
+            "descriptor": "Ljava/lang/String;",
+            "attributes": []
+          }
+        ],
+        "class_attributes": [
+          {
+            "name": "BootstrapMethods",
+            "value": "see resolved bootstraps"
+          },
+          {
+            "name": "InnerClasses",
+            "value": [
+              [
+                "java/lang/invoke/MethodHandles$Lookup",
+                "java/lang/invoke/MethodHandles",
+                "Lookup",
+                25
+              ]
+            ]
+          },
+          {
+            "name": "Record",
+            "value": "see ordered record_components"
+          }
+        ],
+        "fields": [
+          {
+            "name": "count",
+            "descriptor": "I",
+            "access": 18,
+            "attributes": []
+          },
+          {
+            "name": "text",
+            "descriptor": "Ljava/lang/String;",
+            "access": 18,
+            "attributes": []
+          }
+        ],
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(ILjava/lang/String;)V",
+            "access": 0,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              },
+              {
+                "name": "MethodParameters",
+                "value": [
+                  [
+                    "count",
+                    0
+                  ],
+                  [
+                    "text",
+                    0
+                  ]
+                ]
+              }
+            ],
+            "code": {
+              "max_stack": 2,
+              "max_locals": 3,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 183,
+                  "operands": [],
+                  "constant": {
+                    "tag": 10,
+                    "value": {
+                      "owner": "java/lang/Record",
+                      "name": "<init>",
+                      "descriptor": "()V"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 5,
+                  "opcode": 27,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 6,
+                  "opcode": 181,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "Plain39",
+                      "name": "count",
+                      "descriptor": "I"
+                    }
+                  }
+                },
+                {
+                  "offset": 9,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 10,
+                  "opcode": 44,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 11,
+                  "opcode": 181,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "Plain39",
+                      "name": "text",
+                      "descriptor": "Ljava/lang/String;"
+                    }
+                  }
+                },
+                {
+                  "offset": 14,
+                  "opcode": 177,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "count",
+            "descriptor": "()I",
+            "access": 1,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 180,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "Plain39",
+                      "name": "count",
+                      "descriptor": "I"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 172,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "equals",
+            "descriptor": "(Ljava/lang/Object;)Z",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 2,
+              "max_locals": 2,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 43,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 2,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "equals",
+                      "descriptor": "(LPlain39;Ljava/lang/Object;)Z",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "Plain39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": "count;text"
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "Plain39",
+                                  "name": "count",
+                                  "descriptor": "I"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "Plain39",
+                                  "name": "text",
+                                  "descriptor": "Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 7,
+                  "opcode": 172,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "hashCode",
+            "descriptor": "()I",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "hashCode",
+                      "descriptor": "(LPlain39;)I",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "Plain39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": "count;text"
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "Plain39",
+                                  "name": "count",
+                                  "descriptor": "I"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "Plain39",
+                                  "name": "text",
+                                  "descriptor": "Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 6,
+                  "opcode": 172,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "text",
+            "descriptor": "()Ljava/lang/String;",
+            "access": 1,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 180,
+                  "operands": [],
+                  "constant": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "Plain39",
+                      "name": "text",
+                      "descriptor": "Ljava/lang/String;"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "toString",
+            "descriptor": "()Ljava/lang/String;",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "toString",
+                      "descriptor": "(LPlain39;)Ljava/lang/String;",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "Plain39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": "count;text"
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "Plain39",
+                                  "name": "count",
+                                  "descriptor": "I"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "tag": 15,
+                            "value": {
+                              "reference_kind": 1,
+                              "reference": {
+                                "tag": 9,
+                                "value": {
+                                  "owner": "Plain39",
+                                  "name": "text",
+                                  "descriptor": "Ljava/lang/String;"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 6,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          }
+        ],
+        "bootstraps": [
+          {
+            "handle": {
+              "tag": 15,
+              "value": {
+                "reference_kind": 6,
+                "reference": {
+                  "tag": 10,
+                  "value": {
+                    "owner": "java/lang/runtime/ObjectMethods",
+                    "name": "bootstrap",
+                    "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                  }
+                }
+              }
+            },
+            "arguments": [
+              {
+                "tag": 7,
+                "value": "Plain39"
+              },
+              {
+                "tag": 8,
+                "value": "count;text"
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "Plain39",
+                      "name": "count",
+                      "descriptor": "I"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "Plain39",
+                      "name": "text",
+                      "descriptor": "Ljava/lang/String;"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "unsupported": [],
+      "representation": "RECORD_ATTRIBUTE_PRESENT",
+      "component_identity_correlations": [
+        {
+          "component": "count",
+          "descriptor": "I",
+          "exact_fields": [
+            {
+              "name": "count",
+              "descriptor": "I",
+              "access": 18
+            }
+          ],
+          "exact_accessors": [
+            {
+              "name": "count",
+              "descriptor": "()I",
+              "access": 1
+            }
+          ],
+          "canonical_constructor_descriptor": "(ILjava/lang/String;)V",
+          "canonical_constructor_identity_count": 1,
+          "status": "EXACT_IDENTITIES_PRESENT",
+          "issues": []
+        },
+        {
+          "component": "text",
+          "descriptor": "Ljava/lang/String;",
+          "exact_fields": [
+            {
+              "name": "text",
+              "descriptor": "Ljava/lang/String;",
+              "access": 18
+            }
+          ],
+          "exact_accessors": [
+            {
+              "name": "text",
+              "descriptor": "()Ljava/lang/String;",
+              "access": 1
+            }
+          ],
+          "canonical_constructor_descriptor": "(ILjava/lang/String;)V",
+          "canonical_constructor_identity_count": 1,
+          "status": "EXACT_IDENTITIES_PRESENT",
+          "issues": []
+        }
+      ],
+      "field_accessor_correlations": [
+        {
+          "field": {
+            "name": "count",
+            "descriptor": "I",
+            "access": 18
+          },
+          "exact_getter_methods": [
+            {
+              "name": "count",
+              "descriptor": "()I",
+              "access": 1,
+              "evidence": "exact aload_0/getfield/typed-return; no handlers"
+            }
+          ]
+        },
+        {
+          "field": {
+            "name": "text",
+            "descriptor": "Ljava/lang/String;",
+            "access": 18
+          },
+          "exact_getter_methods": [
+            {
+              "name": "text",
+              "descriptor": "()Ljava/lang/String;",
+              "access": 1,
+              "evidence": "exact aload_0/getfield/typed-return; no handlers"
+            }
+          ]
+        }
+      ],
+      "constructor_store_recipes": [
+        {
+          "descriptor": "(ILjava/lang/String;)V",
+          "access": 0,
+          "putfields": [
+            {
+              "offset": 6,
+              "field": {
+                "tag": 9,
+                "value": {
+                  "owner": "Plain39",
+                  "name": "count",
+                  "descriptor": "I"
+                }
+              },
+              "adjacent_this_parameter_slot": 1,
+              "evidence": "adjacency only; no control-flow or semantic constructor proof"
+            },
+            {
+              "offset": 11,
+              "field": {
+                "tag": 9,
+                "value": {
+                  "owner": "Plain39",
+                  "name": "text",
+                  "descriptor": "Ljava/lang/String;"
+                }
+              },
+              "adjacent_this_parameter_slot": 2,
+              "evidence": "adjacency only; no control-flow or semantic constructor proof"
+            }
+          ]
+        }
+      ],
+      "object_methods_recipes": [
+        {
+          "bootstrap_index_evidence_only": 0,
+          "resolved_bootstrap": {
+            "handle": {
+              "tag": 15,
+              "value": {
+                "reference_kind": 6,
+                "reference": {
+                  "tag": 10,
+                  "value": {
+                    "owner": "java/lang/runtime/ObjectMethods",
+                    "name": "bootstrap",
+                    "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                  }
+                }
+              }
+            },
+            "arguments": [
+              {
+                "tag": 7,
+                "value": "Plain39"
+              },
+              {
+                "tag": 8,
+                "value": "count;text"
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "Plain39",
+                      "name": "count",
+                      "descriptor": "I"
+                    }
+                  }
+                }
+              },
+              {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "Plain39",
+                      "name": "text",
+                      "descriptor": "Ljava/lang/String;"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "labels": [
+            "count",
+            "text"
+          ],
+          "bindings": [
+            {
+              "ordinal": 0,
+              "bootstrap_label": "count",
+              "handle": {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "Plain39",
+                      "name": "count",
+                      "descriptor": "I"
+                    }
+                  }
+                }
+              },
+              "resolved_instance_field": {
+                "name": "count",
+                "descriptor": "I",
+                "access": 18
+              },
+              "exact_getter_methods": [
+                {
+                  "name": "count",
+                  "descriptor": "()I",
+                  "access": 1,
+                  "evidence": "exact aload_0/getfield/typed-return; no handlers"
+                }
+              ],
+              "issues": []
+            },
+            {
+              "ordinal": 1,
+              "bootstrap_label": "text",
+              "handle": {
+                "tag": 15,
+                "value": {
+                  "reference_kind": 1,
+                  "reference": {
+                    "tag": 9,
+                    "value": {
+                      "owner": "Plain39",
+                      "name": "text",
+                      "descriptor": "Ljava/lang/String;"
+                    }
+                  }
+                }
+              },
+              "resolved_instance_field": {
+                "name": "text",
+                "descriptor": "Ljava/lang/String;",
+                "access": 18
+              },
+              "exact_getter_methods": [
+                {
+                  "name": "text",
+                  "descriptor": "()Ljava/lang/String;",
+                  "access": 1,
+                  "evidence": "exact aload_0/getfield/typed-return; no handlers"
+                }
+              ],
+              "issues": []
+            }
+          ],
+          "invokedynamic_uses": [
+            {
+              "method": "toString()Ljava/lang/String;",
+              "offset": 1,
+              "name": "toString",
+              "descriptor": "(LPlain39;)Ljava/lang/String;"
+            },
+            {
+              "method": "hashCode()I",
+              "offset": 1,
+              "name": "hashCode",
+              "descriptor": "(LPlain39;)I"
+            },
+            {
+              "method": "equals(Ljava/lang/Object;)Z",
+              "offset": 2,
+              "name": "equals",
+              "descriptor": "(LPlain39;Ljava/lang/Object;)Z"
+            }
+          ],
+          "correlation_status": "CORRELATED_EXACT_IDENTITIES",
+          "issues": [],
+          "component_names_recovered": false,
+          "note": "Record component identities are independently preserved"
+        }
+      ],
+      "record_component_names_inferred": false
+    },
+    {
+      "input": "D:\\projects\\Lunar-client-crack\\fabric-mod\\build\\agent45-wave2\\39-record-components\\attempt-02\\fixtures\\Zero39.class",
+      "status": "PARSED",
+      "bytes": 832,
+      "sha256": "0df12b91f28091d365956b8c14e261612eb259f3119a6951e3c0c41aa953934b",
+      "facts": {
+        "minor": 0,
+        "major": 61,
+        "access": 48,
+        "name": "Zero39",
+        "superclass": "java/lang/Record",
+        "interfaces": [],
+        "record_attribute_present": true,
+        "record_components": [],
+        "class_attributes": [
+          {
+            "name": "BootstrapMethods",
+            "value": "see resolved bootstraps"
+          },
+          {
+            "name": "InnerClasses",
+            "value": [
+              [
+                "java/lang/invoke/MethodHandles$Lookup",
+                "java/lang/invoke/MethodHandles",
+                "Lookup",
+                25
+              ]
+            ]
+          },
+          {
+            "name": "Record",
+            "value": "see ordered record_components"
+          }
+        ],
+        "fields": [],
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "()V",
+            "access": 0,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 183,
+                  "operands": [],
+                  "constant": {
+                    "tag": 10,
+                    "value": {
+                      "owner": "java/lang/Record",
+                      "name": "<init>",
+                      "descriptor": "()V"
+                    }
+                  }
+                },
+                {
+                  "offset": 4,
+                  "opcode": 177,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "equals",
+            "descriptor": "(Ljava/lang/Object;)Z",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 2,
+              "max_locals": 2,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 43,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 2,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "equals",
+                      "descriptor": "(LZero39;Ljava/lang/Object;)Z",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "Zero39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": ""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 7,
+                  "opcode": 172,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "hashCode",
+            "descriptor": "()I",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "hashCode",
+                      "descriptor": "(LZero39;)I",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "Zero39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": ""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 6,
+                  "opcode": 172,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          },
+          {
+            "name": "toString",
+            "descriptor": "()Ljava/lang/String;",
+            "access": 17,
+            "attributes": [
+              {
+                "name": "Code",
+                "value": {
+                  "nested_attributes": []
+                }
+              }
+            ],
+            "code": {
+              "max_stack": 1,
+              "max_locals": 1,
+              "instructions": [
+                {
+                  "offset": 0,
+                  "opcode": 42,
+                  "operands": [],
+                  "constant": null
+                },
+                {
+                  "offset": 1,
+                  "opcode": 186,
+                  "operands": [],
+                  "constant": {
+                    "tag": 18,
+                    "value": {
+                      "name": "toString",
+                      "descriptor": "(LZero39;)Ljava/lang/String;",
+                      "bootstrap": {
+                        "handle": {
+                          "tag": 15,
+                          "value": {
+                            "reference_kind": 6,
+                            "reference": {
+                              "tag": 10,
+                              "value": {
+                                "owner": "java/lang/runtime/ObjectMethods",
+                                "name": "bootstrap",
+                                "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                              }
+                            }
+                          }
+                        },
+                        "arguments": [
+                          {
+                            "tag": 7,
+                            "value": "Zero39"
+                          },
+                          {
+                            "tag": 8,
+                            "value": ""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "offset": 6,
+                  "opcode": 176,
+                  "operands": [],
+                  "constant": null
+                }
+              ],
+              "exception_handlers": []
+            }
+          }
+        ],
+        "bootstraps": [
+          {
+            "handle": {
+              "tag": 15,
+              "value": {
+                "reference_kind": 6,
+                "reference": {
+                  "tag": 10,
+                  "value": {
+                    "owner": "java/lang/runtime/ObjectMethods",
+                    "name": "bootstrap",
+                    "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                  }
+                }
+              }
+            },
+            "arguments": [
+              {
+                "tag": 7,
+                "value": "Zero39"
+              },
+              {
+                "tag": 8,
+                "value": ""
+              }
+            ]
+          }
+        ]
+      },
+      "unsupported": [],
+      "representation": "RECORD_ATTRIBUTE_PRESENT",
+      "component_identity_correlations": [
+        {
+          "zero_component_canonical_constructor": "()V",
+          "identity_count": 1
+        }
+      ],
+      "field_accessor_correlations": [],
+      "constructor_store_recipes": [
+        {
+          "descriptor": "()V",
+          "access": 0,
+          "putfields": []
+        }
+      ],
+      "object_methods_recipes": [
+        {
+          "bootstrap_index_evidence_only": 0,
+          "resolved_bootstrap": {
+            "handle": {
+              "tag": 15,
+              "value": {
+                "reference_kind": 6,
+                "reference": {
+                  "tag": 10,
+                  "value": {
+                    "owner": "java/lang/runtime/ObjectMethods",
+                    "name": "bootstrap",
+                    "descriptor": "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;"
+                  }
+                }
+              }
+            },
+            "arguments": [
+              {
+                "tag": 7,
+                "value": "Zero39"
+              },
+              {
+                "tag": 8,
+                "value": ""
+              }
+            ]
+          },
+          "labels": [],
+          "bindings": [],
+          "invokedynamic_uses": [
+            {
+              "method": "toString()Ljava/lang/String;",
+              "offset": 1,
+              "name": "toString",
+              "descriptor": "(LZero39;)Ljava/lang/String;"
+            },
+            {
+              "method": "hashCode()I",
+              "offset": 1,
+              "name": "hashCode",
+              "descriptor": "(LZero39;)I"
+            },
+            {
+              "method": "equals(Ljava/lang/Object;)Z",
+              "offset": 2,
+              "name": "equals",
+              "descriptor": "(LZero39;Ljava/lang/Object;)Z"
+            }
+          ],
+          "correlation_status": "CORRELATED_EXACT_IDENTITIES",
+          "issues": [],
+          "component_names_recovered": false,
+          "note": "Record component identities are independently preserved"
+        }
+      ],
+      "record_component_names_inferred": false
+    }
+  ]
+}

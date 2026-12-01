@@ -1,0 +1,550 @@
+package com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.RHRIIIOICIOOICOHOIHHIIRORHORIR;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CCIHRCIHIIRIRCCRORROORHRRRICCC;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.HHIICHROIRHHCIRCIIOCOOHICCRIOC;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OHICCRROROHOORIOHHOIHIHHIRCOHC;
+import com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.RCORHCHCCORHIOICHIHCOOHHHOOHHH;
+import com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.CRHICOOOCRHRIIHHOHHCRHICHIHROC;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+import lombok.Generated;
+
+public class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC extends com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+   public static final int HCCOOIRRRCIHHCCHRHCHCHRRIHOIIR = 3;
+   private final OHICCRROROHOORIOHHOIHIHHIRCOHC<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> IOOIOIRCCHIOHOHCCORIROIORHOOOH = new RCORHCHCCORHIOICHIHCOOHHHOOHHH<>(
+      "crosshairMode", CRRRHIIOROHIIOHRHHHRHOHIHCROHC.SIMPLE
+   );
+   private final CCIHRCIHIIRIRCCRORROORHRRRICCC<Integer> HOCCCIRICRCIHHHIROIICHCRRHOHRC = new CCIHRCIHIIRIRCCRORROORHRRRICCC<>("crosshairThickness", 1, 1, 5, 0);
+   private final CCIHRCIHIIRIRCCRORROORHRRRICCC<Integer> IROHIOCRHIOHIRIRROCCHOCCHIHIIR = new CCIHRCIHIIRIRCCRORROORHRRRICCC<>("crosshairWidth", 4, 0, 16, 0);
+   private final CCIHRCIHIIRIRCCRORROORHRRRICCC<Integer> CORRRCCRHIIIOCIIRCROCIORHRHRHO = new CCIHRCIHIIRIRCCRORROORHRRRICCC<>("crosshairHeight", 4, 0, 16, 0);
+   private final CCIHRCIHIIRIRCCRORROORHRRRICCC<Integer> ORHOCCRRRORHICHHCIRCCHCCRCROHC = new CCIHRCIHIIRIRCCRORROORHRRRICCC<>("crosshairGap", 0, 0, 8, 0);
+   private final com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO OIOOOIHCICIHRCROCIHHROHIOROICI = new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      "crosshairDot", true
+   );
+   private final CCIHRCIHIIRIRCCRORROORHRRRICCC<Integer> HRIOOROOCCIOHOROHROCROHCOROIRI = new CCIHRCIHIIRIRCCRORROORHRRRICCC<>("dotSize", 3, 1, 15);
+   private final com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO ICICHIRICRRHHCHHOROOHOCCOHOCHC = new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      "crosshairOutline", false
+   );
+   private final com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOOIOHCCCRHHIIRHHIORRIOIRORICO CRCOORICOCRRRHOIRIIHOHHHRRHROO = new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOOIOHCCCRHHIIRHHIORRIOIRORICO(
+      "outlineColor", -2013265920
+   );
+   private final CCIHRCIHIIRIRCCRORROORHRRRICCC<Float> CIOOIHHRCHROCCRHICRROIOIRICRHO = new CCIHRCIHIIRIRCCRORROORHRRRICCC<>(
+      "outlineThickness", 0.5F, 0.0F, 1.0F, 0
+   );
+   private final com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOOIOHCCCRHHIIRHHIORRIOIRORICO HOIOOHIIHCHROOIHRRCOROHHCORRCH = new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOOIOHCCCRHHIIRHHIORRIOIRORICO(
+      "color", -1
+   );
+   private final com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO RHOCCICCICCHCCRCCRRCOCHOOOIHRR = new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      "crosshairColorVanilla", true
+   );
+   private final com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO HCCIROCOHHOICIHHORHCRHORRICORO = new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      "customScale", false
+   );
+   private final OHICCRROROHOORIOHHOIHIHHIRCOHC<CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC> CRHCROICCIOHCICRHCHCIOIICHIRRR = new RCORHCHCCORHIOICHIHCOOHHHOOHHH<>(
+      "crosshairScale", CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.NORMAL
+   );
+   private final com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO HRRRCCCCRIIOICIIHRRIHHIOCHICII = new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      "healthColorShift", false
+   );
+   private final com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOOIOHCCCRHHIIRHHIORRIOIRORICO CHOHORIRHIHRCROCOROOORIHHIRIRC = new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOOIOHCCCRHHIIRHHIORRIOIRORICO(
+      "healthShiftColor", -65536
+   );
+   private final CCIHRCIHIIRIRCCRORROORHRRRICCC<Integer> HRIHHOHCIOCORCHCIHIIHOOHHHCCOH = new CCIHRCIHIIRIRCCRORROORHRRRICCC<>("healthShiftThreshold", 5, 1, 20);
+   private final com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO IICHCHCRROOHHCHCRRRRRCHCCRHRIC = new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      "crosshairDynamicBow", false
+   );
+   private final com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO HHIIICCIOCRRHOCOOCIHICOHIOIOHC = new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      "crosshairDynamicAttack", false
+   );
+   private final com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO OIOOORRRHIORHHIHHRHIOHHIRHCIRI = new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      "visibleInSpectator", true
+   );
+   private final HRIIORRRCCIIHRRIOHOHHIHROCIOHI HRHHOROOHCHCIOHRHOHHIHCIOICHHI;
+   private final boolean[] RCHHHCIOIHRCRCRCIORORHRIIRROHI = new boolean[1369];
+   private final ICOIIRIRRICCHHCCHRIHCHIROCOOHO HOORCCRHHIHHHCRCCCRIIIHIHCCHIO;
+   private final ICOIIRIRRICCHHCCHRIHCHIROCOOHO HIOIORIOCCHHHRCRRCIRIIHOHROIRH;
+   private volatile BufferedImage OIHCCHOIIHRHRORIORHCHIRROOHCHI = null;
+
+   private CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1, boolean var2, HRIIORRRCCIIHRRIOHOHHIHROCIOHI var3) {
+      super(var2);
+      this.HRHHOROOHCHCIOHRHOHHIHCIOICHHI = var3;
+      this.HOORCCRHHIHHHCRCCCRIIIHIHCCHIO = new ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var3.id, this::CRHHCRIHICICCRIOHIRCOHCOIIIHHI, false);
+      this.HIOIORIOCCHHHRCRRCIRIIHOHROIRH = new ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var3.id + "_outline", this::IRHCIOIRCRRORHICHHIHRRRCHIRHOH, true);
+      this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         CRHICOOOCRHRIIHHOHHCRHICHIHROC.ICIHRORICIOCHOOROHRICOCIRRICOR,
+         com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1)
+      );
+   }
+
+   @Override
+   public String getId() {
+      throw new IllegalStateException("CrosshairChildMod must be created using CrosshairChildMod#create!");
+   }
+
+   @Override
+   public void load(JsonObject var1) {
+      super.load(var1);
+      if (var1.has("customCrosshair")) {
+         JsonElement var2 = var1.get("customCrosshair");
+         if (var2.isJsonPrimitive()) {
+            boolean[] var3 = OOOIOHCCCRHHIIRHHIORRIOIRORICO.OIOOORRIHHRHOOIICHOCHIROCCCIRO(var2.getAsString());
+            if (var3 != null) {
+               System.arraycopy(var3, 0, this.RCHHHCIOIHRCRCRCIORORHRIIRROHI, 0, this.RCHHHCIOIHRCRCRCIORORHRIIRROHI.length);
+            }
+         }
+      }
+   }
+
+   @Override
+   public void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(JsonObject var1) {
+      super.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var1);
+      var1.addProperty("customCrosshair", OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this.RCHHHCIOIHRCRCRCIORORHRIIRROHI));
+   }
+
+   @Override
+   public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1
+   ) {
+      var1.OHICCRROROHOORIOHHOIHIHHIRCOHC(
+            "crosshairPreviewLabel",
+            var1x -> var1x.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+               new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this)
+            )
+         )
+         .HCOOHOOCIIIHOICIOCHCOCCOIIIIIH(
+            () -> this.IOOIOIRCCHIOHOHCCORIROIORHOOOH.get() == CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CUSTOM
+               && !com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO()
+                  .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+                     com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_TAB
+                  )
+         );
+      var1.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.GENERAL,
+         var1x -> {
+            var1x.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this.IOOIOIRCCHIOHOHCCORIROIORHOOOH);
+            var1x.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+                  new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this)
+               )
+               .COCIOCRRHIIRIROIHICIROOIIHCHIR(() -> this.IOOIOIRCCHIOHOHCCORIROIORHOOOH.get() != CRRRHIIOROHIIOHRHHHRHOHIHCROHC.PRESET);
+            var1x.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+                  new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(this)
+               )
+               .COCIOCRRHIIRIROIHICIROOIIHCHIR(
+                  () -> this.IOOIOIRCCHIOHOHCCORIROIORHOOOH.get() != CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CUSTOM
+                     || com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO()
+                        .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+                           com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_TAB
+                        )
+               );
+            var1x.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+                  this.HOCCCIRICRCIHHHIROIICHCRRHOHRC,
+                  this.IROHIOCRHIOHIRIRROCCHOCCHIHIIR,
+                  this.CORRRCCRHIIIOCIIRCROCIORHRHRHO,
+                  this.ORHOCCRRRORHICHHCIRCCHCCRCROHC
+               )
+               .COCIOCRRHIIRIROIHICIROOIIHCHIR(() -> this.IOOIOIRCCHIOHOHCCORIROIORHOOOH.get() != CRRRHIIOROHIIOHRHHHRHOHIHCROHC.SIMPLE);
+            var1x.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+                  this.OIOOOIHCICIHRCROCIHHROHIOROICI, var1xx -> var1xx.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this.HRIOOROOCCIOHOROHROCROHCOROIRI)
+               )
+               .COCIOCRRHIIRIROIHICIROOIIHCHIR(() -> this.IOOIOIRCCHIOHOHCCORIROIORHOOOH.get() != CRRRHIIOROHIIOHRHHHRHOHIHCROHC.SIMPLE);
+            var1x.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this.HOIOOHIIHCHROOIHRRCOROHHCORRCH)
+               .COCIOCRRHIIRIROIHICIROOIIHCHIR(this.RHOCCICCICCHCCRCCRRCOCHOOOIHRR::CRROCOHOCHOCHHCOCRCRHCOROOIIIR);
+            var1x.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+               this.ICICHIRICRRHHCHHOROOHOCCOHOCHC,
+               var1xx -> var1xx.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this.CIOOIHHRCHROCCRHICRROIOIRICRHO, this.CRCOORICOCRRRHOIRIIHOHHHRRHROO)
+            );
+         }
+      );
+      var1.OHICCRROROHOORIOHHOIHIHHIRCOHC(
+         "extraRenderOptions",
+         var1x -> {
+            var1x.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this.RHOCCICCICCHCCRCCRRCOCHOOOIHRR);
+            var1x.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+               this.HRRRCCCCRIIOICIIHRRIHHIOCHICII,
+               var1xx -> var1xx.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this.HRIHHOHCIOCORCHCIHIIHOOHHHCCOH, this.CHOHORIRHIHRCROCOROOORIHHIRIRC)
+            );
+            var1x.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this.IICHCHCRROOHHCHCRRRRRCHCCRHRIC, this.HHIIICCIOCRRHOCOOCIHICOHIOIOHC, this.OIOOORRRHIORHHIHHRHIOHHIRHCIRI);
+            var1x.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+               this.HCCIROCOHHOICIHHORHCRHORRICORO, var1xx -> var1xx.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this.CRHCROICCIOHCICRHCHCIOIICHIRRR)
+            );
+         }
+      );
+      if (this.HRHHOROOHCHCIOHRHOHHIHCIOICHHI != HRIIORRRCCIIHRRIOHOHHIHROCIOHI.NORMAL) {
+         var1.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+            new com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(
+               "copyFromNormal",
+               100.0F,
+               (var1x, var2, var3) -> {
+                  OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var4 = this.ORRHOCCIOCCOHRHRRCRHRCROROCIOI(CRHICOOOCRHRIIHHOHHCRHICHIHROC.ICIHRORICIOCHOOROHRICOCIRRICOR)
+                     .IHHCCCHIICIHOHIRRIRROICRCCHCCH();
+                  System.arraycopy(
+                     var4.IHOCCRCOCORHCCHCIOCHCHRRCICORO.OIRCRIHHORHCORIHHIOCORRHHRCIRC(),
+                     0,
+                     this.RCHHHCIOIHRCRCRCIORORHRIIRROHI,
+                     0,
+                     this.RCHHHCIOIHRCRCRCIORORHRIIRROHI.length
+                  );
+                  Set var5 = var4.IHOCCRCOCORHCCHCIOCHCHRRCICORO
+                     .ORRHOCCIOCCOHRHRRCRHRCROROCIOI(CRHICOOOCRHRIIHHOHHCRHICHIHROC.ICIRCRIHROIOOORRIRRHOCRRICIICH)
+                     .RRRIIIRIORHCIHRRORIRCOCHOCHRHC();
+                  this.ORRHOCCIOCCOHRHRRCRHRCROROCIOI(CRHICOOOCRHRIIHHOHHCRHICHIHROC.ICIRCRIHROIOOORRIRRHOCRRICIICH)
+                     .CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(
+                        var1xx -> {
+                           var5.stream()
+                              .filter(var1xxx -> Objects.equals(var1xxx.getId(), var1xx.getId()))
+                              .findAny()
+                              .ifPresentOrElse(
+                                 var1xxx -> {
+                                    try {
+                                       var1xx.RHRIIIOICIOOICOHOIHHIIRORHORIR((HHIICHROIRHHCIRCIIOCOOHICCRIOC<?>)var1xxx);
+                                    } catch (IllegalArgumentException var3x) {
+                                       com.moonsworth.lunar.client.OICHIRCRICRRCCOCCIRIIOCOOHOHCR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.warn(
+                                          "Copying crosshair option", var3x
+                                       );
+                                    }
+                                 },
+                                 () -> com.moonsworth.lunar.client.OICHIRCRICRRCCOCCIRIIOCOOHOHCR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+                                    "Unrecognized crosshair option %s", var1xx.getId()
+                                 )
+                              );
+                           return false;
+                        }
+                     );
+                  this.reload();
+                  return true;
+               }
+            )
+         );
+      }
+
+      this.ICICHIRICRRHHCHHOROOHOCCOHOCHC.HRIOHIIRHHRHHCRORHHIIIICCRRICC(var1x -> this.reload());
+      this.CIOOIHHRCHROCCRHICRROIOIRICRHO.HRIOHIIRHHRHHCRORHHIIIICCRRICC(var1x -> this.reload());
+      this.HOCCCIRICRCIHHHIROIICHCRRHOHRC.HRIOHIIRHHRHHCRORHHIIIICCRRICC(var1x -> this.reload());
+      this.ORHOCCRRRORHICHHCIRCCHCCRCROHC.HRIOHIIRHHRHHCRORHHIIIICCRRICC(var1x -> this.reload());
+      this.OIOOOIHCICIHRCROCIHHROHIOROICI.HRIOHIIRHHRHHCRORHHIIIICCRRICC(var1x -> this.reload());
+      this.HRIOOROOCCIOHOROHROCROHCOROIRI.COCRHOOHOCCIIRORRHHCRCHOHHCHCI(var1x -> this.reload());
+      this.IROHIOCRHIOHIRIRROCCHOCCHIHIIR.HRIOHIIRHHRHHCRORHHIIIICCRRICC(var1x -> this.reload());
+      this.CORRRCCRHIIIOCIIRCROCIORHRHRHO.HRIOHIIRHHRHHCRORHHIIIICCRRICC(var1x -> this.reload());
+      this.CRHCROICCIOHCICRHCHCIOIICHIRRR.HRIOHIIRHHRHHCRORHHIIIICCRRICC(var1x -> this.reload());
+      this.IOOIOIRCCHIOHOHCCORIROIORHOOOH.HRIOHIIRHHRHHCRORHHIIIICCRRICC(var1x -> this.reload());
+   }
+
+   @com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(
+      "settings"
+   )
+   @Override
+   public JsonElement IIRHRHRIOCOROORCICHOOHCIORIRCH() {
+      JsonArray var1 = (JsonArray)super.IIRHRHRIOCOROORCICHOOHCIORIRCH();
+      JsonObject var2 = new JsonObject();
+      var2.addProperty("customCrosshair", OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(this.RCHHHCIOIHRCRCRCIORORHRIIRROHI));
+      var1.add(var2);
+      return var1;
+   }
+
+   @Override
+   public void HIHIOORROORIICRIHCRIIHRRHIRHOR(boolean var1) {
+      if (!var1) {
+         this.HOORCCRHHIHHHCRCCCRIIIHIHCCHIO.RHRRHIRCOOCRIRRCOICHCICIOHHOCH();
+         this.HIOIORIOCCHHHRCRRCIRIIHOHROIRH.RHRRHIRCOOCRIRRCOICHCICIOHHOCH();
+         this.OIHCCHOIIHRHRORIORHCHIRROOHCHI = null;
+      } else {
+         this.reload();
+      }
+   }
+
+   @Override
+   public void OHHRCIHOCRCIOOOOIOCCCRHHHOIIRH() {
+      super.OHHRCIHOCRCIOOOOIOCCCRHHHOIIRH();
+      this.HOORCCRHHIHHHCRCCCRIIIHIHCCHIO.RHRRHIRCOOCRIRRCOICHCICIOHHOCH();
+      this.HIOIORIOCCHHHRCRRCIRIIHOHROIRH.RHRRHIRCOOCRIRRCOICHCICIOHHOCH();
+      this.OIHCCHOIIHRHRORIORHCHIRROOHCHI = null;
+   }
+
+   public void reload() {
+      this.HOORCCRHHIHHHCRCCCRIIIHIHCCHIO.reload();
+      if (this.ICICHIRICRRHHCHHOROOHOCCOHOCHC.CRROCOHOCHOCHHCOCRCRHCOROOIIIR() && this.CIOOIHHRCHROCCRHICRROIOIRICRHO.get() > 0.0F) {
+         this.HIOIORIOCCHHHRCRRCIRIIHOHROIRH.reload();
+      } else {
+         this.HIOIORIOCCHHHRCRRCIRIIHOHROIRH.RHRRHIRCOOCRIRRCOICHCICIOHHOCH();
+         this.OIHCCHOIIHRHRORIORHCHIRROOHCHI = null;
+      }
+   }
+
+   public void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var1, float var2, float var3, boolean var4) {
+      if (this.OIOOORRRHIORHHIHHRHIOHHIRHCIRI.CRROCOHOCHOCHHCOCRCRHCOROOIIIR()
+         || OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH() == null
+         || !OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH().bridge$isSpectator()) {
+         Optional var5 = this.HOORCCRHHIHHHCRCCCRIIIHIHCCHIO.HHIORIOCRORIROCOIIRRRICCIRICOI();
+         if (!var5.isEmpty()) {
+            float var6 = 1.0F;
+            if (var4) {
+               if (this.HCCIROCOHHOICIHHORHCRHORRICORO.CRROCOHOCHOCHHCOCRCRHCOROOIIIR()) {
+                  var6 = this.CRHCROICCIOHCICRHCHCIOIICHIRRR.get().getScale() / 2.0F;
+               } else {
+                  var6 = com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.IROICCOROICCRCOCCOHHHRORCHRIRR()
+                        .ICIRRRIRIIHOHIHRIIOHCCHOIRRRRO()
+                     / 2.0F;
+               }
+            } else if (this.HCCIROCOHHOICIHHORHCRHORRICORO.CRROCOHOCHOCHHCOCRCRHCOROOIIIR()) {
+               var6 = (float)this.CRHCROICCIOHCICRHCHCIOIICHIRRR.get().getScale()
+                  / com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.IROICCOROICCRCOCCOHHHRORCHRIRR()
+                     .ICIRRRIRIIHOHIHRIIOHCCHOIRRRRO();
+            }
+
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC var7 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH();
+            if (var7 != null && OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getCurrentScreen() == null) {
+               if (this.IICHCHCRROOHHCHCRRRRRCHCCRHRIC.CRROCOHOCHOCHHCOCRCRHCOROOIIIR()) {
+                  RHRIIIOICIOOICOHOIHHIIRORHORIR var8 = var7.bridge$getHeldItem();
+                  int var9 = var7.bridge$getTicksUsingItem();
+                  if (var8 != null
+                     && !var8.bridge$isEmpty()
+                     && var9 > 0
+                     && com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICICICCCCIIOIROIRHRCROICORCHII()
+                        .RCOHCCOOOROHRCCCCHRHRCIORHOOCI()
+                        .equals(var8.bridge$getItem())) {
+                     float var10 = var9;
+                     if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION <= 5) {
+                        var10 = var8.bridge$getMaxItemUseDuration() - var10;
+                     }
+
+                     var10 = 1.0F - Math.min(1.0F, var10 / 20.0F);
+                     var6 += var10;
+                  }
+               }
+
+               if (this.HHIIICCIOCRRHOCOOCIHICOHIOIOHC.CRROCOHOCHOCHHCOCRCRHCOROOIIIR()) {
+                  float var14 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH()
+                     .bridge$getSwingProgress(
+                        OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getTimer().RRRHOOHHCCRHIIROCCHOOHOIHRCHCI()
+                     );
+                  if (var14 != 0.0F) {
+                     var6 += 1.0F - var14;
+                  }
+               }
+            }
+
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI var15;
+            int var16;
+            if (this.HRRRCCCCRIIOICIIHRRIHHIOCHICII.CRROCOHOCHOCHHCOCRCRHCOROOIIIR()
+               && OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH() != null
+               && OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH().bridge$hasHealth()
+               && OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH().bridge$getHealth() < this.HRIHHOHCIOCORCHCIHIIHOOHHHCCOH.get().intValue()) {
+               var15 = com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CROHOCIIIIIRRCRIICOCHIIHHICIRR;
+               var16 = this.CHOHORIRHIHRCROCOROOORIHHIRIRC.HHOOHHCICIICOHRRCORRHIOOCORHII(0.0F);
+            } else if (this.RHOCCICCICCHCCRCCRRCOCHOOOIHRR.CRROCOHOCHOCHHCOCRCRHCOROOIIIR()) {
+               var15 = com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.RCOHCCOOOROHRCCCCHRHRCIORHOOCI;
+               var16 = -1;
+            } else {
+               var15 = com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CROHOCIIIIIRRCRIICOCHIIHHICIRR;
+               var16 = this.HOIOOHIIHCHROOIHRRCOROHHCORRCH.HHOOHHCICIICOHRRCORRHIOOCORHII(0.0F);
+            }
+
+            var1.HCIHCHOIRHICOHOIRCIHCRCICRRCOO();
+            var1.ORHRRCORORRHIRIHHHICIOORIHOOIR();
+            var1.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(1.0F, 1.0F, 1.0F, 1.0F);
+            var1.push();
+            var1.translate(var2, var3, 0.0);
+            var1.scale(var6, var6, 1.0F);
+            float var18 = (int)Math.floor(18.5);
+            float var11 = (int)Math.ceil(18.5);
+            var1.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var15.get((HHHIHHHCCHIORIOORIHOICHOORCOOR)var5.get()))
+               .HRICHORICCCRCCHOICIRRHOROORIHI()
+               .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(-var18, var11, 0.0)
+               .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(0.0F, 1.0F)
+               .CCIHRCIHIIRIRCCRORROORHRRRICCC(var16)
+               .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+               .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var11, var11, 0.0)
+               .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(1.0F, 1.0F)
+               .CCIHRCIHIIRIRCCRORROORHRRRICCC(var16)
+               .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+               .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var11, -var18, 0.0)
+               .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(1.0F, 0.0F)
+               .CCIHRCIHIIRIRCCRORROORHRRRICCC(var16)
+               .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+               .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(-var18, -var18, 0.0)
+               .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(0.0F, 0.0F)
+               .CCIHRCIHIIRIRCCRORROORHRRRICCC(var16)
+               .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+               .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+                  com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+               );
+            if (this.ICICHIRICRRHHCHHOROOHOCCOHOCHC.CRROCOHOCHOCHHCOCRCRHCOROOIIIR() && this.CIOOIHHRCHROCCRHICRROIOIRICRHO.get() > 0.0F) {
+               Optional var12 = this.HIOIORIOCCHHHRCRRCIRIIHOHROIRH.HHIORIOCRORIROCOIIRRRICCIRICOI();
+               if (var12.isPresent()) {
+                  int var13 = this.CRCOORICOCRRRHOIRIIHOHHHRRHROO.HHOOHHCICIICOHRRCORRHIOOCORHII(0.0F);
+                  var18 = (int)Math.floor(19.5);
+                  var11 = (int)Math.ceil(19.5);
+                  var1.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+                        com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CROHOCIIIIIRRCRIICOCHIIHHICIRR
+                           .get((HHHIHHHCCHIORIOORIHOICHOORCOOR)var12.get())
+                     )
+                     .HRICHORICCCRCCHOICIRRHOROORIHI()
+                     .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(-var18, var11, 0.0)
+                     .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(0.0F, 1.0F)
+                     .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+                     .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+                     .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var11, var11, 0.0)
+                     .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(1.0F, 1.0F)
+                     .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+                     .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+                     .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var11, -var18, 0.0)
+                     .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(1.0F, 0.0F)
+                     .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+                     .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+                     .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(-var18, -var18, 0.0)
+                     .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(0.0F, 0.0F)
+                     .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+                     .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+                     .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+                        com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+                     );
+               }
+            }
+
+            var1.pop();
+         }
+      }
+   }
+
+   private BufferedImage CRHHCRIHICICCRIOHIRCOHCOIIIHHI() {
+      BufferedImage var1;
+      if (this.IOOIOIRCCHIOHOHCCORIROIORHOOOH.get() != CRRRHIIOROHIIOHRHHHRHOHIHCROHC.SIMPLE) {
+         var1 = new BufferedImage(37, 37, 2);
+
+         for (int var2 = 0; var2 < 1369; var2++) {
+            if (this.RCHHHCIOIHRCRCRCIORORHRIIRROHI[var2]) {
+               var1.setRGB(var2 % var1.getWidth(), var2 / var1.getHeight(), -1);
+            }
+         }
+      } else {
+         var1 = new BufferedImage(111, 111, 2);
+         int var9 = (int)Math.ceil(this.HOCCCIRICRCIHHHIROIICHCRRHOHRC.get() * 3 / 2.0F - 0.5F);
+         int var3 = (int)Math.floor(this.HOCCCIRICRCIHHHIROIICHCRRHOHRC.get() * 3 / 2.0F - 0.5F);
+         if (this.OIOOOIHCICIHRCROCIHHROHIOROICI.CRROCOHOCHOCHHCOCRCRHCOROOIIIR()) {
+            int var4 = this.HRIOOROOCCIOHOROHROCROHCOROIRI.get();
+            if (var4 == 1) {
+               this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, 0, 0);
+            } else {
+               int var5 = (int)Math.ceil(var4 / 2.0F - 0.5F);
+               int var6 = (int)Math.floor(var4 / 2.0F - 0.5F);
+
+               for (int var7 = -var5; var7 <= var6; var7++) {
+                  for (int var8 = -var5; var8 <= var6; var8++) {
+                     this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var7, var8);
+                  }
+               }
+            }
+         }
+
+         for (int var10 = -var3; var10 <= var9; var10++) {
+            int var11 = this.ORHOCCRRRORHICHHCIRCCHCCRCROHC.get() * 3;
+
+            for (int var12 = 1; var12 <= this.IROHIOCRHIOHIRIRROCCHOCCHIHIIR.get() * 3; var12++) {
+               this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, -var12 - var11 - var3, var10);
+               this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var12 + var11 + var9, var10);
+            }
+
+            for (int var13 = 1; var13 <= this.CORRRCCRHIIIOCIIRCROCIORHRHRHO.get() * 3; var13++) {
+               this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var10, -var13 - var11 - var3);
+               this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var10, var13 + var11 + var9);
+            }
+         }
+      }
+
+      this.OIHCCHOIIHRHRORIORHCHIRROOHCHI = var1;
+      return var1;
+   }
+
+   private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(BufferedImage var1, int var2, int var3) {
+      byte var4 = 111;
+      var2 += var4 / 2;
+      var3 += var4 / 2;
+      if (var2 >= 0 && var2 < var4 && var3 >= 0 && var3 < var4) {
+         var1.setRGB(var2, var3, -1);
+      }
+   }
+
+   private BufferedImage IRHCIOIRCRRORHICHHIHRRRCHIRHOH() {
+      byte var1 = 25;
+      int var2 = 39 * var1;
+      int var3 = 37 * var1;
+      float var4 = this.CIOOIHHRCHROCCRHICRROIOIRICRHO.get() * 0.8F + 0.2F;
+      BufferedImage var5 = this.OIHCCHOIIHRHRORIORHCHIRROOHCHI;
+      if (var5 == null) {
+         var5 = this.CRHHCRIHICICCRIOHIRCOHCOIIIHHI();
+      }
+
+      this.OIHCCHOIIHRHRORIORHCHIRROOHCHI = null;
+      int var6 = var5.getWidth();
+      int var7 = var5.getHeight();
+      int var8 = (int)Math.ceil((1.0F - var4) * var1);
+      int var9 = var1 + (int)Math.floor(var4 * var1);
+      BufferedImage var10 = new BufferedImage(var2, var2, 2);
+      Graphics2D var11 = (Graphics2D)var10.getGraphics();
+      var11.drawImage(var5, var8, var8, var3 + var8, var3 + var8, 0, 0, var6, var7, null);
+      var11.drawImage(var5, var8, var9, var3 + var8, var3 + var9, 0, 0, var6, var7, null);
+      var11.drawImage(var5, var9, var8, var3 + var9, var3 + var8, 0, 0, var6, var7, null);
+      var11.drawImage(var5, var9, var9, var3 + var9, var3 + var9, 0, 0, var6, var7, null);
+      var11.drawImage(var5, var1, var8, var3 + var1, var3 + var8, 0, 0, var6, var7, null);
+      var11.drawImage(var5, var1, var9, var3 + var1, var3 + var9, 0, 0, var6, var7, null);
+      var11.drawImage(var5, var8, var1, var3 + var8, var3 + var1, 0, 0, var6, var7, null);
+      var11.drawImage(var5, var9, var1, var3 + var9, var3 + var1, 0, 0, var6, var7, null);
+      var11.dispose();
+      BufferedImage var12 = new BufferedImage(var2, var2, 2);
+      var11 = (Graphics2D)var12.getGraphics();
+      var11.drawImage(var5, var1, var1, var3 + var1, var3 + var1, 0, 0, var6, var7, null);
+      var11.dispose();
+
+      for (int var13 = 0; var13 < var12.getWidth(); var13++) {
+         for (int var14 = 0; var14 < var12.getHeight(); var14++) {
+            if (var12.getRGB(var13, var14) == -1) {
+               var10.setRGB(var13, var14, 0);
+            }
+         }
+      }
+
+      return var10;
+   }
+
+   public static CIOOHHCHIIHOOIIRRIIHHRCOICOIOC CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var0, boolean var1, HRIIORRRCCIIHRRIOHOHHIHROCIOHI var2
+   ) {
+      final String var3 = var2.id;
+      return new CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1, var2) {
+         @Override
+         public String getId() {
+            return var3;
+         }
+      };
+   }
+
+   @Generated
+   public CCIHRCIHIIRIRCCRORROORHRRRICCC<Integer> ORRIROOHIHICIHHOHICCCCOHIHHOIC() {
+      return this.HOCCCIRICRCIHHHIROIICHCRRHOHRC;
+   }
+
+   @Generated
+   public com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO RRIICIRRRHHCCRRRRRROCOCIROORCR() {
+      return this.RHOCCICCICCHCCRCCRRCOCHOOOIHRR;
+   }
+
+   @Generated
+   public HRIIORRRCCIIHRRIOHOHHIHROCIOHI IOOHHIIRICOIOICCICRCIHCOHHOORC() {
+      return this.HRHHOROOHCHCIOHRHOHHIHCIOICHHI;
+   }
+
+   @Generated
+   public boolean[] OIRCRIHHORHCORIHHIOCORRHHRCIRC() {
+      return this.RCHHHCIOIHRCRCRCIORORHRIIRROHI;
+   }
+}

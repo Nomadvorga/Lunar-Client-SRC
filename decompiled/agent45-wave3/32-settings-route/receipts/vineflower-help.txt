@@ -1,0 +1,115 @@
+=== Vineflower Decompiler 1.12.0 ===
+
+--- Command-line options ---
+-h, --help: Print this help screen
+-s, --silent: Only print to the console if an error is raised
+--list-plugins: Displays loaded plugin information
+
+--- Decompiler usage ---
+Usage: java -jar vineflower.jar --<option>=<value>... <source>... <destination>
+At least one source file or directory must be specified.
+
+--- Saving options ---
+A maximum of one of the options can be specified:
+--file          - Write the decompiled source to a file
+--folder        - Write the decompiled source to a folder
+--legacy-saving - Use the legacy console-specific method of saving
+If unspecified, the decompiled source will be automatically detected based on destination name.
+
+--- General options ---
+These options can be specified multiple times. Multiple values can be passed in with commas.
+-e=<path>, --add-external=<path> - Add the specified path to the list of external libraries
+-only=<pattern>, --only=<pattern>    - Only decompile classes starting with the given pattern
+
+--- Additional options ---
+These options take the last specified value.
+They are mostly specified with a name followed by an equals sign, followed by the value.
+Boolean options can also be specified without a value, in which case they are treated as `true`.
+They can also be specified with a `no-` prefix, in which case they are treated as `false`.
+For example, `--decompile-generics` is equivalent to `--decompile-generics=true`.
+
+====== Options from the core decompiler ======
+--ascii-strings                           [bool]    ASCII String Characters                           : (default: false)  Encode non-ASCII characters in string and character literals as Unicode escapes.
+--banner                                  [string]  Banner                                            : (default: "")     A message to display at the top of the decompiled file.
+--boolean-as-int                          [bool]    Represent boolean as 0/1                          : (default: true)   Represent integers 0 and 1 as booleans.
+--bytecode-source-mapping                 [bool]    Bytecode to Source Mapping                        : (default: false)  Map Bytecode to source lines.
+--decompile-assert                        [bool]    Decompile Assertions                              : (default: true)   Decompile assert statements.
+--decompile-complex-constant-dynamic      [bool]    Decompile complex constant-dynamic expressions    : (default: false)  Some constant-dynamic expressions can't be converted to a single Java expression with identical run-time behaviour. This decompiles them to a similar non-lazy expression, marked with a comment.
+--decompile-enums                         [bool]    Decompile Enums                                   : (default: true)   Decompile enums.
+--decompile-finally                       [bool]    Decompile Finally                                 : (default: true)   Decompile finally blocks.
+--decompile-generics                      [bool]    Decompile Generics                                : (default: true)   Decompile generics in classes, methods, fields, and variables.
+--decompile-inner                         [bool]    Decompile Inner Classes                           : (default: true)   Process inner classes and add them to the decompiled output.
+--decompile-java4                         [bool]    Decompile Java 4 class references                 : (default: true)   Resugar the Java 1-4 class reference format instead of leaving the synthetic code.
+--decompile-preview                       [bool]    Decompile Preview Features                        : (default: true)   Decompile features marked as preview or incubating in the latest Java versions.
+--decompile-switch-expressions            [bool]    Decompile Switch Expressions                      : (default: true)   Decompile switch expressions in modern Java class files.
+--decompiler-comments                     [bool]    Decompiler Comments                               : (default: true)   Sometimes, odd behavior of the bytecode or unfixable problems occur. This enables or disables the adding of those to the decompiled output.
+--dump-bytecode-on-error                  [bool]    Dump Bytecode On Error                            : (default: true)   Put the bytecode in the method body when an error occurs.
+--dump-code-lines                         [bool]    Dump Code Lines                                   : (default: false)  Dump line mappings to output archive zip entry extra data.
+--dump-exception-on-error                 [bool]    Dump Exceptions On Error                          : (default: true)   Put the exception message in the method body or source file when an error occurs.
+--dump-text-tokens                        [bool]    Dump Text Tokens                                  : (default: false)  Dump Text Tokens on each class file
+--ensure-synchronized-monitors            [bool]    Ensure synchronized ranges are complete           : (default: true)   If a synchronized block has a monitorenter without any corresponding monitorexit, try to deduce where one should be to ensure the synchronized is correctly decompiled.
+--error-message                           [string]  Error Message                                     : (default: "Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)") Message to display when an error occurs in the decompiler.
+--excluded-classes                        [string]  Excluded Classes                                  : (default: "")     Exclude classes from decompilation if their fully qualified names match the specified regular expression.
+--explicit-generics                       [bool]    Explicit Generic Arguments                        : (default: false)  Put explicit diamond generic arguments on method calls.
+--force-jsr-inline                        [bool]    Force JSR inline                                  : (default: false)  Forces the processing of JSR instructions even if the class files shouldn't contain it (Java 7+)
+--hide-default-constructor                [bool]    Hide Default Constructor                          : (default: true)   Hide constructors with no parameters and no code.
+--hide-empty-super                        [bool]    Hide Empty super()                                : (default: true)   Hide super() calls with no parameters.
+--ignore-invalid-bytecode                 [bool]    Ignore Invalid Bytecode                           : (default: false)  Ignore bytecode that is malformed.
+--include-classpath                       [bool]    Include Entire Classpath                          : (default: false)  Give the decompiler information about every jar on the classpath.
+--include-runtime                         [string]  Include Java Runtime                              : (default: "1")    Give the decompiler information about the Java runtime, either 1 or current for the current runtime, or a path to another runtime
+--included-classes                        [string]  Included Classes                                  : (default: "")     Include classes in decompilation only if their fully qualified names match the specified regular expression.
+--incorporate-returns                     [bool]    Incorporate returns in try-catch blocks           : (default: true)   Integrate returns better in try-catch blocks instead of storing them in a temporary variable.
+--indent-string                           [string]  Indent String                                     : (default: "   ")  A string of spaces or tabs that is placed for each indent level.
+--inline-simple-lambdas                   [bool]    Inline Simple Lambdas                             : (default: true)   Remove braces on simple, one line, lambda expressions.
+--keep-literals                           [bool]    Keep Literals As Is                               : (default: false)  Keep NaN, infinities, and pi values as is without resugaring them.
+--lambda-to-anonymous-class               [bool]    Decompile Lambdas as Anonymous Classes            : (default: false)  Decompile lambda expressions as anonymous classes.
+--log-level                               [string]  Logging Level                                     : (default: "INFO") Logging level. Must be one of: 'info', 'debug', 'warn', 'error'.
+--max-time-per-method                     [int]     [DEPRECATED] Max time to process method           : (default: 0)      Maximum time in seconds to process a method. This is deprecated, do not use.
+--method-to-decompile                     [string]  Method to decompile                               : (default: "")     Option to decompile a single method. Set to owner + "." + name + descriptor, e.g. foo/Bar.baz()V, or simply name + descriptor if you're only decompiling a single file and the method belongs to the root class.
+--new-line-separator                      [bool]    [DEPRECATED] New Line Seperator                   : (default: true)   Use \n instead of \r\n for new lines. Deprecated, do not use.
+--old-try-dedup                           [bool]    [Experimental] Use old try deduplication          : (default: false)  Use the old try deduplication algorithm for methods with obfuscated exceptions, which inserts dummy exception handlers instead of duplicating blocks
+--override-annotation                     [bool]    Override Annotation                               : (default: true)   Display override annotations for methods known to the decompiler.
+--pattern-matching                        [bool]    Pattern Matching                                  : (default: true)   Decompile with if and switch pattern matching enabled.
+--preferred-line-length                   [int]     Preferred line length                             : (default: 160)    Max line length before formatting is applied.
+--prettify-ifs                            [bool]    Prettify Ifs                                      : (default: true)   Use heuristics to restructure if statements to make them clearer to read.
+--remove-bridge                           [bool]    Remove Bridge Methods                             : (default: true)   Removes any methods that are marked as bridge from the decompiled output.
+--remove-empty-try-catch                  [bool]    Remove Empty try-catch blocks                     : (default: true)   Remove try-catch blocks with no code.
+--remove-getclass                         [bool]    Remove reference getClass()                       : (default: true)   Remove synthetic getClass() calls created by code such as 'obj.new Inner()'.
+--remove-imports                          [bool]    Remove Imports                                    : (default: false)  Remove import statements from the decompiled code
+--remove-synthetic                        [bool]    Remove Synthetic Methods And Fields               : (default: true)   Removes any methods and fields that are marked as synthetic from the decompiled output.
+--rename-members                          [bool]    Rename Members                                    : (default: false)  Rename classes, fields, and methods with a number suffix to help in deobfuscation.
+--show-hidden-statements                  [bool]    [Debug] Show hidden statements                    : (default: false)  Display hidden code blocks for debugging purposes.
+--simplify-stack                          [bool]    Second-Pass Stack Simplification                  : (default: true)   Simplify variables across stack bounds to resugar complex statements.
+--skip-extra-files                        [bool]    Skip Extra Files                                  : (default: false)  Skip copying non-class files from the input folder or file to the output
+--sourcefile-comments                     [bool]    SourceFile comments                               : (default: false)  Add debug comments showing the class SourceFile attribute if present.
+--synthetic-not-set                       [bool]    Synthetic Not Set                                 : (default: false)  Treat some known structures as synthetic even when not explicitly set.
+--ternary-constant-simplification         [bool]    Ternary Constant Simplification                   : (default: false)  Fold branches of ternary expressions that have boolean true and false constants.
+--ternary-in-if                           [bool]    [Experimental] Ternary In If Conditions           : (default: true)   Tries to collapse if statements that have a ternary in their condition.
+--thread-count                            [int]     Thread Count                                      : (default: 12)     How many threads to use to decompile.
+--try-loop-fix                            [bool]    Try-Loop fix                                      : (default: true)   Fixes rare cases of malformed decompilation when try blocks are found inside of while loops
+--undefined-as-object                     [bool]    Treat Undefined Param Type As Object              : (default: true)   Treat nameless types as java.lang.Object.
+--use-lvt-names                           [bool]    Use LVT Names                                     : (default: true)   Use LVT names for local variables and parameters instead of var<index>_<version>.
+--use-method-parameters                   [bool]    Use Method Parameters                             : (default: true)   Use method parameter names, as given in the MethodParameters attribute.
+--user-renamer-class                      [string]  User Renamer Class                                : Path to a class that implements IIdentifierRenamer.
+--validate-inner-classes-names            [bool]    Validate inner classes names                      : (default: true)   Validates that the inner class name is correct (if it is separated using "$" for example BaseClass$InnerClass). If not then inner class won't be processed.
+--verify-anonymous-classes                [bool]    Verify Anonymous Classes                          : (default: false)  Verify that anonymous classes are local.
+--verify-merges                           [bool]    [Experimental] Verify Variable Merges             : (default: false)  Tries harder to verify the validity of variable merges. If there are strange variable recompilation issues, this is a good place to start.
+--verify-pre-post-merges                  [bool]    [Experimental] Verify Pre Post Variable Merges    : (default: false)  Will try to validate that code before and after variable merges is equivalent
+--warn-inconsistent-inner-attributes      [bool]    Warn about inconsistent inner attributes          : (default: true)   Warn about inconsistent inner class attributes
+
+====== Options from VariableRenaming ======
+--jad-style-parameter-naming              [bool]    [Deprecated] JAD-Style Parameter Naming           : (default: false)  Alias for "rename-parameters". Deprecated, use that option instead.
+--jad-style-variable-naming               [bool]    [Deprecated] JAD-Style Variable Naming            : (default: false)  Use JAD-style variable naming. Deprecated, set "variable-renamer=jad" instead.
+--rename-parameters                       [bool]    Rename Parameters                                 : (default: false)  Use the custom renamer for parameters in addition to locals.
+--variable-renaming                       [string]  Variable Renaming                                 : Use a custom renamer for variable names. Built-in options include "jad" and "tiny".
+
+====== Options from IdeaNotNull ======
+--resugar-idea-notnull                    [bool]    Resugar Intellij IDEA @NotNull                    : (default: true)   Resugar Intellij IDEA's code generated by @NotNull annotations.
+
+====== Options from Kotlin ======
+--kt-collapse-string-concat               [bool]    Collapse string concatenation                     : (default: true)   Convert string concatenations to Kotlin string templates.
+--kt-decompile-facades                    [bool]    Decompile facades                                 : (default: false)  Decompile multi-file facades into their wrapper-function classes.
+--kt-enable                               [bool]    Enable Kotlin plugin                              : (default: true)   Decompile Kotlin classes as Kotlin instead of Java
+--kt-export-metadata                      [bool]    Always export metadata                            : (default: false)  If Kotlin decompilation is disabled, metadata will not be parsed. If enabled, this will always parse Kotlin metadata for use by other plugins.
+--kt-show-public                          [bool]    Show public visibility                            : (default: true)   If a construct is public, show the public keyword
+--kt-unknown-defaults                     [string]  Unknown default arg string                        : (default: "...")  String to use for unknown default arguments, or empty to not indicate unknown defaults

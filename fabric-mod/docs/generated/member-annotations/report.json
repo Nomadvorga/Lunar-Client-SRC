@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "tool": "MemberAnnotationIndex",
+  "input": {"label": "explicit-supplied-original-jar", "sha256": "6192443e90b113a02cf23a7f9fb4c8b289d9bc28cd607181a6a3a87ceb84e441", "bytes": 58984756},
+  "complete": true,
+  "counters": {
+    "archive_entries": 18610,
+    "directories": 0,
+    "non_class_entries": 1178,
+    "class_entries": 17432,
+    "parsed_classes": 17432,
+    "failed_classes": 0,
+    "physical_multi_release_classes": 0,
+    "member_annotations": 23987,
+    "visible_annotations": 7183,
+    "invisible_annotations": 12757,
+    "parameter_annotations": 4047,
+    "annotation_value_rows": 6998,
+    "annotation_default_rows": 270
+  },
+  "value_kinds": {"annotation": 298, "array": 389, "boolean": 417, "class": 4, "default.array": 47, "default.boolean": 38, "default.char": 1, "default.class": 38, "default.enum": 44, "default.int": 17, "default.long": 2, "default.string": 83, "enum": 130, "int": 605, "string": 5155},
+  "failure_codes": {},
+  "unsupported_kinds": {},
+  "unsupported_or_opaque_attributes": {"class.BootstrapMethods": 3405, "class.EnclosingMethod": 2400, "class.InnerClasses": 12568, "class.NestHost": 2305, "class.NestMembers": 1040, "class.PermittedSubclasses": 9, "class.RuntimeInvisibleAnnotations": 230, "class.RuntimeVisibleAnnotations": 1129, "class.RuntimeVisibleTypeAnnotations": 2, "class.Signature": 5798, "field.ConstantValue": 7808, "field.RuntimeInvisibleTypeAnnotations": 423, "field.RuntimeVisibleTypeAnnotations": 94, "field.Signature": 9363, "method.Code": 214373, "method.RuntimeInvisibleTypeAnnotations": 4366, "method.RuntimeVisibleTypeAnnotations": 717, "method.Signature": 25538},
+  "attribute_counts_scope": "successfully parsed classes only; field/method attributes counted by envelope; Code internals not visited",
+  "artifacts": {
+    "annotation-defaults.csv": {"bytes": 81312, "sha256": "3cbaebcfef2c2cd021a71fdc0f799384e3323975a83bfa3cd8ca851736aed77e"},
+    "member-annotation-values.csv": {"bytes": 2818362, "sha256": "d4d90010b39b788999a71da080db0c81385e827d1e356d524c0811365d839834"},
+    "member-annotations.csv": {"bytes": 9471015, "sha256": "cbe348a4d16dfbce41e4da3208f3d27981288ab4ee34737a5e71fe4c51a961bb"},
+    "member-coverage.csv": {"bytes": 5063084, "sha256": "4b85014d23a36542e5672ea91d2da264befa00c3f2010400dae59023b2143b72"}
+  },
+  "artifact_hash_scope": "four CSV files; report.json hash emitted on stdout to avoid self-reference",
+  "limits": {"max_class_bytes": 67108864, "max_jar_bytes": 8589934592, "max_central_directory_bytes": 67108864, "max_archive_name_chars": 16777216, "max_expanded_bytes_per_pass": 17179869184, "max_archive_entries": 1000000, "max_class_entries": 250000, "max_structural_name_chars": 4096, "max_annotation_depth": 64, "max_annotation_nodes_per_class": 100000, "max_element_path_chars": 8192, "max_row_chars_per_class": 33554432, "max_major": 65, "max_physical_release": 65535},
+  "boundaries": [
+    "Only field and method declaration annotations, method parameter annotations, and method AnnotationDefault values are decoded; class, type-use, record-component and Code annotations remain opaque.",
+    "All physical .class entries, including module-info, package-info and multi-release variants; release 0 means base; no runtime overlay or manifest dependency.",
+    "All annotation element literals are checked structurally but primitive and string payloads are never exported; no annotation type resolution, default expansion, inheritance or repeatable flattening is performed.",
+    "All Java 21 CP tags are structurally decoded and CP reference kinds checked; dynamic bootstrap table indices are not resolved. This is not a JVM verifier or annotation type resolver.",
+    "Every duplicate physical class name fails without member annotation/default rows; sequential duplicate hashing avoids ambiguous ZipFile name lookups.",
+    "Stable lexicographic entry/hash order and classfile member/annotation/element order; ZIP order only changes required input provenance hashes.",
+    "Outputs require unredirected task-owned paths, reject input aliases, use exclusive staging and replace rather than truncate existing files. No original target class is loaded or executed."
+  ]
+}
