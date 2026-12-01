@@ -802,6 +802,12 @@ final class SelfTest {
                     Byte pick(boolean plain, boolean other, byte small, Byte boxed) {
                         return plain ? small : (other ? boxed : null);
                     }
+                    int size(java.util.List<Object> list, boolean wanted) {
+                        if (wanted && list.get(0) instanceof String word) {
+                            return word.length();
+                        }
+                        return 0;
+                    }
                 }
                 """;
         everywhere = List.of(new int[] {0, counting.length()});
@@ -819,6 +825,16 @@ final class SelfTest {
         check(choices != null && choices.contains("if (plain) {\n           return small;\n        }")
                 && choices.contains("if (other) {\n           return boxed;\n        }\n\n        return null;"),
                 "a returned choice becomes one return per branch");
+        String hoisted = SourceForms.hoistTested(counting, everywhere);
+        check(hoisted != null && hoisted.contains("var tested1 = list.get(0);\n        if (wanted && tested1 instanceof String word) {"),
+                "a value tested behind && is computed in front of the statement");
+        String inner = SourceForms.plainInnerCreation("class ZzMap {\n  Object views() {\n    return ZzMap.this.new ZzView(1);\n  }\n}\n",
+                List.of(new int[] {14, 62}));
+        check(inner != null && inner.contains("return new ZzView(1);"), "an inner object is made without naming the outer one");
+        String typed = SourceForms.fieldTypes("class ZzMap<K> {\n  class ZzKeys {\n    Object current;\n    Object other;\n  }\n}\n",
+                Map.of("ZzMap.ZzKeys#current", "K"));
+        check(typed != null && typed.contains("K current;") && typed.contains("Object other;"),
+                "a field gets back the type variable it was declared with");
         SourceSplicer members = SourceSplicer.parse("""
                 class ZzCurves {
                     static final Object LINEAR = new Object() {

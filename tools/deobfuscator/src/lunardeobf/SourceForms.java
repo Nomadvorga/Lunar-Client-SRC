@@ -10,9 +10,12 @@ import com.sun.source.tree.ConditionalExpressionTree;
 import com.sun.source.tree.ExpressionStatementTree;
 import com.sun.source.tree.ExpressionTree;
 import com.sun.source.tree.IdentifierTree;
+import com.sun.source.tree.IfTree;
+import com.sun.source.tree.InstanceOfTree;
 import com.sun.source.tree.LambdaExpressionTree;
 import com.sun.source.tree.LiteralTree;
 import com.sun.source.tree.MemberSelectTree;
+import com.sun.source.tree.MethodInvocationTree;
 import com.sun.source.tree.NewArrayTree;
 import com.sun.source.tree.ParenthesizedTree;
 import com.sun.source.tree.ReturnTree;
@@ -29,6 +32,7 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 import javax.tools.DiagnosticCollector;
 import javax.tools.JavaFileObject;
 import javax.tools.SimpleJavaFileObject;
@@ -395,6 +399,123 @@ final class SourceForms {
                 return super.visitBlock(node, unused);
             }
         }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /**
+     * {@code if (a && x.get() instanceof T t)} as {@code var tested1 = x.get(); if (a && tested1 instanceof T t)}.
+     * A decompiler moves a value that is used once into the place of its use, also past a call
+     * that the original made after computing it.
+     */
+    static String hoistTested(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        int[] count = {0};
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitBlock(BlockTree node, Void unused) {
+                for (StatementTree statement : node.getStatements()) {
+                    if (!(statement instanceof IfTree tested) || !parsed.within(statement, ranges)) {
+                        continue;
+                    }
+                    List<InstanceOfTree> found = new ArrayList<>();
+                    new TreeScanner<Void, Void>() {
+                        @Override public Void visitBinary(BinaryTree binary, Void ignored) {
+                            if (binary.getKind() == Tree.Kind.CONDITIONAL_AND && bare(binary.getRightOperand()) instanceof InstanceOfTree check
+                                    && check.getPattern() != null && bare(check.getExpression()) instanceof MethodInvocationTree) {
+                                found.add(check);
+                            }
+                            return super.visitBinary(binary, ignored);
+                        }
+
+                        @Override public Void visitLambdaExpression(LambdaExpressionTree lambda, Void ignored) {
+                            return null;
+                        }
+
+                        @Override public Void visitClass(ClassTree inner, Void ignored) {
+                            return null;
+                        }
+                    }.scan(tested.getCondition(), null);
+                    if (found.size() != 1) {
+                        continue;
+                    }
+                    String name;
+                    do {
+                        name = "tested" + ++count[0];
+                    } while (text.contains(name));
+                    ExpressionTree value = found.get(0).getExpression();
+                    parsed.edits.add(new Object[] {parsed.start(statement), parsed.end(tested.getCondition()),
+                            "var " + name + " = " + parsed.text(bare(value)) + ";\n" + indent(text, parsed.start(statement))
+                                    + text.substring(parsed.start(statement), parsed.start(value)) + name
+                                    + text.substring(parsed.end(value), parsed.end(tested.getCondition()))});
+                }
+                return super.visitBlock(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    private static final Pattern OUTER_THIS_NEW = Pattern.compile("\\b[\\w.]+\\.this\\.new (?=\\w)");
+
+    /**
+     * {@code Outer.this.new Inner()} as {@code new Inner()}. Written out, the outer object is
+     * checked for null before the inner one is made; a decompiler writes it out everywhere.
+     */
+    static String plainInnerCreation(String text, List<int[]> ranges) {
+        StringBuilder out = new StringBuilder(text);
+        List<int[]> ordered = new ArrayList<>(ranges);
+        ordered.sort((a, b) -> Integer.compare(b[0], a[0]));
+        int limit = Integer.MAX_VALUE;
+        for (int[] range : ordered) {
+            if (range[1] > limit) {
+                continue;
+            }
+            limit = range[0];
+            String part = text.substring(range[0], range[1]);
+            String mended = OUTER_THIS_NEW.matcher(part).replaceAll("new ");
+            if (!mended.equals(part)) {
+                out.replace(range[0], range[1], mended);
+            }
+        }
+        String result = out.toString();
+        return result.equals(text) ? null : result;
+    }
+
+    /**
+     * Declares fields with the type variable the original class file records for them:
+     * {@code Object current;} as {@code K current;}. A decompiler that sees only erased uses of a
+     * field writes its erased type.
+     *
+     * @param wanted the type to write, by {@code Outer.Inner#field}
+     */
+    static String fieldTypes(String text, Map<String, String> wanted) {
+        Parsed parsed = wanted.isEmpty() ? null : parse(text);
+        if (parsed == null) {
+            return null;
+        }
+        new Object() {
+            void walk(ClassTree declared, String path) {
+                for (Tree member : declared.getMembers()) {
+                    if (member instanceof VariableTree field && field.getType() != null) {
+                        String type = wanted.get(path + "#" + field.getName());
+                        if (type != null && parsed.start(field.getType()) >= 0 && !parsed.text(field.getType()).equals(type)) {
+                            parsed.edits.add(new Object[] {parsed.start(field.getType()), parsed.end(field.getType()), type});
+                        }
+                    } else if (member instanceof ClassTree nested) {
+                        walk(nested, path + "." + nested.getSimpleName());
+                    }
+                }
+            }
+
+            void all() {
+                for (Tree type : parsed.unit.getTypeDecls()) {
+                    if (type instanceof ClassTree declared) {
+                        walk(declared, declared.getSimpleName().toString());
+                    }
+                }
+            }
+        }.all();
         return parsed.result();
     }
 

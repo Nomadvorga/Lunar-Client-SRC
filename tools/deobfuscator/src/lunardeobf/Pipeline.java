@@ -706,7 +706,36 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, differing(text, unit, compiled, result), false),
             (text, unit, originals, compiled, result) -> SourceForms.chain(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.returnChoices(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> SourceForms.hoistTested(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> SourceForms.plainInnerCreation(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> SourceForms.fieldTypes(text, lostFieldTypes(originals, compiled)),
             (text, unit, originals, compiled, result) -> DeclaredTypes.refine(text, originals, compiled, result));
+
+    private static final Pattern TYPE_VARIABLE = Pattern.compile("(\\[*)T(\\w+);");
+
+    /** Fields whose original type is a type variable and whose compiled type is not generic: the variable by {@code Outer.Inner#field}. */
+    private static Map<String, String> lostFieldTypes(Map<String, ClassNode> originals, Map<String, ClassNode> compiled) {
+        Map<String, String> wanted = new HashMap<>();
+        for (Map.Entry<String, ClassNode> entry : originals.entrySet()) {
+            ClassNode rebuilt = compiled.get(entry.getKey());
+            if (rebuilt == null) {
+                continue;
+            }
+            for (org.objectweb.asm.tree.FieldNode field : entry.getValue().fields) {
+                java.util.regex.Matcher variable = field.signature == null ? null : TYPE_VARIABLE.matcher(field.signature);
+                if (variable == null || !variable.matches()) {
+                    continue;
+                }
+                for (org.objectweb.asm.tree.FieldNode other : rebuilt.fields) {
+                    if (other.name.equals(field.name) && other.signature == null) {
+                        wanted.put(Names.simpleOf(entry.getKey()).replace('$', '.') + "#" + field.name,
+                                variable.group(2) + "[]".repeat(variable.group(1).length()));
+                    }
+                }
+            }
+        }
+        return wanted;
+    }
 
     /** Where in the source the methods are whose code differs: {start, end} each. */
     private static List<int[]> differing(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {
