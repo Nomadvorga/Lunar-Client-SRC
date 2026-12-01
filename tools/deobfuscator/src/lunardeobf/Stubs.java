@@ -59,6 +59,8 @@ final class Stubs {
         /** Methods lambdas implement; they must stay abstract. */
         final Set<String> functional = new java.util.TreeSet<>();
         final Map<String, String> elements = new TreeMap<>();
+        /** Annotation element to one constant seen as its value, for elements of an enum type. */
+        final Map<String, String> enumConstants = new TreeMap<>();
         final Set<String> members = new java.util.TreeSet<>();
 
         synchronized void field(String name, String desc, boolean isStatic) {
@@ -268,6 +270,9 @@ final class Stubs {
                 use.onDeclarations |= !onTypes;
                 for (int i = 0; node.values != null && i + 1 < node.values.size(); i += 2) {
                     use.elements.putIfAbsent((String) node.values.get(i), elementType(node.values.get(i + 1)));
+                    if (node.values.get(i + 1) instanceof String[] constant) {
+                        use.enumConstants.putIfAbsent((String) node.values.get(i), constant[1]);
+                    }
                 }
             }
         }
@@ -315,6 +320,30 @@ final class Stubs {
         primitives.put(Float.class, "F");
         primitives.put(Double.class, "D");
         return primitives.getOrDefault(value == null ? null : value.getClass(), "Ljava/lang/String;");
+    }
+
+    private static void defaultValue(AnnotationVisitor visitor, String desc, String enumConstant) {
+        switch (desc) {
+            case "Z" -> visitor.visit(null, Boolean.FALSE);
+            case "B" -> visitor.visit(null, (byte) 0);
+            case "C" -> visitor.visit(null, (char) 0);
+            case "S" -> visitor.visit(null, (short) 0);
+            case "I" -> visitor.visit(null, 0);
+            case "J" -> visitor.visit(null, 0L);
+            case "F" -> visitor.visit(null, 0f);
+            case "D" -> visitor.visit(null, 0d);
+            case "Ljava/lang/String;" -> visitor.visit(null, "");
+            case "Ljava/lang/Class;" -> visitor.visit(null, Type.getObjectType("java/lang/Object"));
+            default -> {
+                if (desc.startsWith("[")) {
+                    visitor.visitArray(null).visitEnd();
+                } else if (enumConstant != null) {
+                    visitor.visitEnum(null, desc, enumConstant);
+                } else {
+                    visitor.visitAnnotation(null, desc).visitEnd();
+                }
+            }
+        }
     }
 
     private static byte[] build(String name, Use use, Map<String, Use> all) {
@@ -371,8 +400,15 @@ final class Stubs {
                 target.visitEnd();
             }
             for (Map.Entry<String, String> element : use.elements.entrySet()) {
-                writer.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT, element.getKey(), "()" + element.getValue(),
-                        null, null).visitEnd();
+                MethodVisitor method = writer.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT, element.getKey(),
+                        "()" + element.getValue(), null, null);
+                // A use that leaves an element out is only legal when the element has a default, and
+                // which elements have one cannot be seen from the uses. Defaults never reach the
+                // classes that use the annotation, so every element gets one.
+                AnnotationVisitor value = method.visitAnnotationDefault();
+                defaultValue(value, element.getValue(), use.enumConstants.get(element.getKey()));
+                value.visitEnd();
+                method.visitEnd();
             }
         }
         for (Map.Entry<String, Boolean> field : use.fields.entrySet()) {

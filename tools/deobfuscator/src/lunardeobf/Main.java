@@ -23,6 +23,7 @@ public final class Main {
             "",
             "Commands:",
             "  run [pattern] [--again]  rename, decompile, recompile and compare; continues where it stopped",
+            "                           (pattern: part of a name, a glob with *, reason:<reason> or status:<status>)",
             "  status                   totals",
             "  packages [n]             confirmed classes per package",
             "  reasons                  why the rest is not confirmed, and which allowances were used",

@@ -252,8 +252,21 @@ final class Pipeline implements AutoCloseable {
 
     // ------------------------------------------------------------ the loop
 
-    /** Units matching a name fragment or a glob with *, in either the renamed or the original names. */
+    /**
+     * Units matching a name fragment or a glob with *, in either the renamed or the original names;
+     * {@code reason:<reason>} and {@code status:<status>} select by the last result instead.
+     */
     Set<String> select(String pattern) {
+        if (pattern.startsWith("reason:") || pattern.startsWith("status:")) {
+            String wanted = pattern.substring(7);
+            Set<String> selected = new TreeSet<>();
+            for (Ledger.Entry entry : ledger.entries.values()) {
+                if (pattern.startsWith("reason:") ? entry.reason.equals(wanted) : entry.status.name().equalsIgnoreCase(wanted)) {
+                    selected.add(entry.unit);
+                }
+            }
+            return selected;
+        }
         String normal = pattern.replace('.', '/');
         Pattern glob = normal.contains("*")
                 ? Pattern.compile(Pattern.quote(normal).replace("*", "\\E.*\\Q")) : null;
