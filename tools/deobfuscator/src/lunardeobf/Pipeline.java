@@ -52,6 +52,8 @@ final class Pipeline implements AutoCloseable {
     private final Set<String> withoutBridges = new TreeSet<>();
     /** Units that saw those classes without their bridges. */
     private final Set<String> headerBuilt = new java.util.HashSet<>();
+    /** Units that saw nested classes of other units with other flags: the JAR that shows them so. */
+    private final Map<String, Path> seenJars = new HashMap<>();
     Ledger ledger;
     List<Jdk> jdks;
     boolean lax;
@@ -131,6 +133,7 @@ final class Pipeline implements AutoCloseable {
             mapping.save(mappingFile());
             Files.writeString(state, fingerprint + "\n", StandardCharsets.UTF_8);
         }
+        findSeenFlags(!current);
         ledger = Ledger.load(ledgerFile());
         if (!ledger.fingerprint.equals(fingerprint)) {
             ledger = new Ledger();
@@ -287,8 +290,77 @@ final class Pipeline implements AutoCloseable {
         return config.work.resolve("headers.jar");
     }
 
+    /**
+     * Finds the units that saw a nested class of another unit with other flags than its outer
+     * class states, and writes for each such view a JAR that shows the classes that way. javac
+     * copies the flags from the outer class it compiles against into the InnerClasses attribute;
+     * a header JAR calls an enum final whose constants have bodies, where javac itself does not.
+     */
+    private void findSeenFlags(boolean write) throws IOException {
+        // What each class's InnerClasses attribute says: {inner name, outer name or null, flags}.
+        Map<String, List<Object[]>> entries = new java.util.concurrent.ConcurrentHashMap<>();
+        index.classes.keySet().parallelStream().forEach(name -> {
+            List<Object[]> found = new ArrayList<>();
+            new org.objectweb.asm.ClassReader(index.bytes(name)).accept(new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9) {
+                @Override
+                public void visitInnerClass(String inner, String outer, String simple, int access) {
+                    found.add(new Object[] {inner, outer, access});
+                }
+            }, org.objectweb.asm.ClassReader.SKIP_CODE | org.objectweb.asm.ClassReader.SKIP_DEBUG | org.objectweb.asm.ClassReader.SKIP_FRAMES);
+            if (!found.isEmpty()) {
+                entries.put(name, found);
+            }
+        });
+        Map<String, Integer> stated = new HashMap<>();
+        for (Map.Entry<String, List<Object[]>> e : entries.entrySet()) {
+            for (Object[] entry : e.getValue()) {
+                if (e.getKey().equals(entry[1])) {
+                    stated.put((String) entry[0], (Integer) entry[2]);
+                }
+            }
+        }
+        // Per unit: outer class to its nested classes' flags as the unit saw them.
+        Map<String, Map<String, Map<String, Integer>>> seen = new TreeMap<>();
+        for (Map.Entry<String, List<Object[]>> e : new TreeMap<>(entries).entrySet()) {
+            String top = index.topLevelOf(e.getKey());
+            for (Object[] entry : e.getValue()) {
+                String inner = (String) entry[0];
+                Integer flags = stated.get(inner);
+                if (entry[1] != null && flags != null && !flags.equals(entry[2]) && index.get((String) entry[1]) != null
+                        && !index.topLevelOf(inner).equals(top)) {
+                    seen.computeIfAbsent(mapping.mapClass(top), k -> new TreeMap<>())
+                            .computeIfAbsent((String) entry[1], k -> new TreeMap<>()).put(mapping.mapClass(inner), (Integer) entry[2]);
+                }
+            }
+        }
+        Set<String> written = new java.util.HashSet<>();
+        for (Map.Entry<String, Map<String, Map<String, Integer>>> e : seen.entrySet()) {
+            boolean headers = headerBuilt.contains(e.getKey());
+            String view = (headers ? "headers " : "") + e.getValue();
+            Path jar = config.work.resolve("seen").resolve(Integer.toHexString(view.hashCode()) + ".jar");
+            seenJars.put(e.getKey(), jar);
+            if (!written.add(view) || !write && Files.isRegularFile(jar)) {
+                continue;
+            }
+            Map<String, byte[]> content = new TreeMap<>();
+            if (headers) {
+                for (String name : withoutBridges) {
+                    content.put(mapping.mapClass(name), JarRemapper.withoutBridges(JarRemapper.remapClass(index.bytes(name), mapping, true)));
+                }
+            }
+            for (Map.Entry<String, Map<String, Integer>> outer : e.getValue().entrySet()) {
+                String name = mapping.mapClass(outer.getKey());
+                byte[] bytes = content.get(name);
+                content.put(name, JarRemapper.withInnerFlags(
+                        bytes != null ? bytes : JarRemapper.remapClass(index.bytes(outer.getKey()), mapping, true), outer.getValue()));
+            }
+            JarRemapper.writeJar(content, jar);
+        }
+    }
+
     private CompletableFuture<CompilePool.Outcome> submit(String unit, Jdk jdk, int release, Path source, Path outDir) throws IOException {
-        return pool(jdk).submit(release, source, outDir, headerBuilt.contains(unit) ? headersJar() : null);
+        Path seen = seenJars.get(unit);
+        return pool(jdk).submit(release, source, outDir, seen != null ? seen : headerBuilt.contains(unit) ? headersJar() : null);
     }
 
     List<Path> compileClasspath() {
@@ -780,6 +852,8 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> SourceForms.chain(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.returnChoices(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.hoistTested(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> SourceForms.castChoices(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> LocalTypes.unnarrow(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.plainInnerCreation(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.fieldTypes(text, lostFieldTypes(originals, compiled)),
             (text, unit, originals, compiled, result) -> DeclaredTypes.refine(text, originals, compiled, result));

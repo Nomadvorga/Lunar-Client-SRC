@@ -318,6 +318,7 @@ final class SelfTest {
             anonymousNumbering(temp);
             numberedSynthetics(temp);
             borrowedBodies(temp);
+            seenFlags(temp);
             lambdaCasts(temp);
             localTypes();
             sourceForms();
@@ -788,6 +789,52 @@ final class SelfTest {
         check(!ClassDiff.compare(original, rebuilt).matches(), "and a changed one among them is still reported");
     }
 
+    /** A class compiled against an outer class that calls its nested enum final records it as final. */
+    private static void seenFlags(Path temp) throws IOException {
+        Map<String, byte[]> library = compile(temp.resolve("seen-lib-src"), temp.resolve("seen-lib"), Map.of("zzdemo/ZzWire.java", """
+                package zzdemo;
+
+                public class ZzWire {
+                    public enum Kind {
+                        PLAIN,
+                        PACKED {
+                            @Override public boolean packed() {
+                                return true;
+                            }
+                        };
+
+                        public boolean packed() {
+                            return false;
+                        }
+                    }
+                }
+                """));
+        int stated = 0;
+        for (org.objectweb.asm.tree.InnerClassNode inner : ClassDiff.read(library.get("zzdemo/ZzWire")).innerClasses) {
+            stated = inner.name.equals("zzdemo/ZzWire$Kind") ? inner.access : stated;
+        }
+        Path shown = temp.resolve("seen-shown");
+        Files.createDirectories(shown.resolve("zzdemo"));
+        Files.write(shown.resolve("zzdemo/ZzWire.class"),
+                JarRemapper.withInnerFlags(library.get("zzdemo/ZzWire"), Map.of("zzdemo/ZzWire$Kind", stated | Opcodes.ACC_FINAL)));
+        Files.write(shown.resolve("zzdemo/ZzWire$Kind.class"), library.get("zzdemo/ZzWire$Kind"));
+        byte[] user = compile(temp.resolve("seen-user-src"), temp.resolve("seen-user"), Map.of("zzdemo/ZzUser.java", """
+                package zzdemo;
+
+                public class ZzUser {
+                    boolean packed(ZzWire.Kind kind) {
+                        return kind.packed();
+                    }
+                }
+                """), "-cp", shown.toString()).get("zzdemo/ZzUser");
+        int recorded = 0;
+        for (org.objectweb.asm.tree.InnerClassNode inner : ClassDiff.read(user).innerClasses) {
+            recorded = inner.name.equals("zzdemo/ZzWire$Kind") ? inner.access : recorded;
+        }
+        check((stated & Opcodes.ACC_FINAL) == 0 && recorded == (stated | Opcodes.ACC_FINAL),
+                "a nested class is recorded with the flags the outer class on the classpath gives it");
+    }
+
     /** A body without generics under the declaration that has them, and the cast javac then asks for. */
     private static void borrowedBodies(Path temp) throws IOException {
         SourceSplicer generic = SourceSplicer.parse("""
@@ -890,6 +937,11 @@ final class SelfTest {
         String widened = LocalTypes.widen(decompiled);
         check(widened != null && widened.contains("int step = 7;") && widened.contains("byte last = 0;")
                 && widened.contains("for (int at = 0;"), "locals counted with ++ or += are declared int");
+        String narrow = "class ZzSign {\n  int sign(int a, int b) {\n    byte order = 0;\n    byte kept = 1;\n"
+                + "    if (a != b) {\n      order = (byte)(a - b);\n    }\n    return order + kept;\n  }\n}\n";
+        String unnarrowed = LocalTypes.unnarrow(narrow, List.of(new int[] {0, narrow.length()}));
+        check(unnarrowed != null && unnarrowed.contains("int order = 0;") && unnarrowed.contains("order = (a - b);")
+                && unnarrowed.contains("byte kept = 1;"), "a local that is narrowed on every later assignment is declared int");
     }
 
     /** The other spellings of a compound assignment and of a filled array. */
@@ -961,6 +1013,10 @@ final class SelfTest {
         String hoisted = SourceForms.hoistTested(counting, everywhere);
         check(hoisted != null && hoisted.contains("var tested1 = list.get(0);\n        if (wanted && tested1 instanceof String word) {"),
                 "a value tested behind && is computed in front of the statement");
+        String casts = SourceForms.castChoices("class ZzPick<T> {\n  T pick(java.util.Map<String, Object> map, String key) {\n"
+                + "    return (T)(key == null ? null : map.get(key));\n  }\n}\n", List.of(new int[] {0, 200}));
+        check(casts != null && casts.contains("return (key == null ? null : (T)(map.get(key)));"),
+                "a cast around a choice with null moves into the other branch");
         String inner = SourceForms.plainInnerCreation("class ZzMap {\n  Object views() {\n    return ZzMap.this.new ZzView(1);\n  }\n}\n",
                 List.of(new int[] {14, 62}));
         check(inner != null && inner.contains("return new ZzView(1);"), "an inner object is made without naming the outer one");

@@ -18,6 +18,54 @@ final class LocalTypes {
     private LocalTypes() {
     }
 
+    /**
+     * {@code byte x = 0; x = (byte)(a - b);} as {@code int x = 0; x = a - b;}, inside the given
+     * ranges. A local that starts as a small constant looks like a byte, and the decompiler then
+     * has to narrow what is assigned to it later; the original, an int, narrowed nothing.
+     */
+    static String unnarrow(String text, List<int[]> ranges) {
+        // {start, end, replacement}.
+        List<Object[]> edits = new ArrayList<>();
+        for (int[] range : ranges) {
+            String body = text.substring(range[0], range[1]);
+            Matcher declared = DECLARED.matcher(body);
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            while (declared.find()) {
+                String type = declared.group(1);
+                String name = declared.group(2);
+                if (!seen.add(type + " " + name)) {
+                    continue;
+                }
+                Matcher narrowed = Pattern.compile("(?<![\\w.])" + Pattern.quote(name) + " = (\\(" + type + "\\))").matcher(body);
+                List<Object[]> found = new ArrayList<>();
+                while (narrowed.find()) {
+                    found.add(new Object[] {range[0] + narrowed.start(1), range[0] + narrowed.end(1), ""});
+                }
+                if (found.isEmpty()) {
+                    continue;
+                }
+                edits.addAll(found);
+                Matcher again = Pattern.compile("\\b" + type + " (?=" + Pattern.quote(name) + " = )").matcher(body);
+                while (again.find()) {
+                    edits.add(new Object[] {range[0] + again.start(), range[0] + again.start() + type.length(), "int"});
+                }
+            }
+        }
+        if (edits.isEmpty()) {
+            return null;
+        }
+        edits.sort((a, b) -> Integer.compare((Integer) b[0], (Integer) a[0]));
+        StringBuilder out = new StringBuilder(text);
+        int limit = Integer.MAX_VALUE;
+        for (Object[] edit : edits) {
+            if ((Integer) edit[1] <= limit) {
+                out.replace((Integer) edit[0], (Integer) edit[1], (String) edit[2]);
+                limit = (Integer) edit[0];
+            }
+        }
+        return out.toString();
+    }
+
     /** The source with those locals declared int; null when there are none. */
     static String widen(String text) {
         SourceSplicer parsed = SourceSplicer.parse(text);

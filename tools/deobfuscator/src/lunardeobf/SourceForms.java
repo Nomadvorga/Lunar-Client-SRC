@@ -403,6 +403,34 @@ final class SourceForms {
     }
 
     /**
+     * {@code (T) (c ? null : x)} as {@code c ? null : (T) x}. javac checks the type where the cast
+     * stands: behind the choice in the first form, inside the one branch in the second, which is
+     * also where it puts the check of a generic call's result.
+     */
+    static String castChoices(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitTypeCast(com.sun.source.tree.TypeCastTree node, Void unused) {
+                if (bare(node.getExpression()) instanceof ConditionalExpressionTree choice && parsed.within(node, ranges)) {
+                    boolean first = bare(choice.getTrueExpression()).getKind() == Tree.Kind.NULL_LITERAL;
+                    boolean second = bare(choice.getFalseExpression()).getKind() == Tree.Kind.NULL_LITERAL;
+                    if (first != second) {
+                        String cast = "(" + parsed.text(node.getType()) + ")("
+                                + parsed.text(first ? choice.getFalseExpression() : choice.getTrueExpression()) + ")";
+                        parsed.edits.add(new Object[] {parsed.start(node), parsed.end(node), "(" + parsed.text(choice.getCondition()) + " ? "
+                                + (first ? "null : " + cast : cast + " : null") + ")"});
+                    }
+                }
+                return super.visitTypeCast(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /**
      * {@code if (a && x.get() instanceof T t)} as {@code var tested1 = x.get(); if (a && tested1 instanceof T t)}.
      * A decompiler moves a value that is used once into the place of its use, also past a call
      * that the original made after computing it.

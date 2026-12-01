@@ -78,6 +78,18 @@ final class JarRemapper {
         return writer.toByteArray();
     }
 
+    /** The class with other flags in its InnerClasses entries: inner class name to flags. */
+    static byte[] withInnerFlags(byte[] classBytes, Map<String, Integer> flags) {
+        ClassWriter writer = new ClassWriter(0);
+        new ClassReader(classBytes).accept(new ClassVisitor(Opcodes.ASM9, writer) {
+            @Override
+            public void visitInnerClass(String name, String outerName, String innerName, int access) {
+                super.visitInnerClass(name, outerName, innerName, flags.getOrDefault(name, access));
+            }
+        }, 0);
+        return writer.toByteArray();
+    }
+
     /**
      * The throws clause a generic signature still spells out after the obfuscator removed the
      * Exceptions attribute; a type variable stands with its bound. A signature that names
