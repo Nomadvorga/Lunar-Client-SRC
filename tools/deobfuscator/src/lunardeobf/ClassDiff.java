@@ -160,16 +160,19 @@ final class ClassDiff {
     private final Map<String, String> memberToCompiled = new HashMap<>();
     private final boolean ignoreThrows;
     private final Rules rules;
+    /** Anonymous and local classes are paired by where they are used even when both sides have one of that name. */
+    private final boolean looseInvented;
     private boolean discovering;
     private Result result = new Result();
     private String where = "";
     private List<String> currentMethod;
 
-    private ClassDiff(Map<String, ClassNode> original, Map<String, ClassNode> compiled, Rules rules) {
+    private ClassDiff(Map<String, ClassNode> original, Map<String, ClassNode> compiled, Rules rules, boolean looseInvented) {
         this.original = original;
         this.compiled = compiled;
         this.rules = rules;
         this.ignoreThrows = rules.ignoreThrows;
+        this.looseInvented = looseInvented;
     }
 
     static ClassNode read(byte[] classBytes) {
@@ -194,7 +197,28 @@ final class ClassDiff {
     }
 
     static Result compare(Map<String, ClassNode> original, Map<String, ClassNode> compiled, Rules rules) {
-        return new ClassDiff(original, compiled, rules).run();
+        Result byName = new ClassDiff(original, compiled, rules, false).run();
+        if (byName.matches()) {
+            return byName;
+        }
+        boolean numbered = false;
+        for (Map.Entry<String, ClassNode> e : original.entrySet()) {
+            ClassNode other = compiled.get(e.getKey());
+            numbered |= other != null && inventedClassName(e.getValue()) && inventedClassName(other);
+        }
+        if (!numbered) {
+            return byName;
+        }
+        // The numbers of anonymous classes follow the order of the source, and the obfuscator renumbers
+        // them besides: Outer$7 of one side may be Outer$2 of the other.
+        Result byUse = new ClassDiff(original, compiled, rules, true).run();
+        if (byUse.diffCount >= byName.diffCount) {
+            return byName;
+        }
+        if (byName.tolerated.contains(ENUM_VALUES_HELPER)) {
+            byUse.tolerated.add(ENUM_VALUES_HELPER);
+        }
+        return byUse;
     }
 
     /** Inlines javac 15+'s private static $values() into the static initializer when the original has no such helper. */
@@ -265,14 +289,15 @@ final class ClassDiff {
             }
         }
         for (String name : original.keySet()) {
-            if (compiled.containsKey(name)) {
+            if (compiled.containsKey(name)
+                    && !(looseInvented && inventedClassName(original.get(name)) && inventedClassName(compiled.get(name)))) {
                 registerSameNamedSynthetics(name, name);
             } else {
                 looseOriginal.add(name);
             }
         }
         for (String name : compiled.keySet()) {
-            if (!original.containsKey(name)) {
+            if (!original.containsKey(name) || looseOriginal.contains(name)) {
                 looseCompiled.add(name);
             }
         }
@@ -326,7 +351,7 @@ final class ClassDiff {
 
     private void compareAll() {
         for (String name : new TreeSet<>(original.keySet())) {
-            String other = compiled.containsKey(name) ? name : classToCompiled.get(name);
+            String other = counterpart(name);
             if (other != null) {
                 compareClass(original.get(name), compiled.get(other));
             }
@@ -356,8 +381,16 @@ final class ClassDiff {
 
     // ------------------------------------------------------------ name correspondence
 
+    /** The compiled class that stands for an original one; null when there is none, or none yet. */
+    private String counterpart(String originalName) {
+        return looseOriginal.contains(originalName) ? classToCompiled.get(originalName)
+                : compiled.containsKey(originalName) ? originalName : null;
+    }
+
     private String toOriginalClass(String compiledName) {
-        return classToOriginal.getOrDefault(compiledName, compiledName);
+        String paired = classToOriginal.get(compiledName);
+        // An unpaired class must not pass for the original class that happens to have its name.
+        return paired != null ? paired : looseCompiled.contains(compiledName) ? compiledName + "?" : compiledName;
     }
 
     /** Rewrites compiled-side class names inside a descriptor, signature or annotation text. */
@@ -366,11 +399,17 @@ final class ClassDiff {
             return text;
         }
         String out = text;
+        // In two steps, so that a name put in is not taken for one to replace: $2 may become $7 and $7 become $9.
+        List<String> values = new ArrayList<>();
         for (Map.Entry<String, String> e : classToOriginal.entrySet()) {
             if (out.contains(e.getKey())) {
-                out = out.replace('L' + e.getKey() + ';', 'L' + e.getValue() + ';')
-                        .replace('L' + e.getKey() + '<', 'L' + e.getValue() + '<');
+                String mark = "L\0" + values.size() + "\0";
+                out = out.replace('L' + e.getKey() + ';', mark + ';').replace('L' + e.getKey() + '<', mark + '<');
+                values.add(e.getValue());
             }
+        }
+        for (int i = 0; i < values.size(); i++) {
+            out = out.replace("L\0" + i + "\0", 'L' + values.get(i));
         }
         return out;
     }
@@ -391,12 +430,19 @@ final class ClassDiff {
         if (a.startsWith("[") || b.startsWith("[")) {
             return sameDesc(a, b);
         }
-        if (a.equals(toOriginalClass(b))) {
-            return !classToCompiled.containsKey(a) || classToCompiled.get(a).equals(b);
+        boolean looseA = looseOriginal.contains(a);
+        boolean looseB = looseCompiled.contains(b);
+        if (!looseA && !looseB) {
+            return a.equals(b);
         }
-        if (looseOriginal.contains(a) && looseCompiled.contains(b)
-                && !classToCompiled.containsKey(a) && !classToOriginal.containsKey(b)
-                && inventedClassName(original.get(a)) && inventedClassName(compiled.get(b))) {
+        if (!looseA || !looseB) {
+            return false;
+        }
+        String paired = classToCompiled.get(a);
+        if (paired != null) {
+            return paired.equals(b);
+        }
+        if (!classToOriginal.containsKey(b) && inventedClassName(original.get(a)) && inventedClassName(compiled.get(b))) {
             classToCompiled.put(a, b);
             classToOriginal.put(b, a);
             registerSameNamedSynthetics(a, b);
@@ -519,7 +565,7 @@ final class ClassDiff {
             return true;
         }
         ClassNode a = original.get(ownerA);
-        ClassNode b = compiled.get(classToCompiled.getOrDefault(ownerA, ownerA));
+        ClassNode b = compiled.get(counterpart(ownerA));
         if (a == null || b == null || !declaresSynthetic(a, kind, nameA, descA, false)
                 || !declaresSynthetic(b, kind, nameB, descA, true)) {
             return false;
@@ -551,7 +597,7 @@ final class ClassDiff {
     private void pairLeftoverSynthetics() {
         for (String name : original.keySet()) {
             ClassNode a = original.get(name);
-            ClassNode b = compiled.get(compiled.containsKey(name) ? name : classToCompiled.getOrDefault(name, ""));
+            ClassNode b = compiled.get(counterpart(name));
             if (b == null) {
                 continue;
             }

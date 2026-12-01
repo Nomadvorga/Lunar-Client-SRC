@@ -300,6 +300,7 @@ final class SelfTest {
             concatConversion(temp);
             declaredTypes(temp);
             standIns(temp);
+            renumberedAnonymous(temp);
             lostAnnotations(temp);
         } finally {
             Pipeline.deleteTree(temp);
@@ -856,6 +857,56 @@ final class SelfTest {
             check((mode.superName.equals("ext/Plugin") || mode.interfaces.contains("ext/Plugin")) && leaf.superName.equals("ext/Base"),
                     "a stand-in class extends what its values are used as without a cast");
         }
+    }
+
+    private static void renumberedAnonymous(Path temp) throws IOException {
+        Map<String, byte[]> classes = compile(temp.resolve("anon-src"), temp.resolve("anon"), Map.of("zzdemo/ZzAnon.java", """
+                package zzdemo;
+                public class ZzAnon {
+                    Runnable zzFirst() {
+                        return new Runnable() {
+                            public void run() {
+                                System.out.println("first");
+                            }
+                        };
+                    }
+                    Runnable zzSecond() {
+                        return new Runnable() {
+                            public void run() {
+                                System.out.println("second");
+                            }
+                        };
+                    }
+                }
+                """));
+        Remapper swap = new org.objectweb.asm.commons.SimpleRemapper(Opcodes.ASM9,
+                Map.of("zzdemo/ZzAnon$1", "zzdemo/ZzAnon$2", "zzdemo/ZzAnon$2", "zzdemo/ZzAnon$1"));
+        Map<String, ClassNode> original = new HashMap<>();
+        Map<String, ClassNode> swapped = new HashMap<>();
+        Map<String, ClassNode> changed = new HashMap<>();
+        for (byte[] bytes : classes.values()) {
+            ClassNode node = ClassDiff.read(bytes);
+            original.put(node.name, node);
+            for (Map<String, ClassNode> target : List.of(swapped, changed)) {
+                ClassNode renamed = new ClassNode();
+                new ClassReader(bytes).accept(new ClassRemapper(renamed, swap), ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+                target.put(renamed.name, renamed);
+            }
+        }
+        for (ClassNode node : changed.values()) {
+            for (MethodNode method : node.methods) {
+                for (AbstractInsnNode insn : method.instructions) {
+                    if (insn instanceof LdcInsnNode ldc && ldc.cst.equals("second")) {
+                        ldc.cst = "other";
+                    }
+                }
+            }
+        }
+        ClassDiff.Result result = ClassDiff.compare(original, swapped);
+        check(result.matches() && result.tolerated.contains(ClassDiff.ANONYMOUS_NAMES),
+                "anonymous classes numbered in another order are paired by where they are created"
+                        + (result.matches() ? "" : ", got " + result.diffs));
+        check(!ClassDiff.compare(original, changed).matches(), "a change inside a renumbered anonymous class is reported");
     }
 
     private static void staticInit() {
