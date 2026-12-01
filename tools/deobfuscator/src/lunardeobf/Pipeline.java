@@ -379,7 +379,99 @@ final class Pipeline implements AutoCloseable {
 
     private CompletableFuture<CompilePool.Outcome> submit(String unit, Jdk jdk, int release, Path source, Path outDir) throws IOException {
         Path seen = seenJars.get(unit);
-        return pool(jdk).submit(release, source, outDir, seen != null ? seen : headerBuilt.contains(unit) ? headersJar() : null);
+        Path ahead = seen != null ? seen : headerBuilt.contains(unit) ? headersJar() : null;
+        CompletableFuture<CompilePool.Outcome> plain = pool(jdk).submit(release, source, outDir, ahead);
+        Map<String, Integer> members = orphans(unit);
+        return members.isEmpty() ? plain : plain.thenComposeAsync(outcome -> outcome.ok
+                ? withOrphans(unit, jdk, release, source, outDir, ahead, members, outcome) : CompletableFuture.completedFuture(outcome), stages);
+    }
+
+    /** Per unit, the member classes its top-level class has no entry for: inner name to the access flags of the member. */
+    private final Map<String, Map<String, Integer>> orphaned = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private Map<String, Integer> orphans(String unit) {
+        return orphaned.computeIfAbsent(unit, key -> {
+            List<String> names = units.get(key);
+            if (names == null || names.size() < 2) {
+                return Map.of();
+            }
+            Map<String, byte[]> classes = new HashMap<>();
+            for (String name : names) {
+                classes.put(name, index.bytes(name));
+            }
+            Map<String, Integer> found = new TreeMap<>();
+            for (Orphans.Orphan orphan : Orphans.find(classes)) {
+                String member = mapping.mapClass(orphan.name());
+                if (mapping.mapClass(orphan.outer()).equals(key) && member.startsWith(key + "$")) {
+                    found.put(member.substring(key.length() + 1), orphan.flags());
+                }
+            }
+            return found;
+        });
+    }
+
+    /** Where the source that declares a unit's orphan members is kept, beside the tree the unit's own source is in. */
+    Path orphanSource(Path source) {
+        Path root = config.work.resolve("src");
+        if (!source.startsWith(root) || root.relativize(source).getNameCount() < 2) {
+            return source.resolveSibling("orphans").resolve(source.getFileName());
+        }
+        Path relative = root.relativize(source);
+        return root.resolve(relative.getName(0) + "-orphans").resolve(relative.subpath(1, relative.getNameCount()));
+    }
+
+    /**
+     * Compiles the unit's source once more with its orphan members declared in it, and adds the
+     * members' class files, and only those, to what the source itself compiled into.
+     */
+    private CompletableFuture<CompilePool.Outcome> withOrphans(String unit, Jdk jdk, int release, Path source, Path outDir, Path ahead,
+            Map<String, Integer> members, CompilePool.Outcome outcome) {
+        String simple = Names.simpleOf(unit);
+        Path side = outDir.resolveSibling(outDir.getFileName() + "-orphans");
+        try {
+            Map<String, String> texts = new TreeMap<>();
+            for (String inner : members.keySet()) {
+                // A decompiler writes a class no outer class claims as a file of its own.
+                Path written = source.resolveSibling(simple + "$" + inner + ".java");
+                for (String decompiler : config.decompilers) {
+                    if (!Files.isRegularFile(written)) {
+                        written = sourceFile(decompiler, unit).resolveSibling(simple + "$" + inner + ".java");
+                    }
+                }
+                if (!Files.isRegularFile(written)) {
+                    return CompletableFuture.completedFuture(outcome);
+                }
+                texts.put(inner, Files.readString(written, StandardCharsets.UTF_8));
+            }
+            String text = Orphans.declared(Files.readString(source, StandardCharsets.UTF_8), simple, texts, members::get);
+            if (text == null) {
+                return CompletableFuture.completedFuture(outcome);
+            }
+            Path variant = orphanSource(source);
+            Files.createDirectories(variant.getParent());
+            Files.writeString(variant, text, StandardCharsets.UTF_8);
+            return pool(jdk).submit(release, variant, side, ahead).thenApplyAsync(second -> {
+                try (Stream<Path> walk = second.ok && Files.isDirectory(side) ? Files.walk(side) : Stream.empty()) {
+                    for (Path file : (Iterable<Path>) walk.filter(p -> p.toString().endsWith(".class"))::iterator) {
+                        String name = file.getFileName().toString().replaceFirst("\\.class$", "");
+                        Path target = outDir.resolve(side.relativize(file));
+                        for (String inner : members.keySet()) {
+                            if ((name.equals(simple + "$" + inner) || name.startsWith(simple + "$" + inner + "$")) && !Files.exists(target)) {
+                                Files.createDirectories(target.getParent());
+                                Files.copy(file, target);
+                            }
+                        }
+                    }
+                } catch (IOException | RuntimeException e) {
+                    // Without the members the comparison reports them as missing.
+                } finally {
+                    deleteTree(side);
+                }
+                return outcome;
+            }, stages);
+        } catch (IOException e) {
+            return CompletableFuture.completedFuture(outcome);
+        }
     }
 
     List<Path> compileClasspath() {
@@ -715,9 +807,61 @@ final class Pipeline implements AutoCloseable {
 
     /** One round of mending; lambda types first, because javac's other complaints often follow from them. */
     private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
-        return dropHalfCasts(source, outcome) || lambdaCasts.apply(source, unit, outcome, () -> originals(unit))
+        return lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome) || lambdaCasts.apply(source, unit, outcome, () -> originals(unit))
                 || SourceRepair.apply(source, outcome) || RawArrays.apply(source, outcome) || inferLocals(source, outcome)
-                || dropRejectedCasts(source, outcome);
+                || dropRejectedCasts(source, outcome) || RawDiamonds.apply(source, outcome) || dropRawReceivers(source, outcome);
+    }
+
+    /**
+     * For a source javac rejects: in the lines it complains about, the casts to a raw type go from
+     * values that a method is called on, {@code ((Consumer)typed.get()).accept(list::add)}, so that
+     * the call's parameter types say again what a lambda or method reference is to be.
+     */
+    private boolean dropRawReceivers(Path source, CompilePool.Outcome outcome) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            List<int[]> ranges = new ArrayList<>();
+            for (String[] diagnostic : outcome.diagnostics) {
+                int start = Integer.parseInt(diagnostic[1]);
+                if (start >= 0 && start <= text.length()) {
+                    int line = text.indexOf('\n', start);
+                    ranges.add(new int[] {text.lastIndexOf('\n', Math.max(0, start - 1)) + 1, line < 0 ? text.length() : line});
+                }
+            }
+            String bare = inferredTypes().withoutRawReceiverCasts(text, ranges);
+            if (bare == null || bare.equals(text)) {
+                return false;
+            }
+            Files.writeString(source, bare, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** For a source level older than the diamond a decompiler writes: the type arguments are written out. */
+    private boolean lowerDiamonds(Path source, CompilePool.Outcome outcome) {
+        boolean old = false;
+        for (String[] diagnostic : outcome.diagnostics) {
+            old |= diagnostic[0].equals("compiler.err.diamond.not.supported.in.source");
+        }
+        if (!old) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            String lowered = inferredTypes().withoutDiamonds(text);
+            if (lowered == null || lowered.equals(text)) {
+                return false;
+            }
+            Files.writeString(source, lowered, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     /** For a source javac cannot read at a type: the casts with a type argument missing go. */
@@ -995,6 +1139,7 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> lambdaCasts.applyCaptureTypes(text, unit, originals, compiled),
             (text, unit, originals, compiled, result) -> LocalTypes.widen(text),
             (text, unit, originals, compiled, result) -> StaticInit.refine(text, result, originals),
+            (text, unit, originals, compiled, result) -> FieldInit.refine(text, result, originals),
             (text, unit, originals, compiled, result) -> LostAnnotations.refine(text, originals, compiled),
             (text, unit, originals, compiled, result) -> SourceForms.compound(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.arrayFills(text, differing(text, unit, compiled, result)),
@@ -1019,7 +1164,11 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> DeclaredTypes.refine(text, originals, compiled, result),
             (text, unit, originals, compiled, result) -> inferredTypes().withoutRawReceiverCasts(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> leadingNullChecks(text, unit, originals, compiled, result),
-            (text, unit, originals, compiled, result) -> LocalTypes.widenUnset(text));
+            (text, unit, originals, compiled, result) -> inferredTypes().refine(text, aroundLambdas(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> ReturnedLocals.refine(text, aroundLambdas(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> LocalTypes.widenUnset(text),
+            // The same number of checks at other places: a cast written at the use instead of at the declaration.
+            (text, unit, originals, compiled, result) -> SourceForms.castLocals(text, differing(text, unit, compiled, result)));
 
     private static final Pattern NULL_CHECK = Pattern.compile("\\G\\s*(?:java\\.util\\.)?Objects\\.requireNonNull\\(\\w+\\);");
 
@@ -1244,6 +1393,9 @@ final class Pipeline implements AutoCloseable {
     /** The places {@link #placed} works at, set by the thread that refines a unit. */
     private final ThreadLocal<SourceForms.Touching> partingNow = new ThreadLocal<>();
 
+    /** The class files, line numbers included, that {@link #partingNow} was read from. */
+    private final ThreadLocal<Map<String, byte[]>> partedNow = new ThreadLocal<>();
+
     /** Spellings tried at the one place where a method's code leaves the original's, where {@link #refiners} change the method throughout. */
     private final List<Refiner> placed = List.of(
             (text, unit, originals, compiled, result) -> SourceForms.compound(text, partingNow.get()),
@@ -1266,6 +1418,7 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> PlacedForms.castLeaves(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> PlacedForms.widenJoined(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> PlacedForms.narrowCast(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> LostForms.refine(text, originals, result, partedNow.get()),
             (text, unit, originals, compiled, result) -> SourceForms.boundReferences(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> SourceForms.unboxedCasts(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> SourceForms.doubleLiterals(text, partingNow.get()),
@@ -1274,7 +1427,10 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> SourceForms.countBeforeTests(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> SourceForms.hoistIterated(text, partingNow.get(), "java.util.List"),
             (text, unit, originals, compiled, result) -> SourceForms.hoistIterated(text, partingNow.get(), "java.util.Collection"),
-            (text, unit, originals, compiled, result) -> SourceForms.hoistIterated(text, partingNow.get(), "Iterable"));
+            (text, unit, originals, compiled, result) -> SourceForms.hoistIterated(text, partingNow.get(), "Iterable"),
+            (text, unit, originals, compiled, result) -> DeadStores.set(text, partingNow.get(), originals, result),
+            (text, unit, originals, compiled, result) -> DeadStores.unset(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> DeadStores.splitAssigned(text, partingNow.get()));
 
     /** Where in the source the methods are whose code differs: {start, end} each. */
     private static List<int[]> differing(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {
@@ -1282,6 +1438,35 @@ final class Pipeline implements AutoCloseable {
         SourceSplicer source = result.differingMethods.isEmpty() ? null : SourceSplicer.parse(text);
         if (source != null) {
             for (List<String> method : result.differingMethods) {
+                for (SourceSplicer.Method found : locate(source, compiled, Names.simpleOf(unit), method.get(0), method.get(1), method.get(2), 0)) {
+                    ranges.add(new int[] {found.start, found.end});
+                }
+            }
+        }
+        return ranges;
+    }
+
+    /**
+     * The stretches of the source that hold the differing methods with lambdas. A lambda handed to a
+     * method of a raw local, {@code Future f = ..; f.whenComplete((a, b) -> ..)}, compiles into a
+     * method of other parameter types than with the local's type arguments written out.
+     */
+    private static List<int[]> aroundLambdas(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {
+        List<int[]> ranges = new ArrayList<>();
+        SourceSplicer source = null;
+        for (List<String> method : result.differingMethods) {
+            boolean lambdas = method.get(1).startsWith("lambda$");
+            ClassNode owner = compiled.get(method.get(0));
+            for (org.objectweb.asm.tree.MethodNode code : owner == null || lambdas ? List.<org.objectweb.asm.tree.MethodNode>of() : owner.methods) {
+                if (code.name.equals(method.get(1)) && code.desc.equals(method.get(2))) {
+                    for (org.objectweb.asm.tree.AbstractInsnNode insn : code.instructions) {
+                        lambdas |= insn instanceof org.objectweb.asm.tree.InvokeDynamicInsnNode made
+                                && made.bsm.getOwner().equals("java/lang/invoke/LambdaMetafactory");
+                    }
+                }
+            }
+            if (lambdas) {
+                source = source != null ? source : SourceSplicer.parse(text);
                 for (SourceSplicer.Method found : locate(source, compiled, Names.simpleOf(unit), method.get(0), method.get(1), method.get(2), 0)) {
                     ranges.add(new int[] {found.start, found.end});
                 }
@@ -1340,6 +1525,7 @@ final class Pipeline implements AutoCloseable {
             String text = Files.readString(source, StandardCharsets.UTF_8);
             if (single) {
                 partingNow.set(parting(text, best));
+                partedNow.set(best.files);
             }
             String candidate = refiner.apply(text, unit, originals, best.compiled, best.result);
             if (candidate == null || candidate.equals(text)) {
@@ -1669,7 +1855,9 @@ final class Pipeline implements AutoCloseable {
             entry.status = status;
             entry.source = decompiler;
             entry.compiler = compiler;
-            entry.tolerated = tolerated;
+            // Not an allowance of the comparison, but said in the same place: these classes need a second source.
+            entry.tolerated = status == Ledger.Status.VERIFIED && !orphans(unit).isEmpty()
+                    ? (tolerated.isEmpty() ? "" : tolerated + ",") + Orphans.OWN_SOURCE : tolerated;
             entry.reason = reason;
             entry.detail = detail;
         }
@@ -1703,6 +1891,12 @@ final class Pipeline implements AutoCloseable {
             Files.createDirectories(destination.getParent());
             Files.copy(source, destination, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             copied++;
+            Path orphans = orphanSource(source);
+            if (!orphans(entry.unit).isEmpty() && Files.isRegularFile(orphans)) {
+                Path beside = target.resolve(verified ? "verified-orphans" : "unverified-orphans").resolve(entry.unit + ".java");
+                Files.createDirectories(beside.getParent());
+                Files.copy(orphans, beside, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
         }
         Files.copy(mappingFile(), target.resolve("mapping.tiny"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         Files.copy(ledgerFile(), target.resolve("ledger.tsv"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);

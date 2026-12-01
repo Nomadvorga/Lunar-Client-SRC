@@ -144,6 +144,8 @@ final class ClassDiff {
          * instruction, counted without labels and line marks, at which the two could not be paired.
          */
         final Map<List<String>, Integer> partedAt = new HashMap<>();
+        /** For the same methods: the number of the original's instruction there, counted the same way. */
+        final Map<List<String>, Integer> partedFrom = new HashMap<>();
         /** A difference outside any method body: no method swap can repair it. */
         boolean structural;
 
@@ -1681,6 +1683,7 @@ final class ClassDiff {
             result.pairedBeforeParting += walk.seen.size();
             if (currentMethod != null && walk.partedAt >= 0) {
                 result.partedAt.put(currentMethod, (int) walk.partedAt);
+                result.partedFrom.put(currentMethod, (int) (walk.partedAt >>> 32));
             }
             flowProblem = walk.partedAt < 0 ? null : "as a graph the two part at #" + (int) (walk.partedAt >>> 32) + " | #"
                     + (int) walk.partedAt + ": " + describe(ca, (int) (walk.partedAt >>> 32)) + " | " + describe(cb, (int) walk.partedAt);

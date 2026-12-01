@@ -176,6 +176,65 @@ final class InferredTypes {
             return null;
         }
     }
+    /**
+     * The source with every {@code new X<>(..)} given the type arguments javac infers for it, for
+     * a source level that has no diamond; where they cannot be written down the raw type stands.
+     * Null when the source has no diamond.
+     */
+    synchronized String withoutDiamonds(String text) {
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
+                    List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn"), null, List.of(file(text)));
+            Trees trees = Trees.instance(task);
+            SourcePositions positions = trees.getSourcePositions();
+            Iterable<? extends CompilationUnitTree> units = task.parse();
+            task.analyze();
+            // {start, end, arguments}
+            List<Object[]> edits = new ArrayList<>();
+            for (CompilationUnitTree unit : units) {
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitNewClass(com.sun.source.tree.NewClassTree made, Void unused) {
+                        if (made.getIdentifier() instanceof com.sun.source.tree.ParameterizedTypeTree named
+                                && named.getTypeArguments().isEmpty() && made.getClassBody() == null) {
+                            int start = (int) positions.getEndPosition(unit, named.getType());
+                            int end = (int) positions.getEndPosition(unit, named);
+                            if (start >= 0 && end > start && text.substring(start, end).matches("\\s*<\\s*>")) {
+                                TypeMirror type = trees.getTypeMirror(getCurrentPath());
+                                String written = "";
+                                if (type != null && type.getKind() == TypeKind.DECLARED && !((DeclaredType) type).getTypeArguments().isEmpty()) {
+                                    String arguments = ((DeclaredType) type).getTypeArguments().toString();
+                                    if (!arguments.contains("capture") && !arguments.contains("&") && !arguments.contains("@")
+                                            && !arguments.contains("<any>") && !arguments.contains("<none>") && !arguments.contains("<anonymous")) {
+                                        written = "<" + arguments + ">";
+                                    }
+                                }
+                                edits.add(new Object[] {start, end, written});
+                            }
+                        }
+                        return super.visitNewClass(made, unused);
+                    }
+                }.scan(unit, null);
+            }
+            if (edits.isEmpty()) {
+                return null;
+            }
+            edits.sort((a, b) -> Integer.compare((int) b[0], (int) a[0]));
+            StringBuilder out = new StringBuilder(text);
+            for (Object[] edit : edits) {
+                out.replace((int) edit[0], (int) edit[1], (String) edit[2]);
+            }
+            return out.toString();
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return null;
+        }
+    }
+
     /** How many errors javac finds in the source up to flow analysis; -1 when it cannot be asked. */
     private int errors(JavaCompiler compiler, String text) throws IOException {
         DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();

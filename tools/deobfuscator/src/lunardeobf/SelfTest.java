@@ -324,11 +324,15 @@ final class SelfTest {
             sourceForms();
             rejectedCasts();
             staticInit();
+            fieldInit(temp);
+            returnedLocals();
+            rawDiamonds();
             concatConversion(temp);
             declaredTypes(temp);
             standIns(temp);
             renumberedAnonymous(temp);
             lostAnnotations(temp);
+            orphans(temp);
         } finally {
             Pipeline.deleteTree(temp);
         }
@@ -1402,6 +1406,105 @@ final class SelfTest {
                 "a static block moves in front of the field the original sets after it");
     }
 
+    private static void fieldInit(Path temp) throws IOException {
+        Map<String, byte[]> built = compile(temp.resolve("field-init-src"), temp.resolve("field-init-classes"), Map.of("zzdemo/ZzDeque.java", """
+                package zzdemo;
+                public class ZzDeque {
+                   int changes;
+                   int size;
+                   class ZzCursor {
+                      Object last = null;
+                      int expected = changes;
+                      int left;
+                      Object from;
+                      ZzCursor(Object start) {
+                         left = size;
+                         from = start;
+                      }
+                   }
+                }
+                """));
+        ClassNode original = new ClassNode();
+        new ClassReader(built.get("zzdemo/ZzDeque$ZzCursor")).accept(original, 0);
+        FieldInit.Plan plan = FieldInit.plan(original);
+        check(plan != null && plan.order().equals(List.of("last", "expected", "left", "from"))
+                && plan.initial().equals(Set.of("expected", "last")) && plan.body().equals(Set.of("left", "from")),
+                "an inner class's constructor tells its declarations' values from its own statements");
+        String placed = plan == null ? null : FieldInit.place("""
+                package zzdemo;
+                public class ZzDeque {
+                   int changes;
+                   int size;
+                   class ZzCursor {
+                      Object last;
+                      int expected;
+                      int left = ZzDeque.this.size;
+                      Object from;
+                      ZzCursor(Object var2) {
+                         this.last = null;
+                         this.expected = ZzDeque.this.changes;
+                         this.from = var2;
+                      }
+                   }
+                }
+                """, Map.of("ZzDeque.ZzCursor", plan));
+        check(placed != null && placed.contains("int expected = ZzDeque.this.changes;") && placed.contains("Object last = null;")
+                && placed.contains("int left;") && placed.contains("ZzCursor(Object var2) {\n         this.left = ZzDeque.this.size;\n         this.from = var2;\n      }"),
+                "a field's first value moves between its declaration and the constructor body");
+        String kept = FieldInit.place("""
+                package zzdemo;
+                public class ZzDeque {
+                   class ZzCursor {
+                      Object from;
+                      ZzCursor(Object var2) {
+                         this.from = var2;
+                      }
+                   }
+                }
+                """, Map.of("ZzDeque.ZzCursor", new FieldInit.Plan(List.of("from"), Set.of(), Set.of("from"))));
+        check(kept == null, "a value that names a constructor parameter stays in the constructor");
+    }
+
+    private static void returnedLocals() {
+        String source = """
+                package zzdemo;
+                import java.util.concurrent.CompletableFuture;
+                public class ZzFutures<V> {
+                   CompletableFuture<V> zzGet(boolean both) {
+                      CompletableFuture var1 = this.zzMake();
+                      CompletableFuture var2 = this.zzMake();
+                      CompletableFuture var3 = this.zzMake();
+                      var1.whenComplete((var0, var1x) -> var3.cancel(true));
+                      return both ? var1 : var2;
+                   }
+                   CompletableFuture zzMake() {
+                      return null;
+                   }
+                }
+                """;
+        String typed = ReturnedLocals.refine(source, List.of(new int[] {0, source.length()}));
+        check(typed != null && typed.contains("CompletableFuture<V> var1 = ") && typed.contains("CompletableFuture<V> var2 = ")
+                && typed.contains("CompletableFuture var3 = ") && typed.contains("CompletableFuture zzMake()"),
+                "a raw local a method returns takes the method's return type");
+    }
+
+    private static void rawDiamonds() {
+        String source = """
+                package zzdemo;
+                public class ZzBoxes<K, V> {
+                   ZzBoxes<K, java.util.List<V>> zzWrap(ZzBoxes<K, V> var1) {
+                      return new ZzBoxes<>(var1, new java.util.ArrayList<>());
+                   }
+                }
+                """;
+        CompilePool.Outcome outcome = new CompilePool.Outcome(false, 1, "compiler.err.cant.apply.diamond.1", "");
+        outcome.diagnostics.add(new String[] {"compiler.err.cant.apply.diamond.1", String.valueOf(source.indexOf("new ZzBoxes")),
+                String.valueOf(source.indexOf(";\n   }")), "cannot infer type arguments for zzdemo.ZzBoxes<>"});
+        String bare = RawDiamonds.bare(source, outcome);
+        check(bare != null && bare.contains("return new ZzBoxes(var1, new java.util.ArrayList<>());"),
+                "a creation javac cannot infer the type arguments of is written without the diamond");
+    }
+
     private static final String ANNOTATED_ORIGINAL = """
             package zzdemo;
             import java.util.List;
@@ -1424,6 +1527,58 @@ final class SelfTest {
                }
             }
             """;
+
+    private static void orphans(Path temp) throws IOException {
+        Map<String, byte[]> whole = compile(temp.resolve("orphan-src"), temp.resolve("orphan-whole"), Map.of("zzdemo/ZzHome.java",
+                "package zzdemo;\npublic @interface ZzHome {\n  String value();\n  @interface All {\n    ZzHome[] value();\n  }\n}\n"));
+        Map<String, byte[]> alone = compile(temp.resolve("orphan-src"), temp.resolve("orphan-alone"), Map.of("zzdemo/ZzHome.java",
+                "package zzdemo;\npublic @interface ZzHome {\n  String value();\n}\n"));
+        Map<String, byte[]> mixed = new HashMap<>(alone);
+        mixed.put("zzdemo/ZzHome$All", whole.get("zzdemo/ZzHome$All"));
+        List<Orphans.Orphan> found = Orphans.find(mixed);
+        check(Orphans.find(whole).isEmpty() && found.size() == 1 && found.get(0).name().equals("zzdemo/ZzHome$All")
+                && found.get(0).outer().equals("zzdemo/ZzHome") && found.get(0).inner().equals("All"),
+                "a member class its outer class has no entry for is found");
+        String declared = Orphans.declared("package zzdemo;\n\npublic @interface ZzHome {\n   String value();\n}\n", "ZzHome",
+                Map.of("All", "package zzdemo;\n\nimport java.lang.annotation.Documented;\n\npublic @interface ZzHome$All {\n"
+                        + "   ZzHome[] value();\n}\n"), inner -> found.get(0).flags());
+        check(declared != null && declared.contains("import java.lang.annotation.Documented;\n")
+                && declared.contains("   public static @interface All {\n      ZzHome[] value();\n   }\n}"),
+                "the member is declared at the end of the outer class under its own name");
+        Map<String, byte[]> again = declared == null ? Map.of()
+                : compile(temp.resolve("orphan-src2"), temp.resolve("orphan-again"), Map.of("zzdemo/ZzHome.java", declared));
+        ClassDiff.Result same = again.containsKey("zzdemo/ZzHome$All") ? ClassDiff.compare(
+                Map.of("zzdemo/ZzHome$All", ClassDiff.read(whole.get("zzdemo/ZzHome$All"))),
+                Map.of("zzdemo/ZzHome$All", ClassDiff.read(again.get("zzdemo/ZzHome$All"))), new ClassDiff.Rules()) : null;
+        check(same != null && same.matches(), "the member compiled from that source is the class the outer class did not know");
+        String lowered = new InferredTypes(List.of()).withoutDiamonds("import java.util.*;\nclass ZzOld<K> {\n"
+                + "  Map<K, List<String>> made = new HashMap<>();\n  List<K> keys() {\n    return new ArrayList<>(this.made.keySet());\n  }\n}\n");
+        check(lowered != null && lowered.replace(" ", "").contains("newHashMap<K,java.util.List<java.lang.String>>()")
+                && lowered.replace(" ", "").contains("newArrayList<K>(this.made.keySet())"),
+                "a diamond is written out with the type arguments javac infers");
+        String kept = "package zzdemo;\npublic class ZzDead {\n  int gap;\n  int pick(int at, int delta) {\n    int next = delta;\n"
+                + "    if (at == 0) {\n      next = delta - this.gap;\n    } else {\n      if (at != 1) {\n        return 0;\n      }\n"
+                + "      next = delta + this.gap;\n    }\n    return next;\n  }\n}\n";
+        String lost = kept.replace("int next = delta;", "int next;");
+        Map<String, byte[]> first = compile(temp.resolve("dead-src"), temp.resolve("dead-kept"), Map.of("zzdemo/ZzDead.java", kept));
+        Map<String, byte[]> second = compile(temp.resolve("dead-src2"), temp.resolve("dead-lost"), Map.of("zzdemo/ZzDead.java", lost));
+        Map<String, ClassNode> originals = Map.of("zzdemo/ZzDead", ClassDiff.read(first.get("zzdemo/ZzDead")));
+        ClassDiff.Result parted = ClassDiff.compare(originals, Map.of("zzdemo/ZzDead", ClassDiff.read(second.get("zzdemo/ZzDead"))),
+                new ClassDiff.Rules());
+        SourceForms.Touching place = new SourceForms.Touching();
+        place.add(new int[] {lost.indexOf("    if (at == 0)"), lost.indexOf("\n", lost.indexOf("    if (at == 0)"))});
+        check(!parted.matches() && kept.equals(DeadStores.set(lost, place, originals, parted)),
+                "a first value the original stores and never reads is written back");
+        place.clear();
+        place.add(new int[] {kept.indexOf("    int next"), kept.indexOf("\n", kept.indexOf("    int next"))});
+        check(lost.equals(DeadStores.unset(kept, place)), "a first value can be left out at the place where the codes part");
+        String once = "class ZzPool {\n  byte size;\n  void add(ZzPool other) {\n    other.size = this.size++;\n  }\n}\n";
+        place.clear();
+        place.add(new int[] {once.indexOf("    other.size"), once.indexOf("\n", once.indexOf("    other.size"))});
+        String twice = DeadStores.splitAssigned(once, place);
+        check(twice != null && twice.contains("    other.size = this.size;\n    this.size++;\n"),
+                "a counted value that is assigned is read once for the assignment and once for the count");
+    }
 
     private static void lostAnnotations(Path temp) throws IOException {
         Map<String, String> marks = Map.of(
