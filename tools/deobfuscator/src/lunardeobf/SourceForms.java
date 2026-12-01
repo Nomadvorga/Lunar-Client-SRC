@@ -32,6 +32,7 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 import javax.tools.DiagnosticCollector;
 import javax.tools.JavaFileObject;
@@ -427,6 +428,149 @@ final class SourceForms {
                 return super.visitTypeCast(node, unused);
             }
         }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /** A stretch of the source, the types its compiled code is cast to more often than the original's, and all types it is cast to. */
+    record Casts(int start, int end, Set<String> extra, Set<String> known) {
+    }
+
+    /** How a cast's type shows in a class file's type check, without the package: {@code Entry}, {@code double[]}; null for a plain primitive. */
+    private static String castKey(Tree type) {
+        int dimensions = 0;
+        while (true) {
+            if (type instanceof com.sun.source.tree.ArrayTypeTree array) {
+                dimensions++;
+                type = array.getType();
+            } else if (type instanceof com.sun.source.tree.ParameterizedTypeTree generic) {
+                type = generic.getType();
+            } else if (type instanceof com.sun.source.tree.AnnotatedTypeTree annotated) {
+                type = annotated.getUnderlyingType();
+            } else {
+                break;
+            }
+        }
+        String name;
+        if (type instanceof IdentifierTree plain) {
+            name = plain.getName().toString();
+        } else if (type instanceof MemberSelectTree member) {
+            name = member.getIdentifier().toString();
+        } else if (type instanceof com.sun.source.tree.PrimitiveTypeTree primitive && dimensions > 0) {
+            name = primitive.getPrimitiveTypeKind().name().toLowerCase(java.util.Locale.ROOT);
+        } else {
+            return null;
+        }
+        return name + "[]".repeat(dimensions);
+    }
+
+    private static int dimensions(String key) {
+        return key.indexOf('[') < 0 ? 0 : (key.length() - key.indexOf('[')) / 2;
+    }
+
+    /**
+     * Casts left out where the compiled code checks a type more often than the original does.
+     * A decompiler writes the cast a compiler put in by itself, {@code (double[])this.read()} for
+     * a generic {@code read()}, and javac 8 then checks an array type twice. A cast that turns
+     * out to be needed is one the compiler asks for, and mending puts it back.
+     */
+    static String dropCasts(String text, List<Casts> places) {
+        Parsed parsed = places.isEmpty() ? null : parse(text);
+        if (parsed == null) {
+            return null;
+        }
+        // A cast in front of a member or an element is there for that member.
+        java.util.Set<Tree> needed = new java.util.HashSet<>();
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitMemberSelect(MemberSelectTree node, Void unused) {
+                needed.add(bare(node.getExpression()));
+                return super.visitMemberSelect(node, unused);
+            }
+
+            @Override public Void visitArrayAccess(ArrayAccessTree node, Void unused) {
+                needed.add(bare(node.getExpression()));
+                return super.visitArrayAccess(node, unused);
+            }
+
+            @Override public Void visitTypeCast(com.sun.source.tree.TypeCastTree node, Void unused) {
+                String key = castKey(node.getType());
+                int start = parsed.start(node);
+                int end = parsed.end(node);
+                if (key != null && start >= 0 && end > start && !needed.contains(node)) {
+                    int dimensions = dimensions(key);
+                    for (Casts place : places) {
+                        if (start < place.start() || end > place.end()) {
+                            continue;
+                        }
+                        // A type variable is checked as its bound, so its name is in no check at all.
+                        boolean variable = !place.known().contains(key)
+                                && place.extra().stream().anyMatch(extra -> dimensions(extra) == dimensions);
+                        if (place.extra().contains(key) || variable) {
+                            parsed.edits.add(new Object[] {start, end, parsed.text(node.getExpression())});
+                            break;
+                        }
+                    }
+                }
+                return super.visitTypeCast(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /**
+     * {@code Object[] made = (Object[])x; ... return (T[])made;} as {@code T[] made = (T[])x; ... return made;}.
+     * A local that is only ever used through one cast was declared with that type; declared with
+     * another one, every use checks the type again.
+     */
+    static String castLocals(String text, List<int[]> ranges) {
+        Parsed parsed = ranges.isEmpty() ? null : parse(text);
+        if (parsed == null) {
+            return null;
+        }
+        for (int[] range : ranges) {
+            List<int[]> here = List.of(range);
+            Map<String, List<VariableTree>> declared = new java.util.HashMap<>();
+            Map<String, List<com.sun.source.tree.TypeCastTree>> casts = new java.util.LinkedHashMap<>();
+            new TreeScanner<Void, Void>() {
+                @Override public Void visitVariable(VariableTree variable, Void unused) {
+                    if (parsed.within(variable, here)) {
+                        declared.computeIfAbsent(variable.getName().toString(), k -> new ArrayList<>()).add(variable);
+                    }
+                    return super.visitVariable(variable, unused);
+                }
+
+                @Override public Void visitTypeCast(com.sun.source.tree.TypeCastTree cast, Void unused) {
+                    if (bare(cast.getExpression()) instanceof IdentifierTree used && parsed.within(cast, here)
+                            && !(cast.getType() instanceof com.sun.source.tree.PrimitiveTypeTree)) {
+                        casts.computeIfAbsent(used.getName().toString(), k -> new ArrayList<>()).add(cast);
+                    }
+                    return super.visitTypeCast(cast, unused);
+                }
+            }.scan(parsed.unit, null);
+            for (Map.Entry<String, List<com.sun.source.tree.TypeCastTree>> entry : casts.entrySet()) {
+                List<VariableTree> found = declared.get(entry.getKey());
+                VariableTree variable = found == null || found.size() != 1 ? null : found.get(0);
+                if (variable == null || variable.getInitializer() == null || variable.getType() == null || parsed.start(variable.getType()) < 0) {
+                    continue;
+                }
+                String wanted = parsed.text(entry.getValue().get(0).getType());
+                // The cast in front of a loop's collection is one the mending puts there.
+                if (wanted.equals(parsed.text(variable.getType())) || wanted.startsWith("Iterable<")
+                        || !entry.getValue().stream().allMatch(cast -> parsed.text(cast.getType()).equals(wanted))) {
+                    continue;
+                }
+                parsed.edits.add(new Object[] {parsed.start(variable.getType()), parsed.end(variable.getType()), wanted});
+                ExpressionTree value = bare(variable.getInitializer());
+                if (value instanceof com.sun.source.tree.TypeCastTree made) {
+                    parsed.edits.add(new Object[] {parsed.start(made.getType()), parsed.end(made.getType()), wanted});
+                } else if (value.getKind() != Tree.Kind.NULL_LITERAL) {
+                    parsed.edits.add(new Object[] {parsed.start(variable.getInitializer()), parsed.end(variable.getInitializer()),
+                            "(" + wanted + ")(" + parsed.text(variable.getInitializer()) + ")"});
+                }
+                for (com.sun.source.tree.TypeCastTree cast : entry.getValue()) {
+                    parsed.edits.add(new Object[] {parsed.start(cast), parsed.end(cast), parsed.text(cast.getExpression())});
+                }
+            }
+        }
         return parsed.result();
     }
 

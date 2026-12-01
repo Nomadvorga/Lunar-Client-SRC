@@ -48,6 +48,17 @@ final class Pipeline implements AutoCloseable {
         thread.setDaemon(true);
         return thread;
     });
+    /**
+     * Compares and refines the compiled units. A fixed number of plain threads: refining waits for
+     * further compilations, and the common pool gives up ("Thread limit exceeded replacing blocked
+     * worker") when too many of its threads wait at once.
+     */
+    private final java.util.concurrent.ExecutorService evaluations = java.util.concurrent.Executors.newFixedThreadPool(
+            Math.max(2, Runtime.getRuntime().availableProcessors() - 1), task -> {
+                Thread thread = new Thread(task, "deobf-evaluate");
+                thread.setDaemon(true);
+                return thread;
+            });
     /** Original names of the classes whose bridges a subclass repeats. */
     private final Set<String> withoutBridges = new TreeSet<>();
     /** Units that saw those classes without their bridges. */
@@ -67,6 +78,14 @@ final class Pipeline implements AutoCloseable {
     private final Map<String, String> originalOf = new HashMap<>();
     private Hierarchy hierarchy;
     private final LambdaCasts lambdaCasts = new LambdaCasts(this::classFile);
+    private InferredTypes inferredTypes;
+
+    private synchronized InferredTypes inferredTypes() {
+        if (inferredTypes == null) {
+            inferredTypes = new InferredTypes(compileClasspath());
+        }
+        return inferredTypes;
+    }
     private BufferedWriter attempts;
 
     Pipeline(Config config, Consumer<String> out) {
@@ -729,7 +748,7 @@ final class Pipeline implements AutoCloseable {
                         verified.incrementAndGet();
                     }
                     done.incrementAndGet();
-                }));
+                }, evaluations));
             }
             if (running.isEmpty()) {
                 break;
@@ -853,6 +872,15 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> SourceForms.returnChoices(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.hoistTested(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.castChoices(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> {
+                // A cast written out is checked even where the value has the type already, so the casts go together with the raw types.
+                String typed = inferredTypes().refine(text, castRanges(text, unit, originals, compiled, result));
+                String bare = inferredTypes().withoutRedundantCasts(typed != null ? typed : text,
+                        castRanges(typed != null ? typed : text, unit, originals, compiled, result));
+                return bare != null ? bare : typed;
+            },
+            (text, unit, originals, compiled, result) -> SourceForms.castLocals(text, castRanges(text, unit, originals, compiled, result)),
+            (text, unit, originals, compiled, result) -> SourceForms.dropCasts(text, extraCasts(text, unit, originals, compiled, result)),
             (text, unit, originals, compiled, result) -> LocalTypes.unnarrow(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.plainInnerCreation(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.fieldTypes(text, lostFieldTypes(originals, compiled)),
@@ -882,6 +910,71 @@ final class Pipeline implements AutoCloseable {
             }
         }
         return wanted;
+    }
+
+    /** How a type check names its type, without the package: {@code Entry}, {@code double[]}. */
+    private static String castKey(String checked) {
+        int dimensions = checked.lastIndexOf('[') + 1;
+        String element = checked.substring(dimensions);
+        if (dimensions > 0) {
+            element = element.length() == 1 ? org.objectweb.asm.Type.getType(element).getClassName() : element.substring(1, element.length() - 1);
+        }
+        return element.substring(Math.max(element.lastIndexOf('/'), element.lastIndexOf('$')) + 1) + "[]".repeat(dimensions);
+    }
+
+    /** The methods whose compiled code checks a type more often than the original's, with those types. */
+    private static List<SourceForms.Casts> extraCasts(String text, String unit, Map<String, ClassNode> originals,
+            Map<String, ClassNode> compiled, ClassDiff.Result result) {
+        List<SourceForms.Casts> places = new ArrayList<>();
+        SourceSplicer source = null;
+        for (List<String> method : result.differingMethods) {
+            ClassNode first = originals.get(method.get(0));
+            ClassNode second = compiled.get(method.get(0));
+            if (first == null || second == null) {
+                continue;
+            }
+            Map<String, Integer> counts = new HashMap<>();
+            Set<String> known = new java.util.HashSet<>();
+            int found = 0;
+            for (ClassNode node : List.of(second, first)) {
+                for (org.objectweb.asm.tree.MethodNode code : node.methods) {
+                    if (!code.name.equals(method.get(1)) || !code.desc.equals(method.get(2))) {
+                        continue;
+                    }
+                    found++;
+                    for (org.objectweb.asm.tree.AbstractInsnNode insn : code.instructions) {
+                        if (insn.getOpcode() == org.objectweb.asm.Opcodes.CHECKCAST) {
+                            String key = castKey(((org.objectweb.asm.tree.TypeInsnNode) insn).desc);
+                            counts.merge(key, node == second ? 1 : -1, Integer::sum);
+                            if (node == second) {
+                                known.add(key);
+                            }
+                        }
+                    }
+                }
+            }
+            Set<String> extra = new java.util.HashSet<>();
+            counts.forEach((key, count) -> {
+                if (count > 0) {
+                    extra.add(key);
+                }
+            });
+            if (found != 2 || extra.isEmpty()) {
+                continue;
+            }
+            if (source == null) {
+                source = SourceSplicer.parse(text);
+            }
+            for (SourceSplicer.Method place : locate(source, compiled, Names.simpleOf(unit), method.get(0), method.get(1), method.get(2), 0)) {
+                places.add(new SourceForms.Casts(place.start, place.end, extra, known));
+            }
+        }
+        return places;
+    }
+
+    private static List<int[]> castRanges(String text, String unit, Map<String, ClassNode> originals,
+            Map<String, ClassNode> compiled, ClassDiff.Result result) {
+        return extraCasts(text, unit, originals, compiled, result).stream().map(place -> new int[] {place.start(), place.end()}).toList();
     }
 
     /** Where in the source the methods are whose code differs: {start, end} each. */
@@ -919,7 +1012,14 @@ final class Pipeline implements AutoCloseable {
                         continue;
                     }
                     Files.writeString(source, candidate, StandardCharsets.UTF_8);
-                    Evaluation next = compare(unit, release, compile(unit, jdk, release, source, outDir, 3).get(), outDir);
+                    Evaluation next;
+                    try {
+                        next = compare(unit, release, compile(unit, jdk, release, source, outDir, 3).get(), outDir);
+                    } catch (RuntimeException | java.util.concurrent.ExecutionException e) {
+                        // A spelling that could not be judged must not stay in the file.
+                        Files.writeString(source, text, StandardCharsets.UTF_8);
+                        continue;
+                    }
                     // Fewer differences, or the same ones with the code agreeing for longer: a method with
                     // two things wrong still differs after one of them is put right.
                     if (next.error == null && next.outcome.ok && (next.result.diffCount < best.result.diffCount
@@ -935,7 +1035,7 @@ final class Pipeline implements AutoCloseable {
                     }
                 }
             }
-        } catch (IOException | RuntimeException | java.util.concurrent.ExecutionException e) {
+        } catch (IOException | RuntimeException e) {
             // The source stays as it compiled the first time.
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

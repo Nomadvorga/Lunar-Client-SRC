@@ -1017,6 +1017,16 @@ final class SelfTest {
                 + "    return (T)(key == null ? null : map.get(key));\n  }\n}\n", List.of(new int[] {0, 200}));
         check(casts != null && casts.contains("return (key == null ? null : (T)(map.get(key)));"),
                 "a cast around a choice with null moves into the other branch");
+        String dropped = SourceForms.dropCasts("class ZzRead<T> {\n  T read() {\n    return null;\n  }\n"
+                + "  static class ZzDoubles extends ZzRead<double[]> {\n    double[] all(Object other) {\n"
+                + "      String name = (String)other;\n      return (double[])this.read();\n    }\n  }\n}\n",
+                List.of(new SourceForms.Casts(0, 220, Set.of("double[]"), Set.of("double[]", "String"))));
+        check(dropped != null && dropped.contains("return this.read();") && dropped.contains("(String)other"),
+                "a cast the compiled code checks once too often is left out");
+        String retyped = SourceForms.castLocals("class ZzGrow {\n  static <T> T[] grow(T[] old, Object fresh) {\n"
+                + "    Object[] made = (Object[])fresh;\n    made[0] = old[0];\n    return (T[])made;\n  }\n}\n", List.of(new int[] {0, 150}));
+        check(retyped != null && retyped.contains("T[] made = (T[])fresh;") && retyped.contains("return made;"),
+                "a local used only through one cast is declared with that type");
         String inner = SourceForms.plainInnerCreation("class ZzMap {\n  Object views() {\n    return ZzMap.this.new ZzView(1);\n  }\n}\n",
                 List.of(new int[] {14, 62}));
         check(inner != null && inner.contains("return new ZzView(1);"), "an inner object is made without naming the outer one");
