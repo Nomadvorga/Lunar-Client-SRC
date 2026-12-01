@@ -862,7 +862,7 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> lambdaCasts.applyToDiffering(text, unit, originals, compiled),
             (text, unit, originals, compiled, result) -> lambdaCasts.applyCaptureTypes(text, unit, originals, compiled),
             (text, unit, originals, compiled, result) -> LocalTypes.widen(text),
-            (text, unit, originals, compiled, result) -> StaticInit.refine(text, result),
+            (text, unit, originals, compiled, result) -> StaticInit.refine(text, result, originals),
             (text, unit, originals, compiled, result) -> LostAnnotations.refine(text, originals, compiled),
             (text, unit, originals, compiled, result) -> SourceForms.compound(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.arrayFills(text, differing(text, unit, compiled, result)),
@@ -938,7 +938,7 @@ final class Pipeline implements AutoCloseable {
             int found = 0;
             for (ClassNode node : List.of(second, first)) {
                 for (org.objectweb.asm.tree.MethodNode code : node.methods) {
-                    if (!code.name.equals(method.get(1)) || !code.desc.equals(method.get(2))) {
+                    if (!code.name.equals(node == second ? method.get(1) : result.originalName(method)) || !code.desc.equals(method.get(2))) {
                         continue;
                     }
                     found++;

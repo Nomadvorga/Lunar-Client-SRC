@@ -1236,6 +1236,22 @@ final class SelfTest {
         check(mended != null && mended.contains("HashSet<String> a = new HashSet<>();") && mended.contains("HashSet<String> b;")
                 && mended.contains("a.add(\"x\");\n      b = new HashSet<>();\n      b.add(\"y\");") && mended.contains("int c = 3;"),
                 "a static initialiser moves in front of the first statement that uses its field");
+        String placed = StaticInit.place("""
+                package zzdemo;
+                import java.util.HashSet;
+                public class ZzOrder {
+                   static HashSet<String> a = new HashSet<>();
+                   static Object late = new Object();
+                   void use() {
+                   }
+                   static {
+                      a.add("x");
+                   }
+                }
+                """, Map.of("ZzOrder", List.of("a", "late")));
+        check(placed != null && placed.contains("a = new HashSet<>();\n   static {\n      a.add(\"x\");\n   }\n   static Object late")
+                && placed.contains("void use() {\n   }\n}"),
+                "a static block moves in front of the field the original sets after it");
     }
 
     private static final String ANNOTATED_ORIGINAL = """

@@ -130,6 +130,14 @@ final class ClassDiff {
          * decompiler's version of just these methods may be all a source needs.
          */
         final Set<List<String>> differingMethods = new java.util.LinkedHashSet<>();
+        /** For a compiled-side method the original has under another name (a renamed lambda): that name. */
+        final Map<List<String>, String> originalNames = new HashMap<>();
+
+        /** The name the original has for a compiled-side method {owner, name, descriptor}. */
+        String originalName(List<String> method) {
+            return originalNames.getOrDefault(method, method.get(1));
+        }
+
         /** A difference outside any method body: no method swap can repair it. */
         boolean structural;
 
@@ -999,6 +1007,9 @@ final class ClassDiff {
                 orderA.add(ma.name + ma.desc);
             }
             currentMethod = List.of(b.name, mb.name, mb.desc);
+            if (!ma.name.equals(mb.name)) {
+                result.originalNames.put(currentMethod, ma.name);
+            }
             compareMethod(a, ma, b, mb);
             currentMethod = null;
         }

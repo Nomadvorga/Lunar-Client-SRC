@@ -53,13 +53,14 @@ final class DeclaredTypes {
         for (List<String> differing : result.differingMethods) {
             ClassNode original = originals.get(differing.get(0));
             ClassNode rebuilt = compiled.get(differing.get(0));
-            MethodNode first = original == null ? null : method(original, differing.get(1), differing.get(2));
+            MethodNode first = original == null ? null : method(original, result.originalName(differing), differing.get(2));
             MethodNode second = rebuilt == null ? null : method(rebuilt, differing.get(1), differing.get(2));
             if (first == null || second == null) {
                 continue;
             }
             Map<String, String> pairs = new HashMap<>();
             captures(first, second, pairs);
+            created(first, second, pairs);
             receivers(first, second, pairs);
             if (!pairs.isEmpty()) {
                 wanted.computeIfAbsent(sourceName(differing.get(1)), k -> new HashMap<>()).putAll(pairs);
@@ -170,6 +171,32 @@ final class DeclaredTypes {
                 pair(found[arg], wanted[arg], pairs);
             }
         }
+    }
+
+    /** Values an anonymous class takes along as another type than the original's takes them. */
+    private static void created(MethodNode original, MethodNode rebuilt, Map<String, String> pairs) {
+        List<MethodInsnNode> first = anonymous(original);
+        List<MethodInsnNode> second = anonymous(rebuilt);
+        if (first.size() != second.size()) {
+            return;
+        }
+        for (int i = 0; i < first.size(); i++) {
+            Type[] wanted = Type.getArgumentTypes(first.get(i).desc);
+            Type[] found = Type.getArgumentTypes(second.get(i).desc);
+            for (int arg = 0; arg < wanted.length && wanted.length == found.length; arg++) {
+                pair(found[arg], wanted[arg], pairs);
+            }
+        }
+    }
+
+    private static List<MethodInsnNode> anonymous(MethodNode method) {
+        List<MethodInsnNode> out = new ArrayList<>();
+        for (AbstractInsnNode insn : method.instructions) {
+            if (insn instanceof MethodInsnNode call && call.name.equals("<init>") && call.owner.matches(".*\\$\\d+")) {
+                out.add(call);
+            }
+        }
+        return out;
     }
 
     private static List<InvokeDynamicInsnNode> dynamic(MethodNode method) {

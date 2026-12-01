@@ -41,15 +41,141 @@ final class StaticInit {
     }
 
     /** For a unit whose static initialisers differ from the original's; null when there is nothing to try. */
-    static String refine(String text, ClassDiff.Result result) {
-        Set<String> classPaths = new TreeSet<>();
+    static String refine(String text, ClassDiff.Result result, java.util.Map<String, org.objectweb.asm.tree.ClassNode> originals) {
+        // Per nesting path below the package, such as Outer.Inner: the static fields in the order the original sets them.
+        java.util.Map<String, List<String>> orders = new java.util.TreeMap<>();
         for (List<String> method : result.differingMethods) {
             if (method.get(1).equals("<clinit>")) {
                 String owner = method.get(0);
-                classPaths.add(owner.substring(owner.lastIndexOf('/') + 1).replace('$', '.'));
+                List<String> order = new ArrayList<>();
+                org.objectweb.asm.tree.ClassNode original = originals.get(owner);
+                if (original != null) {
+                    for (org.objectweb.asm.tree.MethodNode code : original.methods) {
+                        if (code.name.equals("<clinit>")) {
+                            for (org.objectweb.asm.tree.AbstractInsnNode insn : code.instructions) {
+                                if (insn.getOpcode() == org.objectweb.asm.Opcodes.PUTSTATIC
+                                        && insn instanceof org.objectweb.asm.tree.FieldInsnNode set && set.owner.equals(owner) && !order.contains(set.name)) {
+                                    order.add(set.name);
+                                }
+                            }
+                        }
+                    }
+                }
+                orders.put(owner.substring(owner.lastIndexOf('/') + 1).replace('$', '.'), order);
             }
         }
-        return classPaths.isEmpty() ? null : interleave(text, classPaths);
+        if (orders.isEmpty()) {
+            return null;
+        }
+        String interleaved = interleave(text, orders.keySet());
+        String placed = place(interleaved != null ? interleaved : text, orders);
+        return placed != null ? placed : interleaved;
+    }
+
+    /**
+     * Moves a static block that a decompiler put behind all fields in front of the first field
+     * that the original sets after everything the block deals with.
+     *
+     * @param orders per nesting path, the static fields in the order the original sets them
+     * @return the mended source, or null when no block has to move
+     */
+    static String place(String text, java.util.Map<String, List<String>> orders) {
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        JavaFileObject file = new SimpleJavaFileObject(URI.create("string:///Unit.java"), JavaFileObject.Kind.SOURCE) {
+            @Override public CharSequence getCharContent(boolean ignoreEncodingErrors) {
+                return text;
+            }
+        };
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        // {block start, block end, where it goes}
+        List<int[]> moves = new ArrayList<>();
+        try {
+            JavacTask task = (JavacTask) compiler.getTask(null, null, diagnostics, List.of("-proc:none"), null, List.of(file));
+            SourcePositions positions = Trees.instance(task).getSourcePositions();
+            for (CompilationUnitTree unit : task.parse()) {
+                for (Tree type : unit.getTypeDecls()) {
+                    if (type instanceof ClassTree declared) {
+                        placeIn(text, unit, positions, declared, declared.getSimpleName().toString(), orders, moves);
+                    }
+                }
+            }
+        } catch (IOException | RuntimeException e) {
+            return null;
+        }
+        if (moves.isEmpty()) {
+            return null;
+        }
+        // A block goes to a place in front of it, so from the last block on nothing shifts what is still to do.
+        moves.sort((a, b) -> Integer.compare(b[0], a[0]));
+        StringBuilder out = new StringBuilder(text);
+        int limit = Integer.MAX_VALUE;
+        for (int[] move : moves) {
+            if (move[1] > limit) {
+                continue;
+            }
+            int lineStart = text.lastIndexOf('\n', move[0] - 1) + 1;
+            int from = text.substring(lineStart, move[0]).isBlank() ? lineStart : move[0];
+            int to = move[1] < text.length() && text.charAt(move[1]) == '\n' ? move[1] + 1 : move[1];
+            int targetLine = text.lastIndexOf('\n', move[2] - 1) + 1;
+            int target = text.substring(targetLine, move[2]).isBlank() ? targetLine : move[2];
+            String block = text.substring(from, to);
+            out.delete(from, to);
+            out.insert(target, block.endsWith("\n") ? block : block + "\n");
+            limit = target;
+        }
+        return out.toString();
+    }
+
+    private static void placeIn(String text, CompilationUnitTree unit, SourcePositions positions, ClassTree declared,
+            String path, java.util.Map<String, List<String>> orders, List<int[]> moves) {
+        for (Tree member : declared.getMembers()) {
+            if (member instanceof ClassTree nested) {
+                placeIn(text, unit, positions, nested, path + "." + nested.getSimpleName(), orders, moves);
+            }
+        }
+        List<String> order = orders.get(path);
+        if (order == null || order.isEmpty()) {
+            return;
+        }
+        BlockTree block = null;
+        for (Tree member : declared.getMembers()) {
+            if (member instanceof BlockTree candidate && candidate.isStatic()) {
+                if (block != null) {
+                    return;
+                }
+                block = candidate;
+            }
+        }
+        if (block == null) {
+            return;
+        }
+        int brace = (int) positions.getStartPosition(unit, block);
+        int blockEnd = (int) positions.getEndPosition(unit, block);
+        // Where the block starts depends on the javac: at the keyword or at the brace behind it.
+        int blockStart = brace < 0 ? -1 : text.startsWith("static", brace) ? brace : text.lastIndexOf("static", brace);
+        if (blockStart < 0 || blockEnd <= brace || blockStart < brace && !text.substring(blockStart + 6, brace).isBlank()) {
+            return;
+        }
+        String body = text.substring(brace, blockEnd);
+        int last = -1;
+        for (int i = 0; i < order.size(); i++) {
+            if (Pattern.compile("(?<![\\w$.])" + Pattern.quote(order.get(i)) + "(?![\\w$])").matcher(body).find()) {
+                last = i;
+            }
+        }
+        if (last < 0) {
+            return;
+        }
+        for (Tree member : declared.getMembers()) {
+            if (member instanceof VariableTree field && field.getModifiers().getFlags().contains(Modifier.STATIC)
+                    && field.getInitializer() != null && order.indexOf(field.getName().toString()) > last) {
+                int fieldStart = (int) positions.getStartPosition(unit, field);
+                if (fieldStart >= 0 && fieldStart < blockStart) {
+                    moves.add(new int[] {blockStart, blockEnd, fieldStart});
+                }
+                return;
+            }
+        }
     }
 
     /**
