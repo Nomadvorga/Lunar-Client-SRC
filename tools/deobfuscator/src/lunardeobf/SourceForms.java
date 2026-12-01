@@ -86,8 +86,9 @@ final class SourceForms {
             if (start < 0 || end <= start) {
                 return false;
             }
+            boolean touching = ranges instanceof Touching;
             for (int[] range : ranges) {
-                if (start >= range[0] && end <= range[1]) {
+                if (touching ? start <= range[1] && end >= range[0] : start >= range[0] && end <= range[1]) {
                     return true;
                 }
             }
@@ -111,6 +112,14 @@ final class SourceForms {
             String mended = out.toString();
             return mended.equals(text) ? null : mended;
         }
+    }
+
+    /**
+     * Stretches of a source that a piece of code only has to touch to be meant, where a plain list
+     * means the code inside the stretches: single lines, for a change at one place of a method.
+     */
+    static final class Touching extends ArrayList<int[]> {
+        private static final long serialVersionUID = 1L;
     }
 
     private static Parsed parse(String text) {
@@ -344,13 +353,14 @@ final class SourceForms {
                     AssignmentTree next = statement instanceof ExpressionStatementTree expression
                             && expression.getExpression() instanceof AssignmentTree assignment
                             && (assignment.getExpression() instanceof LiteralTree || assignment.getExpression() instanceof IdentifierTree)
-                            && parsed.within(statement, ranges) ? assignment : null;
+                            && (ranges instanceof Touching || parsed.within(statement, ranges)) ? assignment : null;
                     if (next != null && (run.isEmpty()
                             || parsed.text(run.get(0).getExpression()).equals(parsed.text(next.getExpression())))) {
                         run.add(next);
                         continue;
                     }
-                    if (run.size() > 1) {
+                    // Of single places it is the whole run through one of them that is chained.
+                    if (run.size() > 1 && (!(ranges instanceof Touching) || run.stream().anyMatch(one -> parsed.within(one, ranges)))) {
                         StringBuilder chained = new StringBuilder();
                         for (int i = run.size() - 1; i >= 0; i--) {
                             chained.append(parsed.text(run.get(i).getVariable())).append(" = ");

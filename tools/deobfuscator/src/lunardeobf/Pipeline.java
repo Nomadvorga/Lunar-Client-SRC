@@ -783,6 +783,8 @@ final class Pipeline implements AutoCloseable {
         CompilePool.Outcome outcome;
         ClassDiff.Result result;
         Map<String, ClassNode> compiled = new HashMap<>();
+        /** The class files as javac wrote them, line numbers included. */
+        Map<String, byte[]> files = new HashMap<>();
         String error;
 
         boolean verified() {
@@ -800,8 +802,10 @@ final class Pipeline implements AutoCloseable {
             if (Files.isDirectory(outDir)) {
                 try (Stream<Path> walk = Files.walk(outDir)) {
                     for (Path file : (Iterable<Path>) walk.filter(p -> p.toString().endsWith(".class"))::iterator) {
-                        ClassNode node = ClassDiff.read(Files.readAllBytes(file));
+                        byte[] bytes = Files.readAllBytes(file);
+                        ClassNode node = ClassDiff.read(bytes);
                         evaluation.compiled.put(node.name, node);
+                        evaluation.files.put(node.name, bytes);
                     }
                 }
             }
@@ -977,6 +981,50 @@ final class Pipeline implements AutoCloseable {
         return extraCasts(text, unit, originals, compiled, result).stream().map(place -> new int[] {place.start(), place.end()}).toList();
     }
 
+    /**
+     * The source lines at which the compiled code leaves the original's, one or two per differing
+     * method: the line of the instruction that could not be paired and of the one in front of it.
+     */
+    private static SourceForms.Touching parting(String text, Evaluation evaluation) {
+        SourceForms.Touching places = new SourceForms.Touching();
+        List<Integer> starts = new ArrayList<>();
+        starts.add(0);
+        for (int at = text.indexOf('\n'); at >= 0; at = text.indexOf('\n', at + 1)) {
+            starts.add(at + 1);
+        }
+        Map<String, Map<String, int[]>> lines = new HashMap<>();
+        Set<Integer> seen = new TreeSet<>();
+        for (Map.Entry<List<String>, Integer> parted : evaluation.result.partedAt.entrySet()) {
+            List<String> method = parted.getKey();
+            byte[] bytes = evaluation.files.get(method.get(0));
+            if (bytes == null) {
+                continue;
+            }
+            int[] of = lines.computeIfAbsent(method.get(0), owner -> ClassDiff.lines(bytes)).get(method.get(1) + method.get(2));
+            for (int index = parted.getValue(); of != null && index >= Math.max(0, parted.getValue() - 1); index--) {
+                int line = index < of.length ? of[index] : 0;
+                if (line > 0 && line <= starts.size() && seen.add(line)) {
+                    places.add(new int[] {starts.get(line - 1), line < starts.size() ? starts.get(line) - 1 : text.length()});
+                }
+            }
+        }
+        return places;
+    }
+
+    /** The places {@link #placed} works at, set by the thread that refines a unit. */
+    private final ThreadLocal<SourceForms.Touching> partingNow = new ThreadLocal<>();
+
+    /** Spellings tried at the one place where a method's code leaves the original's, where {@link #refiners} change the method throughout. */
+    private final List<Refiner> placed = List.of(
+            (text, unit, originals, compiled, result) -> SourceForms.compound(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.arrayFills(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, partingNow.get(), true),
+            (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, partingNow.get(), false),
+            (text, unit, originals, compiled, result) -> SourceForms.chain(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.returnChoices(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.hoistTested(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.castChoices(text, partingNow.get()));
+
     /** Where in the source the methods are whose code differs: {start, end} each. */
     private static List<int[]> differing(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {
         List<int[]> ranges = new ArrayList<>();
@@ -1000,39 +1048,24 @@ final class Pipeline implements AutoCloseable {
         Evaluation best = first;
         try {
             Map<String, ClassNode> originals = originals(unit);
-            // A step that helps can open the way for one tried before it, so the list is gone
-            // through again for as long as a round brings the classes closer.
-            boolean closer = true;
-            for (int round = 0; round < 4 && closer && !best.result.matches(); round++) {
-                closer = false;
-                for (Refiner refiner : refiners) {
-                    String text = Files.readString(source, StandardCharsets.UTF_8);
-                    String candidate = refiner.apply(text, unit, originals, best.compiled, best.result);
-                    if (candidate == null || candidate.equals(text)) {
-                        continue;
-                    }
-                    Files.writeString(source, candidate, StandardCharsets.UTF_8);
-                    Evaluation next;
-                    try {
-                        next = compare(unit, release, compile(unit, jdk, release, source, outDir, 3).get(), outDir);
-                    } catch (RuntimeException | java.util.concurrent.ExecutionException e) {
-                        // A spelling that could not be judged must not stay in the file.
-                        Files.writeString(source, text, StandardCharsets.UTF_8);
-                        continue;
-                    }
-                    // Fewer differences, or the same ones with the code agreeing for longer: a method with
-                    // two things wrong still differs after one of them is put right.
-                    if (next.error == null && next.outcome.ok && (next.result.diffCount < best.result.diffCount
-                            || next.result.diffCount == best.result.diffCount
-                            && next.result.pairedBeforeParting > best.result.pairedBeforeParting)) {
-                        best = next;
-                        closer = true;
-                        if (best.result.matches()) {
-                            break;
-                        }
-                    } else {
-                        Files.writeString(source, text, StandardCharsets.UTF_8);
-                    }
+            // Whole methods first, then one place at a time, and the whole methods once more
+            // when the single places changed something.
+            for (int pass = 0; pass < 2 && !best.result.matches(); pass++) {
+                // A step that helps can open the way for one tried before it, so a list is gone
+                // through again for as long as a round brings the classes closer.
+                Evaluation next = best;
+                for (int round = 0; round < 4 && next != null && !best.result.matches(); round++) {
+                    next = closer(refiners, false, unit, jdk, release, source, outDir, originals, best);
+                    best = next != null ? next : best;
+                }
+                Evaluation before = best;
+                next = best;
+                for (int round = 0; round < 16 && next != null && !best.result.matches() && !best.result.partedAt.isEmpty(); round++) {
+                    next = closer(placed, true, unit, jdk, release, source, outDir, originals, best);
+                    best = next != null ? next : best;
+                }
+                if (best == before) {
+                    break;
                 }
             }
         } catch (IOException | RuntimeException e) {
@@ -1041,6 +1074,49 @@ final class Pipeline implements AutoCloseable {
             Thread.currentThread().interrupt();
         }
         return best;
+    }
+
+    /**
+     * One round through a list of refiners, each working on what the ones before it left.
+     *
+     * @param single the refiners work at the places where the code leaves the original's
+     * @return what the source compiles into after the round, or null when no refiner brought it closer
+     */
+    private Evaluation closer(List<Refiner> list, boolean single, String unit, Jdk jdk, int release, Path source, Path outDir,
+            Map<String, ClassNode> originals, Evaluation from) throws IOException, InterruptedException {
+        Evaluation best = from;
+        for (Refiner refiner : list) {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            if (single) {
+                partingNow.set(parting(text, best));
+            }
+            String candidate = refiner.apply(text, unit, originals, best.compiled, best.result);
+            if (candidate == null || candidate.equals(text)) {
+                continue;
+            }
+            Files.writeString(source, candidate, StandardCharsets.UTF_8);
+            Evaluation next;
+            try {
+                next = compare(unit, release, compile(unit, jdk, release, source, outDir, 3).get(), outDir);
+            } catch (RuntimeException | java.util.concurrent.ExecutionException e) {
+                // A spelling that could not be judged must not stay in the file.
+                Files.writeString(source, text, StandardCharsets.UTF_8);
+                continue;
+            }
+            // Fewer differences, or the same ones with the code agreeing for longer: a method with
+            // two things wrong still differs after one of them is put right.
+            if (next.error == null && next.outcome.ok && (next.result.diffCount < best.result.diffCount
+                    || next.result.diffCount == best.result.diffCount
+                    && next.result.pairedBeforeParting > best.result.pairedBeforeParting)) {
+                best = next;
+                if (best.result.matches()) {
+                    break;
+                }
+            } else {
+                Files.writeString(source, text, StandardCharsets.UTF_8);
+            }
+        }
+        return best == from ? null : best;
     }
 
     // ------------------------------------------------------------ mixing decompilers

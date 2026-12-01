@@ -138,6 +138,11 @@ final class ClassDiff {
             return originalNames.getOrDefault(method, method.get(1));
         }
 
+        /**
+         * For a compiled-side method whose code leaves the original's: the number of the compiled
+         * instruction, counted without labels and line marks, at which the two could not be paired.
+         */
+        final Map<List<String>, Integer> partedAt = new HashMap<>();
         /** A difference outside any method body: no method swap can repair it. */
         boolean structural;
 
@@ -196,6 +201,27 @@ final class ClassDiff {
         ClassNode node = new ClassNode();
         new ClassReader(classBytes).accept(node, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
         return node;
+    }
+
+    /** Per method of a class, as name and descriptor: the source line of each instruction, counted as {@link Result#partedAt} counts; 0 for unknown. */
+    static Map<String, int[]> lines(byte[] classBytes) {
+        ClassNode node = new ClassNode();
+        new ClassReader(classBytes).accept(node, ClassReader.SKIP_FRAMES);
+        Map<String, int[]> lines = new HashMap<>();
+        for (MethodNode method : node.methods) {
+            int[] of = new int[method.instructions.size()];
+            int count = 0;
+            int line = 0;
+            for (AbstractInsnNode insn : method.instructions) {
+                if (insn instanceof org.objectweb.asm.tree.LineNumberNode mark) {
+                    line = mark.line;
+                } else if (insn.getOpcode() >= 0) {
+                    of[count++] = line;
+                }
+            }
+            lines.put(method.name + method.desc, Arrays.copyOf(of, count));
+        }
+        return lines;
     }
 
     /** Both maps are keyed by internal class name and hold every class of one compilation unit. */
@@ -1627,6 +1653,9 @@ final class ClassDiff {
         FlowWalk walk = new FlowWalk(fa, fb, Type.getReturnType(ma.desc) == Type.BOOLEAN_TYPE);
         if (!walk.run()) {
             result.pairedBeforeParting += walk.seen.size();
+            if (currentMethod != null && walk.partedAt >= 0) {
+                result.partedAt.put(currentMethod, (int) walk.partedAt);
+            }
             flowProblem = walk.partedAt < 0 ? null : "as a graph the two part at #" + (int) (walk.partedAt >>> 32) + " | #"
                     + (int) walk.partedAt + ": " + describe(ca, (int) (walk.partedAt >>> 32)) + " | " + describe(cb, (int) walk.partedAt);
             restore(memberToCompiled, savedM1);

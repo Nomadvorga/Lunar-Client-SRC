@@ -1027,6 +1027,13 @@ final class SelfTest {
                 + "    Object[] made = (Object[])fresh;\n    made[0] = old[0];\n    return (T[])made;\n  }\n}\n", List.of(new int[] {0, 150}));
         check(retyped != null && retyped.contains("T[] made = (T[])fresh;") && retyped.contains("return made;"),
                 "a local used only through one cast is declared with that type");
+        SourceForms.Touching oneLine = new SourceForms.Touching();
+        String runs = "class ZzFlags {\n  void set(boolean c) {\n    boolean a = true;\n    boolean b = true;\n    boolean d = true;\n"
+                + "    if (c) {\n      a = false;\n      b = false;\n    }\n    b = true;\n    d = true;\n  }\n}\n";
+        oneLine.add(new int[] {runs.indexOf("b = false;"), runs.indexOf("b = false;") + 10});
+        String chainedOnce = SourceForms.chain(runs, oneLine);
+        check(chainedOnce != null && chainedOnce.contains("b = a = false;") && chainedOnce.contains("b = true;\n    d = true;"),
+                "of the runs of equal assignments only the one at the given place is chained");
         String inner = SourceForms.plainInnerCreation("class ZzMap {\n  Object views() {\n    return ZzMap.this.new ZzView(1);\n  }\n}\n",
                 List.of(new int[] {14, 62}));
         check(inner != null && inner.contains("return new ZzView(1);"), "an inner object is made without naming the outer one");

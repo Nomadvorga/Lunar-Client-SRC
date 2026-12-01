@@ -127,8 +127,9 @@ public final class CompileWorker {
         }
         // javac merges identical lambda bodies only when it writes no debug information. The classes
         // to reproduce were built with it, and lost it afterwards.
+        // -g:lines: the line of an instruction tells where in the source the code leaves the original's.
         // -Xpkginfo:always: a package-info.java without annotations that are kept still gives a class.
-        Collections.addAll(options, "-proc:none", "-implicit:none", "-nowarn", "-Xlint:none", "-g:none",
+        Collections.addAll(options, "-proc:none", "-implicit:none", "-nowarn", "-Xlint:none", "-g:lines",
                 "-XDdeduplicateLambdas=false", "-Xpkginfo:always", "-encoding", "UTF-8", "-Xmaxerrs", "200", "-XDsuppressNotes");
         Map<String, StandardJavaFileManager> managers = MANAGERS.get();
         String key = release + (ahead == null ? "" : " " + ahead);
