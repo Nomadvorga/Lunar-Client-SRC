@@ -71,7 +71,7 @@ final class JarRemapper {
                 @Override
                 public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {
                     JarIndex.Member member = info.method(name, descriptor);
-                    boolean bridge = member != null && member.bridgeTargetName != null;
+                    boolean bridge = member != null && (member.bridgeTargetName != null || member.inheritedTargetName != null);
                     return super.visitMethod(bridge ? access | Opcodes.ACC_BRIDGE : access, name, descriptor, signature, exceptions);
                 }
             };

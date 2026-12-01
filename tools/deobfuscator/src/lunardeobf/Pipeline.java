@@ -32,7 +32,7 @@ import org.objectweb.asm.tree.ClassNode;
  */
 final class Pipeline implements AutoCloseable {
     /** Bump when the mapping or comparison rules change, so old ledgers are not trusted. */
-    static final String FORMAT = "8";
+    static final String FORMAT = "9";
 
     final Config config;
     final Consumer<String> out;
@@ -705,6 +705,7 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, differing(text, unit, compiled, result), true),
             (text, unit, originals, compiled, result) -> SourceForms.splitIncrements(text, differing(text, unit, compiled, result), false),
             (text, unit, originals, compiled, result) -> SourceForms.chain(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> SourceForms.returnChoices(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> DeclaredTypes.refine(text, originals, compiled, result));
 
     /** Where in the source the methods are whose code differs: {start, end} each. */
@@ -730,25 +731,32 @@ final class Pipeline implements AutoCloseable {
         Evaluation best = first;
         try {
             Map<String, ClassNode> originals = originals(unit);
-            for (Refiner refiner : refiners) {
-                String text = Files.readString(source, StandardCharsets.UTF_8);
-                String candidate = refiner.apply(text, unit, originals, best.compiled, best.result);
-                if (candidate == null || candidate.equals(text)) {
-                    continue;
-                }
-                Files.writeString(source, candidate, StandardCharsets.UTF_8);
-                Evaluation next = compare(unit, release, compile(unit, jdk, release, source, outDir, 3).get(), outDir);
-                // Fewer differences, or the same ones with the code agreeing for longer: a method with
-                // two things wrong still differs after one of them is put right.
-                if (next.error == null && next.outcome.ok && (next.result.diffCount < best.result.diffCount
-                        || next.result.diffCount == best.result.diffCount
-                        && next.result.pairedBeforeParting > best.result.pairedBeforeParting)) {
-                    best = next;
-                    if (best.result.matches()) {
-                        break;
+            // A step that helps can open the way for one tried before it, so the list is gone
+            // through again for as long as a round brings the classes closer.
+            boolean closer = true;
+            for (int round = 0; round < 4 && closer && !best.result.matches(); round++) {
+                closer = false;
+                for (Refiner refiner : refiners) {
+                    String text = Files.readString(source, StandardCharsets.UTF_8);
+                    String candidate = refiner.apply(text, unit, originals, best.compiled, best.result);
+                    if (candidate == null || candidate.equals(text)) {
+                        continue;
                     }
-                } else {
-                    Files.writeString(source, text, StandardCharsets.UTF_8);
+                    Files.writeString(source, candidate, StandardCharsets.UTF_8);
+                    Evaluation next = compare(unit, release, compile(unit, jdk, release, source, outDir, 3).get(), outDir);
+                    // Fewer differences, or the same ones with the code agreeing for longer: a method with
+                    // two things wrong still differs after one of them is put right.
+                    if (next.error == null && next.outcome.ok && (next.result.diffCount < best.result.diffCount
+                            || next.result.diffCount == best.result.diffCount
+                            && next.result.pairedBeforeParting > best.result.pairedBeforeParting)) {
+                        best = next;
+                        closer = true;
+                        if (best.result.matches()) {
+                            break;
+                        }
+                    } else {
+                        Files.writeString(source, text, StandardCharsets.UTF_8);
+                    }
                 }
             }
         } catch (IOException | RuntimeException | java.util.concurrent.ExecutionException e) {

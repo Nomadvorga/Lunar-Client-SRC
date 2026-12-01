@@ -364,6 +364,40 @@ final class SourceForms {
         return parsed.result();
     }
 
+    /**
+     * {@code return c ? a : b;} as {@code if (c) { return a; } return b;}. With one branch a
+     * primitive and the other its wrapper, the first form takes the value out of the wrapper and
+     * wraps it again, and a decompiler joins two returns into that form.
+     */
+    static String returnChoices(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitBlock(BlockTree node, Void unused) {
+                for (StatementTree statement : node.getStatements()) {
+                    if (!(statement instanceof ReturnTree returned) || returned.getExpression() == null
+                            || !(bare(returned.getExpression()) instanceof ConditionalExpressionTree) || !parsed.within(statement, ranges)) {
+                        continue;
+                    }
+                    String indent = indent(text, parsed.start(statement));
+                    StringBuilder out = new StringBuilder();
+                    ExpressionTree rest = bare(returned.getExpression());
+                    while (rest instanceof ConditionalExpressionTree choice) {
+                        out.append("if (").append(parsed.text(bare(choice.getCondition()))).append(") {\n").append(indent).append("   return ")
+                                .append(parsed.text(choice.getTrueExpression())).append(";\n").append(indent).append("}\n\n").append(indent);
+                        rest = bare(choice.getFalseExpression());
+                    }
+                    out.append("return ").append(parsed.text(rest)).append(";");
+                    parsed.edits.add(new Object[] {parsed.start(statement), parsed.end(statement), out.toString()});
+                }
+                return super.visitBlock(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
     private static String indent(String text, int at) {
         int lineStart = text.lastIndexOf('\n', at - 1) + 1;
         int end = lineStart;

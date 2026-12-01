@@ -208,6 +208,21 @@ final class SelfTest {
                         }
                     }
                     """,
+            "zzdemo/ZzOption.java", """
+                    package zzdemo;
+                    public abstract class ZzOption<T> {
+                        private T zzValue;
+                        public abstract void zzAssign(String text);
+                        public void zzAssign(T value) {
+                            this.zzValue = value;
+                        }
+                        public T zzValue() {
+                            return this.zzValue;
+                        }
+                        public static class ZzText extends ZzOption<String> {
+                        }
+                    }
+                    """,
             "zzdemo/zzinner/ZzHelper.java", """
                     package zzdemo.zzinner;
                     public final class ZzHelper {
@@ -215,6 +230,13 @@ final class SelfTest {
                         }
                         public static double zzRound(double value) {
                             return Math.round(value * 100.0) / 100.0;
+                        }
+                        public static zzdemo.ZzOption<String> zzOption() {
+                            return new zzdemo.ZzOption.ZzText() {
+                                @Override public String zzValue() {
+                                    return "made";
+                                }
+                            };
                         }
                     }
                     """));
@@ -777,6 +799,9 @@ final class SelfTest {
                     float ease(float t) {
                         return --t * t * t + 1.0F;
                     }
+                    Byte pick(boolean plain, boolean other, byte small, Byte boxed) {
+                        return plain ? small : (other ? boxed : null);
+                    }
                 }
                 """;
         everywhere = List.of(new int[] {0, counting.length()});
@@ -790,6 +815,10 @@ final class SelfTest {
                 && after.contains("a[i++] > 0 ? 1 : 0"), "an increment folded into a statement is moved before or behind it");
         check(before != null && before.contains("t--;\n        return t * t * t + 1.0F;") && after.contains("return --t * t * t + 1.0F;"),
                 "a step folded into a returned expression is moved before the return");
+        String choices = SourceForms.returnChoices(counting, everywhere);
+        check(choices != null && choices.contains("if (plain) {\n           return small;\n        }")
+                && choices.contains("if (other) {\n           return boxed;\n        }\n\n        return null;"),
+                "a returned choice becomes one return per branch");
         SourceSplicer members = SourceSplicer.parse("""
                 class ZzCurves {
                     static final Object LINEAR = new Object() {

@@ -363,6 +363,20 @@ final class Mapping {
             }
             for (JarIndex.Info info : index.classes.values()) {
                 for (JarIndex.Member m : info.methods) {
+                    if (m.inheritedTargetName != null) {
+                        // A bridge to an inherited method has that method's name as well.
+                        Integer bridge = methodIndex.get(methodKey(info.name, m.name, m.desc));
+                        Integer target = visibleMethods(m.inheritedTargetOwner, new HashSet<>())
+                                .get(m.inheritedTargetName + Names.params(m.inheritedTargetDesc));
+                        if (bridge != null && target != null) {
+                            union(bridge, target);
+                        } else if (bridge != null && !names.isObf(m.inheritedTargetName)) {
+                            bridgeNames.add(new Object[] {bridge, m.inheritedTargetName});
+                        } else if (target != null && !names.isObf(m.name)) {
+                            bridgeNames.add(new Object[] {target, m.name});
+                        }
+                        continue;
+                    }
                     if (m.bridgeTargetName == null || info.method(m.bridgeTargetName, m.bridgeTargetDesc) == null) {
                         continue;
                     }

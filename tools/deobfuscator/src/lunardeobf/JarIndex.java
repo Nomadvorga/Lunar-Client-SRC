@@ -35,6 +35,14 @@ final class JarIndex {
         /** For a bridge method: name and descriptor of the method it forwards to in the same class. */
         String bridgeTargetName;
         String bridgeTargetDesc;
+        /**
+         * A bridge to an inherited method: where a class inherits a generic method that takes the
+         * place of an abstract one with another erasure, javac adds a method that calls it in the
+         * superclass.
+         */
+        String inheritedTargetOwner;
+        String inheritedTargetName;
+        String inheritedTargetDesc;
 
         Member(String name, String desc, int access) {
             this.name = name;
@@ -255,9 +263,13 @@ final class JarIndex {
                 info.methodsWithExceptions++;
             }
             MethodInsnNode target = bridgeTarget(node, m);
-            if (target != null) {
+            if (target != null && target.owner.equals(node.name)) {
                 member.bridgeTargetName = target.name;
                 member.bridgeTargetDesc = target.desc;
+            } else if (target != null) {
+                member.inheritedTargetOwner = target.owner;
+                member.inheritedTargetName = target.name;
+                member.inheritedTargetDesc = target.desc;
             }
             info.methods.add(member);
         }
@@ -270,7 +282,8 @@ final class JarIndex {
     /**
      * The method a bridge forwards to. The obfuscator drops ACC_BRIDGE and renames the two halves
      * independently, so a bridge is recognised by shape: a synthetic, non-private instance method
-     * that only loads its arguments, calls one method of its own class and returns.
+     * that only loads its arguments, calls one method and returns. The method is one of its own
+     * class, or with a super call one that the class inherits.
      */
     private static MethodInsnNode bridgeTarget(ClassNode node, MethodNode m) {
         if ((m.access & Opcodes.ACC_SYNTHETIC) == 0 || (m.access & (Opcodes.ACC_STATIC | Opcodes.ACC_PRIVATE)) != 0
@@ -290,11 +303,13 @@ final class JarIndex {
             }
             return null;
         }
-        if (call == null || !call.owner.equals(node.name) || call.name.equals(m.name) && call.desc.equals(m.desc)
-                || Type.getArgumentTypes(call.desc).length != Type.getArgumentTypes(m.desc).length) {
+        if (call == null || Type.getArgumentTypes(call.desc).length != Type.getArgumentTypes(m.desc).length) {
             return null;
         }
-        return call;
+        if (call.owner.equals(node.name)) {
+            return call.name.equals(m.name) && call.desc.equals(m.desc) ? null : call;
+        }
+        return call.getOpcode() == Opcodes.INVOKESPECIAL && call.name.charAt(0) != '<' ? call : null;
     }
 
     private static RecordShape recordShape(ClassNode node, Info info) {
