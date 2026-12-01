@@ -676,7 +676,37 @@ final class Pipeline implements AutoCloseable {
 
     /** One round of mending; lambda types first, because javac's other complaints often follow from them. */
     private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
-        return lambdaCasts.apply(source, unit, outcome, () -> originals(unit)) || SourceRepair.apply(source, outcome);
+        return lambdaCasts.apply(source, unit, outcome, () -> originals(unit)) || SourceRepair.apply(source, outcome)
+                || inferLocals(source, outcome);
+    }
+
+    /** Sources whose locals were given inferred types once: a second time finds the same. */
+    private final Set<String> inferredOnce = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /**
+     * For a source javac rejects where a value came out as {@code Object}: the locals a decompiler
+     * declared raw or as Object get the type of what they are set to, as javac infers it.
+     */
+    private boolean inferLocals(Path source, CompilePool.Outcome outcome) {
+        boolean lost = false;
+        for (String[] diagnostic : outcome.diagnostics) {
+            lost |= diagnostic.length > 3 && diagnostic[3] != null && diagnostic[3].contains("java.lang.Object");
+        }
+        // A mix that does not compile is better served by another donor for the method than by other types.
+        if (!lost || source.startsWith(sourceDir(HYBRID)) || !inferredOnce.add(source.toString())) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            String typed = inferredTypes().refine(text, List.of(new int[] {0, text.length()}), true);
+            if (typed == null || typed.equals(text)) {
+                return false;
+            }
+            Files.writeString(source, typed, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     /** The unit's original classes under their new names. */

@@ -72,6 +72,14 @@ final class InferredTypes {
      * program does the work, one source at a time.
      */
     synchronized String refine(String text, List<int[]> ranges) {
+        return refine(text, ranges, false);
+    }
+
+    /**
+     * @param objects also give locals declared as {@code Object} the type of what they are set
+     *        to: for a source javac rejects because a value has lost its type on the way
+     */
+    synchronized String refine(String text, List<int[]> ranges, boolean objects) {
         if (ranges.isEmpty()) {
             return null;
         }
@@ -137,8 +145,14 @@ final class InferredTypes {
                     @Override public Void visitVariable(VariableTree variable, Void unused) {
                         Object[] span = asked.get(count++);
                         TypeMirror type = span == null ? null : trees.getTypeMirror(getCurrentPath());
-                        if (type != null && type.getKind() == TypeKind.DECLARED && !((DeclaredType) type).getTypeArguments().isEmpty()
-                                && ((DeclaredType) type).asElement().getSimpleName().contentEquals((String) span[2])) {
+                        // Arguments that are all Object say less than no arguments: the raw type takes any value.
+                        boolean typed = type != null && type.getKind() == TypeKind.DECLARED && !((DeclaredType) type).getTypeArguments().isEmpty()
+                                && ((DeclaredType) type).asElement().getSimpleName().contentEquals((String) span[2])
+                                && !((DeclaredType) type).getTypeArguments().stream().allMatch(one -> one.toString().equals("java.lang.Object"));
+                        boolean found = objects && type != null && span[2].equals("Object")
+                                && (type.getKind() == TypeKind.DECLARED || type.getKind() == TypeKind.TYPEVAR || type.getKind() == TypeKind.ARRAY)
+                                && !type.toString().equals("java.lang.Object");
+                        if (typed || found) {
                             String written = type.toString();
                             if (!written.contains("capture") && !written.contains("&") && !written.contains("@")
                                     && !written.contains("<any>") && !written.contains("<none>") && !written.contains("<anonymous")) {
