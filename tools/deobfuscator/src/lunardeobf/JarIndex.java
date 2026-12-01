@@ -367,9 +367,23 @@ final class JarIndex {
                     found.add(info.method(m.name, m.desc));
                 }
             }
+            if (found.isEmpty()) {
+                String written = shape.recipeNames == null ? fieldName : shape.recipeNames.get(i);
+                writtenAccessor(node, info, written, fieldDesc, found);
+            }
             shape.accessors.add(found);
         }
         return shape;
+    }
+
+    /** An accessor written by hand may compute its value; then only its name tells which component it reads. */
+    private static void writtenAccessor(ClassNode node, Info info, String component, String fieldDesc, List<Member> found) {
+        for (MethodNode m : node.methods) {
+            if ((m.access & (Opcodes.ACC_STATIC | Opcodes.ACC_ABSTRACT)) == 0 && m.name.equals(component)
+                    && m.desc.equals("()" + fieldDesc)) {
+                found.add(info.method(m.name, m.desc));
+            }
+        }
     }
 
     private static boolean isTrivialGetter(MethodNode m, String owner, String fieldName, String fieldDesc) {

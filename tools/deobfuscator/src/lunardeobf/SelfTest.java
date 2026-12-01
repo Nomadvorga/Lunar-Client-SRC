@@ -322,6 +322,7 @@ final class SelfTest {
             lambdaCasts(temp);
             localTypes();
             sourceForms();
+            rejectedCasts();
             staticInit();
             concatConversion(temp);
             declaredTypes(temp);
@@ -945,6 +946,29 @@ final class SelfTest {
     }
 
     /** The other spellings of a compound assignment and of a filled array. */
+    private static void rejectedCasts() {
+        String half = SourceRepair.withoutHalfCasts("class ZzHalf {\n  Object f = (java.util.function.Function<Object, >)x -> x;\n}\n");
+        check(half != null && half.contains("Object f = x -> x;"), "a cast with a type argument left out goes");
+        check(SourceRepair.withoutHalfCasts("class ZzWhole {\n  Object f = (java.util.Map<Object, String>)null;\n}\n") == null,
+                "a cast with all its type arguments stays");
+        String call = "f(a, g(b, \"),\") + h[1], c);";
+        check(SourceRepair.expressionEnd(call, 5) == call.indexOf(", c") && SourceRepair.expressionEnd("x::y)", 0) == 4,
+                "an argument without an end position reaches up to what separates it from the next");
+        InferredTypes types = new InferredTypes(List.of());
+        String wrong = "import java.util.*;\nimport java.util.function.*;\nclass ZzWrong<O, E> {\n  BiFunction<O, E, O> combiner;\n"
+                + "  <T> Optional<O> both(Optional<O> first, Optional<E> second) {\n"
+                + "    return first.flatMap(a -> second.map(b -> (T)this.combiner.apply((O)a, (E)b)));\n  }\n}\n";
+        String uncast = types.withoutRejectedCasts(wrong, List.of(new int[] {wrong.indexOf("return"), wrong.indexOf("  }\n}")}));
+        check(uncast != null && uncast.contains("second.map(b -> this.combiner.apply("),
+                "a cast to a type variable that contradicts what javac infers goes");
+        String raw = "import java.util.*;\nimport java.util.function.*;\nclass ZzRaw<A> {\n"
+                + "  <B> Optional<List<B>> each(Optional<A> value, Function<? super A, ? extends Optional<? extends B>> f) {\n"
+                + "    return value.flatMap(a -> ((Optional)f.apply(a)).map(b -> List.of((B)b)));\n  }\n}\n";
+        String received = types.withoutRawReceiverCasts(raw, List.of(new int[] {0, raw.length()}));
+        check(received != null && received.contains("(f.apply(a)).map(b -> List.of((B)b))"),
+                "a cast to the raw type of a value a method is called on goes");
+    }
+
     private static void sourceForms() {
         String decompiled = """
                 class ZzForms {
@@ -1027,6 +1051,48 @@ final class SelfTest {
                 + "    Object[] made = (Object[])fresh;\n    made[0] = old[0];\n    return (T[])made;\n  }\n}\n", List.of(new int[] {0, 150}));
         check(retyped != null && retyped.contains("T[] made = (T[])fresh;") && retyped.contains("return made;"),
                 "a local used only through one cast is declared with that type");
+        String loopTyped = SourceForms.castLocals("class ZzNames {\n  static int count(String[] names) {\n    int n = 0;\n"
+                + "    for (Object name : names) {\n      n += ((String)name).length();\n    }\n    return n;\n  }\n}\n",
+                List.of(new int[] {0, 160}));
+        check(loopTyped != null && loopTyped.contains("for (String name : names)") && loopTyped.contains("n += (name).length();"),
+                "a loop variable used only through one cast is declared with that type");
+        String forms = "class ZzForms {\n  int next;\n  enum Kind { A, B }\n"
+                + "  int take() {\n    int taken = this.next++;\n    return taken;\n  }\n"
+                + "  void each(java.util.List<String> out, java.util.Optional<String> word) {\n    word.ifPresent(x -> out.add(x));\n  }\n"
+                + "  Integer boxed(Object value) {\n    return (Integer)value;\n  }\n"
+                + "  double share(long used) {\n    return used / 1.0737418E9F;\n  }\n"
+                + "  int rank(Kind kind) {\n    return switch (kind) {\n      case A -> 1;\n      default -> kind.ordinal() - 2;\n    };\n  }\n"
+                + "  int total(java.util.Map<String, String> map) {\n    int n = 0;\n    for (String key : map.keySet()) {\n"
+                + "      n += key.length();\n    }\n    return n;\n  }\n}\n";
+        List<int[]> allForms = List.of(new int[] {0, forms.length()});
+        String taken = SourceForms.splitIncrements(forms, allForms, false);
+        check(taken != null && taken.contains("int taken = this.next;\n    this.next++;"),
+                "a field counted inside a declaration is counted after it");
+        String referred = SourceForms.boundReferences(forms, allForms);
+        check(referred != null && referred.contains("word.ifPresent(out::add);"), "a lambda that only passes its arguments on is written as a method reference");
+        String unboxed = SourceForms.unboxedCasts(forms, allForms);
+        check(unboxed != null && unboxed.contains("return (int)value;"), "a cast to a wrapper is written as a cast to its primitive");
+        String doubled = SourceForms.doubleLiterals(forms, allForms);
+        check(doubled != null && doubled.contains("return used / 1.073741824E9;"), "a float literal is written as the double of the same value");
+        String switched = SourceForms.switchStatements(forms, allForms);
+        check(switched != null && switched.contains("int chosen1;\n    switch (kind) {") && switched.contains("case A -> chosen1 = 1;")
+                && switched.contains("default -> chosen1 = kind.ordinal() - 2;") && switched.contains("}\n    return chosen1;"),
+                "a returned switch expression is written as a switch statement that sets a variable");
+        String iterated = SourceForms.hoistIterated(forms, allForms, "java.util.Collection");
+        check(iterated != null && iterated.contains("java.util.Collection<String> iterated1 = map.keySet();\n    for (String key : iterated1) {"),
+                "a collection made in a loop header gets a variable of its own");
+        String testedOnce = SourceForms.assignInTests("class ZzLink {\n  ZzLink next;\n  ZzLink last() {\n    ZzLink at = this;\n"
+                + "    while (true) {\n      ZzLink after = at.next;\n      if (at.next == null) {\n        return at;\n      }\n"
+                + "      at = after;\n    }\n  }\n}\n", List.of(new int[] {0, 200}));
+        check(testedOnce != null && testedOnce.contains("ZzLink after;\n      if ((after = at.next) == null) {"),
+                "a value stored and then read again for a test is stored inside the test");
+        String countedFirst = SourceForms.countBeforeTests("class ZzEvery {\n  int third(boolean all, int n) {\n    int hits = 0;\n"
+                + "    if (all || ++n % 3 == 0) {\n      hits++;\n    }\n    return hits + n;\n  }\n}\n", List.of(new int[] {0, 140}));
+        check(countedFirst != null && countedFirst.contains("n++;\n    if (all || n % 3 == 0) {"),
+                "a counter raised behind || in a test is raised in front of the test");
+        String unset = LocalTypes.widenUnset("class ZzStep {\n  int walk(int way) {\n    byte step;\n    if (way > 0) {\n      step = 2;\n"
+                + "    } else {\n      step = 4;\n    }\n    step += way;\n    return step;\n  }\n}\n");
+        check(unset != null && unset.contains("int step;"), "a small local declared without a value and counted later is an int");
         SourceForms.Touching oneLine = new SourceForms.Touching();
         String runs = "class ZzFlags {\n  void set(boolean c) {\n    boolean a = true;\n    boolean b = true;\n    boolean d = true;\n"
                 + "    if (c) {\n      a = false;\n      b = false;\n    }\n    b = true;\n    d = true;\n  }\n}\n";
@@ -1034,6 +1100,81 @@ final class SelfTest {
         String chainedOnce = SourceForms.chain(runs, oneLine);
         check(chainedOnce != null && chainedOnce.contains("b = a = false;") && chainedOnce.contains("b = true;\n    d = true;"),
                 "of the runs of equal assignments only the one at the given place is chained");
+        String placedForms = """
+                class ZzForms {
+                    void run(int[] a, byte[] b, Integer boxed, String s, int n) {
+                        a[n] += 3;
+                        b[n] = (byte)(b[n] | n << 2);
+                        boxed = boxed - 1;
+                        float x = 0.0F;
+                        float y = 0.0F;
+                        char c = s.charAt(0);
+                        System.out.println((char)c);
+                        int old = n;
+                        n++;
+                        int t = n++;
+                        b[t] = (byte)(b[t] ^ 1);
+                        n--;
+                        a[0] = s.indexOf(120, n);
+                        a[n++] -= 1;
+                    }
+                }
+                """;
+        everywhere = List.of(new int[] {0, placedForms.length()});
+        String expanded = PlacedForms.expand(placedForms, everywhere);
+        check(expanded != null && expanded.contains("a[n] = a[n] + 3;") && expanded.contains("a[n++] -= 1;"),
+                "a compound assignment is written out where its target can be read twice");
+        String narrowed = PlacedForms.compoundNarrow(placedForms, everywhere);
+        check(narrowed != null && narrowed.contains("b[n] |= n << 2;"), "an operation narrowed back into its own target becomes a compound assignment");
+        String stepped = PlacedForms.counted(placedForms, everywhere);
+        check(stepped != null && stepped.contains("boxed--;"), "taking one off a variable becomes a decrement");
+        String declared = PlacedForms.chainDeclared(placedForms, everywhere);
+        check(declared != null && declared.contains("float y;\n        float x;\n        y = x = 0.0F;\n"),
+                "locals that start with the same constant become one chained assignment");
+        String widened = PlacedForms.widenCast(placedForms, everywhere);
+        check(widened != null && widened.contains("int c = s.charAt(0);") && widened.contains("println((char)c);"),
+                "a local cast to its own narrow type is declared int");
+        String folded = PlacedForms.foldSteps(placedForms, everywhere);
+        check(folded != null && folded.contains("int old = n++;\n") && folded.contains("b[n++] ^= 1;\n") && !folded.contains("int t"),
+                "a counter's step and an index of its own are folded into the statement beside them");
+        String prefixed = PlacedForms.foldPrefix(placedForms, everywhere);
+        check(prefixed != null && prefixed.contains("a[0] = s.indexOf(120, --n);") && prefixed.contains("n++;\n        int t = n++;"),
+                "a step in front of a statement moves to the one place that reads the counter");
+        String added = PlacedForms.uncounted(placedForms, everywhere);
+        check(added != null && added.contains("n = n + 1;\n        int t = n++;") && added.contains("n = n - 1;"),
+                "a step that stands alone is written as an addition");
+        String later = PlacedForms.constantLater("class ZzTable {\n  static int[][] TABLE;\n  static {\n    int[] sizes = new int[]{2, 8};\n"
+                + "    TABLE = new int[17][2];\n    int more = sizes.length;\n    TABLE[0][0] = more;\n  }\n}\n", List.of(new int[] {0, 160}));
+        check(later != null && later.contains("TABLE = new int[17][2];\n    int[] sizes = new int[]{2, 8};\n    int more = sizes.length;\n    TABLE[0][0] = more;"),
+                "a local made of constants moves behind a statement that does not name it");
+        String choices2 = "class ZzMode {\n  char mode;\n  String set(Object o, int top, java.io.DataInput in) throws java.io.IOException {\n"
+                + "    this.mode = (char)(top == 0 ? 100 : (o == null ? 97 : 107));\n    short count = in.readShort();\n"
+                + "    return \"found \" + count + \" of them\";\n  }\n}\n";
+        String leaves = PlacedForms.castLeaves(choices2, List.of(new int[] {0, choices2.length()}));
+        check(leaves != null && leaves.contains("this.mode = ((top == 0 ? (char)100 : (o == null ? (char)97 : (char)107)));"),
+                "a narrowing cast around a choice moves onto each of its values");
+        String joinedInt = PlacedForms.widenJoined(choices2, List.of(new int[] {0, choices2.length()}));
+        check(joinedInt != null && joinedInt.contains("int count = in.readShort();") && joinedInt.contains("char mode;"),
+                "a narrow local joined to a text is declared int");
+        String flags = "class ZzSend {\n  void send(boolean last, byte[] out) {\n    int flags = last ? 4 : 0;\n    out[0] = (byte)flags;\n  }\n}\n";
+        String narrowedLocal = PlacedForms.narrowCast(flags, List.of(new int[] {0, flags.length()}));
+        check(narrowedLocal != null && narrowedLocal.contains("byte flags = (last ? (byte)4 : (byte)0);")
+                && PlacedForms.narrowCast(flags.replace("4 : 0", "400 : 0"), List.of(new int[] {0, flags.length() + 2})) == null && PlacedForms.widenCast(flags, List.of(new int[] {0, flags.length()})) == null,
+                "an int local cast to a narrow type is declared with that type");
+        String testedStep = "class ZzMark {\n  int back(int[] a, int n, int limit) {\n    if (limit - --n > a[0]) {\n      return n;\n    }\n    return 0;\n  }\n}\n";
+        String stepFirst = SourceForms.splitIncrements(testedStep, List.of(new int[] {0, testedStep.length()}), true);
+        check(stepFirst != null && stepFirst.contains("n--;\n    if (limit - n > a[0]) {")
+                && SourceForms.splitIncrements(testedStep, List.of(new int[] {0, testedStep.length()}), false) == null,
+                "a step folded into a tested condition is moved before the test, never behind it");
+        check(PlacedForms.expand(placedForms, List.of()) == null && PlacedForms.foldSteps(placedForms, List.of()) == null, "nothing changes outside the given ranges");
+        String joined = "class ZzJoin {\n  String join(java.util.ArrayList parts) {\n"
+                + "    return String.join(\"$\", parts.toArray(new StringBuilder[0]));\n  }\n}\n";
+        CompilePool.Outcome rejected = new CompilePool.Outcome(false, 1, "compiler.err.cant.apply.symbols", "");
+        rejected.diagnostics.add(new String[] {"compiler.err.cant.apply.symbols", Integer.toString(joined.indexOf("String.join")),
+                Integer.toString(joined.indexOf("String.join") + 11), "no suitable method found for join(java.lang.String,java.lang.Object[])"});
+        String castArray = RawArrays.cast(joined, rejected);
+        check(castArray != null && castArray.contains("String.join(\"$\", ((StringBuilder[])parts.toArray(new StringBuilder[0])));")
+                && RawArrays.cast(castArray, rejected) == null, "an array made from a raw list is cast to the type of the array passed in");
         String inner = SourceForms.plainInnerCreation("class ZzMap {\n  Object views() {\n    return ZzMap.this.new ZzView(1);\n  }\n}\n",
                 List.of(new int[] {14, 62}));
         check(inner != null && inner.contains("return new ZzView(1);"), "an inner object is made without naming the outer one");

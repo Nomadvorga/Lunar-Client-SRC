@@ -102,6 +102,7 @@ final class ClassDiff {
     static final String REPEATED_LOAD = "repeated-load";
     static final String ANNOTATION_RETENTION = "annotation-retention";
     static final String CONCAT_CONVERSION = "concat-conversion";
+    static final String LOCAL_TYPE_CLASSES = "local-type-inner-classes";
 
     /** What the comparison may assume about how the unit was compiled and about classes outside it. */
     static final class Rules {
@@ -825,8 +826,33 @@ final class ClassDiff {
             onlyA.removeAll(sb);
             Set<String> onlyB = new TreeSet<>(sb);
             onlyB.removeAll(sa);
+            if (onlyB.isEmpty() && namedElsewhere(a, sb)) {
+                tolerate(LOCAL_TYPE_CLASSES);
+                return;
+            }
             diff("inner-classes", "InnerClasses entries only in original " + onlyA + ", only in compiled " + onlyB);
         }
+    }
+
+    /**
+     * Whether every InnerClasses entry the original has beyond the given ones is about a member
+     * class of another class that this class is not nested in. javac writes such an entry for a
+     * class named only in the generic type of a local variable when it writes the variable tables
+     * ({@code -g}); the tables are gone from the original and the entry stayed. The JVM reads from
+     * this attribute only the entries for the class itself and for its own members.
+     */
+    private static boolean namedElsewhere(ClassNode original, Set<String> compiled) {
+        for (InnerClassNode inner : original.innerClasses) {
+            int access = inner.access;
+            if (compiled.contains(inner.name + " outer=" + inner.outerName + " inner=" + inner.innerName + " " + hex(access))) {
+                continue;
+            }
+            if (inner.outerName == null || inner.innerName == null || inner.name.equals(original.name)
+                    || inner.outerName.equals(original.name) || original.name.startsWith(inner.name + "$")) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** @param anonymousMask flag bits to leave out for anonymous classes */

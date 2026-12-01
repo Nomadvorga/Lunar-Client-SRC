@@ -49,13 +49,13 @@ final class SourceForms {
     private SourceForms() {
     }
 
-    private static final Map<Tree.Kind, String> OPERATORS = Map.ofEntries(
+    static final Map<Tree.Kind, String> OPERATORS = Map.ofEntries(
             Map.entry(Tree.Kind.PLUS, "+"), Map.entry(Tree.Kind.MINUS, "-"), Map.entry(Tree.Kind.MULTIPLY, "*"),
             Map.entry(Tree.Kind.DIVIDE, "/"), Map.entry(Tree.Kind.REMAINDER, "%"), Map.entry(Tree.Kind.AND, "&"),
             Map.entry(Tree.Kind.OR, "|"), Map.entry(Tree.Kind.XOR, "^"), Map.entry(Tree.Kind.LEFT_SHIFT, "<<"),
             Map.entry(Tree.Kind.RIGHT_SHIFT, ">>"), Map.entry(Tree.Kind.UNSIGNED_RIGHT_SHIFT, ">>>"));
 
-    private static final class Parsed {
+    static final class Parsed {
         final String text;
         final CompilationUnitTree unit;
         final SourcePositions positions;
@@ -122,7 +122,7 @@ final class SourceForms {
         private static final long serialVersionUID = 1L;
     }
 
-    private static Parsed parse(String text) {
+    static Parsed parse(String text) {
         JavaFileObject file = new SimpleJavaFileObject(URI.create("string:///Unit.java"), JavaFileObject.Kind.SOURCE) {
             @Override public CharSequence getCharContent(boolean ignoreEncodingErrors) {
                 return text;
@@ -143,7 +143,7 @@ final class SourceForms {
         return null;
     }
 
-    private static ExpressionTree bare(ExpressionTree tree) {
+    static ExpressionTree bare(ExpressionTree tree) {
         while (tree instanceof ParenthesizedTree wrapped) {
             tree = wrapped.getExpression();
         }
@@ -177,7 +177,7 @@ final class SourceForms {
         return parsed.result();
     }
 
-    private static String squeeze(String text) {
+    static String squeeze(String text) {
         return text.replaceAll("\\s+", "");
     }
 
@@ -260,8 +260,10 @@ final class SourceForms {
     }
 
     /**
-     * {@code x = a[++i];} as {@code ++i; x = a[i];} and {@code return --t * t;} as {@code --t; return t * t;},
-     * or with {@code prefix} false {@code x = a[i++];} as {@code x = a[i]; i++;}. A decompiler folds a counter's increment into the statement next to
+     * {@code x = a[++i];} as {@code ++i; x = a[i];}, {@code return --t * t;} as {@code --t; return t * t;}
+     * and {@code if (a[++i] > 0)} as {@code i++; if (a[i] > 0)},
+     * or with {@code prefix} false {@code x = a[i++];} as {@code x = a[i]; i++;} and {@code int x = this.n++;} as
+     * {@code int x = this.n; this.n++;}. A decompiler folds a counter's increment into the statement next to
      * it; javac then increments in the middle of that statement instead of before or after it.
      */
     static String splitIncrements(String text, List<int[]> ranges, boolean prefix) {
@@ -274,7 +276,8 @@ final class SourceForms {
                 for (StatementTree statement : node.getStatements()) {
                     Tree body = statement instanceof ExpressionStatementTree expression ? expression.getExpression()
                             : statement instanceof VariableTree variable ? variable.getInitializer()
-                            : statement instanceof ReturnTree returned && prefix ? returned.getExpression() : null;
+                            : statement instanceof ReturnTree returned && prefix ? returned.getExpression()
+                            : statement instanceof IfTree tested && prefix ? tested.getCondition() : null;
                     if (body == null || !parsed.within(statement, ranges)) {
                         continue;
                     }
@@ -286,7 +289,9 @@ final class SourceForms {
                             if (kind == Tree.Kind.PREFIX_INCREMENT || kind == Tree.Kind.PREFIX_DECREMENT
                                     || kind == Tree.Kind.POSTFIX_INCREMENT || kind == Tree.Kind.POSTFIX_DECREMENT) {
                                 boolean before = kind == Tree.Kind.PREFIX_INCREMENT || kind == Tree.Kind.PREFIX_DECREMENT;
-                                if (before == prefix && unary.getExpression() instanceof IdentifierTree && unary != body) {
+                                // A field is split off only where the count is all that a declaration holds.
+                                if (before == prefix && (unary != body ? unary.getExpression() instanceof IdentifierTree
+                                        : statement instanceof VariableTree && counter(unary.getExpression()))) {
                                     counted.add(unary);
                                 } else {
                                     unsafe[0] = true;
@@ -333,6 +338,12 @@ final class SourceForms {
             }
         }.scan(parsed.unit, null);
         return parsed.result();
+    }
+
+    /** A variable or a field of this object: reading it twice is reading it once. */
+    private static boolean counter(ExpressionTree tree) {
+        return tree instanceof IdentifierTree || tree instanceof MemberSelectTree select
+                && select.getExpression() instanceof IdentifierTree owner && owner.getName().contentEquals("this");
     }
 
     /**
@@ -540,7 +551,14 @@ final class SourceForms {
             List<int[]> here = List.of(range);
             Map<String, List<VariableTree>> declared = new java.util.HashMap<>();
             Map<String, List<com.sun.source.tree.TypeCastTree>> casts = new java.util.LinkedHashMap<>();
+            // A loop's variable has no value written beside it: the elements must be of the type already.
+            Set<VariableTree> looped = new java.util.HashSet<>();
             new TreeScanner<Void, Void>() {
+                @Override public Void visitEnhancedForLoop(com.sun.source.tree.EnhancedForLoopTree loop, Void unused) {
+                    looped.add(loop.getVariable());
+                    return super.visitEnhancedForLoop(loop, unused);
+                }
+
                 @Override public Void visitVariable(VariableTree variable, Void unused) {
                     if (parsed.within(variable, here)) {
                         declared.computeIfAbsent(variable.getName().toString(), k -> new ArrayList<>()).add(variable);
@@ -559,20 +577,21 @@ final class SourceForms {
             for (Map.Entry<String, List<com.sun.source.tree.TypeCastTree>> entry : casts.entrySet()) {
                 List<VariableTree> found = declared.get(entry.getKey());
                 VariableTree variable = found == null || found.size() != 1 ? null : found.get(0);
-                if (variable == null || variable.getInitializer() == null || variable.getType() == null || parsed.start(variable.getType()) < 0) {
+                if (variable == null || variable.getInitializer() == null && !looped.contains(variable) || variable.getType() == null
+                        || parsed.start(variable.getType()) < 0) {
                     continue;
                 }
                 String wanted = parsed.text(entry.getValue().get(0).getType());
                 // The cast in front of a loop's collection is one the mending puts there.
-                if (wanted.equals(parsed.text(variable.getType())) || wanted.startsWith("Iterable<")
+                if (wanted.equals(parsed.text(variable.getType())) || wanted.equals("Iterable") || wanted.startsWith("Iterable<")
                         || !entry.getValue().stream().allMatch(cast -> parsed.text(cast.getType()).equals(wanted))) {
                     continue;
                 }
                 parsed.edits.add(new Object[] {parsed.start(variable.getType()), parsed.end(variable.getType()), wanted});
-                ExpressionTree value = bare(variable.getInitializer());
+                ExpressionTree value = variable.getInitializer() == null ? null : bare(variable.getInitializer());
                 if (value instanceof com.sun.source.tree.TypeCastTree made) {
                     parsed.edits.add(new Object[] {parsed.start(made.getType()), parsed.end(made.getType()), wanted});
-                } else if (value.getKind() != Tree.Kind.NULL_LITERAL) {
+                } else if (value != null && value.getKind() != Tree.Kind.NULL_LITERAL) {
                     parsed.edits.add(new Object[] {parsed.start(variable.getInitializer()), parsed.end(variable.getInitializer()),
                             "(" + wanted + ")(" + parsed.text(variable.getInitializer()) + ")"});
                 }
@@ -631,6 +650,319 @@ final class SourceForms {
                             "var " + name + " = " + parsed.text(bare(value)) + ";\n" + indent(text, parsed.start(statement))
                                     + text.substring(parsed.start(statement), parsed.start(value)) + name
                                     + text.substring(parsed.end(value), parsed.end(tested.getCondition()))});
+                }
+                return super.visitBlock(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /**
+     * {@code x -> target.call(x)} as {@code target::call}. A reference to a method javac cannot hand
+     * over directly, one with a variable number of arguments for example, compiles into a hidden
+     * method like the lambda's, but checks the target for null where the reference is made.
+     */
+    static String boundReferences(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        // A lambda in a call chain has no line of its own in the class file: its statement is the place.
+        java.util.ArrayDeque<Tree> statements = new java.util.ArrayDeque<>();
+        new TreeScanner<Void, Void>() {
+            @Override public Void scan(Tree tree, Void unused) {
+                boolean statement = tree instanceof StatementTree && !(tree instanceof BlockTree);
+                if (statement) {
+                    statements.push(tree);
+                }
+                super.scan(tree, unused);
+                if (statement) {
+                    statements.pop();
+                }
+                return null;
+            }
+
+            @Override public Void visitLambdaExpression(LambdaExpressionTree node, Void unused) {
+                if (node.getBodyKind() == LambdaExpressionTree.BodyKind.EXPRESSION
+                        && parsed.within(statements.isEmpty() ? node : statements.peek(), ranges)
+                        && bare((ExpressionTree) node.getBody()) instanceof MethodInvocationTree call
+                        && call.getTypeArguments().isEmpty() && call.getMethodSelect() instanceof MemberSelectTree select
+                        && call.getArguments().size() == node.getParameters().size()) {
+                    List<String> names = new ArrayList<>();
+                    node.getParameters().forEach(parameter -> names.add(parameter.getName().toString()));
+                    boolean same = fixedTarget(select.getExpression(), names);
+                    for (int i = 0; same && i < names.size(); i++) {
+                        same = bare(call.getArguments().get(i)) instanceof IdentifierTree argument
+                                && argument.getName().contentEquals(names.get(i));
+                    }
+                    if (same) {
+                        parsed.edits.add(new Object[] {parsed.start(node), parsed.end(node),
+                                parsed.text(select.getExpression()) + "::" + select.getIdentifier()});
+                    }
+                }
+                return super.visitLambdaExpression(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /** Whether an expression is a variable or a chain of fields that names none of the given parameters. */
+    private static boolean fixedTarget(ExpressionTree tree, List<String> parameters) {
+        while (tree instanceof MemberSelectTree select) {
+            tree = select.getExpression();
+        }
+        return tree instanceof IdentifierTree name && !parameters.contains(name.getName().toString())
+                && !name.getName().contentEquals("super");
+    }
+
+    private static final Map<String, String> UNBOXED = Map.of("Boolean", "boolean", "Byte", "byte", "Short", "short",
+            "Character", "char", "Integer", "int", "Long", "long", "Float", "float", "Double", "double");
+
+    /**
+     * {@code (Integer)x} as {@code (int)x}. Where an {@code Integer} is wanted, the second form
+     * takes the number out of the object and wraps it again; a decompiler writes the first for both.
+     */
+    static String unboxedCasts(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitTypeCast(com.sun.source.tree.TypeCastTree node, Void unused) {
+                String plain = UNBOXED.get(parsed.text(node.getType()));
+                if (plain != null && parsed.within(node, ranges)) {
+                    parsed.edits.add(new Object[] {parsed.start(node.getType()), parsed.end(node.getType()), plain});
+                }
+                return super.visitTypeCast(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /**
+     * {@code n / 1.0737418E9F} as {@code n / 1.073741824E9}. A decompiler writes a {@code double}
+     * that a {@code float} holds exactly as the shorter {@code float}; beside a whole number
+     * the calculation is then made in {@code float}.
+     */
+    static String doubleLiterals(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitLiteral(LiteralTree node, Void unused) {
+                if (node.getKind() == Tree.Kind.FLOAT_LITERAL && node.getValue() instanceof Float value
+                        && !value.isNaN() && !value.isInfinite() && parsed.within(node, ranges)) {
+                    parsed.edits.add(new Object[] {parsed.start(node), parsed.end(node), Double.toString(value.doubleValue())});
+                }
+                return super.visitLiteral(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /**
+     * {@code for (T x : call())} as {@code List<T> iterated1 = call(); for (T x : iterated1)}, with the
+     * given collection type. A decompiler moves a collection that is only looped over into the loop;
+     * the loop then asks the call's own type for the iterator, not the variable's.
+     */
+    static String hoistIterated(String text, List<int[]> ranges, String collection) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        int[] count = {0};
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitBlock(BlockTree node, Void unused) {
+                for (StatementTree statement : node.getStatements()) {
+                    if (statement instanceof com.sun.source.tree.EnhancedForLoopTree loop
+                            && bare(loop.getExpression()) instanceof MethodInvocationTree
+                            && loop.getVariable().getType() != null && parsed.start(loop.getVariable().getType()) >= 0
+                            && !(loop.getVariable().getType() instanceof com.sun.source.tree.PrimitiveTypeTree)
+                            && parsed.within(loop.getExpression(), ranges)) {
+                        String name;
+                        do {
+                            name = "iterated" + ++count[0];
+                        } while (text.contains(name));
+                        parsed.edits.add(new Object[] {parsed.start(loop.getExpression()), parsed.end(loop.getExpression()), name});
+                        parsed.edits.add(new Object[] {parsed.start(statement), parsed.start(statement), collection + "<"
+                                + parsed.text(loop.getVariable().getType()) + "> " + name + " = " + parsed.text(loop.getExpression())
+                                + ";\n" + indent(text, parsed.start(statement))});
+                    }
+                }
+                return super.visitBlock(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /**
+     * {@code return switch (x) { case A -> 1; default -> 2; };} as a variable that every case of a
+     * switch statement assigns, returned after it, and the same for {@code T v = switch ...}. The
+     * statement stores the value in each case; the expression stores or returns it once, after all of them.
+     */
+    static String switchStatements(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        int[] count = {0};
+        new TreeScanner<Void, String>() {
+            @Override public Void visitMethod(com.sun.source.tree.MethodTree node, String returned) {
+                return super.visitMethod(node, node.getReturnType() == null ? null : parsed.text(node.getReturnType()));
+            }
+
+            @Override public Void visitLambdaExpression(LambdaExpressionTree node, String returned) {
+                return super.visitLambdaExpression(node, null);
+            }
+
+            @Override public Void visitBlock(BlockTree node, String returned) {
+                for (StatementTree statement : node.getStatements()) {
+                    ExpressionTree value = statement instanceof ReturnTree made ? made.getExpression()
+                            : statement instanceof VariableTree variable ? variable.getInitializer() : null;
+                    if (value == null || !(bare(value) instanceof com.sun.source.tree.SwitchExpressionTree chosen)
+                            || !parsed.within(statement, ranges)) {
+                        continue;
+                    }
+                    String name;
+                    String head;
+                    String tail = "";
+                    if (statement instanceof VariableTree variable) {
+                        name = variable.getName().toString();
+                        head = text.substring(parsed.start(statement), parsed.start(value)).replaceFirst("\\s*=\\s*$", ";");
+                    } else if (returned != null && !returned.equals("void")) {
+                        do {
+                            name = "chosen" + ++count[0];
+                        } while (text.contains(name));
+                        head = returned + " " + name + ";";
+                        tail = "\n" + indent(text, parsed.start(statement)) + "return " + name + ";";
+                    } else {
+                        continue;
+                    }
+                    boolean plain = true;
+                    List<Object[]> assigned = new ArrayList<>();
+                    for (com.sun.source.tree.CaseTree arm : chosen.getCases()) {
+                        if (arm.getBody() instanceof ExpressionTree result) {
+                            assigned.add(new Object[] {parsed.start(result), parsed.start(result), name + " = "});
+                        } else {
+                            plain &= arm.getBody() instanceof com.sun.source.tree.ThrowTree;
+                        }
+                    }
+                    if (!plain || assigned.isEmpty()) {
+                        continue;
+                    }
+                    parsed.edits.addAll(assigned);
+                    parsed.edits.add(new Object[] {parsed.start(statement), parsed.start(chosen),
+                            head + "\n" + indent(text, parsed.start(statement))});
+                    parsed.edits.add(new Object[] {parsed.end(chosen), parsed.end(statement), tail});
+                }
+                return super.visitBlock(node, returned);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /**
+     * {@code x = a.next; if (a.next == null)} as {@code if ((x = a.next) == null)}. javac keeps a copy
+     * of the value it stores for the test; a decompiler writes the value out a second time.
+     */
+    static String assignInTests(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitBlock(BlockTree node, Void unused) {
+                List<? extends StatementTree> statements = node.getStatements();
+                for (int i = 0; i + 1 < statements.size(); i++) {
+                    StatementTree first = statements.get(i);
+                    if (!(statements.get(i + 1) instanceof IfTree tested) || !parsed.within(first, ranges) && !parsed.within(tested, ranges)) {
+                        continue;
+                    }
+                    String name;
+                    ExpressionTree value;
+                    String declaration;
+                    if (first instanceof VariableTree variable && variable.getInitializer() != null && variable.getType() != null
+                            && parsed.start(variable.getType()) >= 0) {
+                        name = variable.getName().toString();
+                        value = variable.getInitializer();
+                        declaration = text.substring(parsed.start(first), parsed.start(variable.getType())) + parsed.text(variable.getType())
+                                + " " + name + ";";
+                    } else if (first instanceof ExpressionStatementTree statement && statement.getExpression() instanceof AssignmentTree assigned
+                            && assigned.getVariable() instanceof IdentifierTree target) {
+                        name = target.getName().toString();
+                        value = assigned.getExpression();
+                        declaration = "";
+                    } else {
+                        continue;
+                    }
+                    ExpressionTree read = bare(tested.getCondition());
+                    while (read instanceof BinaryTree binary) {
+                        read = bare(binary.getLeftOperand());
+                    }
+                    if (bare(value) instanceof IdentifierTree || bare(value) instanceof LiteralTree
+                            || !squeeze(parsed.text(read)).equals(squeeze(parsed.text(bare(value))))) {
+                        continue;
+                    }
+                    parsed.edits.add(new Object[] {parsed.start(first), parsed.end(first), declaration});
+                    parsed.edits.add(new Object[] {parsed.start(read), parsed.end(read), "(" + name + " = " + parsed.text(read) + ")"});
+                }
+                return super.visitBlock(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /**
+     * {@code if (a || ++i % 3 == 0)} as {@code i++; if (a || i % 3 == 0)}. A decompiler folds the
+     * increment in front of a test into the place where the counter is first read, also when
+     * that place is behind {@code ||} or {@code &&} and is not always reached.
+     */
+    static String countBeforeTests(String text, List<int[]> ranges) {
+        Parsed parsed = parse(text);
+        if (parsed == null || ranges.isEmpty()) {
+            return null;
+        }
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitBlock(BlockTree node, Void unused) {
+                for (StatementTree statement : node.getStatements()) {
+                    if (!(statement instanceof IfTree tested) || !parsed.within(tested.getCondition(), ranges)) {
+                        continue;
+                    }
+                    List<UnaryTree> counted = new ArrayList<>();
+                    boolean[] conditional = {false};
+                    new TreeScanner<Void, Void>() {
+                        @Override public Void visitUnary(UnaryTree unary, Void ignored) {
+                            Tree.Kind kind = unary.getKind();
+                            if (kind == Tree.Kind.PREFIX_INCREMENT || kind == Tree.Kind.PREFIX_DECREMENT
+                                    || kind == Tree.Kind.POSTFIX_INCREMENT || kind == Tree.Kind.POSTFIX_DECREMENT) {
+                                counted.add(unary);
+                            }
+                            return super.visitUnary(unary, ignored);
+                        }
+
+                        @Override public Void visitBinary(BinaryTree binary, Void ignored) {
+                            conditional[0] |= binary.getKind() == Tree.Kind.CONDITIONAL_AND || binary.getKind() == Tree.Kind.CONDITIONAL_OR;
+                            return super.visitBinary(binary, ignored);
+                        }
+
+                        @Override public Void visitLambdaExpression(LambdaExpressionTree lambda, Void ignored) {
+                            return null;
+                        }
+
+                        @Override public Void visitClass(ClassTree inner, Void ignored) {
+                            return null;
+                        }
+                    }.scan(tested.getCondition(), null);
+                    if (counted.size() != 1 || !conditional[0] || !(counted.get(0).getExpression() instanceof IdentifierTree)
+                            || counted.get(0).getKind() != Tree.Kind.PREFIX_INCREMENT && counted.get(0).getKind() != Tree.Kind.PREFIX_DECREMENT) {
+                        continue;
+                    }
+                    UnaryTree unary = counted.get(0);
+                    String name = parsed.text(unary.getExpression());
+                    parsed.edits.add(new Object[] {parsed.start(unary), parsed.end(unary), name});
+                    parsed.edits.add(new Object[] {parsed.start(statement), parsed.start(statement),
+                            name + (unary.getKind() == Tree.Kind.PREFIX_INCREMENT ? "++;" : "--;") + "\n" + indent(text, parsed.start(statement))});
                 }
                 return super.visitBlock(node, unused);
             }
@@ -701,7 +1033,7 @@ final class SourceForms {
         return parsed.result();
     }
 
-    private static String indent(String text, int at) {
+    static String indent(String text, int at) {
         int lineStart = text.lastIndexOf('\n', at - 1) + 1;
         int end = lineStart;
         while (end < at && Character.isWhitespace(text.charAt(end))) {

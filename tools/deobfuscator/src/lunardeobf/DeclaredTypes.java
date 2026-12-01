@@ -223,6 +223,10 @@ final class DeclaredTypes {
             if (wanted.size() == 1 && found.size() == 1) {
                 pair(Type.getObjectType(found.iterator().next()), Type.getObjectType(wanted.iterator().next()), pairs);
             }
+            // A class only the rebuilt code calls it on, beside the one both do: the original has a single receiver type.
+            if (wanted.isEmpty() && found.size() == 1 && shared.size() == 1) {
+                pair(Type.getObjectType(found.iterator().next()), Type.getObjectType(shared.iterator().next()), pairs);
+            }
         }
     }
 

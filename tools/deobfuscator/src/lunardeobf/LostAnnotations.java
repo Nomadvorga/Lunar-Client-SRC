@@ -134,7 +134,7 @@ final class LostAnnotations {
             // Which parameter an annotation is declared on is sorted out with the source at hand.
             if (differ(typeAnnotations(method.visibleTypeAnnotations, method.invisibleTypeAnnotations),
                     typeAnnotations(other.visibleTypeAnnotations, other.invisibleTypeAnnotations), Set.of(), otherDeclared)
-                    || !lostOnDefaultConstructor(method, other).isEmpty()) {
+                    || !lostOnDefaultConstructor(original, method, other).isEmpty()) {
                 return true;
             }
         }
@@ -214,10 +214,14 @@ final class LostAnnotations {
         return out;
     }
 
-    /** Element-free annotations of an empty {@code <init>()} that the rebuilt one lacks. */
-    private static List<String> lostOnDefaultConstructor(MethodNode original, MethodNode rebuilt) {
+    /**
+     * Element-free annotations of an empty {@code <init>()} that the rebuilt one lacks. An enum's
+     * constructor without parameters takes the constant's name and number in the class file.
+     */
+    private static List<String> lostOnDefaultConstructor(ClassNode owner, MethodNode original, MethodNode rebuilt) {
         List<String> out = new ArrayList<>();
-        if (!original.name.equals("<init>") || !original.desc.equals("()V")) {
+        String hidden = (owner.access & Opcodes.ACC_ENUM) != 0 ? "(Ljava/lang/String;I)V" : "()V";
+        if (!original.name.equals("<init>") || !original.desc.equals(hidden)) {
             return out;
         }
         Set<String> have = new HashSet<>();
@@ -311,8 +315,9 @@ final class LostAnnotations {
                 if (other == null) {
                     continue;
                 }
-                List<String> onConstructor = lostOnDefaultConstructor(method, other);
-                if (!onConstructor.isEmpty() && !hasConstructor && declared.getKind() == Tree.Kind.CLASS) {
+                List<String> onConstructor = lostOnDefaultConstructor(original, method, other);
+                if (!onConstructor.isEmpty() && !hasConstructor
+                        && (declared.getKind() == Tree.Kind.CLASS || declared.getKind() == Tree.Kind.ENUM)) {
                     declareConstructor(declared, method.access, onConstructor);
                 }
                 List<TypeAnnotationNode> mine = typeAnnotations(method.visibleTypeAnnotations, method.invisibleTypeAnnotations);

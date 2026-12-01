@@ -32,7 +32,7 @@ import org.objectweb.asm.tree.ClassNode;
  */
 final class Pipeline implements AutoCloseable {
     /** Bump when the mapping or comparison rules change, so old ledgers are not trusted. */
-    static final String FORMAT = "11";
+    static final String FORMAT = "12";
 
     final Config config;
     final Consumer<String> out;
@@ -642,7 +642,9 @@ final class Pipeline implements AutoCloseable {
             } catch (IOException e) {
                 return CompletableFuture.completedFuture(outcome);
             }
-            return mend(unit, jdk, release, source, outDir, repairs, outcome).thenApply(last -> {
+            return mend(unit, jdk, release, source, outDir, repairs, outcome).thenComposeAsync(
+                    last -> last.ok ? CompletableFuture.completedFuture(last) : retyped(unit, jdk, release, source, outDir, repairs, before, last),
+                    stages).thenApply(last -> {
                 if (last.ok || last.errors < outcome.errors) {
                     return last;
                 }
@@ -656,6 +658,43 @@ final class Pipeline implements AutoCloseable {
                 return outcome;
             });
         }, stages);
+    }
+
+    /**
+     * A second way to mend a source the first way left rejected: the locals get their inferred
+     * types before anything else is touched, because a cast put on a lambda or a value first hides
+     * from javac what a raw local would have told it. Kept only when javac then accepts the source.
+     */
+    private CompletableFuture<CompilePool.Outcome> retyped(String unit, Jdk jdk, int release, Path source, Path outDir, int repairs,
+            String before, CompilePool.Outcome mended) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return CompletableFuture.completedFuture(mended);
+        }
+        String kept;
+        CompletableFuture<CompilePool.Outcome> next;
+        try {
+            kept = Files.readString(source, StandardCharsets.UTF_8);
+            String typed = inferredTypes().refine(before, List.of(new int[] {0, before.length()}), true);
+            if (typed == null || typed.equals(before) || typed.equals(kept)) {
+                return CompletableFuture.completedFuture(mended);
+            }
+            Files.writeString(source, typed, StandardCharsets.UTF_8);
+            next = submit(unit, jdk, release, source, outDir);
+        } catch (IOException e) {
+            return CompletableFuture.completedFuture(mended);
+        }
+        return next.thenComposeAsync(result -> result.ok ? CompletableFuture.completedFuture(result)
+                : mend(unit, jdk, release, source, outDir, repairs, result), stages).thenApply(last -> {
+            if (last.ok) {
+                return last;
+            }
+            try {
+                Files.writeString(source, kept, StandardCharsets.UTF_8);
+            } catch (IOException e) {
+                return last;
+            }
+            return mended;
+        });
     }
 
     /** Mends and compiles again until javac accepts the source or nothing more can be mended. */
@@ -676,8 +715,67 @@ final class Pipeline implements AutoCloseable {
 
     /** One round of mending; lambda types first, because javac's other complaints often follow from them. */
     private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
-        return lambdaCasts.apply(source, unit, outcome, () -> originals(unit)) || SourceRepair.apply(source, outcome)
-                || inferLocals(source, outcome);
+        return dropHalfCasts(source, outcome) || lambdaCasts.apply(source, unit, outcome, () -> originals(unit))
+                || SourceRepair.apply(source, outcome) || RawArrays.apply(source, outcome) || inferLocals(source, outcome)
+                || dropRejectedCasts(source, outcome);
+    }
+
+    /** For a source javac cannot read at a type: the casts with a type argument missing go. */
+    private boolean dropHalfCasts(Path source, CompilePool.Outcome outcome) {
+        boolean unread = false;
+        for (String[] diagnostic : outcome.diagnostics) {
+            unread |= diagnostic[0].equals("compiler.err.illegal.start.of.type");
+        }
+        if (!unread) {
+            return false;
+        }
+        try {
+            String mended = SourceRepair.withoutHalfCasts(Files.readString(source, StandardCharsets.UTF_8));
+            if (mended == null) {
+                return false;
+            }
+            Files.writeString(source, mended, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    /** Sources whose rejected casts were looked at once. */
+    private final Set<String> uncastOnce = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** For a source javac rejects: the generic casts at the places it complains about go where javac then complains less. */
+    private boolean dropRejectedCasts(Path source, CompilePool.Outcome outcome) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            if (!uncastOnce.add(source + "#" + text.hashCode())) {
+                return false;
+            }
+            List<int[]> ranges = new ArrayList<>();
+            for (String[] diagnostic : outcome.diagnostics) {
+                int start = Integer.parseInt(diagnostic[1]);
+                int end = Integer.parseInt(diagnostic[2]);
+                if (start < 0 || start > text.length()) {
+                    continue;
+                }
+                int line = text.indexOf('\n', start);
+                ranges.add(new int[] {text.lastIndexOf('\n', start) + 1, Math.max(end, line < 0 ? text.length() : line)});
+            }
+            String uncast = inferredTypes().withoutRejectedCasts(text, ranges);
+            if (uncast == null || uncast.equals(text)) {
+                return false;
+            }
+            // A local that was raw because of such a cast can have its type now.
+            String typed = inferredTypes().refine(uncast, List.of(new int[] {0, uncast.length()}), true);
+            uncast = typed != null ? typed : uncast;
+            Files.writeString(source, uncast, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
     }
 
     /** Sources whose locals were given inferred types once: a second time finds the same. */
@@ -918,7 +1016,109 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> LocalTypes.unnarrow(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.plainInnerCreation(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.fieldTypes(text, lostFieldTypes(originals, compiled)),
-            (text, unit, originals, compiled, result) -> DeclaredTypes.refine(text, originals, compiled, result));
+            (text, unit, originals, compiled, result) -> DeclaredTypes.refine(text, originals, compiled, result),
+            (text, unit, originals, compiled, result) -> inferredTypes().withoutRawReceiverCasts(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> leadingNullChecks(text, unit, originals, compiled, result),
+            (text, unit, originals, compiled, result) -> LocalTypes.widenUnset(text));
+
+    private static final Pattern NULL_CHECK = Pattern.compile("\\G\\s*(?:java\\.util\\.)?Objects\\.requireNonNull\\(\\w+\\);");
+
+    /** The local slots a method's code starts by passing to {@code Objects.requireNonNull(Object)}, result unused, in order. */
+    private static List<Integer> nullChecked(org.objectweb.asm.tree.MethodNode code) {
+        List<Integer> slots = new ArrayList<>();
+        List<org.objectweb.asm.tree.AbstractInsnNode> real = new ArrayList<>();
+        for (org.objectweb.asm.tree.AbstractInsnNode insn : code.instructions) {
+            if (insn.getOpcode() >= 0) {
+                real.add(insn);
+            }
+        }
+        for (int at = 0; at + 2 < real.size(); at += 3) {
+            if (real.get(at).getOpcode() != org.objectweb.asm.Opcodes.ALOAD || real.get(at + 2).getOpcode() != org.objectweb.asm.Opcodes.POP
+                    || !(real.get(at + 1) instanceof org.objectweb.asm.tree.MethodInsnNode call) || !call.owner.equals("java/util/Objects")
+                    || !call.name.equals("requireNonNull") || !call.desc.equals("(Ljava/lang/Object;)Ljava/lang/Object;")) {
+                break;
+            }
+            slots.add(((org.objectweb.asm.tree.VarInsnNode) real.get(at)).var);
+        }
+        return slots;
+    }
+
+    /**
+     * Methods that start by checking their parameters with {@code Objects.requireNonNull(x);}: a
+     * decompiler takes such a statement in front of a lambda or an inner class creation for the
+     * check javac itself puts there, and leaves it out. Where the original starts with more of
+     * these checks than the compiled method, the source gets all of them, in the original's order.
+     */
+    private static String leadingNullChecks(String text, String unit, Map<String, ClassNode> originals, Map<String, ClassNode> compiled,
+            ClassDiff.Result result) {
+        // {start, end, replacement}
+        List<Object[]> edits = new ArrayList<>();
+        SourceSplicer source = null;
+        for (List<String> method : result.differingMethods) {
+            ClassNode first = originals.get(method.get(0));
+            ClassNode second = compiled.get(method.get(0));
+            if (first == null || second == null || method.get(1).startsWith("<") || method.get(1).startsWith("lambda$")) {
+                continue;
+            }
+            org.objectweb.asm.tree.MethodNode original = null;
+            org.objectweb.asm.tree.MethodNode rebuilt = null;
+            for (org.objectweb.asm.tree.MethodNode code : first.methods) {
+                original = code.name.equals(result.originalName(method)) && code.desc.equals(method.get(2)) ? code : original;
+            }
+            for (org.objectweb.asm.tree.MethodNode code : second.methods) {
+                rebuilt = code.name.equals(method.get(1)) && code.desc.equals(method.get(2)) ? code : rebuilt;
+            }
+            if (original == null || rebuilt == null) {
+                continue;
+            }
+            List<Integer> wanted = nullChecked(original);
+            int had = nullChecked(rebuilt).size();
+            if (wanted.size() <= had) {
+                continue;
+            }
+            // Parameter number by local slot.
+            Map<Integer, Integer> parameters = new HashMap<>();
+            int slot = (original.access & org.objectweb.asm.Opcodes.ACC_STATIC) != 0 ? 0 : 1;
+            org.objectweb.asm.Type[] types = org.objectweb.asm.Type.getArgumentTypes(original.desc);
+            for (int i = 0; i < types.length; i++) {
+                parameters.put(slot, i);
+                slot += types[i].getSize();
+            }
+            if (source == null) {
+                source = SourceSplicer.parse(text);
+            }
+            List<SourceSplicer.Method> places = locate(source, compiled, Names.simpleOf(unit), method.get(0), method.get(1), method.get(2), 0);
+            if (places.size() != 1 || places.get(0).bodyStart < 0 || places.get(0).paramNames.size() != types.length
+                    || !parameters.keySet().containsAll(wanted)) {
+                continue;
+            }
+            int from = places.get(0).bodyStart + 1;
+            java.util.regex.Matcher check = NULL_CHECK.matcher(text);
+            int to = from;
+            int found = 0;
+            while (found < had && check.find(to)) {
+                to = check.end();
+                found++;
+            }
+            if (found != had) {
+                continue;
+            }
+            StringBuilder checks = new StringBuilder();
+            for (int checked : wanted) {
+                checks.append("\n      java.util.Objects.requireNonNull(").append(places.get(0).paramNames.get(parameters.get(checked))).append(");");
+            }
+            edits.add(new Object[] {from, to, checks.toString()});
+        }
+        if (edits.isEmpty()) {
+            return null;
+        }
+        edits.sort((a, b) -> Integer.compare((int) b[0], (int) a[0]));
+        StringBuilder out = new StringBuilder(text);
+        for (Object[] edit : edits) {
+            out.replace((int) edit[0], (int) edit[1], (String) edit[2]);
+        }
+        return out.toString();
+    }
 
     private static final Pattern TYPE_VARIABLE = Pattern.compile("(\\[*)T(\\w+);");
 
@@ -1053,7 +1253,28 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> SourceForms.chain(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> SourceForms.returnChoices(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> SourceForms.hoistTested(text, partingNow.get()),
-            (text, unit, originals, compiled, result) -> SourceForms.castChoices(text, partingNow.get()));
+            (text, unit, originals, compiled, result) -> SourceForms.castChoices(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.expand(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.compoundNarrow(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.counted(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.chainDeclared(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.widenCast(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.foldSteps(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.foldPrefix(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.uncounted(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.constantLater(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.castLeaves(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.widenJoined(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> PlacedForms.narrowCast(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.boundReferences(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.unboxedCasts(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.doubleLiterals(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.switchStatements(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.assignInTests(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.countBeforeTests(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SourceForms.hoistIterated(text, partingNow.get(), "java.util.List"),
+            (text, unit, originals, compiled, result) -> SourceForms.hoistIterated(text, partingNow.get(), "java.util.Collection"),
+            (text, unit, originals, compiled, result) -> SourceForms.hoistIterated(text, partingNow.get(), "Iterable"));
 
     /** Where in the source the methods are whose code differs: {start, end} each. */
     private static List<int[]> differing(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {

@@ -513,6 +513,10 @@ final class Mapping {
 
         final Map<String, List<JarIndex.Member>> recordAccessors = new HashMap<>();
 
+        /** Names javac refuses for a record component: a getter of that name is an Object method, not an accessor. */
+        private static final Set<String> NOT_COMPONENTS =
+                Set.of("clone", "finalize", "getClass", "hashCode", "notify", "notifyAll", "toString", "wait");
+
         void planRecords() {
             for (JarIndex.Info info : index.classes.values()) {
                 JarIndex.RecordShape shape = info.record;
@@ -529,6 +533,9 @@ final class Mapping {
                     }
                     JarIndex.Member accessor = null;
                     for (JarIndex.Member candidate : shape.accessors.get(i)) {
+                        if (NOT_COMPONENTS.contains(candidate.name)) {
+                            continue;
+                        }
                         boolean plainName = !names.isObf(candidate.name);
                         if (plainName && (recipe == null || recipe.equals(candidate.name))) {
                             accessor = candidate;

@@ -15,6 +15,8 @@ import java.util.regex.Pattern;
 final class LocalTypes {
     private static final Pattern DECLARED = Pattern.compile("\\b(byte|short|char) (\\w+) = ");
 
+    private static final Pattern UNSET = Pattern.compile("\\b(byte|short|char) (\\w+);");
+
     private LocalTypes() {
     }
 
@@ -68,6 +70,15 @@ final class LocalTypes {
 
     /** The source with those locals declared int; null when there are none. */
     static String widen(String text) {
+        return widen(text, DECLARED);
+    }
+
+    /** The same for locals declared without a value, {@code byte x;}, which get one on every path before they are counted. */
+    static String widenUnset(String text) {
+        return widen(text, UNSET);
+    }
+
+    private static String widen(String text, Pattern declaration) {
         SourceSplicer parsed = SourceSplicer.parse(text);
         if (parsed == null) {
             return null;
@@ -76,7 +87,7 @@ final class LocalTypes {
         List<int[]> edits = new ArrayList<>();
         for (SourceSplicer.Method method : parsed.methods) {
             String body = text.substring(method.start, method.end);
-            Matcher declared = DECLARED.matcher(body);
+            Matcher declared = declaration.matcher(body);
             while (declared.find()) {
                 String name = Pattern.quote(declared.group(2));
                 Pattern counted = Pattern.compile("(?<![\\w.])" + name + "\\s*(\\+\\+|--|(?:[-+*/%&|^]|<<|>>>?)=)|(\\+\\+|--)" + name + "\\b");

@@ -25,7 +25,19 @@ final class SourceRepair {
     private static final java.util.Map<String, String> BOXES = java.util.Map.of("int", "Integer", "long", "Long",
             "boolean", "Boolean", "double", "Double", "float", "Float", "char", "Character", "byte", "Byte", "short", "Short");
 
+    private static final Pattern HALF_CAST = Pattern.compile("\\((?:[\\w$]+\\.)*[\\w$]+<[^();]*, >\\)");
+
     private SourceRepair() {
+    }
+
+    /**
+     * The source without the casts a decompiler left a type argument out of, {@code (Function<Object, >)x -> y}:
+     * no type can be read from them, and what they stand before, a lambda, gets its type from where it is used.
+     * Null when there is none.
+     */
+    static String withoutHalfCasts(String text) {
+        String mended = HALF_CAST.matcher(text).replaceAll("");
+        return mended.equals(text) ? null : mended;
     }
 
     private static final class Edit {
@@ -48,6 +60,34 @@ final class SourceRepair {
         return count;
     }
 
+    /**
+     * Where the expression starting at the given place ends: javac gives no end for a complaint
+     * about an argument it looked at on a copy of the tree. The expression is taken to reach up to
+     * what closes or separates the place it stands in; -1 when the text runs out first.
+     */
+    static int expressionEnd(String text, int start) {
+        int depth = 0;
+        for (int at = start; at < text.length(); at++) {
+            char c = text.charAt(at);
+            if (c == '"' || c == '\'') {
+                for (at++; at < text.length() && text.charAt(at) != c; at++) {
+                    at += text.charAt(at) == '\\' ? 1 : 0;
+                }
+            } else if (c == '(' || c == '[' || c == '{') {
+                depth++;
+            } else if (c == ')' || c == ']' || c == '}') {
+                if (depth-- == 0) {
+                    return at;
+                }
+            } else if (c == ':' && at + 1 < text.length() && text.charAt(at + 1) == ':') {
+                at++;
+            } else if (depth == 0 && (c == ',' || c == ';' || c == '?' || c == ':')) {
+                return at;
+            }
+        }
+        return -1;
+    }
+
     /** Rewrites {@code source} in place. False when none of the errors is one this class can mend. */
     static boolean apply(Path source, CompilePool.Outcome outcome) {
         if (outcome.diagnostics.isEmpty()) {
@@ -60,6 +100,9 @@ final class SourceRepair {
             for (String[] d : outcome.diagnostics) {
                 int start = Integer.parseInt(d[1]);
                 int end = Integer.parseInt(d[2]);
+                if (end < 0 && start >= 0 && start < text.length() && d[0].equals("compiler.err.prob.found.req")) {
+                    end = expressionEnd(text, start);
+                }
                 if (start < 0 || end <= start || end > text.length()) {
                     continue;
                 }

@@ -176,6 +176,187 @@ final class InferredTypes {
             return null;
         }
     }
+    /** How many errors javac finds in the source up to flow analysis; -1 when it cannot be asked. */
+    private int errors(JavaCompiler compiler, String text) throws IOException {
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
+                List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn", "-Xmaxerrs", "1000"), null, List.of(file(text)));
+        task.parse();
+        task.analyze();
+        int count = 0;
+        for (javax.tools.Diagnostic<? extends JavaFileObject> diagnostic : diagnostics.getDiagnostics()) {
+            count += diagnostic.getKind() == javax.tools.Diagnostic.Kind.ERROR ? 1 : 0;
+        }
+        return count;
+    }
+
+    /**
+     * The source without those casts to a type variable or a type with arguments, inside the given
+     * stretches javac complains about, that javac is better off without: a decompiler that lost
+     * track of a generic type writes {@code (T)x} or {@code (Map<Object>)x} where the value had the
+     * right type all along, and the cast then contradicts what javac infers around it. All of them
+     * go when that leaves fewer errors, otherwise each one that does on its own. Null when none.
+     */
+    synchronized String withoutRejectedCasts(String text, List<int[]> ranges) {
+        if (ranges.isEmpty()) {
+            return null;
+        }
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            JavacTask plain = (JavacTask) compiler.getTask(null, files, diagnostics, List.of("-proc:none"), null, List.of(file(text)));
+            SourcePositions positions = Trees.instance(plain).getSourcePositions();
+            java.util.Set<String> variables = new java.util.HashSet<>();
+            // {start, end, start of the value}
+            List<int[]> casts = new ArrayList<>();
+            for (CompilationUnitTree unit : plain.parse()) {
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitTypeParameter(com.sun.source.tree.TypeParameterTree parameter, Void unused) {
+                        variables.add(parameter.getName().toString());
+                        return super.visitTypeParameter(parameter, unused);
+                    }
+                }.scan(unit, null);
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitTypeCast(com.sun.source.tree.TypeCastTree cast, Void unused) {
+                        int start = (int) positions.getStartPosition(unit, cast);
+                        int end = (int) positions.getEndPosition(unit, cast);
+                        int value = (int) positions.getStartPosition(unit, cast.getExpression());
+                        int valueEnd = (int) positions.getEndPosition(unit, cast.getExpression());
+                        Tree type = cast.getType();
+                        boolean generic = type instanceof com.sun.source.tree.ParameterizedTypeTree
+                                || type instanceof IdentifierTree named && variables.contains(named.getName().toString());
+                        if (generic && start >= 0 && value > start && valueEnd == end) {
+                            for (int[] range : ranges) {
+                                if (start < range[1] && end > range[0]) {
+                                    casts.add(new int[] {start, end, value});
+                                    break;
+                                }
+                            }
+                        }
+                        return super.visitTypeCast(cast, unused);
+                    }
+                }.scan(unit, null);
+            }
+            if (casts.isEmpty() || casts.size() > 64) {
+                return null;
+            }
+            casts.sort((a, b) -> Integer.compare(b[0], a[0]));
+            int before = errors(compiler, text);
+            StringBuilder all = new StringBuilder(text);
+            int limit = Integer.MAX_VALUE;
+            for (int[] cast : casts) {
+                if (cast[1] <= limit) {
+                    all.delete(cast[0], cast[2]);
+                    limit = cast[0];
+                }
+            }
+            if (errors(compiler, all.toString()) < before) {
+                return all.toString();
+            }
+            if (casts.size() == 1) {
+                return null;
+            }
+            String current = text;
+            limit = Integer.MAX_VALUE;
+            for (int[] cast : casts) {
+                if (cast[1] > limit) {
+                    continue;
+                }
+                String candidate = current.substring(0, cast[0]) + current.substring(cast[2]);
+                int now = errors(compiler, candidate);
+                if (now < before) {
+                    current = candidate;
+                    before = now;
+                    limit = cast[0];
+                }
+            }
+            return current.equals(text) ? null : current;
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return null;
+        }
+    }
+
+    /**
+     * The source without the casts to a raw type, inside the given stretches, of a value a method
+     * is called on that has that type with arguments already: {@code ((Result)f.apply(x)).map(y -> ..)}.
+     * The raw type takes the arguments from everything the call is given, and a lambda among it
+     * then compiles into a method of other parameter and return types. Null when there is none.
+     */
+    synchronized String withoutRawReceiverCasts(String text, List<int[]> ranges) {
+        if (ranges.isEmpty()) {
+            return null;
+        }
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
+                    List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn"), null, List.of(file(text)));
+            SourcePositions positions = Trees.instance(task).getSourcePositions();
+            Iterable<? extends CompilationUnitTree> units = task.parse();
+            task.analyze();
+            Trees trees = Trees.instance(task);
+            javax.lang.model.util.Types types = task.getTypes();
+            // {start of the cast, start of the value}
+            List<int[]> edits = new ArrayList<>();
+            for (CompilationUnitTree unit : units) {
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitTypeCast(com.sun.source.tree.TypeCastTree cast, Void unused) {
+                        int start = (int) positions.getStartPosition(unit, cast);
+                        int end = (int) positions.getEndPosition(unit, cast);
+                        int value = (int) positions.getStartPosition(unit, cast.getExpression());
+                        Tree around = getCurrentPath().getParentPath().getLeaf();
+                        Tree user = getCurrentPath().getParentPath().getParentPath().getLeaf();
+                        if (around instanceof ParenthesizedTree && user instanceof MemberSelectTree select && select.getExpression() == around
+                                && start >= 0 && value > start && end > value && raw(cast)) {
+                            for (int[] range : ranges) {
+                                if (start >= range[0] && end <= range[1]) {
+                                    edits.add(new int[] {start, value});
+                                    break;
+                                }
+                            }
+                        }
+                        return super.visitTypeCast(cast, unused);
+                    }
+
+                    private boolean raw(com.sun.source.tree.TypeCastTree cast) {
+                        try {
+                            TypeMirror to = trees.getTypeMirror(new com.sun.source.util.TreePath(getCurrentPath(), cast.getType()));
+                            TypeMirror from = trees.getTypeMirror(new com.sun.source.util.TreePath(getCurrentPath(), cast.getExpression()));
+                            if (from != null && from.getKind() == TypeKind.TYPEVAR) {
+                                from = ((javax.lang.model.type.TypeVariable) from).getUpperBound();
+                            }
+                            return to != null && from != null && to.getKind() == TypeKind.DECLARED && from.getKind() == TypeKind.DECLARED
+                                    && ((DeclaredType) to).getTypeArguments().isEmpty() && !((DeclaredType) from).getTypeArguments().isEmpty()
+                                    && !((javax.lang.model.element.TypeElement) ((DeclaredType) to).asElement()).getTypeParameters().isEmpty()
+                                    && types.isSubtype(types.erasure(from), types.erasure(to));
+                        } catch (RuntimeException e) {
+                            return false;
+                        }
+                    }
+                }.scan(unit, null);
+            }
+            if (edits.isEmpty()) {
+                return null;
+            }
+            edits.sort((a, b) -> Integer.compare(b[0], a[0]));
+            StringBuilder out = new StringBuilder(text);
+            for (int[] edit : edits) {
+                out.delete(edit[0], edit[1]);
+            }
+            return out.toString();
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return null;
+        }
+    }
+
     /**
      * The source without the casts inside the given stretches that change nothing: javac names
      * them itself when asked to ({@code -Xlint:cast}). A decompiler writes the cast a compiler
