@@ -19,6 +19,10 @@ final class SourceRepair {
             "^incompatible types: (.+?) cannot be converted to ([A-Za-z_$][\\w.$<>,\\[\\]? ]*)$");
     private static final Pattern IMPORT = Pattern.compile("import ((?:[\\w$]+\\.)+)([\\w$]+)\\.([\\w$]+);");
 
+    private static final Pattern FOR_EACH = Pattern.compile("\\s*for \\([^;]*[\\w>\\]] : ");
+    private static final java.util.Map<String, String> BOXES = java.util.Map.of("int", "Integer", "long", "Long",
+            "boolean", "Boolean", "double", "Double", "float", "Float", "char", "Character", "byte", "Byte", "short", "Short");
+
     private SourceRepair() {
     }
 
@@ -66,7 +70,14 @@ final class SourceRepair {
                     if (m.matches() && !m.group(2).contains("capture") && !d[3].contains("lambda")) {
                         // The original had a cast here that generics made implicit; they are gone from
                         // the declaration the decompiler saw, so the cast is spelled out.
-                        edits.add(new Edit(start, end, "((" + m.group(2).trim() + ")(" + text.substring(start, end) + "))"));
+                        String type = m.group(2).trim();
+                        int lineStart = text.lastIndexOf('\n', start) + 1;
+                        if (FOR_EACH.matcher(text.substring(lineStart, start)).matches()) {
+                            // In "for (T x : items)" javac complains about the items, but it is their
+                            // element type that is missing.
+                            type = "Iterable<" + BOXES.getOrDefault(type, type) + ">";
+                        }
+                        edits.add(new Edit(start, end, "((" + type + ")(" + text.substring(start, end) + "))"));
                     }
                 }
             }

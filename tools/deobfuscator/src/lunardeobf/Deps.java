@@ -66,6 +66,22 @@ final class Deps {
     private Deps() {
     }
 
+    /** Every class name any class of the JAR mentions. */
+    static Set<String> referenced(JarIndex index) {
+        Set<String> referenced = ConcurrentHashMap.newKeySet();
+        index.classes.keySet().parallelStream().forEach(name -> {
+            Set<String> local = new HashSet<>();
+            new ClassReader(index.bytes(name)).accept(new ClassRemapper(new ClassVisitor(Opcodes.ASM9) { }, new Remapper(Opcodes.ASM9) {
+                @Override public String map(String internalName) {
+                    local.add(internalName);
+                    return internalName;
+                }
+            }), ClassReader.SKIP_FRAMES | ClassReader.SKIP_DEBUG);
+            referenced.addAll(local);
+        });
+        return referenced;
+    }
+
     static Scan scan(JarIndex index) {
         Scan scan = new Scan();
         Set<String> referenced = ConcurrentHashMap.newKeySet();

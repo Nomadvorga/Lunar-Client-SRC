@@ -71,7 +71,7 @@ final class Stubs {
     }
 
     /** Writes one stand-in per name in {@code missing} into {@code jar}. Returns how many were written. */
-    static int write(JarIndex index, Set<String> missing, Path jar) throws IOException {
+    static int write(JarIndex index, Mapping mapping, Set<String> missing, Path jar) throws IOException {
         // Filled here and only read afterwards; a plain map also answers for a null name.
         Map<String, Use> uses = new java.util.HashMap<>();
         for (String name : missing) {
@@ -86,7 +86,8 @@ final class Stubs {
         }
         Map<String, byte[]> classes = new TreeMap<>();
         for (Map.Entry<String, Use> e : uses.entrySet()) {
-            classes.put(e.getKey(), build(e.getKey(), e.getValue(), uses));
+            // Built with the names the JAR uses, then renamed like the JAR itself.
+            classes.put(mapping.mapClass(e.getKey()), JarRemapper.remapClass(build(e.getKey(), e.getValue(), uses), mapping, false));
         }
         JarRemapper.writeJar(classes, jar);
         return classes.size();

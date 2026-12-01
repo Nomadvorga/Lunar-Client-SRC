@@ -21,11 +21,14 @@ import java.util.zip.ZipFile;
 
 /**
  * Runs the bundled decompilers as separate processes over slices of the input. A class that makes
- * a decompiler run out of memory or crash takes its slice down with it; the slice is then halved
+ * a decompiler run out of memory or crash takes its slice down with it (the processes are told to
+ * exit on the first OutOfMemoryError; left alone they linger with dead worker threads); the slice is then halved
  * and retried until the culprit stands alone, so one bad class costs one class.
  */
 final class Decompilers {
     static final List<String> KNOWN = List.of("vineflower", "vineflower-plain", "cfr");
+
+    private static final int HEAVY_CLASS_BYTES = 128 * 1024;
 
     private Decompilers() {
     }
@@ -78,7 +81,20 @@ final class Decompilers {
         int parallel = cfr ? Math.max(1, Math.min(Math.max(1, config.threads / 2), byMemory)) : 1;
         int sliceSize = cfr ? Math.max(20, units.size() / (parallel * 4) + 1) : 2500;
         ConcurrentLinkedQueue<Slice> queue = new ConcurrentLinkedQueue<>();
-        List<String> all = new ArrayList<>(units.keySet());
+        List<String> all = new ArrayList<>();
+        for (Map.Entry<String, List<String>> unit : units.entrySet()) {
+            int largest = 0;
+            for (String className : unit.getValue()) {
+                largest = Math.max(largest, bytes.get(className).length);
+            }
+            if (largest >= HEAVY_CLASS_BYTES) {
+                // Decompilers need memory far out of proportion for a very large class (Vineflower
+                // about 9 GB for an enum of 2,250 constants). Alone, it cannot take a slice with it.
+                queue.add(new Slice(List.of(unit.getKey()), true));
+            } else {
+                all.add(unit.getKey());
+            }
+        }
         for (int i = 0; i < all.size(); i += sliceSize) {
             queue.add(new Slice(new ArrayList<>(all.subList(i, Math.min(all.size(), i + sliceSize))), false));
         }
@@ -196,8 +212,9 @@ final class Decompilers {
     /** True when the process ran to a normal end; false when it crashed, ran out of memory or timed out. */
     private static boolean vineflower(Config config, Path input, List<Path> libraries, Path outDir, Path log,
             boolean bigHeap, boolean plain) throws IOException {
-        long heap = Math.max(2048, Math.min(bigHeap ? 12288 : 8192, physicalMb() / 2));
-        List<String> command = new ArrayList<>(List.of(java(), "-Xmx" + heap + "m", "-Xss16m", "-cp",
+        // A class on its own may have three quarters of the machine: nothing else runs beside it.
+        long heap = Math.max(2048, bigHeap ? Math.min(12288, physicalMb() * 3 / 4) : Math.min(8192, physicalMb() / 2));
+        List<String> command = new ArrayList<>(List.of(java(), "-Xmx" + heap + "m", "-Xss16m", "-XX:+ExitOnOutOfMemoryError", "-cp",
                 tool(config, "vineflower-").toString(), "org.jetbrains.java.decompiler.main.decompiler.ConsoleDecompiler",
                 "--thread-count=" + config.threads, "--skip-extra-files=true", "--log-level=warn", "--kt-enable=false"));
         if (plain) {
@@ -219,7 +236,7 @@ final class Decompilers {
             throws IOException {
         String classpath = libraries.stream().map(p -> p.toAbsolutePath().toString()).collect(Collectors.joining(File.pathSeparator));
         long heap = bigHeap ? Math.max(2048, Math.min(8192, physicalMb() / 2)) : 1536;
-        List<String> command = List.of(java(), "-Xmx" + heap + "m", "-Xss16m", "-jar", tool(config, "cfr-").toString(),
+        List<String> command = List.of(java(), "-Xmx" + heap + "m", "-Xss16m", "-XX:+ExitOnOutOfMemoryError", "-jar", tool(config, "cfr-").toString(),
                 input.toAbsolutePath().toString(), "--outputdir", outDir.toAbsolutePath().toString(), "--extraclasspath", classpath,
                 "--silent", "true", "--comments", "false", "--clobber", "true", "--showversion", "false");
         return await(command, log, 45);

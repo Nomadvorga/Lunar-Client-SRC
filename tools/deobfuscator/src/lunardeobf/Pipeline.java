@@ -32,7 +32,7 @@ import org.objectweb.asm.tree.ClassNode;
  */
 final class Pipeline implements AutoCloseable {
     /** Bump when the mapping or comparison rules change, so old ledgers are not trusted. */
-    static final String FORMAT = "2";
+    static final String FORMAT = "3";
 
     final Config config;
     final Consumer<String> out;
@@ -91,9 +91,10 @@ final class Pipeline implements AutoCloseable {
         index = JarIndex.load(config.jar);
         Names names = new Names(config.obfPattern);
         Mapping.Hints hints = config.readableNames ? AutoNames.derive(index, names) : Mapping.Hints.NONE;
-        mapping = Mapping.build(index, names, hints);
+        String jarHash = sha256(config.jar);
+        mapping = Mapping.build(index, names, hints, externals(names, jarHash));
         lax = index.methodsWithExceptions == 0;
-        fingerprint = sha256(config.jar) + "/" + config.obfPattern + "/" + (config.readableNames ? "readable" : "plain")
+        fingerprint = jarHash + "/" + config.obfPattern + "/" + (config.readableNames ? "readable" : "plain")
                 + "/" + FORMAT;
         for (String name : index.classes.keySet()) {
             units.computeIfAbsent(mapping.mapClass(index.topLevelOf(name)), k -> new ArrayList<>()).add(name);
@@ -127,7 +128,7 @@ final class Pipeline implements AutoCloseable {
         prepareClasspath(refreshDeps);
         if (!unresolvedDeps.isEmpty()) {
             if (!current || refreshDeps || !Files.isRegularFile(stubsJar())) {
-                Stubs.write(index, unresolvedDeps, stubsJar());
+                Stubs.write(index, mapping, unresolvedDeps, stubsJar());
             }
             classpathRest.add(stubsJar());
         }
@@ -149,6 +150,37 @@ final class Pipeline implements AutoCloseable {
         out.accept(String.format("Indexed %,d classes in %,d source units; renamed %,d classes, %,d fields, %,d methods (%.1fs)",
                 index.classes.size(), units.size(), mapping.classes.size(), mapping.fields.size(),
                 mapping.methods.size(), (System.currentTimeMillis() - start) / 1000.0));
+    }
+
+    /**
+     * Obfuscated classes the JAR mentions but does not contain, from a list kept beside the results:
+     * finding them means reading every class.
+     */
+    private Set<String> externals(Names names, String jarHash) throws IOException {
+        Path cache = config.work.resolve("externals.txt");
+        String key = jarHash + "/" + config.obfPattern;
+        if (Files.isRegularFile(cache)) {
+            List<String> lines = Files.readAllLines(cache, StandardCharsets.UTF_8);
+            if (!lines.isEmpty() && lines.get(0).equals(key)) {
+                return new TreeSet<>(lines.subList(1, lines.size()));
+            }
+        }
+        Set<String> externals = new TreeSet<>();
+        for (String name : Deps.referenced(index)) {
+            if (index.contains(name) || name.startsWith("[")) {
+                continue;
+            }
+            for (String part : name.split("[/$]")) {
+                if (names.isObf(part)) {
+                    externals.add(name);
+                    break;
+                }
+            }
+        }
+        List<String> lines = new ArrayList<>(List.of(key));
+        lines.addAll(externals);
+        Files.write(cache, lines, StandardCharsets.UTF_8);
+        return externals;
     }
 
     private void prepareClasspath(boolean refresh) throws IOException {

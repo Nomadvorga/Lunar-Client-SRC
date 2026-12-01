@@ -63,6 +63,8 @@ final class Mapping {
     final Map<String, String> methods = new HashMap<>();
     /** Classes whose Record attribute is restored: component field names (old) in order. */
     final Map<String, List<String>> records = new TreeMap<>();
+    /** The renamed classes that are not part of the JAR. */
+    final Map<String, String> externalClasses = new TreeMap<>();
 
     private final Set<String> mappedFieldNames = new HashSet<>();
     private final Set<String> mappedMethodNames = new HashSet<>();
@@ -88,8 +90,18 @@ final class Mapping {
     // ---------------------------------------------------------------- build
 
     static Mapping build(JarIndex index, Names names, Hints hints) {
+        return build(index, names, hints, Set.of());
+    }
+
+    /**
+     * @param externals obfuscated classes the JAR refers to but does not contain. They get new names
+     *     too: an obfuscated class may be named like a package, which Java source cannot express.
+     */
+    static Mapping build(JarIndex index, Names names, Hints hints, Set<String> externals) {
         Mapping mapping = new Mapping(index);
-        new Builder(mapping, index, names, hints).run();
+        Builder builder = new Builder(mapping, index, names, hints);
+        builder.externals.addAll(externals);
+        builder.run();
         mapping.finish();
         return mapping;
     }
@@ -121,6 +133,7 @@ final class Mapping {
         final Map<Integer, String> familyOverride = new HashMap<>();
         /** Families that must take a name the obfuscator kept on the other half of a bridge pair. */
         final List<Object[]> bridgeNames = new ArrayList<>();
+        final TreeSet<String> externals = new TreeSet<>();
 
         Builder(Mapping mapping, JarIndex index, Names names, Hints hints) {
             this.mapping = mapping;
@@ -170,6 +183,13 @@ final class Mapping {
         void nameClasses() {
             TreeSet<String> obfSegments = new TreeSet<>();
             Set<String> usedSimple = new HashSet<>();
+            for (String name : externals) {
+                for (String segment : Names.packageOf(name).split("/")) {
+                    if (names.isObf(segment)) {
+                        obfSegments.add(segment);
+                    }
+                }
+            }
             for (String name : index.classes.keySet()) {
                 for (String segment : Names.packageOf(name).split("/")) {
                     if (names.isObf(segment)) {
@@ -242,6 +262,31 @@ final class Mapping {
                 usedNames.add(mapped);
                 if (!mapped.equals(name)) {
                     mapping.classes.put(name, mapped);
+                }
+            }
+            int externalCounter = 0;
+            // Sorted order again: an outer class comes before the classes nested in it.
+            for (String name : externals) {
+                if (index.contains(name)) {
+                    continue;
+                }
+                int dollar = name.lastIndexOf('$');
+                String mapped;
+                if (dollar > name.lastIndexOf('/') + 1) {
+                    String part = name.substring(dollar + 1);
+                    mapped = mapping.mapClass(name.substring(0, dollar)) + '$'
+                            + (names.isObf(part) ? "X_" + pad(++externalCounter, 5) : part);
+                } else {
+                    StringBuilder pkg = new StringBuilder();
+                    for (String segment : Names.packageOf(name).split("/")) {
+                        pkg.append(segmentNames.getOrDefault(segment, segment)).append('/');
+                    }
+                    String simple = Names.simpleOf(name);
+                    mapped = (Names.packageOf(name).isEmpty() ? "" : pkg) + (names.isObf(simple) ? "X_" + pad(++externalCounter, 5) : simple);
+                }
+                if (!mapped.equals(name)) {
+                    mapping.classes.put(name, mapped);
+                    mapping.externalClasses.put(name, mapped);
                 }
             }
         }
@@ -748,6 +793,9 @@ final class Mapping {
                         out.write(line);
                     }
                 }
+            }
+            for (Map.Entry<String, String> external : externalClasses.entrySet()) {
+                out.write("c\t" + external.getKey() + '\t' + external.getValue() + '\n');
             }
         }
     }
