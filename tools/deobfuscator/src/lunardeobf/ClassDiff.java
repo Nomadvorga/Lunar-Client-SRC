@@ -990,12 +990,18 @@ final class ClassDiff {
         }
     }
 
+    /** Where the last control-flow comparison gave up, for the report. */
+    private String flowProblem;
+
     private void compareCode(MethodNode ma, MethodNode mb) {
         Code ca = new Code(ma);
         Code cb = new Code(mb);
         String[] problem = linearProblem(ma, mb, ca, cb);
-        if (problem != null && !flowEquivalent(ma, mb, ca, cb)) {
-            diff(problem[0], problem[1]);
+        if (problem != null) {
+            flowProblem = null;
+            if (!flowEquivalent(ma, mb, ca, cb)) {
+                diff(problem[0], problem[1] + (flowProblem == null ? "" : "; " + flowProblem));
+            }
         }
     }
 
@@ -1409,6 +1415,8 @@ final class ClassDiff {
         Set<String> savedTolerated = new TreeSet<>(result.tolerated);
         FlowWalk walk = new FlowWalk(fa, fb, Type.getReturnType(ma.desc) == Type.BOOLEAN_TYPE);
         if (!walk.run()) {
+            flowProblem = walk.partedAt < 0 ? null : "as a graph the two part at #" + (int) (walk.partedAt >>> 32) + " | #"
+                    + (int) walk.partedAt + ": " + describe(ca, (int) (walk.partedAt >>> 32)) + " | " + describe(cb, (int) walk.partedAt);
             restore(memberToCompiled, savedM1);
             restore(memberToOriginal, savedM2);
             restore(classToCompiled, savedC1);
@@ -1448,6 +1456,8 @@ final class ClassDiff {
         boolean slots;
         boolean booleanReturn;
         boolean repeatedLoad;
+        /** The pair of instructions that could not be matched, or -1. */
+        long partedAt = -1;
 
         FlowWalk(Flow fa, Flow fb, boolean returnsBoolean) {
             this.fa = fa;
@@ -1473,6 +1483,7 @@ final class ClassDiff {
             while (!todo.isEmpty()) {
                 long pair = todo.pop();
                 if (seen.size() > limit || !step((int) (pair >>> 32), (int) pair)) {
+                    partedAt = pair;
                     return false;
                 }
             }

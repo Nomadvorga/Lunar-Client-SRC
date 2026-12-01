@@ -427,8 +427,46 @@ final class Pipeline implements AutoCloseable {
         if (repairs <= 0) {
             return first;
         }
-        return first.thenComposeAsync(outcome -> outcome.ok || !repair(unit, source, outcome)
-                ? CompletableFuture.completedFuture(outcome) : compile(unit, jdk, release, source, outDir, repairs - 1));
+        return first.thenComposeAsync(outcome -> {
+            if (outcome.ok) {
+                return CompletableFuture.completedFuture(outcome);
+            }
+            String before;
+            try {
+                before = Files.readString(source, StandardCharsets.UTF_8);
+            } catch (IOException e) {
+                return CompletableFuture.completedFuture(outcome);
+            }
+            return mend(unit, jdk, release, source, outDir, repairs, outcome).thenApply(last -> {
+                if (last.ok || last.errors < outcome.errors) {
+                    return last;
+                }
+                // Mending that got nowhere must not stay in the file: the next compiler or decompiler
+                // mix starts from it, and may have needed none of it.
+                try {
+                    Files.writeString(source, before, StandardCharsets.UTF_8);
+                } catch (IOException e) {
+                    return last;
+                }
+                return outcome;
+            });
+        });
+    }
+
+    /** Mends and compiles again until javac accepts the source or nothing more can be mended. */
+    private CompletableFuture<CompilePool.Outcome> mend(String unit, Jdk jdk, int release, Path source, Path outDir, int repairs,
+            CompilePool.Outcome outcome) {
+        if (repairs <= 0 || !repair(unit, source, outcome)) {
+            return CompletableFuture.completedFuture(outcome);
+        }
+        CompletableFuture<CompilePool.Outcome> next;
+        try {
+            next = pool(jdk).submit(release, source, outDir);
+        } catch (IOException e) {
+            return CompletableFuture.completedFuture(outcome);
+        }
+        return next.thenComposeAsync(result -> result.ok ? CompletableFuture.completedFuture(result)
+                : mend(unit, jdk, release, source, outDir, repairs - 1, result));
     }
 
     /** One round of mending; lambda types first, because javac's other complaints often follow from them. */
@@ -616,7 +654,8 @@ final class Pipeline implements AutoCloseable {
 
     /** Tried in this order; each works on what the ones before it left. */
     private final List<Refiner> refiners = List.of(
-            (text, unit, originals, compiled, result) -> lambdaCasts.applyToDiffering(text, unit, originals, compiled));
+            (text, unit, originals, compiled, result) -> lambdaCasts.applyToDiffering(text, unit, originals, compiled),
+            (text, unit, originals, compiled, result) -> LocalTypes.widen(text));
 
     /**
      * For a source that compiles into something else than the original: tries other spellings of

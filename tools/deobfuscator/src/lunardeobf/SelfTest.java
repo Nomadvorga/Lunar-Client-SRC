@@ -263,6 +263,7 @@ final class SelfTest {
             comparisonCatchesChanges(clean);
             flowComparison(temp);
             lambdaCasts(temp);
+            localTypes();
         } finally {
             Pipeline.deleteTree(temp);
         }
@@ -620,6 +621,26 @@ final class SelfTest {
                 }
             }
             """;
+
+    /** A counter a decompiler typed as a byte is an int; a byte that is only assigned stays one. */
+    private static void localTypes() {
+        String decompiled = """
+                class ZzCount {
+                    int run(byte[] data) {
+                        byte step = 7;
+                        byte last = 0;
+                        for (short at = 0; at < data.length; at++) {
+                            last = data[at];
+                            step += 7;
+                        }
+                        return step + last;
+                    }
+                }
+                """;
+        String widened = LocalTypes.widen(decompiled);
+        check(widened != null && widened.contains("int step = 7;") && widened.contains("byte last = 0;")
+                && widened.contains("for (int at = 0;"), "locals counted with ++ or += are declared int");
+    }
 
     /** Lambdas get their types back from the class file, and the result is the same class. */
     private static void lambdaCasts(Path temp) throws IOException {
