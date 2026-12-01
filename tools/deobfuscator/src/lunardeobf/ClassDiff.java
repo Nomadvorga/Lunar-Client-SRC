@@ -1078,10 +1078,11 @@ final class ClassDiff {
         /** Per instruction: control can arrive here other than from the instruction before. */
         final boolean[] target;
         /**
-         * Per instruction: a store whose value is read back by the very next instruction and by
-         * nothing else, a temporary the source may or may not spell out. Together the two do nothing.
+         * Per instruction: for a store whose value is read back by the instruction control reaches
+         * next and by nothing else, the instruction after that load; otherwise -1. Such a store is a
+         * temporary the source may or may not spell out, and together the two do nothing.
          */
-        boolean[] temporary = new boolean[0];
+        int[] afterTemporary = new int[0];
         int temporaries;
         boolean ok = true;
 
@@ -1134,8 +1135,8 @@ final class ClassDiff {
             while (index < size) {
                 if (code.insns.get(index).getOpcode() == Opcodes.GOTO) {
                     index = code.at(((JumpInsnNode) code.insns.get(index)).label);
-                } else if (temporary[index]) {
-                    index += 2;
+                } else if (afterTemporary[index] >= 0) {
+                    index = afterTemporary[index];
                 } else {
                     break;
                 }
@@ -1317,16 +1318,49 @@ final class ClassDiff {
                     }
                 }
             }
-            temporary = new boolean[size];
+            // How many jumps, switch branches and handlers lead to each instruction.
+            int[] arrivals = new int[size + 1];
+            for (int i = 0; i < size; i++) {
+                AbstractInsnNode insn = code.insns.get(i);
+                if (insn instanceof JumpInsnNode jump) {
+                    arrivals[code.at(jump.label)]++;
+                } else if (insn instanceof TableSwitchInsnNode || insn instanceof LookupSwitchInsnNode) {
+                    for (int next : successors(i)) {
+                        arrivals[next]++;
+                    }
+                }
+            }
+            for (int at : handlerAt) {
+                arrivals[at]++;
+            }
+            afterTemporary = new int[size];
+            Arrays.fill(afterTemporary, -1);
             for (int i = 0; i + 1 < size; i++) {
                 int opcode = code.insns.get(i).getOpcode();
-                if (isStore(opcode) && web[i] >= 0 && web[i + 1] == web[i] && stores[web[i]] == 1 && loads[web[i]] == 1
-                        && code.insns.get(i + 1).getOpcode() == opcode - Opcodes.ISTORE + Opcodes.ILOAD && !target[i + 1]) {
-                    temporary[i] = true;
+                if (!isStore(opcode) || web[i] < 0 || stores[web[i]] != 1 || loads[web[i]] != 1) {
+                    continue;
+                }
+                // The load may sit behind a jump, as long as nothing else can get to it.
+                int load = i + 1;
+                boolean only = !target[load];
+                for (int hops = 0; only && hops < 4 && load < size && code.insns.get(load).getOpcode() == Opcodes.GOTO; hops++) {
+                    load = code.at(((JumpInsnNode) code.insns.get(load)).label);
+                    only = load > 0 && load < size && arrivals[load] == 1 && !fallsThrough(code.insns.get(load - 1));
+                }
+                if (only && load < size && web[load] == web[i]
+                        && code.insns.get(load).getOpcode() == opcode - Opcodes.ISTORE + Opcodes.ILOAD) {
+                    afterTemporary[i] = load + 1;
                     temporaries++;
                 }
             }
             webs = count;
+        }
+
+        /** Whether control can go from this instruction to the one written after it. */
+        private static boolean fallsThrough(AbstractInsnNode insn) {
+            int opcode = insn.getOpcode();
+            return !(opcode == Opcodes.GOTO || opcode >= Opcodes.IRETURN && opcode <= Opcodes.RETURN || opcode == Opcodes.ATHROW
+                    || insn instanceof TableSwitchInsnNode || insn instanceof LookupSwitchInsnNode);
         }
 
         private static boolean merge(java.util.BitSet[] in, int target, java.util.BitSet value) {

@@ -405,6 +405,12 @@ final class SelfTest {
                     }
                     return total;
                 }
+                boolean samePattern(Object o) {
+                    if (!(o instanceof String s)) {
+                        return false;
+                    }
+                    return s.isEmpty();
+                }
                 int otherCondition(int x) {
                     if (x < 0) {
                         return -1;
@@ -489,6 +495,9 @@ final class SelfTest {
                     }
                     return total;
                 }
+                boolean samePattern(Object o) {
+                    return o instanceof String s ? s.isEmpty() : false;
+                }
                 int otherCondition(int x) {
                     if (x <= 0) {
                         return -1;
@@ -537,7 +546,7 @@ final class SelfTest {
                     "sameGuard", ClassDiff.BLOCK_LAYOUT, "sameBoolean", ClassDiff.BOOLEAN_RETURN,
                     "sameTemporary", ClassDiff.TEMPORARY_LOCALS, "sameRepeatedLoad", ClassDiff.REPEATED_LOAD,
                     "sameSlots", ClassDiff.LOCAL_SLOTS, "sameReceiver", ClassDiff.RECEIVER_TYPE,
-                    "sameLoop", ClassDiff.BLOCK_LAYOUT));
+                    "sameLoop", ClassDiff.BLOCK_LAYOUT, "samePattern", ClassDiff.BLOCK_LAYOUT));
             for (MethodNode method : original.methods) {
                 if (!method.name.startsWith("same") && !method.name.startsWith("other")) {
                     continue;
