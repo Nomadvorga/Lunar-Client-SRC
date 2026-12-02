@@ -153,6 +153,7 @@ final class Mapping {
                 familyOverride.putIfAbsent(find((Integer) pair[0]), (String) pair[1]);
             }
             planRecords();
+            planContainers();
             int[] sizes = new int[methodIds.size()];
             for (int id = 0; id < methodIds.size(); id++) {
                 sizes[find(id)]++;
@@ -516,6 +517,35 @@ final class Mapping {
         /** Names javac refuses for a record component: a getter of that name is an Object method, not an accessor. */
         private static final Set<String> NOT_COMPONENTS =
                 Set.of("clone", "finalize", "getClass", "hashCode", "notify", "notifyAll", "toString", "wait");
+
+        /**
+         * The annotation a {@code @Repeatable} names holds the repeated ones in an element that javac
+         * wants to be called {@code value}; an obfuscator that renamed it gets that name back.
+         */
+        void planContainers() {
+            for (JarIndex.Info info : index.classes.values()) {
+                if (!info.isAnnotation()) {
+                    continue;
+                }
+                org.objectweb.asm.tree.ClassNode node = new org.objectweb.asm.tree.ClassNode();
+                new org.objectweb.asm.ClassReader(index.bytes(info.name)).accept(node,
+                        org.objectweb.asm.ClassReader.SKIP_CODE | org.objectweb.asm.ClassReader.SKIP_DEBUG | org.objectweb.asm.ClassReader.SKIP_FRAMES);
+                for (org.objectweb.asm.tree.AnnotationNode annotation : node.visibleAnnotations == null
+                        ? List.<org.objectweb.asm.tree.AnnotationNode>of() : node.visibleAnnotations) {
+                    JarIndex.Info container = annotation.desc.equals("Ljava/lang/annotation/Repeatable;") && annotation.values != null
+                            && annotation.values.size() == 2 && annotation.values.get(1) instanceof org.objectweb.asm.Type named
+                                    ? index.get(named.getInternalName()) : null;
+                    if (container == null || !container.isAnnotation() || container.methods.size() != 1) {
+                        continue;
+                    }
+                    JarIndex.Member held = container.methods.get(0);
+                    Integer id = methodIndex.get(methodKey(container.name, held.name, held.desc));
+                    if (id != null && held.desc.equals("()[L" + info.name + ";")) {
+                        familyOverride.putIfAbsent(find(id), "value");
+                    }
+                }
+            }
+        }
 
         void planRecords() {
             for (JarIndex.Info info : index.classes.values()) {

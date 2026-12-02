@@ -306,7 +306,8 @@ final class PlacedForms {
 
     /**
      * {@code int flags = 4; send((byte)flags);} with {@code byte flags}: the other way round, for
-     * an int local whose cast to a narrow type cost the original nothing.
+     * an int local whose cast to a narrow type cost the original nothing. Also for a local declared
+     * with another narrow type, {@code byte c = 44; buffer[at++] = (char)c;}.
      */
     static String narrowCast(String text, List<int[]> ranges) {
         return retypeCast(text, ranges, true);
@@ -338,7 +339,8 @@ final class PlacedForms {
                         @Override public Void visitVariable(VariableTree variable, Void ignored) {
                             PrimitiveTypeTree cast = wanted.get(variable.getName().toString());
                             if (cast != null && variable.getType() instanceof PrimitiveTypeTree type
-                                    && type.getPrimitiveTypeKind() == (narrowing ? TypeKind.INT : cast.getPrimitiveTypeKind())
+                                    && (type.getPrimitiveTypeKind() == (narrowing ? TypeKind.INT : cast.getPrimitiveTypeKind())
+                                            || narrowing && narrow(type) && type.getPrimitiveTypeKind() != cast.getPrimitiveTypeKind())
                                     && (around.isEmpty() || parsed.start(around.peek()) <= castAt.get(variable.getName().toString())
                                             && parsed.end(around.peek()) >= castAt.get(variable.getName().toString()))
                                     && edited.add(parsed.start(type))) {

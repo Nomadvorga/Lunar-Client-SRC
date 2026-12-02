@@ -32,7 +32,7 @@ import org.objectweb.asm.tree.ClassNode;
  */
 final class Pipeline implements AutoCloseable {
     /** Bump when the mapping or comparison rules change, so old ledgers are not trusted. */
-    static final String FORMAT = "12";
+    static final String FORMAT = "13";
 
     final Config config;
     final Consumer<String> out;
@@ -1011,6 +1011,7 @@ final class Pipeline implements AutoCloseable {
                 || arrayResults(source, outcome) || rawResults(source, outcome) || rawArguments(source, outcome)
                 || lostDiamonds(source, outcome) || typeCastLocals(source, outcome)
                 || lambdaCasts.apply(source, unit, outcome, () -> originals(unit))
+                || Incomparable.applyToTests(source, outcome) || ConvertMends.apply(source, outcome)
                 || widenLocals(source, outcome) || retypeShared(source, outcome) || SourceRepair.apply(source, outcome)
                 || RawArrays.apply(source, outcome) || unbindPatterns(source, outcome)
                 || inferLocals(source, outcome)
@@ -1967,7 +1968,12 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> BranchForms.countInLoop(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> StoreForms.assignInValues(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> StoreForms.inlineCounted(text, partingNow.get()),
-            (text, unit, originals, compiled, result) -> ConstantForms.widened(text, partingNow.get()));
+            (text, unit, originals, compiled, result) -> ConstantForms.widened(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> ReturnedObjects.widened(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> ResultCasts.refine(text, originals, result, partedNow.get()),
+            (text, unit, originals, compiled, result) -> LoopSteps.stored(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> FunctionCasts.refine(text, originals, result),
+            (text, unit, originals, compiled, result) -> TryReturns.behind(text, partingNow.get()));
 
     /** {@link #placed}, each working on the statements of the {@code case} at the place as it does on those of a block. */
     private final List<Refiner> placedInCases = placed.stream().map(this::inCases).toList();

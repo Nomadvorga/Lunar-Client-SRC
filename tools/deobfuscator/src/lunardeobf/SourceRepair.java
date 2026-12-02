@@ -216,6 +216,9 @@ final class SourceRepair {
                         // raw step costs no instruction.
                         int generic = type.indexOf('<');
                         String cast = "((" + type + ")" + (generic > 0 ? "(" + type.substring(0, generic) + ")" : "");
+                        // A primitive becomes a T as its box.
+                        String box = BOXES.get(m.group(1).trim());
+                        cast += box != null && !BOXES.containsKey(type) && !type.startsWith("java.lang.") ? "(" + box + ")" : "";
                         // A cast that is there already and did not help will not help twice.
                         if (!text.startsWith("((" + type + ")", start)) {
                             edits.add(new Edit(start, end, cast + "(" + text.substring(start, end) + "))"));

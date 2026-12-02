@@ -334,6 +334,8 @@ final class SelfTest {
             argumentCasts();
             caseBlocks();
             memberOrder(temp);
+            laterForms();
+            tryReturns();
             truthAndSteps();
             branchForms();
             inferredCalls();
@@ -1951,6 +1953,93 @@ final class SelfTest {
         check(stepped != null && stepped.contains("var3++;\n      return var3;") && stepped.contains("return zzCount + 1;")
                 && stepped.contains("return var1 + 1;"),
                 "a returned local plus one is counted first, a field or a local a finally block can read is not");
+    }
+
+    private static void laterForms() {
+        String source = """
+                class ZzLater {
+                   <K extends Number> K zzPick(Double var1, boolean var2) {
+                      Number var3;
+                      if (var2) {
+                         var3 = var1.floatValue();
+                      } else {
+                         var3 = var1;
+                      }
+                      return (K)var3;
+                   }
+                   int[] zzFill(int var1) {
+                      int[] var2 = new int[var1];
+                      for (int var3 = 0; var3 < var1; var2[var3] = var3++) {
+                         var1 += 0;
+                      }
+                      for (int var4 = 0; var4 < var1; var2[var4] = var4++) {
+                         if (var4 == 2) {
+                            continue;
+                         }
+                      }
+                      return var2;
+                   }
+                   boolean zzTest(ClassLoader var1) {
+                      return var1.getParent() instanceof Runnable;
+                   }
+                }
+                """;
+        List<int[]> all = List.of(new int[] {0, source.length()});
+        String widened = ReturnedObjects.widened(source, all);
+        check(widened != null && widened.contains("Object var3;") && widened.contains("return (K)var3;"),
+                "a local returned through an unchecked cast is declared an Object");
+        String stored = LoopSteps.stored(source, all);
+        check(stored != null && stored.contains("for (int var3 = 0; var3 < var1; var3++) {") && stored.contains("var2[var3] = var3;\n")
+                && stored.contains("var2[var4] = var4++) {"),
+                "a store joined with a loop's step ends the body again, unless the body has a continue");
+        CompilePool.Outcome unrelated = new CompilePool.Outcome(false, 1, "compiler.err.prob.found.req", "");
+        unrelated.diagnostics.add(new String[] {"compiler.err.prob.found.req", Integer.toString(source.indexOf("var1.getParent()")), "-1",
+                "incompatible types: java.lang.ClassLoader cannot be converted to zz.Loader"});
+        String tested = Incomparable.tested(source, unrelated);
+        check(tested != null && tested.contains("return (Object)var1.getParent() instanceof Runnable;"),
+                "a value is tested as an Object for a class javac knows as unrelated");
+        String named = "import zz.a.Shake;\nclass ZzNamed {\n   Shake zzMake() {\n      return zz.b.Shake.make();\n   }\n"
+                + "   Object zzGive() {\n      return zzUse(() -> (Enum[])zzAll());\n   }\n}\n";
+        CompilePool.Outcome alike = new CompilePool.Outcome(false, 2, "compiler.err.prob.found.req", "");
+        alike.diagnostics.add(new String[] {"compiler.err.prob.found.req", Integer.toString(named.indexOf("zz.b.Shake.make()")), "-1",
+                "incompatible types: zz.b.Shake cannot be converted to zz.a.Shake"});
+        alike.diagnostics.add(new String[] {"compiler.err.prob.found.req", Integer.toString(named.indexOf("(Enum[])")), "-1",
+                "incompatible types: bad return type in lambda expression\n    java.lang.Enum[] cannot be converted to T[]"});
+        String converted = ConvertMends.mended(named, alike);
+        check(converted != null && converted.contains("zz.b.Shake zzMake() {") && converted.contains("() -> (T[])zzAll()"),
+                "a method is declared with the class of that name it returns, a lambda's value is cast to the type wanted");
+    }
+
+    private static void tryReturns() {
+        String source = """
+                class ZzTried {
+                   Object zzRead(java.util.Iterator<String> var1) {
+                      while (var1.hasNext()) {
+                         String var2 = var1.next();
+                         if (var2 != null) {
+                            try {
+                               Object var3 = zzMake(var2);
+                               return var3 == this ? zzMake(null) : var3;
+                            } catch (Exception var4) {
+                               zzReport(var4);
+                            }
+                         }
+                      }
+                      try {
+                         Object var5 = zzMake(null);
+                         return var5 == this ? null : var5;
+                      } catch (Exception var6) {
+                         zzReport(var6);
+                      }
+                      return null;
+                   }
+                }
+                """;
+        String behind = TryReturns.behind(source, List.of(new int[] {0, source.length()}));
+        check(behind != null && behind.contains("Object var3;\n") && behind.contains("var3 = zzMake(var2);\n")
+                && behind.contains("zzReport(var4);\n               continue;") && behind.contains("if (var3 == this) {")
+                && behind.contains("return var3;") && behind.contains("return var5 == this ? null : var5;"),
+                "two returns joined at the end of a try block follow it where the try ends a loop's round");
     }
 
     private static void memberOrder(Path temp) throws IOException {

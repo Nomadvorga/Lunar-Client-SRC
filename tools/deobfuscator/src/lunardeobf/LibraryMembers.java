@@ -73,6 +73,7 @@ final class LibraryMembers {
             }
             add(node, use);
         }
+        bodies(index, homes, loaded, patched);
         Map<String, byte[]> classes = new TreeMap<>();
         for (Map.Entry<String, ClassNode> e : patched.entrySet()) {
             ClassWriter writer = new ClassWriter(0);
@@ -112,15 +113,7 @@ final class LibraryMembers {
 
     /** Whether the class or one above it declares the member; also true when a class above it cannot be read. */
     private static boolean declares(String name, String member, JarIndex index, Map<String, Path> homes, Map<String, ClassNode> loaded, int depth) {
-        ClassNode node = loaded.get(name);
-        if (node == null && !loaded.containsKey(name)) {
-            byte[] bytes = bytes(name, index, homes);
-            if (bytes != null) {
-                node = new ClassNode();
-                new ClassReader(bytes).accept(node, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
-            }
-            loaded.put(name, node);
-        }
+        ClassNode node = outline(name, index, homes, loaded);
         if (node == null || depth > 64) {
             return true;
         }
@@ -147,6 +140,104 @@ final class LibraryMembers {
             }
         }
         return false;
+    }
+
+    /** The class without its code, null for one that cannot be read. */
+    private static ClassNode outline(String name, JarIndex index, Map<String, Path> homes, Map<String, ClassNode> loaded) {
+        ClassNode node = loaded.get(name);
+        if (node == null && !loaded.containsKey(name)) {
+            byte[] bytes = bytes(name, index, homes);
+            if (bytes != null) {
+                node = new ClassNode();
+                new ClassReader(bytes).accept(node, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+            }
+            loaded.put(name, node);
+        }
+        return node;
+    }
+
+    /**
+     * The other way round: an abstract method the library release on the classpath has but the one
+     * the JAR was built against had not, so that a class of the JAR that could be instantiated
+     * leaves it without a body and javac rejects its source. The copy of the library class gets
+     * the method with a body; nothing of that reaches the compared classes.
+     */
+    private static void bodies(JarIndex index, Map<String, Path> homes, Map<String, ClassNode> loaded, Map<String, ClassNode> patched) {
+        List<String> names = new java.util.ArrayList<>(index.classes.keySet());
+        java.util.Collections.sort(names);
+        for (String name : names) {
+            ClassNode node = outline(name, index, homes, loaded);
+            if (node == null || (node.access & (Opcodes.ACC_ABSTRACT | Opcodes.ACC_INTERFACE)) != 0
+                    || "java/lang/Object".equals(node.superName) && node.interfaces.isEmpty()) {
+                continue;
+            }
+            Map<String, ClassNode> above = new java.util.LinkedHashMap<>();
+            if (!above(name, index, homes, loaded, above, 0)) {
+                continue;
+            }
+            java.util.Set<String> bodies = new java.util.HashSet<>();
+            for (ClassNode parent : above.values()) {
+                for (MethodNode method : parent.methods) {
+                    if ((method.access & (Opcodes.ACC_ABSTRACT | Opcodes.ACC_STATIC)) == 0) {
+                        bodies.add(method.name + " " + method.desc);
+                    }
+                }
+            }
+            for (ClassNode parent : above.values()) {
+                if (!homes.containsKey(parent.name) || index.contains(parent.name)) {
+                    continue;
+                }
+                for (MethodNode method : parent.methods) {
+                    if ((method.access & Opcodes.ACC_ABSTRACT) != 0 && !bodies.contains(method.name + " " + method.desc)) {
+                        ClassNode copy = patched.get(parent.name);
+                        if (copy == null) {
+                            copy = new ClassNode();
+                            new ClassReader(bytes(parent.name, index, homes)).accept(copy, 0);
+                            patched.put(parent.name, copy);
+                        }
+                        embody(copy, method.name, method.desc);
+                    }
+                }
+            }
+        }
+    }
+
+    /** Collects the class and everything above it; false when one of them cannot be read. */
+    private static boolean above(String name, JarIndex index, Map<String, Path> homes, Map<String, ClassNode> loaded, Map<String, ClassNode> into,
+            int depth) {
+        if (name == null || into.containsKey(name)) {
+            return true;
+        }
+        ClassNode node = outline(name, index, homes, loaded);
+        if (node == null || depth > 64) {
+            return false;
+        }
+        into.put(name, node);
+        if (!above(node.superName, index, homes, loaded, into, depth + 1)) {
+            return false;
+        }
+        for (String parent : node.interfaces) {
+            if (!above(parent, index, homes, loaded, into, depth + 1)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static void embody(ClassNode node, String name, String desc) {
+        for (MethodNode method : node.methods) {
+            if (method.name.equals(name) && method.desc.equals(desc) && (method.access & Opcodes.ACC_ABSTRACT) != 0) {
+                if ((node.access & Opcodes.ACC_INTERFACE) != 0 && (node.version & 0xFFFF) < Opcodes.V1_8) {
+                    node.version = Opcodes.V1_8;
+                }
+                method.access &= ~Opcodes.ACC_ABSTRACT;
+                method.visitCode();
+                method.visitInsn(Opcodes.ACONST_NULL);
+                method.visitInsn(Opcodes.ATHROW);
+                method.visitMaxs(1, (org.objectweb.asm.Type.getArgumentsAndReturnSizes(desc) >> 2));
+                method.visitEnd();
+            }
+        }
     }
 
     private static byte[] bytes(String name, JarIndex index, Map<String, Path> homes) {

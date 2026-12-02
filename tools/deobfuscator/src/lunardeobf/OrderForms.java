@@ -644,7 +644,7 @@ final class OrderForms {
         new TreeScanner<Void, Void>() {
             @Override public Void visitTry(com.sun.source.tree.TryTree node, Void unused) {
                 List<? extends StatementTree> statements = node.getBlock().getStatements();
-                boolean leaving = node.getFinallyBlock() == null && node.getResources().isEmpty() && statements.size() > 1
+                boolean leaving = node.getFinallyBlock() == null && statements.size() > 1
                         && !node.getCatches().isEmpty();
                 for (com.sun.source.tree.CatchTree handler : node.getCatches()) {
                     List<? extends StatementTree> handled = handler.getBlock().getStatements();

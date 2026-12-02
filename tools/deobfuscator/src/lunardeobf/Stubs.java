@@ -88,8 +88,10 @@ final class Stubs {
         for (String name : missing) {
             uses.put(name, new Use());
         }
-        index.classes.keySet().parallelStream().forEach(name -> scan(index.bytes(name), uses));
+        index.classes.keySet().parallelStream().forEach(name -> scan(index, index.bytes(name), uses));
         index.classes.keySet().parallelStream().forEach(name -> literalUses(index, name, uses));
+        Map<String, java.util.Optional<ClassNode>> outlines = new java.util.concurrent.ConcurrentHashMap<>();
+        index.classes.keySet().parallelStream().forEach(name -> inherited(index, index.bytes(name), uses, outlines));
         for (Map.Entry<String, Use> e : uses.entrySet()) {
             Use use = e.getValue();
             if (use.outerName != null && uses.containsKey(use.outerName)) {
@@ -204,7 +206,93 @@ final class Stubs {
     private static final Set<String> SHARED = Set.of("Ljava/lang/annotation/Retention;", "Ljava/lang/annotation/Target;",
             "Ljava/lang/annotation/Documented;", "Ljava/lang/annotation/Inherited;");
 
-    private static void scan(byte[] bytes, Map<String, Use> uses) {
+    /**
+     * Members a class of the JAR uses as its own, {@code this.name()}, that neither it nor a class
+     * above it declares: they are those of a missing class above it, which gets them.
+     */
+    private static void inherited(JarIndex index, byte[] bytes, Map<String, Use> uses, Map<String, java.util.Optional<ClassNode>> outlines) {
+        ClassNode node = new ClassNode();
+        new ClassReader(bytes).accept(node, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        for (MethodNode method : node.methods) {
+            for (AbstractInsnNode insn : method.instructions) {
+                if (insn instanceof MethodInsnNode call && index.contains(call.owner) && !call.name.startsWith("<")) {
+                    inherited(index, uses, outlines, call.owner, call.name + " " + call.desc, call.itf, false,
+                            call.getOpcode() == Opcodes.INVOKESTATIC);
+                } else if (insn instanceof FieldInsnNode access && index.contains(access.owner)) {
+                    inherited(index, uses, outlines, access.owner, access.name + " " + access.desc, false, true,
+                            access.getOpcode() == Opcodes.GETSTATIC || access.getOpcode() == Opcodes.PUTSTATIC);
+                }
+            }
+        }
+    }
+
+    private static void inherited(JarIndex index, Map<String, Use> uses, Map<String, java.util.Optional<ClassNode>> outlines, String owner,
+            String member, boolean onInterface, boolean isField, boolean isStatic) {
+        List<String> classes = new ArrayList<>();
+        List<String> interfaces = new ArrayList<>();
+        if (declared(index, uses, outlines, owner, member, isField, false, classes, interfaces, 0) || classes.isEmpty() && interfaces.isEmpty()) {
+            return;
+        }
+        String from = !interfaces.isEmpty() && (onInterface || classes.isEmpty()) ? interfaces.get(0) : classes.get(0);
+        String[] parts = member.split(" ");
+        if (isField) {
+            uses.get(from).field(parts[0], parts[1], isStatic);
+        } else {
+            uses.get(from).method(parts[0], parts[1], isStatic);
+        }
+    }
+
+    /**
+     * Whether the class or one above it declares the member, also true when one of them is a class
+     * that cannot be read; the missing classes above it are collected.
+     */
+    private static boolean declared(JarIndex index, Map<String, Use> uses, Map<String, java.util.Optional<ClassNode>> outlines, String name,
+            String member, boolean isField, boolean asInterface, List<String> classes, List<String> interfaces, int depth) {
+        if (uses.containsKey(name)) {
+            (asInterface ? interfaces : classes).add(name);
+            return false;
+        }
+        ClassNode node = outlines.computeIfAbsent(name, key -> {
+            try (java.io.InputStream in = index.contains(key) ? new java.io.ByteArrayInputStream(index.bytes(key))
+                    : ClassLoader.getSystemResourceAsStream(key + ".class")) {
+                if (in == null) {
+                    return java.util.Optional.empty();
+                }
+                ClassNode read = new ClassNode();
+                new ClassReader(in.readAllBytes()).accept(read, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+                return java.util.Optional.of(read);
+            } catch (java.io.IOException | RuntimeException e) {
+                return java.util.Optional.empty();
+            }
+        }).orElse(null);
+        if (node == null || depth > 64) {
+            return true;
+        }
+        if (isField) {
+            for (FieldNode field : node.fields) {
+                if (member.equals(field.name + " " + field.desc)) {
+                    return true;
+                }
+            }
+        } else {
+            for (MethodNode method : node.methods) {
+                if (member.equals(method.name + " " + method.desc)) {
+                    return true;
+                }
+            }
+        }
+        if (node.superName != null && declared(index, uses, outlines, node.superName, member, isField, false, classes, interfaces, depth + 1)) {
+            return true;
+        }
+        for (String parent : node.interfaces) {
+            if (declared(index, uses, outlines, parent, member, isField, true, classes, interfaces, depth + 1)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void scan(JarIndex index, byte[] bytes, Map<String, Use> uses) {
         ClassNode node = new ClassNode();
         new ClassReader(bytes).accept(node, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
         Use use = uses.get(node.superName);
@@ -299,7 +387,7 @@ final class Stubs {
                 }
             }
             if (yieldsMissing(method, uses)) {
-                assignments(node.name, method, uses);
+                assignments(index, node.name, method, uses);
             }
         }
     }
@@ -317,7 +405,7 @@ final class Stubs {
         }
         for (AbstractInsnNode insn : method.instructions) {
             if (insn instanceof FieldInsnNode access && missing(Type.getType(access.desc), uses)
-                    || insn instanceof MethodInsnNode call && missing(Type.getReturnType(call.desc), uses)
+                    || insn instanceof MethodInsnNode call && (missing(Type.getReturnType(call.desc), uses) || uses.containsKey(call.owner))
                     || insn instanceof InvokeDynamicInsnNode dynamic && missing(Type.getReturnType(dynamic.desc), uses)
                     || insn instanceof org.objectweb.asm.tree.TypeInsnNode typed && uses.containsKey(typed.desc)) {
                 return true;
@@ -331,7 +419,7 @@ final class Stubs {
      * before it stores, passes or returns it as a type it is not known to have, so a value of a missing
      * class used as another type without a cast says the class is a subtype of that type.
      */
-    private static void assignments(String owner, MethodNode method, Map<String, Use> uses) {
+    private static void assignments(JarIndex index, String owner, MethodNode method, Map<String, Use> uses) {
         try {
             Frame<BasicValue>[] frames = new Analyzer<>(new BasicInterpreter(Opcodes.ASM9) {
                 @Override public BasicValue newValue(Type type) {
@@ -356,17 +444,17 @@ final class Stubs {
                 if (insn.getOpcode() == Opcodes.AASTORE) {
                     Type array = frame.getStack(top - 2).getType();
                     if (array != null && array.getSort() == Type.ARRAY) {
-                        assigned(frame.getStack(top), Type.getType(array.getDescriptor().substring(1)), uses);
+                        assigned(index, frame.getStack(top), Type.getType(array.getDescriptor().substring(1)), uses);
                     }
                 } else if (insn.getOpcode() == Opcodes.PUTFIELD || insn.getOpcode() == Opcodes.PUTSTATIC) {
-                    assigned(frame.getStack(top), Type.getType(((FieldInsnNode) insn).desc), uses);
+                    assigned(index, frame.getStack(top), Type.getType(((FieldInsnNode) insn).desc), uses);
                 } else if (insn.getOpcode() == Opcodes.ARETURN) {
-                    assigned(frame.getStack(top), Type.getReturnType(method.desc), uses);
+                    assigned(index, frame.getStack(top), Type.getReturnType(method.desc), uses);
                 } else if (insn instanceof MethodInsnNode || insn instanceof InvokeDynamicInsnNode) {
                     Type[] parameters = Type.getArgumentTypes(insn instanceof MethodInsnNode call ? call.desc
                             : ((InvokeDynamicInsnNode) insn).desc);
                     for (int i = 0; i < parameters.length; i++) {
-                        assigned(frame.getStack(top - parameters.length + 1 + i), parameters[i], uses);
+                        assigned(index, frame.getStack(top - parameters.length + 1 + i), parameters[i], uses);
                     }
                 }
             }
@@ -375,8 +463,13 @@ final class Stubs {
         }
     }
 
-    private static void assigned(BasicValue value, Type as, Map<String, Use> uses) {
+    private static void assigned(JarIndex index, BasicValue value, Type as, Map<String, Use> uses) {
         Type type = value.getType();
+        if (type != null && type.getSort() == Type.OBJECT && as.getSort() == Type.OBJECT && index.contains(type.getInternalName())
+                && uses.containsKey(as.getInternalName())) {
+            assignedAbove(index, type.getInternalName(), as.getInternalName(), uses);
+            return;
+        }
         if (type == null || as.getSort() != Type.OBJECT || !missing(type, uses) || type.equals(as)
                 || as.getInternalName().equals("java/lang/Object")) {
             return;
@@ -384,6 +477,28 @@ final class Stubs {
         Use use = uses.get(type.getInternalName());
         synchronized (use) {
             use.assignedTo.add(as.getInternalName());
+        }
+    }
+
+    /**
+     * A value of a class of the JAR used as a missing type that no class of the JAR above it extends
+     * or implements: the one missing class above it does.
+     */
+    private static void assignedAbove(JarIndex index, String name, String as, Map<String, Use> uses) {
+        Set<String> seen = new java.util.LinkedHashSet<>();
+        List<String> todo = new ArrayList<>(List.of(name));
+        while (!todo.isEmpty()) {
+            String next = todo.remove(todo.size() - 1);
+            if (seen.add(next) && index.contains(next)) {
+                todo.addAll(JarIndex.supers(index.get(next)));
+            }
+        }
+        seen.removeIf(above -> !uses.containsKey(above));
+        if (seen.size() == 1 && !seen.contains(as)) {
+            Use use = uses.get(seen.iterator().next());
+            synchronized (use) {
+                use.assignedTo.add(as);
+            }
         }
     }
 

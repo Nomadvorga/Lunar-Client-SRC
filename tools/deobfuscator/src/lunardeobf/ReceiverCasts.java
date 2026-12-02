@@ -29,14 +29,15 @@ import org.objectweb.asm.tree.MethodNode;
  * For a method called on a value the source knows only as an Object,
  * {@code raw.computeIfAbsent(k, f).add(x)}: where every call of that name and number of arguments
  * in the original is made on one class, the value is cast to it, {@code ((List)raw.get(k)).add(x)},
- * which is the check the original makes on a value whose type was a type argument.
+ * which is the check the original makes on a value whose type was a type argument. An Enum is
+ * such a value too, the erasure of {@code E extends Enum<E> & I} on which a method of {@code I} is called.
  */
 final class ReceiverCasts {
     private ReceiverCasts() {
     }
 
     private static final Pattern UNKNOWN = Pattern.compile(
-            "symbol:\\s+method ([\\w$]+)\\(.*\\)\\s+location: (?:class java\\.lang\\.Object|variable [\\w$]+ of type java\\.lang\\.Object)\\s*$");
+            "symbol:\\s+method ([\\w$]+)\\(.*\\)\\s+location: (?:class java\\.lang\\.(?:Object|Enum)|variable [\\w$]+ of type java\\.lang\\.(?:Object|Enum))\\s*$");
 
     /** Rewrites {@code source} in place. False when javac missed no method of an Object. */
     static boolean apply(Path source, CompilePool.Outcome outcome, Supplier<Map<String, ClassNode>> originals) {
@@ -74,12 +75,23 @@ final class ReceiverCasts {
             return null;
         }
         new TreeScanner<Void, Void>() {
+            private String within;
+
+            @Override public Void visitMethod(com.sun.source.tree.MethodTree node, Void unused) {
+                String outer = within;
+                within = node.getName().toString();
+                super.visitMethod(node, unused);
+                within = outer;
+                return null;
+            }
+
             @Override public Void visitMethodInvocation(MethodInvocationTree node, Void unused) {
                 if (node.getMethodSelect() instanceof MemberSelectTree select) {
                     for (Object[] place : places) {
                         if (parsed.start(select) == (Integer) place[0] && select.getIdentifier().contentEquals((String) place[2])
                                 && ((Integer) place[1] < 0 || parsed.end(select) == (Integer) place[1])) {
-                            Set<String> owners = owners(originals, (String) place[2], node.getArguments().size());
+                            Set<String> near = owners(originals, (String) place[2], node.getArguments().size(), within);
+                            Set<String> owners = near.size() == 1 ? near : owners(originals, (String) place[2], node.getArguments().size(), null);
                             ExpressionTree receiver = select.getExpression();
                             if (owners.size() == 1 && !owners.contains("java/lang/Object")) {
                                 boolean plain = receiver instanceof IdentifierTree || receiver instanceof MemberSelectTree
@@ -98,12 +110,15 @@ final class ReceiverCasts {
         return parsed.result();
     }
 
-    /** The classes the original calls an instance method of this name and number of arguments on. */
-    private static Set<String> owners(Map<String, ClassNode> originals, String name, int arguments) {
+    /**
+     * The classes the original calls an instance method of this name and number of arguments on,
+     * in its methods named {@code within} or with null in all of them.
+     */
+    private static Set<String> owners(Map<String, ClassNode> originals, String name, int arguments, String within) {
         Set<String> owners = new TreeSet<>();
         for (ClassNode owner : originals.values()) {
             for (MethodNode method : owner.methods) {
-                for (AbstractInsnNode insn : method.instructions) {
+                for (AbstractInsnNode insn : within == null || method.name.equals(within) ? method.instructions : List.<AbstractInsnNode>of()) {
                     if (insn instanceof MethodInsnNode call && call.getOpcode() != Opcodes.INVOKESTATIC && call.name.equals(name)
                             && Type.getArgumentTypes(call.desc).length == arguments && !call.owner.startsWith("[")) {
                         owners.add(call.owner);
