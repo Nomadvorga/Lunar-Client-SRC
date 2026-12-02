@@ -40,6 +40,25 @@ final class SourceRepair {
         return mended.equals(text) ? null : mended;
     }
 
+    private static final Pattern NUMBERED_CLASS = Pattern.compile("\\bclass\\s+(\\d+)([A-Za-z_$][\\w$]*)");
+
+    /**
+     * The source with its local classes under their own names: a decompiler writes a local class
+     * {@code Outer$1Name} whose recorded simple name is {@code 1Name} as {@code class 1Name}, which
+     * is no name javac reads. Null when there is none.
+     */
+    static String withoutNumberedNames(String text) {
+        String mended = text;
+        Matcher declared = NUMBERED_CLASS.matcher(text);
+        while (declared.find()) {
+            String numbered = Pattern.quote(declared.group(1) + declared.group(2));
+            String name = Matcher.quoteReplacement(declared.group(2));
+            mended = mended.replaceAll("_" + Pattern.quote(declared.group(2)) + "/\\* \\$VF was: " + numbered + " \\*/", name)
+                    .replaceAll("(?<![\\w$.])" + numbered + "(?![\\w$])", name);
+        }
+        return mended.equals(text) ? null : mended;
+    }
+
     private static final class Edit {
         final int start;
         final int end;

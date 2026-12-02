@@ -1078,7 +1078,11 @@ final class Pipeline implements AutoCloseable {
     private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
         return Redefined.apply(source, outcome) || SameNamed.apply(source, outcome, () -> originals(unit)) || Unreachable.apply(source, outcome)
                 || lowerLoops(source, outcome) || lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome)
-                || inferWitnesses(source, outcome) || shadowed(source, outcome) || PrimitiveCasts.apply(source, outcome)
+                || nameLocalClasses(source, outcome)
+                || parameterTypes(source, outcome)
+                || inferWitnesses(source, outcome) || shadowed(source, outcome) || erasedParameters(source, outcome)
+                || dropVariableCasts(source, outcome)
+                || sharedTypes(source, outcome) || PrimitiveCasts.apply(source, outcome)
                 || ReferenceCasts.apply(source, outcome)
                 || arrayResults(source, outcome) || rawResults(source, outcome) || rawArguments(source, outcome)
                 || lostDiamonds(source, outcome) || typeCastLocals(source, outcome)
@@ -1090,7 +1094,7 @@ final class Pipeline implements AutoCloseable {
                 || dropRejectedCasts(source, outcome) || RawDiamonds.apply(source, outcome) || dropRawReceivers(source, outcome)
                 || castToTargets(source, outcome) || Incomparable.apply(source, outcome)
                 || ReceiverCasts.apply(source, outcome, () -> originals(unit))
-                || ArgumentCasts.apply(source, outcome);
+                || ArgumentCasts.apply(source, outcome) || dropRawArguments(source, outcome);
     }
 
     private WidenedLocals widenedLocals;
@@ -1303,7 +1307,159 @@ final class Pipeline implements AutoCloseable {
 
     /** For a use of a local of the method around an anonymous class where the class's own renamed parameter is meant. */
     private boolean shadowed(Path source, CompilePool.Outcome outcome) {
-        return Shadowed.apply(source, outcome, source.startsWith(sourceDir(HYBRID)) ? null : text -> inferredTypes().errorCount(text));
+        return Shadowed.apply(source, outcome, source.startsWith(sourceDir(HYBRID)) ? null : text -> inferredTypes().errorCount(text),
+                (text, lines) -> inferredTypes().withoutRejectedCasts(text, lines));
+    }
+
+    /** For a method javac says clashes with the one it should override: the parameter types of that one. */
+    private boolean erasedParameters(Path source, CompilePool.Outcome outcome) {
+        return ErasedParameters.apply(source, outcome, source.startsWith(sourceDir(HYBRID)) ? null : text -> inferredTypes().errorCount(text));
+    }
+
+    /**
+     * For a value javac cannot convert from a type variable, {@code B cannot be converted to B2},
+     * that is a cast to that variable, {@code (B)value}: the cast goes where javac then finds
+     * fewer errors, before a cast put on the lambda around it hides what the value is.
+     */
+    private boolean dropVariableCasts(Path source, CompilePool.Outcome outcome) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            List<int[]> ranges = new ArrayList<>();
+            for (String[] diagnostic : outcome.diagnostics) {
+                int start = Integer.parseInt(diagnostic[1]);
+                int close = start < 0 || start >= text.length() || text.charAt(start) != '(' ? -1 : text.indexOf(')', start);
+                String cast = close < 0 ? "" : text.substring(start + 1, close);
+                if (diagnostic[0].equals("compiler.err.prob.found.req") && diagnostic.length > 3 && diagnostic[3] != null
+                        && cast.matches("[A-Za-z_$][\\w$]*") && diagnostic[3].contains(" " + cast + " cannot be converted to ")) {
+                    ranges.add(new int[] {start, start + 1});
+                }
+            }
+            String uncast = ranges.isEmpty() ? null : inferredTypes().withoutRejectedCasts(text, ranges);
+            if (uncast == null || uncast.equals(text)) {
+                return false;
+            }
+            Files.writeString(source, uncast, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    /**
+     * For a call javac cannot apply: the raw casts on the arguments of the calls in the methods
+     * around it go where the value has the type already, and the locals there get the types that
+     * follow, when javac then finds fewer errors.
+     */
+    private boolean dropRawArguments(Path source, CompilePool.Outcome outcome) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            List<Integer> places = new ArrayList<>();
+            for (String[] diagnostic : outcome.diagnostics) {
+                int start = Integer.parseInt(diagnostic[1]);
+                if (diagnostic[0].startsWith("compiler.err.cant.apply") && start >= 0 && start <= text.length()) {
+                    places.add(start);
+                }
+            }
+            SourceForms.Parsed parsed = places.isEmpty() || !text.contains("((") ? null : SourceForms.parse(text);
+            if (parsed == null) {
+                return false;
+            }
+            List<int[]> methods = new ArrayList<>();
+            new com.sun.source.util.TreeScanner<Void, Void>() {
+                @Override public Void visitMethod(com.sun.source.tree.MethodTree node, Void unused) {
+                    for (int place : places) {
+                        if (place >= parsed.start(node) && place <= parsed.end(node)) {
+                            methods.add(new int[] {parsed.start(node), parsed.end(node)});
+                            break;
+                        }
+                    }
+                    return super.visitMethod(node, unused);
+                }
+            }.scan(parsed.unit, null);
+            // The methods the complaints are in themselves, last first: not the ones those stand in.
+            methods.removeIf(outer -> methods.stream().anyMatch(inner -> inner != outer && inner[0] >= outer[0] && inner[1] <= outer[1]));
+            methods.sort((a, b) -> Integer.compare(b[0], a[0]));
+            String current = text;
+            int before = inferredTypes().errorCount(text);
+            for (int[] method : methods) {
+                String bare = inferredTypes().withoutRawArgumentCasts(current, List.of(method));
+                String typed = bare == null ? null : inferredTypes().refine(bare, List.of(new int[] {0, bare.length()}), true);
+                bare = typed != null ? typed : bare;
+                int after = bare == null ? -1 : inferredTypes().errorCount(bare);
+                if (after >= 0 && after < before) {
+                    current = bare;
+                    before = after;
+                }
+            }
+            if (current.equals(text)) {
+                return false;
+            }
+            Files.writeString(source, current, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** For a call javac cannot apply to a local that is set to values of several types: a type those share that the call takes. */
+    private boolean sharedTypes(Path source, CompilePool.Outcome outcome) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            List<Integer> places = new ArrayList<>();
+            for (String[] diagnostic : outcome.diagnostics) {
+                int start = Integer.parseInt(diagnostic[1]);
+                if (diagnostic[0].startsWith("compiler.err.cant.apply") && start >= 0 && start <= text.length()) {
+                    places.add(start);
+                }
+            }
+            String typed = places.isEmpty() ? null : inferredTypes().withSharedTypes(text, places);
+            if (typed == null) {
+                return false;
+            }
+            Files.writeString(source, typed, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    /**
+     * For a raw local in a line javac complains about: the type of the parameter the local is
+     * passed as when it holds a lambda, or else the type its value has where the local is used.
+     */
+    private boolean parameterTypes(Path source, CompilePool.Outcome outcome) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            List<int[]> lines = new ArrayList<>();
+            for (String[] diagnostic : outcome.diagnostics) {
+                int start = Integer.parseInt(diagnostic[1]);
+                if (start >= 0 && start <= text.length()) {
+                    int end = text.indexOf('\n', start);
+                    lines.add(new int[] {text.lastIndexOf('\n', Math.max(0, start - 1)) + 1, end < 0 ? text.length() : end});
+                }
+            }
+            String typed = lines.isEmpty() ? null : inferredTypes().withParameterTypes(text, lines);
+            typed = typed != null || lines.isEmpty() ? typed : inferredTypes().withTypesAtUse(text, lines);
+            if (typed == null) {
+                return false;
+            }
+            Files.writeString(source, typed, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
     }
 
     /** For a call javac cannot infer because an argument is created without type arguments: the creation gets a diamond. */
@@ -1430,6 +1586,27 @@ final class Pipeline implements AutoCloseable {
         }
         try {
             String mended = SourceRepair.withoutHalfCasts(Files.readString(source, StandardCharsets.UTF_8));
+            if (mended == null) {
+                return false;
+            }
+            Files.writeString(source, mended, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    /** For a source javac cannot read at a name: the local classes written under a numbered name get their own. */
+    private boolean nameLocalClasses(Path source, CompilePool.Outcome outcome) {
+        boolean unread = false;
+        for (String[] diagnostic : outcome.diagnostics) {
+            unread |= diagnostic[0].equals("compiler.err.expected");
+        }
+        if (!unread) {
+            return false;
+        }
+        try {
+            String mended = SourceRepair.withoutNumberedNames(Files.readString(source, StandardCharsets.UTF_8));
             if (mended == null) {
                 return false;
             }
@@ -1721,6 +1898,7 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> SourceForms.fieldTypes(text, lostFieldTypes(originals, compiled)),
             (text, unit, originals, compiled, result) -> DeclaredTypes.refine(text, originals, compiled, result),
             (text, unit, originals, compiled, result) -> inferredTypes().withoutRawReceiverCasts(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> inferredTypes().withoutRawArgumentCasts(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> leadingNullChecks(text, unit, originals, compiled, result),
             (text, unit, originals, compiled, result) -> inferredTypes().refine(text, aroundLambdas(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> ReturnedLocals.refine(text, aroundLambdas(text, unit, compiled, result)),
@@ -1733,6 +1911,7 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> OrderForms.capturedConstants(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> OrderForms.explicitBreaks(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> iteratedTyped(text, unit, compiled, result),
+            (text, unit, originals, compiled, result) -> inferredTypes().withIteratedClasses(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> {
                 // A jump more, a default less and a copy more in one switch: none alone brings the method closer.
                 String left = OrderForms.explicitBreaks(text, differing(text, unit, compiled, result));

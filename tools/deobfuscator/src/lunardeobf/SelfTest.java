@@ -331,6 +331,7 @@ final class SelfTest {
             returnedLocals();
             rawDiamonds();
             mendedCalls();
+            mendedNames();
             argumentCasts();
             caseBlocks();
             memberOrder(temp);
@@ -2346,6 +2347,59 @@ final class SelfTest {
         String diamond = LostDiamonds.inferred(source, outcome, text -> text.contains("ArrayList<>()") ? 0 : 1);
         check(diamond != null && diamond.contains("copyOf(new java.util.ArrayList<>());"),
                 "a raw creation passed to a call javac cannot infer gets a diamond");
+    }
+
+    private static void mendedNames() {
+        String source = """
+                package zzdemo;
+                public class ZzNames<R> {
+                   interface ZzSink<A> {
+                      void zzTake(A var1, String var2);
+                   }
+                   java.util.function.Function<String, ZzSink<R>> zzNested(String var1) {
+                      return var2 -> {
+                         StringBuilder var4 = new StringBuilder(var2);
+                         java.util.function.Supplier<ZzSink<R>> var5 = () -> {
+                            String var4x = var1 + var2;
+                            return new ZzSink<R>() {
+                               public void zzTake(Object var1, String var2x) {
+                                  var4.concat(var2x);
+                               }
+                               public String toString() {
+                                  return var4 + "";
+                               }
+                            };
+                         };
+                         return var5.get();
+                      };
+                   }
+                   static Object zzLocal() {
+                      class 1ZzHeld {
+                         private _ZzHeld/* $VF was: 1ZzHeld */() {
+                         }
+                      }
+                      return new 1ZzHeld();
+                   }
+                }
+                """;
+        java.util.Set<Integer> rows = java.util.Set.of((int) source.substring(0, source.indexOf("var4.concat")).chars().filter(c -> c == '\n').count());
+        String captured = Shadowed.captured(source, rows, text -> text.contains("var4.concat") ? 1 : 0);
+        check(captured != null && captured.contains("var4x.concat(var2x);") && captured.contains("return var4x + \"\";")
+                        && captured.contains("StringBuilder var4 = new"),
+                "an anonymous class written with the names of the outer lambda gets the inner lambda's");
+        check(Shadowed.captured(source, rows, text -> 1) == null, "a rename of captured names javac is no better off with is not made");
+        CompilePool.Outcome outcome = new CompilePool.Outcome(false, 1, "compiler.err.name.clash.same.erasure.no.override", "");
+        outcome.diagnostics.add(new String[] {"compiler.err.name.clash.same.erasure.no.override", String.valueOf(source.indexOf("zzTake(Object")),
+                String.valueOf(source.indexOf("zzTake(Object") + 6),
+                "name clash: zzTake(java.lang.Object,java.lang.String) in <anonymous zzdemo.ZzNames$1> and zzTake(R,java.lang.String)"
+                        + " in zzdemo.ZzNames.ZzSink have the same erasure, yet neither overrides the other"});
+        String retyped = ErasedParameters.retyped(source, outcome, text -> text.contains("zzTake(Object") ? 1 : 0);
+        check(retyped != null && retyped.contains("public void zzTake(R var1, String var2x) {") && retyped.contains("void zzTake(A var1, String var2);"),
+                "a parameter written as the erasure gets the type the overridden method has there");
+        String named = SourceRepair.withoutNumberedNames(source);
+        check(named != null && named.contains("class ZzHeld {") && named.contains("private ZzHeld() {") && named.contains("return new ZzHeld();"),
+                "a local class written under its numbered name gets its own");
+        check(SourceRepair.withoutNumberedNames("class ZzPlain { int f = 1; }") == null, "a source without numbered names stays");
     }
 
     private static final String ANNOTATED_ORIGINAL = """

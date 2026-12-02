@@ -96,6 +96,7 @@ final class InferredTypes {
             JavacTask plain = (JavacTask) compiler.getTask(null, files, diagnostics, List.of("-proc:none"), null, List.of(file(text)));
             SourcePositions positions = Trees.instance(plain).getSourcePositions();
             for (CompilationUnitTree unit : plain.parse()) {
+                Map<String, String> imported = imported(unit);
                 new TreePathScanner<Void, Void>() {
                     private int count;
 
@@ -112,7 +113,7 @@ final class InferredTypes {
                             String shown = start >= 0 && end > start ? text.substring(start, end) : "var";
                             for (int[] range : ranges) {
                                 if (start >= range[0] && end <= range[1] && !shown.equals("var")) {
-                                    asked.put(number, new Object[] {start, end, shown.substring(shown.lastIndexOf('.') + 1)});
+                                    asked.put(number, new Object[] {start, end, shown.substring(shown.lastIndexOf('.') + 1), imported.get(shown)});
                                     break;
                                 }
                             }
@@ -144,6 +145,7 @@ final class InferredTypes {
                     @Override public Void visitVariable(VariableTree variable, Void unused) {
                         Object[] span = wanted.get(variable);
                         TypeMirror type = span == null ? null : trees.getTypeMirror(getCurrentPath());
+                        type = type == null ? null : declaredSuper(task.getTypes(), type, (String) span[3]);
                         // Arguments that are all Object say less than no arguments: the raw type takes any value.
                         boolean typed = type != null && type.getKind() == TypeKind.DECLARED && !((DeclaredType) type).getTypeArguments().isEmpty()
                                 && ((DeclaredType) type).asElement().getSimpleName().contentEquals((String) span[2])
@@ -279,6 +281,43 @@ final class InferredTypes {
      * analysis, which adds declarations of its own to the trees: the constructor and the accessors
      * of a record have parameters no source has.
      */
+    /** The classes a source imports by name: simple name to the name in full. */
+    private static Map<String, String> imported(CompilationUnitTree unit) {
+        Map<String, String> imported = new HashMap<>();
+        for (com.sun.source.tree.ImportTree one : unit.getImports()) {
+            String name = one.getQualifiedIdentifier().toString();
+            if (!one.isStatic() && !name.endsWith("*")) {
+                imported.put(name.substring(name.lastIndexOf('.') + 1), name);
+            }
+        }
+        return imported;
+    }
+
+    /**
+     * The type as the class a local is declared as sees it: a value of another class of the same
+     * simple name, {@code Object2ObjectMap.Entry<K, V>} for a local declared {@code Map.Entry},
+     * gives the local the type arguments, not the class.
+     *
+     * @param declared the imported name of the class the local is declared as, or null when it is not known
+     */
+    private static TypeMirror declaredSuper(javax.lang.model.util.Types types, TypeMirror type, String declared) {
+        if (declared == null || type.getKind() != TypeKind.DECLARED
+                || ((javax.lang.model.element.TypeElement) ((DeclaredType) type).asElement()).getQualifiedName().contentEquals(declared)) {
+            return type;
+        }
+        List<TypeMirror> open = new ArrayList<>(List.of(type));
+        for (int at = 0; at < open.size() && at < 64; at++) {
+            for (TypeMirror upper : types.directSupertypes(open.get(at))) {
+                if (upper.getKind() == TypeKind.DECLARED
+                        && ((javax.lang.model.element.TypeElement) ((DeclaredType) upper).asElement()).getQualifiedName().contentEquals(declared)) {
+                    return upper;
+                }
+                open.add(upper);
+            }
+        }
+        return type;
+    }
+
     private static Map<VariableTree, Object[]> numbered(Iterable<? extends CompilationUnitTree> units, Map<Integer, Object[]> asked) {
         Map<VariableTree, Object[]> wanted = new java.util.IdentityHashMap<>();
         for (CompilationUnitTree unit : units) {
@@ -600,6 +639,477 @@ final class InferredTypes {
         }
     }
 
+    /**
+     * The source with, on each local inside the given stretches that is declared raw and set to a
+     * lambda or a method reference, {@code Fn f = a -> b -> a.apply(b)}, the type of the parameter
+     * it is passed as, {@code Lib.<X, Y>make(f)}: a lambda has no type of its own, so the raw
+     * local makes its parameters Objects. Kept per local, and only where javac then finds fewer
+     * errors. Null when there is none.
+     */
+    synchronized String withParameterTypes(String text, List<int[]> ranges) {
+        if (ranges.isEmpty()) {
+            return null;
+        }
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
+                    List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn"), null, List.of(file(text)));
+            Trees trees = Trees.instance(task);
+            SourcePositions positions = trees.getSourcePositions();
+            Iterable<? extends CompilationUnitTree> units = task.parse();
+            task.analyze();
+            // {start, end, type} of a declared type to write
+            List<Object[]> edits = new ArrayList<>();
+            for (CompilationUnitTree unit : units) {
+                Map<javax.lang.model.element.Element, int[]> raw = new HashMap<>();
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitVariable(VariableTree variable, Void unused) {
+                        Tree type = variable.getType();
+                        ExpressionTree value = variable.getInitializer();
+                        while (value instanceof ParenthesizedTree wrapped) {
+                            value = wrapped.getExpression();
+                        }
+                        int start = type == null ? -1 : (int) positions.getStartPosition(unit, type);
+                        int end = type == null ? -1 : (int) positions.getEndPosition(unit, type);
+                        int from = (int) positions.getStartPosition(unit, variable);
+                        int to = (int) positions.getEndPosition(unit, variable);
+                        boolean complained = false;
+                        for (int[] range : ranges) {
+                            complained |= from <= range[1] && to >= range[0];
+                        }
+                        javax.lang.model.element.Element element = trees.getElement(getCurrentPath());
+                        if (complained && element != null && (type instanceof IdentifierTree || type instanceof MemberSelectTree)
+                                && value != null && (value.getKind() == Tree.Kind.LAMBDA_EXPRESSION || value.getKind() == Tree.Kind.MEMBER_REFERENCE)
+                                && start >= 0 && end > start && getCurrentPath().getParentPath().getLeaf() instanceof BlockTree) {
+                            raw.put(element, new int[] {start, end});
+                        }
+                        return super.visitVariable(variable, unused);
+                    }
+                }.scan(unit, null);
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitMethodInvocation(com.sun.source.tree.MethodInvocationTree call, Void unused) {
+                        for (int i = 0; i < call.getArguments().size() && !raw.isEmpty(); i++) {
+                            ExpressionTree argument = call.getArguments().get(i);
+                            int[] span = argument instanceof IdentifierTree
+                                    ? raw.get(trees.getElement(new com.sun.source.util.TreePath(getCurrentPath(), argument))) : null;
+                            TypeMirror called = span == null ? null
+                                    : trees.getTypeMirror(new com.sun.source.util.TreePath(getCurrentPath(), call.getMethodSelect()));
+                            if (called instanceof javax.lang.model.type.ExecutableType method && i < method.getParameterTypes().size()
+                                    && method.getParameterTypes().get(i) instanceof DeclaredType wanted && !wanted.getTypeArguments().isEmpty()) {
+                                String declared = text.substring(span[0], span[1]);
+                                String written = wanted.toString();
+                                if (wanted.asElement().getSimpleName().contentEquals(declared.substring(declared.lastIndexOf('.') + 1))
+                                        && !written.contains("capture") && !written.contains("&") && !written.contains("@")
+                                        && !written.contains("<any>") && !written.contains("<none>") && !written.contains("<anonymous")) {
+                                    edits.add(new Object[] {span[0], span[1], written});
+                                }
+                            }
+                        }
+                        return super.visitMethodInvocation(call, unused);
+                    }
+                }.scan(unit, null);
+            }
+            edits.sort((a, b) -> Integer.compare((int) b[0], (int) a[0]));
+            int before = edits.isEmpty() ? -1 : errors(compiler, text);
+            String current = text;
+            int limit = Integer.MAX_VALUE;
+            for (Object[] edit : edits) {
+                if ((int) edit[1] > limit) {
+                    continue;
+                }
+                String candidate = current.substring(0, (int) edit[0]) + edit[2] + current.substring((int) edit[1]);
+                int now = errors(compiler, candidate);
+                if (now < before) {
+                    current = candidate;
+                    before = now;
+                    limit = (int) edit[0];
+                }
+            }
+            return current.equals(text) ? null : current;
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return null;
+        }
+    }
+
+    /**
+     * The source with, on each local that is given to a call javac rejects at one of the places,
+     * a type all the values the local is set to share, {@code Optic<?, S, T>} for a local declared
+     * {@code App2} that is set to a {@code Lens<S, T>} here and an {@code Affine<S, T>} there: a
+     * decompiler picks one of the supertypes the values have in common, and not always the one the
+     * local is used as. Kept where javac then finds fewer errors. Null when there is none.
+     */
+    synchronized String withSharedTypes(String text, List<Integer> places) {
+        if (places.isEmpty()) {
+            return null;
+        }
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
+                    List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn"), null, List.of(file(text)));
+            Trees trees = Trees.instance(task);
+            SourcePositions positions = trees.getSourcePositions();
+            javax.lang.model.util.Types types = task.getTypes();
+            Iterable<? extends CompilationUnitTree> units = task.parse();
+            task.analyze();
+            // Per local: {start, end} of its declared type, then the candidates to write there.
+            List<Object[]> locals = new ArrayList<>();
+            for (CompilationUnitTree unit : units) {
+                java.util.Set<javax.lang.model.element.Element> given = new java.util.LinkedHashSet<>();
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitMethodInvocation(com.sun.source.tree.MethodInvocationTree call, Void unused) {
+                        given(call, call.getArguments());
+                        return super.visitMethodInvocation(call, unused);
+                    }
+
+                    @Override public Void visitNewClass(com.sun.source.tree.NewClassTree made, Void unused) {
+                        given(made, made.getArguments());
+                        return super.visitNewClass(made, unused);
+                    }
+
+                    private void given(Tree call, List<? extends ExpressionTree> arguments) {
+                        int start = (int) positions.getStartPosition(unit, call);
+                        int end = (int) positions.getEndPosition(unit, call);
+                        boolean rejected = false;
+                        for (int place : places) {
+                            rejected |= start >= 0 && place >= start && place < end;
+                        }
+                        for (ExpressionTree argument : rejected ? arguments : List.<ExpressionTree>of()) {
+                            javax.lang.model.element.Element element = argument instanceof IdentifierTree
+                                    ? trees.getElement(new com.sun.source.util.TreePath(getCurrentPath(), argument)) : null;
+                            if (element != null && element.getKind() == javax.lang.model.element.ElementKind.LOCAL_VARIABLE) {
+                                given.add(element);
+                            }
+                        }
+                    }
+                }.scan(unit, null);
+                Map<javax.lang.model.element.Element, int[]> spans = new HashMap<>();
+                Map<javax.lang.model.element.Element, List<TypeMirror>> values = new HashMap<>();
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitVariable(VariableTree variable, Void unused) {
+                        javax.lang.model.element.Element element = trees.getElement(getCurrentPath());
+                        Tree type = variable.getType();
+                        if (given.contains(element) && (type instanceof IdentifierTree || type instanceof MemberSelectTree)) {
+                            spans.put(element, new int[] {(int) positions.getStartPosition(unit, type), (int) positions.getEndPosition(unit, type)});
+                            set(element, variable.getInitializer());
+                        }
+                        return super.visitVariable(variable, unused);
+                    }
+
+                    @Override public Void visitAssignment(com.sun.source.tree.AssignmentTree assignment, Void unused) {
+                        javax.lang.model.element.Element element = assignment.getVariable() instanceof IdentifierTree
+                                ? trees.getElement(new com.sun.source.util.TreePath(getCurrentPath(), assignment.getVariable())) : null;
+                        if (given.contains(element)) {
+                            set(element, assignment.getExpression());
+                        }
+                        return super.visitAssignment(assignment, unused);
+                    }
+
+                    private void set(javax.lang.model.element.Element element, ExpressionTree value) {
+                        if (value != null) {
+                            values.computeIfAbsent(element, key -> new ArrayList<>())
+                                    .add(trees.getTypeMirror(new com.sun.source.util.TreePath(getCurrentPath(), value)));
+                        }
+                    }
+                }.scan(unit, null);
+                for (Map.Entry<javax.lang.model.element.Element, int[]> local : spans.entrySet()) {
+                    List<String> shared = shared(types, values.getOrDefault(local.getKey(), List.of()));
+                    if (!shared.isEmpty() && local.getValue()[0] >= 0 && local.getValue()[1] > local.getValue()[0]) {
+                        locals.add(new Object[] {local.getValue(), shared});
+                    }
+                }
+            }
+            locals.sort((a, b) -> Integer.compare(((int[]) b[0])[0], ((int[]) a[0])[0]));
+            int before = locals.isEmpty() ? -1 : errors(compiler, text);
+            String current = text;
+            for (Object[] local : locals) {
+                int[] span = (int[]) local[0];
+                @SuppressWarnings("unchecked") List<String> shared = (List<String>) local[1];
+                for (String type : shared) {
+                    String candidate = current.substring(0, span[0]) + type + current.substring(span[1]);
+                    int now = errors(compiler, candidate);
+                    if (now < before) {
+                        current = candidate;
+                        before = now;
+                        break;
+                    }
+                }
+            }
+            return current.equals(text) ? null : current;
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return null;
+        }
+    }
+
+    /** The types with arguments that all the given types are, nearest first; an argument they differ in is written {@code ?}. */
+    private static List<String> shared(javax.lang.model.util.Types types, List<TypeMirror> values) {
+        List<Map<String, DeclaredType>> uppers = new ArrayList<>();
+        for (TypeMirror value : values) {
+            Map<String, DeclaredType> found = new java.util.LinkedHashMap<>();
+            List<TypeMirror> open = new ArrayList<>();
+            if (value != null && value.getKind() == TypeKind.DECLARED) {
+                open.add(value);
+            }
+            for (int at = 0; at < open.size() && at < 128; at++) {
+                if (open.get(at) instanceof DeclaredType upper && !upper.getTypeArguments().isEmpty()) {
+                    found.putIfAbsent(types.erasure(upper).toString(), upper);
+                }
+                open.addAll(types.directSupertypes(open.get(at)));
+            }
+            uppers.add(found);
+        }
+        List<String> shared = new ArrayList<>();
+        for (Map.Entry<String, DeclaredType> first : uppers.size() < 2 ? List.<Map.Entry<String, DeclaredType>>of() : uppers.get(0).entrySet()) {
+            List<String> arguments = new ArrayList<>();
+            for (TypeMirror argument : first.getValue().getTypeArguments()) {
+                arguments.add(argument.toString());
+            }
+            boolean all = true;
+            for (Map<String, DeclaredType> other : uppers.subList(1, uppers.size())) {
+                DeclaredType same = other.get(first.getKey());
+                all &= same != null && same.getTypeArguments().size() == arguments.size();
+                for (int i = 0; all && i < arguments.size(); i++) {
+                    if (!same.getTypeArguments().get(i).toString().equals(arguments.get(i))) {
+                        arguments.set(i, "?");
+                    }
+                }
+            }
+            String written = first.getKey() + "<" + String.join(", ", arguments) + ">";
+            if (all && !written.contains("capture") && !written.contains("&") && !written.contains("@")
+                    && !written.contains("<any>") && !written.contains("<none>") && !written.contains("<anonymous")) {
+                shared.add(written);
+            }
+        }
+        return shared;
+    }
+
+    /**
+     * The source with each loop inside the given stretches that a mender made run over
+     * {@code ((Iterable<T>)(Iterable)(items))} running over the class the items are of instead,
+     * {@code ((Items<T>)(Items)(items))}: a loop asks the type it is written over for the
+     * iterator, and the original asked the items' own class. Only for a class whose one type
+     * parameter is what it iterates over. Null when there is none.
+     */
+    synchronized String withIteratedClasses(String text, List<int[]> ranges) {
+        if (ranges.isEmpty() || !text.contains("(Iterable)")) {
+            return null;
+        }
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
+                    List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn"), null, List.of(file(text)));
+            Trees trees = Trees.instance(task);
+            SourcePositions positions = trees.getSourcePositions();
+            javax.lang.model.util.Types types = task.getTypes();
+            Iterable<? extends CompilationUnitTree> units = task.parse();
+            task.analyze();
+            javax.lang.model.element.TypeElement iterable = task.getElements().getTypeElement("java.lang.Iterable");
+            // {start, end, class name}
+            List<Object[]> edits = new ArrayList<>();
+            for (CompilationUnitTree unit : units) {
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitEnhancedForLoop(EnhancedForLoopTree loop, Void unused) {
+                        ExpressionTree over = bare(loop.getExpression());
+                        ExpressionTree inner = over instanceof com.sun.source.tree.TypeCastTree outer ? bare(outer.getExpression()) : null;
+                        int start = (int) positions.getStartPosition(unit, loop);
+                        boolean inside = false;
+                        for (int[] range : ranges) {
+                            inside |= start >= range[0] && start < range[1];
+                        }
+                        if (inside && inner instanceof com.sun.source.tree.TypeCastTree raw
+                                && ((com.sun.source.tree.TypeCastTree) over).getType() instanceof com.sun.source.tree.ParameterizedTypeTree wanted
+                                && wanted.getType().toString().equals("Iterable") && wanted.getTypeArguments().size() == 1
+                                && raw.getType().toString().equals("Iterable")) {
+                            com.sun.source.util.TreePath path = new com.sun.source.util.TreePath(getCurrentPath(), loop.getExpression());
+                            TypeMirror items = trees.getTypeMirror(new com.sun.source.util.TreePath(path, bare(raw.getExpression())));
+                            TypeMirror element = trees.getTypeMirror(new com.sun.source.util.TreePath(path, wanted.getTypeArguments().get(0)));
+                            if (items instanceof DeclaredType declared && declared.asElement() instanceof javax.lang.model.element.TypeElement made
+                                    && made.getTypeParameters().size() == 1 && !made.equals(iterable) && element != null
+                                    && (element.getKind() == TypeKind.DECLARED || element.getKind() == TypeKind.TYPEVAR)
+                                    && types.isSubtype(types.getDeclaredType(made, element), types.getDeclaredType(iterable, element))) {
+                                String name = made.getQualifiedName().toString();
+                                edits.add(new Object[] {(int) positions.getStartPosition(unit, wanted.getType()),
+                                        (int) positions.getEndPosition(unit, wanted.getType()), name});
+                                edits.add(new Object[] {(int) positions.getStartPosition(unit, raw.getType()),
+                                        (int) positions.getEndPosition(unit, raw.getType()), name});
+                            }
+                        }
+                        return super.visitEnhancedForLoop(loop, unused);
+                    }
+
+                    private ExpressionTree bare(ExpressionTree tree) {
+                        while (tree instanceof ParenthesizedTree wrapped) {
+                            tree = wrapped.getExpression();
+                        }
+                        return tree;
+                    }
+                }.scan(unit, null);
+            }
+            if (edits.isEmpty()) {
+                return null;
+            }
+            edits.sort((a, b) -> Integer.compare((int) b[0], (int) a[0]));
+            StringBuilder out = new StringBuilder(text);
+            for (Object[] edit : edits) {
+                out.replace((int) edit[0], (int) edit[1], (String) edit[2]);
+            }
+            return out.toString();
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return null;
+        }
+    }
+
+    /**
+     * The source with, on each local inside the given stretches that is used once and set to a
+     * value with a lambda in it, the type that value has where the local is used: {@code Box b = make(x -> ..); return
+     * new Wrapper<>(b);} has nothing to tell javac what the lambda takes, the same value written
+     * as the argument has. The value is only put there to ask for its type. Kept per local, and
+     * only where javac then finds fewer errors. Null when there is none.
+     */
+    synchronized String withTypesAtUse(String text, List<int[]> ranges) {
+        if (ranges.isEmpty()) {
+            return null;
+        }
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            JavacTask plain = (JavacTask) compiler.getTask(null, files, diagnostics, List.of("-proc:none"), null, List.of(file(text)));
+            SourcePositions positions = Trees.instance(plain).getSourcePositions();
+            // {start and end of the declared type, of the value, of the one use}
+            List<int[]> locals = new ArrayList<>();
+            for (CompilationUnitTree unit : plain.parse()) {
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitBlock(BlockTree block, Void unused) {
+                        List<? extends com.sun.source.tree.StatementTree> statements = block.getStatements();
+                        for (int i = 0; i < statements.size(); i++) {
+                            // A type with arguments can be one javac made up while it could not tell what the value is.
+                            if (!(statements.get(i) instanceof VariableTree variable) || variable.getInitializer() == null
+                                    || !(variable.getType() instanceof IdentifierTree || variable.getType() instanceof MemberSelectTree
+                                            || variable.getType() instanceof com.sun.source.tree.ParameterizedTypeTree)) {
+                                continue;
+                            }
+                            int from = (int) positions.getStartPosition(unit, variable);
+                            int to = (int) positions.getEndPosition(unit, variable);
+                            boolean complained = false;
+                            for (int[] range : ranges) {
+                                complained |= from <= range[1] && to >= range[0];
+                            }
+                            complained = complained && holdsLambda(variable.getInitializer());
+                            List<int[]> uses = new ArrayList<>();
+                            for (com.sun.source.tree.StatementTree later : complained ? statements.subList(i + 1, statements.size())
+                                    : List.<com.sun.source.tree.StatementTree>of()) {
+                                new com.sun.source.util.TreeScanner<Void, Void>() {
+                                    @Override public Void visitIdentifier(IdentifierTree use, Void none) {
+                                        if (use.getName().contentEquals(variable.getName())) {
+                                            uses.add(new int[] {(int) positions.getStartPosition(unit, use), (int) positions.getEndPosition(unit, use)});
+                                        }
+                                        return null;
+                                    }
+                                }.scan(later, null);
+                            }
+                            int[] span = {(int) positions.getStartPosition(unit, variable.getType()), (int) positions.getEndPosition(unit, variable.getType()),
+                                    (int) positions.getStartPosition(unit, variable.getInitializer()), (int) positions.getEndPosition(unit, variable.getInitializer()),
+                                    uses.size() == 1 ? uses.get(0)[0] : -1, uses.size() == 1 ? uses.get(0)[1] : -1};
+                            if (span[0] >= 0 && span[1] > span[0] && span[2] >= 0 && span[3] > span[2] && span[4] > span[3] && span[5] > span[4]) {
+                                locals.add(span);
+                            }
+                        }
+                        return super.visitBlock(block, unused);
+                    }
+                }.scan(unit, null);
+            }
+            if (locals.isEmpty() || locals.size() > 8) {
+                return null;
+            }
+            locals.sort((a, b) -> Integer.compare(b[0], a[0]));
+            int before = errors(compiler, text);
+            String current = text;
+            // {place, growth} of the types written so far
+            List<int[]> retyped = new ArrayList<>();
+            for (int[] span : locals) {
+                // Later locals were tried first, so the declaration stands where it was; the use is behind the types those were given.
+                int behind = 0;
+                for (int[] done : retyped) {
+                    behind += done[0] < span[4] ? done[1] : 0;
+                }
+                int moved = behind;
+                String shown = current.substring(span[0], span[1]);
+                String declared = shown.contains("<") ? shown.substring(0, shown.indexOf('<')) : shown;
+                String probe = current.substring(0, span[4] + moved) + "(" + current.substring(span[2], span[3]) + ")" + current.substring(span[5] + moved);
+                JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
+                        List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn"), null, List.of(file(probe)));
+                Trees trees = Trees.instance(task);
+                Iterable<? extends CompilationUnitTree> units = task.parse();
+                task.analyze();
+                String[] found = new String[1];
+                for (CompilationUnitTree unit : units) {
+                    new TreePathScanner<Void, Void>() {
+                        @Override public Void visitParenthesized(ParenthesizedTree wrapped, Void unused) {
+                            if (trees.getSourcePositions().getStartPosition(unit, wrapped) == span[4] + moved && found[0] == null) {
+                                TypeMirror type = trees.getTypeMirror(new com.sun.source.util.TreePath(getCurrentPath(), wrapped.getExpression()));
+                                if (type instanceof DeclaredType made && !made.getTypeArguments().isEmpty()
+                                        && made.asElement().getSimpleName().contentEquals(declared.substring(declared.lastIndexOf('.') + 1))) {
+                                    found[0] = type.toString();
+                                }
+                            }
+                            return super.visitParenthesized(wrapped, unused);
+                        }
+                    }.scan(unit, null);
+                }
+                String written = found[0];
+                if (written == null || written.equals(shown) || written.contains("capture") || written.contains("&") || written.contains("@")
+                        || written.contains("<any>") || written.contains("<none>") || written.contains("<anonymous")) {
+                    continue;
+                }
+                String candidate = current.substring(0, span[0]) + written + current.substring(span[1]);
+                int now = errors(compiler, candidate);
+                if (now < before) {
+                    current = candidate;
+                    before = now;
+                    retyped.add(new int[] {span[0], written.length() - (span[1] - span[0])});
+                }
+            }
+            return current.equals(text) ? null : current;
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return null;
+        }
+    }
+
+    /** Whether the value has a lambda or a method reference in it: what javac needs a type from outside for. */
+    private static boolean holdsLambda(ExpressionTree value) {
+        boolean[] found = new boolean[1];
+        new com.sun.source.util.TreeScanner<Void, Void>() {
+            @Override public Void visitLambdaExpression(com.sun.source.tree.LambdaExpressionTree lambda, Void unused) {
+                found[0] = true;
+                return null;
+            }
+
+            @Override public Void visitMemberReference(com.sun.source.tree.MemberReferenceTree reference, Void unused) {
+                found[0] = true;
+                return null;
+            }
+        }.scan(value, null);
+        return found[0];
+    }
+
     /** How many errors javac finds in the source up to flow analysis; -1 when it cannot be asked. */
     synchronized int errorCount(String text) {
         JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
@@ -725,6 +1235,18 @@ final class InferredTypes {
      * then compiles into a method of other parameter and return types. Null when there is none.
      */
     synchronized String withoutRawReceiverCasts(String text, List<int[]> ranges) {
+        return withoutRawCasts(text, ranges, false);
+    }
+
+    /**
+     * The same for a value a call is given, {@code Lib.make((Result)f.apply(x))}: one raw argument
+     * makes the whole call unchecked, and its result raw.
+     */
+    synchronized String withoutRawArgumentCasts(String text, List<int[]> ranges) {
+        return withoutRawCasts(text, ranges, true);
+    }
+
+    private String withoutRawCasts(String text, List<int[]> ranges, boolean arguments) {
         if (ranges.isEmpty()) {
             return null;
         }
@@ -752,8 +1274,11 @@ final class InferredTypes {
                         int value = (int) positions.getStartPosition(unit, cast.getExpression());
                         Tree around = getCurrentPath().getParentPath().getLeaf();
                         Tree user = getCurrentPath().getParentPath().getParentPath().getLeaf();
-                        if (around instanceof ParenthesizedTree && user instanceof MemberSelectTree select && select.getExpression() == around
-                                && start >= 0 && value > start && end > value && raw(cast)) {
+                        boolean used = arguments
+                                ? around instanceof com.sun.source.tree.MethodInvocationTree call && call.getArguments().contains(cast)
+                                        || around instanceof com.sun.source.tree.NewClassTree made && made.getArguments().contains(cast)
+                                : around instanceof ParenthesizedTree && user instanceof MemberSelectTree select && select.getExpression() == around;
+                        if (used && start >= 0 && value > start && end > value && raw(cast)) {
                             for (int[] range : ranges) {
                                 if (start >= range[0] && end <= range[1]) {
                                     edits.add(new int[] {start, value});
