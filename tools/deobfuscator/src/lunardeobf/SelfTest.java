@@ -335,6 +335,7 @@ final class SelfTest {
             caseBlocks();
             memberOrder(temp);
             truthAndSteps();
+            branchForms();
             inferredCalls();
             rawResults();
             compilerMarks();
@@ -2054,6 +2055,85 @@ final class SelfTest {
         String bare = RawDiamonds.bare(source, outcome);
         check(bare != null && bare.contains("return new ZzBoxes(var1, new java.util.ArrayList<>());"),
                 "a creation javac cannot infer the type arguments of is written without the diamond");
+    }
+
+    private static void branchForms() {
+        String source = """
+                class ZzBranch {
+                  java.util.List<String> names;
+                  void send(int code, String type, StringBuilder out) {
+                    Runnable r = () -> {
+                      if (code != 200) {
+                        out.append(type);
+                        return;
+                      }
+                      String read = type.trim();
+                      out.append(read);
+                    };
+                    r.run();
+                  }
+                  String first(String text) {
+                    for (String name : this.names) {
+                      String found;
+                      try {
+                        found = name.concat(text);
+                      } catch (RuntimeException e) {
+                        continue;
+                      } finally {
+                        text.trim();
+                      }
+                      return found;
+                    }
+                    return null;
+                  }
+                  long drain(long read, long end, int[] a, int from, int n) {
+                    do {
+                      a[0]++;
+                    } while (++read != end);
+                    int t2 = from;
+                    int t3 = from + (n << 1);
+                    switch (n) {
+                      case 2:
+                        int at = from++;
+                        a[n + at] += a[t2++];
+                      case 1:
+                        int next = from++;
+                        a[n + next] += a[t3++];
+                    }
+                    float turn = (float)(n * (float) (Math.PI / 2));
+                    return read + (long)turn;
+                  }
+                }
+                """;
+        SourceForms.Touching all = new SourceForms.Touching();
+        all.add(new int[] {0, source.length()});
+        String late = BranchForms.lateExit(source, all, 0);
+        check(late != null && late.contains("if (!(code != 200)) {\n         String read = type.trim();")
+                && late.contains("} else {\n        out.append(type);\n        return;\n      }"),
+                "a lambda's early exit becomes the else branch");
+        String returned = BranchForms.returnInTry(source, all, true);
+        check(returned != null && returned.contains("return name.concat(text);") && !returned.contains("String found;")
+                && !returned.contains("continue;") && !returned.contains("return found;"),
+                "a value stored in a try block and returned behind it is returned inside");
+        String counted = BranchForms.countInLoop(source, all);
+        check(counted != null && counted.contains("a[0]++;\n      read++;\n    } while (read != end);"),
+                "a counter raised in the test of a do loop is raised at the end of its body");
+        String stored = StoreForms.assignInValues(source, all);
+        check(stored != null && stored.contains("int t2;\n    int t3 = (t2 = from) + (n << 1);"),
+                "a copy read again at the start of the next statement is stored there");
+        String inlined = StoreForms.inlineCounted(source, all);
+        check(inlined != null && inlined.contains("a[n + from++] += a[t2++];") && inlined.contains("a[n + from++] += a[t3++];") && !inlined.contains("int at"),
+                "the old count of a counter is read inside the statement that uses it, in every case of the switch");
+        String widened = ConstantForms.widened(source, all);
+        check(widened != null && widened.contains("(float)(n * 1.5707963705062866);"), "a float spelled by a known constant is written as the double it holds");
+        String referred = "class ZzRefer<K> {\n  Object get(K key) {\n    return key;\n  }\n  java.util.function.Function made() {\n"
+                + "    return ((java.util.function.Function<Object, Object>) ((K)(this::get)));\n  }\n}\n";
+        CompilePool.Outcome outcome = new CompilePool.Outcome(false, 1, "compiler.err.prob.found.req", "");
+        outcome.diagnostics.add(new String[] {"compiler.err.prob.found.req", String.valueOf(referred.indexOf("this::get")),
+                String.valueOf(referred.indexOf("this::get") + 9), "incompatible types: K is not a functional interface"});
+        String retyped = ReferenceCasts.retyped(referred, outcome);
+        check(retyped != null && retyped.contains("return ((java.util.function.Function<K, Object>) this::get);"),
+                "a type variable a method reference was cast to goes into the type arguments of its interface");
     }
 
     private static void mendedCalls() {

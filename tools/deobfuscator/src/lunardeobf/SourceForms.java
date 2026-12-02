@@ -876,7 +876,11 @@ final class SourceForms {
                 List<? extends StatementTree> statements = node.getStatements();
                 for (int i = 0; i + 1 < statements.size(); i++) {
                     StatementTree first = statements.get(i);
-                    if (!(statements.get(i + 1) instanceof IfTree tested) || !parsed.within(first, ranges) && !parsed.within(tested, ranges)) {
+                    int next = i + 1;
+                    while (next + 1 < statements.size() && statements.get(next) instanceof VariableTree unset && unset.getInitializer() == null) {
+                        next++;
+                    }
+                    if (!(statements.get(next) instanceof IfTree tested) || !parsed.within(first, ranges) && !parsed.within(tested, ranges)) {
                         continue;
                     }
                     String name;

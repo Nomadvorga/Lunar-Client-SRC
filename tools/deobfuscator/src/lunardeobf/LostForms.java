@@ -31,7 +31,8 @@ import org.objectweb.asm.tree.VarInsnNode;
  * <li>{@code Objects.requireNonNull(parameter);} as a statement of its own, taken for the check
  *     javac itself writes, also for a local in front of {@code use(local::get)};</li>
  * <li>a cast by way of Object, {@code Map<K, V> m = (Map<K, V>)(Object)other;}, which is checked
- *     although the value's own type would do.</li>
+ *     although the value's own type would do; the same on the last argument of a call;</li>
+ * <li>{@code Boolean.valueOf(flag)} on the right of {@code ==} or {@code !=}, taken for boxing javac does itself.</li>
  * </ul>
  */
 final class LostForms {
@@ -102,6 +103,10 @@ final class LostForms {
             } else if (!lambda && first.getOpcode() == Opcodes.CHECKCAST && second.getOpcode() == Opcodes.ASTORE) {
                 String type = ((TypeInsnNode) first).desc;
                 castByObject(parsed, place, type.substring(Math.max(type.lastIndexOf('/'), type.lastIndexOf('$')) + 1));
+            } else if (first.getOpcode() == Opcodes.CHECKCAST && second instanceof MethodInsnNode call) {
+                castArgument(parsed, place, Type.getObjectType(((TypeInsnNode) first).desc), call);
+            } else {
+                boxCompared(parsed, place, real, from);
             }
         }
         return parsed == null ? null : parsed.result();
@@ -214,6 +219,66 @@ final class LostForms {
     private static String indent(String text, int at) {
         int lineStart = text.lastIndexOf('\n', at - 1) + 1;
         return text.substring(lineStart, at).isBlank() ? text.substring(lineStart, at) : " ";
+    }
+
+    /**
+     * The original checks the last argument of a call right before the call, the compiled code does not:
+     * the argument was cast although its type would do, {@code f(a, (List<T>)(Object)list)}, or with
+     * javac 8 an array to an array type above it, {@code f((Object[])names)}.
+     */
+    private static void castArgument(SourceForms.Parsed parsed, SourceForms.Touching place, Type type, MethodInsnNode call) {
+        int count = Type.getArgumentTypes(call.desc).length;
+        String name = type.getClassName().replace('$', '.');
+        new TreePathScanner<Void, Void>() {
+            private boolean done;
+
+            @Override public Void visitMethodInvocation(MethodInvocationTree node, Void unused) {
+                Tree select = node.getMethodSelect();
+                String called = select instanceof MemberSelectTree member ? member.getIdentifier().toString()
+                        : select instanceof IdentifierTree plain ? plain.getName().toString() : "";
+                if (!done && count > 0 && node.getArguments().size() == count && called.equals(call.name) && parsed.within(node, place)) {
+                    Tree value = node.getArguments().get(count - 1);
+                    if (!(value instanceof TypeCastTree)) {
+                        done = true;
+                        boolean plain = value instanceof IdentifierTree || value instanceof MemberSelectTree || value instanceof MethodInvocationTree;
+                        parsed.edits.add(new Object[] {parsed.start(value), parsed.end(value), "(" + name + ")"
+                                + (type.getSort() == Type.ARRAY ? "" : "(Object)") + (plain ? parsed.text(value) : "(" + parsed.text(value) + ")")});
+                        return null;
+                    }
+                }
+                return super.visitMethodInvocation(node, unused);
+            }
+        }.scan(parsed.unit, null);
+    }
+
+    /**
+     * The original boxes the right side of a comparison and compares two references,
+     * {@code box != Boolean.valueOf(flag)}; written as {@code box != flag} the left side is unboxed instead.
+     */
+    private static void boxCompared(SourceForms.Parsed parsed, SourceForms.Touching place, List<AbstractInsnNode> real, int from) {
+        for (int at = from + 1; at < Math.min(real.size(), from + 12); at++) {
+            int opcode = real.get(at).getOpcode();
+            if ((opcode == Opcodes.IF_ACMPEQ || opcode == Opcodes.IF_ACMPNE) && real.get(at - 1) instanceof MethodInsnNode call
+                    && call.getOpcode() == Opcodes.INVOKESTATIC && call.name.equals("valueOf") && call.owner.startsWith("java/lang/")
+                    && Type.getArgumentTypes(call.desc).length == 1 && Type.getArgumentTypes(call.desc)[0].getSort() < Type.ARRAY) {
+                String box = call.owner.substring("java/lang/".length());
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitBinary(com.sun.source.tree.BinaryTree node, Void unused) {
+                        Tree right = node.getRightOperand();
+                        if ((node.getKind() == Tree.Kind.EQUAL_TO || node.getKind() == Tree.Kind.NOT_EQUAL_TO) && parsed.within(node, place)
+                                && parsed.edits.isEmpty() && !parsed.text(right).startsWith(box + ".valueOf(")) {
+                            parsed.edits.add(new Object[] {parsed.start(right), parsed.end(right), box + ".valueOf(" + parsed.text(right) + ")"});
+                            return null;
+                        }
+                        return super.visitBinary(node, unused);
+                    }
+                }.scan(parsed.unit, null);
+                return;
+            }
+            if (real.get(at) instanceof org.objectweb.asm.tree.JumpInsnNode) {
+                return;
+            }
+        }
     }
 
     private static void castByObject(SourceForms.Parsed parsed, SourceForms.Touching place, String simple) {

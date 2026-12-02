@@ -1007,6 +1007,7 @@ final class Pipeline implements AutoCloseable {
     private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
         return Redefined.apply(source, outcome) || lowerLoops(source, outcome) || lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome)
                 || inferWitnesses(source, outcome) || shadowed(source, outcome) || PrimitiveCasts.apply(source, outcome)
+                || ReferenceCasts.apply(source, outcome)
                 || arrayResults(source, outcome) || rawResults(source, outcome) || rawArguments(source, outcome)
                 || lostDiamonds(source, outcome) || typeCastLocals(source, outcome)
                 || lambdaCasts.apply(source, unit, outcome, () -> originals(unit))
@@ -1291,7 +1292,7 @@ final class Pipeline implements AutoCloseable {
         }
         List<int[]> places = new ArrayList<>();
         for (String[] diagnostic : outcome.diagnostics) {
-            if (diagnostic[0].equals("compiler.err.cant.apply.symbol") && diagnostic.length > 3 && diagnostic[3] != null
+            if (diagnostic[0].startsWith("compiler.err.cant.apply.symbol") && diagnostic.length > 3 && diagnostic[3] != null
                     && diagnostic[3].contains("capture#")) {
                 places.add(new int[] {Integer.parseInt(diagnostic[1]), Integer.parseInt(diagnostic[2])});
             }
@@ -1957,7 +1958,16 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> TruthForms.explicit(text, partingNow.get(), 0),
             (text, unit, originals, compiled, result) -> TruthForms.explicit(text, partingNow.get(), 1),
             (text, unit, originals, compiled, result) -> TruthForms.explicit(text, partingNow.get(), 2),
-            (text, unit, originals, compiled, result) -> ReturnSteps.counted(text, partingNow.get()));
+            (text, unit, originals, compiled, result) -> ReturnSteps.counted(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> BranchForms.lateExit(text, partingNow.get(), 0),
+            (text, unit, originals, compiled, result) -> BranchForms.lateExit(text, partingNow.get(), 1),
+            (text, unit, originals, compiled, result) -> BranchForms.lateExit(text, partingNow.get(), 2),
+            (text, unit, originals, compiled, result) -> BranchForms.returnInTry(text, partingNow.get(), true),
+            (text, unit, originals, compiled, result) -> BranchForms.returnInTry(text, partingNow.get(), false),
+            (text, unit, originals, compiled, result) -> BranchForms.countInLoop(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> StoreForms.assignInValues(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> StoreForms.inlineCounted(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> ConstantForms.widened(text, partingNow.get()));
 
     /** {@link #placed}, each working on the statements of the {@code case} at the place as it does on those of a block. */
     private final List<Refiner> placedInCases = placed.stream().map(this::inCases).toList();

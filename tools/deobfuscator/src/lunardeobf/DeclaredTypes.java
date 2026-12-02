@@ -211,8 +211,12 @@ final class DeclaredTypes {
 
     /** Methods called on one class in the original and, under the same name, on another one in the rebuilt code. */
     private static void receivers(MethodNode original, MethodNode rebuilt, Map<String, String> pairs) {
-        Map<String, Set<String>> first = owners(original);
-        Map<String, Set<String>> second = owners(rebuilt);
+        receivers(owners(original, false), owners(rebuilt, false), pairs);
+        // Methods of one name told apart by what they take: apply(int) of a family beside apply(family) of a template.
+        receivers(owners(original, true), owners(rebuilt, true), pairs);
+    }
+
+    private static void receivers(Map<String, Set<String>> first, Map<String, Set<String>> second, Map<String, String> pairs) {
         for (Map.Entry<String, Set<String>> called : first.entrySet()) {
             Set<String> wanted = new HashSet<>(called.getValue());
             Set<String> found = new HashSet<>(second.getOrDefault(called.getKey(), Set.of()));
@@ -230,12 +234,13 @@ final class DeclaredTypes {
         }
     }
 
-    private static Map<String, Set<String>> owners(MethodNode method) {
+    private static Map<String, Set<String>> owners(MethodNode method, boolean taking) {
         Map<String, Set<String>> out = new HashMap<>();
         for (AbstractInsnNode insn : method.instructions) {
             if (insn instanceof MethodInsnNode call && !call.owner.startsWith("[")
                     && (call.getOpcode() == Opcodes.INVOKEVIRTUAL || call.getOpcode() == Opcodes.INVOKEINTERFACE)) {
-                out.computeIfAbsent(call.name, k -> new HashSet<>()).add(call.owner);
+                out.computeIfAbsent(taking ? call.name + call.desc.substring(0, call.desc.indexOf(')') + 1) : call.name, k -> new HashSet<>())
+                        .add(call.owner);
             }
         }
         return out;
