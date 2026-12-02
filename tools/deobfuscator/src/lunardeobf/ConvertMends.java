@@ -7,6 +7,7 @@ import com.sun.source.tree.LambdaExpressionTree;
 import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.ReturnTree;
 import com.sun.source.tree.Tree;
+import com.sun.source.tree.VariableTree;
 import com.sun.source.util.TreeScanner;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -21,7 +22,7 @@ import java.util.regex.Pattern;
  * Two mistakes in a decompiler's types that javac reports as a value that cannot be converted.
  * A method that returns one of two classes of the same simple name is declared with the bare name,
  * which the import gives to the other class: the declaration gets the full name of what the
- * method returns. And a lambda's value is cast to the erasure of the type it has to have,
+ * method returns; a local set to such a class is declared the same way. And a lambda's value is cast to the erasure of the type it has to have,
  * {@code () -> (Enum[])values()} for a {@code Supplier<T[]>}: the cast is made to that type,
  * which is the same check.
  */
@@ -89,6 +90,16 @@ final class ConvertMends {
 
             @Override public Void visitLambdaExpression(LambdaExpressionTree node, MethodTree outer) {
                 return super.visitLambdaExpression(node, null);
+            }
+
+            @Override public Void visitVariable(VariableTree node, MethodTree method) {
+                for (Object[] place : returned) {
+                    if (node.getInitializer() != null && node.getType() != null && parsed.start(node.getInitializer()) == (Integer) place[0]
+                            && ((String) place[1]).endsWith("." + parsed.text(node.getType()))) {
+                        parsed.edits.add(new Object[] {parsed.start(node.getType()), parsed.end(node.getType()), place[1]});
+                    }
+                }
+                return super.visitVariable(node, method);
             }
 
             @Override public Void visitReturn(ReturnTree node, MethodTree method) {

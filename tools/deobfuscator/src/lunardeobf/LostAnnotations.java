@@ -367,8 +367,13 @@ final class LostAnnotations {
                     bare = annotated.getUnderlyingType();
                 }
                 if (node.typePath == null && !(bare instanceof ArrayTypeTree)) {
-                    if (!declared.contains(node.desc) && qualify(bare, descriptor, written(node.desc)) && misplaced) {
-                        undeclare(modifiers, node.desc);
+                    if (!declared.contains(node.desc) && qualify(bare, descriptor, written(node.desc))) {
+                        if (misplaced) {
+                            undeclare(modifiers, node.desc);
+                        }
+                    } else if (!declared.contains(node.desc) && lost && variable(bare, descriptor)) {
+                        int start = (int) positions.getStartPosition(unit, type);
+                        edits.add(new Edit(start, start, written(node.desc) + " "));
                     }
                 } else if (lost) {
                     place(type, node.typePath, 0, true, written(node.desc));
@@ -400,6 +405,17 @@ final class LostAnnotations {
             }
             edits.add(new Edit(start, end, internal.substring(0, split + 1).replace('/', '.').replace('$', '.') + annotation + " " + simple));
             return true;
+        }
+
+        /** Whether the type is written as a plain name that is not the class of the descriptor: a type variable, which takes no package. */
+        private boolean variable(Tree type, Type descriptor) {
+            int start = (int) positions.getStartPosition(unit, type);
+            int end = (int) positions.getEndPosition(unit, type);
+            if (descriptor.getSort() != Type.OBJECT || !(type instanceof IdentifierTree) || start < 0 || end <= start) {
+                return false;
+            }
+            String internal = descriptor.getInternalName();
+            return !text.substring(start, end).equals(internal.substring(Math.max(internal.lastIndexOf('/'), internal.lastIndexOf('$')) + 1));
         }
 
         private void undeclare(ModifiersTree modifiers, String desc) {

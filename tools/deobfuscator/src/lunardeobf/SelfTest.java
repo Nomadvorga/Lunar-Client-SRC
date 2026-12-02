@@ -339,8 +339,10 @@ final class SelfTest {
             tryReturns();
             splitAndGrouped();
             unboxedAndCreated();
+            storesAndDeclarations();
             truthAndSteps();
             branchForms();
+            drawnInForms();
             inferredCalls();
             rawResults();
             compilerMarks();
@@ -2169,6 +2171,96 @@ final class SelfTest {
                 "a statement javac finds unreachable goes");
     }
 
+    private static CompilePool.Outcome rejected(String code, String text, String at, String message) {
+        CompilePool.Outcome outcome = new CompilePool.Outcome(false, 1, code, message);
+        outcome.diagnostics.add(new String[] {code, Integer.toString(text.indexOf(at)), "-1", message});
+        return outcome;
+    }
+
+    private static void storesAndDeclarations() {
+        String source = """
+                package zzdemo;
+                import zz.one.ZzShake;
+                import zz.two.ZzShake;
+                public enum ZzBare {
+                   private final int zzId = 0;
+
+                   int zzPick(Object var1, int var2, String var3, ZzKind var4) {
+                      int var5;
+                      if ((var5 = var3.length()) != 0) {
+                         var2++;
+                      }
+                      if (var2 > 0 && (var5 = var3.indexOf(46)) != 1 && var5 != 2) {
+                         var2--;
+                      }
+                      while ((var5 = var3.charAt(var2)) <= 127) {
+                         var2 += 2;
+                      }
+                      int var6 = var5 = var2 > 3 ? 1 : 2;
+                      if (var1 != 0L) {
+                         var2 = 1;
+                      }
+                      if (var2 == 7) {
+                      }
+                      var2++;
+                      var5 = zzTwo(var2, var2 += 2);
+                      switch (var4) {
+                         case zz.one.ZzKind.ZZ_A:
+                            var2 = 3;
+                            break;
+                         case ZZ_B:
+                            var2 = 4;
+                      }
+                      var5 = var3.charAt(1);
+                      zzTwo(var2, switch (var2) {
+                         case 1 -> 5;
+                         default -> 6;
+                      });
+                      zz.one.ZzShake var7 = (ZzBox<ZzBare>)var1;
+                      return "a" + (char)var5 + (V)var3;
+                   }
+                }
+                """;
+        List<int[]> all = List.of(new int[] {0, source.length()});
+        String enumerated = DeclarationMends.withoutConstants(source, source.indexOf("private final int zzId"));
+        check(enumerated != null && enumerated.contains("public enum ZzBare {;\n"), "an enum without constants gets the semicolon in front of its members");
+        String imported = DeclarationMends.withOneImport(source, source.indexOf("import zz.two.ZzShake;"), null);
+        check(imported != null && imported.contains("import zz.two.ZzShake;") && !imported.contains("import zz.one.ZzShake;"),
+                "of two imports of one simple name the one goes whose class the source names in full");
+        String raw = DeclarationMends.withRawType(source, source.indexOf("ZzBare>)var1"));
+        check(raw != null && raw.contains("= (ZzBox)var1;"), "a type argument outside its bound makes the type raw");
+        String boxed = BoxedTests.boxed(source, rejected("compiler.err.operator.cant.be.applied.1", source, "var1 != 0L",
+                "bad operand types for binary operator '!='\n  first type:  java.lang.Object\n  second type: long"));
+        check(boxed != null && boxed.contains("if (var1 != Long.valueOf(0L)) {"), "an Object compared with a primitive is compared with its box");
+        String labelled = CaseLabels.unqualified(source, rejected("compiler.err.enum.label.must.be.unqualified.enum", source, "zz.one.ZzKind.ZZ_A", ""));
+        check(labelled != null && labelled.contains("case ZZ_A:"), "a qualified enum case label loses its qualifier");
+        String uncast = UnknownCasts.without(source, rejected("compiler.err.cant.resolve.location", source, "V)var3",
+                "cannot find symbol\n  symbol:   class V\n  location: class zzdemo.ZzBare"));
+        check(uncast != null && uncast.contains("+ var3;"), "a cast to a class javac does not find goes");
+        String apart = TestedStores.apart(source, all);
+        check(apart != null && apart.contains("var5 = var3.length();\n      if (var5 != 0) {"), "a store in front of a test is a statement of its own");
+        String nested = TestedStores.nested(source, all);
+        check(nested != null && nested.contains("if (var2 > 0) {\n         var5 = var3.indexOf(46);\n         if (var5 != 1 && var5 != 2) {"),
+                "a store behind the first test of a chain is made inside that test");
+        String looped = TestedStores.looped(source, all);
+        check(looped != null && looped.contains("while (true) {\n         var5 = var3.charAt(var2);\n         if (!(var5 <= 127)) {\n            break;\n         }"),
+                "a store in a loop's test is made in the loop, which is left from inside");
+        String uncopied = TestedStores.uncopied(source, all);
+        check(uncopied != null && uncopied.contains("\n      var5 = var2 > 3 ? 1 : 2;\n"), "a copy that is never read is no local");
+        String folded = StepForms.foldFirst(source, all);
+        check(folded != null && folded.contains("var5 = zzTwo(++var2, var2 += 2);"), "a step moves into the first read of a statement that sets the counter again");
+        String filled = StepForms.intoEmpty(source, all);
+        check(filled != null && filled.contains("if (var2 == 7) {\n         var2++;\n      }"), "a step behind an empty branch is that branch");
+        String hoisted = SwitchValues.hoisted(source, all);
+        check(hoisted != null && hoisted.contains("var switched1 = switch (var2) {") && hoisted.contains("zzTwo(var2, switched1);"),
+                "a switch among the arguments of a call is computed in front of the call");
+        SourceForms.Touching cast = new SourceForms.Touching();
+        cast.add(new int[] {source.indexOf("(char)var5"), source.indexOf("(char)var5") + 5});
+        String split = LocalSplits.apart(source, cast, false);
+        check(split != null && split.contains("char var5Split = var3.charAt(1);") && split.contains("(char)var5Split")
+                && split.contains("var5 = zzTwo(var2, var2 += 2);"), "the last store into a local narrowed at the place declares a local of its own");
+    }
+
     private static void memberOrder(Path temp) throws IOException {
         String original = """
                 package zzdemo;
@@ -2350,6 +2442,98 @@ final class SelfTest {
         String retyped = ReferenceCasts.retyped(referred, outcome);
         check(retyped != null && retyped.contains("return ((java.util.function.Function<K, Object>) this::get);"),
                 "a type variable a method reference was cast to goes into the type arguments of its interface");
+    }
+
+    private static void drawnInForms() {
+        String source = """
+                class ZzDrawn {
+                  java.util.concurrent.locks.ReentrantLock lock;
+                  void zzSend(String key, Object[] value, String[] cause, boolean[] kept) {
+                    Runnable r = () -> {
+                      if (key != null && value[0] != null) {
+                        kept[0] = true;
+                      } else {
+                        cause[0] = key;
+                      }
+                    };
+                    r.run();
+                  }
+                  Object zzSwap(Object node, boolean[] done) {
+                    synchronized (node) {
+                      if (done[0]) {
+                        done[0] = false;
+                        node.hashCode();
+                        return node;
+                      } else {
+                        return node;
+                      }
+                    }
+                  }
+                  void zzLock(long wait) {
+                    boolean interrupted = false;
+                    while (true) {
+                      try {
+                        if (!this.lock.tryLock(wait, java.util.concurrent.TimeUnit.NANOSECONDS)) {
+                          this.lock.lock();
+                          return;
+                        }
+                      } catch (InterruptedException e) {
+                        interrupted = true;
+                        continue;
+                      } finally {
+                        if (interrupted) {
+                          Thread.currentThread().interrupt();
+                        }
+                      }
+                      return;
+                    }
+                  }
+                }
+                """;
+        SourceForms.Touching all = new SourceForms.Touching();
+        all.add(new int[] {0, source.length()});
+        String swapped = BranchForms.swapped(source, all, 0);
+        check(swapped != null && swapped.contains("if (!(key != null && value[0] != null)) {\n        cause[0] = key;\n      } else {\n        kept[0] = true;"),
+                "the two branches of a choice in a lambda change places");
+        check(BranchForms.swapped(source, all, 1) == null, "a choice outside a lambda keeps its branches");
+        String after = MonitorForms.returnAfterChoice(source, all);
+        check(after != null && after.contains("if (!(done[0])) {\n         return node;\n      }") && after.contains("node.hashCode();\n    }\n    return node;"),
+                "a return drawn into both branches of a synchronized block's last choice is one early return and one behind the block");
+        String around = FinallyForms.aroundLoop(source, all);
+        check(around != null && around.contains("try {\n       while (true) {\n          try {")
+                && around.contains("} catch (InterruptedException e) {\n           interrupted = true;\n          }\n       }\n    } finally {")
+                && !around.contains("continue;"),
+                "a finally block drawn into a retry loop stands around the loop");
+        String expanded = """
+                class ZzClosed {
+                  int zzRead(java.io.File file) throws java.io.IOException {
+                    java.io.InputStream in = new java.io.FileInputStream(file);
+
+                    int first;
+                    try {
+                      in.mark(1);
+                      first = in.read();
+                    } catch (Throwable a) {
+                      try {
+                        in.close();
+                      } catch (Throwable b) {
+                        a.addSuppressed(b);
+                      }
+
+                      throw a;
+                    }
+
+                    in.close();
+                    return first;
+                  }
+                }
+                """;
+        SourceForms.Touching whole = new SourceForms.Touching();
+        whole.add(new int[] {0, expanded.length()});
+        String closed = ResourceForms.closed(expanded, whole);
+        check(closed != null && closed.contains("try (java.io.InputStream in = new java.io.FileInputStream(file)) {\n      in.mark(1);\n      return in.read();\n    }\n  }")
+                && !closed.contains("addSuppressed") && !closed.contains("int first;"),
+                "a try with a resource that a compiler wrote out around a returned value is written with the resource again");
     }
 
     private static void mendedCalls() {

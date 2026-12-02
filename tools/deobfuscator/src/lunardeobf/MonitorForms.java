@@ -1,6 +1,8 @@
 package lunardeobf;
 
+import com.sun.source.tree.BlockTree;
 import com.sun.source.tree.IdentifierTree;
+import com.sun.source.tree.IfTree;
 import com.sun.source.tree.LiteralTree;
 import com.sun.source.tree.ReturnTree;
 import com.sun.source.tree.StatementTree;
@@ -41,6 +43,48 @@ final class MonitorForms {
                     parsed.edits.add(new Object[] {parsed.end(node), parsed.end(node),
                             "\n" + SourceForms.indent(text, parsed.start(node)) + parsed.text(returned)});
                     return null;
+                }
+                return super.visitSynchronized(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.result();
+    }
+
+    /**
+     * {@code synchronized (lock) { if (c) { fill(); return found; } else { return found; } }} as
+     * {@code synchronized (lock) { if (!(c)) { return found; } fill(); } return found;}: the same
+     * return drawn into both branches of the block's last choice, where the original returned
+     * early from one and ran out of the block in the other.
+     */
+    static String returnAfterChoice(String text, List<int[]> ranges) {
+        SourceForms.Parsed parsed = SourceForms.parse(text);
+        if (parsed == null || ranges == null || ranges.isEmpty()) {
+            return null;
+        }
+        new TreeScanner<Void, Void>() {
+            @Override public Void visitSynchronized(SynchronizedTree node, Void unused) {
+                List<? extends StatementTree> statements = node.getBlock().getStatements();
+                if (!statements.isEmpty() && statements.get(statements.size() - 1) instanceof IfTree test && parsed.edits.isEmpty()
+                        && test.getThenStatement() instanceof BlockTree then && test.getElseStatement() instanceof BlockTree otherwise
+                        && parsed.within(test, ranges)) {
+                    boolean early = then.getStatements().size() == 1;
+                    BlockTree left = early ? then : otherwise;
+                    BlockTree stays = early ? otherwise : then;
+                    List<? extends StatementTree> rest = stays.getStatements();
+                    if (left.getStatements().size() == 1 && left.getStatements().get(0) instanceof ReturnTree returned && rest.size() > 1
+                            && rest.get(rest.size() - 1) instanceof ReturnTree last && last.getExpression() != null
+                            && returned.getExpression() != null && parsed.text(last).equals(parsed.text(returned))
+                            && (returned.getExpression() instanceof LiteralTree || returned.getExpression() instanceof IdentifierTree named
+                                    && !declared(node).contains(named.getName().toString()))) {
+                        String indent = SourceForms.indent(text, parsed.start(test));
+                        String kept = text.substring(parsed.start(rest.get(0)), parsed.end(rest.get(rest.size() - 2)));
+                        parsed.edits.add(new Object[] {parsed.start(test), parsed.end(test),
+                                "if (" + (early ? "" : "!") + parsed.text(test.getCondition()) + ") {\n" + indent + "   " + parsed.text(returned)
+                                        + "\n" + indent + "}\n\n" + indent + kept.replace("\n   ", "\n")});
+                        parsed.edits.add(new Object[] {parsed.end(node), parsed.end(node),
+                                "\n" + SourceForms.indent(text, parsed.start(node)) + parsed.text(returned)});
+                        return null;
+                    }
                 }
                 return super.visitSynchronized(node, unused);
             }

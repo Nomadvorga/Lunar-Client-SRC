@@ -75,6 +75,38 @@ final class BranchForms {
     }
 
     /**
+     * {@code if (c) { A } else { B }} inside a lambda as {@code if (!(c)) { B } else { A }}: the
+     * branch the original wrote first is the one whose locals the lambda takes first.
+     *
+     * @param ranges the place where a lambda is made
+     * @param choice which of the lambda's two-way choices to turn round, counted from 0
+     */
+    static String swapped(String text, List<int[]> ranges, int choice) {
+        SourceForms.Parsed parsed = SourceForms.parse(text);
+        if (parsed == null || ranges == null || ranges.isEmpty()) {
+            return null;
+        }
+        new TreeScanner<Void, Boolean>() {
+            private int seen;
+
+            @Override public Void visitLambdaExpression(LambdaExpressionTree node, Boolean inside) {
+                return super.visitLambdaExpression(node, Boolean.TRUE.equals(inside) || parsed.within(node, ranges));
+            }
+
+            @Override public Void visitIf(IfTree node, Boolean inside) {
+                if (Boolean.TRUE.equals(inside) && parsed.edits.isEmpty() && node.getThenStatement() instanceof BlockTree then
+                        && node.getElseStatement() instanceof BlockTree otherwise && seen++ == choice) {
+                    parsed.edits.add(new Object[] {parsed.start(node), parsed.end(node),
+                            "if (!" + parsed.text(node.getCondition()) + ") " + parsed.text(otherwise) + " else " + parsed.text(then)});
+                    return null;
+                }
+                return super.visitIf(node, inside);
+            }
+        }.scan(parsed.unit, false);
+        return parsed.result();
+    }
+
+    /**
      * {@code Date d; try { d = parse(s); } catch (E e) { continue; } finally { reset(); } return d;} as
      * {@code try { return parse(s); } catch (E e) { continue; } finally { reset(); }}: the original returned
      * from inside the block, so the code after it runs once more there instead of a jump behind the handlers.

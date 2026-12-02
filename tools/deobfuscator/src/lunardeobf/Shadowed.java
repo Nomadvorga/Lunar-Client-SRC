@@ -22,6 +22,7 @@ import java.util.function.ToIntFunction;
  * around the class has a local of the same name, {@code var2x} for {@code var2}, and then used
  * under the old name inside a lambda of that method: the name there means the other variable,
  * which is of another type. The use gets the parameter's name where javac then finds fewer errors.
+ * The same for a local of such a method.
  * The same decompiler writes an anonymous class that stands inside two lambdas with the names of
  * the outer one: {@code var4} for the {@code var4x} the inner lambda declares ({@link #captured}).
  */
@@ -110,6 +111,16 @@ final class Shadowed {
                         if (parameter.length() > name.length() && parameter.startsWith(name)
                                 && parameter.substring(name.length()).chars().allMatch(c -> c == 'x')) {
                             renamed.add(parameter);
+                        }
+                    }
+                    if (renamed.isEmpty() && !even) {
+                        // A local of the method is renamed the same way; a lambda's own parameter, named after it, has more marks.
+                        for (String local : declared) {
+                            if (local.length() > name.length() && local.startsWith(name) && local.substring(name.length()).chars().allMatch(c -> c == 'x')
+                                    && (renamed.isEmpty() || local.length() < renamed.get(0).length())) {
+                                renamed.clear();
+                                renamed.add(local);
+                            }
                         }
                     }
                     if (renamed.size() == 1) {

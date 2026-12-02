@@ -149,10 +149,37 @@ final class LambdaCasts {
 
     /** Casts the lambdas javac's complaints are in. Null when no cast was added. */
     String apply(String text, String unit, List<String[]> diagnostics, Map<String, ClassNode> originals) throws IOException {
-        return cast(text, unit, originals, null, site -> {
+        return cast(text, unit, originals, null, false, site -> {
             for (String[] d : diagnostics) {
                 int at = Integer.parseInt(d[1]);
                 if (at >= site.start && at < site.end) {
+                    return true;
+                }
+            }
+            return false;
+        });
+    }
+
+    /**
+     * The same for the innermost lambdas and method references javac's complaints are in or
+     * about: {@code Comparator.comparingLong(Node::getAccessTime)} is rejected as a whole when the
+     * reference is what has no type. Methods with parameters of a type variable are looked at as
+     * well. Null when no cast was added.
+     */
+    String applyWithin(String text, String unit, List<String[]> diagnostics, Map<String, ClassNode> originals) throws IOException {
+        List<int[]> spans = new ArrayList<>();
+        for (String[] d : diagnostics) {
+            int start = Integer.parseInt(d[1]);
+            spans.add(new int[] {start, Math.max(start + 1, Integer.parseInt(d[2]))});
+        }
+        return cast(text, unit, originals, null, true, site -> {
+            for (int[] span : spans) {
+                boolean within = site.start >= span[0] && site.end <= span[1];
+                boolean around = span[0] >= site.start && span[0] < site.end;
+                for (Site inner : site.inner) {
+                    around &= !(span[0] >= inner.start && span[0] < inner.end);
+                }
+                if (within || around) {
                     return true;
                 }
             }
@@ -168,17 +195,17 @@ final class LambdaCasts {
      */
     String applyToDiffering(String text, String unit, Map<String, ClassNode> originals, Map<String, ClassNode> compiled)
             throws IOException {
-        return cast(text, unit, originals, compiled, site -> {
+        return cast(text, unit, originals, compiled, true, site -> {
             Object exact = site.made.bsmArgs[2];
             return site.rebuilt == null ? !exact.equals(site.made.bsmArgs[0]) : !exact.equals(site.rebuilt.bsmArgs[2]);
         });
     }
 
     private String cast(String text, String unit, Map<String, ClassNode> originals, Map<String, ClassNode> compiled,
-            java.util.function.Predicate<Site> wanted) throws IOException {
+            boolean variables, java.util.function.Predicate<Site> wanted) throws IOException {
         List<Site> sites = new ArrayList<>();
         Scope scope = new Scope(unit.contains("/") ? unit.substring(0, unit.lastIndexOf('/')).replace('/', '.') : "");
-        if (!parse(text, unit, originals, compiled, sites, new ArrayList<>(), scope)) {
+        if (!parse(text, unit, originals, compiled, sites, new ArrayList<>(), scope, variables)) {
             return null;
         }
         List<Site> all = new ArrayList<>();
@@ -218,7 +245,7 @@ final class LambdaCasts {
         List<Site> sites = new ArrayList<>();
         List<Declared> declared = new ArrayList<>();
         Scope scope = new Scope(unit.contains("/") ? unit.substring(0, unit.lastIndexOf('/')).replace('/', '.') : "");
-        if (!parse(text, unit, originals, compiled, sites, declared, scope)) {
+        if (!parse(text, unit, originals, compiled, sites, declared, scope, true)) {
             return null;
         }
         List<Site> all = new ArrayList<>();
@@ -299,8 +326,9 @@ final class LambdaCasts {
         }
     }
 
+    /** @param variables whether a method with parameters of a type variable is looked for as well: the class file has their bounds */
     private boolean parse(String text, String unit, Map<String, ClassNode> originals, Map<String, ClassNode> compiled,
-            List<Site> found, List<Declared> declared, Scope scope) throws IOException {
+            List<Site> found, List<Declared> declared, Scope scope, boolean variables) throws IOException {
         JavaFileObject file = new SimpleJavaFileObject(URI.create("string:///Unit.java"), JavaFileObject.Kind.SOURCE) {
             @Override public CharSequence getCharContent(boolean ignoreEncodingErrors) {
                 return text;
@@ -322,7 +350,8 @@ final class LambdaCasts {
             }
             for (Tree type : tree.getTypeDecls()) {
                 if (type instanceof ClassTree top) {
-                    walk(tree, positions, top, prefix + top.getSimpleName(), originals, compiled, found, declared);
+                    walk(tree, positions, top, prefix + top.getSimpleName(), originals, compiled, found, declared,
+                            variables ? new HashSet<>() : null);
                 }
             }
         }
@@ -409,8 +438,15 @@ final class LambdaCasts {
         }
     }
 
+    /** @param outer the type variables of the classes around this one, or null when parameters of such a type are not to be paired */
     private void walk(CompilationUnitTree unit, SourcePositions positions, ClassTree declared, String name,
-            Map<String, ClassNode> originals, Map<String, ClassNode> compiled, List<Site> found, List<Declared> locals) {
+            Map<String, ClassNode> originals, Map<String, ClassNode> compiled, List<Site> found, List<Declared> locals, Set<String> outer) {
+        Set<String> variables = outer == null ? null : new HashSet<>(outer);
+        for (Tree parameter : declared.getTypeParameters()) {
+            if (variables != null && parameter instanceof com.sun.source.tree.TypeParameterTree variable) {
+                variables.add(variable.getName().toString());
+            }
+        }
         ClassNode node = originals.get(name);
         ClassNode other = compiled == null ? null : compiled.get(name);
         List<Site> statics = new ArrayList<>();
@@ -429,7 +465,7 @@ final class LambdaCasts {
                     methods.add(method);
                 }
             } else if (member instanceof ClassTree nested) {
-                walk(unit, positions, nested, name + "$" + nested.getSimpleName(), originals, compiled, found, locals);
+                walk(unit, positions, nested, name + "$" + nested.getSimpleName(), originals, compiled, found, locals, variables);
             }
         }
         if (node == null) {
@@ -447,8 +483,14 @@ final class LambdaCasts {
             }
             List<Site> sites = new ArrayList<>();
             List<String> params = new ArrayList<>();
+            Set<String> own = new HashSet<>();
+            for (com.sun.source.tree.TypeParameterTree variable : method.getTypeParameters()) {
+                own.add(variable.getName().toString());
+            }
             for (VariableTree parameter : method.getParameters()) {
-                params.add(SourceSplicer.simpleType(String.valueOf(parameter.getType())));
+                String simple = SourceSplicer.simpleType(String.valueOf(parameter.getType()));
+                String element = simple.indexOf('[') < 0 ? simple : simple.substring(0, simple.indexOf('['));
+                params.add(variables != null && (variables.contains(element) || own.contains(element)) ? ERASED : simple);
             }
             if (constructor) {
                 List<? extends StatementTree> statements = method.getBody().getStatements();
@@ -465,9 +507,9 @@ final class LambdaCasts {
                 for (StatementTree statement : statements.subList(from, statements.size())) {
                     collector.scan(statement, sites);
                 }
-                List<Site> own = new ArrayList<>(sites);
-                own.removeAll(instance);
-                found.addAll(own);
+                List<Site> body = new ArrayList<>(sites);
+                body.removeAll(instance);
+                found.addAll(body);
             } else {
                 collector.scan(method.getBody(), sites);
                 found.addAll(sites);
@@ -495,6 +537,9 @@ final class LambdaCasts {
 
     // ------------------------------------------------------------ class file side
 
+    /** In place of a parameter's type: a type variable, which the class file has as whatever its bound is. */
+    private static final String ERASED = "?";
+
     /**
      * The one method of that name whose parameters read like {@code params}; null when there is
      * none or more than one.
@@ -509,7 +554,14 @@ final class LambdaCasts {
                 List<String> have = SourceSplicer.simpleTypes(method.desc);
                 // A constructor's descriptor can carry leading parameters the source does not show.
                 int skip = name.equals("<init>") ? have.size() - params.size() : 0;
-                if (skip < 0 || have.size() - skip != params.size() || !have.subList(skip, have.size()).equals(params)) {
+                if (skip < 0 || have.size() - skip != params.size()) {
+                    continue;
+                }
+                boolean same = true;
+                for (int i = 0; i < params.size(); i++) {
+                    same &= params.get(i).equals(ERASED) || params.get(i).equals(have.get(skip + i));
+                }
+                if (!same) {
                     continue;
                 }
             }

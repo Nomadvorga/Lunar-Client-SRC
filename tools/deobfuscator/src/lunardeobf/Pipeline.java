@@ -907,6 +907,8 @@ final class Pipeline implements AutoCloseable {
                     last -> last.ok ? CompletableFuture.completedFuture(last) : uncast(unit, jdk, release, source, outDir, repairs, before, outcome, last),
                     stages).thenComposeAsync(
                     last -> last.ok ? CompletableFuture.completedFuture(last) : recast(unit, jdk, release, source, outDir, repairs, before, outcome, last),
+                    stages).thenComposeAsync(
+                    last -> last.ok ? CompletableFuture.completedFuture(last) : functionTypes(unit, jdk, release, source, outDir, last),
                     stages).thenApply(last -> {
                 if (last.ok || last.errors < outcome.errors) {
                     return last;
@@ -1038,6 +1040,56 @@ final class Pipeline implements AutoCloseable {
         });
     }
 
+    /**
+     * One more way to mend, from where the other ways left the source: the lambdas and method
+     * references javac still complains in or about get the types the original compiler gave them
+     * ({@link LambdaCasts#applyWithin}), also in the methods the mending in rounds had no round
+     * left for. Kept only when javac then accepts the source.
+     */
+    private CompletableFuture<CompilePool.Outcome> functionTypes(String unit, Jdk jdk, int release, Path source, Path outDir,
+            CompilePool.Outcome mended) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return CompletableFuture.completedFuture(mended);
+        }
+        String kept;
+        try {
+            kept = Files.readString(source, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            return CompletableFuture.completedFuture(mended);
+        }
+        return functionTypesFrom(unit, jdk, release, source, outDir, 3, mended).thenApply(last -> {
+            if (last.ok) {
+                return last;
+            }
+            try {
+                Files.writeString(source, kept, StandardCharsets.UTF_8);
+            } catch (IOException e) {
+                return last;
+            }
+            return mended;
+        });
+    }
+
+    /** @return what javac says after up to {@code rounds} rounds of casts, each on what the round before left rejected */
+    private CompletableFuture<CompilePool.Outcome> functionTypesFrom(String unit, Jdk jdk, int release, Path source, Path outDir, int rounds,
+            CompilePool.Outcome outcome) {
+        CompletableFuture<CompilePool.Outcome> next;
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            String cast = rounds <= 0 || !text.contains("->") && !text.contains("::") ? null
+                    : lambdaCasts.applyWithin(text, unit, outcome.diagnostics, originals(unit));
+            if (cast == null) {
+                return CompletableFuture.completedFuture(outcome);
+            }
+            Files.writeString(source, cast, StandardCharsets.UTF_8);
+            next = submit(unit, jdk, release, source, outDir);
+        } catch (IOException | RuntimeException e) {
+            return CompletableFuture.completedFuture(outcome);
+        }
+        return next.thenComposeAsync(result -> result.ok || result.errors >= outcome.errors ? CompletableFuture.completedFuture(result)
+                : functionTypesFrom(unit, jdk, release, source, outDir, rounds - 1, result), stages);
+    }
+
     /** @return what javac says to the text mended this way and then the usual ways, or {@code outcome} when it has nothing to mend */
     private CompletableFuture<CompilePool.Outcome> recastFrom(String unit, Jdk jdk, int release, Path source, Path outDir, int repairs,
             String text, CompilePool.Outcome outcome) {
@@ -1077,6 +1129,8 @@ final class Pipeline implements AutoCloseable {
     /** One round of mending; lambda types first, because javac's other complaints often follow from them. */
     private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
         return Redefined.apply(source, outcome) || SameNamed.apply(source, outcome, () -> originals(unit)) || Unreachable.apply(source, outcome)
+                || DeclarationMends.apply(source, outcome, source.startsWith(sourceDir(HYBRID)) ? null : text -> inferredTypes().errorCount(text))
+                || BoxedTests.apply(source, outcome) || CaseLabels.apply(source, outcome) || UnknownCasts.apply(source, outcome)
                 || lowerLoops(source, outcome) || lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome)
                 || nameLocalClasses(source, outcome)
                 || parameterTypes(source, outcome)
@@ -1926,7 +1980,8 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> OrderForms.unsharedDefaults(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> MemberOrder.numbered(text, originals, this.partedNow.get()),
             (text, unit, originals, compiled, result) -> MemberOrder.switchMaps(text, originals, this.partedNow.get()),
-            (text, unit, originals, compiled, result) -> SplitLocals.joined(text, differing(text, unit, compiled, result)));
+            (text, unit, originals, compiled, result) -> SplitLocals.joined(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> StepForms.intoEmpty(text, differing(text, unit, compiled, result)));
 
     private static final Pattern NULL_CHECK = Pattern.compile("\\G\\s*(?:java\\.util\\.)?Objects\\.requireNonNull\\(\\w+\\);");
 
@@ -2247,7 +2302,24 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> ConcatForms.valueOf(text, originals, result, partedNow.get()),
             (text, unit, originals, compiled, result) -> ConcatForms.asInt(text, originals, result, partedNow.get()),
             (text, unit, originals, compiled, result) -> LoopForms.counted(text, partingNow.get()),
-            (text, unit, originals, compiled, result) -> CheckedReceivers.refine(text, originals, result, partedNow.get()));
+            (text, unit, originals, compiled, result) -> CheckedReceivers.refine(text, originals, result, partedNow.get()),
+            (text, unit, originals, compiled, result) -> ElementLocals.refine(text, originals, result, partedNow.get()),
+            (text, unit, originals, compiled, result) -> TestedStores.apart(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> TestedStores.uncopied(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> TestedStores.nested(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> TestedStores.looped(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> StepForms.intoEmpty(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> StepForms.foldFirst(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> CaseOrder.refine(text, originals, compiled, result, partedNow.get()),
+            (text, unit, originals, compiled, result) -> SwitchValues.hoisted(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> LocalSplits.apart(text, partingNow.get(), false),
+            (text, unit, originals, compiled, result) -> LocalSplits.apart(text, partingNow.get(), true),
+            (text, unit, originals, compiled, result) -> BranchForms.swapped(text, partingNow.get(), 0),
+            (text, unit, originals, compiled, result) -> BranchForms.swapped(text, partingNow.get(), 1),
+            (text, unit, originals, compiled, result) -> BranchForms.swapped(text, partingNow.get(), 2),
+            (text, unit, originals, compiled, result) -> MonitorForms.returnAfterChoice(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> FinallyForms.aroundLoop(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> ResourceForms.closed(text, partingNow.get()));
 
     /** {@link #placed}, each working on the statements of the {@code case} at the place as it does on those of a block. */
     private final List<Refiner> placedInCases = placed.stream().map(this::inCases).toList();
@@ -2522,6 +2594,7 @@ final class Pipeline implements AutoCloseable {
         List<SourceSplicer.Method> keptBad = null;
         Set<String> keptOrigins = null;
         int keptErrors = 0;
+        boolean unrefined = true;
         for (int step = 0; step < 8; step++) {
             Files.createDirectories(file.getParent());
             Files.writeString(file, current.text, StandardCharsets.UTF_8);
@@ -2545,6 +2618,16 @@ final class Pipeline implements AutoCloseable {
                 }
             }
             Evaluation evaluation = compare(unit, target.release(), outcome, outDir);
+            if (step > 0 && unrefined && outcome.ok && evaluation.error == null && !evaluation.verified()) {
+                // What came from the donor was refined for its own source, not as a part of this one.
+                unrefined = false;
+                evaluation = refine(unit, HYBRID, jdk, target.release(), outDir, evaluation);
+                SourceSplicer refined = SourceSplicer.parse(Files.readString(file, StandardCharsets.UTF_8));
+                if (refined == null) {
+                    return false;
+                }
+                current = refined;
+            }
             if (evaluation.error == null && evaluation.verified()) {
                 if (step == 0) {
                     // The base alone already matches with this compiler; credit it as it is.
