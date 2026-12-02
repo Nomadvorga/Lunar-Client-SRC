@@ -174,6 +174,9 @@ final class Pipeline implements AutoCloseable {
         }
         jdks = Jdk.discover(config.jdkHomes, config.toolDir.resolve("jdks"));
         prepareClasspath(refreshDeps);
+        List<Path> libraries = new ArrayList<>(classpathFirst);
+        libraries.addAll(classpathRest);
+        unresolvedDeps.addAll(Deps.literals(index, libraries));
         if (!unresolvedDeps.isEmpty()) {
             if (!current || refreshDeps || !Files.isRegularFile(stubsJar())) {
                 Stubs.write(index, mapping, unresolvedDeps, stubsJar());
@@ -181,9 +184,9 @@ final class Pipeline implements AutoCloseable {
             classpathRest.add(stubsJar());
         }
         if (!current || refreshDeps || !Files.isRegularFile(membersJar())) {
-            List<Path> libraries = new ArrayList<>(classpathFirst);
-            libraries.addAll(classpathRest);
-            int patched = LibraryMembers.write(index, mapping, libraries, membersJar());
+            List<Path> known = new ArrayList<>(classpathFirst);
+            known.addAll(classpathRest);
+            int patched = LibraryMembers.write(index, mapping, known, membersJar());
             if (patched > 0) {
                 out.accept("  " + patched + " library classes lack members the JAR uses; copies with them are in " + membersJar().getFileName());
             }
@@ -1012,7 +1015,8 @@ final class Pipeline implements AutoCloseable {
                 || inferLocals(source, outcome)
                 || dropRejectedCasts(source, outcome) || RawDiamonds.apply(source, outcome) || dropRawReceivers(source, outcome)
                 || castToTargets(source, outcome) || Incomparable.apply(source, outcome)
-                || ReceiverCasts.apply(source, outcome, () -> originals(unit));
+                || ReceiverCasts.apply(source, outcome, () -> originals(unit))
+                || ArgumentCasts.apply(source, outcome);
     }
 
     private WidenedLocals widenedLocals;
@@ -1664,7 +1668,9 @@ final class Pipeline implements AutoCloseable {
                 String chained = OrderForms.chainCases(bare, differing(bare, unit, compiled, result));
                 return chained != null ? chained : bare;
             },
-            (text, unit, originals, compiled, result) -> OrderForms.unsharedDefaults(text, differing(text, unit, compiled, result)));
+            (text, unit, originals, compiled, result) -> OrderForms.unsharedDefaults(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> MemberOrder.numbered(text, originals, this.partedNow.get()),
+            (text, unit, originals, compiled, result) -> MemberOrder.switchMaps(text, originals, this.partedNow.get()));
 
     private static final Pattern NULL_CHECK = Pattern.compile("\\G\\s*(?:java\\.util\\.)?Objects\\.requireNonNull\\(\\w+\\);");
 
@@ -1947,7 +1953,30 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> OrderForms.chainCases(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> uncastDeclared(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> MonitorForms.returnAfter(text, partingNow.get()),
-            (text, unit, originals, compiled, result) -> SplitLiterals.split(text, partingNow.get(), originals));
+            (text, unit, originals, compiled, result) -> SplitLiterals.split(text, partingNow.get(), originals),
+            (text, unit, originals, compiled, result) -> TruthForms.explicit(text, partingNow.get(), 0),
+            (text, unit, originals, compiled, result) -> TruthForms.explicit(text, partingNow.get(), 1),
+            (text, unit, originals, compiled, result) -> TruthForms.explicit(text, partingNow.get(), 2),
+            (text, unit, originals, compiled, result) -> ReturnSteps.counted(text, partingNow.get()));
+
+    /** {@link #placed}, each working on the statements of the {@code case} at the place as it does on those of a block. */
+    private final List<Refiner> placedInCases = placed.stream().map(this::inCases).toList();
+
+    private Refiner inCases(Refiner refiner) {
+        return (text, unit, originals, compiled, result) -> {
+            SourceForms.Touching places = partingNow.get();
+            CaseBlocks marked = CaseBlocks.mark(text, places);
+            if (marked == null) {
+                return null;
+            }
+            partingNow.set(marked.ranges);
+            try {
+                return marked.unmarked(refiner.apply(marked.text, unit, originals, compiled, result));
+            } finally {
+                partingNow.set(places);
+            }
+        };
+    }
 
     /** {@link DeclaredCasts#withoutIterableCasts}, kept when the locals of the methods then get type arguments. */
     private String iteratedTyped(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {
@@ -2030,6 +2059,10 @@ final class Pipeline implements AutoCloseable {
                 for (int round = 0; round < 16 && next != null && !best.result.matches() && !best.result.partedAt.isEmpty(); round++) {
                     next = closer(placed, true, unit, jdk, release, source, outDir, originals, best);
                     best = next != null ? next : best;
+                    Evaluation cased = best.result.matches() || best.result.partedAt.isEmpty() ? null
+                            : closer(placedInCases, true, unit, jdk, release, source, outDir, originals, best);
+                    best = cased != null ? cased : best;
+                    next = cased != null ? cased : next;
                 }
                 if (best == before) {
                     break;
@@ -2054,9 +2087,9 @@ final class Pipeline implements AutoCloseable {
         Evaluation best = from;
         for (Refiner refiner : list) {
             String text = Files.readString(source, StandardCharsets.UTF_8);
+            partedNow.set(best.files);
             if (single) {
                 partingNow.set(parting(text, best));
-                partedNow.set(best.files);
             }
             String candidate = refiner.apply(text, unit, originals, best.compiled, best.result);
             if (candidate == null || candidate.equals(text)) {

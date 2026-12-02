@@ -69,6 +69,8 @@ final class Stubs {
         final Set<String> members = new java.util.TreeSet<>();
         /** Types a value of this class is stored, passed or returned as without a cast. */
         final Set<String> assignedTo = new java.util.TreeSet<>();
+        /** The annotation this one holds the repeated uses of: the class whose {@code @Repeatable} names it. */
+        ClassNode repeats;
 
         synchronized void field(String name, String desc, boolean isStatic) {
             fields.merge(name + " " + desc, isStatic, (a, b) -> a || b);
@@ -87,6 +89,7 @@ final class Stubs {
             uses.put(name, new Use());
         }
         index.classes.keySet().parallelStream().forEach(name -> scan(index.bytes(name), uses));
+        index.classes.keySet().parallelStream().forEach(name -> literalUses(index, name, uses));
         for (Map.Entry<String, Use> e : uses.entrySet()) {
             Use use = e.getValue();
             if (use.outerName != null && uses.containsKey(use.outerName)) {
@@ -102,6 +105,104 @@ final class Stubs {
         JarRemapper.writeJar(classes, jar);
         return classes.size();
     }
+
+    /** A class named as the value of an annotation's element, as in {@code @Repeatable(Tags.class)}. */
+    interface Literal {
+        /** @param annotation null for the default value of an annotation's own element */
+        void named(AnnotationNode annotation, String element, String className);
+    }
+
+    /** Every class a class names as a value in its annotations. */
+    static void literals(ClassNode node, Literal seen) {
+        List<List<? extends AnnotationNode>> lists = new ArrayList<>();
+        lists.addAll(java.util.Arrays.asList(node.visibleAnnotations, node.invisibleAnnotations, node.visibleTypeAnnotations,
+                node.invisibleTypeAnnotations));
+        for (FieldNode field : node.fields) {
+            lists.addAll(java.util.Arrays.asList(field.visibleAnnotations, field.invisibleAnnotations, field.visibleTypeAnnotations,
+                    field.invisibleTypeAnnotations));
+        }
+        for (MethodNode method : node.methods) {
+            lists.addAll(java.util.Arrays.asList(method.visibleAnnotations, method.invisibleAnnotations, method.visibleTypeAnnotations,
+                    method.invisibleTypeAnnotations));
+            for (List<AnnotationNode>[] parameters : java.util.Arrays.asList(method.visibleParameterAnnotations,
+                    method.invisibleParameterAnnotations)) {
+                if (parameters != null) {
+                    lists.addAll(java.util.Arrays.asList(parameters));
+                }
+            }
+            literal(null, method.name, method.annotationDefault, seen);
+        }
+        for (List<? extends AnnotationNode> list : lists) {
+            if (list != null) {
+                for (AnnotationNode annotation : list) {
+                    literals(annotation, seen);
+                }
+            }
+        }
+    }
+
+    private static void literals(AnnotationNode annotation, Literal seen) {
+        for (int i = 0; annotation.values != null && i + 1 < annotation.values.size(); i += 2) {
+            literal(annotation, (String) annotation.values.get(i), annotation.values.get(i + 1), seen);
+        }
+    }
+
+    private static void literal(AnnotationNode annotation, String element, Object value, Literal seen) {
+        if (value instanceof Type type) {
+            Type named = type.getSort() == Type.ARRAY ? type.getElementType() : type;
+            if (named.getSort() == Type.OBJECT) {
+                seen.named(annotation, element, named.getInternalName());
+            }
+        } else if (value instanceof AnnotationNode inner) {
+            literals(inner, seen);
+        } else if (value instanceof List<?> list) {
+            for (Object item : list) {
+                literal(annotation, element, item, seen);
+            }
+        }
+    }
+
+    private static final java.util.regex.Pattern CLASS_OF = java.util.regex.Pattern.compile("Ljava/lang/Class<[+]?L([^;<]+)[;<]");
+
+    /** What the annotations that name a missing class as a value tell about it. */
+    private static void literalUses(JarIndex index, String name, Map<String, Use> uses) {
+        ClassNode node = new ClassNode();
+        new ClassReader(index.bytes(name)).accept(node, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        literals(node, (annotation, element, className) -> {
+            Use use = uses.get(className);
+            if (use == null || annotation == null) {
+                return;
+            }
+            String bound = null;
+            String owner = annotation.desc.substring(1, annotation.desc.length() - 1);
+            if (index.contains(owner)) {
+                ClassNode declaring = new ClassNode();
+                new ClassReader(index.bytes(owner)).accept(declaring, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+                for (MethodNode method : declaring.methods) {
+                    java.util.regex.Matcher of = method.name.equals(element) && method.signature != null ? CLASS_OF.matcher(method.signature) : null;
+                    bound = of != null && of.find() ? of.group(1) : bound;
+                }
+            }
+            synchronized (use) {
+                if (annotation.desc.equals("Ljava/lang/annotation/Repeatable;") && (node.access & Opcodes.ACC_ANNOTATION) != 0) {
+                    // What javac asks of the class a repeatable annotation names: an array of that annotation as its value.
+                    use.isAnnotation = true;
+                    use.isInterface = true;
+                    use.repeats = node;
+                    use.elements.put("value", "[L" + node.name + ";");
+                } else if ("java/lang/annotation/Annotation".equals(bound)) {
+                    use.isAnnotation = true;
+                    use.isInterface = true;
+                } else if (bound != null) {
+                    use.assignedTo.add(bound);
+                }
+            }
+        });
+    }
+
+    /** The annotations a class that holds repeated annotations has to share with the repeated one. */
+    private static final Set<String> SHARED = Set.of("Ljava/lang/annotation/Retention;", "Ljava/lang/annotation/Target;",
+            "Ljava/lang/annotation/Documented;", "Ljava/lang/annotation/Inherited;");
 
     private static void scan(byte[] bytes, Map<String, Use> uses) {
         ClassNode node = new ClassNode();
@@ -530,11 +631,20 @@ final class Stubs {
             Use inner = all.get(member);
             writer.visitInnerClass(member, inner.outerName, inner.innerName, inner.innerAccess | Opcodes.ACC_PUBLIC);
         }
+        if (use.isAnnotation && use.repeats != null && use.repeats.visibleAnnotations != null) {
+            for (AnnotationNode shared : use.repeats.visibleAnnotations) {
+                if (SHARED.contains(shared.desc)) {
+                    shared.accept(writer.visitAnnotation(shared.desc, true));
+                }
+            }
+        }
         if (use.isAnnotation) {
-            AnnotationVisitor retention = writer.visitAnnotation("Ljava/lang/annotation/Retention;", true);
-            retention.visitEnum("value", "Ljava/lang/annotation/RetentionPolicy;", use.runtimeVisible ? "RUNTIME" : "CLASS");
-            retention.visitEnd();
-            if (use.onTypes) {
+            if (use.repeats == null) {
+                AnnotationVisitor retention = writer.visitAnnotation("Ljava/lang/annotation/Retention;", true);
+                retention.visitEnum("value", "Ljava/lang/annotation/RetentionPolicy;", use.runtimeVisible ? "RUNTIME" : "CLASS");
+                retention.visitEnd();
+            }
+            if (use.onTypes && use.repeats == null) {
                 AnnotationVisitor target = writer.visitAnnotation("Ljava/lang/annotation/Target;", true);
                 AnnotationVisitor kinds = target.visitArray("value");
                 List<String> where = new ArrayList<>(List.of("TYPE_USE", "TYPE_PARAMETER"));

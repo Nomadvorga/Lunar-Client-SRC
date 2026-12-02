@@ -83,6 +83,43 @@ final class Deps {
         return referenced;
     }
 
+    /**
+     * The classes the JAR names only as values of annotations, as in {@code @Repeatable(Tags.class)},
+     * that neither it, the JDK nor one of the libraries provides. A source that carries such an
+     * annotation needs a class of that name; no library is looked for on their account.
+     */
+    static Set<String> literals(JarIndex index, java.util.Collection<Path> jars) {
+        Set<String> named = ConcurrentHashMap.newKeySet();
+        index.classes.keySet().parallelStream().forEach(name -> {
+            ClassNode node = new ClassNode();
+            new ClassReader(index.bytes(name)).accept(node, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+            Stubs.literals(node, (annotation, element, className) -> named.add(className));
+        });
+        ClassLoader platform = ClassLoader.getPlatformClassLoader();
+        Set<String> missing = new TreeSet<>();
+        for (String name : named) {
+            if (index.contains(name)) {
+                continue;
+            }
+            try {
+                Class.forName(name.replace('/', '.'), false, platform);
+            } catch (ClassNotFoundException | LinkageError e) {
+                missing.add(name);
+            }
+        }
+        for (Path jar : jars) {
+            if (missing.isEmpty()) {
+                break;
+            }
+            try (ZipFile zip = new ZipFile(jar.toFile())) {
+                missing.removeIf(name -> zip.getEntry(name + ".class") != null);
+            } catch (IOException | RuntimeException e) {
+                // A library that cannot be read provides nothing.
+            }
+        }
+        return missing;
+    }
+
     static Scan scan(JarIndex index) {
         Scan scan = new Scan();
         Set<String> referenced = ConcurrentHashMap.newKeySet();

@@ -331,6 +331,10 @@ final class SelfTest {
             returnedLocals();
             rawDiamonds();
             mendedCalls();
+            argumentCasts();
+            caseBlocks();
+            memberOrder(temp);
+            truthAndSteps();
             inferredCalls();
             rawResults();
             compilerMarks();
@@ -1855,6 +1859,184 @@ final class SelfTest {
                 "a for-each loop goes through an iterator for a source level without it");
         String raw = OldSource.withoutTypeArguments(loops);
         check(raw != null && raw.contains("java.util.Map named") && raw.contains("(Iterable)(Iterable)(all)"), "type arguments go for a source level without them");
+    }
+
+    private static void argumentCasts() {
+        String source = """
+                package zzdemo;
+                public abstract class ZzSelf<S extends ZzSelf<S>> {
+                   static <T extends ZzSelf<T>> boolean zzReady(T var0, boolean var1) {
+                      return var1;
+                   }
+                   abstract int zzSize(S var1);
+                   boolean zzCheck() {
+                      return zzReady(this, true);
+                   }
+                   int zzMeasure(ZzSelf<?> var1) {
+                      return var1.zzSize(this);
+                   }
+                }
+                """;
+        CompilePool.Outcome outcome = new CompilePool.Outcome(false, 2, "compiler.err.cant.apply.symbol", "");
+        outcome.diagnostics.add(new String[] {"compiler.err.cant.apply.symbol", String.valueOf(source.indexOf("zzReady(this")),
+                String.valueOf(source.indexOf("(this, true)")), "method zzReady in class zzdemo.ZzSelf<S> cannot be applied to given types;"
+                        + "   required: T,boolean   found:    zzdemo.ZzSelf<S>,boolean   reason: inference variable T has incompatible bounds"
+                        + "     equality constraints: S     lower bounds: zzdemo.ZzSelf<S>"});
+        outcome.diagnostics.add(new String[] {"compiler.err.prob.found.req", String.valueOf(source.indexOf("this);\n   }\n}")),
+                String.valueOf(source.indexOf("this);\n   }\n}") + 4), "zzdemo.ZzSelf<S> cannot be converted to capture#1 of ?"});
+        String cast = ArgumentCasts.cast(source, outcome);
+        check(cast != null && cast.contains("return zzReady((S)this, true);") && cast.contains("return ((ZzSelf)var1).zzSize(this);"),
+                "an argument javac rejects for its type arguments alone is cast, or its receiver is taken raw");
+    }
+
+    private static void caseBlocks() {
+        String source = """
+                package zzdemo;
+                public class ZzCases {
+                   int zzPick(int[] var1, int var2) {
+                      int var3 = 0;
+                      switch (var2) {
+                         case 1:
+                            var3 = var1[++var2];
+                            break;
+                         default:
+                            var3 = var1[var2++];
+                      }
+                      return var3;
+                   }
+                }
+                """;
+        int line = source.indexOf("            var3 = var1[++var2];");
+        SourceForms.Touching places = new SourceForms.Touching();
+        places.add(new int[] {line, source.indexOf('\n', line)});
+        CaseBlocks marked = CaseBlocks.mark(source, places);
+        String split = marked == null ? null : marked.unmarked(SourceForms.splitIncrements(marked.text, marked.ranges, true));
+        check(marked != null && source.equals(marked.unmarked(marked.text)) && SourceForms.splitIncrements(source, places, true) == null
+                && split != null && split.contains("case 1:\n            var2++;\n            var3 = var1[var2];\n            break;")
+                && split.contains("var3 = var1[var2++];"),
+                "the statements of a case are refined like those of a block, and only at the place");
+    }
+
+    private static void truthAndSteps() {
+        String source = """
+                package zzdemo;
+                public class ZzTruth {
+                   int zzCount;
+                   int zzNext(boolean var1, boolean[] var2, int var3) {
+                      if (var1 && !var2[0]) {
+                         var3 += 2;
+                      }
+                      return var3 + 1;
+                   }
+                   int zzField() {
+                      return zzCount + 1;
+                   }
+                   int zzGuarded(int var1) {
+                      try {
+                         return var1 + 1;
+                      } finally {
+                         zzCount = var1;
+                      }
+                   }
+                }
+                """;
+        List<int[]> all = List.of(new int[] {0, source.length()});
+        String first = TruthForms.explicit(source, all, 0);
+        String second = TruthForms.explicit(source, all, 1);
+        check(first != null && first.contains("if (var1 == true && !var2[0]) {") && second != null
+                && second.contains("if (var1 && var2[0] != true) {") && TruthForms.explicit(source, all, 2) == null,
+                "one tested boolean at a time is compared with true");
+        String stepped = ReturnSteps.counted(source, all);
+        check(stepped != null && stepped.contains("var3++;\n      return var3;") && stepped.contains("return zzCount + 1;")
+                && stepped.contains("return var1 + 1;"),
+                "a returned local plus one is counted first, a field or a local a finally block can read is not");
+    }
+
+    private static void memberOrder(Path temp) throws IOException {
+        String original = """
+                package zzdemo;
+                public class ZzOrdered {
+                   Runnable zzFirst() {
+                      return new Runnable() {
+                         public void run() {
+                         }
+                      };
+                   }
+                   static final Runnable ZZ_SECOND = new Runnable() {
+                      public void run() {
+                      }
+                   };
+                   static class ZzInner {
+                      int zzKind(java.util.concurrent.TimeUnit var1) {
+                         switch (var1) {
+                            case DAYS:
+                               return 1;
+                            default:
+                               return 0;
+                         }
+                      }
+                   }
+                   int zzState(Thread.State var1) {
+                      switch (var1) {
+                         case NEW:
+                            return 1;
+                         default:
+                            return 0;
+                      }
+                   }
+                }
+                """;
+        String decompiled = """
+                package zzdemo;
+                public class ZzOrdered {
+                   static final Runnable ZZ_SECOND = new Runnable() {
+                      public void run() {
+                      }
+                   };
+
+                   Runnable zzFirst() {
+                      return new Runnable() {
+                         public void run() {
+                         }
+                      };
+                   }
+
+                   int zzState(Thread.State var1) {
+                      switch (var1) {
+                         case NEW:
+                            return 1;
+                         default:
+                            return 0;
+                      }
+                   }
+
+                   static class ZzInner {
+                      int zzKind(java.util.concurrent.TimeUnit var1) {
+                         switch (var1) {
+                            case DAYS:
+                               return 1;
+                            default:
+                               return 0;
+                         }
+                      }
+                   }
+                }
+                """;
+        Map<String, ClassNode> originals = new HashMap<>();
+        compile(temp.resolve("member-order-src"), temp.resolve("member-order-classes"), Map.of("zzdemo/ZzOrdered.java", original))
+                .forEach((name, bytes) -> originals.put(name, ClassDiff.read(bytes)));
+        Map<String, byte[]> files = compile(temp.resolve("member-order-src2"), temp.resolve("member-order-classes2"),
+                Map.of("zzdemo/ZzOrdered.java", decompiled));
+        String numbered = MemberOrder.numbered(decompiled, originals, files);
+        check(numbered != null && numbered.indexOf("zzFirst()") < numbered.indexOf("ZZ_SECOND") && numbered.indexOf("ZZ_SECOND") < numbered.indexOf("class ZzInner"),
+                "a field with an anonymous class goes behind the method whose anonymous class the original numbers first");
+        String mapped = MemberOrder.switchMaps(decompiled, originals, files);
+        check(mapped != null && mapped.indexOf("class ZzInner") < mapped.indexOf("zzState") && mapped.indexOf("ZZ_SECOND") < mapped.indexOf("class ZzInner"),
+                "a nested class goes in front of the method that switches on an enum the original switches on later");
+        Map<String, byte[]> same = compile(temp.resolve("member-order-src3"), temp.resolve("member-order-classes3"),
+                Map.of("zzdemo/ZzOrdered.java", original));
+        check(MemberOrder.numbered(original, originals, same) == null && MemberOrder.switchMaps(original, originals, same) == null,
+                "members in the original's order stay where they are");
     }
 
     private static void rawDiamonds() {
