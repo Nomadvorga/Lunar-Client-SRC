@@ -319,6 +319,188 @@ final class InferredTypes {
         }
     }
 
+    /**
+     * The source with a cast to the raw type on arguments of the calls javac rejects at the given
+     * places ({start, end} of what it points at): the arguments whose type has a wildcard, which
+     * javac captures into a type no parameter of the call can name, {@code a.compose((Result)other)}
+     * for a {@code Result<?, ?> other}. The original had an unchecked cast there, which leaves no
+     * instruction because the erased type is the same. Kept per call, and only where javac then
+     * finds fewer errors. Null when there is no such call.
+     */
+    synchronized String withRawArguments(String text, List<int[]> places) {
+        if (places.isEmpty()) {
+            return null;
+        }
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
+                    List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn"), null, List.of(file(text)));
+            Trees trees = Trees.instance(task);
+            SourcePositions positions = trees.getSourcePositions();
+            javax.lang.model.util.Types types = task.getTypes();
+            Iterable<? extends CompilationUnitTree> units = task.parse();
+            task.analyze();
+            // Per call, its arguments to cast: {start, end, raw type, whether the argument needs parentheses}.
+            List<List<Object[]>> calls = new ArrayList<>();
+            for (CompilationUnitTree unit : units) {
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitMethodInvocation(com.sun.source.tree.MethodInvocationTree call, Void unused) {
+                        int start = (int) positions.getStartPosition(unit, call.getMethodSelect());
+                        int end = (int) positions.getEndPosition(unit, call.getMethodSelect());
+                        boolean rejected = false;
+                        for (int[] place : places) {
+                            rejected |= start >= 0 && place[0] == start && (place[1] == end || place[1] < 0);
+                        }
+                        List<Object[]> wild = new ArrayList<>();
+                        for (ExpressionTree argument : rejected ? call.getArguments() : List.<ExpressionTree>of()) {
+                            ExpressionTree value = argument;
+                            while (value instanceof ParenthesizedTree wrapped) {
+                                value = wrapped.getExpression();
+                            }
+                            int from = (int) positions.getStartPosition(unit, argument);
+                            int to = (int) positions.getEndPosition(unit, argument);
+                            TypeMirror type = inferable(value) && from >= 0 && to > from
+                                    ? trees.getTypeMirror(new com.sun.source.util.TreePath(getCurrentPath(), argument)) : null;
+                            if (type != null && type.getKind() == TypeKind.DECLARED && !((DeclaredType) type).getTypeArguments().isEmpty()
+                                    && (type.toString().contains("?") || type.toString().contains("capture"))) {
+                                boolean simple = switch (argument.getKind()) {
+                                    case IDENTIFIER, MEMBER_SELECT, METHOD_INVOCATION, PARENTHESIZED, NEW_CLASS, ARRAY_ACCESS -> true;
+                                    default -> false;
+                                };
+                                wild.add(new Object[] {from, to, types.erasure(type).toString(), simple});
+                            }
+                        }
+                        if (!wild.isEmpty()) {
+                            calls.add(wild);
+                        }
+                        return super.visitMethodInvocation(call, unused);
+                    }
+                }.scan(unit, null);
+            }
+            if (calls.isEmpty() || calls.size() > 32) {
+                return null;
+            }
+            // From the end of the text backwards, so that the places of the calls not yet tried stay.
+            calls.sort((a, b) -> Integer.compare((int) b.get(0)[0], (int) a.get(0)[0]));
+            int before = errors(compiler, text);
+            String current = text;
+            int limit = Integer.MAX_VALUE;
+            for (List<Object[]> call : calls) {
+                if ((int) call.get(call.size() - 1)[1] > limit) {
+                    continue;
+                }
+                StringBuilder candidate = new StringBuilder(current);
+                for (int i = call.size() - 1; i >= 0; i--) {
+                    Object[] edit = call.get(i);
+                    if (!(boolean) edit[3]) {
+                        candidate.insert((int) edit[1], ")");
+                    }
+                    candidate.insert((int) edit[0], "(" + edit[2] + ")" + ((boolean) edit[3] ? "" : "("));
+                }
+                int now = errors(compiler, candidate.toString());
+                if (now < before) {
+                    current = candidate.toString();
+                    before = now;
+                    limit = (int) call.get(0)[0];
+                }
+            }
+            return current.equals(text) ? null : current;
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return null;
+        }
+    }
+
+    /**
+     * The source with the type of its value on each local, inside the given stretches, that is
+     * declared raw and set to a cast to that raw type of a value that has the type with arguments
+     * already: {@code Result r = (Result)f.apply(x)} for a {@code Function<X, Result<?>> f}. The
+     * cast goes as well; javac checks the type of what a generic call returns either way. A raw
+     * local takes the type arguments from every call it is passed to or made on. Null when none.
+     */
+    synchronized String withoutRawDeclarationCasts(String text, List<int[]> ranges) {
+        if (ranges.isEmpty()) {
+            return null;
+        }
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
+                    List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn"), null, List.of(file(text)));
+            Trees trees = Trees.instance(task);
+            SourcePositions positions = trees.getSourcePositions();
+            javax.lang.model.util.Types types = task.getTypes();
+            Iterable<? extends CompilationUnitTree> units = task.parse();
+            task.analyze();
+            // {start, end, replacement}
+            List<Object[]> edits = new ArrayList<>();
+            for (CompilationUnitTree unit : units) {
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitVariable(VariableTree variable, Void unused) {
+                        Tree parent = getCurrentPath().getParentPath().getLeaf();
+                        Tree declared = variable.getType();
+                        if ((parent instanceof BlockTree || parent instanceof CaseTree)
+                                && (declared instanceof IdentifierTree || declared instanceof MemberSelectTree)
+                                && variable.getInitializer() instanceof com.sun.source.tree.TypeCastTree cast) {
+                            int start = (int) positions.getStartPosition(unit, declared);
+                            int end = (int) positions.getEndPosition(unit, declared);
+                            int from = (int) positions.getStartPosition(unit, cast);
+                            int value = (int) positions.getStartPosition(unit, cast.getExpression());
+                            String written = start >= 0 && end > start && from > end && value > from ? valueType(cast) : null;
+                            for (int[] range : written == null ? List.<int[]>of() : ranges) {
+                                if (start >= range[0] && value <= range[1]) {
+                                    edits.add(new Object[] {start, end, written});
+                                    edits.add(new Object[] {from, value, ""});
+                                    break;
+                                }
+                            }
+                        }
+                        return super.visitVariable(variable, unused);
+                    }
+
+                    /** The type of the value under a cast to the raw form of that type, as it can be written; else null. */
+                    private String valueType(com.sun.source.tree.TypeCastTree cast) {
+                        try {
+                            com.sun.source.util.TreePath path = new com.sun.source.util.TreePath(getCurrentPath(), cast);
+                            TypeMirror to = trees.getTypeMirror(new com.sun.source.util.TreePath(path, cast.getType()));
+                            TypeMirror from = trees.getTypeMirror(new com.sun.source.util.TreePath(path, cast.getExpression()));
+                            TypeMirror local = trees.getTypeMirror(getCurrentPath());
+                            if (to == null || from == null || local == null || to.getKind() != TypeKind.DECLARED || from.getKind() != TypeKind.DECLARED
+                                    || !((DeclaredType) to).getTypeArguments().isEmpty() || ((DeclaredType) from).getTypeArguments().isEmpty()
+                                    || !types.isSameType(types.erasure(from), to) || !types.isSameType(local, to)) {
+                                return null;
+                            }
+                            String written = from.toString().replaceAll("capture#\\d+ of ", "");
+                            return written.contains("capture") || written.contains("&") || written.contains("@") || written.contains("<any>")
+                                    || written.contains("<none>") || written.contains("<anonymous") ? null : written;
+                        } catch (RuntimeException e) {
+                            return null;
+                        }
+                    }
+                }.scan(unit, null);
+            }
+            if (edits.isEmpty()) {
+                return null;
+            }
+            edits.sort((a, b) -> Integer.compare((int) b[0], (int) a[0]));
+            StringBuilder out = new StringBuilder(text);
+            for (Object[] edit : edits) {
+                out.replace((int) edit[0], (int) edit[1], (String) edit[2]);
+            }
+            return out.toString();
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return null;
+        }
+    }
+
     /** How many errors javac finds in the source up to flow analysis; -1 when it cannot be asked. */
     synchronized int errorCount(String text) {
         JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();

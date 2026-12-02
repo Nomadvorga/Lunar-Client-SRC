@@ -329,6 +329,7 @@ final class SelfTest {
             fieldInit(temp);
             returnedLocals();
             rawDiamonds();
+            mendedCalls();
             inferredCalls();
             rawResults();
             compilerMarks();
@@ -1814,6 +1815,49 @@ final class SelfTest {
         String bare = RawDiamonds.bare(source, outcome);
         check(bare != null && bare.contains("return new ZzBoxes(var1, new java.util.ArrayList<>());"),
                 "a creation javac cannot infer the type arguments of is written without the diamond");
+    }
+
+    private static void mendedCalls() {
+        String source = """
+                package zzdemo;
+                public class ZzCalls<V> {
+                   V zzPut(V var1, long var2) {
+                      return this.zzPut((long)var1, var2);
+                   }
+                   Runnable zzShadow(final Runnable var1, String var2) {
+                      return new Runnable() {
+                         public void run() {
+                            this.zzRun(var1);
+                         }
+                         void zzRun(Runnable var2x) {
+                            java.util.function.Supplier<Runnable> var3 = () -> var2;
+                         }
+                      };
+                   }
+                   java.util.List<String> zzMake() {
+                      return java.util.List.copyOf(new java.util.ArrayList());
+                   }
+                }
+                """;
+        CompilePool.Outcome outcome = new CompilePool.Outcome(false, 3, "compiler.err.prob.found.req", "");
+        outcome.diagnostics.add(new String[] {"compiler.err.prob.found.req", String.valueOf(source.indexOf("(long)var1")),
+                String.valueOf(source.indexOf(", var2);")), "incompatible types: long cannot be converted to V"});
+        String plain = PrimitiveCasts.without(source, outcome);
+        check(plain != null && plain.contains("return this.zzPut(var1, var2);"),
+                "a primitive cast on a value javac wants a reference for goes");
+        outcome.diagnostics.clear();
+        outcome.diagnostics.add(new String[] {"compiler.err.prob.found.req", String.valueOf(source.indexOf("var2;")),
+                String.valueOf(source.indexOf("var2;") + 4), "incompatible types: bad return type in lambda expression"});
+        String renamed = Shadowed.renamed(source, outcome, text -> text.contains("() -> var2x;") ? 0 : 1);
+        check(renamed != null && renamed.contains("var3 = () -> var2x;") && renamed.contains("this.zzRun(var1);"),
+                "a use of the outer local in a lambda gets the name of the parameter that shadows it");
+        check(Shadowed.renamed(source, outcome, text -> 1) == null, "a rename javac is no better off with is not made");
+        outcome.diagnostics.clear();
+        outcome.diagnostics.add(new String[] {"compiler.err.prob.found.req", String.valueOf(source.indexOf("java.util.List.copyOf")),
+                String.valueOf(source.indexOf("copyOf") + 6), "incompatible types: cannot infer type-variable(s) E"});
+        String diamond = LostDiamonds.inferred(source, outcome, text -> text.contains("ArrayList<>()") ? 0 : 1);
+        check(diamond != null && diamond.contains("copyOf(new java.util.ArrayList<>());"),
+                "a raw creation passed to a call javac cannot infer gets a diamond");
     }
 
     private static final String ANNOTATED_ORIGINAL = """
