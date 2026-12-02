@@ -106,6 +106,11 @@ final class Pipeline implements AutoCloseable {
         return config.work.resolve("stubs.jar");
     }
 
+    /** Library classes with the members the JAR uses but the library on the classpath lacks: {@link LibraryMembers}. */
+    Path membersJar() {
+        return config.work.resolve("members.jar");
+    }
+
     Path mappingFile() {
         return config.work.resolve("mapping.tiny");
     }
@@ -174,6 +179,19 @@ final class Pipeline implements AutoCloseable {
                 Stubs.write(index, mapping, unresolvedDeps, stubsJar());
             }
             classpathRest.add(stubsJar());
+        }
+        if (!current || refreshDeps || !Files.isRegularFile(membersJar())) {
+            List<Path> libraries = new ArrayList<>(classpathFirst);
+            libraries.addAll(classpathRest);
+            int patched = LibraryMembers.write(index, mapping, libraries, membersJar());
+            if (patched > 0) {
+                out.accept("  " + patched + " library classes lack members the JAR uses; copies with them are in " + membersJar().getFileName());
+            }
+        }
+        try (java.util.zip.ZipFile members = new java.util.zip.ZipFile(membersJar().toFile())) {
+            if (members.size() > 0) {
+                classpathFirst.add(0, membersJar());
+            }
         }
         hierarchy = new Hierarchy(name -> {
             String original = originalOf.get(name);
@@ -813,6 +831,8 @@ final class Pipeline implements AutoCloseable {
                     last -> last.ok ? CompletableFuture.completedFuture(last) : retyped(unit, jdk, release, source, outDir, repairs, before, last),
                     stages).thenComposeAsync(
                     last -> last.ok ? CompletableFuture.completedFuture(last) : uncast(unit, jdk, release, source, outDir, repairs, before, outcome, last),
+                    stages).thenComposeAsync(
+                    last -> last.ok ? CompletableFuture.completedFuture(last) : recast(unit, jdk, release, source, outDir, repairs, before, outcome, last),
                     stages).thenApply(last -> {
                 if (last.ok || last.errors < outcome.errors) {
                     return last;
@@ -912,6 +932,58 @@ final class Pipeline implements AutoCloseable {
         });
     }
 
+    /**
+     * A last way to mend a source, from where the other ways left it and then from where they
+     * started: {@link CallMends} for the calls javac rejects, and types for the raw collections
+     * the source fills itself ({@link InferredTypes#withElementTypes}). Kept only when javac
+     * then accepts the source.
+     */
+    private CompletableFuture<CompilePool.Outcome> recast(String unit, Jdk jdk, int release, Path source, Path outDir, int repairs,
+            String before, CompilePool.Outcome first, CompilePool.Outcome mended) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return CompletableFuture.completedFuture(mended);
+        }
+        String kept;
+        try {
+            kept = Files.readString(source, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            return CompletableFuture.completedFuture(mended);
+        }
+        return recastFrom(unit, jdk, release, source, outDir, repairs, kept, mended).thenComposeAsync(
+                last -> last.ok || kept.equals(before) ? CompletableFuture.completedFuture(last)
+                        : recastFrom(unit, jdk, release, source, outDir, repairs, before, first), stages).thenApply(last -> {
+            if (last.ok) {
+                return last;
+            }
+            try {
+                Files.writeString(source, kept, StandardCharsets.UTF_8);
+            } catch (IOException e) {
+                return last;
+            }
+            return mended;
+        });
+    }
+
+    /** @return what javac says to the text mended this way and then the usual ways, or {@code outcome} when it has nothing to mend */
+    private CompletableFuture<CompilePool.Outcome> recastFrom(String unit, Jdk jdk, int release, Path source, Path outDir, int repairs,
+            String text, CompilePool.Outcome outcome) {
+        CompletableFuture<CompilePool.Outcome> next;
+        try {
+            String cast = CallMends.mended(text, outcome, trial -> inferredTypes().errorCount(trial));
+            String typed = inferredTypes().withElementTypes(cast != null ? cast : text);
+            cast = typed != null ? typed : cast;
+            if (cast == null) {
+                return CompletableFuture.completedFuture(outcome);
+            }
+            Files.writeString(source, cast, StandardCharsets.UTF_8);
+            next = submit(unit, jdk, release, source, outDir);
+        } catch (IOException | RuntimeException e) {
+            return CompletableFuture.completedFuture(outcome);
+        }
+        return next.thenComposeAsync(result -> result.ok ? CompletableFuture.completedFuture(result)
+                : mend(unit, jdk, release, source, outDir, repairs, result), stages);
+    }
+
     /** Mends and compiles again until javac accepts the source or nothing more can be mended. */
     private CompletableFuture<CompilePool.Outcome> mend(String unit, Jdk jdk, int release, Path source, Path outDir, int repairs,
             CompilePool.Outcome outcome) {
@@ -939,7 +1011,8 @@ final class Pipeline implements AutoCloseable {
                 || RawArrays.apply(source, outcome) || unbindPatterns(source, outcome)
                 || inferLocals(source, outcome)
                 || dropRejectedCasts(source, outcome) || RawDiamonds.apply(source, outcome) || dropRawReceivers(source, outcome)
-                || castToTargets(source, outcome);
+                || castToTargets(source, outcome) || Incomparable.apply(source, outcome)
+                || ReceiverCasts.apply(source, outcome, () -> originals(unit));
     }
 
     private WidenedLocals widenedLocals;
@@ -1546,6 +1619,7 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> LocalTypes.widen(text),
             (text, unit, originals, compiled, result) -> StaticInit.refine(text, result, originals),
             (text, unit, originals, compiled, result) -> FieldInit.refine(text, result, originals),
+            (text, unit, originals, compiled, result) -> FieldOrder.refine(text, result, originals),
             (text, unit, originals, compiled, result) -> LostAnnotations.refine(text, originals, compiled),
             (text, unit, originals, compiled, result) -> SourceForms.compound(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> SourceForms.arrayFills(text, differing(text, unit, compiled, result)),
@@ -1572,6 +1646,7 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> leadingNullChecks(text, unit, originals, compiled, result),
             (text, unit, originals, compiled, result) -> inferredTypes().refine(text, aroundLambdas(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> ReturnedLocals.refine(text, aroundLambdas(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> ReceiverReferences.refine(text, aroundLambdas(text, unit, compiled, result), originals),
             (text, unit, originals, compiled, result) -> LocalTypes.widenUnset(text),
             (text, unit, originals, compiled, result) -> inferredTypes().withoutRawDeclarationCasts(text, aroundLambdas(text, unit, compiled, result)),
             // The same number of checks at other places: a cast written at the use instead of at the declaration.

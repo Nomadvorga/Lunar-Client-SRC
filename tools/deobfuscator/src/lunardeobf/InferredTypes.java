@@ -151,7 +151,11 @@ final class InferredTypes {
                         boolean found = objects && type != null && span[2].equals("Object")
                                 && (type.getKind() == TypeKind.DECLARED || type.getKind() == TypeKind.TYPEVAR || type.getKind() == TypeKind.ARRAY)
                                 && !type.toString().equals("java.lang.Object");
-                        if (typed || found) {
+                        // A raw class where the value is of a type variable below it: what a lambda is given must be of the variable.
+                        boolean bound = type != null && type.getKind() == TypeKind.TYPEVAR
+                                && ((javax.lang.model.type.TypeVariable) type).getUpperBound() instanceof DeclaredType upper
+                                && upper.asElement().getSimpleName().contentEquals((String) span[2]);
+                        if (typed || found || bound) {
                             String written = type.toString();
                             if (!written.contains("capture") && !written.contains("&") && !written.contains("@")
                                     && !written.contains("<any>") && !written.contains("<none>") && !written.contains("<anonymous")) {
@@ -175,6 +179,101 @@ final class InferredTypes {
             return null;
         }
     }
+    private static final java.util.Set<String> ADDERS = java.util.Set.of("add", "addFirst", "addLast", "push", "offer");
+
+    /**
+     * The source with the raw collections it makes and fills itself, {@code ArrayList list = new ArrayList();
+     * list.add(value);}, declared with the type of a value they are given, where javac then finds
+     * fewer errors: what is read from a raw collection is an Object, which a lambda or a loop over
+     * it cannot use. Null when no such local helps.
+     */
+    synchronized String withElementTypes(String text) {
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
+                    List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn"), null, List.of(file(text)));
+            Trees trees = Trees.instance(task);
+            SourcePositions positions = trees.getSourcePositions();
+            Iterable<? extends CompilationUnitTree> units = task.parse();
+            task.analyze();
+            // Per raw local: where its type and the class it is made of end.
+            Map<javax.lang.model.element.Element, int[]> raw = new java.util.LinkedHashMap<>();
+            Map<javax.lang.model.element.Element, List<String>> given = new HashMap<>();
+            for (CompilationUnitTree unit : units) {
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitVariable(VariableTree variable, Void unused) {
+                        Tree type = variable.getType();
+                        if ((type instanceof IdentifierTree || type instanceof MemberSelectTree)
+                                && variable.getInitializer() instanceof com.sun.source.tree.NewClassTree made && made.getClassBody() == null
+                                && (made.getIdentifier() instanceof IdentifierTree || made.getIdentifier() instanceof MemberSelectTree)) {
+                            javax.lang.model.element.Element element = trees.getElement(getCurrentPath());
+                            TypeMirror mirror = trees.getTypeMirror(getCurrentPath());
+                            int typeEnd = (int) positions.getEndPosition(unit, type);
+                            int madeEnd = (int) positions.getEndPosition(unit, made.getIdentifier());
+                            if (element != null && element.getKind() == javax.lang.model.element.ElementKind.LOCAL_VARIABLE
+                                    && mirror != null && mirror.getKind() == TypeKind.DECLARED && ((DeclaredType) mirror).getTypeArguments().isEmpty()
+                                    && ((javax.lang.model.element.TypeElement) ((DeclaredType) mirror).asElement()).getTypeParameters().size() == 1
+                                    && typeEnd > 0 && madeEnd > typeEnd) {
+                                raw.put(element, new int[] {typeEnd, madeEnd});
+                            }
+                        }
+                        return super.visitVariable(variable, unused);
+                    }
+
+                    @Override public Void visitMethodInvocation(com.sun.source.tree.MethodInvocationTree node, Void unused) {
+                        if (node.getMethodSelect() instanceof MemberSelectTree select && select.getExpression() instanceof IdentifierTree
+                                && node.getArguments().size() == 1 && ADDERS.contains(select.getIdentifier().toString())) {
+                            com.sun.source.util.TreePath selected = new com.sun.source.util.TreePath(getCurrentPath(), select);
+                            javax.lang.model.element.Element receiver = trees.getElement(new com.sun.source.util.TreePath(selected, select.getExpression()));
+                            TypeMirror value = raw.containsKey(receiver)
+                                    ? trees.getTypeMirror(new com.sun.source.util.TreePath(getCurrentPath(), node.getArguments().get(0))) : null;
+                            String written = value == null ? null : value.getKind().isPrimitive()
+                                    ? task.getTypes().boxedClass((javax.lang.model.type.PrimitiveType) value).getQualifiedName().toString()
+                                    : value.getKind() == TypeKind.DECLARED || value.getKind() == TypeKind.TYPEVAR || value.getKind() == TypeKind.ARRAY
+                                            ? value.toString() : null;
+                            // A type that cannot be written down, Class<capture of ?>, still has a raw form.
+                            if (written != null && value.getKind() == TypeKind.DECLARED && (written.contains("capture") || written.contains("@"))) {
+                                written = task.getTypes().erasure(value).toString();
+                            }
+                            if (written != null && !written.equals("java.lang.Object") && !written.contains("capture") && !written.contains("&")
+                                    && !written.contains("@") && !written.contains("<any>") && !written.contains("<none>")
+                                    && !written.contains("<anonymous") && !written.contains("<null>")
+                                    && !given.computeIfAbsent(receiver, k -> new ArrayList<>()).contains(written)) {
+                                given.get(receiver).add(written);
+                            }
+                        }
+                        return super.visitMethodInvocation(node, unused);
+                    }
+                }.scan(unit, null);
+            }
+            List<javax.lang.model.element.Element> locals = new ArrayList<>(given.keySet());
+            locals.sort((a, b) -> Integer.compare(raw.get(b)[0], raw.get(a)[0]));
+            int count = locals.isEmpty() ? -1 : errors(compiler, text);
+            String current = text;
+            // From the last one on, so that the places of the ones still to try stay where they are.
+            for (javax.lang.model.element.Element local : locals) {
+                int[] ends = raw.get(local);
+                for (String type : count <= 0 ? List.<String>of() : given.get(local)) {
+                    String trial = current.substring(0, ends[0]) + "<" + type + ">" + current.substring(ends[0], ends[1]) + "<>" + current.substring(ends[1]);
+                    int after = errors(compiler, trial);
+                    if (after >= 0 && after < count) {
+                        current = trial;
+                        count = after;
+                        break;
+                    }
+                }
+            }
+            return current.equals(text) ? null : current;
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return null;
+        }
+    }
+
     /**
      * The declarations with the given numbers in reading order. They are looked up before the
      * analysis, which adds declarations of its own to the trees: the constructor and the accessors

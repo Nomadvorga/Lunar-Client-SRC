@@ -29,7 +29,7 @@ import org.objectweb.asm.tree.VarInsnNode;
  * instruction there shows a decompiler to have left out:
  * <ul>
  * <li>{@code Objects.requireNonNull(parameter);} as a statement of its own, taken for the check
- *     javac itself writes;</li>
+ *     javac itself writes, also for a local in front of {@code use(local::get)};</li>
  * <li>a cast by way of Object, {@code Map<K, V> m = (Map<K, V>)(Object)other;}, which is checked
  *     although the value's own type would do.</li>
  * </ul>
@@ -57,9 +57,10 @@ final class LostForms {
             Integer from = result.partedFrom.get(method);
             ClassNode owner = originals.get(method.get(0));
             byte[] bytes = files.get(method.get(0));
-            if (from == null || owner == null || bytes == null || method.get(1).startsWith("<") || method.get(1).startsWith("lambda$")) {
+            if (from == null || owner == null || bytes == null || method.get(1).startsWith("<")) {
                 continue;
             }
+            boolean lambda = method.get(1).startsWith("lambda$");
             MethodNode original = null;
             for (MethodNode code : owner.methods) {
                 original = code.name.equals(result.originalName(method)) && code.desc.equals(method.get(2)) ? code : original;
@@ -84,14 +85,21 @@ final class LostForms {
             }
             SourceForms.Touching place = new SourceForms.Touching();
             place.add(new int[] {starts.get(line - 1), line < starts.size() ? starts.get(line) - 1 : text.length()});
+            // A handler parts where it stores what it caught.
+            if (real.get(from).getOpcode() == Opcodes.ASTORE && real.get(from + 1).getOpcode() == Opcodes.ALOAD
+                    && ((VarInsnNode) real.get(from)).var == ((VarInsnNode) real.get(from + 1)).var && from + 3 < real.size()) {
+                from++;
+            }
             AbstractInsnNode first = real.get(from);
             AbstractInsnNode second = real.get(from + 1);
             AbstractInsnNode third = from + 2 < real.size() ? real.get(from + 2) : null;
             if (first.getOpcode() == Opcodes.ALOAD && second instanceof MethodInsnNode call && call.owner.equals("java/util/Objects")
                     && call.name.equals("requireNonNull") && call.desc.equals("(Ljava/lang/Object;)Ljava/lang/Object;")
                     && third != null && third.getOpcode() == Opcodes.POP) {
-                nullCheck(parsed, place, original, ((VarInsnNode) first).var);
-            } else if (first.getOpcode() == Opcodes.CHECKCAST && second.getOpcode() == Opcodes.ASTORE) {
+                if (!(boundLater(real, from + 3, ((VarInsnNode) first).var) && referenceCheck(parsed, place)) && !lambda) {
+                    nullCheck(parsed, place, original, ((VarInsnNode) first).var);
+                }
+            } else if (!lambda && first.getOpcode() == Opcodes.CHECKCAST && second.getOpcode() == Opcodes.ASTORE) {
                 String type = ((TypeInsnNode) first).desc;
                 castByObject(parsed, place, type.substring(Math.max(type.lastIndexOf('/'), type.lastIndexOf('$')) + 1));
             }
@@ -140,6 +148,67 @@ final class LostForms {
                 return super.scan(tree, unused);
             }
         }.scan(parsed.unit, null);
+    }
+
+    /** Whether the code from {@code at} on binds a method reference to the local in {@code slot} before it stores or jumps. */
+    private static boolean boundLater(List<AbstractInsnNode> real, int at, int slot) {
+        for (int i = at; i + 4 < real.size() && i < at + 16; i++) {
+            AbstractInsnNode insn = real.get(i);
+            int opcode = insn.getOpcode();
+            if (insn instanceof org.objectweb.asm.tree.JumpInsnNode || opcode >= Opcodes.ISTORE && opcode <= Opcodes.SASTORE
+                    || opcode >= Opcodes.IRETURN && opcode <= Opcodes.RETURN || opcode == Opcodes.ATHROW) {
+                return false;
+            }
+            if (opcode == Opcodes.ALOAD && ((VarInsnNode) insn).var == slot && real.get(i + 1).getOpcode() == Opcodes.DUP
+                    && real.get(i + 2) instanceof MethodInsnNode check && check.owner.equals("java/util/Objects") && check.name.equals("requireNonNull")
+                    && real.get(i + 3).getOpcode() == Opcodes.POP && real.get(i + 4).getOpcode() == Opcodes.INVOKEDYNAMIC) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * {@code Objects.requireNonNull(local);} in front of the statement of the line, for the one
+     * local it binds a method reference to: {@code use(local::get)}.
+     */
+    private static boolean referenceCheck(SourceForms.Parsed parsed, SourceForms.Touching place) {
+        int before = parsed.edits.size();
+        java.util.Set<String> locals = new java.util.HashSet<>();
+        new TreePathScanner<Void, Void>() {
+            @Override public Void visitVariable(VariableTree node, Void unused) {
+                if (!(getCurrentPath().getParentPath().getLeaf() instanceof com.sun.source.tree.ClassTree)) {
+                    locals.add(node.getName().toString());
+                }
+                return super.visitVariable(node, unused);
+            }
+        }.scan(parsed.unit, null);
+        new TreePathScanner<Void, Void>() {
+            private boolean done;
+
+            @Override public Void scan(Tree tree, Void unused) {
+                if (!done && tree instanceof com.sun.source.tree.StatementTree && getCurrentPath().getLeaf() instanceof BlockTree
+                        && parsed.start(tree) >= place.get(0)[0] && parsed.start(tree) <= place.get(0)[1]) {
+                    done = true;
+                    java.util.Set<String> bound = new java.util.TreeSet<>();
+                    new com.sun.source.util.TreeScanner<Void, Void>() {
+                        @Override public Void visitMemberReference(com.sun.source.tree.MemberReferenceTree node, Void none) {
+                            if (node.getQualifierExpression() instanceof IdentifierTree name && locals.contains(name.getName().toString())) {
+                                bound.add(name.getName().toString());
+                            }
+                            return super.visitMemberReference(node, none);
+                        }
+                    }.scan(tree, null);
+                    if (bound.size() == 1) {
+                        parsed.edits.add(new Object[] {parsed.start(tree), parsed.start(tree),
+                                "java.util.Objects.requireNonNull(" + bound.iterator().next() + ");\n" + indent(parsed.text, parsed.start(tree))});
+                    }
+                    return null;
+                }
+                return super.scan(tree, unused);
+            }
+        }.scan(parsed.unit, null);
+        return parsed.edits.size() > before;
     }
 
     private static String indent(String text, int at) {

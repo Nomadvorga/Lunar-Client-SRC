@@ -325,6 +325,7 @@ final class SelfTest {
             orderForms();
             rejectedCasts();
             mendedTypes();
+            recastCalls();
             staticInit();
             fieldInit(temp);
             returnedLocals();
@@ -956,6 +957,62 @@ final class SelfTest {
     }
 
     /** Locals of a wrong class, values without type arguments, and names used twice. */
+    private static void recastCalls() {
+        String compared = "class ZzCompare {\n  Class<Number> kind() { return null; }\n  boolean big() {\n"
+                + "    return this.kind() == java.math.BigDecimal.class;\n  }\n}\n";
+        CompilePool.Outcome unrelated = new CompilePool.Outcome(false, 1, "compiler.err.incomparable.types", "");
+        unrelated.diagnostics.add(new String[] {"compiler.err.incomparable.types", Integer.toString(compared.indexOf("this.kind()")), "-1",
+                "java.lang.Class<java.lang.Number> and java.lang.Class<java.math.BigDecimal>"});
+        String widened = Incomparable.widened(compared, unrelated);
+        check(widened != null && widened.contains("return (Object)this.kind() == java.math.BigDecimal.class;"),
+                "two unrelated types are compared as objects");
+        String boxed = "class ZzPut {\n  void put(int a, int b) { }\n  void put(Integer a, Integer b) { }\n"
+                + "  void run(int index, Integer value) {\n    this.put(index, value);\n  }\n}\n";
+        CompilePool.Outcome twofold = new CompilePool.Outcome(false, 1, "compiler.err.ref.ambiguous", "");
+        twofold.diagnostics.add(new String[] {"compiler.err.ref.ambiguous", Integer.toString(boxed.indexOf("this.put(index")), "-1",
+                "reference to put is ambiguous   both method put(int,int) in ZzPut and method put(java.lang.Integer,java.lang.Integer) in ZzPut match"});
+        InferredTypes javac = new InferredTypes(List.of());
+        String unboxed = CallMends.mended(boxed, twofold, javac::errorCount);
+        check(unboxed != null && unboxed.contains("this.put((int)index, (int)value);"),
+                "a call that fits a method over primitives and one over boxes is made with primitives");
+        String raw = "import java.util.function.Function;\nimport java.util.List;\nclass ZzRaw {\n"
+                + "  static <S> S map(Function<? super String, ? extends List<? extends S>> f) { return null; }\n"
+                + "  Object run() {\n    Function<String, List> made = s -> null;\n    return map(made);\n  }\n}\n";
+        CompilePool.Outcome rejected = new CompilePool.Outcome(false, 1, "compiler.err.cant.apply.symbol", "");
+        rejected.diagnostics.add(new String[] {"compiler.err.cant.apply.symbol", Integer.toString(raw.indexOf("map(made)")), "-1",
+                "method map in class ZzRaw cannot be applied to given types"});
+        String passed = CallMends.mended(raw, rejected, javac::errorCount);
+        check(passed != null && passed.contains("return map((Function)made);"),
+                "a local whose type arguments are raw is passed as its raw type where the call rejects it");
+        String fields = "class ZzOrder {\n  static final Object A = new Object();\n  static final int N = 3;\n"
+                + "  static final Object B = new Object();\n  static final Object C = new Object();\n}\n";
+        ClassNode original = new ClassNode();
+        original.name = "ZzOrder";
+        MethodNode init = new MethodNode(Opcodes.ACC_STATIC, "<clinit>", "()V", null, null);
+        for (String name : List.of("C", "A", "B")) {
+            init.visitFieldInsn(Opcodes.PUTSTATIC, "ZzOrder", name, "Ljava/lang/Object;");
+        }
+        original.methods.add(init);
+        ClassDiff.Result differs = new ClassDiff.Result();
+        differs.differingMethods.add(List.of("ZzOrder", "<clinit>", "()V"));
+        String ordered = FieldOrder.refine(fields, differs, Map.of("ZzOrder", original));
+        check(ordered != null && ordered.indexOf(" C = ") < ordered.indexOf(" N = ") && ordered.indexOf(" N = ") < ordered.indexOf(" A = ")
+                && ordered.indexOf(" A = ") < ordered.indexOf(" B = "),
+                "static fields change places into the order the original sets them, a constant stays");
+        String lambda = "class ZzRef<E extends Enum<E> & Runnable> {\n  java.util.function.ToIntFunction<E> f = e -> e.ordinal();\n}\n";
+        ClassNode hidden = new ClassNode();
+        hidden.name = "ZzRef";
+        MethodNode cast = new MethodNode(Opcodes.ACC_PRIVATE | Opcodes.ACC_STATIC | Opcodes.ACC_SYNTHETIC, "lambda$new$0", "(Ljava/lang/Object;)I", null, null);
+        cast.visitVarInsn(Opcodes.ALOAD, 0);
+        cast.visitTypeInsn(Opcodes.CHECKCAST, "java/lang/Enum");
+        cast.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/lang/Enum", "ordinal", "()I", false);
+        cast.visitInsn(Opcodes.IRETURN);
+        hidden.methods.add(cast);
+        String referenced = ReceiverReferences.refine(lambda, List.of(new int[] {0, lambda.length()}), Map.of("ZzRef", hidden));
+        check(referenced != null && referenced.contains("f = java.lang.Enum::ordinal;"),
+                "a lambda the original compiled as a reference with a cast receiver becomes the reference");
+    }
+
     private static void mendedTypes() {
         String siblings = "class ZzNode {\n  int size() { return 0; }\n  static class Leaf extends ZzNode { int leaf() { return 1; } }\n"
                 + "  static class Twig extends ZzNode { }\n  Leaf leaf() { return null; }\n  Twig twig() { return null; }\n"
