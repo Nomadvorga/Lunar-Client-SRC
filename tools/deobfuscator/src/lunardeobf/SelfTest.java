@@ -328,6 +328,8 @@ final class SelfTest {
             fieldInit(temp);
             returnedLocals();
             rawDiamonds();
+            inferredCalls();
+            rawResults();
             concatConversion(temp);
             declaredTypes(temp);
             standIns(temp);
@@ -1180,6 +1182,9 @@ final class SelfTest {
         String castArray = RawArrays.cast(joined, rejected);
         check(castArray != null && castArray.contains("String.join(\"$\", ((StringBuilder[])parts.toArray(new StringBuilder[0])));")
                 && RawArrays.cast(castArray, rejected) == null, "an array made from a raw list is cast to the type of the array passed in");
+        String madeArray = RawArrays.cast(joined.replace("new StringBuilder[0]", "StringBuilder[]::new"), rejected);
+        check(madeArray != null && madeArray.contains("String.join(\"$\", ((StringBuilder[])parts.toArray(StringBuilder[]::new)));"),
+                "an array made from a raw list is cast to the type of the array constructor passed in");
         String inner = SourceForms.plainInnerCreation("class ZzMap {\n  Object views() {\n    return ZzMap.this.new ZzView(1);\n  }\n}\n",
                 List.of(new int[] {14, 62}));
         check(inner != null && inner.contains("return new ZzView(1);"), "an inner object is made without naming the outer one");
@@ -1623,6 +1628,71 @@ final class SelfTest {
         check(typed != null && typed.contains("CompletableFuture<V> var1 = ") && typed.contains("CompletableFuture<V> var2 = ")
                 && typed.contains("CompletableFuture var3 = ") && typed.contains("CompletableFuture zzMake()"),
                 "a raw local a method returns takes the method's return type");
+    }
+
+    private static void inferredCalls() {
+        String source = """
+                package zzdemo;
+                public interface ZzLens<S, T> {
+                   static <S, T> ZzLens<S, T> zzUnbox(Object var0) {
+                      return (ZzLens<S, T>)var0;
+                   }
+                   T zzView(S var1);
+                   final class ZzInstance<A2> {
+                      <A> A2 zzFirst(Object var1, A var2) {
+                         return (A2)ZzLens.<S, T>zzUnbox(var1).zzView((S)var2);
+                      }
+                      <A> A2 zzSecond(Object var1, A var2) {
+                         return (A2)ZzLens.<A, A2>zzUnbox(var1).zzView(var2);
+                      }
+                   }
+                }
+                """;
+        CompilePool.Outcome outcome = new CompilePool.Outcome(false, 3, "compiler.err.non-static.cant.be.ref", "");
+        for (String at : new String[] {"S, T>zzUnbox(var1)", "T>zzUnbox(var1)", "S)var2"}) {
+            outcome.diagnostics.add(new String[] {"compiler.err.non-static.cant.be.ref", String.valueOf(source.indexOf(at)),
+                    String.valueOf(source.indexOf(at) + 1), "non-static type variable cannot be referenced from a static context"});
+        }
+        String inferred = Witnesses.inferred(source, outcome, null);
+        check(inferred != null && inferred.contains("return (A2)ZzLens.zzUnbox(var1).zzView(var2);")
+                && inferred.contains("ZzLens.<A, A2>zzUnbox(var1).zzView(var2)") && inferred.contains("return (ZzLens<S, T>)var0;"),
+                "type arguments and casts that name a type variable out of reach are left to inference");
+        String bare = Uncast.bare(source, outcome);
+        check(bare != null && bare.contains("return ZzLens.zzUnbox(var1).zzView(var2);")
+                && bare.contains("ZzLens.<A, A2>zzUnbox(var1).zzView(var2)") && bare.contains("return (ZzLens<S, T>)var0;"),
+                "a method javac rejects is written without generic casts and type arguments on calls");
+    }
+
+    private static void rawResults() {
+        String source = """
+                class ZzCache<K, V> {
+                   ZzCache<K, java.util.List<V>> zzInner;
+                   static <K, V> ZzCache<K, V> zzMake(java.util.Map<K, V> var0) {
+                      return null;
+                   }
+                   void zzSet(java.util.Map<K, V> var1) {
+                      this.zzInner = zzMake(var1);
+                   }
+                }
+                """;
+        String record = """
+                record ZzRow<E>(java.util.List<E> zzItems, int zzSize) {
+                   E zzFirst() {
+                      Object var1 = this.zzItems.get(0);
+                      java.util.List var2 = this.zzItems.subList(0, 1);
+                      return (E)var2.get(0);
+                   }
+                }
+                """;
+        String typedRecord = new InferredTypes(List.of()).refine(record, List.of(new int[] {0, record.length()}), true);
+        check(typedRecord != null && typedRecord.contains("E var1 = this.zzItems.get(0);") && typedRecord.contains("java.util.List<E> var2 = "),
+                "the locals of a record are typed although javac adds parameters of its own to a record");
+        check(SourceRepair.plain("incompatible types: bad type in conditional expression\n    @zz.Mark ZzRow<capture#1 of ? super K> cannot be converted to @zz.Mark ZzRow<K>")
+                .equals("incompatible types: ZzRow<capture#1 of ? super K> cannot be converted to ZzRow<K>"),
+                "a wrong type on one side of a conditional reads like a wrong type anywhere");
+        String raw = new InferredTypes(List.of()).withRawResults(source, List.of(source.indexOf("zzMake(var1)")));
+        check(raw != null && raw.contains("this.zzInner = ((ZzCache)zzMake(var1));"),
+                "a call whose inferred result does not fit where it goes is taken raw");
     }
 
     private static void rawDiamonds() {

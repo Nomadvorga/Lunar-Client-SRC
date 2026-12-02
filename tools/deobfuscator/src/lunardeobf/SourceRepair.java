@@ -136,6 +136,15 @@ final class SourceRepair {
         return edits.isEmpty() ? null : out.toString();
     }
 
+    /**
+     * javac's message about a value of the wrong type, as it reads for a plain value: without the
+     * line that says the value is one side of a conditional, and without type annotations.
+     */
+    static String plain(String message) {
+        return message.trim().replaceAll("@[\\w.$]+ ", "")
+                .replaceFirst("^(incompatible types: )bad type in conditional expression\\s+(?=[^\\n]* cannot be converted to )", "$1");
+    }
+
     /** Rewrites {@code source} in place. False when none of the errors is one this class can mend. */
     static boolean apply(Path source, CompilePool.Outcome outcome) {
         if (outcome.diagnostics.isEmpty()) {
@@ -184,7 +193,7 @@ final class SourceRepair {
                     }
                 } else if (d[0].equals("compiler.err.prob.found.req")) {
                     // What is passed for "? super K" may be a K.
-                    Matcher m = CONVERT.matcher(d[3].trim().replaceFirst("(cannot be converted to )capture#\\d+ of \\? super ", "$1"));
+                    Matcher m = CONVERT.matcher(plain(d[3]).replaceFirst("(cannot be converted to )capture#\\d+ of \\? super ", "$1"));
                     // javac's message is cut off at a fixed length; half a type is no type.
                     if (m.matches() && !m.group(2).contains("capture") && !d[3].contains("lambda")
                             && count(m.group(2), '<') == count(m.group(2), '>')) {

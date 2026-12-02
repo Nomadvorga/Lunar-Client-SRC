@@ -736,6 +736,8 @@ final class Pipeline implements AutoCloseable {
             }
             return mend(unit, jdk, release, source, outDir, repairs, outcome).thenComposeAsync(
                     last -> last.ok ? CompletableFuture.completedFuture(last) : retyped(unit, jdk, release, source, outDir, repairs, before, last),
+                    stages).thenComposeAsync(
+                    last -> last.ok ? CompletableFuture.completedFuture(last) : uncast(unit, jdk, release, source, outDir, repairs, before, outcome, last),
                     stages).thenApply(last -> {
                 if (last.ok || last.errors < outcome.errors) {
                     return last;
@@ -789,6 +791,52 @@ final class Pipeline implements AutoCloseable {
         });
     }
 
+    /**
+     * A third way to mend a source: the methods javac rejected lose the generic casts and written
+     * type arguments the decompiler gave them, calls are made on values of the type they have
+     * instead of its raw form, and the locals get the types javac then infers.
+     * Kept only when javac then accepts the source.
+     */
+    private CompletableFuture<CompilePool.Outcome> uncast(String unit, Jdk jdk, int release, Path source, Path outDir, int repairs,
+            String before, CompilePool.Outcome first, CompilePool.Outcome mended) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return CompletableFuture.completedFuture(mended);
+        }
+        String kept;
+        CompletableFuture<CompilePool.Outcome> next;
+        try {
+            kept = Files.readString(source, StandardCharsets.UTF_8);
+            String bare = Uncast.bare(before, first);
+            bare = bare != null ? bare : before;
+            String direct = inferredTypes().withoutRawReceiverCasts(bare, List.of(new int[] {0, bare.length()}));
+            bare = direct != null ? direct : bare;
+            String typed = inferredTypes().refine(bare, List.of(new int[] {0, bare.length()}), true);
+            // Types inferred while other errors stand can be worse than the ones written.
+            if (typed != null && inferredTypes().errorCount(typed) <= inferredTypes().errorCount(bare)) {
+                bare = typed;
+            }
+            if (bare.equals(before) || bare.equals(kept)) {
+                return CompletableFuture.completedFuture(mended);
+            }
+            Files.writeString(source, bare, StandardCharsets.UTF_8);
+            next = submit(unit, jdk, release, source, outDir);
+        } catch (IOException | RuntimeException e) {
+            return CompletableFuture.completedFuture(mended);
+        }
+        return next.thenComposeAsync(result -> result.ok ? CompletableFuture.completedFuture(result)
+                : mend(unit, jdk, release, source, outDir, repairs, result), stages).thenApply(last -> {
+            if (last.ok) {
+                return last;
+            }
+            try {
+                Files.writeString(source, kept, StandardCharsets.UTF_8);
+            } catch (IOException e) {
+                return last;
+            }
+            return mended;
+        });
+    }
+
     /** Mends and compiles again until javac accepts the source or nothing more can be mended. */
     private CompletableFuture<CompilePool.Outcome> mend(String unit, Jdk jdk, int release, Path source, Path outDir, int repairs,
             CompilePool.Outcome outcome) {
@@ -807,7 +855,7 @@ final class Pipeline implements AutoCloseable {
 
     /** One round of mending; lambda types first, because javac's other complaints often follow from them. */
     private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
-        return lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome) || lambdaCasts.apply(source, unit, outcome, () -> originals(unit))
+        return lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome) || inferWitnesses(source, outcome) || rawResults(source, outcome) || lambdaCasts.apply(source, unit, outcome, () -> originals(unit))
                 || SourceRepair.apply(source, outcome) || RawArrays.apply(source, outcome) || unbindPatterns(source, outcome)
                 || inferLocals(source, outcome)
                 || dropRejectedCasts(source, outcome) || RawDiamonds.apply(source, outcome) || dropRawReceivers(source, outcome);
@@ -837,6 +885,36 @@ final class Pipeline implements AutoCloseable {
                 return false;
             }
             Files.writeString(source, bare, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** For a source javac rejects around a call with written type arguments: the call is inferred again. */
+    private boolean inferWitnesses(Path source, CompilePool.Outcome outcome) {
+        return Witnesses.apply(source, outcome, source.startsWith(sourceDir(HYBRID)) ? null : text -> inferredTypes().errorCount(text));
+    }
+
+    /** For a call javac finds no type arguments for that also fit where its result goes: the result is taken raw. */
+    private boolean rawResults(Path source, CompilePool.Outcome outcome) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return false;
+        }
+        List<Integer> places = new ArrayList<>();
+        for (String[] diagnostic : outcome.diagnostics) {
+            if (diagnostic[0].equals("compiler.err.prob.found.req") && diagnostic.length > 3 && diagnostic[3] != null
+                    && diagnostic[3].contains("inference variable") && diagnostic[3].contains("incompatible")) {
+                places.add(Integer.parseInt(diagnostic[1]));
+            }
+        }
+        try {
+            String text = places.isEmpty() ? null : Files.readString(source, StandardCharsets.UTF_8);
+            String raw = text == null ? null : inferredTypes().withRawResults(text, places);
+            if (raw == null || raw.equals(text)) {
+                return false;
+            }
+            Files.writeString(source, raw, StandardCharsets.UTF_8);
             return true;
         } catch (IOException | RuntimeException e) {
             return false;

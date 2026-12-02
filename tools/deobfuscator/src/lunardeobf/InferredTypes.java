@@ -135,15 +135,14 @@ final class InferredTypes {
                     List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn"), null, List.of(file(open.toString())));
             Trees trees = Trees.instance(task);
             Iterable<? extends CompilationUnitTree> units = task.parse();
+            Map<VariableTree, Object[]> wanted = numbered(units, asked);
             task.analyze();
             // {start, end, type}
             List<Object[]> edits = new ArrayList<>();
             for (CompilationUnitTree unit : units) {
                 new TreePathScanner<Void, Void>() {
-                    private int count;
-
                     @Override public Void visitVariable(VariableTree variable, Void unused) {
-                        Object[] span = asked.get(count++);
+                        Object[] span = wanted.get(variable);
                         TypeMirror type = span == null ? null : trees.getTypeMirror(getCurrentPath());
                         // Arguments that are all Object say less than no arguments: the raw type takes any value.
                         boolean typed = type != null && type.getKind() == TypeKind.DECLARED && !((DeclaredType) type).getTypeArguments().isEmpty()
@@ -176,6 +175,29 @@ final class InferredTypes {
             return null;
         }
     }
+    /**
+     * The declarations with the given numbers in reading order. They are looked up before the
+     * analysis, which adds declarations of its own to the trees: the constructor and the accessors
+     * of a record have parameters no source has.
+     */
+    private static Map<VariableTree, Object[]> numbered(Iterable<? extends CompilationUnitTree> units, Map<Integer, Object[]> asked) {
+        Map<VariableTree, Object[]> wanted = new java.util.IdentityHashMap<>();
+        for (CompilationUnitTree unit : units) {
+            new TreePathScanner<Void, Void>() {
+                private int count;
+
+                @Override public Void visitVariable(VariableTree variable, Void unused) {
+                    Object[] span = asked.get(count++);
+                    if (span != null) {
+                        wanted.put(variable, span);
+                    }
+                    return super.visitVariable(variable, unused);
+                }
+            }.scan(unit, null);
+        }
+        return wanted;
+    }
+
     /**
      * The source with every {@code new X<>(..)} given the type arguments javac infers for it, for
      * a source level that has no diamond; where they cannot be written down the raw type stands.
@@ -232,6 +254,82 @@ final class InferredTypes {
             return out.toString();
         } catch (IOException | RuntimeException | AssertionError e) {
             return null;
+        }
+    }
+
+    /**
+     * The source with a cast to the raw result type on each call that starts at one of the given
+     * places, where javac found no type arguments that fit both the call and what its result goes
+     * to: {@code this.cache = (Cache)make(builder)}. The original had an unchecked cast there, which
+     * leaves no instruction because the erased type is the same. Null when there is no such call.
+     */
+    synchronized String withRawResults(String text, List<Integer> places) {
+        if (places.isEmpty()) {
+            return null;
+        }
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            JavacTask task = (JavacTask) compiler.getTask(null, files, diagnostics,
+                    List.of("-proc:none", "-XDshould-stop.ifError=FLOW", "-Xlint:none", "-nowarn"), null, List.of(file(text)));
+            Trees trees = Trees.instance(task);
+            SourcePositions positions = trees.getSourcePositions();
+            javax.lang.model.util.Types types = task.getTypes();
+            Iterable<? extends CompilationUnitTree> units = task.parse();
+            task.analyze();
+            // {start, end, raw type}
+            List<Object[]> edits = new ArrayList<>();
+            for (CompilationUnitTree unit : units) {
+                new TreePathScanner<Void, Void>() {
+                    @Override public Void visitMethodInvocation(com.sun.source.tree.MethodInvocationTree call, Void unused) {
+                        int start = (int) positions.getStartPosition(unit, call);
+                        int end = (int) positions.getEndPosition(unit, call);
+                        if (start >= 0 && end > start && places.contains(start)
+                                && !(getCurrentPath().getParentPath().getLeaf() instanceof com.sun.source.tree.TypeCastTree)
+                                && trees.getElement(new com.sun.source.util.TreePath(getCurrentPath(), call.getMethodSelect()))
+                                        instanceof javax.lang.model.element.ExecutableElement method
+                                && method.getReturnType().getKind() == TypeKind.DECLARED
+                                && !((DeclaredType) method.getReturnType()).getTypeArguments().isEmpty()) {
+                            edits.add(new Object[] {start, end, types.erasure(method.getReturnType()).toString()});
+                        }
+                        return super.visitMethodInvocation(call, unused);
+                    }
+                }.scan(unit, null);
+            }
+            if (edits.isEmpty()) {
+                return null;
+            }
+            edits.sort((a, b) -> Integer.compare((int) b[0], (int) a[0]));
+            StringBuilder out = new StringBuilder(text);
+            int limit = Integer.MAX_VALUE;
+            for (Object[] edit : edits) {
+                if ((int) edit[1] <= limit) {
+                    out.insert((int) edit[1], ")");
+                    out.insert((int) edit[0], "((" + edit[2] + ")");
+                    limit = (int) edit[0];
+                }
+            }
+            return out.toString();
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return null;
+        }
+    }
+
+    /** How many errors javac finds in the source up to flow analysis; -1 when it cannot be asked. */
+    synchronized int errorCount(String text) {
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        try {
+            if (files == null) {
+                files = compiler.getStandardFileManager(null, null, StandardCharsets.UTF_8);
+                files.setLocationFromPaths(StandardLocation.CLASS_PATH, classpath);
+            }
+            return errors(compiler, text);
+        } catch (IOException | RuntimeException | AssertionError e) {
+            return -1;
         }
     }
 

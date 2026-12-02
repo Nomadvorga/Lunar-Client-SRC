@@ -1,5 +1,6 @@
 package lunardeobf;
 
+import com.sun.source.tree.MemberReferenceTree;
 import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.MethodInvocationTree;
 import com.sun.source.tree.NewArrayTree;
@@ -15,6 +16,7 @@ import java.nio.file.Path;
  * {@code list.toArray(new T[0])} passed on as an argument, for a list without type arguments: the
  * call then gives an {@code Object[]} that no parameter takes. The original cast it to
  * {@code T[]}, visibly or through the list's type, and the array that is passed in names the type.
+ * The same holds for {@code list.toArray(T[]::new)}.
  */
 final class RawArrays {
     private RawArrays() {
@@ -72,7 +74,18 @@ final class RawArrays {
                     parsed.edits.add(new Object[] {parsed.start(node), parsed.end(node),
                             "((" + parsed.text(element) + "[]".repeat(dimensions) + ")" + parsed.text(node) + ")"});
                 }
+                made(node);
                 return super.visitMethodInvocation(node, unused);
+            }
+
+            /** {@code raw.toArray(T[]::new)}: the array constructor names the type the same way. */
+            private void made(MethodInvocationTree node) {
+                if (node.getMethodSelect() instanceof MemberSelectTree select && select.getIdentifier().contentEquals("toArray")
+                        && node.getArguments().size() == 1 && node.getArguments().get(0) instanceof MemberReferenceTree maker
+                        && maker.getMode() == MemberReferenceTree.ReferenceMode.NEW && maker.getQualifierExpression() instanceof com.sun.source.tree.ArrayTypeTree type
+                        && parsed.within(node, lines)) {
+                    parsed.edits.add(new Object[] {parsed.start(node), parsed.end(node), "((" + parsed.text(type) + ")" + parsed.text(node) + ")"});
+                }
             }
         }.scan(parsed.unit, null);
         return parsed.result();
