@@ -338,6 +338,7 @@ final class SelfTest {
             laterForms();
             tryReturns();
             splitAndGrouped();
+            unboxedAndCreated();
             truthAndSteps();
             branchForms();
             inferredCalls();
@@ -2042,6 +2043,51 @@ final class SelfTest {
                 && behind.contains("zzReport(var4);\n               continue;") && behind.contains("if (var3 == this) {")
                 && behind.contains("return var3;") && behind.contains("return var5 == this ? null : var5;"),
                 "two returns joined at the end of a try block follow it where the try ends a loop's round");
+    }
+
+    private static void unboxedAndCreated() {
+        String source = """
+                package zzdemo;
+                public class ZzBoxes {
+                   Object[][] zzAll(Integer var1, Integer var2, Object[] var3, Object[][] var4) {
+                      if (var1 == var2) {
+                         return (Object[][])null;
+                      }
+
+                      new StringBuilder();
+
+                      for (Object var5 : var3) {
+                         var5.hashCode();
+                      }
+
+                      return var4;
+                   }
+                }
+                """;
+        List<int[]> all = List.of(new int[] {0, source.length()});
+        String compared = UnboxedTests.compared(source, all, "int");
+        check(compared != null && compared.contains("if ((int)var1 == (int)var2) {"), "two boxes are compared by their values");
+        String stored = CreatedLocals.stored(source, all);
+        check(stored != null && stored.contains("StringBuilder made0 = new StringBuilder();"), "an object made for nothing is stored in a local");
+        String cast = ArrayCasts.byObject(source, all);
+        check(cast != null && cast.contains("return (Object[][])(Object)null;"), "an array cast goes by way of Object");
+        String returned = ArrayCasts.returned(source, all);
+        check(returned != null && returned.contains("return (Object[][])(Object)var4;") && returned.contains("return (Object[][])null;"),
+                "a returned array is cast to the method's type by way of Object");
+        String counted = LoopForms.counted(source, all);
+        check(counted != null && counted.contains("int size0 = var3.length;") && counted.contains("for (int at0 = 0; at0 < size0; at0++) {")
+                && counted.contains("Object var5 = var3[at0];"), "a for-each over an array becomes a loop with its own counter");
+        CompilePool.Outcome rejected = new CompilePool.Outcome(false, 1, "compiler.err.operator.cant.be.applied.1", "");
+        String sum = "class ZzSum { int zzAdd(java.util.Map var1) { return 1 + var1.get(\"a\"); } }";
+        rejected.diagnostics.add(new String[] {"compiler.err.operator.cant.be.applied.1", String.valueOf(sum.indexOf("1 + ")), "-1",
+                "bad operand types for binary operator '+'\n  first type:  int\n  second type: java.lang.Object"});
+        org.objectweb.asm.tree.ClassNode original = new org.objectweb.asm.tree.ClassNode();
+        org.objectweb.asm.tree.MethodNode add = new org.objectweb.asm.tree.MethodNode(0, "zzAdd", "(Ljava/util/Map;)I", null, null);
+        add.visitTypeInsn(org.objectweb.asm.Opcodes.CHECKCAST, "java/lang/Integer");
+        add.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKEVIRTUAL, "java/lang/Integer", "intValue", "()I", false);
+        original.methods.add(add);
+        String unboxed = UnboxedOperands.cast(sum, rejected, Map.of("ZzSum", original));
+        check(unboxed != null && unboxed.contains("return 1 + (Integer)var1.get(\"a\");"), "an Object operand is cast to the box the original unboxes");
     }
 
     private static void splitAndGrouped() {

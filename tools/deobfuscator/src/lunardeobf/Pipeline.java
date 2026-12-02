@@ -1094,7 +1094,9 @@ final class Pipeline implements AutoCloseable {
                 || dropRejectedCasts(source, outcome) || RawDiamonds.apply(source, outcome) || dropRawReceivers(source, outcome)
                 || castToTargets(source, outcome) || Incomparable.apply(source, outcome)
                 || ReceiverCasts.apply(source, outcome, () -> originals(unit))
-                || ArgumentCasts.apply(source, outcome) || dropRawArguments(source, outcome);
+                || ArgumentCasts.apply(source, outcome)
+                || UnboxedOperands.apply(source, outcome, () -> originals(unit))
+                || dropRawArguments(source, outcome);
     }
 
     private WidenedLocals widenedLocals;
@@ -2235,7 +2237,17 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> CountedLocals.widen(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> GroupForms.ungroup(text, partingNow.get(), 0),
             (text, unit, originals, compiled, result) -> GroupForms.ungroup(text, partingNow.get(), 1),
-            (text, unit, originals, compiled, result) -> GroupForms.ungroup(text, partingNow.get(), 2));
+            (text, unit, originals, compiled, result) -> GroupForms.ungroup(text, partingNow.get(), 2),
+            (text, unit, originals, compiled, result) -> UnboxedTests.compared(text, partingNow.get(), "int"),
+            (text, unit, originals, compiled, result) -> UnboxedTests.compared(text, partingNow.get(), "double"),
+            (text, unit, originals, compiled, result) -> UnboxedTests.compared(text, partingNow.get(), "long"),
+            (text, unit, originals, compiled, result) -> CreatedLocals.stored(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> ArrayCasts.byObject(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> ArrayCasts.returned(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> ConcatForms.valueOf(text, originals, result, partedNow.get()),
+            (text, unit, originals, compiled, result) -> ConcatForms.asInt(text, originals, result, partedNow.get()),
+            (text, unit, originals, compiled, result) -> LoopForms.counted(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> CheckedReceivers.refine(text, originals, result, partedNow.get()));
 
     /** {@link #placed}, each working on the statements of the {@code case} at the place as it does on those of a block. */
     private final List<Refiner> placedInCases = placed.stream().map(this::inCases).toList();
