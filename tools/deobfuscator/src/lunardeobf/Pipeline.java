@@ -855,10 +855,119 @@ final class Pipeline implements AutoCloseable {
 
     /** One round of mending; lambda types first, because javac's other complaints often follow from them. */
     private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
-        return lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome) || inferWitnesses(source, outcome) || rawResults(source, outcome) || lambdaCasts.apply(source, unit, outcome, () -> originals(unit))
-                || SourceRepair.apply(source, outcome) || RawArrays.apply(source, outcome) || unbindPatterns(source, outcome)
+        return Redefined.apply(source, outcome) || lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome)
+                || inferWitnesses(source, outcome) || rawResults(source, outcome)
+                || lambdaCasts.apply(source, unit, outcome, () -> originals(unit))
+                || widenLocals(source, outcome) || retypeShared(source, outcome) || SourceRepair.apply(source, outcome)
+                || RawArrays.apply(source, outcome) || unbindPatterns(source, outcome)
                 || inferLocals(source, outcome)
-                || dropRejectedCasts(source, outcome) || RawDiamonds.apply(source, outcome) || dropRawReceivers(source, outcome);
+                || dropRejectedCasts(source, outcome) || RawDiamonds.apply(source, outcome) || dropRawReceivers(source, outcome)
+                || castToTargets(source, outcome);
+    }
+
+    private WidenedLocals widenedLocals;
+
+    private synchronized WidenedLocals widenedLocals() {
+        if (widenedLocals == null) {
+            widenedLocals = new WidenedLocals(compileClasspath());
+        }
+        return widenedLocals;
+    }
+
+    private static final Pattern SIBLING = Pattern.compile(
+            "^incompatible types: (?!java\\.lang\\.Object )[\\w.$]+ cannot be converted to (?!java\\.lang\\.Object$)[\\w.$]*[A-Z_$][\\w$]*$");
+
+    /** For a local set to a value of a class its declared class is no relative of: {@link WidenedLocals}. */
+    private boolean widenLocals(Path source, CompilePool.Outcome outcome) {
+        if (source.startsWith(sourceDir(HYBRID))) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            boolean set = false;
+            for (String[] diagnostic : outcome.diagnostics) {
+                int start = Integer.parseInt(diagnostic[1]);
+                set |= diagnostic[0].equals("compiler.err.prob.found.req") && diagnostic[3] != null && start > 2 && start <= text.length()
+                        && SIBLING.matcher(diagnostic[3].trim()).matches() && text.startsWith("= ", start - 2);
+            }
+            String widened = set ? widenedLocals().widen(text) : null;
+            if (widened == null || widened.equals(text)) {
+                return false;
+            }
+            Files.writeString(source, widened, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    private static final Pattern SHARED = Pattern.compile("(?m)^([ \\t]+)(?:java\\.io\\.)?Serializable (?=[\\w$]+ = )");
+
+    /**
+     * For a local a decompiler declared as {@code Serializable}, the one type it found two values to share, where
+     * javac then rejects a use: the local gets the type javac infers for what it is set to.
+     */
+    private boolean retypeShared(Path source, CompilePool.Outcome outcome) {
+        boolean shared = false;
+        for (String[] diagnostic : outcome.diagnostics) {
+            shared |= diagnostic.length > 3 && diagnostic[3] != null && diagnostic[3].contains("java.io.Serializable");
+        }
+        if (!shared || source.startsWith(sourceDir(HYBRID))) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            StringBuilder loose = new StringBuilder();
+            List<int[]> lines = new ArrayList<>();
+            java.util.regex.Matcher declared = SHARED.matcher(text);
+            int from = 0;
+            while (declared.find()) {
+                loose.append(text, from, declared.start()).append(declared.group(1));
+                int end = text.indexOf('\n', declared.end());
+                lines.add(new int[] {loose.length(), loose.length() + "Object ".length() + (end < 0 ? text.length() : end) - declared.end()});
+                loose.append("Object ");
+                from = declared.end();
+            }
+            String typed = lines.isEmpty() ? null : inferredTypes().refine(loose.append(text, from, text.length()).toString(), lines, true);
+            if (typed == null || typed.equals(text)) {
+                return false;
+            }
+            Files.writeString(source, typed, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    private TargetCasts targetCasts;
+
+    private synchronized TargetCasts targetCasts() {
+        if (targetCasts == null) {
+            targetCasts = new TargetCasts(compileClasspath());
+        }
+        return targetCasts;
+    }
+
+    /** For an assigned value whose type arguments javac cannot infer: {@link TargetCasts}; last, when nothing else found a cause. */
+    private boolean castToTargets(Path source, CompilePool.Outcome outcome) {
+        boolean lost = false;
+        for (String[] diagnostic : outcome.diagnostics) {
+            lost |= diagnostic[0].equals("compiler.err.prob.found.req") && diagnostic[3] != null && diagnostic[3].contains("inference variable");
+        }
+        if (!lost || source.startsWith(sourceDir(HYBRID))) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            String cast = targetCasts().cast(text);
+            if (cast == null || cast.equals(text)) {
+                return false;
+            }
+            Files.writeString(source, cast, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
     }
 
     /**
@@ -1265,6 +1374,7 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> OrderForms.inlineTemporaries(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> OrderForms.capturedConstants(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> OrderForms.explicitBreaks(text, differing(text, unit, compiled, result)),
+            (text, unit, originals, compiled, result) -> iteratedTyped(text, unit, compiled, result),
             (text, unit, originals, compiled, result) -> {
                 // A jump more, a default less and a copy more in one switch: none alone brings the method closer.
                 String left = OrderForms.explicitBreaks(text, differing(text, unit, compiled, result));
@@ -1554,7 +1664,22 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> OrderForms.iteratedAs(text, partingNow.get(), "java.util.List"),
             (text, unit, originals, compiled, result) -> OrderForms.iteratedAs(text, partingNow.get(), "java.util.Collection"),
             (text, unit, originals, compiled, result) -> OrderForms.returnAfterTry(text, partingNow.get()),
-            (text, unit, originals, compiled, result) -> OrderForms.chainCases(text, partingNow.get()));
+            (text, unit, originals, compiled, result) -> OrderForms.chainCases(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> uncastDeclared(text, partingNow.get()));
+
+    /** {@link DeclaredCasts#withoutIterableCasts}, kept when the locals of the methods then get type arguments. */
+    private String iteratedTyped(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {
+        String bare = DeclaredCasts.withoutIterableCasts(text, differing(text, unit, compiled, result));
+        return bare == null ? null : inferredTypes().refine(bare, differing(bare, unit, compiled, result));
+    }
+
+    /** {@link DeclaredCasts}, with the type javac infers for the value written on the local. */
+    private String uncastDeclared(String text, List<int[]> ranges) {
+        int[] line = new int[2];
+        String bare = ranges == null ? null : DeclaredCasts.without(text, ranges, line);
+        String typed = bare == null ? null : inferredTypes().refine(bare, List.of(line), true);
+        return typed != null ? typed : bare;
+    }
 
     /** Where in the source the methods are whose code differs: {start, end} each. */
     private static List<int[]> differing(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {
@@ -1760,6 +1885,23 @@ final class Pipeline implements AutoCloseable {
         return false;
     }
 
+    /**
+     * For a method that an earlier donor's version replaced, declaration and all, without making it right: the
+     * base's declaration with the raw body under it, which fits that declaration's parameter names only. Null
+     * when the base has no such declaration.
+     */
+    private static SourceSplicer.Swap underOwnDeclaration(SourceSplicer base, SourceSplicer.Method method, SourceSplicer raw,
+            SourceSplicer.Method body) {
+        List<SourceSplicer.Method> own = base.find(method.classPath, method.name, method.params);
+        if (own.size() != 1 || own.get(0).bodyStart < 0 || body.bodyStart < 0 || !own.get(0).paramNames.equals(body.paramNames)
+                || method.paramNames.equals(body.paramNames)) {
+            return null;
+        }
+        SourceSplicer joined = SourceSplicer.parse(base.apply(List.of(new SourceSplicer.Swap(own.get(0), raw, body, true))));
+        List<SourceSplicer.Method> whole = joined == null ? List.of() : joined.find(method.classPath, method.name, method.params);
+        return whole.size() == 1 ? new SourceSplicer.Swap(method, joined, whole.get(0)) : null;
+    }
+
     private boolean mixFrom(String unit, String base, Map<String, SourceSplicer> sources, Target target, Path file) throws IOException {
         Jdk jdk = target.jdk();
         Ledger.Entry entry = ledger.entries.get(unit);
@@ -1837,6 +1979,12 @@ final class Pipeline implements AutoCloseable {
                     if (match.size() == 1 && (!raw || method.bodyStart >= 0 && match.get(0).bodyStart >= 0
                             && method.paramNames.equals(match.get(0).paramNames))) {
                         swap = new SourceSplicer.Swap(method, donor.getValue(), match.get(0), raw);
+                        origins.add(donor.getKey());
+                        break;
+                    }
+                    SourceSplicer.Swap under = raw && match.size() == 1 ? underOwnDeclaration(sources.get(base), method, donor.getValue(), match.get(0)) : null;
+                    if (under != null) {
+                        swap = under;
                         origins.add(donor.getKey());
                         break;
                     }

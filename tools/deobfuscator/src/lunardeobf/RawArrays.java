@@ -42,7 +42,8 @@ final class RawArrays {
         SourceForms.Touching lines = new SourceForms.Touching();
         for (String[] d : outcome.diagnostics) {
             int start = Integer.parseInt(d[1]);
-            if (d[0].startsWith("compiler.err.cant.apply") && d[3] != null && d[3].contains("java.lang.Object[]")
+            if (d[3] != null && d[3].contains("java.lang.Object[]") && (d[0].startsWith("compiler.err.cant.apply")
+                    || d[0].equals("compiler.err.prob.found.req") && d[3].contains("inference variable"))
                     && start >= 0 && start <= text.length()) {
                 int end = text.indexOf('\n', start);
                 lines.add(new int[] {text.lastIndexOf('\n', Math.max(0, start - 1)) + 1, end < 0 ? text.length() : end});

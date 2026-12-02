@@ -324,6 +324,7 @@ final class SelfTest {
             sourceForms();
             orderForms();
             rejectedCasts();
+            mendedTypes();
             staticInit();
             fieldInit(temp);
             returnedLocals();
@@ -950,6 +951,52 @@ final class SelfTest {
         String unnarrowed = LocalTypes.unnarrow(narrow, List.of(new int[] {0, narrow.length()}));
         check(unnarrowed != null && unnarrowed.contains("int order = 0;") && unnarrowed.contains("order = (a - b);")
                 && unnarrowed.contains("byte kept = 1;"), "a local that is narrowed on every later assignment is declared int");
+    }
+
+    /** Locals of a wrong class, values without type arguments, and names used twice. */
+    private static void mendedTypes() {
+        String siblings = "class ZzNode {\n  int size() { return 0; }\n  static class Leaf extends ZzNode { int leaf() { return 1; } }\n"
+                + "  static class Twig extends ZzNode { }\n  Leaf leaf() { return null; }\n  Twig twig() { return null; }\n"
+                + "  int pick() {\n    Leaf found = this.twig();\n    if (found == null) {\n      found = this.leaf();\n"
+                + "      if (found != null) {\n        return found.leaf();\n      }\n    }\n    return found.size();\n  }\n}\n";
+        String widened = new WidenedLocals(List.of()).widen(siblings);
+        check(widened != null && widened.contains("ZzNode found = this.twig();") && widened.contains("return ((Leaf)found).leaf();")
+                && widened.contains("return found.size();"),
+                "a local set to two classes is declared as their superclass and cast where one of them is needed");
+        check(new WidenedLocals(List.of()).widen(siblings.replace("Leaf found = this.twig()", "ZzNode found = this.twig()")) == null,
+                "a local of a class all its values have stays");
+        String target = "import java.lang.reflect.Constructor;\nimport java.util.Calendar;\nclass ZzFind {\n  Constructor<Calendar> made;\n"
+                + "  static <T> Constructor<T> find(Class<T> type) { return null; }\n"
+                + "  ZzFind(Class<? extends Calendar> type) {\n    this.made = find(type);\n  }\n}\n";
+        String cast = new TargetCasts(List.of()).cast(target);
+        check(cast != null && cast.contains("this.made = (java.lang.reflect.Constructor<java.util.Calendar>)find(type);"),
+                "a value whose type arguments javac cannot infer is cast to what it is assigned to");
+        String twice = "import java.util.function.*;\nclass ZzTwice {\n  void each(Consumer<ZzTwice> c) { }\n  void run() {\n"
+                + "    this.each(a -> a.each(b -> b.each(a -> a.run())));\n  }\n}\n";
+        CompilePool.Outcome defined = new CompilePool.Outcome(false, 1, "compiler.err.already.defined", "");
+        int inner = twice.indexOf("a -> a.run()");
+        defined.diagnostics.add(new String[] {"compiler.err.already.defined", Integer.toString(inner), Integer.toString(inner + 1),
+                "variable a is already defined in method run()"});
+        String renamed = Redefined.renamed(twice, defined);
+        check(renamed != null && renamed.contains("this.each(a -> a.each(b -> b.each(a_1 -> a_1.run())));"),
+                "a lambda parameter named like a variable in scope gets a name of its own");
+        String stored = "class ZzStore<O> {\n  java.util.function.Supplier<O> made;\n  Object take() {\n"
+                + "    Number value = ((Number)(this.made.get()));\n    return value;\n  }\n}\n";
+        SourceForms.Touching at = new SourceForms.Touching();
+        at.add(new int[] {stored.indexOf("    Number"), stored.indexOf("\n    return")});
+        int[] line = new int[2];
+        String bare = DeclaredCasts.without(stored, at, line);
+        check(bare != null && bare.contains("    Object value = this.made.get();\n") && bare.substring(line[0], line[1]).equals("    Object value = this.made.get();"),
+                "a local declared and cast as one class is set to the value as it comes");
+        String anonymous = "class ZzAnon<O> {\n  ZzAnon(String name) { }\n  java.util.function.Supplier<O> made;\n  Object take() {\n"
+                + "    return new ZzAnon<O>(\"x\") {\n      Object take() {\n        Object value = this.made.get();\n        return value;\n      }\n    };\n  }\n}\n";
+        String typed = new InferredTypes(List.of()).refine(anonymous, List.of(new int[] {0, anonymous.length()}), true);
+        check(typed != null && typed.contains("        O value = this.made.get();"),
+                "a local inside an anonymous class made with arguments gets its own inferred type");
+        String looped = "class ZzLoop {\n  void all(java.util.Set items) {\n    for (String one : ((Iterable<String>)(Iterable)(items))) {\n    }\n  }\n}\n";
+        String plain = DeclaredCasts.withoutIterableCasts(looped, List.of(new int[] {0, looped.length()}));
+        check(plain != null && plain.contains("for (String one : items) {") && DeclaredCasts.withoutIterableCasts(looped, List.of()) == null,
+                "the cast a loop's items were mended with goes inside the given ranges only");
     }
 
     /** The other spellings of a compound assignment and of a filled array. */
