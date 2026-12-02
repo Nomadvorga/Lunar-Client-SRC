@@ -110,9 +110,15 @@ public final class CompileWorker {
 
     private static String compile(JavaCompiler compiler, int release, File source, File outDir, File ahead) throws Exception {
         List<String> options = new ArrayList<String>();
-        if (feature >= 9) {
+        if (feature >= 9 && release > 0) {
             options.add("--release");
             options.add(Integer.toString(release));
+        } else if (feature >= 9) {
+            // A negative release: its language and class file level, with this JDK's own platform classes.
+            options.add("-source");
+            options.add(Integer.toString(-release));
+            options.add("-target");
+            options.add(Integer.toString(-release));
         } else {
             String level = release >= 5 ? Integer.toString(release) : "1." + release;
             options.add("-source");

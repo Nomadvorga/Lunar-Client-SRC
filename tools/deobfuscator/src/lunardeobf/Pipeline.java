@@ -401,10 +401,81 @@ final class Pipeline implements AutoCloseable {
     private CompletableFuture<CompilePool.Outcome> submit(String unit, Jdk jdk, int release, Path source, Path outDir) throws IOException {
         Path seen = seenJars.get(unit);
         Path ahead = seen != null ? seen : headerBuilt.contains(unit) ? headersJar() : null;
-        CompletableFuture<CompilePool.Outcome> plain = pool(jdk).submit(release, source, outDir, ahead);
+        CompletableFuture<CompilePool.Outcome> plain = onLaterPlatform(unit, jdk, release, source, outDir, ahead,
+                pool(jdk).submit(platform(unit, jdk, release), source, outDir, ahead));
         Map<String, Integer> members = orphans(unit);
         return members.isEmpty() ? plain : plain.thenComposeAsync(outcome -> outcome.ok
                 ? withOrphans(unit, jdk, release, source, outDir, ahead, members, outcome) : CompletableFuture.completedFuture(outcome), stages);
+    }
+
+    /** Said in the ledger beside the allowances: the unit verifies against the platform classes of its compiler, not of its release. */
+    static final String LATER_PLATFORM = "platform-api";
+
+    /**
+     * Units built for an old release on a newer JDK without {@code --release}: their code names
+     * members of the platform that the release's own API does not have, {@code Class.getModule()}
+     * in a class file of release 8, or the newer of two return types, {@code ByteBuffer.flip()}.
+     */
+    private final Set<String> laterPlatform = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** The release as the worker is told it: negative for source and target level alone, the platform classes being the compiler's own. */
+    private int platform(String unit, Jdk jdk, int release) {
+        return jdk.feature >= 9 && release < jdk.feature && laterPlatform.contains(unit) ? -release : release;
+    }
+
+    /** A source the release's API has names missing for is compiled once more against the compiler's own platform, which stays when it leaves fewer errors. */
+    private CompletableFuture<CompilePool.Outcome> onLaterPlatform(String unit, Jdk jdk, int release, Path source, Path outDir, Path ahead,
+            CompletableFuture<CompilePool.Outcome> plain) {
+        if (jdk.feature < 9 || release >= jdk.feature || laterPlatform.contains(unit)) {
+            return plain;
+        }
+        return plain.thenComposeAsync(outcome -> {
+            boolean missing = false;
+            for (String[] diagnostic : outcome.diagnostics) {
+                missing |= diagnostic[0].startsWith("compiler.err.cant.resolve") || diagnostic[0].equals("compiler.err.doesnt.exist");
+            }
+            if (outcome.ok || !missing) {
+                return CompletableFuture.completedFuture(outcome);
+            }
+            try {
+                return pool(jdk).submit(-release, source, outDir, ahead).thenApply(own -> {
+                    if (own.ok || own.errors < outcome.errors) {
+                        laterPlatform.add(unit);
+                        return own;
+                    }
+                    return outcome;
+                });
+            } catch (IOException e) {
+                return CompletableFuture.completedFuture(outcome);
+            }
+        }, stages);
+    }
+
+    /**
+     * For a source whose calls of platform methods compile into other references than the
+     * original's: the same source against the compiler's own platform classes, kept when closer.
+     */
+    private Evaluation onLaterPlatform(String unit, Jdk jdk, int release, Path source, Path outDir, Evaluation from)
+            throws IOException, InterruptedException {
+        boolean platform = false;
+        for (String diff : from.result == null ? List.<String>of() : from.result.diffs) {
+            int at = diff.indexOf(" method reference: ");
+            platform |= at >= 0 && (diff.indexOf(" java/", at) >= 0 || diff.indexOf(" javax/", at) >= 0);
+        }
+        if (!platform || jdk.feature < 9 || release >= jdk.feature || !laterPlatform.add(unit)) {
+            return from;
+        }
+        try {
+            Evaluation next = compare(unit, release, compile(unit, jdk, release, source, outDir, 0).get(), outDir);
+            if (next.error == null && next.outcome.ok && (next.result.diffCount < from.result.diffCount
+                    || next.result.diffCount == from.result.diffCount && next.result.pairedBeforeParting > from.result.pairedBeforeParting)) {
+                return next;
+            }
+        } catch (RuntimeException | java.util.concurrent.ExecutionException e) {
+            // The release's own API stays.
+        }
+        laterPlatform.remove(unit);
+        return from;
     }
 
     /** Per unit, the member classes its top-level class has no entry for: inner name to the access flags of the member. */
@@ -471,7 +542,7 @@ final class Pipeline implements AutoCloseable {
             Path variant = orphanSource(source);
             Files.createDirectories(variant.getParent());
             Files.writeString(variant, text, StandardCharsets.UTF_8);
-            return pool(jdk).submit(release, variant, side, ahead).thenApplyAsync(second -> {
+            return pool(jdk).submit(platform(unit, jdk, release), variant, side, ahead).thenApplyAsync(second -> {
                 try (Stream<Path> walk = second.ok && Files.isDirectory(side) ? Files.walk(side) : Stream.empty()) {
                     for (Path file : (Iterable<Path>) walk.filter(p -> p.toString().endsWith(".class"))::iterator) {
                         String name = file.getFileName().toString().replaceFirst("\\.class$", "");
@@ -1005,7 +1076,8 @@ final class Pipeline implements AutoCloseable {
 
     /** One round of mending; lambda types first, because javac's other complaints often follow from them. */
     private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
-        return Redefined.apply(source, outcome) || lowerLoops(source, outcome) || lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome)
+        return Redefined.apply(source, outcome) || SameNamed.apply(source, outcome, () -> originals(unit)) || Unreachable.apply(source, outcome)
+                || lowerLoops(source, outcome) || lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome)
                 || inferWitnesses(source, outcome) || shadowed(source, outcome) || PrimitiveCasts.apply(source, outcome)
                 || ReferenceCasts.apply(source, outcome)
                 || arrayResults(source, outcome) || rawResults(source, outcome) || rawArguments(source, outcome)
@@ -1672,7 +1744,8 @@ final class Pipeline implements AutoCloseable {
             },
             (text, unit, originals, compiled, result) -> OrderForms.unsharedDefaults(text, differing(text, unit, compiled, result)),
             (text, unit, originals, compiled, result) -> MemberOrder.numbered(text, originals, this.partedNow.get()),
-            (text, unit, originals, compiled, result) -> MemberOrder.switchMaps(text, originals, this.partedNow.get()));
+            (text, unit, originals, compiled, result) -> MemberOrder.switchMaps(text, originals, this.partedNow.get()),
+            (text, unit, originals, compiled, result) -> SplitLocals.joined(text, differing(text, unit, compiled, result)));
 
     private static final Pattern NULL_CHECK = Pattern.compile("\\G\\s*(?:java\\.util\\.)?Objects\\.requireNonNull\\(\\w+\\);");
 
@@ -1973,7 +2046,17 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> ResultCasts.refine(text, originals, result, partedNow.get()),
             (text, unit, originals, compiled, result) -> LoopSteps.stored(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> FunctionCasts.refine(text, originals, result),
-            (text, unit, originals, compiled, result) -> TryReturns.behind(text, partingNow.get()));
+            (text, unit, originals, compiled, result) -> TryReturns.behind(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> TruthForms.constantFirst(text, partingNow.get(), 0),
+            (text, unit, originals, compiled, result) -> TruthForms.constantFirst(text, partingNow.get(), 1),
+            (text, unit, originals, compiled, result) -> TruthForms.constantFirst(text, partingNow.get(), 2),
+            (text, unit, originals, compiled, result) -> HoistedStores.refine(text, originals, result, partedNow.get()),
+            (text, unit, originals, compiled, result) -> ChainForms.from(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> ChainForms.apart(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> CountedLocals.widen(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> GroupForms.ungroup(text, partingNow.get(), 0),
+            (text, unit, originals, compiled, result) -> GroupForms.ungroup(text, partingNow.get(), 1),
+            (text, unit, originals, compiled, result) -> GroupForms.ungroup(text, partingNow.get(), 2));
 
     /** {@link #placed}, each working on the statements of the {@code case} at the place as it does on those of a block. */
     private final List<Refiner> placedInCases = placed.stream().map(this::inCases).toList();
@@ -2060,6 +2143,7 @@ final class Pipeline implements AutoCloseable {
         Evaluation best = first;
         try {
             Map<String, ClassNode> originals = originals(unit);
+            best = onLaterPlatform(unit, jdk, release, source, outDir, best);
             // Whole methods first, then one place at a time, and the whole methods once more
             // when the single places changed something.
             for (int pass = 0; pass < 2 && !best.result.matches(); pass++) {
@@ -2461,6 +2545,9 @@ final class Pipeline implements AutoCloseable {
             // Not an allowance of the comparison, but said in the same place: these classes need a second source.
             entry.tolerated = status == Ledger.Status.VERIFIED && !orphans(unit).isEmpty()
                     ? (tolerated.isEmpty() ? "" : tolerated + ",") + Orphans.OWN_SOURCE : tolerated;
+            if (status == Ledger.Status.VERIFIED && laterPlatform.contains(unit) && !compiler.equals("jdk8")) {
+                entry.tolerated = (entry.tolerated.isEmpty() ? "" : entry.tolerated + ",") + LATER_PLATFORM;
+            }
             entry.reason = reason;
             entry.detail = detail;
         }

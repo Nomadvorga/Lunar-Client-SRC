@@ -336,6 +336,7 @@ final class SelfTest {
             memberOrder(temp);
             laterForms();
             tryReturns();
+            splitAndGrouped();
             truthAndSteps();
             branchForms();
             inferredCalls();
@@ -2040,6 +2041,85 @@ final class SelfTest {
                 && behind.contains("zzReport(var4);\n               continue;") && behind.contains("if (var3 == this) {")
                 && behind.contains("return var3;") && behind.contains("return var5 == this ? null : var5;"),
                 "two returns joined at the end of a try block follow it where the try ends a loop's round");
+    }
+
+    private static void splitAndGrouped() {
+        String source = """
+                package zzdemo;
+                public class ZzSplit {
+                   int zzPick(int var1, int var2, boolean var3) {
+                      byte var4;
+                      switch (var1) {
+                         case 0:
+                            switch (var2) {
+                               case 1:
+                                  this.zzUse(var2);
+                                  return var2;
+                               default:
+                                  var4 = -1;
+                                  return var4;
+                            }
+                         case 1:
+                            var4 = 0;
+                            break;
+                         default:
+                            var4 = -1;
+                      }
+
+                      return var4;
+                   }
+
+                   int zzSet(int[] var1, int[] var2, int var3, boolean var4) {
+                      byte var5 = 0;
+                      char var6 = 'a';
+                      int var7 = 1;
+                      int var8 = 1;
+                      int var9 = 1;
+                      var2[var3] = var1[var3] = -1;
+                      if (!var4) {
+                         var5 += 2;
+                      }
+
+                      var6++;
+                      return var1[0] & var3 | (var2[0] << 1 | 1 | var2[1]);
+                   }
+
+                   void zzUse(int var1) {
+                   }
+                }
+                """;
+        List<int[]> all = List.of(new int[] {0, source.length()});
+        String joined = SplitLocals.joined(source, all);
+        check(joined != null && !joined.substring(0, joined.indexOf("zzSet")).contains("var4") && joined.contains("this.zzUse(var2);\n                  break;")
+                && joined.contains("var2 = -1;\n                  break;\n            }\n            break;") && joined.contains("return var2;\n   }"),
+                "a result local split in two around a switch is one again, the returns inside as breaks");
+        String truth = TruthForms.constantFirst(source, all, 0);
+        check(truth != null && truth.contains("if (false == var4) {") && TruthForms.constantFirst(source, all, 1) == null,
+                "a negated test is a comparison with false in front");
+        String chainedSource = source.replace("int var7 = 1;", "int var7;\n      int var8;\n      int var9;\n      var7 = 1;")
+                .replace("      int var8 = 1;\n", "      var8 = 1;\n").replace("      int var9 = 1;\n", "      var9 = 1;\n");
+        SourceForms.Touching at = new SourceForms.Touching();
+        at.add(new int[] {chainedSource.indexOf("var8 = 1;"), chainedSource.indexOf("var8 = 1;") + 5});
+        String chained = ChainForms.from(chainedSource, at);
+        check(chained != null && chained.contains("var7 = 1;\n      var9 = var8 = 1;"),
+                "a chained assignment starts at the place, not at the start of the run");
+        String apart = ChainForms.apart(source, all);
+        check(apart != null && apart.contains("var1[var3] = -1;\n      var2[var3] = -1;"),
+                "a chained assignment to array elements is taken apart, the inner target first");
+        SourceForms.Touching counted = new SourceForms.Touching();
+        counted.add(new int[] {source.indexOf("var5 += 2;"), source.indexOf("var5 += 2;") + 5});
+        String widened = CountedLocals.widen(source, counted);
+        check(widened != null && widened.contains("int var5 = 0;") && widened.contains("char var6 = 'a';"),
+                "only the local counted at the place is widened to int");
+        String whole = GroupForms.ungroup(source, all, 0);
+        String part = GroupForms.ungroup(source, all, 1);
+        check(whole != null && whole.contains("var1[0] & var3 | var2[0] << 1 | 1 | var2[1];") && part != null
+                && part.contains("var1[0] & var3 | (var2[0] << 1 | 1) | var2[1];") && GroupForms.ungroup(source, all, 2) == null,
+                "a group at the end of a run of one operator is dropped or ends earlier");
+        String dead = source.replace("var6++;", "var6++;\n      if (var4) {\n         return 0;\n\n         throw new AssertionError();\n      }");
+        String alive = Unreachable.without(dead, java.util.Set.of(dead.indexOf("throw new AssertionError();")));
+        check(alive != null && alive.contains("return 0;\n      }") && !alive.contains("AssertionError"),
+                "a statement javac finds unreachable goes");
     }
 
     private static void memberOrder(Path temp) throws IOException {

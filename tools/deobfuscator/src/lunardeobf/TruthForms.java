@@ -33,6 +33,21 @@ final class TruthForms {
      * @param which the number of the tested value among those of the conditions in the ranges, from 0
      */
     static String explicit(String text, List<int[]> ranges, int which) {
+        return explicit(text, ranges, which, false);
+    }
+
+    /**
+     * {@code if (!ready)} as {@code if (false == ready)} and {@code if (ready)} as
+     * {@code if (true == ready)}: with the constant in front javac compares the two even where
+     * the constant is zero.
+     *
+     * @param which the number of the tested value among those of the conditions in the ranges, from 0
+     */
+    static String constantFirst(String text, List<int[]> ranges, int which) {
+        return explicit(text, ranges, which, true);
+    }
+
+    private static String explicit(String text, List<int[]> ranges, int which, boolean first) {
         SourceForms.Parsed parsed = ranges == null || ranges.isEmpty() ? null : SourceForms.parse(text);
         if (parsed == null) {
             return null;
@@ -75,10 +90,12 @@ final class TruthForms {
                     if (not.getExpression() instanceof ParenthesizedTree) {
                         tested(not.getExpression(), false);
                     } else if (value(not.getExpression()) && parsed.within(not, ranges) && seen[0]++ == which) {
-                        parsed.edits.add(new Object[] {parsed.start(not), parsed.end(not), parsed.text(not.getExpression()) + " != true"});
+                        parsed.edits.add(new Object[] {parsed.start(not), parsed.end(not), first
+                                ? "false == " + parsed.text(not.getExpression()) : parsed.text(not.getExpression()) + " != true"});
                     }
                 } else if (tree != null && value(tree) && parsed.within(tree, ranges) && seen[0]++ == which) {
-                    parsed.edits.add(new Object[] {parsed.end(tree), parsed.end(tree), " == true"});
+                    parsed.edits.add(first ? new Object[] {parsed.start(tree), parsed.start(tree), "true == "}
+                            : new Object[] {parsed.end(tree), parsed.end(tree), " == true"});
                 }
             }
         }.scan(parsed.unit, null);

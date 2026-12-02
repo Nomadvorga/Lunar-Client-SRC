@@ -93,6 +93,10 @@ final class ReceiverCasts {
                             Set<String> near = owners(originals, (String) place[2], node.getArguments().size(), within);
                             Set<String> owners = near.size() == 1 ? near : owners(originals, (String) place[2], node.getArguments().size(), null);
                             ExpressionTree receiver = select.getExpression();
+                            if (owners.size() > 1 && receiver instanceof MethodInvocationTree made
+                                    && made.getMethodSelect() instanceof MemberSelectTree maker) {
+                                owners.retainAll(castAfter(originals, maker.getIdentifier().toString(), made.getArguments().size()));
+                            }
                             if (owners.size() == 1 && !owners.contains("java/lang/Object")) {
                                 boolean plain = receiver instanceof IdentifierTree || receiver instanceof MemberSelectTree
                                         || receiver instanceof MethodInvocationTree || receiver instanceof ParenthesizedTree;
@@ -108,6 +112,22 @@ final class ReceiverCasts {
             }
         }.scan(parsed.unit, null);
         return parsed.result();
+    }
+
+    /** The classes the original casts the result of a method of this name and number of arguments to, where it is called. */
+    private static Set<String> castAfter(Map<String, ClassNode> originals, String name, int arguments) {
+        Set<String> types = new TreeSet<>();
+        for (ClassNode owner : originals.values()) {
+            for (MethodNode method : owner.methods) {
+                for (AbstractInsnNode insn : method.instructions) {
+                    if (insn instanceof MethodInsnNode call && call.name.equals(name) && Type.getArgumentTypes(call.desc).length == arguments
+                            && call.getNext() instanceof org.objectweb.asm.tree.TypeInsnNode check && check.getOpcode() == Opcodes.CHECKCAST) {
+                        types.add(check.desc);
+                    }
+                }
+            }
+        }
+        return types;
     }
 
     /**

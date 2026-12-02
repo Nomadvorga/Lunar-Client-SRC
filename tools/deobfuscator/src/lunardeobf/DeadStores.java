@@ -33,7 +33,7 @@ final class DeadStores {
     }
 
     /** What the original stores at the instruction where the compiled code leaves it: {store opcode, value as source}, or null. */
-    private static Object[] stored(MethodNode method, int index, List<String> parameters) {
+    static Object[] stored(MethodNode method, int index, List<String> parameters) {
         List<AbstractInsnNode> insns = new ArrayList<>();
         for (AbstractInsnNode insn : method.instructions) {
             if (insn.getOpcode() >= 0) {
@@ -83,7 +83,7 @@ final class DeadStores {
         return written == null ? null : new Object[] {store, written};
     }
 
-    private static boolean fits(VariableTree variable, int store) {
+    static boolean fits(VariableTree variable, int store) {
         TypeKind kind = variable.getType() instanceof PrimitiveTypeTree primitive ? primitive.getPrimitiveTypeKind() : null;
         return switch (store) {
             case Opcodes.ISTORE -> kind == TypeKind.INT || kind == TypeKind.SHORT || kind == TypeKind.BYTE || kind == TypeKind.BOOLEAN;
