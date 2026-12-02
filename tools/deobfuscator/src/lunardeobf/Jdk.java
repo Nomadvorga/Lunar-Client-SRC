@@ -42,6 +42,10 @@ final class Jdk {
      * $values() helper (15), interface owners for Object methods (18).
      */
     int generation() {
+        return generation(feature);
+    }
+
+    static int generation(int feature) {
         return feature < 9 ? 0 : feature < 11 ? 1 : feature < 15 ? 2 : feature < 18 ? 3 : 4;
     }
 

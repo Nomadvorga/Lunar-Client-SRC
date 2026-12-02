@@ -331,6 +331,7 @@ final class SelfTest {
             rawDiamonds();
             inferredCalls();
             rawResults();
+            compilerMarks();
             concatConversion(temp);
             declaredTypes(temp);
             standIns(temp);
@@ -1740,6 +1741,62 @@ final class SelfTest {
         String raw = new InferredTypes(List.of()).withRawResults(source, List.of(source.indexOf("zzMake(var1)")));
         check(raw != null && raw.contains("this.zzInner = ((ZzCache)zzMake(var1));"),
                 "a call whose inferred result does not fit where it goes is taken raw");
+    }
+
+    private static void compilerMarks() {
+        ClassWriter kind = new ClassWriter(0);
+        kind.visit(Opcodes.V1_8, Opcodes.ACC_FINAL | Opcodes.ACC_SUPER | Opcodes.ACC_ENUM, "zzdemo/ZzKind", null, "java/lang/Enum", null);
+        kind.visitEnd();
+        ClassWriter made = new ClassWriter(0);
+        made.visit(Opcodes.V1_8, Opcodes.ACC_SUPER, "zzdemo/ZzKind$1", null, "java/lang/Object", null);
+        made.visitInnerClass("zzdemo/ZzKind$1", null, null, 0);
+        made.visitEnd();
+        Built between = Built.of(List.of(kind.toByteArray(), made.toByteArray()), 8);
+        check(between.known() && between.from == 9 && between.to == 14 && between.between(),
+                "an enum without $values() beside an anonymous class without the static flag and without an outer instance is from javac 9 to 14");
+        ClassWriter old = new ClassWriter(0);
+        old.visit(Opcodes.V1_8, Opcodes.ACC_SUPER, "zzdemo/ZzOld$1", null, "java/lang/Object", null);
+        old.visitInnerClass("zzdemo/ZzOld$1", null, null, Opcodes.ACC_STATIC);
+        old.visitEnd();
+        Built eight = Built.of(List.of(old.toByteArray()), 8);
+        check(eight.known() && eight.to == 8 && !eight.between(), "an anonymous class with the static flag is from javac 8 or older");
+        ClassWriter map = new ClassWriter(0);
+        map.visit(Opcodes.V1_8, Opcodes.ACC_SUPER | Opcodes.ACC_SYNTHETIC, "zzdemo/ZzMap$1", null, "java/lang/Object", null);
+        map.visitInnerClass("zzdemo/ZzMap$1", null, null, Opcodes.ACC_STATIC | Opcodes.ACC_SYNTHETIC);
+        map.visitEnd();
+        check(!Built.of(List.of(map.toByteArray()), 8).known(), "a synthetic class says nothing about its compiler");
+        check(!Built.of(List.of(kind.toByteArray()), 17).known(), "marks that contradict the class file version are not used");
+
+        String locked = "class ZzLock {\n  Object held;\n  Object take(Object key) {\n    Object found = key;\n    synchronized (this) {\n"
+                + "      this.held = found;\n      return found;\n    }\n  }\n  Object peek() {\n    synchronized (this) {\n"
+                + "      Object inner = this.held;\n      return inner;\n    }\n  }\n}\n";
+        String after = MonitorForms.returnAfter(locked, List.of(new int[] {0, locked.length()}));
+        check(after != null && after.contains("      this.held = found;\n    }\n    return found;\n  }")
+                && after.contains("      Object inner = this.held;\n      return inner;\n    }"),
+                "a local of the code around a synchronized block is returned behind the block");
+
+        String joined = "class ZzSaid {\n  String say(String name) {\n    return name + \" was given but is not known\";\n  }\n}\n";
+        ClassNode said = new ClassNode();
+        MethodNode say = new MethodNode(Opcodes.ACC_PUBLIC, "say", "(Ljava/lang/String;)Ljava/lang/String;", null, null);
+        say.visitLdcInsn(" was given but ");
+        say.visitLdcInsn("is not known");
+        said.methods.add(say);
+        String pieces = SplitLiterals.split(joined, List.of(new int[] {0, joined.length()}), Map.of("ZzSaid", said));
+        check(pieces != null && pieces.contains("return (name + \" was given but \") + \"is not known\";")
+                && SplitLiterals.split(pieces, List.of(new int[] {0, pieces.length()}), Map.of("ZzSaid", said)) == null
+                && SplitLiterals.quoted("a\"b\n").equals("\"a\\\"b\\n\""),
+                "a literal the original loads in pieces is written in those pieces");
+
+        String loops = "class ZzOld {\n  int count(java.util.List all, java.util.Map<String, Object> named) {\n    int n = 0;\n"
+                + "    for (String word : (Iterable<String>)(Iterable)(all)) {\n      n += word.length();\n    }\n"
+                + "    for (Object key : named.keySet())\n      n++;\n    return n;\n  }\n}\n";
+        String iterated = OldSource.withoutForEach(loops);
+        check(iterated != null && iterated.contains("java.util.Iterator iterator1 = (all).iterator();\n    while (iterator1.hasNext()) {\n"
+                + "       String word = (String)iterator1.next();\n      n += word.length();")
+                && iterated.contains("while (iterator2.hasNext()) {\n       Object key = iterator2.next();\n       n++;\n    }"),
+                "a for-each loop goes through an iterator for a source level without it");
+        String raw = OldSource.withoutTypeArguments(loops);
+        check(raw != null && raw.contains("java.util.Map named") && raw.contains("(Iterable)(Iterable)(all)"), "type arguments go for a source level without them");
     }
 
     private static void rawDiamonds() {

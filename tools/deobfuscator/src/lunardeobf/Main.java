@@ -41,7 +41,7 @@ public final class Main {
             "  --work <dir>           scratch and results; default ./work",
             "  --threads <n>",
             "  --jdks <home;home>     extra JDKs to compile with; installed ones are found automatically",
-            "  --jdkDownload <auto|off>  fetch Temurin 17 and Zulu 8 into ./jdks when no such JDK is installed; default auto",
+            "  --jdkDownload <auto|off>  fetch Temurin 17, Temurin 11 and Zulu 8 into ./jdks when classes need one and none is installed; default auto",
             "  --deps <dir;dir>       extra folders to search for libraries",
             "  --classpath <jar;jar>  libraries to use as given",
             "  --decompilers <a,b>    order to try; default vineflower,cfr (also: vineflower-plain)",

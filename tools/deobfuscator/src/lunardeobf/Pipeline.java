@@ -681,9 +681,84 @@ final class Pipeline implements AutoCloseable {
             Jdk eight = JdkDownload.fetch(8, directory, out);
             fetched = eight != null ? eight : fetched;
         }
+        if (wantsBetween()) {
+            out.accept("No JDK 11 to 14 is installed, and some classes of the JAR carry the marks of a javac 9 to 14."
+                    + "\nDownloading Temurin 11 (about 185 MB) into " + directory
+                    + "; jdkDownload=off in deobf.properties turns this off...");
+            Jdk eleven = JdkDownload.fetch(11, directory, out);
+            fetched = eleven != null ? eleven : fetched;
+        }
         if (fetched != null) {
             jdks = Jdk.discover(config.jdkHomes, directory);
         }
+    }
+
+    private final Map<String, Built> built = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** What the unit's class files show about the javac that built them. */
+    Built built(String unit) {
+        return built.computeIfAbsent(unit, u -> {
+            List<byte[]> classes = new ArrayList<>();
+            for (String name : units.get(u)) {
+                classes.add(index.bytes(name));
+            }
+            return Built.of(classes, ledger.entries.get(u).release);
+        });
+    }
+
+    /** Whether an open unit can only come from a javac 11 to 14 and no JDK that compiles like one is installed. */
+    private boolean wantsBetween() {
+        for (Jdk jdk : jdks) {
+            if (jdk.generation() == BETWEEN) {
+                return false;
+            }
+        }
+        for (Ledger.Entry entry : ledger.entries.values()) {
+            if (!entry.status.confirmed() && entry.status != Ledger.Status.LIBRARY) {
+                Built marks = built(entry.unit);
+                if (marks.between() && marks.to >= 11) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** The generation of javac 11 to 14, see {@link Jdk#generation()}. */
+    private static final int BETWEEN = 2;
+
+    /**
+     * The compilers to try for a unit: {@link #targets(int)}, where a javac 9 to 14 stands only for a
+     * unit whose class files point to it, as long as a JDK 15 to 17 is installed: most classes it
+     * compiles the same, and the list stays what it is without such a JDK. The order stays oldest
+     * first also then: an attempt refines the source, and what an older javac verifies as
+     * decompiled a newer one may leave changed.
+     */
+    List<Target> targets(String unit) {
+        Built marks = built(unit);
+        boolean later = false;
+        for (Jdk jdk : jdks) {
+            later |= jdk.generation() == BETWEEN + 1;
+        }
+        List<Target> out = new ArrayList<>();
+        for (Target target : targets(ledger.entries.get(unit).release)) {
+            int generation = target.jdk().generation();
+            if (marks.fits(target.jdk()) || !(later && generation > 0 && generation <= BETWEEN)) {
+                out.add(target);
+            }
+        }
+        return out;
+    }
+
+    /** How many of the unit's compilers are worth a round each: the ones its class files point to come on top. */
+    private int rounds(String unit, List<Target> candidates) {
+        int extra = 0;
+        Built marks = built(unit);
+        for (Target target : candidates) {
+            int generation = target.jdk().generation();
+            extra += marks.fits(target.jdk()) && generation > 0 && generation <= BETWEEN ? 1 : 0;
+        }
+        return Math.min(candidates.size(), (ledger.entries.get(unit).release <= 8 ? 3 : 1) + extra);
     }
 
     /** A compiler and the release it is told to compile for. */
@@ -855,7 +930,7 @@ final class Pipeline implements AutoCloseable {
 
     /** One round of mending; lambda types first, because javac's other complaints often follow from them. */
     private boolean repair(String unit, Path source, CompilePool.Outcome outcome) {
-        return Redefined.apply(source, outcome) || lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome)
+        return Redefined.apply(source, outcome) || lowerLoops(source, outcome) || lowerDiamonds(source, outcome) || dropHalfCasts(source, outcome)
                 || inferWitnesses(source, outcome) || rawResults(source, outcome)
                 || lambdaCasts.apply(source, unit, outcome, () -> originals(unit))
                 || widenLocals(source, outcome) || retypeShared(source, outcome) || SourceRepair.apply(source, outcome)
@@ -1030,6 +1105,33 @@ final class Pipeline implements AutoCloseable {
         }
     }
 
+    /** For a source level older than the for-each loops and type arguments a decompiler writes: iterator loops and raw types. */
+    private boolean lowerLoops(Path source, CompilePool.Outcome outcome) {
+        boolean loops = false;
+        boolean generics = false;
+        for (String[] diagnostic : outcome.diagnostics) {
+            loops |= diagnostic[0].equals("compiler.err.foreach.not.supported.in.source");
+            generics |= diagnostic[0].equals("compiler.err.generics.not.supported.in.source");
+        }
+        if (!loops && !generics) {
+            return false;
+        }
+        try {
+            String text = Files.readString(source, StandardCharsets.UTF_8);
+            String lowered = loops ? OldSource.withoutForEach(text) : null;
+            if (lowered == null && generics) {
+                lowered = OldSource.withoutTypeArguments(text);
+            }
+            if (lowered == null) {
+                return false;
+            }
+            Files.writeString(source, lowered, StandardCharsets.UTF_8);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
     /** For a source level older than the diamond a decompiler writes: the type arguments are written out. */
     private boolean lowerDiamonds(Path source, CompilePool.Outcome outcome) {
         boolean old = false;
@@ -1187,13 +1289,13 @@ final class Pipeline implements AutoCloseable {
         Set<String> open = new TreeSet<>(pending);
         // The oldest JDK that can target the class's release, then for old class files the next ones:
         // a javac 8, one that still targets Java 7 and one that no longer does give three results.
-        for (int round = 0; round < 3 && !open.isEmpty(); round++) {
+        for (int round = 0; round < 5 && !open.isEmpty(); round++) {
             Map<String, CompletableFuture<Void>> running = new LinkedHashMap<>();
             AtomicInteger done = new AtomicInteger();
             AtomicInteger verified = new AtomicInteger();
             for (String unit : open) {
                 Ledger.Entry entry = ledger.entries.get(unit);
-                List<Target> candidates = targets(entry.release);
+                List<Target> candidates = targets(unit);
                 Path source = sourceFile(decompiler, unit);
                 if (!Files.isRegularFile(source)) {
                     if (round == 0) {
@@ -1210,7 +1312,7 @@ final class Pipeline implements AutoCloseable {
                     continue;
                 }
                 // A second javac pays off for old class files only; for newer ones it repeats the first one's result.
-                if (round >= candidates.size() || round > 0 && entry.release > 8) {
+                if (round >= rounds(unit, candidates)) {
                     continue;
                 }
                 Jdk jdk = candidates.get(round).jdk();
@@ -1665,7 +1767,9 @@ final class Pipeline implements AutoCloseable {
             (text, unit, originals, compiled, result) -> OrderForms.iteratedAs(text, partingNow.get(), "java.util.Collection"),
             (text, unit, originals, compiled, result) -> OrderForms.returnAfterTry(text, partingNow.get()),
             (text, unit, originals, compiled, result) -> OrderForms.chainCases(text, partingNow.get()),
-            (text, unit, originals, compiled, result) -> uncastDeclared(text, partingNow.get()));
+            (text, unit, originals, compiled, result) -> uncastDeclared(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> MonitorForms.returnAfter(text, partingNow.get()),
+            (text, unit, originals, compiled, result) -> SplitLiterals.split(text, partingNow.get(), originals));
 
     /** {@link DeclaredCasts#withoutIterableCasts}, kept when the locals of the methods then get type arguments. */
     private String iteratedTyped(String text, String unit, Map<String, ClassNode> compiled, ClassDiff.Result result) {
@@ -1854,9 +1958,9 @@ final class Pipeline implements AutoCloseable {
 
     private List<Target> mixCompilers(String unit) {
         Ledger.Entry entry = ledger.entries.get(unit);
-        List<Target> candidates = targets(entry.release);
+        List<Target> candidates = targets(unit);
         // Old class files are the ones where it is unclear which javac built them.
-        return candidates.subList(0, Math.min(candidates.size(), entry.release <= 8 ? 3 : 1));
+        return candidates.subList(0, rounds(unit, candidates));
     }
 
     private boolean mixUnit(String unit) throws IOException {
