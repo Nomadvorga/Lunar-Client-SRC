@@ -16,7 +16,11 @@ public final class NativeModuleSettings {
         COLOR,
         ACTION,
         /** Free text; {@code max} is the maximum length. */
-        TEXT
+        TEXT,
+        /** Typed numeric input when no recovered slider range exists. */
+        NUMBER,
+        /** Captures a key through the owning page. */
+        KEYBIND
     }
 
     public record Option(String id, String label, Kind kind, double min, double max, double step,
@@ -57,6 +61,14 @@ public final class NativeModuleSettings {
 
         public static Option text(String id, String label, int maxLength) {
             return new Option(id, label, Kind.TEXT, 0, maxLength, 1, List.of());
+        }
+
+        public static Option number(String id, String label) {
+            return new Option(id, label, Kind.NUMBER, 0, 0, 1, List.of());
+        }
+
+        public static Option keybind(String id, String label) {
+            return new Option(id, label, Kind.KEYBIND, 0, 0, 1, List.of());
         }
     }
 
@@ -112,7 +124,7 @@ public final class NativeModuleSettings {
         }
     }
 
-    /** A detached settings page; implementations own validation and persistence. */
+    /** A settings page; implementations own live state, validation and persistence. */
     public interface Page {
         String id();
 
@@ -140,6 +152,16 @@ public final class NativeModuleSettings {
         void reset(String id);
 
         void resetAll();
+
+        default boolean enabled(String id) { return true; }
+
+        default boolean canReset(String id) { return true; }
+
+        default boolean keyPressed(int key, int scanCode, int modifiers) { return false; }
+
+        default boolean mousePressed(int button) { return false; }
+
+        default void tick() { }
 
         default void performAction(String id) {
             throw new UnsupportedOperationException("Unsupported settings action: " + id);

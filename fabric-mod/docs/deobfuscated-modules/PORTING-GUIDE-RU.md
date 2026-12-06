@@ -10,6 +10,8 @@
 
 Для `bossbar`, `scoreboard`, `tab`, `titles`, `nametag`, `tier-tagger` есть [отдельный native integration handoff](guide/INTERFACE-HUD-RU.md): live settings/lifecycle, точные targets/cancellation, единый rich-text consumer с LevelHead/PingNametag/Tier/TotemCounter, локальные Tier providers и восемь opt-in evidence scenes с настоящим integrated-server состоянием. Presence, static boundary audit, source compilation и реальный клиентский evidence run остаются отдельными уровнями проверки.
 
+После commit `cf3fb79d` настройки перенесены в страницы карточек Lunar GUI. [Устройство новых страниц и отдельная проверка GUI](guide/LUNAR-SETTINGS-RU.md) описывают recovered-first routing, codec/default snapshots, Inventory children, вложенные редакторы и сохранение. Новый GUI JAR — **65 238 439 bytes**, SHA-256 `da9b7e32505ccad2aed3dcba7b6403d531dc731458d4337561b16d0d00a26e3d`: **99 страниц / 3867 параметров**, **22 сценария / 16 647 assertions PASS**, **14 PNG**; production transform PASS. Текущий source snapshot содержит **158 mixin-классов**, включая accessor предела текстового ввода. Приведённые выше hashes, 157 mixin-классов и runtime run 09 относятся к предыдущей поставке.
+
 ## 1. Что принято и что доступно для переноса
 
 | Набор | Основание | Корректное толкование |

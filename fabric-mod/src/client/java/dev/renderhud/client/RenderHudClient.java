@@ -64,8 +64,7 @@ import dev.renderhud.modules.hitbox.HitboxConfigStore;
 import dev.renderhud.modules.hitbox.HitboxSettings;
 import dev.renderhud.deobfuscated.PortableModuleRegistry;
 import dev.renderhud.deobfuscated.settings.DeobfuscatedSettingsCatalog;
-import dev.renderhud.deobfuscated.settings.DeobfuscatedSettingsScreen;
-import dev.renderhud.deobfuscated.settings.PortableModuleSettingsScreen;
+import dev.renderhud.deobfuscated.settings.RecoveredModuleSettingsPages;
 
 public final class RenderHudClient implements ClientModInitializer {
     private static RenderHudClient instance;
@@ -219,6 +218,7 @@ public final class RenderHudClient implements ClientModInitializer {
                 "key.renderhud.full_bright", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.renderhud"));
         localHudRuntime.register();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            LunarModsScreen.resumeNestedSettings(client);
             if (!portableOwns("ping")) localHudRuntime.tick(client, localHudState(LocalHudModule.PING).settings());
             if (!portableOwns("damage-tint")) DamageTintClient.tick(client);
             // The production smoke starts from the real client lifecycle but
@@ -338,24 +338,30 @@ public final class RenderHudClient implements ClientModInitializer {
     public void openModBrowser() { menus().openModBrowser(); }
     public void openModuleSettings(String id) { openModuleSettings(id, MinecraftClient.getInstance().currentScreen); }
 
-    /** Native routing facade. The parent is preserved across Inventory, portable and existing module pages. */
+    /** Opens every module inside the existing Lunar browser, preserving its navigation state. */
     public void openModuleSettings(String id, Screen parent) {
         MinecraftClient client = MinecraftClient.getInstance();
-        var nativeModule = DeobfuscatedSettingsCatalog.nativeModule(id);
-        if (nativeModule != null) { client.setScreen(nativeModule.screen().apply(parent)); return; }
-        var bridge = PortableModuleRegistry.instance().find(id);
-        if (bridge != null) { client.setScreen(new PortableModuleSettingsScreen(parent, bridge)); return; }
-        // Construct the page before navigating, so unavailable entries cannot open an empty settings screen.
-        var page = id.equals("fps") ? null : NativeModuleSettingsPages.create(id, this);
-        LunarModsScreen[] browser = new LunarModsScreen[1];
-        browser[0] = new LunarModsScreen(parent, () -> client.setScreen(new HudEditorScreen(this, browser[0])),
-                next -> browser[0].openModuleSettings(NativeModuleSettingsPages.create(next, this)));
-        client.setScreen(browser[0]);
-        if (page == null) browser[0].openFpsSettings(); else browser[0].openModuleSettings(page);
+        var page = RecoveredModuleSettingsPages.create(id);
+        if (page == null && !id.equals("fps")) page = NativeModuleSettingsPages.create(id, this);
+        if (page == null && !id.equals("fps")) return;
+        LunarModsScreen browser = parent instanceof LunarModsScreen existing ? existing : newModBrowser(parent);
+        if (client.currentScreen != browser) client.setScreen(browser);
+        if (page == null) browser.openLocalFpsSettings(); else browser.openModuleSettings(page);
     }
 
     public void openSettingsCatalog(Screen parent) {
-        MinecraftClient.getInstance().setScreen(new DeobfuscatedSettingsScreen(parent));
+        MinecraftClient client = MinecraftClient.getInstance();
+        LunarModsScreen browser = parent instanceof LunarModsScreen existing ? existing : newModBrowser(parent);
+        if (client.currentScreen != browser) client.setScreen(browser);
+        browser.showModuleCatalog();
+    }
+
+    private LunarModsScreen newModBrowser(Screen parent) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        LunarModsScreen[] browser = new LunarModsScreen[1];
+        browser[0] = new LunarModsScreen(parent, () -> client.setScreen(new HudEditorScreen(this, browser[0])),
+                next -> openModuleSettings(next, browser[0]));
+        return browser[0];
     }
 
     /** Actual legacy pages, plus live registered screens; keeps package-private SimpleModules behind this facade. */

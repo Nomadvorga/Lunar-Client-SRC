@@ -103,6 +103,40 @@ class NativeModuleSettingsLayoutTest {
                 layout.hitTest(choiceViewport.x() + 1, choiceViewport.y() + 1).target());
     }
 
+    @Test
+    void typedNumbersAndChoicesHaveSeparateInputSemantics() {
+        var page = page(List.of(NativeModuleSettings.Option.number("timeout", "Timeout"),
+                NativeModuleSettings.Option.choice("style", "Style", List.of("Skyblock Only", "Never")),
+                NativeModuleSettings.Option.keybind("key", "Open key")));
+        var transform = new ModBrowserLayout(960, 540, 2, ModBrowserLayout.View.CARDS,
+                text -> text.length() * 3).transform();
+        var layout = new NativeModuleSettingsLayout(transform, page, "", null, 0, text -> text.length() * 3);
+        var number = layout.row("timeout").orElseThrow().value();
+        var choice = layout.row("style").orElseThrow().value();
+        var key = layout.row("key").orElseThrow().control();
+        assertEquals(NativeModuleSettingsLayout.Target.VALUE, layout.hitTestLogical(number.x() + 1, number.y() + 1).target());
+        assertEquals(NativeModuleSettingsLayout.Target.OPTION, layout.hitTestLogical(choice.x() + 1, choice.y() + 1).target());
+        assertEquals(NativeModuleSettingsLayout.Target.ACTION, layout.hitTestLogical(key.x() + 1, key.y() + 1).target());
+    }
+
+    @Test
+    void searchOpensNestedMatchesAndDefaultExpandedGroupsCanCollapse() {
+        var color = NativeModuleSettings.Option.color("child.highlightColor", "Highlight Color");
+        var child = new NativeModuleSettings.Group("child", "Search", List.of(new NativeModuleSettings.Item(color)), true);
+        var page = page(List.of(color), List.of(child));
+        var transform = new ModBrowserLayout(960, 540, 2, ModBrowserLayout.View.CARDS,
+                text -> text.length() * 3).transform();
+        var collapsed = new NativeModuleSettingsLayout(transform, page, "", null, 0,
+                java.util.Set.of("!child"), text -> text.length() * 3);
+        assertTrue(collapsed.rows().isEmpty());
+        var searched = new NativeModuleSettingsLayout(transform, page, "Highlight", null, 0,
+                java.util.Set.of("!child"), text -> text.length() * 3);
+        assertEquals("child.highlightColor", searched.rows().getFirst().option().id());
+        var parentSearch = new NativeModuleSettingsLayout(transform, page, "Search", null, 0,
+                text -> text.length() * 3);
+        assertEquals(1, parentSearch.rows().size());
+    }
+
     private static NativeModuleSettings.Page page(List<NativeModuleSettings.Option> options) {
         return page(options, null);
     }
@@ -113,10 +147,10 @@ class NativeModuleSettingsLayoutTest {
         for (NativeModuleSettings.Option option : options) {
             values.put(option.id(), switch (option.kind()) {
                 case TOGGLE -> false;
-                case SLIDER -> 1.0;
+                case SLIDER, NUMBER -> 1.0;
                 case CHOICE -> option.choices().getFirst();
                 case COLOR -> 0xFFFFFFFF;
-                case ACTION -> null;
+                case ACTION, KEYBIND -> null;
                 case TEXT -> "";
             });
         }

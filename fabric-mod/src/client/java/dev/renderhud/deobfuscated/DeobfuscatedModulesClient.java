@@ -52,6 +52,7 @@ public final class DeobfuscatedModulesClient implements ClientModInitializer {
         PostProcessingModules.install();
         dev.renderhud.deobfuscated.evidence.RuntimeModuleCoverage.install();
         dev.renderhud.deobfuscated.evidence.ModuleEvidence.install();
+        dev.renderhud.client.LunarSettingsEvidence.install();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             drainDisconnects();
             for (ModuleBridge bridge : PortableModuleRegistry.instance().entries()) bridge.tick(client);

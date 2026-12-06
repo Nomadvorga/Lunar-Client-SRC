@@ -22,6 +22,8 @@ import net.minecraft.client.gui.CubeMapRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.RotatingCubeMapRenderer;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.ConfirmScreen;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.texture.NativeImage;
@@ -41,6 +43,9 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.EnumMap;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.IdentityHashMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -50,6 +55,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.lang.ref.WeakReference;
 
 import static dev.renderhud.menu.ModBrowserLayout.*;
 
@@ -83,6 +89,14 @@ public final class LunarModsScreen extends Screen {
     private boolean draggingScrollbar;
     private TextFieldWidget valueField;
     private String editingId;
+    private int valueStart;
+    private boolean awaitingEditor;
+    private boolean suppressCapturedCharacter;
+    private final Deque<SettingsState> settingsAncestors = new ArrayDeque<>();
+    private final Map<Screen, LunarWidgetSettingsPage> editorPages = new IdentityHashMap<>();
+    private static WeakReference<LunarModsScreen> nestedOwner = new WeakReference<>(null);
+    private record SettingsState(NativeModuleSettings.Page page, String query, double scroll,
+                                 String expandedColor, Set<String> expandedGroups) { }
     private final Set<String> expandedGroups = new HashSet<>();
     private final Set<String> moduleExpandedGroups = new HashSet<>();
     private final Map<String, int[]> graphicSizes = new HashMap<>();
@@ -108,9 +122,7 @@ public final class LunarModsScreen extends Screen {
     private static final Rect MODULE_CATALOG = new Rect(8, HEIGHT - 51, 88, 21);
 
     private void routeModuleSettings(String id) {
-        if (DeobfuscatedSettingsCatalog.nativeModule(id) != null || PortableModuleRegistry.instance().find(id) != null)
-            RenderHudClient.instance().openModuleSettings(id, this);
-        else openModuleSettings.accept(id);
+        RenderHudClient.instance().openModuleSettings(id, this);
     }
 
     public LunarModsScreen(Screen parent, Runnable openHudEditor) {
@@ -134,10 +146,11 @@ public final class LunarModsScreen extends Screen {
         searchField.setMaxLength(128);
         searchField.setText(query);
         searchField.setChangedListener(value -> {
-            query = value; notice = null; settingsScroll = 0; cardsScroll = 0; dragging = null;
+            query = value; notice = null; settingsScroll = 0; dragging = null;
+            if (!settingsOpen) cardsScroll = 0;
             if (settingsOpen) rebuildSettings();
         });
-        valueField = new TextFieldWidget(textRenderer, 0, 0, 100, 12, Text.literal("FPS option value"));
+        valueField = new TextFieldWidget(textRenderer, 0, 0, 100, 12, Text.literal("Setting value"));
         valueField.setMaxLength(32);
         editingId = null;
         dragging = null;
@@ -225,7 +238,7 @@ public final class LunarModsScreen extends Screen {
             }
             if (notice != null) {
                 fill(context, new Rect(CONTENT.x(), 284, CONTENT.width(), 13), 0xD01A1818);
-                text(context, Face.SMALL, notice, CONTENT.x() + 6, 286, 0xFFFFAAAA);
+                text(context, Face.SMALL, fitText(Face.SMALL, notice, CONTENT.width() - 12), CONTENT.x() + 6, 286, 0xFFFFAAAA);
             }
         } finally {
             context.getMatrices().pop();
@@ -446,7 +459,18 @@ public final class LunarModsScreen extends Screen {
     boolean fpsSettingsOpen() { return settingsOpen; }
     void openFpsSettings() {
         if (PortableModuleRegistry.instance().find("fps") != null) routeModuleSettings("fps");
-        else showSettings(true);
+        else openLocalFpsSettings();
+    }
+    void openLocalFpsSettings() { openRootSettings(null); }
+
+    void showModuleCatalog() {
+        if (!commitValue()) return;
+        if (settingsOpen) showSettings(false);
+        category = Category.ALL;
+        query = "";
+        searchField.setText("");
+        cardsScroll = 0;
+        notice = null;
     }
     double cardsScroll() { return cardsScroll; }
     NativeFpsSettingsLayout fpsSettingsLayout() { return settingsLayout; }
@@ -472,23 +496,34 @@ public final class LunarModsScreen extends Screen {
     private void showSettings(boolean open) {
         if (!commitValue()) return;
         if (open == settingsOpen) return;
-        boolean closingModulePage = !open && moduleSettingsPage != null;
         double preservedCardsScroll = cardsScroll;
         if (open) browserQuery = query; else settingsQuery = query;
         settingsOpen = open;
         moduleSettingsPage = null;
+        settingsAncestors.clear();
+        editorPages.clear();
+        awaitingEditor = false;
+        if (nestedOwner.get() == this) nestedOwner.clear();
         query = open ? settingsQuery : browserQuery;
         searchField.setText(query);
         searchField.setFocused(false);
-        searchStart = 0; notice = null; dragging = null; draggingScrollbar = false;
-        if (closingModulePage) cardsScroll = preservedCardsScroll;
+        searchStart = 0; notice = null; dragging = null; moduleDragging = null; draggingScrollbar = false;
+        cardsScroll = preservedCardsScroll;
         rebuildSettings();
     }
 
     void openModuleSettings(NativeModuleSettings.Page page) {
+        openRootSettings(Objects.requireNonNull(page, "page"));
+    }
+
+    private void openRootSettings(NativeModuleSettings.Page page) {
         if (!commitValue()) return;
-        browserQuery = query;
-        moduleSettingsPage = Objects.requireNonNull(page, "page");
+        if (!settingsOpen) browserQuery = query;
+        moduleSettingsPage = page;
+        settingsAncestors.clear();
+        editorPages.clear();
+        awaitingEditor = false;
+        if (nestedOwner.get() == this) nestedOwner.clear();
         settingsOpen = true;
         query = "";
         searchField.setText("");
@@ -499,9 +534,123 @@ public final class LunarModsScreen extends Screen {
         expandedColor = null;
         moduleExpandedGroups.clear();
         dragging = null;
+        moduleDragging = null;
         draggingScrollbar = false;
         notice = null;
         rebuildSettings();
+    }
+
+    private SettingsState settingsState() {
+        return new SettingsState(moduleSettingsPage, query, settingsScroll, expandedColor, Set.copyOf(moduleExpandedGroups));
+    }
+
+    private void restoreSettingsState(SettingsState state) {
+        moduleSettingsPage = state.page();
+        settingsOpen = true;
+        query = state.query();
+        searchField.setText(query);
+        searchField.setFocused(false);
+        settingsScroll = state.scroll();
+        expandedColor = state.expandedColor();
+        moduleExpandedGroups.clear();
+        moduleExpandedGroups.addAll(state.expandedGroups());
+        editingId = null;
+        searchStart = valueStart = 0;
+        dragging = null;
+        moduleDragging = null;
+        draggingScrollbar = false;
+        rebuildSettings();
+    }
+
+    private void backSettings() {
+        if (!commitValue()) return;
+        if (moduleSettingsPage instanceof LunarWidgetSettingsPage widgetPage) {
+            try { invokePageInteraction(widgetPage::closeEditor); }
+            catch (RuntimeException failure) { settingFailure("Could not close editor", failure); }
+        } else if (!settingsAncestors.isEmpty()) restoreSettingsState(settingsAncestors.pop());
+        else showSettings(false);
+    }
+
+    /** Run recovered callbacks with their original screen as parent, then fold navigation into Lunar. */
+    private void invokePageInteraction(Runnable action) {
+        NativeModuleSettings.Page sourcePage = moduleSettingsPage;
+        SettingsState before = settingsState();
+        Screen source = sourcePage instanceof LunarWidgetSettingsPage widgetPage ? widgetPage.screen() : this;
+        // No lifecycle change is needed for a callback. setScreen inside that callback still initializes its destination.
+        client.currentScreen = source;
+        try { action.run(); }
+        finally {
+            Screen next = client.currentScreen;
+            if (next == source) {
+                client.currentScreen = this;
+                if (sourcePage instanceof LunarWidgetSettingsPage widgetPage) widgetPage.refresh();
+                rebuildSettings();
+            } else captureEditor(next, sourcePage, before);
+        }
+    }
+
+    private void captureEditor(Screen next, NativeModuleSettings.Page sourcePage, SettingsState before) {
+        if (next == this) {
+            if (sourcePage instanceof LunarWidgetSettingsPage && !settingsAncestors.isEmpty())
+                restoreSettingsState(settingsAncestors.pop());
+            return;
+        }
+        LunarWidgetSettingsPage existing = editorPages.get(next);
+        boolean recovered = isTechnicalEditor(next);
+        if (existing != null || recovered || next instanceof ConfirmScreen) {
+            SettingsState destination = existing != null && existing == sourcePage ? before : null;
+            if (existing != null && existing != sourcePage
+                    && settingsAncestors.stream().anyMatch(ancestor -> ancestor.page() == existing)) {
+                while (!settingsAncestors.isEmpty()) {
+                    SettingsState ancestor = settingsAncestors.pop();
+                    if (ancestor.page() == existing) { destination = ancestor; break; }
+                }
+            }
+            if (destination == null) {
+                settingsAncestors.push(before);
+                LunarWidgetSettingsPage page = existing == null ? new LunarWidgetSettingsPage(next) : existing;
+                editorPages.put(next, page);
+                destination = new SettingsState(page, "", 0, null, Set.of());
+            }
+            if (destination.page() instanceof LunarWidgetSettingsPage widgetPage) widgetPage.refresh();
+            nestedOwner = new WeakReference<>(this);
+            // The captured screen remains alive: removed() may cancel a confirmation or release editor state.
+            client.currentScreen = this;
+            init(client, width, height);
+            restoreSettingsState(destination);
+        } else if (next != null) {
+            // Vanilla resource-pack and other game UIs keep their native presentation and can return to a stored editor.
+            awaitingEditor = false;
+            nestedOwner = new WeakReference<>(this);
+        } else awaitingEditor = false;
+    }
+
+    private static boolean isTechnicalEditor(Screen screen) {
+        return screen != null && screen.getClass().getName().startsWith("dev.renderhud.")
+                && !(screen instanceof LunarModsScreen) && !(screen instanceof HudEditorScreen)
+                && !Set.of("NavigationMapScreen", "InventorySearchScreen", "FabricPackOrganizerScreen", "NativeInventorySettingsScreen")
+                .contains(screen.getClass().getSimpleName());
+    }
+
+    static void resumeNestedSettings(MinecraftClient client) {
+        LunarModsScreen owner = nestedOwner.get();
+        if (owner != null && client.currentScreen != owner && (owner.editorPages.containsKey(client.currentScreen)
+                || owner.awaitingEditor && (isTechnicalEditor(client.currentScreen) || client.currentScreen instanceof ConfirmScreen)))
+            owner.captureEditor(client.currentScreen, owner.moduleSettingsPage, owner.settingsState());
+    }
+
+    @Override public void tick() {
+        suppressCapturedCharacter = false;
+        if (settingsOpen && moduleSettingsPage != null) {
+            try { invokePageInteraction(moduleSettingsPage::tick); }
+            catch (RuntimeException failure) { settingFailure("Could not update editor", failure); }
+        }
+    }
+
+    private void settingFailure(String message, RuntimeException failure) {
+        LOGGER.warn(message, failure);
+        String detail = failure.getMessage();
+        notice = message + (detail == null || detail.isBlank() ? "." : ": " + detail.replace('\n', ' '));
     }
 
     private void renderSettings(DrawContext c, double mx, double my) {
@@ -547,21 +696,24 @@ public final class LunarModsScreen extends Screen {
         round(c, new Rect(p.x(), p.y(), p.width(), 25), 8, 0x35000000, 3);
         round(c, new Rect(p.x(), p.y() + 25, p.width(), p.height() - 25), 12, 0x20000000, 12);
         fill(c, new Rect(p.x(), p.y() + 24, p.width(), 1), 0x20FFFFFF);
-        text(c, Face.HEADING, spaced(moduleSettingsPage.title()), p.x() + 30, p.y() + 7, -1);
+        text(c, Face.HEADING, fitText(Face.HEADING, spaced(moduleSettingsPage.title()),
+                moduleSettingsLayout.search().x() - p.x() - 38), p.x() + 30, p.y() + 7, -1);
         graphic(c, "icons/settings/arrow-left-32x32.png", new Rect(p.x() + 7, p.y() + 4, 16, 16), 32, 32,
                 moduleSettingsLayout.back().contains(mx, my) ? -1 : 0xC0FFFFFF);
         fill(c, new Rect(p.x(), p.y() + 25, p.width(), 16), 0x15000000);
-        text(c, Face.DESCRIPTION, moduleSettingsPage.description(), p.x() + 6, p.y() + 28.5, -1);
+        text(c, Face.DESCRIPTION, fitText(Face.DESCRIPTION, moduleSettingsPage.description(), p.width() - 12),
+                p.x() + 6, p.y() + 28.5, -1);
         fill(c, new Rect(p.x(), p.y() + 41, p.width(), 1), 0x20FFFFFF);
         Rect reset = moduleSettingsLayout.resetAll();
         graphic(c, "icons/reset-settings-24x24.png", new Rect(reset.x() + 1, reset.y() + 1, 12, 12), 24, 24,
-                reset.contains(mx, my) ? 0xE5FFFFFF : 0xA5FFFFFF);
+                canResetModule() ? reset.contains(mx, my) ? 0xE5FFFFFF : 0xA5FFFFFF : 0x35FFFFFF);
         renderSearch(c);
         enableSettingsScissor(c, moduleSettingsLayout.viewport());
         try {
             for (var group : moduleSettingsLayout.groups()) {
                 if (group.expanded() && group.body() != null) round(c, group.body(), 6, 0x20B0B0B0, 15);
-                text(c, Face.OPTION, group.label(), group.header().x(), group.header().y() + 1.5, -4079426);
+                text(c, Face.OPTION, fitText(Face.OPTION, group.label(), group.header().width() - 20),
+                        group.header().x(), group.header().y() + 1.5, -4079426);
                 c.getMatrices().push();
                 c.getMatrices().translate(group.header().right() - 11, group.header().y() + 7, 0);
                 c.getMatrices().multiply(RotationAxis.POSITIVE_Z.rotationDegrees(group.expanded() ? 90 : 0));
@@ -611,10 +763,14 @@ public final class LunarModsScreen extends Screen {
         if (b.y() > moduleSettingsLayout.viewport().bottom()
                 || (row.expanded() == null ? b.bottom() : row.expanded().bottom()) < moduleSettingsLayout.viewport().y()) return;
         NativeModuleSettings.Option option = row.option();
-        boolean hover = moduleSettingsLayout.viewport().contains(mx, my) && b.contains(mx, my);
-        if (option.kind() == NativeModuleSettings.Kind.ACTION) {
+        boolean enabled = moduleSettingsPage.enabled(option.id());
+        boolean hover = enabled && moduleSettingsLayout.viewport().contains(mx, my) && b.contains(mx, my);
+        if (option.kind() == NativeModuleSettings.Kind.ACTION || option.kind() == NativeModuleSettings.Kind.KEYBIND) {
             framed(c, b, 3, 0, 0x25FFFFFF, hover ? 0x45FFFFFF : 0x18000000);
-            text(c, Face.OPTION, option.label(), b.x() + 8, b.y() + 1.5, -1);
+            String label = option.kind() == NativeModuleSettings.Kind.KEYBIND
+                    ? option.label() + ": " + prettyValue(moduleSettingsPage.value(option.id())) : option.label();
+            text(c, Face.OPTION, fitText(Face.OPTION, label, b.width() - 16), b.x() + 8, b.y() + 1.5, -1);
+            if (!enabled) fill(c, b, 0x88000000);
             return;
         }
         if (option.kind() == NativeModuleSettings.Kind.TOGGLE) {
@@ -628,21 +784,24 @@ public final class LunarModsScreen extends Screen {
             round(c, new Rect(start, b.y() + 2, 20, 10), 5, on ? ENABLED : DISABLED, 15);
             outline(c, new Rect(start + 1, b.y() + 3, 18, 8), 2.5, 0x35FFFFFF);
             centered(c, Face.SWITCH, on ? "ON" : "OFF", start + 10, b.y() + 3, -1);
-            text(c, Face.OPTION, option.label(), b.x() + 36, b.y() + 1.5, -4079426);
+            text(c, Face.OPTION, fitText(Face.OPTION, option.label(), b.width() - 40), b.x() + 36, b.y() + 1.5, -4079426);
+            if (!enabled) fill(c, b, 0x88000000);
             return;
         }
-        text(c, option.kind() == NativeModuleSettings.Kind.COLOR ? Face.COLOR : Face.OPTION,
-                option.label(), b.x(), b.y() + 1.5, -4079426);
-        if (option.kind() == NativeModuleSettings.Kind.TEXT) {
+        Face labelFace = option.kind() == NativeModuleSettings.Kind.COLOR ? Face.COLOR : Face.OPTION;
+        double labelSpace = option.kind() == NativeModuleSettings.Kind.TEXT || option.kind() == NativeModuleSettings.Kind.NUMBER
+                || option.kind() == NativeModuleSettings.Kind.CHOICE ? row.value().x() - b.x() - 5 : b.width() / 3 - 10;
+        text(c, labelFace, fitText(labelFace, option.label(), labelSpace), b.x(), b.y() + 1.5, -4079426);
+        if (option.kind() == NativeModuleSettings.Kind.TEXT || option.kind() == NativeModuleSettings.Kind.NUMBER) {
             Rect field = row.value();
             boolean editing = option.id().equals(editingId);
             framed(c, field, 3, 0, 0x25FFFFFF, editing ? 0x35FFFFFF : hover ? 0x30FFFFFF : 0x18000000);
-            String shown = editing ? valueField.getText() + ((System.currentTimeMillis() / 500) % 2 == 0 ? "_" : "")
-                    : String.valueOf(moduleSettingsPage.value(option.id()));
-            text(c, Face.VALUE, shown, field.x() + 4, field.y() + 6 - fontHeight(Face.VALUE) / 2 - 2, 0x90FFFFFF);
+            if (editing) renderEditableValue(c, Face.VALUE, field);
+            else text(c, Face.VALUE, fitText(Face.VALUE, String.valueOf(moduleSettingsPage.value(option.id())), field.width() - 8),
+                    field.x() + 4, field.y() + 6 - fontHeight(Face.VALUE) / 2 - 2, 0xB0FFFFFF);
         } else if (option.kind() == NativeModuleSettings.Kind.SLIDER) {
             double value = ((Number) moduleSettingsPage.value(option.id())).doubleValue();
-            renderModuleValue(c, row, formatNativeValue(value), false);
+            renderModuleValue(c, row, formatNativeValue(value));
             Rect track = row.control();
             fill(c, new Rect(track.x(), track.y() + 5.25, track.width(), 3.5), -15066341);
             double fraction = option.max() == option.min() ? 0 : Math.clamp((value - option.min()) / (option.max() - option.min()), 0, 1);
@@ -651,31 +810,64 @@ public final class LunarModsScreen extends Screen {
             outline(c, new Rect(x - 14.0 / 3 + 1, track.y() + 7 - 14.0 / 3 + 1,
                     28.0 / 3 - 2, 28.0 / 3 - 2), 14.0 / 3, 0x24FFFFFF);
         } else if (option.kind() == NativeModuleSettings.Kind.CHOICE) {
-            renderModuleValue(c, row, prettyValue(moduleSettingsPage.value(option.id())), false);
             framed(c, row.value(), 3, 0, 0x25FFFFFF, hover ? 0x30FFFFFF : 0x18000000);
-        } else {
+            renderModuleValue(c, row, prettyValue(moduleSettingsPage.value(option.id())));
+        } else if (option.kind() == NativeModuleSettings.Kind.COLOR) {
             int color = ((Number) moduleSettingsPage.value(option.id())).intValue();
-            renderModuleValue(c, row, String.format(java.util.Locale.ROOT, "%08X", color), false);
+            renderModuleValue(c, row, "#" + String.format(java.util.Locale.ROOT, "%08x", color));
             round(c, row.control(), 8, color, 15);
             outline(c, new Rect(row.control().x() + 1, row.control().y() + 1, 8, 8), 3, 0xAFFFFFFF);
             if (row.expanded() != null) renderModuleColor(c, row, color);
         }
-        if (row.reset() != null && !sameValue(moduleSettingsPage.value(option.id()), moduleSettingsPage.defaultValue(option.id()))) {
+        if (enabled && moduleSettingsPage.canReset(option.id()) && row.reset() != null
+                && !sameValue(moduleSettingsPage.value(option.id()), moduleSettingsPage.defaultValue(option.id()))) {
             Rect reset = row.reset();
             graphic(c, "icons/settings/reset-16x16.png", option.kind() == NativeModuleSettings.Kind.COLOR
                             ? new Rect(reset.x() + 2, reset.y() + 4, 6, 6) : reset, 16, 16,
                     reset.contains(mx, my) ? 0xE5FFFFFF : 0xA5FFFFFF);
         }
+        if (!enabled) fill(c, new Rect(b.x(), b.y(), b.width(), b.height() + (row.expanded() == null ? 0 : row.expanded().height())), 0x88000000);
     }
 
-    private void renderModuleValue(DrawContext c, NativeModuleSettingsLayout.Row row, String shown, boolean editing) {
+    private void renderModuleValue(DrawContext c, NativeModuleSettingsLayout.Row row, String shown) {
         Rect r = row.value();
         if (r == null) return;
-        text(c, row.option().kind() == NativeModuleSettings.Kind.COLOR ? Face.COLOR : Face.VALUE, shown,
-                row.option().kind() == NativeModuleSettings.Kind.COLOR ? r.x()
-                        : row.bounds().x() + row.bounds().width() / 3 - 8 - textWidth(Face.VALUE, shown),
-                row.bounds().y() + (row.option().kind() == NativeModuleSettings.Kind.COLOR ? 2.5 : 7 - fontHeight(Face.VALUE) / 2 - 2),
-                row.option().kind() == NativeModuleSettings.Kind.COLOR ? -2134785858 : 0x90FFFFFF);
+        Face face = row.option().kind() == NativeModuleSettings.Kind.COLOR ? Face.COLOR : Face.VALUE;
+        if (row.option().id().equals(editingId)) {
+            framed(c, r, 2, 0, 0x60FFFFFF, 0x60000000);
+            renderEditableValue(c, face, r);
+        } else text(c, face, fitText(face, shown, r.width() - 8), r.x() + 4,
+                r.y() + (r.height() - fontHeight(face)) / 2 - 2, 0xB0FFFFFF);
+    }
+
+    private boolean canResetModule() {
+        return moduleSettingsPage.options().stream().filter(option -> option.kind() != NativeModuleSettings.Kind.ACTION
+                        && option.kind() != NativeModuleSettings.Kind.KEYBIND)
+                .anyMatch(option -> moduleSettingsPage.canReset(option.id()));
+    }
+
+    /** Keep the cursor and selection visible even when a setting contains a long string. */
+    private void renderEditableValue(DrawContext c, Face face, Rect field) {
+        String value = valueField.getText();
+        int cursor = Math.min(valueField.getCursor(), value.length());
+        valueStart = Math.min(valueStart, cursor);
+        double space = Math.max(1, field.width() - 8);
+        while (valueStart < cursor && textWidth(face, value.substring(valueStart, cursor)) > space) valueStart++;
+        while (valueStart > 0 && textWidth(face, value.substring(valueStart - 1, cursor)) <= space) valueStart--;
+        int end = valueStart;
+        while (end < value.length() && textWidth(face, value.substring(valueStart, end + 1)) <= space) end++;
+        String selected = valueField.getSelectedText();
+        if (!selected.isEmpty()) {
+            int selectionStart = value.startsWith(selected, cursor) ? cursor : cursor - selected.length();
+            int selectionEnd = Math.min(end, selectionStart + selected.length());
+            selectionStart = Math.max(valueStart, selectionStart);
+            if (selectionEnd > selectionStart) fill(c, new Rect(field.x() + 4 + textWidth(face, value.substring(valueStart, selectionStart)),
+                    field.y() + 1, textWidth(face, value.substring(selectionStart, selectionEnd)), field.height() - 2), 0x805788D2);
+        }
+        text(c, face, value.substring(valueStart, end), field.x() + 4, field.y() + (field.height() - fontHeight(face)) / 2 - 2, -1);
+        if (System.currentTimeMillis() / 500 % 2 == 0)
+            fill(c, new Rect(field.x() + 4 + textWidth(face, value.substring(valueStart, cursor)), field.y() + 2, .5,
+                    Math.max(1, field.height() - 4)), -1);
     }
 
     private void renderModuleColor(DrawContext c, NativeModuleSettingsLayout.Row row, int argb) {
@@ -706,12 +898,19 @@ public final class LunarModsScreen extends Screen {
     }
 
     private static boolean sameValue(Object a, Object b) {
-        if (a instanceof Number left && b instanceof Number right) return Double.compare(left.doubleValue(), right.doubleValue()) == 0;
+        if (a instanceof Number left && b instanceof Number right) {
+            try { return new java.math.BigDecimal(left.toString()).compareTo(new java.math.BigDecimal(right.toString())) == 0; }
+            catch (NumberFormatException ignored) { return Objects.equals(a, b); }
+        }
         return Objects.equals(a, b);
     }
 
     private static String formatNativeValue(double value) {
         return java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString();
+    }
+
+    private static String encodedNumber(Number number) {
+        return number instanceof java.math.BigDecimal decimal ? decimal.stripTrailingZeros().toPlainString() : number.toString();
     }
 
     private static String prettyValue(Object value) {
@@ -781,15 +980,14 @@ public final class LunarModsScreen extends Screen {
         Face face = row.option().kind() == NativeFpsSettings.Kind.COLOR ? Face.COLOR : Face.VALUE;
         if (editing) {
             fill(c, r, 0x60000000); outline(c, r, 1, 0x60FFFFFF);
-            shown = valueField.getText();
+            renderEditableValue(c, face, r);
+            return;
         }
         if (row.option().kind() == NativeFpsSettings.Kind.COLOR && !editing) shown = "#" + shown.toLowerCase(java.util.Locale.ROOT);
         text(c, face, shown, row.option().kind() == NativeFpsSettings.Kind.COLOR ? r.x()
                         : row.bounds().x() + row.bounds().width() / 3 - 8 - textWidth(face, shown),
                 row.bounds().y() + (row.option().kind() == NativeFpsSettings.Kind.COLOR ? 2.5 : 7 - fontHeight(face) / 2 - 2),
                 editing ? -1 : row.option().kind() == NativeFpsSettings.Kind.COLOR ? -2134785858 : 0x90FFFFFF);
-        if (editing && System.currentTimeMillis() / 500 % 2 == 0)
-            fill(c, new Rect(r.right() - 1, r.y() + 2, .5, 8), -1);
     }
 
     private static boolean defaultValue(HudSettings settings, String id) {
@@ -876,23 +1074,38 @@ public final class LunarModsScreen extends Screen {
             case RESET_OPTION -> "Reset this setting";
             case EXPAND_GROUP -> expandedGroups.contains(hit.id()) ? "Collapse settings" : "Expand settings";
             case COLOR_PRESET -> "Apply color preset";
-            case VALUE -> hit.id().endsWith("Color") ? "Edit AARRGGBB hex; Enter to save, Esc to cancel" : "Type a number; Enter to save, Esc to cancel";
+            case VALUE -> NativeFpsSettings.option(hit.id()).kind() == NativeFpsSettings.Kind.COLOR
+                    ? "Edit AARRGGBB hex; Enter to save, Esc to cancel" : "Type a number; Enter to save, Esc to cancel";
             default -> null;
         };
     }
 
     private String moduleSettingsTooltip(double x, double y) {
         var hit = moduleSettingsHitTest(x, y);
+        var option = moduleOption(hit.id());
+        if (option != null && !moduleSettingsPage.enabled(option.id()))
+            return option.id().startsWith("context:") ? option.label() : option.label() + " is unavailable";
         return switch (hit.target()) {
-            case BACK -> "Back to mods";
-            case RESET_ALL -> "Reset " + moduleSettingsPage.title() + " settings to defaults";
-            case RESET_OPTION -> "Reset this setting";
-            case EXPAND_GROUP -> moduleExpandedGroups.contains(hit.id()) ? "Collapse settings" : "Expand settings";
-            case ACTION -> "Run action";
-            case VALUE -> hit.id() == null ? null : "Edit value; Enter to save, Esc to cancel";
+            case BACK -> settingsAncestors.isEmpty() ? "Back to mods" : "Back to previous settings";
+            case RESET_ALL -> canResetModule() ? "Reset " + moduleSettingsPage.title() + " settings to defaults" : "This editor uses its own save controls";
+            case RESET_OPTION -> moduleSettingsPage.canReset(hit.id()) ? "Reset this setting" : null;
+            case EXPAND_GROUP -> moduleSettingsLayout.groups().stream().anyMatch(group -> group.id().equals(hit.id()) && group.expanded())
+                    ? "Collapse settings" : "Expand settings";
+            case ACTION -> option == null ? "Run action" : option.kind() == NativeModuleSettings.Kind.KEYBIND ? "Click, then press a key" : option.label();
+            case OPTION -> option != null && option.kind() == NativeModuleSettings.Kind.CHOICE
+                    ? "Click: next · Shift+click: previous · " + String.join(", ", option.choices()) : option == null ? null : option.label();
+            case VALUE -> option == null ? null : option.kind() == NativeModuleSettings.Kind.COLOR
+                    ? "Edit AARRGGBB hex; Enter to save, Esc to cancel" : option.label() + "; Enter to apply, Esc to cancel";
             case COLOR_PRESET -> "Apply color preset";
             default -> null;
         };
+    }
+
+    private NativeModuleSettings.Option moduleOption(String id) {
+        if (id == null || moduleSettingsPage == null) return null;
+        return moduleSettingsPage.options().stream().filter(option -> option.id().equals(id)).findFirst()
+                .orElseGet(() -> moduleSettingsLayout == null ? null : moduleSettingsLayout.row(id)
+                        .map(NativeModuleSettingsLayout.Row::option).orElse(null));
     }
 
     private boolean settingsClicked(double x, double y) {
@@ -926,8 +1139,11 @@ public final class LunarModsScreen extends Screen {
             case VALUE -> {
                 editingId = hit.id();
                 var settings = RenderHudClient.instance().settings();
-                valueField.setText(editingId.endsWith("Color") ? String.format(java.util.Locale.ROOT, "%08X", NativeFpsSettings.colorValue(settings, editingId))
+                valueField.setMaxLength(128);
+                valueField.setText(NativeFpsSettings.option(editingId).kind() == NativeFpsSettings.Kind.COLOR
+                        ? String.format(java.util.Locale.ROOT, "%08X", NativeFpsSettings.colorValue(settings, editingId))
                         : java.math.BigDecimal.valueOf(NativeFpsSettings.numberValue(settings, editingId)).stripTrailingZeros().toPlainString());
+                valueStart = 0;
                 valueField.setFocused(true); valueField.setCursorToEnd(false); valueField.setSelectionStart(0);
             }
             case OPTION -> {
@@ -960,12 +1176,20 @@ public final class LunarModsScreen extends Screen {
 
     private boolean moduleSettingsClicked(double x, double y) {
         var hit = moduleSettingsHitTest(x, y);
-        if (hit.target() == NativeModuleSettingsLayout.Target.VALUE && hit.id().equals(editingId)) return true;
+        var option = moduleOption(hit.id());
+        if (option != null && !moduleSettingsPage.enabled(option.id())) return true;
+        if (hit.target() == NativeModuleSettingsLayout.Target.RESET_OPTION && !moduleSettingsPage.canReset(hit.id())) return true;
+        if (hit.target() == NativeModuleSettingsLayout.Target.VALUE && hit.id().equals(editingId)) {
+            var row = moduleSettingsLayout.row(hit.id()).orElse(null);
+            if (row != null) positionValueCursor(row.value(), layout.transform().logicalX(x),
+                    option.kind() == NativeModuleSettings.Kind.COLOR ? Face.COLOR : Face.VALUE);
+            return true;
+        }
         if (!commitValue()) return true;
         searchField.setFocused(hit.target() == NativeModuleSettingsLayout.Target.SEARCH);
         double mx = layout.transform().logicalX(x), my = layout.transform().logicalY(y);
         switch (hit.target()) {
-            case BACK -> showSettings(false);
+            case BACK -> backSettings();
             case SEARCH -> {
                 int cursor = searchStart;
                 double local = mx - moduleSettingsLayout.search().x() - 16;
@@ -973,54 +1197,59 @@ public final class LunarModsScreen extends Screen {
                 searchField.setCursor(cursor, hasShiftDown());
             }
             case RESET_ALL -> {
-                try { moduleSettingsPage.resetAll(); notice = null; rebuildSettings(); }
-                catch (RuntimeException failure) { notice = "Could not save " + moduleSettingsPage.title() + " settings."; }
+                if (canResetModule()) {
+                    try { invokePageInteraction(moduleSettingsPage::resetAll); notice = null; }
+                    catch (RuntimeException failure) { settingFailure("Could not reset settings", failure); }
+                }
             }
             case RESET_OPTION -> {
-                try { moduleSettingsPage.reset(hit.id()); notice = null; rebuildSettings(); }
-                catch (RuntimeException failure) { notice = "Invalid setting value."; }
+                try { invokePageInteraction(() -> moduleSettingsPage.reset(hit.id())); notice = null; }
+                catch (RuntimeException failure) { settingFailure("Could not reset setting", failure); }
             }
             case EXPAND_GROUP -> {
-                if (!moduleExpandedGroups.remove(hit.id())) moduleExpandedGroups.add(hit.id());
+                boolean expanded = moduleSettingsLayout.groups().stream().anyMatch(group -> group.id().equals(hit.id()) && group.expanded());
+                moduleExpandedGroups.remove(hit.id());
+                moduleExpandedGroups.remove("!" + hit.id());
+                moduleExpandedGroups.add(expanded ? "!" + hit.id() : hit.id());
                 rebuildSettings();
             }
             case ACTION -> {
-                try { moduleSettingsPage.performAction(hit.id()); notice = null; }
-                catch (RuntimeException failure) { notice = "Action is unavailable in this local runtime."; }
+                awaitingEditor = true;
+                nestedOwner = new WeakReference<>(this);
+                try { invokePageInteraction(() -> moduleSettingsPage.performAction(hit.id())); notice = null; }
+                catch (RuntimeException failure) { settingFailure("Could not run action", failure); }
             }
             case VALUE -> {
+                if (option == null) return true;
                 editingId = hit.id();
                 Object value = moduleSettingsPage.value(editingId);
-                var textOption = moduleSettingsPage.options().stream().filter(item -> item.id().equals(hit.id())
-                        && item.kind() == NativeModuleSettings.Kind.TEXT).findFirst();
-                valueField.setMaxLength(textOption.map(item -> (int) item.max()).orElse(32));
-                valueField.setText(value instanceof Number number ? formatNativeValue(number.doubleValue())
+                valueField.setMaxLength(option.kind() == NativeModuleSettings.Kind.TEXT ? (int) option.max() : 1024);
+                valueField.setText(value instanceof Number number ? encodedNumber(number)
                         : value instanceof String raw ? raw : prettyValue(value));
-                if (value instanceof Number number && hit.id().toLowerCase(Locale.ROOT).contains("color"))
+                if (value instanceof Number number && option.kind() == NativeModuleSettings.Kind.COLOR)
                     valueField.setText(String.format(Locale.ROOT, "%08X", number.intValue()));
+                valueStart = 0;
                 valueField.setFocused(true); valueField.setCursorToEnd(false); valueField.setSelectionStart(0);
             }
             case OPTION -> {
-                var option = moduleSettingsPage.options().stream().filter(item -> item.id().equals(hit.id())).findFirst().orElseThrow();
+                if (option == null) return true;
                 if (option.kind() == NativeModuleSettings.Kind.TOGGLE) {
                     boolean next = !Boolean.TRUE.equals(moduleSettingsPage.value(hit.id()));
-                    try { moduleSettingsPage.update(hit.id(), Boolean.toString(next)); notice = null; rebuildSettings(); }
-                    catch (RuntimeException failure) { notice = "Could not save setting."; }
+                    changeModuleSetting(hit.id(), Boolean.toString(next));
                 } else if (option.kind() == NativeModuleSettings.Kind.CHOICE) {
                     List<String> choices = option.choices();
-                    String current = prettyValue(moduleSettingsPage.value(hit.id())).replace(' ', '_');
-                    int index = 0;
-                    for (int i = 0; i < choices.size(); i++) if (choices.get(i).equalsIgnoreCase(current)) index = i;
-                    try { moduleSettingsPage.update(hit.id(), choices.get((index + 1) % choices.size())); notice = null; rebuildSettings(); }
-                    catch (RuntimeException failure) { notice = "Could not save setting."; }
-                } else {
+                    Object value = moduleSettingsPage.value(hit.id());
+                    String current = value instanceof Enum<?> enumValue ? enumValue.name() : String.valueOf(value);
+                    int index = choices.indexOf(current);
+                    if (index < 0) for (int i = 0; i < choices.size(); i++) if (choices.get(i).equalsIgnoreCase(current)) { index = i; break; }
+                    changeModuleSetting(hit.id(), choices.get(Math.floorMod(index + (hasShiftDown() ? -1 : 1), choices.size())));
+                } else if (option.kind() == NativeModuleSettings.Kind.COLOR) {
                     expandedColor = hit.id().equals(expandedColor) ? null : hit.id(); rebuildSettings();
                 }
             }
             case SLIDER, COLOR_SV, COLOR_HUE, COLOR_ALPHA -> { dragging = null; moduleDragging = hit; moduleDragSetting(mx, my); }
             case COLOR_PRESET -> {
-                try { moduleSettingsPage.update(hit.id(), String.format(Locale.ROOT, "%08X", PRESETS[hit.index()])); rebuildSettings(); }
-                catch (RuntimeException failure) { notice = "Could not save color."; }
+                changeModuleSetting(hit.id(), String.format(Locale.ROOT, "%08X", PRESETS[hit.index()]));
             }
             case NONE -> {
                 if (moduleSettingsLayout.maxScroll() > 0 && moduleSettingsLayout.scrollbar().contains(mx, my)) {
@@ -1035,6 +1264,18 @@ public final class LunarModsScreen extends Screen {
             default -> { }
         }
         return true;
+    }
+
+    private void positionValueCursor(Rect field, double x, Face face) {
+        String value = valueField.getText();
+        int cursor = Math.min(valueStart, value.length());
+        while (cursor < value.length() && textWidth(face, value.substring(valueStart, cursor + 1)) < x - field.x() - 4) cursor++;
+        valueField.setCursor(cursor, hasShiftDown());
+    }
+
+    private boolean changeModuleSetting(String id, String encoded) {
+        try { invokePageInteraction(() -> moduleSettingsPage.update(id, encoded)); notice = null; return true; }
+        catch (RuntimeException failure) { settingFailure("Invalid value or setting could not be saved", failure); return false; }
     }
 
     /**
@@ -1082,15 +1323,15 @@ public final class LunarModsScreen extends Screen {
         try {
             if (moduleSettingsPage != null) {
                 String id = editingId;
-                boolean text = moduleSettingsPage.options().stream()
-                        .anyMatch(item -> item.id().equals(id) && item.kind() == NativeModuleSettings.Kind.TEXT);
-                moduleSettingsPage.update(editingId, text ? valueField.getText() : encoded);
+                var option = moduleOption(id);
+                if (option == null || !moduleSettingsPage.enabled(id)) { editingId = null; valueField.setFocused(false); return true; }
+                if (!changeModuleSetting(id, option.kind() == NativeModuleSettings.Kind.TEXT ? valueField.getText() : encoded)) return false;
                 valueField.setMaxLength(32);
                 editingId = null; valueField.setFocused(false); notice = null; rebuildSettings(); return true;
             }
-            if (editingId.endsWith("Color")) encoded = NativeFpsSettings.colorPatch(encoded);
+            if (NativeFpsSettings.option(editingId).kind() == NativeFpsSettings.Kind.COLOR) encoded = NativeFpsSettings.colorPatch(encoded);
             if (!changeSetting(editingId, encoded, false)) return false;
-        } catch (IllegalArgumentException failure) { notice = "Invalid color. Use AARRGGBB or RRGGBB."; return false; }
+        } catch (RuntimeException failure) { settingFailure("Invalid value or setting could not be saved", failure); return false; }
         editingId = null; valueField.setFocused(false); return true;
     }
 
@@ -1131,6 +1372,7 @@ public final class LunarModsScreen extends Screen {
         if (moduleDragging == null) return;
         var row = moduleSettingsLayout.row(moduleDragging.id()).orElse(null);
         if (row == null) { moduleDragging = null; return; }
+        if (!moduleSettingsPage.enabled(row.option().id())) { moduleDragging = null; return; }
         try {
             if (moduleDragging.target() == NativeModuleSettingsLayout.Target.SLIDER) {
                 var option = row.option();
@@ -1161,12 +1403,12 @@ public final class LunarModsScreen extends Screen {
             notice = null;
             rebuildSettings();
         } catch (RuntimeException failure) {
-            notice = "Invalid setting value.";
+            settingFailure("Invalid value or setting could not be saved", failure);
         }
     }
 
     @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
-        if (settingsOpen && button == 0 && (dragging != null || draggingScrollbar)) {
+        if (settingsOpen && moduleSettingsPage == null && button == 0 && (dragging != null || draggingScrollbar)) {
             if (draggingScrollbar) dragScrollbar(layout.transform().logicalY(y));
             else dragSetting(layout.transform().logicalX(x), layout.transform().logicalY(y));
             return true;
@@ -1180,11 +1422,8 @@ public final class LunarModsScreen extends Screen {
     }
 
     @Override public boolean mouseReleased(double x, double y, int button) {
-        if (button == 0 && (dragging != null || draggingScrollbar)) {
-            dragging = null; draggingScrollbar = false; return true;
-        }
-        if (button == 0 && (moduleDragging != null || draggingScrollbar)) {
-            moduleDragging = null; draggingScrollbar = false; return true;
+        if (button == 0 && (dragging != null || moduleDragging != null || draggingScrollbar)) {
+            dragging = null; moduleDragging = null; draggingScrollbar = false; return true;
         }
         return super.mouseReleased(x, y, button);
     }
@@ -1209,6 +1448,12 @@ public final class LunarModsScreen extends Screen {
     }
 
     @Override public boolean mouseClicked(double x, double y, int button) {
+        if (settingsOpen && editingId == null && moduleSettingsPage != null) {
+            boolean[] handled = {false};
+            try { invokePageInteraction(() -> handled[0] = moduleSettingsPage.mousePressed(button)); }
+            catch (RuntimeException failure) { settingFailure("Could not save mouse binding", failure); return true; }
+            if (handled[0]) return true;
+        }
         if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT || layout == null) return false;
         if (!settingsOpen && MODULE_CATALOG.contains(layout.transform().logicalX(x), layout.transform().logicalY(y))) {
             RenderHudClient.instance().openSettingsCatalog(this); return true;
@@ -1219,7 +1464,7 @@ public final class LunarModsScreen extends Screen {
         searchField.setFocused(hit.target() == Target.SEARCH);
         switch (hit.target()) {
             case CLOSE -> close();
-            case SETTINGS_TAB -> showSettings(true);
+            case SETTINGS_TAB -> openFpsSettings();
             case FPS_SETTINGS -> openFpsSettings();
             case CARD_SETTINGS -> routeModuleSettings(hit.modId());
             case EDIT_HUD -> openHudEditor.run();
@@ -1333,13 +1578,19 @@ public final class LunarModsScreen extends Screen {
 
     @Override public boolean keyPressed(int key, int scanCode, int modifiers) {
         if (editingId != null) {
-            if (key == GLFW.GLFW_KEY_ESCAPE) { editingId = null; return true; }
+            if (key == GLFW.GLFW_KEY_ESCAPE) { editingId = null; valueField.setFocused(false); return true; }
             if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == GLFW.GLFW_KEY_TAB) {
                 commitValue(); return true;
             }
             return valueField.keyPressed(key, scanCode, modifiers);
         }
-        if (key == GLFW.GLFW_KEY_ESCAPE) { if (settingsOpen) showSettings(false); else close(); return true; }
+        if (settingsOpen && moduleSettingsPage != null) {
+            boolean[] handled = {false};
+            try { invokePageInteraction(() -> handled[0] = moduleSettingsPage.keyPressed(key, scanCode, modifiers)); }
+            catch (RuntimeException failure) { settingFailure("Could not apply key", failure); return true; }
+            if (handled[0]) { suppressCapturedCharacter = true; return true; }
+        }
+        if (key == GLFW.GLFW_KEY_ESCAPE) { if (settingsOpen) backSettings(); else close(); return true; }
         if ((key == GLFW.GLFW_KEY_F && hasControlDown()) || key == GLFW.GLFW_KEY_TAB) {
             searchField.setFocused(true);
             return true;
@@ -1356,13 +1607,25 @@ public final class LunarModsScreen extends Screen {
     }
 
     @Override public boolean charTyped(char chr, int modifiers) {
+        if (suppressCapturedCharacter) { suppressCapturedCharacter = false; return true; }
         if (Character.isISOControl(chr)) return false;
         if (editingId != null) return valueField.charTyped(chr, modifiers);
         searchField.setFocused(true);
         return searchField.charTyped(chr, modifiers);
     }
 
-    @Override public void close() { if (commitValue()) client.setScreen(parent); }
+    @Override public void close() {
+        if (commitValue()) {
+            if (moduleSettingsPage instanceof LunarWidgetSettingsPage widgetPage) {
+                try { invokePageInteraction(widgetPage::closeEditor); }
+                catch (RuntimeException failure) { settingFailure("Could not close editor", failure); return; }
+                if (moduleSettingsPage == widgetPage && client.currentScreen == this) return;
+            }
+            if (nestedOwner.get() == this) nestedOwner.clear();
+            awaitingEditor = false;
+            client.setScreen(parent);
+        }
+    }
     @Override public boolean shouldPause() { return true; }
     @Override public void renderBackground(DrawContext context, int x, int y, float delta) { }
     @Override public void removed() { releaseFonts(); }
@@ -1422,6 +1685,21 @@ public final class LunarModsScreen extends Screen {
     private double textWidth(Face face, String value) {
         Atlas atlas = fonts.get(face);
         return atlas == null ? textRenderer.getWidth(value) * face.size / 18 : atlas.width(value);
+    }
+
+    private String fitText(Face face, String value, double maxWidth) {
+        if (value == null || maxWidth <= 0) return "";
+        String singleLine = value.replace('\n', ' ').replace('\r', ' ');
+        if (textWidth(face, singleLine) <= maxWidth) return singleLine;
+        String suffix = "…";
+        if (textWidth(face, suffix) > maxWidth) return "";
+        int low = 0, high = singleLine.length();
+        while (low < high) {
+            int middle = (low + high + 1) / 2;
+            if (textWidth(face, singleLine.substring(0, middle) + suffix) <= maxWidth) low = middle;
+            else high = middle - 1;
+        }
+        return singleLine.substring(0, low) + suffix;
     }
 
     private double fontHeight(Face face) {

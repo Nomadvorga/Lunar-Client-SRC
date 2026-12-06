@@ -73,6 +73,8 @@ public final class NativeModuleSettingsLayout {
         scrollbar = new Rect(panel.right() - 6, viewport.y(), 4, viewport.height());
 
         String needle = ModBrowserLayout.normalizeQuery(query);
+        Set<String> activeGroups = needle.isEmpty() ? expandedGroups : expandedGroups.stream()
+                .filter(id -> !id.startsWith("!")).collect(java.util.stream.Collectors.toSet());
         List<NativeModuleSettings.Node> sourceNodes = page.nodes();
         boolean structured = page.structured() || sourceNodes.stream().anyMatch(node -> node instanceof NativeModuleSettings.Group
                 || node instanceof NativeModuleSettings.Action);
@@ -82,7 +84,7 @@ public final class NativeModuleSettingsLayout {
         double y = viewport.y();
         if (structured) {
             List<NativeModuleSettings.Node> visible = filter(sourceNodes, page, needle);
-            y += packNodes(visible, page, expandedColor, expandedGroups, rawRows, rawGroups, rawSections,
+            y += packNodes(visible, page, expandedColor, activeGroups, rawRows, rawGroups, rawSections,
                     y, labelWidth, false);
         } else {
             List<NativeModuleSettings.Option> visible = page.options().stream()
@@ -136,8 +138,9 @@ public final class NativeModuleSettingsLayout {
             } else if (node instanceof NativeModuleSettings.Group group) {
                 List<NativeModuleSettings.Node> children = filter(group.children(), page, needle);
                 if (needle.isEmpty() || ownMatch || !children.isEmpty()) {
-                    result.add(new NativeModuleSettings.Group(group.id(), group.label(), children,
-                            group.expandedByDefault(), group.visibleWhen()));
+                    result.add(new NativeModuleSettings.Group(group.id(), group.label(),
+                            ownMatch ? filter(group.children(), page, "") : children,
+                            !needle.isEmpty() || group.expandedByDefault(), group.visibleWhen()));
                 }
             }
         }
@@ -173,10 +176,10 @@ public final class NativeModuleSettingsLayout {
                 Rect bounds = new Rect(ModBrowserLayout.CONTENT.x() + (nested ? 4 : 0), y + offset,
                         width, groupHeight(group, page, expandedColor, expandedGroups, labelWidth));
                 Rect header = new Rect(bounds.x(), bounds.y(), bounds.width(), ROW_HEIGHT);
-                boolean expanded = expandedGroups.contains(group.id()) || group.expandedByDefault();
+                 boolean expanded = expanded(group, expandedGroups);
                 Rect body = expanded ? new Rect(bounds.x(), bounds.y() + 15, bounds.width() - 2, bounds.height() - 15) : null;
                 groups.add(new Group(group.id(), group.label(), bounds, header, body, expanded));
-                if (expanded) offset += 15 + packNodes(group.children(), page, expandedColor, expandedGroups,
+                if (expanded) offset += 21 + packNodes(group.children(), page, expandedColor, expandedGroups,
                         rows, groups, sections, y + offset + 17, labelWidth, true);
                 else offset += ROW_HEIGHT;
                 continue;
@@ -206,7 +209,7 @@ public final class NativeModuleSettingsLayout {
     private static double groupHeight(NativeModuleSettings.Group group, NativeModuleSettings.Page page,
                                       String expandedColor, Set<String> expandedGroups,
                                       ToDoubleFunction<String> labelWidth) {
-        if (!expandedGroups.contains(group.id()) && !group.expandedByDefault()) return ROW_HEIGHT;
+        if (!expanded(group, expandedGroups)) return ROW_HEIGHT;
         double height = packHeight(filter(group.children(), page, ""), page, expandedColor, expandedGroups, labelWidth);
         return 21 + height;
     }
@@ -265,7 +268,7 @@ public final class NativeModuleSettingsLayout {
     private static Row createRow(NativeModuleSettings.Option option, Rect allocation,
                                  NativeModuleSettings.Page page, String expandedColor,
                                  ToDoubleFunction<String> labelWidth) {
-        if (option.kind() == NativeModuleSettings.Kind.ACTION) {
+        if (option.kind() == NativeModuleSettings.Kind.ACTION || option.kind() == NativeModuleSettings.Kind.KEYBIND) {
             return new Row(option, allocation, allocation, null, null, null);
         }
         if (option.kind() == NativeModuleSettings.Kind.TOGGLE) {
@@ -279,8 +282,10 @@ public final class NativeModuleSettingsLayout {
                     option.id().equals(expandedColor) ? new Rect(allocation.x(), allocation.bottom(),
                             allocation.width(), COLOR_EXTRA_HEIGHT) : null);
         }
-        if (option.kind() == NativeModuleSettings.Kind.TEXT) {
-            Rect field = new Rect(allocation.right() - 86, allocation.y() + 1, 74, 12);
+        if (option.kind() == NativeModuleSettings.Kind.TEXT || option.kind() == NativeModuleSettings.Kind.NUMBER
+                || option.kind() == NativeModuleSettings.Kind.CHOICE) {
+            double fieldWidth = option.kind() == NativeModuleSettings.Kind.NUMBER ? 94 : 148;
+            Rect field = new Rect(allocation.right() - fieldWidth - 12, allocation.y() + 1, fieldWidth, 12);
             return new Row(option, allocation, field, field,
                     new Rect(allocation.right() - 9, allocation.y() + 3, 8, 8), null);
         }
@@ -309,6 +314,10 @@ public final class NativeModuleSettingsLayout {
             return BigDecimal.valueOf(number.doubleValue()).stripTrailingZeros().toPlainString();
         }
         return String.valueOf(value);
+    }
+
+    private static boolean expanded(NativeModuleSettings.Group group, Set<String> groups) {
+        return !groups.contains("!" + group.id()) && (groups.contains(group.id()) || group.expandedByDefault());
     }
 
     private static Rect shifted(Rect rect, double scroll) {
@@ -356,7 +365,11 @@ public final class NativeModuleSettingsLayout {
         for (Row row : rows) {
             String id = row.option().id();
             if (row.reset() != null && row.reset().contains(x, y)) return new Hit(Target.RESET_OPTION, id);
+            if (row.option().kind() == NativeModuleSettings.Kind.CHOICE && row.bounds().contains(x, y))
+                return new Hit(Target.OPTION, id);
             if (row.value() != null && row.value().contains(x, y)) return new Hit(Target.VALUE, id);
+            if ((row.option().kind() == NativeModuleSettings.Kind.TEXT || row.option().kind() == NativeModuleSettings.Kind.NUMBER)
+                    && row.bounds().contains(x, y)) return new Hit(Target.VALUE, id);
             if (row.option().kind() == NativeModuleSettings.Kind.SLIDER && row.control().contains(x, y))
                 return new Hit(Target.SLIDER, id);
             // The native value control is visually wider than the slider track.  Keep the
@@ -366,7 +379,8 @@ public final class NativeModuleSettingsLayout {
                 return new Hit(Target.SLIDER, id);
             if (row.option().kind() == NativeModuleSettings.Kind.TOGGLE && row.control().contains(x, y))
                 return new Hit(Target.OPTION, id);
-            if (row.option().kind() == NativeModuleSettings.Kind.ACTION && row.bounds().contains(x, y))
+            if ((row.option().kind() == NativeModuleSettings.Kind.ACTION || row.option().kind() == NativeModuleSettings.Kind.KEYBIND)
+                    && row.bounds().contains(x, y))
                 return new Hit(Target.ACTION, id);
             if (row.option().kind() == NativeModuleSettings.Kind.CHOICE && row.bounds().contains(x, y))
                 return new Hit(Target.OPTION, id);

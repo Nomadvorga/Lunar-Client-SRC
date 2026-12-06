@@ -21,6 +21,9 @@ const files = ['src/client/java/dev/renderhud/inventorypack', 'src/client/java/d
   'src/main/java/dev/renderhud/deobfuscated',
   'src/client/java/dev/renderhud/client/HudEditorScreen.java', 'src/client/java/dev/renderhud/client/HudEditorElements.java',
   'src/client/java/dev/renderhud/client/RenderHudClient.java', 'src/client/java/dev/renderhud/client/LocalHudClientRuntime.java',
+  'src/client/java/dev/renderhud/client/LunarModsScreen.java', 'src/client/java/dev/renderhud/client/LunarWidgetSettingsPage.java',
+  'src/client/java/dev/renderhud/client/LunarSettingsEvidence.java', 'src/client/java/dev/renderhud/client/MenuController.java',
+  'src/main/java/dev/renderhud/menu/NativeModuleSettings.java', 'src/main/java/dev/renderhud/menu/NativeModuleSettingsLayout.java',
   'src/client/java/dev/renderhud/client/mixin']
   .flatMap(dir => walk(path.join(root, dir))).filter(file => file.endsWith('.java')).sort().map(file => {
     const text = fs.readFileSync(file, 'utf8');

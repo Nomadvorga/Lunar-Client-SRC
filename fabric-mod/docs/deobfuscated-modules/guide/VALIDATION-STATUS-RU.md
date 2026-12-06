@@ -1,4 +1,18 @@
-# Статус интеграции после девяти партий
+# Статус интеграции и Lunar GUI
+
+## Новый GUI JAR: 2026-12-06
+
+Новый [GUI run 02](../../../tools/lunar-settings-smoke/run/lunar-settings-20261206-02/evidence/result.json) завершился с **report.passed=true**: **99/99 страниц**, **3867 объявленных параметров**, **22/22 сценария**, **16 647/16 647 assertions**, **14 настоящих framebuffer PNG**. [Process receipt](../../../tools/lunar-settings-smoke/run/lunar-settings-20261206-02/process.json): exitCode=0, timedOut=false. [Галерея](../../../tools/lunar-settings-smoke/run/lunar-settings-20261206-02/evidence/index.html) построена после проверки SHA-256, формата и размеров PNG; все 14 кадров просмотрены. Ввод программный (synthetic input).
+
+Реестр содержит 93 portable bridge entries и шесть Inventory/Pack страниц. Для каждого из 99 ID проверены factory, уникальность ID параметров, полное дерево с hidden branches, чтение live/default values и построение layout. Изменения, validation, reset и сохранение проверены на представительных controls: toggle/enum/NUMBER/TEXT, ARGB/HSV/opacity, nested search, scroll/back, Inventory key/mouse capture, codec reload и вложенный Item Tracker editor. Число 3867 не означает отдельный save/load каждого параметра. Клик по каждой карточке, физический ввод и gameplay всех модулей этим runner не проверяются. Устройство страниц — в [гайде Lunar settings](LUNAR-SETTINGS-RU.md).
+
+Java 21 `test`: **65 suites / 774 cases, 0 failures / 0 errors, 1 skipped**. `nativeMenuSmoke`: PASS ORIGINAL HOME / ORIGINAL SETTINGS. `verifyDistribution remapSourcesJar`: PASS, **14 configs / 158 mixin classes**. [Production transform нового JAR](../../../tools/production-smoke/run/lunar-settings-transform-20261206-01/transform-result.json): PASS, intermediary, Loader 0.19.5, **14 configs / 81 target**, exitCode=0.
+
+Основной JAR: **65 238 439 bytes**, SHA-256 `da9b7e32505ccad2aed3dcba7b6403d531dc731458d4337561b16d0d00a26e3d`. Sources: **3 370 418 bytes**, SHA-256 `afac8b8359ea869ab22175ca9ca681086443d23ce7c0bc5add8324231a98f718`. GUI run 01 сохранён как failed: сценарий ждал title за первым vanilla accessibility screen. В отдельном QA gameDir launcher теперь задаёт `onboardAccessibility:false`; пользовательский профиль не используется. Original runtime/pixel equivalence не установлена; исторические 15 coverage blockers сохраняются.
+
+## Историческая поставка после девяти партий
+
+Все результаты и hashes ниже относятся к прежнему JAR `8d669c5a…`.
 
 Последний завершённый прогон — [run 09](../../../tools/inventory-pack-smoke/run/all-modules-20261206-09/evidence/result.json): **254/254 сцены PASS, 591/591 assertions PASS**, штатный выход клиента **exitCode=0, timedOut=false**. [Галерея](../../../tools/inventory-pack-smoke/run/all-modules-20261206-09/evidence/index.html) содержит **254 настоящих framebuffer PNG**, hashes проверены. Реестр подтвердил **85/85 основных ID и 99 native owners** без пропусков, лишних записей и дублей. Проверка выполненных сцен/процесса **PASS с неполным покрытием**: сохраняются 15 coverage blockers, `completeCoverage=false`, поэтому строгий флаг всего отчёта `passed=false`. Это не полная проверка всех возможностей и не pixel/runtime equivalence оригинала.
 

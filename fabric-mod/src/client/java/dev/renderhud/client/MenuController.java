@@ -61,8 +61,7 @@ public final class MenuController implements AutoCloseable {
         LunarModsScreen[] screen = new LunarModsScreen[1];
         screen[0] = new LunarModsScreen(parent,
                 () -> client.setScreen(new HudEditorScreen(RenderHudClient.instance(), screen[0])),
-                id -> screen[0].openModuleSettings(
-                        NativeModuleSettingsPages.create(id, RenderHudClient.instance())));
+                id -> RenderHudClient.instance().openModuleSettings(id, screen[0]));
         client.setScreen(screen[0]);
     }
 

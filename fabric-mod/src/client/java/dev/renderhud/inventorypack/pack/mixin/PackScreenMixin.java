@@ -1,7 +1,7 @@
 package dev.renderhud.inventorypack.pack.mixin;
 
 import dev.lunarmodules.modules.packorganizer.PackOrganizer;
-import dev.renderhud.inventorypack.pack.FabricPackOrganizerScreen;
+import dev.renderhud.client.RenderHudClient;
 import dev.renderhud.inventorypack.pack.VanillaPackOrganizerAdapter;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
@@ -53,7 +53,7 @@ abstract class PackScreenMixin extends Screen {
     private void inventorypack$addSettings(CallbackInfo ci) {
         if (!inventorypack$resourcePacks || !VanillaPackOrganizerAdapter.installed()) return;
         inventorypack$settings = addDrawableChild(ButtonWidget.builder(Text.literal("PO"), button ->
-                client.setScreen(new FabricPackOrganizerScreen((Screen) (Object) this)))
+                RenderHudClient.instance().openModuleSettings("pack-organizer", (Screen) (Object) this))
                 .dimensions(width - 27, 4, 23, 20)
                 .tooltip(Tooltip.of(Text.literal("Pack Organizer settings"))).build());
         inventorypack$lastOptions = VanillaPackOrganizerAdapter.options();

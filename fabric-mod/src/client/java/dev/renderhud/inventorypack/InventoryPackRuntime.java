@@ -16,7 +16,6 @@ import dev.lunarmodules.modules.packorganizer.PackOrganizer;
 import dev.lunarmodules.modules.packorganizer.ProfileMigration;
 import dev.lunarmodules.modules.packorganizer.Setting;
 import dev.renderhud.inventorypack.inventory.InventoryMinecraftContext;
-import dev.renderhud.inventorypack.settings.InventoryPackSettingsScreen;
 import dev.renderhud.inventorypack.settings.InventorySettingsLabels;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
@@ -150,7 +149,7 @@ public final class InventoryPackRuntime {
 
     public void openSettings(Screen parent) {
         if (!client.isOnThread()) { client.execute(() -> openSettings(parent)); return; }
-        if (initialized()) client.setScreen(new InventoryPackSettingsScreen(parent));
+        if (initialized()) dev.renderhud.client.RenderHudClient.instance().openModuleSettings("inventory-mod", parent);
     }
 
     /** Fabric END_CLIENT_TICK. Hooks own C04508/inventory snapshots; this owns host observations and disk writes. */
