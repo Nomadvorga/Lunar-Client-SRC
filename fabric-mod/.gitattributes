@@ -1,17 +1,6 @@
-* text=auto
-*.sh text eol=lf
-gradlew text eol=lf
-*.bat text eol=crlf
-*.java text eol=lf
-*.jar binary
-
-# Large backup inputs; keep these below the general text rule.
-/tools/web-runtime/runtime/natives/*.dll filter=lfs diff=lfs merge=lfs -text
-/docs/generated/event-registration-flow/method-coverage.csv filter=lfs diff=lfs merge=lfs -text
-
-# Keep hashed source-recovery manifests and proof snapshots byte-exact.
-/tools/deobfuscation/roundtrip-batches/** -text
-/tools/deobfuscation/render-input-v5.json -text
-/docs/deobfuscation/roundtrip/evidence/** -text
-/tools/deobfuscation/*.ps1 -text
-/docs/deobfuscation/roundtrip/*.md -text
+# Imported payloads and captured evidence are verified by their exact byte hashes.
+/src/main/java/dev/lunarmodules/** -text
+/tools/inventory-pack/imports/** -text
+/tools/inventory-pack/provenance/** -text
+/tools/inventory-pack/resources/** -text
+/docs/deobfuscated-modules/** -text

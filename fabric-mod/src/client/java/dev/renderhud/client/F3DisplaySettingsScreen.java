@@ -159,6 +159,11 @@ final class F3DisplaySettingsScreen extends Screen {
         }
     }
 
+    // render() supplies the backdrop; skip the late vanilla blur and darkening.
+    @Override
+    public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
+    }
+
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         context.fill(0, 0, width, height, 0x99000000);

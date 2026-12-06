@@ -65,6 +65,8 @@ tasks.withType(JavaCompile).configureEach {
 processResources {
     dependsOn 'bundleWebRuntime'
     from(layout.buildDirectory.dir('generated-web'))
+    // Preserve the exact selected Minecraft namespace alongside lunar/conversion assets.
+    from('tools/inventory-pack/resources') { include 'assets/minecraft/**' }
     from('tools/web-runtime/runtime/ui/backgrounds') {
         include 'panorama_?.png'
         into 'assets/renderhud/textures/menu'
@@ -273,4 +275,142 @@ tasks.named('wrapper') {
     gradleVersion = '8.14'
     distributionType = Wrapper.DistributionType.BIN
     distributionSha256Sum = '61ad310d3c7d3e5da131b76bbf22b5a4c0786e9d892dae8c1658d4b484de3caa'
+}
+
+// Readable portable implementations are compiled into main by their original namespace.
+// Main-based regression suites have their own Java 17 compilation and isolated JVMs;
+// existing JUnit, client compilation and legacy `check` dependencies are unchanged.
+def portableImportFiles = fileTree('tools/inventory-pack/imports') { include '*.json' }.files.sort()
+def portableImports = portableImportFiles.collect { new groovy.json.JsonSlurper().parse(it) }
+def importedPortableModules = portableImports.collectMany { it.modules }.unique().sort()
+def portableModuleSelection = providers.gradleProperty('portableModules')
+        .map { it.split(',').collect { id -> id.trim() }.findAll { !it.isEmpty() }.unique().sort() }
+        .getOrElse(importedPortableModules)
+def unknownPortableModules = portableModuleSelection - importedPortableModules
+if (!unknownPortableModules.isEmpty()) {
+    throw new GradleException("No audited readable import for portableModules: ${unknownPortableModules.join(', ')}")
+}
+def selectedPortableImportManifests = portableImports.findAll { imported ->
+    imported.modules.any { it in portableModuleSelection }
+}
+// A delivery may be imported in several explicit batches; register its fixtures/suites once.
+def selectedPortableImports = selectedPortableImportManifests.groupBy { it.delivery }.collect { delivery, batches ->
+    def sourcePins = batches.collect { it.snapshotSha256 ?: it.archiveSha256 }.unique()
+    if (sourcePins.size() != 1) throw new GradleException("Conflicting source snapshots for ${delivery}")
+    [delivery: delivery, modules: batches.collectMany { it.modules }.findAll { it in portableModuleSelection }.unique().sort(),
+     sourcePin: sourcePins[0],
+     files: batches.collectMany { it.files }.unique { it.target },
+     suites: batches.collectMany { it.suites }.unique { it.className }]
+}
+def portableJavaIdentity = { importedFile ->
+    importedFile.kind == 'test' && importedFile.target.contains('/src/test/java/')
+            ? 'test:' + importedFile.target.split('/src/test/java/', 2)[1] : importedFile.target
+}
+// Compile identical shared classes once. Different hashes require explicit reconciliation.
+def portableJavaHashes = [:]
+portableImports.collectMany { it.files }.each { importedFile ->
+    def identity = portableJavaIdentity(importedFile)
+    def previousHash = portableJavaHashes.putIfAbsent(identity, importedFile.sha256)
+    if (previousHash != null && previousHash != importedFile.sha256) {
+        throw new GradleException("Conflicting portable import bytes for ${identity}")
+    }
+}
+def selectedPortableFiles = selectedPortableImports.collectMany { imported ->
+    imported.files.findAll { it.module == 'shared' || it.module in portableModuleSelection }
+}.unique { portableJavaIdentity(it) }
+def portableMainSources = selectedPortableFiles.findAll { it.kind == 'production' }.collect { file(it.target) }
+def portableTestSources = selectedPortableFiles.findAll { it.kind == 'test' && it.target.endsWith('.java') }
+        .collect { file(it.target) }
+def portableMainClasses = layout.buildDirectory.dir('portable-modules/classes/main')
+// The accepted Minimap storage fixture requires testScratchRoot to equal the
+// parent of its compiled test output. Preserve that contract without editing tests.
+def portableTestClasses = layout.buildDirectory.dir('portable-modules/scratch/test-classes')
+
+def verifyPortableModuleImport = tasks.register('verifyPortableModuleImport', JavaExec) {
+    group = 'verification'
+    description = 'Verify imported portable source/resource bytes against their audited import manifests.'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    mainClass = 'tools/inventory-pack/VerifyPortableImport.java'
+    args projectDir.absolutePath
+}
+def compilePortableModuleJava = tasks.register('compilePortableModuleJava', JavaCompile) {
+    group = 'verification'
+    description = 'Compile selected vendored portable implementations with only Java 17 APIs.'
+    dependsOn verifyPortableModuleImport
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(21) }
+    source portableMainSources
+    classpath = files()
+    destinationDirectory = portableMainClasses
+    options.release = 17
+    options.sourcepath = files()
+    options.compilerArgs += ['-implicit:none']
+}
+def compilePortableModuleTestJava = tasks.register('compilePortableModuleTestJava', JavaCompile) {
+    group = 'verification'
+    description = 'Compile accepted main-based suites against the vendored portable implementation.'
+    dependsOn compilePortableModuleJava
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(21) }
+    source portableTestSources
+    classpath = files(portableMainClasses)
+    destinationDirectory = portableTestClasses
+    options.release = 17
+    options.sourcepath = files()
+    options.compilerArgs += ['-implicit:none']
+}
+def portableSuiteTasks = []
+def portableTasksByModule = [:].withDefault { [] }
+def registeredPortableSuites = [:]
+selectedPortableImports.each { imported ->
+    def fixtureRoot = layout.buildDirectory.dir("portable-modules/fixtures/${imported.delivery}-${imported.sourcePin.take(12)}")
+    def fixtureTask = tasks.register("preparePortableFixtures_${imported.delivery.replace('-', '_')}", Exec) {
+        group = 'verification'
+        description = "Verify and prepare inert fixtures from accepted delivery ${imported.delivery}."
+        inputs.file('tools/inventory-pack/Import-PortableModules.ps1')
+        inputs.file('tools/inventory-pack/Import-VerifiedSnapshot.cjs')
+        inputs.file('tools/inventory-pack/deliveries.json')
+        // Always recheck pinned archive/snapshot bytes. Fixture Java is never a compiler input.
+        commandLine 'pwsh', '-NoProfile', '-File', 'tools/inventory-pack/Import-PortableModules.ps1',
+                '-Delivery', imported.delivery, '-Modules', imported.modules.join(','),
+                '-PrepareFixtures', '-FixtureRoot', fixtureRoot.get().asFile.absolutePath
+    }
+    imported.suites.findAll { it.module == 'shared' || it.module in portableModuleSelection }.each { suite ->
+        if (registeredPortableSuites.containsKey(suite.className)) {
+            // Shared support suites can be present in more than one audited export.
+            return
+        }
+        def suiteTask = tasks.register("portableSuite_${suite.className.replace('.', '_')}", JavaExec) {
+            group = 'verification'
+            description = "Run accepted portable suite ${suite.className} in a fresh JVM."
+            dependsOn compilePortableModuleTestJava, fixtureTask
+            javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+            classpath = files(portableMainClasses, portableTestClasses)
+            mainClass = suite.className
+            workingDir fixtureRoot.map { it.dir(suite.workingDirectory) }.get().asFile
+            enableAssertions = true
+            systemProperty 'java.awt.headless', 'true'
+            systemProperty 'lunarmodules.testScratchRoot', layout.buildDirectory.dir('portable-modules/scratch').get().asFile.absolutePath
+            doFirst { layout.buildDirectory.dir('portable-modules/scratch').get().asFile.mkdirs() }
+        }
+        registeredPortableSuites[suite.className] = suiteTask
+        portableSuiteTasks.add(suiteTask)
+        portableTasksByModule[suite.module].add(suiteTask)
+    }
+}
+tasks.register('portableModuleChecks') {
+    group = 'verification'
+    description = 'Run all selected, explicitly imported portable suites without adding legacy check dependencies.'
+    dependsOn verifyPortableModuleImport, portableSuiteTasks
+}
+portableTasksByModule.each { module, suiteTasks ->
+    def moduleName = module.split('-').collect { it.capitalize() }.join('')
+    tasks.register("portable${moduleName}Checks") {
+        group = 'verification'
+        description = "Run accepted portable suites for ${module}."
+        dependsOn suiteTasks
+    }
+}
+tasks.register('inventoryPackPortableChecks') {
+    group = 'verification'
+    description = 'Run Inventory Mod, Pack Organizer and shared portable regression suites.'
+    dependsOn portableTasksByModule['inventory-mod'], portableTasksByModule['pack-organizer'], portableTasksByModule['shared']
 }

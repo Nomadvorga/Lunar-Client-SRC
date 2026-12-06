@@ -1,0 +1,2370 @@
+Compiled from "GenericContainerScreen.java"
+public class net.minecraft.client.gui.screen.ingame.GenericContainerScreen extends net.minecraft.client.gui.screen.ingame.HandledScreen<net.minecraft.screen.GenericContainerScreenHandler> {
+  private static final net.minecraft.util.Identifier TEXTURE;
+
+  private final int rows;
+
+  public net.minecraft.client.gui.screen.ingame.GenericContainerScreen(net.minecraft.screen.GenericContainerScreenHandler, net.minecraft.entity.player.PlayerInventory, net.minecraft.text.Text);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: invokespecial #23                 // Method net/minecraft/client/gui/screen/ingame/HandledScreen."<init>":(Lnet/minecraft/screen/ScreenHandler;Lnet/minecraft/entity/player/PlayerInventory;Lnet/minecraft/text/Text;)V
+         7: sipush        222
+        10: istore        4
+        12: bipush        114
+        14: istore        5
+        16: aload_0
+        17: aload_1
+        18: invokevirtual #29                 // Method net/minecraft/screen/GenericContainerScreenHandler.getRows:()I
+        21: putfield      #31                 // Field rows:I
+        24: aload_0
+        25: bipush        114
+        27: aload_0
+        28: getfield      #31                 // Field rows:I
+        31: bipush        18
+        33: imul
+        34: iadd
+        35: putfield      #34                 // Field backgroundHeight:I
+        38: aload_0
+        39: aload_0
+        40: getfield      #34                 // Field backgroundHeight:I
+        43: bipush        94
+        45: isub
+        46: putfield      #37                 // Field playerInventoryTitleY:I
+        49: return
+
+  public void render(net.minecraft.client.gui.DrawContext, int, int, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iload_3
+         4: fload         4
+         6: invokespecial #52                 // Method net/minecraft/client/gui/screen/ingame/HandledScreen.render:(Lnet/minecraft/client/gui/DrawContext;IIF)V
+         9: aload_0
+        10: aload_1
+        11: iload_2
+        12: iload_3
+        13: invokevirtual #56                 // Method drawMouseoverTooltip:(Lnet/minecraft/client/gui/DrawContext;II)V
+        16: return
+
+  protected void drawBackground(net.minecraft.client.gui.DrawContext, float, int, int);
+    Code:
+         0: aload_0
+         1: getfield      #63                 // Field width:I
+         4: aload_0
+         5: getfield      #66                 // Field backgroundWidth:I
+         8: isub
+         9: iconst_2
+        10: idiv
+        11: istore        5
+        13: aload_0
+        14: getfield      #69                 // Field height:I
+        17: aload_0
+        18: getfield      #34                 // Field backgroundHeight:I
+        21: isub
+        22: iconst_2
+        23: idiv
+        24: istore        6
+        26: aload_1
+        27: invokedynamic #90,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        32: getstatic     #92                 // Field TEXTURE:Lnet/minecraft/util/Identifier;
+        35: iload         5
+        37: iload         6
+        39: fconst_0
+        40: fconst_0
+        41: aload_0
+        42: getfield      #66                 // Field backgroundWidth:I
+        45: aload_0
+        46: getfield      #31                 // Field rows:I
+        49: bipush        18
+        51: imul
+        52: bipush        17
+        54: iadd
+        55: sipush        256
+        58: sipush        256
+        61: invokevirtual #98                 // Method net/minecraft/client/gui/DrawContext.drawTexture:(Ljava/util/function/Function;Lnet/minecraft/util/Identifier;IIFFIIII)V
+        64: aload_1
+        65: invokedynamic #90,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        70: getstatic     #92                 // Field TEXTURE:Lnet/minecraft/util/Identifier;
+        73: iload         5
+        75: iload         6
+        77: aload_0
+        78: getfield      #31                 // Field rows:I
+        81: bipush        18
+        83: imul
+        84: iadd
+        85: bipush        17
+        87: iadd
+        88: fconst_0
+        89: ldc           #99                 // float 126.0f
+        91: aload_0
+        92: getfield      #66                 // Field backgroundWidth:I
+        95: bipush        96
+        97: sipush        256
+       100: sipush        256
+       103: invokevirtual #98                 // Method net/minecraft/client/gui/DrawContext.drawTexture:(Ljava/util/function/Function;Lnet/minecraft/util/Identifier;IIFFIIII)V
+       106: return
+
+  static {};
+    Code:
+         0: ldc           #103                // String textures/gui/container/generic_54.png
+         2: invokestatic  #109                // Method net/minecraft/util/Identifier.ofVanilla:(Ljava/lang/String;)Lnet/minecraft/util/Identifier;
+         5: putstatic     #92                 // Field TEXTURE:Lnet/minecraft/util/Identifier;
+         8: return
+}
+Compiled from "HandledScreen.java"
+public abstract class net.minecraft.client.gui.screen.ingame.HandledScreen<T extends net.minecraft.screen.ScreenHandler> extends net.minecraft.client.gui.screen.Screen implements net.minecraft.client.gui.screen.ingame.ScreenHandlerProvider<T> {
+  public static final net.minecraft.util.Identifier BACKGROUND_TEXTURE;
+
+  private static final net.minecraft.util.Identifier SLOT_HIGHLIGHT_BACK_TEXTURE;
+
+  private static final net.minecraft.util.Identifier SLOT_HIGHLIGHT_FRONT_TEXTURE;
+
+  protected static final int field_52802;
+
+  protected static final int field_52803;
+
+  private static final float field_32318;
+
+  private static final int field_32319;
+
+  public static final int field_32322;
+
+  private static final int field_32321;
+
+  protected int backgroundWidth;
+
+  protected int backgroundHeight;
+
+  protected int titleX;
+
+  protected int titleY;
+
+  protected int playerInventoryTitleX;
+
+  protected int playerInventoryTitleY;
+
+  private final java.util.List<net.minecraft.client.gui.tooltip.TooltipSubmenuHandler> tooltipSubmenuHandlers;
+
+  protected final T handler;
+
+  protected final net.minecraft.text.Text playerInventoryTitle;
+
+  protected net.minecraft.screen.slot.Slot focusedSlot;
+
+  private net.minecraft.screen.slot.Slot touchDragSlotStart;
+
+  private net.minecraft.screen.slot.Slot touchDropOriginSlot;
+
+  private net.minecraft.screen.slot.Slot touchHoveredSlot;
+
+  private net.minecraft.screen.slot.Slot lastClickedSlot;
+
+  protected int x;
+
+  protected int y;
+
+  private boolean touchIsRightClickDrag;
+
+  private net.minecraft.item.ItemStack touchDragStack;
+
+  private int touchDropX;
+
+  private int touchDropY;
+
+  private long touchDropTime;
+
+  private net.minecraft.item.ItemStack touchDropReturningStack;
+
+  private long touchDropTimer;
+
+  protected final java.util.Set<net.minecraft.screen.slot.Slot> cursorDragSlots;
+
+  protected boolean cursorDragging;
+
+  private int heldButtonType;
+
+  private int heldButtonCode;
+
+  private boolean cancelNextRelease;
+
+  private int draggedStackRemainder;
+
+  private long lastButtonClickTime;
+
+  private int lastClickedButton;
+
+  private boolean doubleClicking;
+
+  private net.minecraft.item.ItemStack quickMovingStack;
+
+  public net.minecraft.client.gui.screen.ingame.HandledScreen(T, net.minecraft.entity.player.PlayerInventory, net.minecraft.text.Text);
+    Code:
+         0: aload_0
+         1: aload_3
+         2: invokespecial #83                 // Method net/minecraft/client/gui/screen/Screen."<init>":(Lnet/minecraft/text/Text;)V
+         5: aload_0
+         6: sipush        176
+         9: putfield      #85                 // Field backgroundWidth:I
+        12: aload_0
+        13: sipush        166
+        16: putfield      #87                 // Field backgroundHeight:I
+        19: aload_0
+        20: getstatic     #92                 // Field net/minecraft/item/ItemStack.EMPTY:Lnet/minecraft/item/ItemStack;
+        23: putfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+        26: aload_0
+        27: getstatic     #92                 // Field net/minecraft/item/ItemStack.EMPTY:Lnet/minecraft/item/ItemStack;
+        30: putfield      #96                 // Field touchDropReturningStack:Lnet/minecraft/item/ItemStack;
+        33: aload_0
+        34: invokestatic  #102                // Method com/google/common/collect/Sets.newHashSet:()Ljava/util/HashSet;
+        37: putfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+        40: aload_0
+        41: getstatic     #92                 // Field net/minecraft/item/ItemStack.EMPTY:Lnet/minecraft/item/ItemStack;
+        44: putfield      #106                // Field quickMovingStack:Lnet/minecraft/item/ItemStack;
+        47: aload_0
+        48: aload_1
+        49: putfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+        52: aload_0
+        53: aload_2
+        54: invokevirtual #114                // Method net/minecraft/entity/player/PlayerInventory.getDisplayName:()Lnet/minecraft/text/Text;
+        57: putfield      #116                // Field playerInventoryTitle:Lnet/minecraft/text/Text;
+        60: aload_0
+        61: iconst_1
+        62: putfield      #118                // Field cancelNextRelease:Z
+        65: aload_0
+        66: bipush        8
+        68: putfield      #120                // Field titleX:I
+        71: aload_0
+        72: bipush        6
+        74: putfield      #122                // Field titleY:I
+        77: aload_0
+        78: bipush        8
+        80: putfield      #124                // Field playerInventoryTitleX:I
+        83: aload_0
+        84: aload_0
+        85: getfield      #87                 // Field backgroundHeight:I
+        88: bipush        94
+        90: isub
+        91: putfield      #126                // Field playerInventoryTitleY:I
+        94: aload_0
+        95: new           #128                // class java/util/ArrayList
+        98: dup
+        99: invokespecial #131                // Method java/util/ArrayList."<init>":()V
+       102: putfield      #133                // Field tooltipSubmenuHandlers:Ljava/util/List;
+       105: return
+
+  protected void init();
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #141                // Field width:I
+         5: aload_0
+         6: getfield      #85                 // Field backgroundWidth:I
+         9: isub
+        10: iconst_2
+        11: idiv
+        12: putfield      #143                // Field x:I
+        15: aload_0
+        16: aload_0
+        17: getfield      #146                // Field height:I
+        20: aload_0
+        21: getfield      #87                 // Field backgroundHeight:I
+        24: isub
+        25: iconst_2
+        26: idiv
+        27: putfield      #148                // Field y:I
+        30: aload_0
+        31: getfield      #133                // Field tooltipSubmenuHandlers:Ljava/util/List;
+        34: invokeinterface #153,  1          // InterfaceMethod java/util/List.clear:()V
+        39: aload_0
+        40: new           #155                // class net/minecraft/client/gui/tooltip/BundleTooltipSubmenuHandler
+        43: dup
+        44: aload_0
+        45: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        48: invokespecial #162                // Method net/minecraft/client/gui/tooltip/BundleTooltipSubmenuHandler."<init>":(Lnet/minecraft/client/MinecraftClient;)V
+        51: invokevirtual #166                // Method addTooltipSubmenuHandler:(Lnet/minecraft/client/gui/tooltip/TooltipSubmenuHandler;)V
+        54: return
+
+  protected void addTooltipSubmenuHandler(net.minecraft.client.gui.tooltip.TooltipSubmenuHandler);
+    Code:
+         0: aload_0
+         1: getfield      #133                // Field tooltipSubmenuHandlers:Ljava/util/List;
+         4: aload_1
+         5: invokeinterface #170,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        10: pop
+        11: return
+
+  public void render(net.minecraft.client.gui.DrawContext, int, int, float);
+    Code:
+         0: aload_0
+         1: getfield      #143                // Field x:I
+         4: istore        5
+         6: aload_0
+         7: getfield      #148                // Field y:I
+        10: istore        6
+        12: aload_0
+        13: aload_1
+        14: iload_2
+        15: iload_3
+        16: fload         4
+        18: invokespecial #179                // Method net/minecraft/client/gui/screen/Screen.render:(Lnet/minecraft/client/gui/DrawContext;IIF)V
+        21: aload_1
+        22: invokevirtual #185                // Method net/minecraft/client/gui/DrawContext.getMatrices:()Lnet/minecraft/client/util/math/MatrixStack;
+        25: invokevirtual #190                // Method net/minecraft/client/util/math/MatrixStack.push:()V
+        28: aload_1
+        29: invokevirtual #185                // Method net/minecraft/client/gui/DrawContext.getMatrices:()Lnet/minecraft/client/util/math/MatrixStack;
+        32: iload         5
+        34: i2f
+        35: iload         6
+        37: i2f
+        38: fconst_0
+        39: invokevirtual #194                // Method net/minecraft/client/util/math/MatrixStack.translate:(FFF)V
+        42: aload_0
+        43: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        46: astore        7
+        48: aload_0
+        49: aload_0
+        50: iload_2
+        51: i2d
+        52: iload_3
+        53: i2d
+        54: invokevirtual #200                // Method getSlotAt:(DD)Lnet/minecraft/screen/slot/Slot;
+        57: putfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        60: aload_0
+        61: aload_1
+        62: invokevirtual #204                // Method drawSlotHighlightBack:(Lnet/minecraft/client/gui/DrawContext;)V
+        65: aload_0
+        66: aload_1
+        67: invokevirtual #207                // Method drawSlots:(Lnet/minecraft/client/gui/DrawContext;)V
+        70: aload_0
+        71: aload_1
+        72: invokevirtual #210                // Method drawSlotHighlightFront:(Lnet/minecraft/client/gui/DrawContext;)V
+        75: aload         7
+        77: ifnull        95
+        80: aload         7
+        82: aload_0
+        83: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        86: if_acmpeq     95
+        89: aload_0
+        90: aload         7
+        92: invokevirtual #214                // Method resetTooltipSubmenus:(Lnet/minecraft/screen/slot/Slot;)V
+        95: aload_0
+        96: aload_1
+        97: iload_2
+        98: iload_3
+        99: invokevirtual #218                // Method drawForeground:(Lnet/minecraft/client/gui/DrawContext;II)V
+       102: aload_0
+       103: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       106: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       109: ifeq          122
+       112: aload_0
+       113: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+       116: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+       119: goto          126
+       122: aload_0
+       123: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       126: astore        8
+       128: aload         8
+       130: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       133: ifne          275
+       136: bipush        8
+       138: istore        9
+       140: aload_0
+       141: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       144: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       147: ifeq          155
+       150: bipush        8
+       152: goto          157
+       155: bipush        16
+       157: istore        10
+       159: aconst_null
+       160: astore        11
+       162: aload_0
+       163: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       166: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       169: ifne          200
+       172: aload_0
+       173: getfield      #230                // Field touchIsRightClickDrag:Z
+       176: ifeq          200
+       179: aload         8
+       181: aload         8
+       183: invokevirtual #234                // Method net/minecraft/item/ItemStack.getCount:()I
+       186: i2f
+       187: fconst_2
+       188: fdiv
+       189: invokestatic  #240                // Method net/minecraft/util/math/MathHelper.ceil:(F)I
+       192: invokevirtual #244                // Method net/minecraft/item/ItemStack.copyWithCount:(I)Lnet/minecraft/item/ItemStack;
+       195: astore        8
+       197: goto          252
+       200: aload_0
+       201: getfield      #246                // Field cursorDragging:Z
+       204: ifeq          252
+       207: aload_0
+       208: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       211: invokeinterface #251,  1          // InterfaceMethod java/util/Set.size:()I
+       216: iconst_1
+       217: if_icmple     252
+       220: aload         8
+       222: aload_0
+       223: getfield      #253                // Field draggedStackRemainder:I
+       226: invokevirtual #244                // Method net/minecraft/item/ItemStack.copyWithCount:(I)Lnet/minecraft/item/ItemStack;
+       229: astore        8
+       231: aload         8
+       233: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       236: ifeq          252
+       239: getstatic     #259                // Field net/minecraft/util/Formatting.YELLOW:Lnet/minecraft/util/Formatting;
+       242: invokestatic  #265                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       245: invokedynamic #277,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       250: astore        11
+       252: aload_0
+       253: aload_1
+       254: aload         8
+       256: iload_2
+       257: iload         5
+       259: isub
+       260: bipush        8
+       262: isub
+       263: iload_3
+       264: iload         6
+       266: isub
+       267: iload         10
+       269: isub
+       270: aload         11
+       272: invokevirtual #281                // Method drawItem:(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V
+       275: aload_0
+       276: getfield      #96                 // Field touchDropReturningStack:Lnet/minecraft/item/ItemStack;
+       279: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       282: ifne          386
+       285: invokestatic  #287                // Method net/minecraft/util/Util.getMeasuringTimeMs:()J
+       288: aload_0
+       289: getfield      #289                // Field touchDropTime:J
+       292: lsub
+       293: l2f
+       294: ldc           #24                 // float 100.0f
+       296: fdiv
+       297: fstore        9
+       299: fload         9
+       301: fconst_1
+       302: fcmpl
+       303: iflt          316
+       306: fconst_1
+       307: fstore        9
+       309: aload_0
+       310: getstatic     #92                 // Field net/minecraft/item/ItemStack.EMPTY:Lnet/minecraft/item/ItemStack;
+       313: putfield      #96                 // Field touchDropReturningStack:Lnet/minecraft/item/ItemStack;
+       316: aload_0
+       317: getfield      #291                // Field touchDropOriginSlot:Lnet/minecraft/screen/slot/Slot;
+       320: getfield      #294                // Field net/minecraft/screen/slot/Slot.x:I
+       323: aload_0
+       324: getfield      #296                // Field touchDropX:I
+       327: isub
+       328: istore        10
+       330: aload_0
+       331: getfield      #291                // Field touchDropOriginSlot:Lnet/minecraft/screen/slot/Slot;
+       334: getfield      #297                // Field net/minecraft/screen/slot/Slot.y:I
+       337: aload_0
+       338: getfield      #299                // Field touchDropY:I
+       341: isub
+       342: istore        11
+       344: aload_0
+       345: getfield      #296                // Field touchDropX:I
+       348: iload         10
+       350: i2f
+       351: fload         9
+       353: fmul
+       354: f2i
+       355: iadd
+       356: istore        12
+       358: aload_0
+       359: getfield      #299                // Field touchDropY:I
+       362: iload         11
+       364: i2f
+       365: fload         9
+       367: fmul
+       368: f2i
+       369: iadd
+       370: istore        13
+       372: aload_0
+       373: aload_1
+       374: aload_0
+       375: getfield      #96                 // Field touchDropReturningStack:Lnet/minecraft/item/ItemStack;
+       378: iload         12
+       380: iload         13
+       382: aconst_null
+       383: invokevirtual #281                // Method drawItem:(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V
+       386: aload_1
+       387: invokevirtual #185                // Method net/minecraft/client/gui/DrawContext.getMatrices:()Lnet/minecraft/client/util/math/MatrixStack;
+       390: invokevirtual #302                // Method net/minecraft/client/util/math/MatrixStack.pop:()V
+       393: return
+
+  protected void drawSlots(net.minecraft.client.gui.DrawContext);
+    Code:
+         0: aload_0
+         1: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+         4: getfield      #319                // Field net/minecraft/screen/ScreenHandler.slots:Lnet/minecraft/util/collection/DefaultedList;
+         7: invokevirtual #325                // Method net/minecraft/util/collection/DefaultedList.iterator:()Ljava/util/Iterator;
+        10: astore_2
+        11: aload_2
+        12: invokeinterface #330,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        17: ifeq          46
+        20: aload_2
+        21: invokeinterface #334,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        26: checkcast     #293                // class net/minecraft/screen/slot/Slot
+        29: astore_3
+        30: aload_3
+        31: invokevirtual #337                // Method net/minecraft/screen/slot/Slot.isEnabled:()Z
+        34: ifeq          43
+        37: aload_0
+        38: aload_1
+        39: aload_3
+        40: invokevirtual #341                // Method drawSlot:(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/screen/slot/Slot;)V
+        43: goto          11
+        46: return
+
+  public void renderBackground(net.minecraft.client.gui.DrawContext, int, int, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #345                // Method renderInGameBackground:(Lnet/minecraft/client/gui/DrawContext;)V
+         5: aload_0
+         6: aload_1
+         7: fload         4
+         9: iload_2
+        10: iload_3
+        11: invokevirtual #349                // Method drawBackground:(Lnet/minecraft/client/gui/DrawContext;FII)V
+        14: return
+
+  public boolean mouseScrolled(double, double, double, double);
+    Code:
+         0: aload_0
+         1: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+         4: ifnull        97
+         7: aload_0
+         8: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        11: invokevirtual #356                // Method net/minecraft/screen/slot/Slot.hasStack:()Z
+        14: ifeq          97
+        17: aload_0
+        18: getfield      #133                // Field tooltipSubmenuHandlers:Ljava/util/List;
+        21: invokeinterface #357,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        26: astore        9
+        28: aload         9
+        30: invokeinterface #330,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        35: ifeq          97
+        38: aload         9
+        40: invokeinterface #334,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        45: checkcast     #359                // class net/minecraft/client/gui/tooltip/TooltipSubmenuHandler
+        48: astore        10
+        50: aload         10
+        52: aload_0
+        53: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        56: invokeinterface #363,  2          // InterfaceMethod net/minecraft/client/gui/tooltip/TooltipSubmenuHandler.isApplicableTo:(Lnet/minecraft/screen/slot/Slot;)Z
+        61: ifeq          94
+        64: aload         10
+        66: dload         5
+        68: dload         7
+        70: aload_0
+        71: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        74: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+        77: aload_0
+        78: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        81: invokevirtual #369                // Method net/minecraft/screen/slot/Slot.getStack:()Lnet/minecraft/item/ItemStack;
+        84: invokeinterface #373,  7          // InterfaceMethod net/minecraft/client/gui/tooltip/TooltipSubmenuHandler.onScroll:(DDILnet/minecraft/item/ItemStack;)Z
+        89: ifeq          94
+        92: iconst_1
+        93: ireturn
+        94: goto          28
+        97: iconst_0
+        98: ireturn
+
+  private void drawSlotHighlightBack(net.minecraft.client.gui.DrawContext);
+    Code:
+         0: aload_0
+         1: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+         4: ifnull        51
+         7: aload_0
+         8: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        11: invokevirtual #378                // Method net/minecraft/screen/slot/Slot.canBeHighlighted:()Z
+        14: ifeq          51
+        17: aload_1
+        18: invokedynamic #399,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+        23: getstatic     #401                // Field SLOT_HIGHLIGHT_BACK_TEXTURE:Lnet/minecraft/util/Identifier;
+        26: aload_0
+        27: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        30: getfield      #294                // Field net/minecraft/screen/slot/Slot.x:I
+        33: iconst_4
+        34: isub
+        35: aload_0
+        36: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        39: getfield      #297                // Field net/minecraft/screen/slot/Slot.y:I
+        42: iconst_4
+        43: isub
+        44: bipush        24
+        46: bipush        24
+        48: invokevirtual #405                // Method net/minecraft/client/gui/DrawContext.drawGuiTexture:(Ljava/util/function/Function;Lnet/minecraft/util/Identifier;IIII)V
+        51: return
+
+  private void drawSlotHighlightFront(net.minecraft.client.gui.DrawContext);
+    Code:
+         0: aload_0
+         1: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+         4: ifnull        51
+         7: aload_0
+         8: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        11: invokevirtual #378                // Method net/minecraft/screen/slot/Slot.canBeHighlighted:()Z
+        14: ifeq          51
+        17: aload_1
+        18: invokedynamic #410,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+        23: getstatic     #412                // Field SLOT_HIGHLIGHT_FRONT_TEXTURE:Lnet/minecraft/util/Identifier;
+        26: aload_0
+        27: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        30: getfield      #294                // Field net/minecraft/screen/slot/Slot.x:I
+        33: iconst_4
+        34: isub
+        35: aload_0
+        36: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        39: getfield      #297                // Field net/minecraft/screen/slot/Slot.y:I
+        42: iconst_4
+        43: isub
+        44: bipush        24
+        46: bipush        24
+        48: invokevirtual #405                // Method net/minecraft/client/gui/DrawContext.drawGuiTexture:(Ljava/util/function/Function;Lnet/minecraft/util/Identifier;IIII)V
+        51: return
+
+  protected void drawMouseoverTooltip(net.minecraft.client.gui.DrawContext, int, int);
+    Code:
+         0: aload_0
+         1: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+         4: ifnull        17
+         7: aload_0
+         8: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        11: invokevirtual #356                // Method net/minecraft/screen/slot/Slot.hasStack:()Z
+        14: ifne          18
+        17: return
+        18: aload_0
+        19: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        22: invokevirtual #369                // Method net/minecraft/screen/slot/Slot.getStack:()Lnet/minecraft/item/ItemStack;
+        25: astore        4
+        27: aload_0
+        28: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+        31: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+        34: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+        37: ifne          49
+        40: aload_0
+        41: aload         4
+        43: invokevirtual #418                // Method isItemTooltipSticky:(Lnet/minecraft/item/ItemStack;)Z
+        46: ifeq          81
+        49: aload_1
+        50: aload_0
+        51: getfield      #422                // Field textRenderer:Lnet/minecraft/client/font/TextRenderer;
+        54: aload_0
+        55: aload         4
+        57: invokevirtual #426                // Method getTooltipFromItem:(Lnet/minecraft/item/ItemStack;)Ljava/util/List;
+        60: aload         4
+        62: invokevirtual #430                // Method net/minecraft/item/ItemStack.getTooltipData:()Ljava/util/Optional;
+        65: iload_2
+        66: iload_3
+        67: aload         4
+        69: getstatic     #436                // Field net/minecraft/component/DataComponentTypes.TOOLTIP_STYLE:Lnet/minecraft/component/ComponentType;
+        72: invokevirtual #440                // Method net/minecraft/item/ItemStack.get:(Lnet/minecraft/component/ComponentType;)Ljava/lang/Object;
+        75: checkcast     #442                // class net/minecraft/util/Identifier
+        78: invokevirtual #446                // Method net/minecraft/client/gui/DrawContext.drawTooltip:(Lnet/minecraft/client/font/TextRenderer;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/util/Identifier;)V
+        81: return
+
+  private boolean isItemTooltipSticky(net.minecraft.item.ItemStack);
+    Code:
+         0: aload_1
+         1: invokevirtual #430                // Method net/minecraft/item/ItemStack.getTooltipData:()Ljava/util/Optional;
+         4: invokedynamic #456,  0            // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+         9: invokevirtual #462                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+        12: invokedynamic #469,  0            // InvokeDynamic #4:apply:()Ljava/util/function/Function;
+        17: invokevirtual #462                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+        20: iconst_0
+        21: invokestatic  #474                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        24: invokevirtual #477                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        27: checkcast     #471                // class java/lang/Boolean
+        30: invokevirtual #480                // Method java/lang/Boolean.booleanValue:()Z
+        33: ireturn
+
+  protected java.util.List<net.minecraft.text.Text> getTooltipFromItem(net.minecraft.item.ItemStack);
+    Code:
+         0: aload_0
+         1: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+         4: aload_1
+         5: invokestatic  #485                // Method getTooltipFromItem:(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/item/ItemStack;)Ljava/util/List;
+         8: areturn
+
+  private void drawItem(net.minecraft.client.gui.DrawContext, net.minecraft.item.ItemStack, int, int, java.lang.String);
+    Code:
+         0: aload_1
+         1: invokevirtual #185                // Method net/minecraft/client/gui/DrawContext.getMatrices:()Lnet/minecraft/client/util/math/MatrixStack;
+         4: invokevirtual #190                // Method net/minecraft/client/util/math/MatrixStack.push:()V
+         7: aload_1
+         8: invokevirtual #185                // Method net/minecraft/client/gui/DrawContext.getMatrices:()Lnet/minecraft/client/util/math/MatrixStack;
+        11: fconst_0
+        12: fconst_0
+        13: ldc_w         #487                // float 232.0f
+        16: invokevirtual #194                // Method net/minecraft/client/util/math/MatrixStack.translate:(FFF)V
+        19: aload_1
+        20: aload_2
+        21: iload_3
+        22: iload         4
+        24: invokevirtual #490                // Method net/minecraft/client/gui/DrawContext.drawItem:(Lnet/minecraft/item/ItemStack;II)V
+        27: aload_1
+        28: aload_0
+        29: getfield      #422                // Field textRenderer:Lnet/minecraft/client/font/TextRenderer;
+        32: aload_2
+        33: iload_3
+        34: iload         4
+        36: aload_0
+        37: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+        40: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+        43: ifeq          50
+        46: iconst_0
+        47: goto          52
+        50: bipush        8
+        52: isub
+        53: aload         5
+        55: invokevirtual #496                // Method net/minecraft/client/gui/DrawContext.drawStackOverlay:(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V
+        58: aload_1
+        59: invokevirtual #185                // Method net/minecraft/client/gui/DrawContext.getMatrices:()Lnet/minecraft/client/util/math/MatrixStack;
+        62: invokevirtual #302                // Method net/minecraft/client/util/math/MatrixStack.pop:()V
+        65: return
+
+  protected void drawForeground(net.minecraft.client.gui.DrawContext, int, int);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #422                // Field textRenderer:Lnet/minecraft/client/font/TextRenderer;
+         5: aload_0
+         6: getfield      #498                // Field title:Lnet/minecraft/text/Text;
+         9: aload_0
+        10: getfield      #120                // Field titleX:I
+        13: aload_0
+        14: getfield      #122                // Field titleY:I
+        17: ldc_w         #499                // int 4210752
+        20: iconst_0
+        21: invokevirtual #503                // Method net/minecraft/client/gui/DrawContext.drawText:(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;IIIZ)I
+        24: pop
+        25: aload_1
+        26: aload_0
+        27: getfield      #422                // Field textRenderer:Lnet/minecraft/client/font/TextRenderer;
+        30: aload_0
+        31: getfield      #116                // Field playerInventoryTitle:Lnet/minecraft/text/Text;
+        34: aload_0
+        35: getfield      #124                // Field playerInventoryTitleX:I
+        38: aload_0
+        39: getfield      #126                // Field playerInventoryTitleY:I
+        42: ldc_w         #499                // int 4210752
+        45: iconst_0
+        46: invokevirtual #503                // Method net/minecraft/client/gui/DrawContext.drawText:(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;IIIZ)I
+        49: pop
+        50: return
+
+  protected abstract void drawBackground(net.minecraft.client.gui.DrawContext, float, int, int);
+
+  protected void drawSlot(net.minecraft.client.gui.DrawContext, net.minecraft.screen.slot.Slot);
+    Code:
+         0: aload_2
+         1: getfield      #294                // Field net/minecraft/screen/slot/Slot.x:I
+         4: istore_3
+         5: aload_2
+         6: getfield      #297                // Field net/minecraft/screen/slot/Slot.y:I
+         9: istore        4
+        11: aload_2
+        12: invokevirtual #369                // Method net/minecraft/screen/slot/Slot.getStack:()Lnet/minecraft/item/ItemStack;
+        15: astore        5
+        17: iconst_0
+        18: istore        6
+        20: aload_2
+        21: aload_0
+        22: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+        25: if_acmpne     49
+        28: aload_0
+        29: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+        32: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+        35: ifne          49
+        38: aload_0
+        39: getfield      #230                // Field touchIsRightClickDrag:Z
+        42: ifne          49
+        45: iconst_1
+        46: goto          50
+        49: iconst_0
+        50: istore        7
+        52: aload_0
+        53: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+        56: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+        59: astore        8
+        61: aconst_null
+        62: astore        9
+        64: aload_2
+        65: aload_0
+        66: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+        69: if_acmpne     114
+        72: aload_0
+        73: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+        76: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+        79: ifne          114
+        82: aload_0
+        83: getfield      #230                // Field touchIsRightClickDrag:Z
+        86: ifeq          114
+        89: aload         5
+        91: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+        94: ifne          114
+        97: aload         5
+        99: aload         5
+       101: invokevirtual #234                // Method net/minecraft/item/ItemStack.getCount:()I
+       104: iconst_2
+       105: idiv
+       106: invokevirtual #244                // Method net/minecraft/item/ItemStack.copyWithCount:(I)Lnet/minecraft/item/ItemStack;
+       109: astore        5
+       111: goto          290
+       114: aload_0
+       115: getfield      #246                // Field cursorDragging:Z
+       118: ifeq          290
+       121: aload_0
+       122: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       125: aload_2
+       126: invokeinterface #508,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+       131: ifeq          290
+       134: aload         8
+       136: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       139: ifne          290
+       142: aload_0
+       143: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       146: invokeinterface #251,  1          // InterfaceMethod java/util/Set.size:()I
+       151: iconst_1
+       152: if_icmpne     156
+       155: return
+       156: aload_2
+       157: aload         8
+       159: iconst_1
+       160: invokestatic  #512                // Method net/minecraft/screen/ScreenHandler.canInsertItemIntoSlot:(Lnet/minecraft/screen/slot/Slot;Lnet/minecraft/item/ItemStack;Z)Z
+       163: ifeq          275
+       166: aload_0
+       167: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+       170: aload_2
+       171: invokevirtual #515                // Method net/minecraft/screen/ScreenHandler.canInsertIntoSlot:(Lnet/minecraft/screen/slot/Slot;)Z
+       174: ifeq          275
+       177: iconst_1
+       178: istore        6
+       180: aload         8
+       182: invokevirtual #518                // Method net/minecraft/item/ItemStack.getMaxCount:()I
+       185: aload_2
+       186: aload         8
+       188: invokevirtual #522                // Method net/minecraft/screen/slot/Slot.getMaxItemCount:(Lnet/minecraft/item/ItemStack;)I
+       191: invokestatic  #528                // Method java/lang/Math.min:(II)I
+       194: istore        10
+       196: aload_2
+       197: invokevirtual #369                // Method net/minecraft/screen/slot/Slot.getStack:()Lnet/minecraft/item/ItemStack;
+       200: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       203: ifeq          210
+       206: iconst_0
+       207: goto          217
+       210: aload_2
+       211: invokevirtual #369                // Method net/minecraft/screen/slot/Slot.getStack:()Lnet/minecraft/item/ItemStack;
+       214: invokevirtual #234                // Method net/minecraft/item/ItemStack.getCount:()I
+       217: istore        11
+       219: aload_0
+       220: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       223: aload_0
+       224: getfield      #530                // Field heldButtonType:I
+       227: aload         8
+       229: invokestatic  #534                // Method net/minecraft/screen/ScreenHandler.calculateStackSize:(Ljava/util/Set;ILnet/minecraft/item/ItemStack;)I
+       232: iload         11
+       234: iadd
+       235: istore        12
+       237: iload         12
+       239: iload         10
+       241: if_icmple     263
+       244: iload         10
+       246: istore        12
+       248: getstatic     #259                // Field net/minecraft/util/Formatting.YELLOW:Lnet/minecraft/util/Formatting;
+       251: invokevirtual #538                // Method net/minecraft/util/Formatting.toString:()Ljava/lang/String;
+       254: iload         10
+       256: invokedynamic #543,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;I)Ljava/lang/String;
+       261: astore        9
+       263: aload         8
+       265: iload         12
+       267: invokevirtual #244                // Method net/minecraft/item/ItemStack.copyWithCount:(I)Lnet/minecraft/item/ItemStack;
+       270: astore        5
+       272: goto          290
+       275: aload_0
+       276: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       279: aload_2
+       280: invokeinterface #546,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+       285: pop
+       286: aload_0
+       287: invokevirtual #549                // Method calculateOffset:()V
+       290: aload_1
+       291: invokevirtual #185                // Method net/minecraft/client/gui/DrawContext.getMatrices:()Lnet/minecraft/client/util/math/MatrixStack;
+       294: invokevirtual #190                // Method net/minecraft/client/util/math/MatrixStack.push:()V
+       297: aload_1
+       298: invokevirtual #185                // Method net/minecraft/client/gui/DrawContext.getMatrices:()Lnet/minecraft/client/util/math/MatrixStack;
+       301: fconst_0
+       302: fconst_0
+       303: ldc           #24                 // float 100.0f
+       305: invokevirtual #194                // Method net/minecraft/client/util/math/MatrixStack.translate:(FFF)V
+       308: aload         5
+       310: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       313: ifeq          355
+       316: aload_2
+       317: invokevirtual #337                // Method net/minecraft/screen/slot/Slot.isEnabled:()Z
+       320: ifeq          355
+       323: aload_2
+       324: invokevirtual #553                // Method net/minecraft/screen/slot/Slot.getBackgroundSprite:()Lnet/minecraft/util/Identifier;
+       327: astore        10
+       329: aload         10
+       331: ifnull        355
+       334: aload_1
+       335: invokedynamic #399,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+       340: aload         10
+       342: iload_3
+       343: iload         4
+       345: bipush        16
+       347: bipush        16
+       349: invokevirtual #405                // Method net/minecraft/client/gui/DrawContext.drawGuiTexture:(Ljava/util/function/Function;Lnet/minecraft/util/Identifier;IIII)V
+       352: iconst_1
+       353: istore        7
+       355: iload         7
+       357: ifne          447
+       360: iload         6
+       362: ifeq          384
+       365: aload_1
+       366: iload_3
+       367: iload         4
+       369: iload_3
+       370: bipush        16
+       372: iadd
+       373: iload         4
+       375: bipush        16
+       377: iadd
+       378: ldc_w         #554                // int -2130706433
+       381: invokevirtual #558                // Method net/minecraft/client/gui/DrawContext.fill:(IIIII)V
+       384: aload_2
+       385: getfield      #294                // Field net/minecraft/screen/slot/Slot.x:I
+       388: aload_2
+       389: getfield      #297                // Field net/minecraft/screen/slot/Slot.y:I
+       392: aload_0
+       393: getfield      #85                 // Field backgroundWidth:I
+       396: imul
+       397: iadd
+       398: istore        10
+       400: aload_2
+       401: invokevirtual #561                // Method net/minecraft/screen/slot/Slot.disablesDynamicDisplay:()Z
+       404: ifeq          421
+       407: aload_1
+       408: aload         5
+       410: iload_3
+       411: iload         4
+       413: iload         10
+       415: invokevirtual #565                // Method net/minecraft/client/gui/DrawContext.drawItemWithoutEntity:(Lnet/minecraft/item/ItemStack;III)V
+       418: goto          432
+       421: aload_1
+       422: aload         5
+       424: iload_3
+       425: iload         4
+       427: iload         10
+       429: invokevirtual #567                // Method net/minecraft/client/gui/DrawContext.drawItem:(Lnet/minecraft/item/ItemStack;III)V
+       432: aload_1
+       433: aload_0
+       434: getfield      #422                // Field textRenderer:Lnet/minecraft/client/font/TextRenderer;
+       437: aload         5
+       439: iload_3
+       440: iload         4
+       442: aload         9
+       444: invokevirtual #496                // Method net/minecraft/client/gui/DrawContext.drawStackOverlay:(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/item/ItemStack;IILjava/lang/String;)V
+       447: aload_1
+       448: invokevirtual #185                // Method net/minecraft/client/gui/DrawContext.getMatrices:()Lnet/minecraft/client/util/math/MatrixStack;
+       451: invokevirtual #302                // Method net/minecraft/client/util/math/MatrixStack.pop:()V
+       454: return
+
+  private void calculateOffset();
+    Code:
+         0: aload_0
+         1: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+         4: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+         7: astore_1
+         8: aload_1
+         9: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+        12: ifne          22
+        15: aload_0
+        16: getfield      #246                // Field cursorDragging:Z
+        19: ifne          23
+        22: return
+        23: aload_0
+        24: getfield      #530                // Field heldButtonType:I
+        27: iconst_2
+        28: if_icmpne     40
+        31: aload_0
+        32: aload_1
+        33: invokevirtual #518                // Method net/minecraft/item/ItemStack.getMaxCount:()I
+        36: putfield      #253                // Field draggedStackRemainder:I
+        39: return
+        40: aload_0
+        41: aload_1
+        42: invokevirtual #234                // Method net/minecraft/item/ItemStack.getCount:()I
+        45: putfield      #253                // Field draggedStackRemainder:I
+        48: aload_0
+        49: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+        52: invokeinterface #572,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        57: astore_2
+        58: aload_2
+        59: invokeinterface #330,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        64: ifeq          155
+        67: aload_2
+        68: invokeinterface #334,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        73: checkcast     #293                // class net/minecraft/screen/slot/Slot
+        76: astore_3
+        77: aload_3
+        78: invokevirtual #369                // Method net/minecraft/screen/slot/Slot.getStack:()Lnet/minecraft/item/ItemStack;
+        81: astore        4
+        83: aload         4
+        85: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+        88: ifeq          95
+        91: iconst_0
+        92: goto          100
+        95: aload         4
+        97: invokevirtual #234                // Method net/minecraft/item/ItemStack.getCount:()I
+       100: istore        5
+       102: aload_1
+       103: invokevirtual #518                // Method net/minecraft/item/ItemStack.getMaxCount:()I
+       106: aload_3
+       107: aload_1
+       108: invokevirtual #522                // Method net/minecraft/screen/slot/Slot.getMaxItemCount:(Lnet/minecraft/item/ItemStack;)I
+       111: invokestatic  #528                // Method java/lang/Math.min:(II)I
+       114: istore        6
+       116: aload_0
+       117: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       120: aload_0
+       121: getfield      #530                // Field heldButtonType:I
+       124: aload_1
+       125: invokestatic  #534                // Method net/minecraft/screen/ScreenHandler.calculateStackSize:(Ljava/util/Set;ILnet/minecraft/item/ItemStack;)I
+       128: iload         5
+       130: iadd
+       131: iload         6
+       133: invokestatic  #528                // Method java/lang/Math.min:(II)I
+       136: istore        7
+       138: aload_0
+       139: dup
+       140: getfield      #253                // Field draggedStackRemainder:I
+       143: iload         7
+       145: iload         5
+       147: isub
+       148: isub
+       149: putfield      #253                // Field draggedStackRemainder:I
+       152: goto          58
+       155: return
+
+  private net.minecraft.screen.slot.Slot getSlotAt(double, double);
+    Code:
+         0: aload_0
+         1: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+         4: getfield      #319                // Field net/minecraft/screen/ScreenHandler.slots:Lnet/minecraft/util/collection/DefaultedList;
+         7: invokevirtual #325                // Method net/minecraft/util/collection/DefaultedList.iterator:()Ljava/util/Iterator;
+        10: astore        5
+        12: aload         5
+        14: invokeinterface #330,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        19: ifeq          59
+        22: aload         5
+        24: invokeinterface #334,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        29: checkcast     #293                // class net/minecraft/screen/slot/Slot
+        32: astore        6
+        34: aload         6
+        36: invokevirtual #337                // Method net/minecraft/screen/slot/Slot.isEnabled:()Z
+        39: ifeq          56
+        42: aload_0
+        43: aload         6
+        45: dload_1
+        46: dload_3
+        47: invokevirtual #576                // Method isPointOverSlot:(Lnet/minecraft/screen/slot/Slot;DD)Z
+        50: ifeq          56
+        53: aload         6
+        55: areturn
+        56: goto          12
+        59: aconst_null
+        60: areturn
+
+  public boolean mouseClicked(double, double, int);
+    Code:
+         0: aload_0
+         1: dload_1
+         2: dload_3
+         3: iload         5
+         5: invokespecial #581                // Method net/minecraft/client/gui/screen/Screen.mouseClicked:(DDI)Z
+         8: ifeq          13
+        11: iconst_1
+        12: ireturn
+        13: aload_0
+        14: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        17: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+        20: getfield      #593                // Field net/minecraft/client/option/GameOptions.pickItemKey:Lnet/minecraft/client/option/KeyBinding;
+        23: iload         5
+        25: invokevirtual #599                // Method net/minecraft/client/option/KeyBinding.matchesMouse:(I)Z
+        28: ifeq          48
+        31: aload_0
+        32: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        35: getfield      #603                // Field net/minecraft/client/MinecraftClient.interactionManager:Lnet/minecraft/client/network/ClientPlayerInteractionManager;
+        38: invokevirtual #608                // Method net/minecraft/client/network/ClientPlayerInteractionManager.hasCreativeInventory:()Z
+        41: ifeq          48
+        44: iconst_1
+        45: goto          49
+        48: iconst_0
+        49: istore        6
+        51: aload_0
+        52: dload_1
+        53: dload_3
+        54: invokevirtual #200                // Method getSlotAt:(DD)Lnet/minecraft/screen/slot/Slot;
+        57: astore        7
+        59: invokestatic  #287                // Method net/minecraft/util/Util.getMeasuringTimeMs:()J
+        62: lstore        8
+        64: aload_0
+        65: aload_0
+        66: getfield      #610                // Field lastClickedSlot:Lnet/minecraft/screen/slot/Slot;
+        69: aload         7
+        71: if_acmpne     101
+        74: lload         8
+        76: aload_0
+        77: getfield      #612                // Field lastButtonClickTime:J
+        80: lsub
+        81: ldc2_w        #613                // long 250l
+        84: lcmp
+        85: ifge          101
+        88: aload_0
+        89: getfield      #616                // Field lastClickedButton:I
+        92: iload         5
+        94: if_icmpne     101
+        97: iconst_1
+        98: goto          102
+       101: iconst_0
+       102: putfield      #618                // Field doubleClicking:Z
+       105: aload_0
+       106: iconst_0
+       107: putfield      #118                // Field cancelNextRelease:Z
+       110: iload         5
+       112: ifeq          126
+       115: iload         5
+       117: iconst_1
+       118: if_icmpeq     126
+       121: iload         6
+       123: ifeq          537
+       126: aload_0
+       127: getfield      #143                // Field x:I
+       130: istore        10
+       132: aload_0
+       133: getfield      #148                // Field y:I
+       136: istore        11
+       138: aload_0
+       139: dload_1
+       140: dload_3
+       141: iload         10
+       143: iload         11
+       145: iload         5
+       147: invokevirtual #622                // Method isClickOutsideBounds:(DDIII)Z
+       150: istore        12
+       152: iconst_m1
+       153: istore        13
+       155: aload         7
+       157: ifnull        167
+       160: aload         7
+       162: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+       165: istore        13
+       167: iload         12
+       169: ifeq          177
+       172: sipush        -999
+       175: istore        13
+       177: aload_0
+       178: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+       181: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+       184: invokevirtual #626                // Method net/minecraft/client/option/GameOptions.getTouchscreen:()Lnet/minecraft/client/option/SimpleOption;
+       187: invokevirtual #631                // Method net/minecraft/client/option/SimpleOption.getValue:()Ljava/lang/Object;
+       190: checkcast     #471                // class java/lang/Boolean
+       193: invokevirtual #480                // Method java/lang/Boolean.booleanValue:()Z
+       196: ifeq          223
+       199: iload         12
+       201: ifeq          223
+       204: aload_0
+       205: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+       208: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+       211: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       214: ifeq          223
+       217: aload_0
+       218: invokevirtual #634                // Method close:()V
+       221: iconst_1
+       222: ireturn
+       223: iload         13
+       225: iconst_m1
+       226: if_icmpeq     534
+       229: aload_0
+       230: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+       233: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+       236: invokevirtual #626                // Method net/minecraft/client/option/GameOptions.getTouchscreen:()Lnet/minecraft/client/option/SimpleOption;
+       239: invokevirtual #631                // Method net/minecraft/client/option/SimpleOption.getValue:()Ljava/lang/Object;
+       242: checkcast     #471                // class java/lang/Boolean
+       245: invokevirtual #480                // Method java/lang/Boolean.booleanValue:()Z
+       248: ifeq          303
+       251: aload         7
+       253: ifnull        295
+       256: aload         7
+       258: invokevirtual #356                // Method net/minecraft/screen/slot/Slot.hasStack:()Z
+       261: ifeq          295
+       264: aload_0
+       265: aload         7
+       267: putfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       270: aload_0
+       271: getstatic     #92                 // Field net/minecraft/item/ItemStack.EMPTY:Lnet/minecraft/item/ItemStack;
+       274: putfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       277: aload_0
+       278: iload         5
+       280: iconst_1
+       281: if_icmpne     288
+       284: iconst_1
+       285: goto          289
+       288: iconst_0
+       289: putfield      #230                // Field touchIsRightClickDrag:Z
+       292: goto          534
+       295: aload_0
+       296: aconst_null
+       297: putfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       300: goto          534
+       303: aload_0
+       304: getfield      #246                // Field cursorDragging:Z
+       307: ifne          534
+       310: aload_0
+       311: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+       314: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+       317: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       320: ifeq          477
+       323: iload         6
+       325: ifeq          344
+       328: aload_0
+       329: aload         7
+       331: iload         13
+       333: iload         5
+       335: getstatic     #640                // Field net/minecraft/screen/slot/SlotActionType.CLONE:Lnet/minecraft/screen/slot/SlotActionType;
+       338: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       341: goto          469
+       344: iload         13
+       346: sipush        -999
+       349: if_icmpeq     392
+       352: invokestatic  #648                // Method net/minecraft/client/MinecraftClient.getInstance:()Lnet/minecraft/client/MinecraftClient;
+       355: invokevirtual #652                // Method net/minecraft/client/MinecraftClient.getWindow:()Lnet/minecraft/client/util/Window;
+       358: invokevirtual #657                // Method net/minecraft/client/util/Window.getHandle:()J
+       361: sipush        340
+       364: invokestatic  #663                // Method net/minecraft/client/util/InputUtil.isKeyPressed:(JI)Z
+       367: ifne          388
+       370: invokestatic  #648                // Method net/minecraft/client/MinecraftClient.getInstance:()Lnet/minecraft/client/MinecraftClient;
+       373: invokevirtual #652                // Method net/minecraft/client/MinecraftClient.getWindow:()Lnet/minecraft/client/util/Window;
+       376: invokevirtual #657                // Method net/minecraft/client/util/Window.getHandle:()J
+       379: sipush        344
+       382: invokestatic  #663                // Method net/minecraft/client/util/InputUtil.isKeyPressed:(JI)Z
+       385: ifeq          392
+       388: iconst_1
+       389: goto          393
+       392: iconst_0
+       393: istore        14
+       395: getstatic     #666                // Field net/minecraft/screen/slot/SlotActionType.PICKUP:Lnet/minecraft/screen/slot/SlotActionType;
+       398: astore        15
+       400: iload         14
+       402: ifeq          444
+       405: aload_0
+       406: aload         7
+       408: ifnull        430
+       411: aload         7
+       413: invokevirtual #356                // Method net/minecraft/screen/slot/Slot.hasStack:()Z
+       416: ifeq          430
+       419: aload         7
+       421: invokevirtual #369                // Method net/minecraft/screen/slot/Slot.getStack:()Lnet/minecraft/item/ItemStack;
+       424: invokevirtual #669                // Method net/minecraft/item/ItemStack.copy:()Lnet/minecraft/item/ItemStack;
+       427: goto          433
+       430: getstatic     #92                 // Field net/minecraft/item/ItemStack.EMPTY:Lnet/minecraft/item/ItemStack;
+       433: putfield      #106                // Field quickMovingStack:Lnet/minecraft/item/ItemStack;
+       436: getstatic     #672                // Field net/minecraft/screen/slot/SlotActionType.QUICK_MOVE:Lnet/minecraft/screen/slot/SlotActionType;
+       439: astore        15
+       441: goto          457
+       444: iload         13
+       446: sipush        -999
+       449: if_icmpne     457
+       452: getstatic     #675                // Field net/minecraft/screen/slot/SlotActionType.THROW:Lnet/minecraft/screen/slot/SlotActionType;
+       455: astore        15
+       457: aload_0
+       458: aload         7
+       460: iload         13
+       462: iload         5
+       464: aload         15
+       466: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       469: aload_0
+       470: iconst_1
+       471: putfield      #118                // Field cancelNextRelease:Z
+       474: goto          534
+       477: aload_0
+       478: iconst_1
+       479: putfield      #246                // Field cursorDragging:Z
+       482: aload_0
+       483: iload         5
+       485: putfield      #677                // Field heldButtonCode:I
+       488: aload_0
+       489: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       492: invokeinterface #678,  1          // InterfaceMethod java/util/Set.clear:()V
+       497: iload         5
+       499: ifne          510
+       502: aload_0
+       503: iconst_0
+       504: putfield      #530                // Field heldButtonType:I
+       507: goto          534
+       510: iload         5
+       512: iconst_1
+       513: if_icmpne     524
+       516: aload_0
+       517: iconst_1
+       518: putfield      #530                // Field heldButtonType:I
+       521: goto          534
+       524: iload         6
+       526: ifeq          534
+       529: aload_0
+       530: iconst_2
+       531: putfield      #530                // Field heldButtonType:I
+       534: goto          543
+       537: aload_0
+       538: iload         5
+       540: invokevirtual #681                // Method onMouseClick:(I)V
+       543: aload_0
+       544: aload         7
+       546: putfield      #610                // Field lastClickedSlot:Lnet/minecraft/screen/slot/Slot;
+       549: aload_0
+       550: lload         8
+       552: putfield      #612                // Field lastButtonClickTime:J
+       555: aload_0
+       556: iload         5
+       558: putfield      #616                // Field lastClickedButton:I
+       561: iconst_1
+       562: ireturn
+
+  private void onMouseClick(int);
+    Code:
+         0: aload_0
+         1: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+         4: ifnull        110
+         7: aload_0
+         8: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+        11: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+        14: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+        17: ifeq          110
+        20: aload_0
+        21: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        24: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+        27: getfield      #686                // Field net/minecraft/client/option/GameOptions.swapHandsKey:Lnet/minecraft/client/option/KeyBinding;
+        30: iload_1
+        31: invokevirtual #599                // Method net/minecraft/client/option/KeyBinding.matchesMouse:(I)Z
+        34: ifeq          58
+        37: aload_0
+        38: aload_0
+        39: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        42: aload_0
+        43: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        46: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+        49: bipush        40
+        51: getstatic     #689                // Field net/minecraft/screen/slot/SlotActionType.SWAP:Lnet/minecraft/screen/slot/SlotActionType;
+        54: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+        57: return
+        58: iconst_0
+        59: istore_2
+        60: iload_2
+        61: bipush        9
+        63: if_icmpge     110
+        66: aload_0
+        67: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        70: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+        73: getfield      #693                // Field net/minecraft/client/option/GameOptions.hotbarKeys:[Lnet/minecraft/client/option/KeyBinding;
+        76: iload_2
+        77: aaload
+        78: iload_1
+        79: invokevirtual #599                // Method net/minecraft/client/option/KeyBinding.matchesMouse:(I)Z
+        82: ifeq          104
+        85: aload_0
+        86: aload_0
+        87: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        90: aload_0
+        91: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        94: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+        97: iload_2
+        98: getstatic     #689                // Field net/minecraft/screen/slot/SlotActionType.SWAP:Lnet/minecraft/screen/slot/SlotActionType;
+       101: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       104: iinc          2, 1
+       107: goto          60
+       110: return
+
+  protected boolean isClickOutsideBounds(double, double, int, int, int);
+    Code:
+         0: dload_1
+         1: iload         5
+         3: i2d
+         4: dcmpg
+         5: iflt          42
+         8: dload_3
+         9: iload         6
+        11: i2d
+        12: dcmpg
+        13: iflt          42
+        16: dload_1
+        17: iload         5
+        19: aload_0
+        20: getfield      #85                 // Field backgroundWidth:I
+        23: iadd
+        24: i2d
+        25: dcmpl
+        26: ifge          42
+        29: dload_3
+        30: iload         6
+        32: aload_0
+        33: getfield      #87                 // Field backgroundHeight:I
+        36: iadd
+        37: i2d
+        38: dcmpl
+        39: iflt          46
+        42: iconst_1
+        43: goto          47
+        46: iconst_0
+        47: ireturn
+
+  public boolean mouseDragged(double, double, int, double, double);
+    Code:
+         0: aload_0
+         1: dload_1
+         2: dload_3
+         3: invokevirtual #200                // Method getSlotAt:(DD)Lnet/minecraft/screen/slot/Slot;
+         6: astore        10
+         8: aload_0
+         9: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+        12: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+        15: astore        11
+        17: aload_0
+        18: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+        21: ifnull        252
+        24: aload_0
+        25: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        28: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+        31: invokevirtual #626                // Method net/minecraft/client/option/GameOptions.getTouchscreen:()Lnet/minecraft/client/option/SimpleOption;
+        34: invokevirtual #631                // Method net/minecraft/client/option/SimpleOption.getValue:()Ljava/lang/Object;
+        37: checkcast     #471                // class java/lang/Boolean
+        40: invokevirtual #480                // Method java/lang/Boolean.booleanValue:()Z
+        43: ifeq          252
+        46: iload         5
+        48: ifeq          57
+        51: iload         5
+        53: iconst_1
+        54: if_icmpne     346
+        57: aload_0
+        58: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+        61: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+        64: ifeq          106
+        67: aload         10
+        69: aload_0
+        70: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+        73: if_acmpeq     346
+        76: aload_0
+        77: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+        80: invokevirtual #369                // Method net/minecraft/screen/slot/Slot.getStack:()Lnet/minecraft/item/ItemStack;
+        83: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+        86: ifne          346
+        89: aload_0
+        90: aload_0
+        91: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+        94: invokevirtual #369                // Method net/minecraft/screen/slot/Slot.getStack:()Lnet/minecraft/item/ItemStack;
+        97: invokevirtual #669                // Method net/minecraft/item/ItemStack.copy:()Lnet/minecraft/item/ItemStack;
+       100: putfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       103: goto          346
+       106: aload_0
+       107: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       110: invokevirtual #234                // Method net/minecraft/item/ItemStack.getCount:()I
+       113: iconst_1
+       114: if_icmple     346
+       117: aload         10
+       119: ifnull        346
+       122: aload         10
+       124: aload_0
+       125: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       128: iconst_0
+       129: invokestatic  #512                // Method net/minecraft/screen/ScreenHandler.canInsertItemIntoSlot:(Lnet/minecraft/screen/slot/Slot;Lnet/minecraft/item/ItemStack;Z)Z
+       132: ifeq          346
+       135: invokestatic  #287                // Method net/minecraft/util/Util.getMeasuringTimeMs:()J
+       138: lstore        12
+       140: aload_0
+       141: getfield      #701                // Field touchHoveredSlot:Lnet/minecraft/screen/slot/Slot;
+       144: aload         10
+       146: if_acmpne     237
+       149: lload         12
+       151: aload_0
+       152: getfield      #703                // Field touchDropTimer:J
+       155: lsub
+       156: ldc2_w        #704                // long 500l
+       159: lcmp
+       160: ifle          249
+       163: aload_0
+       164: aload_0
+       165: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       168: aload_0
+       169: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       172: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+       175: iconst_0
+       176: getstatic     #666                // Field net/minecraft/screen/slot/SlotActionType.PICKUP:Lnet/minecraft/screen/slot/SlotActionType;
+       179: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       182: aload_0
+       183: aload         10
+       185: aload         10
+       187: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+       190: iconst_1
+       191: getstatic     #666                // Field net/minecraft/screen/slot/SlotActionType.PICKUP:Lnet/minecraft/screen/slot/SlotActionType;
+       194: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       197: aload_0
+       198: aload_0
+       199: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       202: aload_0
+       203: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       206: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+       209: iconst_0
+       210: getstatic     #666                // Field net/minecraft/screen/slot/SlotActionType.PICKUP:Lnet/minecraft/screen/slot/SlotActionType;
+       213: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       216: aload_0
+       217: lload         12
+       219: ldc2_w        #706                // long 750l
+       222: ladd
+       223: putfield      #703                // Field touchDropTimer:J
+       226: aload_0
+       227: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       230: iconst_1
+       231: invokevirtual #710                // Method net/minecraft/item/ItemStack.decrement:(I)V
+       234: goto          249
+       237: aload_0
+       238: aload         10
+       240: putfield      #701                // Field touchHoveredSlot:Lnet/minecraft/screen/slot/Slot;
+       243: aload_0
+       244: lload         12
+       246: putfield      #703                // Field touchDropTimer:J
+       249: goto          346
+       252: aload_0
+       253: getfield      #246                // Field cursorDragging:Z
+       256: ifeq          346
+       259: aload         10
+       261: ifnull        346
+       264: aload         11
+       266: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       269: ifne          346
+       272: aload         11
+       274: invokevirtual #234                // Method net/minecraft/item/ItemStack.getCount:()I
+       277: aload_0
+       278: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       281: invokeinterface #251,  1          // InterfaceMethod java/util/Set.size:()I
+       286: if_icmpgt     297
+       289: aload_0
+       290: getfield      #530                // Field heldButtonType:I
+       293: iconst_2
+       294: if_icmpne     346
+       297: aload         10
+       299: aload         11
+       301: iconst_1
+       302: invokestatic  #512                // Method net/minecraft/screen/ScreenHandler.canInsertItemIntoSlot:(Lnet/minecraft/screen/slot/Slot;Lnet/minecraft/item/ItemStack;Z)Z
+       305: ifeq          346
+       308: aload         10
+       310: aload         11
+       312: invokevirtual #713                // Method net/minecraft/screen/slot/Slot.canInsert:(Lnet/minecraft/item/ItemStack;)Z
+       315: ifeq          346
+       318: aload_0
+       319: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+       322: aload         10
+       324: invokevirtual #515                // Method net/minecraft/screen/ScreenHandler.canInsertIntoSlot:(Lnet/minecraft/screen/slot/Slot;)Z
+       327: ifeq          346
+       330: aload_0
+       331: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       334: aload         10
+       336: invokeinterface #714,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       341: pop
+       342: aload_0
+       343: invokevirtual #549                // Method calculateOffset:()V
+       346: iconst_1
+       347: ireturn
+
+  public boolean mouseReleased(double, double, int);
+    Code:
+         0: aload_0
+         1: dload_1
+         2: dload_3
+         3: invokevirtual #200                // Method getSlotAt:(DD)Lnet/minecraft/screen/slot/Slot;
+         6: astore        6
+         8: aload_0
+         9: getfield      #143                // Field x:I
+        12: istore        7
+        14: aload_0
+        15: getfield      #148                // Field y:I
+        18: istore        8
+        20: aload_0
+        21: dload_1
+        22: dload_3
+        23: iload         7
+        25: iload         8
+        27: iload         5
+        29: invokevirtual #622                // Method isClickOutsideBounds:(DDIII)Z
+        32: istore        9
+        34: iconst_m1
+        35: istore        10
+        37: aload         6
+        39: ifnull        49
+        42: aload         6
+        44: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+        47: istore        10
+        49: iload         9
+        51: ifeq          59
+        54: sipush        -999
+        57: istore        10
+        59: aload_0
+        60: getfield      #618                // Field doubleClicking:Z
+        63: ifeq          243
+        66: aload         6
+        68: ifnull        243
+        71: iload         5
+        73: ifne          243
+        76: aload_0
+        77: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+        80: getstatic     #92                 // Field net/minecraft/item/ItemStack.EMPTY:Lnet/minecraft/item/ItemStack;
+        83: aload         6
+        85: invokevirtual #718                // Method net/minecraft/screen/ScreenHandler.canInsertIntoSlot:(Lnet/minecraft/item/ItemStack;Lnet/minecraft/screen/slot/Slot;)Z
+        88: ifeq          243
+        91: invokestatic  #721                // Method hasShiftDown:()Z
+        94: ifeq          217
+        97: aload_0
+        98: getfield      #106                // Field quickMovingStack:Lnet/minecraft/item/ItemStack;
+       101: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       104: ifne          230
+       107: aload_0
+       108: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+       111: getfield      #319                // Field net/minecraft/screen/ScreenHandler.slots:Lnet/minecraft/util/collection/DefaultedList;
+       114: invokevirtual #325                // Method net/minecraft/util/collection/DefaultedList.iterator:()Ljava/util/Iterator;
+       117: astore        11
+       119: aload         11
+       121: invokeinterface #330,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       126: ifeq          214
+       129: aload         11
+       131: invokeinterface #334,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       136: checkcast     #293                // class net/minecraft/screen/slot/Slot
+       139: astore        12
+       141: aload         12
+       143: ifnull        211
+       146: aload         12
+       148: aload_0
+       149: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+       152: getfield      #725                // Field net/minecraft/client/MinecraftClient.player:Lnet/minecraft/client/network/ClientPlayerEntity;
+       155: invokevirtual #729                // Method net/minecraft/screen/slot/Slot.canTakeItems:(Lnet/minecraft/entity/player/PlayerEntity;)Z
+       158: ifeq          211
+       161: aload         12
+       163: invokevirtual #356                // Method net/minecraft/screen/slot/Slot.hasStack:()Z
+       166: ifeq          211
+       169: aload         12
+       171: getfield      #732                // Field net/minecraft/screen/slot/Slot.inventory:Lnet/minecraft/inventory/Inventory;
+       174: aload         6
+       176: getfield      #732                // Field net/minecraft/screen/slot/Slot.inventory:Lnet/minecraft/inventory/Inventory;
+       179: if_acmpne     211
+       182: aload         12
+       184: aload_0
+       185: getfield      #106                // Field quickMovingStack:Lnet/minecraft/item/ItemStack;
+       188: iconst_1
+       189: invokestatic  #512                // Method net/minecraft/screen/ScreenHandler.canInsertItemIntoSlot:(Lnet/minecraft/screen/slot/Slot;Lnet/minecraft/item/ItemStack;Z)Z
+       192: ifeq          211
+       195: aload_0
+       196: aload         12
+       198: aload         12
+       200: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+       203: iload         5
+       205: getstatic     #672                // Field net/minecraft/screen/slot/SlotActionType.QUICK_MOVE:Lnet/minecraft/screen/slot/SlotActionType;
+       208: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       211: goto          119
+       214: goto          230
+       217: aload_0
+       218: aload         6
+       220: iload         10
+       222: iload         5
+       224: getstatic     #735                // Field net/minecraft/screen/slot/SlotActionType.PICKUP_ALL:Lnet/minecraft/screen/slot/SlotActionType;
+       227: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       230: aload_0
+       231: iconst_0
+       232: putfield      #618                // Field doubleClicking:Z
+       235: aload_0
+       236: lconst_0
+       237: putfield      #612                // Field lastButtonClickTime:J
+       240: goto          862
+       243: aload_0
+       244: getfield      #246                // Field cursorDragging:Z
+       247: ifeq          280
+       250: aload_0
+       251: getfield      #677                // Field heldButtonCode:I
+       254: iload         5
+       256: if_icmpeq     280
+       259: aload_0
+       260: iconst_0
+       261: putfield      #246                // Field cursorDragging:Z
+       264: aload_0
+       265: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       268: invokeinterface #678,  1          // InterfaceMethod java/util/Set.clear:()V
+       273: aload_0
+       274: iconst_1
+       275: putfield      #118                // Field cancelNextRelease:Z
+       278: iconst_1
+       279: ireturn
+       280: aload_0
+       281: getfield      #118                // Field cancelNextRelease:Z
+       284: ifeq          294
+       287: aload_0
+       288: iconst_0
+       289: putfield      #118                // Field cancelNextRelease:Z
+       292: iconst_1
+       293: ireturn
+       294: aload_0
+       295: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       298: ifnull        586
+       301: aload_0
+       302: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+       305: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+       308: invokevirtual #626                // Method net/minecraft/client/option/GameOptions.getTouchscreen:()Lnet/minecraft/client/option/SimpleOption;
+       311: invokevirtual #631                // Method net/minecraft/client/option/SimpleOption.getValue:()Ljava/lang/Object;
+       314: checkcast     #471                // class java/lang/Boolean
+       317: invokevirtual #480                // Method java/lang/Boolean.booleanValue:()Z
+       320: ifeq          586
+       323: iload         5
+       325: ifeq          334
+       328: iload         5
+       330: iconst_1
+       331: if_icmpne     862
+       334: aload_0
+       335: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       338: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       341: ifeq          364
+       344: aload         6
+       346: aload_0
+       347: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       350: if_acmpeq     364
+       353: aload_0
+       354: aload_0
+       355: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       358: invokevirtual #369                // Method net/minecraft/screen/slot/Slot.getStack:()Lnet/minecraft/item/ItemStack;
+       361: putfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       364: aload         6
+       366: aload_0
+       367: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       370: iconst_0
+       371: invokestatic  #512                // Method net/minecraft/screen/ScreenHandler.canInsertItemIntoSlot:(Lnet/minecraft/screen/slot/Slot;Lnet/minecraft/item/ItemStack;Z)Z
+       374: istore        11
+       376: iload         10
+       378: iconst_m1
+       379: if_icmpeq     522
+       382: aload_0
+       383: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       386: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       389: ifne          522
+       392: iload         11
+       394: ifeq          522
+       397: aload_0
+       398: aload_0
+       399: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       402: aload_0
+       403: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       406: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+       409: iload         5
+       411: getstatic     #666                // Field net/minecraft/screen/slot/SlotActionType.PICKUP:Lnet/minecraft/screen/slot/SlotActionType;
+       414: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       417: aload_0
+       418: aload         6
+       420: iload         10
+       422: iconst_0
+       423: getstatic     #666                // Field net/minecraft/screen/slot/SlotActionType.PICKUP:Lnet/minecraft/screen/slot/SlotActionType;
+       426: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       429: aload_0
+       430: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+       433: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+       436: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       439: ifeq          452
+       442: aload_0
+       443: getstatic     #92                 // Field net/minecraft/item/ItemStack.EMPTY:Lnet/minecraft/item/ItemStack;
+       446: putfield      #96                 // Field touchDropReturningStack:Lnet/minecraft/item/ItemStack;
+       449: goto          579
+       452: aload_0
+       453: aload_0
+       454: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       457: aload_0
+       458: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       461: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+       464: iload         5
+       466: getstatic     #666                // Field net/minecraft/screen/slot/SlotActionType.PICKUP:Lnet/minecraft/screen/slot/SlotActionType;
+       469: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       472: aload_0
+       473: dload_1
+       474: iload         7
+       476: i2d
+       477: dsub
+       478: invokestatic  #739                // Method net/minecraft/util/math/MathHelper.floor:(D)I
+       481: putfield      #296                // Field touchDropX:I
+       484: aload_0
+       485: dload_3
+       486: iload         8
+       488: i2d
+       489: dsub
+       490: invokestatic  #739                // Method net/minecraft/util/math/MathHelper.floor:(D)I
+       493: putfield      #299                // Field touchDropY:I
+       496: aload_0
+       497: aload_0
+       498: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       501: putfield      #291                // Field touchDropOriginSlot:Lnet/minecraft/screen/slot/Slot;
+       504: aload_0
+       505: aload_0
+       506: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       509: putfield      #96                 // Field touchDropReturningStack:Lnet/minecraft/item/ItemStack;
+       512: aload_0
+       513: invokestatic  #287                // Method net/minecraft/util/Util.getMeasuringTimeMs:()J
+       516: putfield      #289                // Field touchDropTime:J
+       519: goto          579
+       522: aload_0
+       523: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       526: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       529: ifne          579
+       532: aload_0
+       533: dload_1
+       534: iload         7
+       536: i2d
+       537: dsub
+       538: invokestatic  #739                // Method net/minecraft/util/math/MathHelper.floor:(D)I
+       541: putfield      #296                // Field touchDropX:I
+       544: aload_0
+       545: dload_3
+       546: iload         8
+       548: i2d
+       549: dsub
+       550: invokestatic  #739                // Method net/minecraft/util/math/MathHelper.floor:(D)I
+       553: putfield      #299                // Field touchDropY:I
+       556: aload_0
+       557: aload_0
+       558: getfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+       561: putfield      #291                // Field touchDropOriginSlot:Lnet/minecraft/screen/slot/Slot;
+       564: aload_0
+       565: aload_0
+       566: getfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+       569: putfield      #96                 // Field touchDropReturningStack:Lnet/minecraft/item/ItemStack;
+       572: aload_0
+       573: invokestatic  #287                // Method net/minecraft/util/Util.getMeasuringTimeMs:()J
+       576: putfield      #289                // Field touchDropTime:J
+       579: aload_0
+       580: invokevirtual #742                // Method endTouchDrag:()V
+       583: goto          862
+       586: aload_0
+       587: getfield      #246                // Field cursorDragging:Z
+       590: ifeq          704
+       593: aload_0
+       594: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       597: invokeinterface #743,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+       602: ifne          704
+       605: aload_0
+       606: aconst_null
+       607: sipush        -999
+       610: iconst_0
+       611: aload_0
+       612: getfield      #530                // Field heldButtonType:I
+       615: invokestatic  #746                // Method net/minecraft/screen/ScreenHandler.packQuickCraftData:(II)I
+       618: getstatic     #749                // Field net/minecraft/screen/slot/SlotActionType.QUICK_CRAFT:Lnet/minecraft/screen/slot/SlotActionType;
+       621: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       624: aload_0
+       625: getfield      #104                // Field cursorDragSlots:Ljava/util/Set;
+       628: invokeinterface #572,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       633: astore        11
+       635: aload         11
+       637: invokeinterface #330,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       642: ifeq          682
+       645: aload         11
+       647: invokeinterface #334,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       652: checkcast     #293                // class net/minecraft/screen/slot/Slot
+       655: astore        12
+       657: aload_0
+       658: aload         12
+       660: aload         12
+       662: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+       665: iconst_1
+       666: aload_0
+       667: getfield      #530                // Field heldButtonType:I
+       670: invokestatic  #746                // Method net/minecraft/screen/ScreenHandler.packQuickCraftData:(II)I
+       673: getstatic     #749                // Field net/minecraft/screen/slot/SlotActionType.QUICK_CRAFT:Lnet/minecraft/screen/slot/SlotActionType;
+       676: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       679: goto          635
+       682: aload_0
+       683: aconst_null
+       684: sipush        -999
+       687: iconst_2
+       688: aload_0
+       689: getfield      #530                // Field heldButtonType:I
+       692: invokestatic  #746                // Method net/minecraft/screen/ScreenHandler.packQuickCraftData:(II)I
+       695: getstatic     #749                // Field net/minecraft/screen/slot/SlotActionType.QUICK_CRAFT:Lnet/minecraft/screen/slot/SlotActionType;
+       698: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       701: goto          862
+       704: aload_0
+       705: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+       708: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+       711: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       714: ifne          862
+       717: aload_0
+       718: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+       721: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+       724: getfield      #593                // Field net/minecraft/client/option/GameOptions.pickItemKey:Lnet/minecraft/client/option/KeyBinding;
+       727: iload         5
+       729: invokevirtual #599                // Method net/minecraft/client/option/KeyBinding.matchesMouse:(I)Z
+       732: ifeq          751
+       735: aload_0
+       736: aload         6
+       738: iload         10
+       740: iload         5
+       742: getstatic     #640                // Field net/minecraft/screen/slot/SlotActionType.CLONE:Lnet/minecraft/screen/slot/SlotActionType;
+       745: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       748: goto          862
+       751: iload         10
+       753: sipush        -999
+       756: if_icmpeq     799
+       759: invokestatic  #648                // Method net/minecraft/client/MinecraftClient.getInstance:()Lnet/minecraft/client/MinecraftClient;
+       762: invokevirtual #652                // Method net/minecraft/client/MinecraftClient.getWindow:()Lnet/minecraft/client/util/Window;
+       765: invokevirtual #657                // Method net/minecraft/client/util/Window.getHandle:()J
+       768: sipush        340
+       771: invokestatic  #663                // Method net/minecraft/client/util/InputUtil.isKeyPressed:(JI)Z
+       774: ifne          795
+       777: invokestatic  #648                // Method net/minecraft/client/MinecraftClient.getInstance:()Lnet/minecraft/client/MinecraftClient;
+       780: invokevirtual #652                // Method net/minecraft/client/MinecraftClient.getWindow:()Lnet/minecraft/client/util/Window;
+       783: invokevirtual #657                // Method net/minecraft/client/util/Window.getHandle:()J
+       786: sipush        344
+       789: invokestatic  #663                // Method net/minecraft/client/util/InputUtil.isKeyPressed:(JI)Z
+       792: ifeq          799
+       795: iconst_1
+       796: goto          800
+       799: iconst_0
+       800: istore        11
+       802: iload         11
+       804: ifeq          838
+       807: aload_0
+       808: aload         6
+       810: ifnull        832
+       813: aload         6
+       815: invokevirtual #356                // Method net/minecraft/screen/slot/Slot.hasStack:()Z
+       818: ifeq          832
+       821: aload         6
+       823: invokevirtual #369                // Method net/minecraft/screen/slot/Slot.getStack:()Lnet/minecraft/item/ItemStack;
+       826: invokevirtual #669                // Method net/minecraft/item/ItemStack.copy:()Lnet/minecraft/item/ItemStack;
+       829: goto          835
+       832: getstatic     #92                 // Field net/minecraft/item/ItemStack.EMPTY:Lnet/minecraft/item/ItemStack;
+       835: putfield      #106                // Field quickMovingStack:Lnet/minecraft/item/ItemStack;
+       838: aload_0
+       839: aload         6
+       841: iload         10
+       843: iload         5
+       845: iload         11
+       847: ifeq          856
+       850: getstatic     #672                // Field net/minecraft/screen/slot/SlotActionType.QUICK_MOVE:Lnet/minecraft/screen/slot/SlotActionType;
+       853: goto          859
+       856: getstatic     #666                // Field net/minecraft/screen/slot/SlotActionType.PICKUP:Lnet/minecraft/screen/slot/SlotActionType;
+       859: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       862: aload_0
+       863: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+       866: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+       869: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+       872: ifeq          880
+       875: aload_0
+       876: lconst_0
+       877: putfield      #612                // Field lastButtonClickTime:J
+       880: aload_0
+       881: iconst_0
+       882: putfield      #246                // Field cursorDragging:Z
+       885: iconst_1
+       886: ireturn
+
+  public void endTouchDrag();
+    Code:
+         0: aload_0
+         1: getstatic     #92                 // Field net/minecraft/item/ItemStack.EMPTY:Lnet/minecraft/item/ItemStack;
+         4: putfield      #94                 // Field touchDragStack:Lnet/minecraft/item/ItemStack;
+         7: aload_0
+         8: aconst_null
+         9: putfield      #505                // Field touchDragSlotStart:Lnet/minecraft/screen/slot/Slot;
+        12: return
+
+  private boolean isPointOverSlot(net.minecraft.screen.slot.Slot, double, double);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getfield      #294                // Field net/minecraft/screen/slot/Slot.x:I
+         5: aload_1
+         6: getfield      #297                // Field net/minecraft/screen/slot/Slot.y:I
+         9: bipush        16
+        11: bipush        16
+        13: dload_2
+        14: dload         4
+        16: invokevirtual #756                // Method isPointWithinBounds:(IIIIDD)Z
+        19: ireturn
+
+  protected boolean isPointWithinBounds(int, int, int, int, double, double);
+    Code:
+         0: aload_0
+         1: getfield      #143                // Field x:I
+         4: istore        9
+         6: aload_0
+         7: getfield      #148                // Field y:I
+        10: istore        10
+        12: dload         5
+        14: iload         9
+        16: i2d
+        17: dsub
+        18: dstore        5
+        20: dload         7
+        22: iload         10
+        24: i2d
+        25: dsub
+        26: dstore        7
+        28: dload         5
+        30: iload_1
+        31: iconst_1
+        32: isub
+        33: i2d
+        34: dcmpl
+        35: iflt          77
+        38: dload         5
+        40: iload_1
+        41: iload_3
+        42: iadd
+        43: iconst_1
+        44: iadd
+        45: i2d
+        46: dcmpg
+        47: ifge          77
+        50: dload         7
+        52: iload_2
+        53: iconst_1
+        54: isub
+        55: i2d
+        56: dcmpl
+        57: iflt          77
+        60: dload         7
+        62: iload_2
+        63: iload         4
+        65: iadd
+        66: iconst_1
+        67: iadd
+        68: i2d
+        69: dcmpg
+        70: ifge          77
+        73: iconst_1
+        74: goto          78
+        77: iconst_0
+        78: ireturn
+
+  private void resetTooltipSubmenus(net.minecraft.screen.slot.Slot);
+    Code:
+         0: aload_1
+         1: invokevirtual #356                // Method net/minecraft/screen/slot/Slot.hasStack:()Z
+         4: ifeq          56
+         7: aload_0
+         8: getfield      #133                // Field tooltipSubmenuHandlers:Ljava/util/List;
+        11: invokeinterface #357,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        16: astore_2
+        17: aload_2
+        18: invokeinterface #330,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        23: ifeq          56
+        26: aload_2
+        27: invokeinterface #334,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        32: checkcast     #359                // class net/minecraft/client/gui/tooltip/TooltipSubmenuHandler
+        35: astore_3
+        36: aload_3
+        37: aload_1
+        38: invokeinterface #363,  2          // InterfaceMethod net/minecraft/client/gui/tooltip/TooltipSubmenuHandler.isApplicableTo:(Lnet/minecraft/screen/slot/Slot;)Z
+        43: ifeq          53
+        46: aload_3
+        47: aload_1
+        48: invokeinterface #759,  2          // InterfaceMethod net/minecraft/client/gui/tooltip/TooltipSubmenuHandler.reset:(Lnet/minecraft/screen/slot/Slot;)V
+        53: goto          17
+        56: return
+
+  protected void onMouseClick(net.minecraft.screen.slot.Slot, int, int, net.minecraft.screen.slot.SlotActionType);
+    Code:
+         0: aload_1
+         1: ifnull        9
+         4: aload_1
+         5: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+         8: istore_2
+         9: aload_0
+        10: aload_1
+        11: aload         4
+        13: invokevirtual #764                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;Lnet/minecraft/screen/slot/SlotActionType;)V
+        16: aload_0
+        17: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        20: getfield      #603                // Field net/minecraft/client/MinecraftClient.interactionManager:Lnet/minecraft/client/network/ClientPlayerInteractionManager;
+        23: aload_0
+        24: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+        27: getfield      #767                // Field net/minecraft/screen/ScreenHandler.syncId:I
+        30: iload_2
+        31: iload_3
+        32: aload         4
+        34: aload_0
+        35: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        38: getfield      #725                // Field net/minecraft/client/MinecraftClient.player:Lnet/minecraft/client/network/ClientPlayerEntity;
+        41: invokevirtual #771                // Method net/minecraft/client/network/ClientPlayerInteractionManager.clickSlot:(IIILnet/minecraft/screen/slot/SlotActionType;Lnet/minecraft/entity/player/PlayerEntity;)V
+        44: return
+
+  void onMouseClick(net.minecraft.screen.slot.Slot, net.minecraft.screen.slot.SlotActionType);
+    Code:
+         0: aload_1
+         1: ifnull        64
+         4: aload_1
+         5: invokevirtual #356                // Method net/minecraft/screen/slot/Slot.hasStack:()Z
+         8: ifeq          64
+        11: aload_0
+        12: getfield      #133                // Field tooltipSubmenuHandlers:Ljava/util/List;
+        15: invokeinterface #357,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        20: astore_3
+        21: aload_3
+        22: invokeinterface #330,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        27: ifeq          64
+        30: aload_3
+        31: invokeinterface #334,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        36: checkcast     #359                // class net/minecraft/client/gui/tooltip/TooltipSubmenuHandler
+        39: astore        4
+        41: aload         4
+        43: aload_1
+        44: invokeinterface #363,  2          // InterfaceMethod net/minecraft/client/gui/tooltip/TooltipSubmenuHandler.isApplicableTo:(Lnet/minecraft/screen/slot/Slot;)Z
+        49: ifeq          61
+        52: aload         4
+        54: aload_1
+        55: aload_2
+        56: invokeinterface #772,  3          // InterfaceMethod net/minecraft/client/gui/tooltip/TooltipSubmenuHandler.onMouseClick:(Lnet/minecraft/screen/slot/Slot;Lnet/minecraft/screen/slot/SlotActionType;)V
+        61: goto          21
+        64: return
+
+  protected void onSlotChangedState(int, int, boolean);
+    Code:
+         0: aload_0
+         1: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+         4: getfield      #603                // Field net/minecraft/client/MinecraftClient.interactionManager:Lnet/minecraft/client/network/ClientPlayerInteractionManager;
+         7: iload_1
+         8: iload_2
+         9: iload_3
+        10: invokevirtual #779                // Method net/minecraft/client/network/ClientPlayerInteractionManager.slotChangedState:(IIZ)V
+        13: return
+
+  public boolean keyPressed(int, int, int);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: iload_2
+         3: iload_3
+         4: invokespecial #786                // Method net/minecraft/client/gui/screen/Screen.keyPressed:(III)Z
+         7: ifeq          12
+        10: iconst_1
+        11: ireturn
+        12: aload_0
+        13: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        16: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+        19: getfield      #789                // Field net/minecraft/client/option/GameOptions.inventoryKey:Lnet/minecraft/client/option/KeyBinding;
+        22: iload_1
+        23: iload_2
+        24: invokevirtual #793                // Method net/minecraft/client/option/KeyBinding.matchesKey:(II)Z
+        27: ifeq          36
+        30: aload_0
+        31: invokevirtual #634                // Method close:()V
+        34: iconst_1
+        35: ireturn
+        36: aload_0
+        37: iload_1
+        38: iload_2
+        39: invokevirtual #796                // Method handleHotbarKeyPressed:(II)Z
+        42: pop
+        43: aload_0
+        44: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        47: ifnull        147
+        50: aload_0
+        51: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        54: invokevirtual #356                // Method net/minecraft/screen/slot/Slot.hasStack:()Z
+        57: ifeq          147
+        60: aload_0
+        61: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        64: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+        67: getfield      #593                // Field net/minecraft/client/option/GameOptions.pickItemKey:Lnet/minecraft/client/option/KeyBinding;
+        70: iload_1
+        71: iload_2
+        72: invokevirtual #793                // Method net/minecraft/client/option/KeyBinding.matchesKey:(II)Z
+        75: ifeq          100
+        78: aload_0
+        79: aload_0
+        80: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        83: aload_0
+        84: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        87: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+        90: iconst_0
+        91: getstatic     #640                // Field net/minecraft/screen/slot/SlotActionType.CLONE:Lnet/minecraft/screen/slot/SlotActionType;
+        94: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+        97: goto          147
+       100: aload_0
+       101: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+       104: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+       107: getfield      #799                // Field net/minecraft/client/option/GameOptions.dropKey:Lnet/minecraft/client/option/KeyBinding;
+       110: iload_1
+       111: iload_2
+       112: invokevirtual #793                // Method net/minecraft/client/option/KeyBinding.matchesKey:(II)Z
+       115: ifeq          147
+       118: aload_0
+       119: aload_0
+       120: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+       123: aload_0
+       124: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+       127: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+       130: invokestatic  #802                // Method hasControlDown:()Z
+       133: ifeq          140
+       136: iconst_1
+       137: goto          141
+       140: iconst_0
+       141: getstatic     #675                // Field net/minecraft/screen/slot/SlotActionType.THROW:Lnet/minecraft/screen/slot/SlotActionType;
+       144: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       147: iconst_1
+       148: ireturn
+
+  protected boolean handleHotbarKeyPressed(int, int);
+    Code:
+         0: aload_0
+         1: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+         4: invokevirtual #228                // Method net/minecraft/screen/ScreenHandler.getCursorStack:()Lnet/minecraft/item/ItemStack;
+         7: invokevirtual #222                // Method net/minecraft/item/ItemStack.isEmpty:()Z
+        10: ifeq          115
+        13: aload_0
+        14: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        17: ifnull        115
+        20: aload_0
+        21: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        24: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+        27: getfield      #686                // Field net/minecraft/client/option/GameOptions.swapHandsKey:Lnet/minecraft/client/option/KeyBinding;
+        30: iload_1
+        31: iload_2
+        32: invokevirtual #793                // Method net/minecraft/client/option/KeyBinding.matchesKey:(II)Z
+        35: ifeq          60
+        38: aload_0
+        39: aload_0
+        40: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        43: aload_0
+        44: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        47: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+        50: bipush        40
+        52: getstatic     #689                // Field net/minecraft/screen/slot/SlotActionType.SWAP:Lnet/minecraft/screen/slot/SlotActionType;
+        55: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+        58: iconst_1
+        59: ireturn
+        60: iconst_0
+        61: istore_3
+        62: iload_3
+        63: bipush        9
+        65: if_icmpge     115
+        68: aload_0
+        69: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        72: getfield      #587                // Field net/minecraft/client/MinecraftClient.options:Lnet/minecraft/client/option/GameOptions;
+        75: getfield      #693                // Field net/minecraft/client/option/GameOptions.hotbarKeys:[Lnet/minecraft/client/option/KeyBinding;
+        78: iload_3
+        79: aaload
+        80: iload_1
+        81: iload_2
+        82: invokevirtual #793                // Method net/minecraft/client/option/KeyBinding.matchesKey:(II)Z
+        85: ifeq          109
+        88: aload_0
+        89: aload_0
+        90: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        93: aload_0
+        94: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        97: getfield      #366                // Field net/minecraft/screen/slot/Slot.id:I
+       100: iload_3
+       101: getstatic     #689                // Field net/minecraft/screen/slot/SlotActionType.SWAP:Lnet/minecraft/screen/slot/SlotActionType;
+       104: invokevirtual #644                // Method onMouseClick:(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V
+       107: iconst_1
+       108: ireturn
+       109: iinc          3, 1
+       112: goto          62
+       115: iconst_0
+       116: ireturn
+
+  public void removed();
+    Code:
+         0: aload_0
+         1: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+         4: getfield      #725                // Field net/minecraft/client/MinecraftClient.player:Lnet/minecraft/client/network/ClientPlayerEntity;
+         7: ifnonnull     11
+        10: return
+        11: aload_0
+        12: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+        15: aload_0
+        16: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        19: getfield      #725                // Field net/minecraft/client/MinecraftClient.player:Lnet/minecraft/client/network/ClientPlayerEntity;
+        22: invokevirtual #807                // Method net/minecraft/screen/ScreenHandler.onClosed:(Lnet/minecraft/entity/player/PlayerEntity;)V
+        25: return
+
+  public boolean shouldPause();
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public final void tick();
+    Code:
+         0: aload_0
+         1: invokespecial #811                // Method net/minecraft/client/gui/screen/Screen.tick:()V
+         4: aload_0
+         5: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+         8: getfield      #725                // Field net/minecraft/client/MinecraftClient.player:Lnet/minecraft/client/network/ClientPlayerEntity;
+        11: invokevirtual #816                // Method net/minecraft/client/network/ClientPlayerEntity.isAlive:()Z
+        14: ifeq          30
+        17: aload_0
+        18: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        21: getfield      #725                // Field net/minecraft/client/MinecraftClient.player:Lnet/minecraft/client/network/ClientPlayerEntity;
+        24: invokevirtual #819                // Method net/minecraft/client/network/ClientPlayerEntity.isRemoved:()Z
+        27: ifeq          43
+        30: aload_0
+        31: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+        34: getfield      #725                // Field net/minecraft/client/MinecraftClient.player:Lnet/minecraft/client/network/ClientPlayerEntity;
+        37: invokevirtual #822                // Method net/minecraft/client/network/ClientPlayerEntity.closeHandledScreen:()V
+        40: goto          47
+        43: aload_0
+        44: invokevirtual #825                // Method handledScreenTick:()V
+        47: return
+
+  protected void handledScreenTick();
+    Code:
+         0: return
+
+  public T getScreenHandler();
+    Code:
+         0: aload_0
+         1: getfield      #108                // Field handler:Lnet/minecraft/screen/ScreenHandler;
+         4: areturn
+
+  public void close();
+    Code:
+         0: aload_0
+         1: getfield      #159                // Field client:Lnet/minecraft/client/MinecraftClient;
+         4: getfield      #725                // Field net/minecraft/client/MinecraftClient.player:Lnet/minecraft/client/network/ClientPlayerEntity;
+         7: invokevirtual #822                // Method net/minecraft/client/network/ClientPlayerEntity.closeHandledScreen:()V
+        10: aload_0
+        11: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        14: ifnull        25
+        17: aload_0
+        18: aload_0
+        19: getfield      #196                // Field focusedSlot:Lnet/minecraft/screen/slot/Slot;
+        22: invokevirtual #214                // Method resetTooltipSubmenus:(Lnet/minecraft/screen/slot/Slot;)V
+        25: aload_0
+        26: invokespecial #829                // Method net/minecraft/client/gui/screen/Screen.close:()V
+        29: return
+
+  static {};
+    Code:
+         0: ldc_w         #832                // String textures/gui/container/inventory.png
+         3: invokestatic  #836                // Method net/minecraft/util/Identifier.ofVanilla:(Ljava/lang/String;)Lnet/minecraft/util/Identifier;
+         6: putstatic     #838                // Field BACKGROUND_TEXTURE:Lnet/minecraft/util/Identifier;
+         9: ldc_w         #840                // String container/slot_highlight_back
+        12: invokestatic  #836                // Method net/minecraft/util/Identifier.ofVanilla:(Ljava/lang/String;)Lnet/minecraft/util/Identifier;
+        15: putstatic     #401                // Field SLOT_HIGHLIGHT_BACK_TEXTURE:Lnet/minecraft/util/Identifier;
+        18: ldc_w         #842                // String container/slot_highlight_front
+        21: invokestatic  #836                // Method net/minecraft/util/Identifier.ofVanilla:(Ljava/lang/String;)Lnet/minecraft/util/Identifier;
+        24: putstatic     #412                // Field SLOT_HIGHLIGHT_FRONT_TEXTURE:Lnet/minecraft/util/Identifier;
+        27: return
+}

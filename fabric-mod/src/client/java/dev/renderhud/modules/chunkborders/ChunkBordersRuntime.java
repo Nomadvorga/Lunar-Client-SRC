@@ -71,6 +71,12 @@ public final class ChunkBordersRuntime {
 
     /** F3+G: Lunar toggles the CHUNK_BORDERS module instead of the vanilla debug renderer. */
     public static boolean toggleFromDebugKey() {
+        var bridge = dev.renderhud.deobfuscated.PortableModuleRegistry.instance().find("chunk-borders");
+        if (bridge != null) {
+            bridge.enabled(!bridge.enabled());
+            dev.renderhud.deobfuscated.PortableModuleRegistry.instance().save(bridge);
+            return bridge.enabled();
+        }
         ChunkBordersSettings next = SETTINGS.copy();
         next.enabled = !next.enabled;
         updateSettings(next);
@@ -80,12 +86,13 @@ public final class ChunkBordersRuntime {
 
     private static void tick(MinecraftClient client) {
         while (visibilityKey.wasPressed()) {
+            if (dev.renderhud.client.RenderHudClient.portableOwns("chunk-borders")) continue;
             if (SETTINGS.enabled) visible = !visible;
         }
     }
 
     private static void render(WorldRenderContext context) {
-        if (!SETTINGS.enabled || !visible) return;
+        if (dev.renderhud.client.RenderHudClient.portableOwns("chunk-borders") || !SETTINGS.enabled || !visible) return;
         MinecraftClient client = MinecraftClient.getInstance();
         ClientWorld world = client.world;
         ClientPlayerEntity player = client.player;

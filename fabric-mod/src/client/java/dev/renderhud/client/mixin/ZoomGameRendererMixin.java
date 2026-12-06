@@ -1,6 +1,8 @@
 package dev.renderhud.client.mixin;
 
 import dev.renderhud.client.RenderHudClient;
+import dev.renderhud.deobfuscated.legacy.LegacyCameraModules;
+import dev.renderhud.deobfuscated.legacy.LegacyModules;
 import net.minecraft.client.render.Camera;
 import net.minecraft.client.render.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,6 +17,10 @@ abstract class ZoomGameRendererMixin {
                                    CallbackInfoReturnable<Float> callback) {
         // The hand pass (changingFov == false) must not advance the once-per-frame zoom state.
         if (!changingFov) return;
+        if (LegacyModules.replaces("zoom")) {
+            callback.setReturnValue(LegacyCameraModules.fov(callback.getReturnValueF(), tickDelta));
+            return;
+        }
         RenderHudClient mod = RenderHudClient.instance();
         if (mod != null) callback.setReturnValue(mod.zoomFov(callback.getReturnValueF(), tickDelta));
     }

@@ -12,6 +12,7 @@ abstract class HurtCamGameRendererMixin {
     @ModifyExpressionValue(method = "tiltViewWhenHurt", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/option/SimpleOption;getValue()Ljava/lang/Object;"))
     private Object renderhud$hurtShake(Object strength) {
+        if (dev.renderhud.client.RenderHudClient.portableOwns("hurt-cam")) return strength;
         float multiplier = SimpleModules.settings(HurtCamSettings.class).shakeMultiplier();
         return strength instanceof Double value && multiplier != 1.0f ? value * multiplier : strength;
     }
@@ -19,6 +20,7 @@ abstract class HurtCamGameRendererMixin {
     @ModifyExpressionValue(method = "tiltViewWhenHurt", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/entity/LivingEntity;getDamageTiltYaw()F"))
     private float renderhud$oldCameraTilt(float yaw) {
+        if (dev.renderhud.client.RenderHudClient.portableOwns("hurt-cam")) return yaw;
         HurtCamSettings settings = SimpleModules.settings(HurtCamSettings.class);
         return settings.enabled && settings.oldCameraTilt ? 0.0f : yaw;
     }

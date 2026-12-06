@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class DamageTintInGameHudMixin {
     @Inject(method = "renderMiscOverlays", at = @At("TAIL"))
     private void renderhud$damageTint(DrawContext context, RenderTickCounter tickCounter, CallbackInfo callback) {
-        DamageTintClient.render(context);
+        if (!dev.renderhud.client.RenderHudClient.portableOwns("damage-tint")) DamageTintClient.render(context);
     }
 }

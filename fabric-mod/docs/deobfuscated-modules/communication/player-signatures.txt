@@ -1,0 +1,162 @@
+Compiled from "PlayerSkinProvider.java"
+public class net.minecraft.client.texture.PlayerSkinProvider {
+  static final org.slf4j.Logger LOGGER;
+  private final com.mojang.authlib.minecraft.MinecraftSessionService sessionService;
+  private final com.google.common.cache.LoadingCache<net.minecraft.client.texture.PlayerSkinProvider$Key, java.util.concurrent.CompletableFuture<java.util.Optional<net.minecraft.client.util.SkinTextures>>> cache;
+  private final net.minecraft.client.texture.PlayerSkinProvider$FileCache skinCache;
+  private final net.minecraft.client.texture.PlayerSkinProvider$FileCache capeCache;
+  private final net.minecraft.client.texture.PlayerSkinProvider$FileCache elytraCache;
+  public net.minecraft.client.texture.PlayerSkinProvider(java.nio.file.Path, com.mojang.authlib.minecraft.MinecraftSessionService, java.util.concurrent.Executor);
+  public java.util.function.Supplier<net.minecraft.client.util.SkinTextures> getSkinTexturesSupplier(com.mojang.authlib.GameProfile);
+  public net.minecraft.client.util.SkinTextures getSkinTextures(com.mojang.authlib.GameProfile);
+  public java.util.concurrent.CompletableFuture<java.util.Optional<net.minecraft.client.util.SkinTextures>> fetchSkinTextures(com.mojang.authlib.GameProfile);
+  java.util.concurrent.CompletableFuture<net.minecraft.client.util.SkinTextures> fetchSkinTextures(java.util.UUID, com.mojang.authlib.minecraft.MinecraftProfileTextures);
+  private static net.minecraft.client.util.SkinTextures method_52861(java.util.concurrent.CompletableFuture, java.lang.String, java.util.concurrent.CompletableFuture, java.util.concurrent.CompletableFuture, net.minecraft.client.util.SkinTextures$Model, com.mojang.authlib.minecraft.MinecraftProfileTextures, java.lang.Void);
+  private static net.minecraft.client.util.SkinTextures method_52860(java.util.concurrent.CompletableFuture, net.minecraft.client.util.SkinTextures);
+  static {};
+}
+Compiled from "Session.java"
+public class net.minecraft.client.session.Session {
+  private final java.lang.String username;
+  private final java.util.UUID uuid;
+  private final java.lang.String accessToken;
+  private final java.util.Optional<java.lang.String> xuid;
+  private final java.util.Optional<java.lang.String> clientId;
+  private final net.minecraft.client.session.Session$AccountType accountType;
+  public net.minecraft.client.session.Session(java.lang.String, java.util.UUID, java.lang.String, java.util.Optional<java.lang.String>, java.util.Optional<java.lang.String>, net.minecraft.client.session.Session$AccountType);
+  public java.lang.String getSessionId();
+  public java.util.UUID getUuidOrNull();
+  public java.lang.String getUsername();
+  public java.lang.String getAccessToken();
+  public java.util.Optional<java.lang.String> getClientId();
+  public java.util.Optional<java.lang.String> getXuid();
+  public net.minecraft.client.session.Session$AccountType getAccountType();
+}
+Compiled from "AbstractClientPlayerEntity.java"
+public abstract class net.minecraft.client.network.AbstractClientPlayerEntity extends net.minecraft.entity.player.PlayerEntity {
+  private net.minecraft.client.network.PlayerListEntry playerListEntry;
+  protected net.minecraft.util.math.Vec3d lastVelocity;
+  public float elytraPitch;
+  public float elytraYaw;
+  public float elytraRoll;
+  public final net.minecraft.client.world.ClientWorld clientWorld;
+  public float lastDistanceMoved;
+  public float distanceMoved;
+  public net.minecraft.client.network.AbstractClientPlayerEntity(net.minecraft.client.world.ClientWorld, com.mojang.authlib.GameProfile);
+  public boolean isSpectator();
+  public boolean isCreative();
+  protected net.minecraft.client.network.PlayerListEntry getPlayerListEntry();
+  public void tick();
+  public net.minecraft.util.math.Vec3d lerpVelocity(float);
+  public net.minecraft.client.util.SkinTextures getSkinTextures();
+  public float getFovMultiplier(boolean, float);
+}
+Compiled from "PlayerEntityRenderer.java"
+public class net.minecraft.client.render.entity.PlayerEntityRenderer extends net.minecraft.client.render.entity.LivingEntityRenderer<net.minecraft.client.network.AbstractClientPlayerEntity, net.minecraft.client.render.entity.state.PlayerEntityRenderState, net.minecraft.client.render.entity.model.PlayerEntityModel> {
+  public net.minecraft.client.render.entity.PlayerEntityRenderer(net.minecraft.client.render.entity.EntityRendererFactory$Context, boolean);
+  protected boolean shouldRenderFeatures(net.minecraft.client.render.entity.state.PlayerEntityRenderState);
+  public net.minecraft.util.math.Vec3d getPositionOffset(net.minecraft.client.render.entity.state.PlayerEntityRenderState);
+  private static net.minecraft.client.render.entity.model.BipedEntityModel$ArmPose getArmPose(net.minecraft.client.network.AbstractClientPlayerEntity, net.minecraft.util.Arm);
+  private static net.minecraft.client.render.entity.model.BipedEntityModel$ArmPose getArmPose(net.minecraft.entity.player.PlayerEntity, net.minecraft.item.ItemStack, net.minecraft.util.Hand);
+  public net.minecraft.util.Identifier getTexture(net.minecraft.client.render.entity.state.PlayerEntityRenderState);
+  protected void scale(net.minecraft.client.render.entity.state.PlayerEntityRenderState, net.minecraft.client.util.math.MatrixStack);
+  protected void renderLabelIfPresent(net.minecraft.client.render.entity.state.PlayerEntityRenderState, net.minecraft.text.Text, net.minecraft.client.util.math.MatrixStack, net.minecraft.client.render.VertexConsumerProvider, int);
+  public net.minecraft.client.render.entity.state.PlayerEntityRenderState createRenderState();
+  public void updateRenderState(net.minecraft.client.network.AbstractClientPlayerEntity, net.minecraft.client.render.entity.state.PlayerEntityRenderState, float);
+  private static void updateGliding(net.minecraft.client.network.AbstractClientPlayerEntity, net.minecraft.client.render.entity.state.PlayerEntityRenderState, float);
+  private static void updateCape(net.minecraft.client.network.AbstractClientPlayerEntity, net.minecraft.client.render.entity.state.PlayerEntityRenderState, float);
+  private static net.minecraft.entity.passive.ParrotEntity$Variant getShoulderParrotVariant(net.minecraft.client.network.AbstractClientPlayerEntity, boolean);
+  public void renderRightArm(net.minecraft.client.util.math.MatrixStack, net.minecraft.client.render.VertexConsumerProvider, int, net.minecraft.util.Identifier, boolean);
+  public void renderLeftArm(net.minecraft.client.util.math.MatrixStack, net.minecraft.client.render.VertexConsumerProvider, int, net.minecraft.util.Identifier, boolean);
+  private void renderArm(net.minecraft.client.util.math.MatrixStack, net.minecraft.client.render.VertexConsumerProvider, int, net.minecraft.util.Identifier, net.minecraft.client.model.ModelPart, boolean);
+  protected void setupTransforms(net.minecraft.client.render.entity.state.PlayerEntityRenderState, net.minecraft.client.util.math.MatrixStack, float, float);
+  public void updateRenderState(net.minecraft.entity.LivingEntity, net.minecraft.client.render.entity.state.LivingEntityRenderState, float);
+  protected void scale(net.minecraft.client.render.entity.state.LivingEntityRenderState, net.minecraft.client.util.math.MatrixStack);
+  protected void setupTransforms(net.minecraft.client.render.entity.state.LivingEntityRenderState, net.minecraft.client.util.math.MatrixStack, float, float);
+  public net.minecraft.util.Identifier getTexture(net.minecraft.client.render.entity.state.LivingEntityRenderState);
+  protected boolean shouldRenderFeatures(net.minecraft.client.render.entity.state.LivingEntityRenderState);
+  public void updateRenderState(net.minecraft.entity.Entity, net.minecraft.client.render.entity.state.EntityRenderState, float);
+  public net.minecraft.client.render.entity.state.EntityRenderState createRenderState();
+  protected void renderLabelIfPresent(net.minecraft.client.render.entity.state.EntityRenderState, net.minecraft.text.Text, net.minecraft.client.util.math.MatrixStack, net.minecraft.client.render.VertexConsumerProvider, int);
+  public net.minecraft.util.math.Vec3d getPositionOffset(net.minecraft.client.render.entity.state.EntityRenderState);
+  private static boolean method_62602(net.minecraft.entity.EntityType);
+}
+Compiled from "PlayerEntityRenderState.java"
+public class net.minecraft.client.render.entity.state.PlayerEntityRenderState extends net.minecraft.client.render.entity.state.BipedEntityRenderState {
+  public net.minecraft.client.util.SkinTextures skinTextures;
+  public float field_53536;
+  public float field_53537;
+  public float field_53538;
+  public int stuckArrowCount;
+  public int stingerCount;
+  public int itemUseTimeLeft;
+  public boolean spectator;
+  public boolean hatVisible;
+  public boolean jacketVisible;
+  public boolean leftPantsLegVisible;
+  public boolean rightPantsLegVisible;
+  public boolean leftSleeveVisible;
+  public boolean rightSleeveVisible;
+  public boolean capeVisible;
+  public float glidingTicks;
+  public boolean applyFlyingRotation;
+  public float flyingRotation;
+  public boolean handSwinging;
+  public net.minecraft.text.Text playerName;
+  public net.minecraft.entity.passive.ParrotEntity$Variant leftShoulderParrotVariant;
+  public net.minecraft.entity.passive.ParrotEntity$Variant rightShoulderParrotVariant;
+  public int id;
+  public java.lang.String name;
+  public final net.minecraft.client.render.item.ItemRenderState spyglassState;
+  public net.minecraft.client.render.entity.state.PlayerEntityRenderState();
+  public float getGlidingProgress();
+}
+Compiled from "PlayerListHud.java"
+public class net.minecraft.client.gui.hud.PlayerListHud {
+  private static final net.minecraft.util.Identifier PING_UNKNOWN_ICON_TEXTURE;
+  private static final net.minecraft.util.Identifier PING_1_ICON_TEXTURE;
+  private static final net.minecraft.util.Identifier PING_2_ICON_TEXTURE;
+  private static final net.minecraft.util.Identifier PING_3_ICON_TEXTURE;
+  private static final net.minecraft.util.Identifier PING_4_ICON_TEXTURE;
+  private static final net.minecraft.util.Identifier PING_5_ICON_TEXTURE;
+  private static final net.minecraft.util.Identifier CONTAINER_HEART_BLINKING_TEXTURE;
+  private static final net.minecraft.util.Identifier CONTAINER_HEART_TEXTURE;
+  private static final net.minecraft.util.Identifier FULL_HEART_BLINKING_TEXTURE;
+  private static final net.minecraft.util.Identifier HALF_HEART_BLINKING_TEXTURE;
+  private static final net.minecraft.util.Identifier ABSORBING_FULL_HEART_BLINKING_TEXTURE;
+  private static final net.minecraft.util.Identifier FULL_HEART_TEXTURE;
+  private static final net.minecraft.util.Identifier ABSORBING_HALF_HEART_BLINKING_TEXTURE;
+  private static final net.minecraft.util.Identifier HALF_HEART_TEXTURE;
+  private static final java.util.Comparator<net.minecraft.client.network.PlayerListEntry> ENTRY_ORDERING;
+  public static final int MAX_ROWS;
+  private final net.minecraft.client.MinecraftClient client;
+  private final net.minecraft.client.gui.hud.InGameHud inGameHud;
+  private net.minecraft.text.Text footer;
+  private net.minecraft.text.Text header;
+  private boolean visible;
+  private final java.util.Map<java.util.UUID, net.minecraft.client.gui.hud.PlayerListHud$Heart> hearts;
+  public net.minecraft.client.gui.hud.PlayerListHud(net.minecraft.client.MinecraftClient, net.minecraft.client.gui.hud.InGameHud);
+  public net.minecraft.text.Text getPlayerName(net.minecraft.client.network.PlayerListEntry);
+  private net.minecraft.text.Text applyGameModeFormatting(net.minecraft.client.network.PlayerListEntry, net.minecraft.text.MutableText);
+  public void setVisible(boolean);
+  private java.util.List<net.minecraft.client.network.PlayerListEntry> collectPlayerEntries();
+  public void render(net.minecraft.client.gui.DrawContext, int, net.minecraft.scoreboard.Scoreboard, net.minecraft.scoreboard.ScoreboardObjective);
+  protected void renderLatencyIcon(net.minecraft.client.gui.DrawContext, int, int, int, net.minecraft.client.network.PlayerListEntry);
+  private void renderScoreboardObjective(net.minecraft.scoreboard.ScoreboardObjective, int, net.minecraft.client.gui.hud.PlayerListHud$ScoreDisplayEntry, int, int, java.util.UUID, net.minecraft.client.gui.DrawContext);
+  private void renderHearts(int, int, int, java.util.UUID, net.minecraft.client.gui.DrawContext, int);
+  public void setFooter(net.minecraft.text.Text);
+  public void setHeader(net.minecraft.text.Text);
+  public void clear();
+  private static net.minecraft.client.gui.hud.PlayerListHud$Heart method_45591(int, java.util.UUID);
+  private static boolean method_45593(java.util.Set, java.util.UUID);
+  private static java.util.UUID method_45594(net.minecraft.client.network.PlayerListEntry);
+  private static java.lang.String method_46511(net.minecraft.client.network.PlayerListEntry);
+  private static java.lang.String method_45595(net.minecraft.client.network.PlayerListEntry);
+  private static int method_45592(net.minecraft.client.network.PlayerListEntry);
+  private static int method_61982(net.minecraft.client.network.PlayerListEntry);
+  static {};
+}
+Compiled from "TooltipPositioner.java"
+public interface net.minecraft.client.gui.tooltip.TooltipPositioner {
+  public abstract org.joml.Vector2ic getPosition(int, int, int, int, int, int);
+}

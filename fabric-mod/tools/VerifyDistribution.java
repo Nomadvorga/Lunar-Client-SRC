@@ -3,7 +3,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.HexFormat;
+import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 
@@ -14,6 +16,9 @@ public final class VerifyDistribution {
         try (ZipFile zip = new ZipFile(jar.toFile())) {
             for (String entry : Set.of("fabric.mod.json", "renderhud.client.mixins.json", "renderhud.refmap.json",
                     "dev/renderhud/client/RenderHudClient.class", "dev/renderhud/client/LunarModsScreen.class",
+                    "dev/renderhud/deobfuscated/DeobfuscatedModulesClient.class",
+                    "dev/renderhud/deobfuscated/PortableModuleRegistry.class",
+                    "dev/renderhud/inventorypack/InventoryPackClient.class",
                     "dev/renderhud/client/mixin/TitleScreenMixin.class", "assets/renderhud/web/bridge.js",
                     "dev/renderhud/menu/NativeFpsSettings.class", "dev/renderhud/menu/NativeFpsSettingsLayout.class",
                     "dev/renderhud/menu/LunarShapeGeometry.class",
@@ -37,6 +42,43 @@ public final class VerifyDistribution {
                     || !refmap.contains("setScreen(Lnet/minecraft/client/gui/screen/Screen;)V")
                     || !refmap.contains("Lnet/minecraft/class_310;method_1507(Lnet/minecraft/class_437;)V"))
                 throw new IllegalStateException("Missing setScreen intermediary mapping in production refmap");
+            Set<String> configs = new LinkedHashSet<>();
+            var declarations = Pattern.compile("\"config\"\\s*:\\s*\"([^\"]+mixins\\.json)\"").matcher(metadata);
+            int registeredMixins = 0;
+            while (declarations.find()) {
+                String name = declarations.group(1);
+                if (!configs.add(name)) throw new IllegalStateException("Duplicate mixin config: " + name);
+                var entry = zip.getEntry(name);
+                if (entry == null) throw new IllegalStateException("Missing mixin config: " + name);
+                String contents;
+                try (var in = zip.getInputStream(entry)) { contents = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8); }
+                if (!Pattern.compile("\"refmap\"\\s*:\\s*\"renderhud\\.refmap\\.json\"").matcher(contents).find())
+                    throw new IllegalStateException("Mixin config has no production refmap: " + name);
+                var namespace = Pattern.compile("\"package\"\\s*:\\s*\"([^\"]+)\"").matcher(contents);
+                if (!namespace.find()) throw new IllegalStateException("Mixin config has no package: " + name);
+                // Mixin reserves the entire configured package, including its children.
+                // Runtime bridges there pass target transformation but fail when the game loads them.
+                if (!namespace.group(1).endsWith(".mixin"))
+                    throw new IllegalStateException("Mixin package must be isolated from runtime adapters: " + name);
+                String prefix = namespace.group(1).replace('.', '/') + "/";
+                var lists = Pattern.compile("\"(?:client|mixins)\"\\s*:\\s*\\[([^]]*)]", Pattern.DOTALL).matcher(contents);
+                while (lists.find()) {
+                    var classes = Pattern.compile("\"([^\"]+)\"").matcher(lists.group(1));
+                    while (classes.find()) {
+                        String resource = prefix + classes.group(1).replace('.', '/') + ".class";
+                        if (zip.getEntry(resource) == null) throw new IllegalStateException("Missing registered mixin: " + resource);
+                        registeredMixins++;
+                    }
+                }
+            }
+            for (String name : Set.of("deobfuscated.hud.mixins.json", "deobfuscated.legacy.mixins.json",
+                    "deobfuscated.model.mixins.json", "deobfuscated.movement.mixins.json", "deobfuscated.visual.mixins.json",
+                    "deobfuscated.navigation.mixins.json", "deobfuscated.communication.mixins.json",
+                    "deobfuscated.interfacehud.mixins.json", "deobfuscated.serverfeatures.mixins.json",
+                    "deobfuscated.postprocessing.mixins.json", "deobfuscated.postprocessing.world.mixins.json",
+                    "inventorypack.client.mixins.json", "inventorypack.pack.mixins.json", "renderhud.client.mixins.json"))
+                if (!configs.contains(name)) throw new IllegalStateException("Unregistered native adapter config: " + name);
+            System.out.println("PASS " + configs.size() + " production mixin configs + refmaps, " + registeredMixins + " registered mixin classes");
             int count = 0;
             boolean nativeFound = false, jsFound = false, cssFound = false;
             try (var nested = new ZipInputStream(zip.getInputStream(zip.getEntry("assets/renderhud/web/runtime.zip")))) {

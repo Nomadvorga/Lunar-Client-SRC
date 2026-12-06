@@ -7,6 +7,11 @@ import dev.renderhud.core.HudPlacement;
 import dev.renderhud.core.HudWidgetPlacement;
 import dev.renderhud.core.LocalHudModule;
 import dev.renderhud.core.LocalHudState;
+import dev.renderhud.deobfuscated.PortableModuleRegistry;
+import dev.renderhud.deobfuscated.editor.PortableHudEditor;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderTickCounter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +48,22 @@ final class HudEditorElements {
      * calculator; {@code moduleId} names the settings page and the module that delete disables.
      */
     record Element(String id, String moduleId, HudAnchor anchor, HudPlacement.Offsets offsets, float scale,
-                   HudPlacement drawn, Placer placer, Consumer<Float> scaler, Toggle toggle) {
+                   HudPlacement drawn, Placer placer, Consumer<Float> scaler, Toggle toggle,
+                   Supplier<PortableHudEditor.State> live, Runnable persist) {
+        Element(String id, String moduleId, HudAnchor anchor, HudPlacement.Offsets offsets, float scale,
+                HudPlacement drawn, Placer placer, Consumer<Float> scaler, Toggle toggle) {
+            this(id, moduleId, anchor, offsets, scale, drawn, placer, scaler, new TrackedToggle(toggle), null, null);
+        }
+
+        public HudAnchor anchor() { return live == null ? anchor : HudAnchor.valueOf(live.get().anchor().name()); }
+        public HudPlacement.Offsets offsets() {
+            if (live == null) return offsets;
+            var state = live.get();
+            return new HudPlacement.Offsets(state.x(), state.y());
+        }
+        public float scale() { return live == null ? scale : live.get().scale(); }
+        boolean enabled() { return live == null ? ((TrackedToggle) toggle).enabled : live.get().enabled(); }
+
         float width() {
             return drawn.width();
         }
@@ -73,6 +93,36 @@ final class HudEditorElements {
     @FunctionalInterface
     interface Toggle {
         void set(boolean enabled);
+    }
+
+    private static final class TrackedToggle implements Toggle {
+        private final Toggle delegate;
+        private boolean enabled = true;
+        TrackedToggle(Toggle delegate) { this.delegate = delegate; }
+        public void set(boolean value) { delegate.set(value); enabled = value; }
+    }
+
+    /** Paint only explicit providers; every selectable rectangle is a real source layout from this frame. */
+    static List<Element> renderPortable(DrawContext context, RenderTickCounter counter) {
+        var client = MinecraftClient.getInstance();
+        if (client.player == null || client.world == null) return List.of();
+        var registry = PortableModuleRegistry.instance();
+        var elements = new ArrayList<Element>();
+        for (var bridge : registry.entries()) {
+            if (!bridge.enabled()) continue;
+            for (var feature : bridge.hudEditor().render(client, context, counter)) {
+                var binding = feature.binding();
+                var state = binding.state();
+                var p = feature.drawn();
+                if (!state.enabled() || !Float.isFinite(p.x()) || !Float.isFinite(p.y()) || !Float.isFinite(p.scale())
+                        || !Float.isFinite(p.width()) || !Float.isFinite(p.height()) || p.scale() <= 0 || p.width() <= 0 || p.height() <= 0) continue;
+                elements.add(new Element("portable:" + bridge.id() + ":" + feature.id(), bridge.id(), HudAnchor.valueOf(state.anchor().name()),
+                        new HudPlacement.Offsets(state.x(), state.y()), state.scale(), new HudPlacement(p.x(), p.y(), p.scale(), p.width(), p.height()),
+                        (anchor, offsets) -> binding.place(dev.lunarmodules.core.Anchor.valueOf(anchor.name()), offsets.x(), offsets.y()),
+                        binding::scale, binding::enabled, binding::state, () -> registry.save(bridge)));
+            }
+        }
+        return elements;
     }
 
     /** Enabled features that painted a non-empty placement during the current editor frame. */

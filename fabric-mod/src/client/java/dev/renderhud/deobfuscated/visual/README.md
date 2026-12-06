@@ -1,0 +1,53 @@
+# Native visual modules, Minecraft 1.21.4
+
+[VisualModules.install()](VisualModules.java) registers all twelve visual IDs and the opt-in [VisualEvidence](VisualEvidence.java) contributor. The shared coordinator owns the install call, tick/disconnect dispatch, and resource registration of `deobfuscated.visual.mixins.json`. The config contains 24 client mixins/accessors, `JAVA_21`, `required: true`, and `defaultRequire: 1`. Recovered version predicates use ordinal **28**.
+
+`unsupported()` is empty because every ID has a native consumer. This does not claim complete recovered behavior or pixel equivalence. Portable policy sources under `modules-deobf/modules` remain authoritative and unchanged by this adapter group.
+
+| ID | Native consumer and recovered policy | Coverage limits and new host behavior |
+| --- | --- | --- |
+| `fov` | `GameRenderer.getFov` base local and native player multiplier; recovered degrees, condition precedence and smoothing. Base changes precede native death/submersion effects and the existing Zoom return hook. | Replay and external-client option providers are unavailable. |
+| `fog` | Returned `BackgroundRenderer.applyFog` record; recovered version-28 start/end curves and color settings. Existing Time Changer processing remains independent. | Native thick fog cannot distinguish boss fog from dimension fog. One native color is available; there is no separate atmospheric compositor. |
+| `weather-changer` | Recovered mode/strength/color consumed by native precipitation classification, vertex colors, rain particle/sound strength. | The native compositor is new host wiring. Source has no lightning scheduler or thunder synthesis; those settings do not imply those features. |
+| `2d-items` | Recovered dispatch, settings and Item Physics precedence replace only the native dropped-item `renderStack` call. | New geometry: one camera-facing particle-sprite icon per stack, or a GUI model with flattened depth. MODEL keeps native layers, tints and special rendering. Sprite selection and tint layer use the same deterministic random choice. Native labels and the superclass path remain in place. |
+| `item-physics` | Source tick/rotation state, native matrix rotations, and half model spread. Native entity wrappers stay alive until entity-map pruning. | Exact height-offset version/block predicates and original model `renderSeed` mapping remain unresolved. No invented predicate substitutes for them. |
+| `hit-color` | Native damage-overlay texture pixels, source inverted-alpha/channel conversion, and equipped armor glint cancellation. | Optional OverlayMod state is an observation supplied through `VisualEnvironment.overlayState`; no duplicate module invocation. |
+| `particle-changer` | Native spawn cancellation/count, duplicate jitter, RGB/alpha/scale, block-particle hiding, emitter first-person hiding, and enchant attacks. | Blood renderer/sound and non-emitter first-person sites are unavailable. No synthetic blood implementation is dispatched. |
+| `mob-size` | Exact vanilla runtime classes, recovered player/NPC/mob scaling, native `baseScale` and label correction. | Skyblock admission requires an external predicate. Native dummy identities and turbo entity-cache rebuilding are unavailable. |
+| `block-outline` | Recovered modern line/overlay geometry, width, colors, selected side and multi-block shape traversal emit native buffers. | Vanilla host selection/spectator gates still apply. Render layers provide modern native pipeline state. |
+| `glint-colorizer` | Source native glint color and show/hide policy; color is captured in deferred RenderLayer draw state. | Vanilla glint shaders ignore vertex colors. The layer wrapper sets/restores shader color at draw time. Legacy Lunar equations, texture passes and shader-mod integration are unavailable. |
+| `item-customizer` | Source held before/after transforms, empty-arm transforms and dropped-item scaling. Full default-inclusive settings and main-hand add/remove actions for held overrides and dropped scales. | Map transforms and animation host consumers remain unwired. Lookup/configuration retains source semantics. |
+| `shiny-pots` | Actual potion model states and layer tint arrays feed recovered `request(int[])`. Square, bottle and 18px GUI-slot passes obey source shape/front/behind settings. | New Fabric composition and geometry. Bottle masks union native sprite alpha at animation frame zero; they approximate silhouettes rather than arbitrary custom-model geometry. Special model renderers are not intercepted. |
+
+[VisualRenderLayers](VisualRenderLayers.java) is a `RenderLayer` subclass boundary for protected phase factories/types. It introduces no global access widener. The helper uses the accessible native factory overload. Render-layer construction remains confined to the visual package.
+
+Shiny composition emits the base model with `Glint.NONE`, flushes each requested base/glint pass, and uses a single private buffer to enforce ordering. Disabled Shiny returns control to vanilla with its original glint. The 2D sprite route shares the compositor and emits its base sprite without an additional vanilla glint when Shiny handles it. Item Physics takes precedence over 2D Items, and dropped customizer scaling is applied by the shared native item-render scope once.
+
+All twelve bridges expose scalar settings through [CodecSettings](CodecSettings.java), including private/getter-backed values and immutable source records. Exact Properties keys containing dots remain intact. Nested JSON objects, arrays and nulls survive scalar editor round trips. Item Customizer selected-item collections are changed through explicit main-hand actions; existing scales/transforms are scalar-editable. Accepted `PortableDrawContext` APIs and inventory/pack adapters are unchanged.
+
+Optional observations are `VisualEnvironment.overlayState(...)`, `skyblockPredicate(...)`, and `hiddenFoliage(...)`. Their defaults are inactive. The adapters read these observations without executing another module's behavior.
+
+`VisualEvidence.install()` calls `ModuleEvidence.register` only under the existing evidence property gate. It contributes **eleven behavior scenes and one cleanup scene**, covering exactly the twelve visual IDs. No visual scene claims the four modules assigned elsewhere (`hurt-cam`, `damage-tint`, `chunk-borders`, `hitbox`).
+
+| Scene(s) | IDs | Native receipt and source-state assertion |
+| --- | --- | --- |
+| `visual-camera-fov-fog` | `fov`, `fog` | Native FOV local becomes 95 degrees with source writes; returned native fog end/color matches recovered density/color. |
+| `visual-weather-native-rain` | `weather-changer` | Actual precipitation vertex-color hook; integrated server and synchronized client weather remain clear. |
+| `visual-billboard-sprite`, `visual-billboard-model` | `2d-items` | Real server-tagged dropped diamond reaches each native billboard geometry path; Item Physics is disabled. |
+| `visual-physics-customizer-glint` | `item-physics`, `item-customizer`, `glint-colorizer` | Tagged moving glint sword, live source rotation state, held/dropped native matrix determinant ratios, and shader color read during native glint layer draw. |
+| `visual-cow-size-hurt-tint` | `mob-size`, `hit-color` | Tagged server cow, recovered factor and native model scale of 0.5, repeated small server damage, hurt native render state and uploaded damage-texture pixel. |
+| `visual-particles-world-painter` | `particle-changer` | Server end-rod packets, native created/enqueued count, 2x scale, fresh actual painted particle RGB/size from `BillboardParticle.render`. The recovered inclusive-zero random edge can produce three particles at multiplier two. |
+| `visual-block-outline-world-painter` | `block-outline` | Native raycast to server stone; recovered line/quad vertices and configured width observed after native buffer draw. |
+| `visual-potion-square-front`, `visual-potion-bottle-behind`, `visual-potion-entire-slot` | `shiny-pots` | Server healing potion in vanilla inventory; actual GUI layer tint array, source request and completed ordered composition. |
+| `visual-fixture-cleanup` | none | Tagged entities/target block removed, module settings/enabled state and held stack/camera preferences restored. |
+
+Fixture provenance is deliberately local and synthetic: commands run on the harness's integrated server and synchronize through ordinary Minecraft packets. Receipts are produced by native consumers, not scene setup. Tagged fixture UUIDs exclude unrelated cows/items and account for vanilla render-state reuse. Scene setup isolates active modules; cleanup restores settings and enablement without persisting fixture preferences. Item Customizer's deferred persistence callback is suppressed only while the evidence property gate is active. A fatal overall harness abort can leave the disposable fixture world altered.
+
+Offline validation uses `C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/` and cached Yarn `1.21.4+build.8` APIs. Files/logs are in `C:/Users/PC/AppData/Local/Temp/opencode/visual-native-verify/`:
+
+- Isolated `javac --release 21 -proc:none` passes for all owned visual classes, including evidence and the protected-phase subclass. `javac-isolated.args` resolves existing shared dependency classes without recompiling other workers' in-progress sources.
+- `VisualMixinCheck`: **317 static checks**, **24 mixins**, **34 injection declarations**. Targets, shadow/accessor members, invocation descriptors, handler operands, and relevant local/constant sites are inspected against native bytecode.
+- `VisualSettingsCheck`: **36 settings/portable checks**. Dotted/percent key paths, primitive types, arrays/nulls, actual Hit Color codecs, Item Physics records, Shiny request inputs and Item Customizer selections/transforms/scales are covered.
+- `VisualEvidencePlanCheck`: **51 checks** construct the actual contributor plan with a null client and inspect installation calls. All twelve behavior IDs, eleven behavior scenes plus cleanup, safe unique IDs, native provenance and callback presence pass. No scene callback is executed; class-init logging confirms no Minecraft client/bootstrap/render-layer initialization.
+
+These checks do not run annotation processing, Mixin transformation, native Minecraft initialization, a GPU renderer, or any evidence scene. No Gradle command, client launch, commit or push was performed by this group. Root owns combined annotation-processing/production-probe/runtime validation. The scenes are ready for that validation; native receipts/screenshots have not yet been generated by this worker.

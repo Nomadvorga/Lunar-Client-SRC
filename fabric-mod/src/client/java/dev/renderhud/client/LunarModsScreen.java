@@ -15,6 +15,8 @@ import dev.renderhud.menu.NativeFpsSettingsLayout.Row;
 import dev.renderhud.menu.LunarShapeGeometry;
 import dev.renderhud.menu.NativeModuleSettings;
 import dev.renderhud.menu.NativeModuleSettingsLayout;
+import dev.renderhud.deobfuscated.PortableModuleRegistry;
+import dev.renderhud.deobfuscated.settings.DeobfuscatedSettingsCatalog;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.CubeMapRenderer;
 import net.minecraft.client.gui.DrawContext;
@@ -96,6 +98,21 @@ public final class LunarModsScreen extends Screen {
             "lighting", "crosshair", "chunk-borders", "cooldowns", "hitbox", "cps", "combo", "reach-display",
             "server-address", "ping"), SimpleModules.ids().stream()).collect(java.util.stream.Collectors.toUnmodifiableSet());
 
+    static Set<String> implementedModuleIds() {
+        var ids = new HashSet<>(LOCAL_HUD_CARDS);
+        ids.addAll(DeobfuscatedSettingsCatalog.nativeIds());
+        ids.addAll(DeobfuscatedSettingsCatalog.bridgeIds());
+        return Set.copyOf(ids);
+    }
+
+    private static final Rect MODULE_CATALOG = new Rect(8, HEIGHT - 51, 88, 21);
+
+    private void routeModuleSettings(String id) {
+        if (DeobfuscatedSettingsCatalog.nativeModule(id) != null || PortableModuleRegistry.instance().find(id) != null)
+            RenderHudClient.instance().openModuleSettings(id, this);
+        else openModuleSettings.accept(id);
+    }
+
     public LunarModsScreen(Screen parent, Runnable openHudEditor) {
         this(parent, openHudEditor, id -> { });
     }
@@ -128,7 +145,10 @@ public final class LunarModsScreen extends Screen {
         searchStart = 0;
     }
 
-    private boolean fpsEnabled() { return RenderHudClient.instance().settings().enabled; }
+    private boolean fpsEnabled() {
+        var bridge = PortableModuleRegistry.instance().find("fps");
+        return bridge != null ? bridge.enabled() : RenderHudClient.instance().settings().enabled;
+    }
     private boolean coordinatesEnabled() { return RenderHudClient.instance().coordinatesEnabled(); }
     private Map<String, Boolean> localHudEnabled() {
         RenderHudClient hud = RenderHudClient.instance();
@@ -153,12 +173,18 @@ public final class LunarModsScreen extends Screen {
                 Map.entry("reach-display", hud.localHudEnabled(LocalHudModule.REACH_DISPLAY)),
                 Map.entry("server-address", hud.localHudEnabled(LocalHudModule.SERVER_ADDRESS)),
                 Map.entry("ping", hud.localHudEnabled(LocalHudModule.PING))));
+        for (var bridge : PortableModuleRegistry.instance().entries()) enabled.put(bridge.id(), bridge.enabled());
+        for (var module : DeobfuscatedSettingsCatalog.nativeModules()) enabled.put(module.id(), module.enabled().getAsBoolean());
         return enabled;
     }
     private List<Mod> visibleModules() {
-        return visibleMods(query, category, fpsEnabled(), true, LOCAL_HUD_CARDS, localHudEnabled());
+        return visibleMods(query, category, fpsEnabled(), true, implementedModuleIds(), localHudEnabled());
     }
     private boolean moduleEnabled(String id) {
+        var nativeModule = DeobfuscatedSettingsCatalog.nativeModule(id);
+        if (nativeModule != null) return nativeModule.enabled().getAsBoolean();
+        var bridge = PortableModuleRegistry.instance().find(id);
+        if (bridge != null) return bridge.enabled();
         if (id.equals("fps")) return fpsEnabled();
         if (id.equals("coordinates")) return coordinatesEnabled();
         if (id.equals("armor-status")) return RenderHudClient.instance().armorEnabled();
@@ -184,7 +210,7 @@ public final class LunarModsScreen extends Screen {
         var transform = layout.transform();
         double mx = transform.logicalX(mouseX), my = transform.logicalY(mouseY);
         Hit hit = layout.hitTest(mouseX, mouseY, query, category, fpsEnabled(), true,
-                LOCAL_HUD_CARDS, localHudEnabled(), cardsScroll);
+                implementedModuleIds(), localHudEnabled(), cardsScroll);
         context.getMatrices().push();
         try {
             context.getMatrices().translate(transform.x(), transform.y(), 0);
@@ -204,7 +230,8 @@ public final class LunarModsScreen extends Screen {
         } finally {
             context.getMatrices().pop();
         }
-        String tooltip = settingsOpen ? settingsTooltip(mouseX, mouseY) : switch (hit.target()) {
+        String tooltip = !settingsOpen && MODULE_CATALOG.contains(mx, my) ? "All module settings and source availability"
+                : settingsOpen ? settingsTooltip(mouseX, mouseY) : switch (hit.target()) {
             case SETTINGS_TAB, FPS_SETTINGS -> "Open FPS HUD settings";
             case CARD_SETTINGS -> hit.modId().equals("coordinates") ? "Open Coordinates settings" : "Open module settings";
             case WAYPOINTS_TAB -> "Waypoints are not installed in this local port";
@@ -212,8 +239,8 @@ public final class LunarModsScreen extends Screen {
             case VIEW_MODE -> view == View.CARDS ? "Compact mod view" : "Large mod cards";
             case SORT_MODE -> "Alphabetical order — installed local modules";
             case FPS_TOGGLE -> fpsEnabled() ? "Disable FPS HUD (saved immediately)" : "Enable FPS HUD (saved immediately)";
-            case CARD_TOGGLE -> moduleEnabled(hit.modId()) ? "Disable " + hit.modId() + " HUD (saved immediately)"
-                    : "Enable " + hit.modId() + " HUD (saved immediately)";
+            case CARD_TOGGLE -> moduleEnabled(hit.modId()) ? "Disable " + hit.modId() + " (saved immediately)"
+                    : "Enable " + hit.modId() + " (saved immediately)";
             case EDIT_HUD -> "Edit FPS HUD position and scale";
             default -> null;
         };
@@ -252,10 +279,11 @@ public final class LunarModsScreen extends Screen {
             centered(c, Face.LABEL, "x", CLOSE.x() + 8, CLOSE.y() + 3, 0xA0FFFFFF);
         round(c, PROFILE, 8, 0x20FFFFFF, 2);
         text(c, Face.SMALL, spaced("LOCAL"), 8, 46.5, 0xAFFFFFFF);
-        int installedCount = installedMods(fpsEnabled(), true, LOCAL_HUD_CARDS, localHudEnabled()).size();
+        int installedCount = installedMods(fpsEnabled(), true, implementedModuleIds(), localHudEnabled()).size();
         text(c, Face.SMALL, installedCount + " installed mod" + (installedCount == 1 ? "" : "s"), 8, 70, 0x99FFFFFF);
-        text(c, Face.SMALL, "Local HUD modules", 8, 81, 0x66FFFFFF);
-        centered(c, Face.SMALL, "LOCAL SETTINGS", 52.5, HEIGHT - 44, 0x80FFFFFF);
+        text(c, Face.SMALL, "Installed modules", 8, 81, 0x66FFFFFF);
+        framed(c, MODULE_CATALOG, 4, 0, 0x40A2A2A2, MODULE_CATALOG.contains(mx, my) ? 0x405788D2 : 0x20000000);
+        centered(c, Face.SMALL, "ALL MODULE SETTINGS", 52.5, HEIGHT - 44, 0xC0FFFFFF);
         framed(c, EDIT_HUD, 4, 0, 0x60A2A2A2, EDIT_HUD.contains(mx, my) ? 0xFF4F94FC : -11040558);
         centered(c, Face.SMALL, spaced("EDIT HUD LAYOUT"), EDIT_HUD.x() + EDIT_HUD.width() / 2,
                 EDIT_HUD.y() + EDIT_HUD.height() / 2 - fontHeight(Face.SMALL) - 1, -1);
@@ -416,6 +444,10 @@ public final class LunarModsScreen extends Screen {
     }
 
     boolean fpsSettingsOpen() { return settingsOpen; }
+    void openFpsSettings() {
+        if (PortableModuleRegistry.instance().find("fps") != null) routeModuleSettings("fps");
+        else showSettings(true);
+    }
     double cardsScroll() { return cardsScroll; }
     NativeFpsSettingsLayout fpsSettingsLayout() { return settingsLayout; }
     NativeModuleSettingsLayout moduleSettingsLayout() { return moduleSettingsLayout; }
@@ -916,7 +948,7 @@ public final class LunarModsScreen extends Screen {
                     draggingScrollbar = true; dragScrollbar(my); return true;
                 }
                 Hit shell = layout.hitTest(x, y, "", category, fpsEnabled(), true,
-                        LOCAL_HUD_CARDS, localHudEnabled());
+                        implementedModuleIds(), localHudEnabled());
                 if (shell.target() == Target.CLOSE) close();
                 else if (shell.target() == Target.MODS_TAB) showSettings(false);
                 else if (shell.target() == Target.EDIT_HUD) openHudEditor.run();
@@ -995,7 +1027,7 @@ public final class LunarModsScreen extends Screen {
                     draggingScrollbar = true; dragScrollbar(my); return true;
                 }
                 Hit shell = layout.hitTest(x, y, "", category, fpsEnabled(), true,
-                        LOCAL_HUD_CARDS, localHudEnabled());
+                        implementedModuleIds(), localHudEnabled());
                 if (shell.target() == Target.CLOSE) close();
                 else if (shell.target() == Target.MODS_TAB) showSettings(false);
                 else return WINDOW.contains(mx, my);
@@ -1178,14 +1210,18 @@ public final class LunarModsScreen extends Screen {
 
     @Override public boolean mouseClicked(double x, double y, int button) {
         if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT || layout == null) return false;
+        if (!settingsOpen && MODULE_CATALOG.contains(layout.transform().logicalX(x), layout.transform().logicalY(y))) {
+            RenderHudClient.instance().openSettingsCatalog(this); return true;
+        }
         if (settingsOpen) return settingsClicked(x, y);
         Hit hit = layout.hitTest(x, y, query, category, fpsEnabled(), true,
-                LOCAL_HUD_CARDS, localHudEnabled(), cardsScroll);
+                implementedModuleIds(), localHudEnabled(), cardsScroll);
         searchField.setFocused(hit.target() == Target.SEARCH);
         switch (hit.target()) {
             case CLOSE -> close();
-            case SETTINGS_TAB, FPS_SETTINGS -> showSettings(true);
-            case CARD_SETTINGS -> openModuleSettings.accept(hit.modId());
+            case SETTINGS_TAB -> showSettings(true);
+            case FPS_SETTINGS -> openFpsSettings();
+            case CARD_SETTINGS -> routeModuleSettings(hit.modId());
             case EDIT_HUD -> openHudEditor.run();
             case CATEGORY -> { category = hit.category(); notice = null; cardsScroll = 0; }
             case VIEW_MODE -> { view = view == View.CARDS ? View.COMPACT : View.CARDS; cardsScroll = 0; rebuildLayout(); }
@@ -1197,7 +1233,7 @@ public final class LunarModsScreen extends Screen {
                 while (cursor < query.length() && textWidth(Face.SEARCH, query.substring(searchStart, cursor + 1)) < local) cursor++;
                 searchField.setCursor(cursor, hasShiftDown());
             }
-            case SORT_MODE -> notice = "Alphabetical order: FPS HUD (1 installed mod).";
+            case SORT_MODE -> notice = "Installed modules are sorted alphabetically.";
             default -> { return hit.target() != Target.NONE; }
         }
         return true;
@@ -1211,6 +1247,7 @@ public final class LunarModsScreen extends Screen {
     }
 
     private void toggleFps() {
+        if (PortableModuleRegistry.instance().find("fps") != null) { toggleModule("fps"); return; }
         RenderHudClient hud = RenderHudClient.instance();
         HudSettings copy = GSON.fromJson(GSON.toJsonTree(hud.settings()), HudSettings.class);
         copy.enabled = !copy.enabled;
@@ -1226,7 +1263,14 @@ public final class LunarModsScreen extends Screen {
     void toggleModule(String id) {
         RenderHudClient hud = RenderHudClient.instance();
         try {
-            if (id.equals("coordinates")) {
+            var nativeModule = DeobfuscatedSettingsCatalog.nativeModule(id);
+            var bridge = PortableModuleRegistry.instance().find(id);
+            if (nativeModule != null) {
+                nativeModule.setEnabled().accept(!nativeModule.enabled().getAsBoolean());
+            } else if (bridge != null) {
+                bridge.enabled(!bridge.enabled());
+                PortableModuleRegistry.instance().save(bridge);
+            } else if (id.equals("coordinates")) {
                 var next = dev.renderhud.menu.NativeCoordinatesSettings.copy(hud.coordinatesSettings());
                 next.enabled = !next.enabled;
                 hud.applyCoordinatesAndSave(next);
@@ -1281,9 +1325,9 @@ public final class LunarModsScreen extends Screen {
                 } else return;
             }
             notice = null;
-        } catch (UncheckedIOException failure) {
-            LOGGER.error("Cannot save {} HUD toggle", id, failure);
-            notice = "Could not save " + id + " HUD. Previous state retained.";
+        } catch (RuntimeException failure) {
+            LOGGER.error("Cannot change or save {} module toggle", id, failure);
+            notice = "Could not save " + id + ". Open its settings to retry.";
         }
     }
 
@@ -1303,8 +1347,8 @@ public final class LunarModsScreen extends Screen {
         if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
             if (!settingsOpen) {
                 List<Mod> modules = visibleModules();
-                if (modules.stream().anyMatch(module -> module.id().equals("fps"))) showSettings(true);
-                else if (modules.size() == 1) openModuleSettings.accept(modules.getFirst().id());
+                if (modules.stream().anyMatch(module -> module.id().equals("fps"))) openFpsSettings();
+                else if (modules.size() == 1) routeModuleSettings(modules.getFirst().id());
             }
             return true;
         }

@@ -45,7 +45,7 @@ public final class ProductionSmoke {
         if (Arrays.equals(args, new String[]{"--self-test"})) { smoke.selfTest(); return; }
         if (args.length == 0 || Arrays.asList(args).contains("--help")) {
             System.out.println("From project root: java tools/production-smoke/ProductionSmoke.java --jar build/libs/<remapped>.jar"
-                    + " [--loader 0.19.5|0.16.10] [--mode transform|full] [--offline] [--timeout seconds]");
+                    + " [--loader 0.19.5|0.16.10] [--mode transform|full] [--offline] [--timeout seconds] [--run-directory path]");
             return;
         }
         smoke.run(args);
@@ -55,7 +55,7 @@ public final class ProductionSmoke {
         Map<String, String> options = new LinkedHashMap<>();
         for (int i = 0; i < args.length; i++) {
             if (args[i].equals("--offline")) { offline = true; continue; }
-            if (!List.of("--jar", "--loader", "--mode", "--timeout").contains(args[i]) || i + 1 == args.length)
+            if (!List.of("--jar", "--loader", "--mode", "--timeout", "--run-directory").contains(args[i]) || i + 1 == args.length)
                 throw new IllegalArgumentException("Unknown or incomplete option: " + args[i]);
             if (options.put(args[i], args[++i]) != null) throw new IllegalArgumentException("Repeated option: " + args[i - 1]);
         }
@@ -70,7 +70,12 @@ public final class ProductionSmoke {
         checkArtifact(sourceJar);
         int timeout = timeoutSeconds(mode, options.get("--timeout"));
 
-        Path run = home.resolve("run/" + loader + "/" + mode);
+        Path run = options.containsKey("--run-directory") ? project.resolve(options.get("--run-directory")).normalize()
+                : home.resolve("run/" + loader + "/" + mode);
+        if (options.containsKey("--run-directory")) {
+            require(run.startsWith(home.resolve("run")), "Custom smoke run must stay inside tools/production-smoke/run");
+            require(!Files.exists(run), "Custom smoke run already exists; choose a fresh directory: " + run);
+        }
         Path game = run.resolve("game");
         Files.createDirectories(run);
         // This exact, synthetic directory is the only directory ever recursively removed.
@@ -120,7 +125,8 @@ public final class ProductionSmoke {
                     && jar.getEntry("net/minecraft/client/MinecraftClient.class") == null, "Minecraft input must be official, not Loom remapped");
         }
         classpath.add(official);
-        compileProbe(loaderJar, run, game.resolve("mods/production-smoke-probe.jar"));
+        require(loaderJar != null, "Fabric Loader input missing");
+        compileProbe(classpath, run, game.resolve("mods/production-smoke-probe.jar"));
         Path assets = home.resolve("libraries/assets");
         if (mode.equals("full")) provisionAssets(minecraft, assets);
         LocalAuthServices services = mode.equals("full") ? new LocalAuthServices() : null;
@@ -212,12 +218,13 @@ public final class ProductionSmoke {
         }
     }
 
-    private void compileProbe(Path loaderJar, Path run, Path output) throws Exception {
+    private void compileProbe(List<Path> classpath, Path run, Path output) throws Exception {
         Path classes = run.resolve("probe-classes");
         deleteTree(classes);
         Files.createDirectories(classes);
         int status = ToolProvider.getSystemJavaCompiler().run(null, null, null, "--release", "21", "-proc:none",
-                "-classpath", loaderJar.toString(), "-d", classes.toString(), home.resolve("Probe.java").toString());
+                "-classpath", String.join(File.pathSeparator, classpath.stream().map(Path::toString).toList()),
+                "-d", classes.toString(), home.resolve("Probe.java").toString());
         require(status == 0, "Cannot compile production pre-launch probe");
         try (JarOutputStream jar = new JarOutputStream(Files.newOutputStream(output))) {
             jar.putNextEntry(new JarEntry("fabric.mod.json"));

@@ -31,7 +31,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * and release-time reanchoring. The center block holds the animated logo, "LUNAR CLIENT" and the Mods
  * button; the bottom-left "?" button shows the shortcuts.
  */
-final class HudEditorScreen extends Screen {
+final class HudEditorScreen extends Screen implements dev.renderhud.deobfuscated.editor.PortableHudEditor.Host {
     private static final Identifier LOGO = ui("animatedlogo/128/logo_128_no_stars.png");
     private static final Identifier[] STARS = new Identifier[8];
     private static final Identifier COG = ui("icons/mainmenu/cog-20x20.png");
@@ -68,9 +68,12 @@ final class HudEditorScreen extends Screen {
     private final List<Snapshot> undo = new ArrayList<>();
     private final List<Snapshot> redo = new ArrayList<>();
     private final List<Snapshot> pending = new ArrayList<>();
+    private final Map<String, Runnable> dirty = new LinkedHashMap<>();
+    private long historyTime;
     private final Set<Integer> heldArrows = new HashSet<>();
     private int arrowTicks;
     private boolean nudged;
+    private boolean nudgeRecorded;
     private long lastClick;
 
     /** Corner index as in the source: 0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right. */
@@ -81,9 +84,9 @@ final class HudEditorScreen extends Screen {
     }
 
     private record Snapshot(HudEditorElements.Element element, HudAnchor anchor, HudPlacement.Offsets offsets,
-                            float scale, long time, boolean removed) {
-        static Snapshot of(HudEditorElements.Element element, long time, boolean removed) {
-            return new Snapshot(element, element.anchor(), element.offsets(), element.scale(), time, removed);
+                            float scale, long time, boolean enabled) {
+        static Snapshot of(HudEditorElements.Element element, long time) {
+            return new Snapshot(element, element.anchor(), element.offsets(), element.scale(), time, element.enabled());
         }
     }
 
@@ -213,7 +216,10 @@ final class HudEditorScreen extends Screen {
         for (String id : state.selected()) {
             HudEditorModel.Widget widget = state.widgets().get(id);
             HudEditorElements.Element element = element(id);
-            if (widget != null && element != null) element.place(widget.anchor(), widget.offsets());
+            if (widget != null && element != null) {
+                element.place(widget.anchor(), widget.offsets());
+                changed(element);
+            }
         }
     }
 
@@ -231,11 +237,14 @@ final class HudEditorScreen extends Screen {
         HudEditorFrame.begin();
         try {
             hud.renderHuds(context, true);
+            elements = new ArrayList<>(HudEditorElements.collect(hud));
+            elements.addAll(HudEditorElements.renderPortable(context, client.getRenderTickCounter()));
         } finally {
             HudEditorFrame.end();
         }
-        elements = HudEditorElements.collect(hud);
         selected.retainAll(elements.stream().map(HudEditorElements.Element::id).toList());
+        if (candidate != null && element(candidate) == null) candidate = null;
+        if (resize != null && element(resize.id()) == null) { resize = null; handle = null; pending.clear(); }
         float intro = ease(Math.min(1.0f, (now - introStart) / (float) INTRO_MS));
 
         context.getMatrices().push();
@@ -381,6 +390,7 @@ final class HudEditorScreen extends Screen {
         };
         if (scale >= HudEditorElements.MIN_SCALE && scale <= HudEditorElements.MAX_SCALE) {
             element.scale((float) (Math.round(scale * 100.0) / 100.0));
+            changed(element);
         }
     }
 
@@ -513,7 +523,8 @@ final class HudEditorScreen extends Screen {
 
     /** Package-private framebuffer smoke access to the FPS box painted by the last frame. */
     HudPlacement smokeFpsPlacement() {
-        return HudEditorFrame.drawn(HudEditorElements.FPS).orElse(null);
+        for (var element : elements) if (element.moduleId().equals(HudEditorElements.FPS)) return element.drawn();
+        return null;
     }
 
     /** Synthetic input (smoke) has no preceding hover frame, so resolve the box under the press. */
@@ -548,7 +559,7 @@ final class HudEditorScreen extends Screen {
             rectX = 0.0f;
             rectY = 0.0f;
             click();
-            hud.save();
+            saveChanges();
             hud.openModBrowser();
             return true;
         }
@@ -561,8 +572,12 @@ final class HudEditorScreen extends Screen {
             }
             if (hovered != null && iconHit(mx, my, deletePosition(hovered))) {
                 click();
+                undo.add(Snapshot.of(hovered, nextHistoryTime()));
+                redo.clear();
                 hovered.setEnabled(false);
-                hud.save();
+                changed(hovered);
+                selected.remove(hovered.id());
+                saveChanges();
                 return true;
             }
         } else if (candidate == null) {
@@ -571,7 +586,8 @@ final class HudEditorScreen extends Screen {
         if ((button == 0 || button == 1) && handle != null && resize == null) {
             HudEditorElements.Element target = element(handle.id());
             if (target != null && nearCorner(target, mx, my)) {
-                pending.add(Snapshot.of(target, System.currentTimeMillis(), false));
+                pending.clear();
+                pending.add(Snapshot.of(target, nextHistoryTime()));
                 resize = new Resize(target.id(), handle.corner());
                 return true;
             }
@@ -580,7 +596,9 @@ final class HudEditorScreen extends Screen {
             if (candidate != null) {
                 long now = System.currentTimeMillis();
                 pressMillis = now;
-                for (HudEditorElements.Element element : elements) pending.add(Snapshot.of(element, now, false));
+                pending.clear();
+                long group = nextHistoryTime();
+                for (HudEditorElements.Element element : elements) pending.add(Snapshot.of(element, group));
                 drag = HudEditorModel.beginDrag(modelState(), candidate, mx, my, button, width, height,
                         hasControlDown());
                 selected.clear();
@@ -607,18 +625,25 @@ final class HudEditorScreen extends Screen {
     }
 
     private void openSettings(String moduleId) {
-        hud.save();
-        hud.openModuleSettings(moduleId);
+        saveChanges();
+        // Owner actions can replace a child graph, so placement history must not retain those old children.
+        undo.clear();
+        redo.clear();
+        pending.clear();
+        drag = null;
+        resize = null;
+        hud.openModuleSettings(moduleId, this);
     }
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (resize != null) {
             undo.addAll(pending);
+            redo.clear();
             pending.clear();
             resize = null;
             handle = null;
-            hud.save();
+            saveChanges();
         }
         if (button == 0 || button == 1) {
             if (rectX != 0.0f || rectY != 0.0f) {
@@ -656,12 +681,13 @@ final class HudEditorScreen extends Screen {
         }
         for (Snapshot snapshot : pending) {
             HudEditorModel.Widget widget = release.state().widgets().get(snapshot.element().id());
-            if (widget != null && !widget.offsets().equals(snapshot.offsets())) undo.add(snapshot);
+            if (widget != null && (!widget.offsets().equals(snapshot.offsets()) || widget.anchor() != snapshot.anchor())) undo.add(snapshot);
         }
+        if (!pending.isEmpty() && undo.stream().anyMatch(snapshot -> snapshot.time() == pending.getFirst().time())) redo.clear();
         pending.clear();
         selected.clear();
         selected.addAll(release.state().selected());
-        hud.save();
+        saveChanges();
         click();
     }
 
@@ -685,7 +711,8 @@ final class HudEditorScreen extends Screen {
         heldArrows.remove(keyCode);
         if (nudged && heldArrows.isEmpty()) {
             nudged = false;
-            hud.save();
+            nudgeRecorded = false;
+            saveChanges();
         }
         return true;
     }
@@ -717,13 +744,25 @@ final class HudEditorScreen extends Screen {
         if (InputUtil.isKeyPressed(window, GLFW.GLFW_KEY_UP)) dy--;
         if (InputUtil.isKeyPressed(window, GLFW.GLFW_KEY_DOWN)) dy++;
         if (dx == 0 && dy == 0) return;
+        if (!nudgeRecorded) {
+            long group = nextHistoryTime();
+            for (String id : selected) {
+                var element = element(id);
+                if (element != null) undo.add(Snapshot.of(element, group));
+            }
+            redo.clear();
+            nudgeRecorded = true;
+        }
         for (String id : selected) {
             HudEditorElements.Element element = element(id);
             if (element == null) continue;
             element.place(element.anchor(), element.offsets().translatedBy(dx * step, dy * step));
+            changed(element);
             nudged = true;
         }
-        elements = HudEditorElements.collect(hud);
+        var refreshed = new ArrayList<>(HudEditorElements.collect(hud));
+        for (var element : elements) if (element.live() != null) refreshed.add(element);
+        elements = refreshed;
     }
 
     /** Ctrl+Z / Ctrl+Y: restore the newest group (same timestamp) and record the inverse on the other list. */
@@ -736,33 +775,60 @@ final class HudEditorScreen extends Screen {
         for (HudEditorElements.Element element : elements) live.put(element.id(), element);
         for (Snapshot snapshot : group) {
             HudEditorElements.Element current = live.getOrDefault(snapshot.element().id(), snapshot.element());
-            to.add(new Snapshot(current, current.anchor(), current.offsets(), current.scale(), time,
-                    snapshot.removed()));
-            if (snapshot.removed()) snapshot.element().setEnabled(!live.containsKey(snapshot.element().id()));
+            to.add(Snapshot.of(current, time));
+            snapshot.element().setEnabled(snapshot.enabled());
             snapshot.element().scale(snapshot.scale());
             snapshot.element().place(snapshot.anchor(), snapshot.offsets());
+            changed(snapshot.element());
         }
         from.removeAll(group);
-        hud.save();
+        saveChanges();
     }
 
     private void cut() {
         if (selected.isEmpty()) return;
-        long now = System.currentTimeMillis();
+        long now = nextHistoryTime();
         for (String id : selected) {
             HudEditorElements.Element element = element(id);
             if (element == null) continue;
-            undo.add(Snapshot.of(element, now, true));
+            undo.add(Snapshot.of(element, now));
             element.setEnabled(false);
+            changed(element);
         }
+        redo.clear();
         selected.clear();
-        hud.save();
+        saveChanges();
     }
 
     @Override
     public void close() {
-        hud.save();
+        saveChanges();
         client.setScreen(parent);
+    }
+
+    @Override
+    public void removed() {
+        // Settings/browser navigation and window changes can remove a screen without close().
+        saveChanges();
+        heldArrows.clear();
+        nudged = false;
+        nudgeRecorded = false;
+        super.removed();
+    }
+
+    private long nextHistoryTime() {
+        historyTime = Math.max(System.currentTimeMillis(), historyTime + 1);
+        return historyTime;
+    }
+
+    private void changed(HudEditorElements.Element element) {
+        if (element.persist() != null) dirty.put(element.moduleId(), element.persist());
+    }
+
+    private void saveChanges() {
+        for (Runnable persist : dirty.values()) persist.run();
+        dirty.clear();
+        hud.save();
     }
 
     @Override

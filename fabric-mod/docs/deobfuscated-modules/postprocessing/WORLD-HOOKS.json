@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "minecraft": "1.21.4",
+  "yarn": "1.21.4+build.8",
+  "install": "dev.renderhud.deobfuscated.postprocessing.PostProcessingModules.install()",
+  "delegateInstall": "dev.renderhud.deobfuscated.postprocessing.world.RecoveredWorldModules.install()",
+  "mixinConfig": "deobfuscated.postprocessing.world.mixins.json",
+  "rootMetadataRegistrationRequired": true,
+  "sourceVersion": 28,
+  "settingsTransport": "ModuleBridge -> CodecSettings -> authoritative portable policy setters/codecs",
+  "persistDirectory": "config/renderhud-portable/",
+  "modules": [
+    {
+      "id": "hurt-cam",
+      "sourceId": "HURT_CAM",
+      "policy": "dev.lunarmodules.modules.hurtcam.HurtCam",
+      "defaultEnabled": false,
+      "hooks": [
+        {
+          "target": "Lnet/minecraft/client/render/GameRenderer;tiltViewWhenHurt(Lnet/minecraft/client/util/math/MatrixStack;F)V",
+          "at": "ModifyExpressionValue:INVOKE",
+          "invocation": "Lnet/minecraft/client/option/SimpleOption;getValue()Ljava/lang/Object;",
+          "callback": "RecoveredWorldModules.hurtStrength(Object)"
+        },
+        {
+          "target": "Lnet/minecraft/client/render/GameRenderer;tiltViewWhenHurt(Lnet/minecraft/client/util/math/MatrixStack;F)V",
+          "at": "ModifyExpressionValue:INVOKE",
+          "invocation": "Lnet/minecraft/entity/LivingEntity;getDamageTiltYaw()F",
+          "callback": "RecoveredWorldModules.damageTiltYaw(float)"
+        }
+      ],
+      "policyCalls": ["intensity()", "oldCameraTiltOption()", "settings.load(Properties)"],
+      "sourceEvidence": "modules-deobf/modules/hurt-cam/",
+      "nativeBoundary": "Accessibility option multiplication; old-tilt consumer enabled predicate",
+      "evidenceScenes": ["world-020-hurt-disabled-shake", "world-021-hurt-scaled-shake"]
+    },
+    {
+      "id": "damage-tint",
+      "sourceId": "DAMAGE_TINT",
+      "policy": "dev.lunarmodules.modules.damagetint.DamageTint",
+      "defaultEnabled": false,
+      "hooks": [
+        {
+          "target": "Lnet/minecraft/client/gui/hud/InGameHud;renderMiscOverlays(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/render/RenderTickCounter;)V",
+          "at": "TAIL",
+          "callback": "RecoveredWorldModules.renderDamageTint(DrawContext)"
+        },
+        {"target": "ModuleBridge.tick(MinecraftClient)", "callback": "DamageTint.onTick(real Player, paused, native SoundBackend)"}
+      ],
+      "policyCalls": ["onTick(Player,boolean,SoundBackend)", "render(Frame,RenderBackend)", "save()", "load(Properties)"],
+      "nativePipeline": {"shader": "POSITION_TEX_COLOR", "texture": "minecraft:textures/misc/vignette.png", "blend": [0, 769, 0, 769], "depthWrite": false},
+      "sound": {"source": "lunar:sound/heartbeat.ogg", "nativeEvent": "renderhud:heartbeat"},
+      "sourceEvidence": "modules-deobf/modules/damage-tint/",
+      "evidenceScenes": ["world-030-damage-tint-low-health", "world-031-damage-tint-threshold"]
+    },
+    {
+      "id": "chunk-borders",
+      "sourceId": "CHUNK_BORDERS",
+      "policy": "dev.lunarmodules.modules.chunkborders.ChunkBorders",
+      "defaultEnabled": false,
+      "hooks": [
+        {"target": "WorldRenderEvents.AFTER_TRANSLUCENT", "callback": "NativeWorldBackend.renderChunks(WorldRenderContext)"},
+        {"target": "Lnet/minecraft/client/render/debug/DebugRenderer;showChunkBorder:Z", "at": "Accessor setter", "callback": "portable setEnabled -> set false"},
+        {"target": "Lnet/minecraft/client/Keyboard;onKey(JIIII)V", "at": "HEAD", "callback": "RecoveredWorldModules.keyPressed(long,int,int,int)"}
+      ],
+      "policyCalls": ["render(Frame,Backend)", "setEnabled(boolean,VanillaChunkBorderControl)", "onToggleKeybind()", "Settings numeric setters"],
+      "f3gOwner": "root existing ChunkBordersDebugRendererMixin -> registry bridge enable/save",
+      "nativeBoundary": "RENDERTYPE_LINES; scoped depth/blend/cull mapping for unresolved source capability IDs",
+      "sourceEvidence": "modules-deobf/modules/chunk-borders/",
+      "evidenceScenes": ["world-040-chunk-native-lines", "world-041-chunk-visibility"]
+    },
+    {
+      "id": "hitbox",
+      "sourceId": "HITBOX",
+      "policy": "dev.lunarmodules.modules.hitbox.Hitbox",
+      "defaultEnabled": false,
+      "hooks": [
+        {
+          "target": "Lnet/minecraft/client/render/entity/EntityRenderDispatcher;renderHitbox(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumer;Lnet/minecraft/entity/Entity;FFFF)V",
+          "at": "HEAD:cancellable",
+          "floatArguments": ["tickDelta", "red", "green", "blue"],
+          "callback": "RecoveredWorldModules.renderHitbox(MatrixStack,Entity,float) -> cancel"
+        },
+        {"target": "ModuleBridge.tick(MinecraftClient):including-disabled", "callback": "Hitbox.synchronizeFromDispatcher(DebugBoundingBoxes,EnablementSetting)"}
+      ],
+      "policyCalls": ["classify(Entity)", "Config.shouldRender(localPlayer,entity)", "setEnabled(boolean,DebugBoundingBoxes)", "synchronizeFromDispatcher(DebugBoundingBoxes,EnablementSetting)", "Settings.setMaxDistance(int)", "Config.setLineWidth(float)"],
+      "nativeBoundary": "Original injected geometry consumer absent; new native AABB/look geometry and source-mask projected stipple",
+      "originalGeometryRecovered": false,
+      "evidenceBlocker": "original injected geometry equivalence: version-injected consumer absent from recovered binary",
+      "nativeRendererImplemented": true,
+      "sourceEvidence": "modules-deobf/modules/hitbox/README.md",
+      "evidenceScenes": ["world-050-hitbox-native-passive", "world-051-hitbox-hidden-family", "world-052-hitbox-source-distance"]
+    }
+  ],
+  "rootLegacyGuards": ["both old HurtCam expressions", "old damage render/tick", "old chunk render/tick", "old hitbox render/tick"],
+  "verification": {
+    "cachedJarApiAndTargetInspection": true,
+    "compiledByWorker": false,
+    "clientRunByWorker": false,
+    "rootRequired": ["metadata config registration", "compile/AP", "mixin target transformation", "native GPU/client evidence"]
+  }
+}

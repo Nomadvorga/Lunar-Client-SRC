@@ -1,0 +1,139 @@
+package dev.renderhud.deobfuscated.navigation;
+
+import dev.renderhud.deobfuscated.PortableModuleRegistry;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import net.minecraft.util.hit.BlockHitResult;
+import org.lwjgl.glfw.GLFW;
+
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
+
+/** Root calls install once. Tick/HUD/disconnect dispatch remains the root ModuleBridge contract. */
+public final class NavigationModules {
+    /** Selects portable modern capability branches; not a recovered original version ordinal. */
+    public static final int MODERN_CAPABILITIES = 33;
+    private static boolean installed;
+    static MinimapBridge map;
+    static WaypointBridge waypoints;
+    static MarkerBridge markers;
+    static WailaBridge waila;
+    static TrackerBridge tracker;
+    static TntBridge tnt;
+    static CuiBridge cui;
+    private static KeyBinding open, add, toggle, ping, clear;
+    private static boolean pingHeld, middleHeld;
+
+    private NavigationModules() {}
+
+    public static synchronized void install() {
+        if (installed) return;
+        var registry = PortableModuleRegistry.instance();
+        waypoints = new WaypointBridge();
+        markers = new MarkerBridge();
+        map = new MinimapBridge();
+        waila = new WailaBridge();
+        tracker = new TrackerBridge();
+        tnt = new TntBridge();
+        cui = new CuiBridge();
+        registry.register(map);
+        registry.register(waypoints);
+        registry.register(markers);
+        registry.register(cui);
+        registry.register(waila);
+        registry.register(tracker);
+        registry.register(tnt);
+        open = key("menu", GLFW.GLFW_KEY_J);
+        add = key("add_waypoint", GLFW.GLFW_KEY_N);
+        toggle = key("toggle_waypoints", GLFW.GLFW_KEY_M);
+        ping = key("marker", GLFW.GLFW_KEY_G);
+        clear = key("clear_markers", GLFW.GLFW_KEY_UNKNOWN);
+        NativeMapAssets.install();
+        ClientChunkEvents.CHUNK_LOAD.register((world, chunk) -> map.chunkChanged(world, chunk.getPos().x, chunk.getPos().z));
+        ClientChunkEvents.CHUNK_UNLOAD.register((world, chunk) -> map.chunkUnloaded(world, chunk.getPos().x, chunk.getPos().z));
+        cui.installNetworking();
+        WorldRenderEvents.LAST.register(context -> {
+            var client = MinecraftClient.getInstance();
+            if (client.player == null || client.world == null || client.options.hudHidden) return;
+            try (var canvas = new NavigationWorldCanvas(client, context)) {
+                waypoints.world(context, canvas);
+                markers.project(context);
+                cui.world(context, canvas);
+                tnt.world(context, canvas);
+            }
+        });
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> dispatcher.register(
+                literal("navigation").executes(ctx -> { open(MinecraftClient.getInstance().currentScreen); return 1; })
+                        .then(literal("map").executes(ctx -> { openMap(null); return 1; }))
+                        .then(literal("add").executes(ctx -> { openWaypoint(null); return 1; }))
+                        .then(literal("marker").executes(ctx -> { markers.place(dev.lunarmodules.modules.markers.Markers.Flag.NORMAL); return 1; }))
+                        .then(literal("pos1").executes(ctx -> { localSelection(0); return 1; }))
+                        .then(literal("pos2").executes(ctx -> { localSelection(1); return 1; }))));
+        installed = true;
+        NavigationEvidence.install();
+    }
+
+    private static KeyBinding key(String id, int key) {
+        return KeyBindingHelper.registerKeyBinding(new KeyBinding("Navigation: " + id.replace('_', ' '),
+                InputUtil.Type.KEYSYM, key, "Navigation"));
+    }
+
+    // Called exactly once per root tick, by the always-dispatched waypoint bridge.
+    static void input(MinecraftClient client) {
+        if (!installed) return;
+        if (client.player == null || client.currentScreen != null) {
+            if (pingHeld) markers.cancelHold();
+            pingHeld = false;
+            middleHeld = false;
+            drain(open); drain(add); drain(toggle); drain(clear); drain(ping);
+            return;
+        }
+        while (open.wasPressed()) open(null);
+        while (add.wasPressed()) if (waypoints.enabled()) openWaypoint(null);
+        while (toggle.wasPressed()) if (waypoints.enabled()) waypoints.owner.toggle();
+        while (clear.wasPressed()) markers.owner.clearKeyPressed();
+        boolean held = ping.isPressed();
+        if (markers.enabled()) {
+            if (held && !pingHeld) markers.owner.markerKeyPressed();
+            if (!held && pingHeld) markers.release();
+        }
+        pingHeld = held;
+        boolean middle = GLFW.glfwGetMouseButton(client.getWindow().getHandle(), GLFW.GLFW_MOUSE_BUTTON_MIDDLE) == GLFW.GLFW_PRESS;
+        if (!middle && middleHeld && markers.enabled()) markers.owner.middleMouseReleased(client.player.getUuid());
+        middleHeld = middle;
+        drain(ping);
+    }
+
+    private static void drain(KeyBinding key) { while (key.wasPressed()) { /* consume queued edge */ } }
+
+    public static void open(Screen parent) { MinecraftClient.getInstance().setScreen(new NavigationScreen(parent)); }
+    public static void openMap(Screen parent) { MinecraftClient.getInstance().setScreen(new NavigationMapScreen(parent)); }
+    public static void openWaypoint(Screen parent) {
+        var client = MinecraftClient.getInstance();
+        if (client.player != null) client.setScreen(new NavigationWaypointScreen(parent, null,
+                client.player.getX(), client.player.getY(), client.player.getZ()));
+    }
+
+    private static void localSelection(int index) {
+        var client = MinecraftClient.getInstance();
+        if (client.crosshairTarget instanceof BlockHitResult hit && hit.getType() == net.minecraft.util.hit.HitResult.Type.BLOCK) {
+            if (!cui.enabled()) { cui.enabled(true); PortableModuleRegistry.instance().save(cui); }
+            cui.localPoint(index, hit.getBlockPos());
+        }
+    }
+
+    /** Called by the focused successful client block-write hook. */
+    public static void blockChanged(net.minecraft.client.world.ClientWorld world, net.minecraft.util.math.BlockPos position) {
+        if (installed) map.chunkChanged(world, position.getX() >> 4, position.getZ() >> 4);
+    }
+
+    /** Optional external host observation only; no Apollo or marker transport is inferred. */
+    public static dev.lunarmodules.modules.waypoints.Waypoints waypoints() { return waypoints.owner; }
+    public static dev.lunarmodules.modules.markers.Markers markers() { return markers.owner; }
+    public static dev.lunarmodules.modules.worldeditcui.WorldeditCui worldEditCui() { return cui.owner; }
+}

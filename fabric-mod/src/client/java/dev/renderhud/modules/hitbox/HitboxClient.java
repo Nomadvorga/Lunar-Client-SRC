@@ -16,6 +16,7 @@ public final class HitboxClient {
     }
 
     public static void tick(MinecraftClient client) {
+        if (dev.renderhud.client.RenderHudClient.portableOwns("hitbox")) return;
         HitboxSettings settings = HitboxRuntime.settings();
         settings.clamp();
         if (settings.enabled != HitboxRuntime.isActive()) {

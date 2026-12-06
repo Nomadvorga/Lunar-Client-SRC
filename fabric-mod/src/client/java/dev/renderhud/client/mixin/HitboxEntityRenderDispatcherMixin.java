@@ -18,7 +18,7 @@ abstract class HitboxEntityRenderDispatcherMixin {
     private static void renderhud$renderConfiguredHitbox(MatrixStack matrices, VertexConsumer vertices,
                                                           Entity entity, float red, float green, float blue,
                                                           float alpha, CallbackInfo callback) {
-        if (!HitboxRuntime.isActive()) return;
+        if (dev.renderhud.client.RenderHudClient.portableOwns("hitbox") || !HitboxRuntime.isActive()) return;
         // The dispatcher owns the callback and vanilla has already established
         // its matrix state. Always cancel while active, including hidden families,
         // so disabled families never fall through to generic vanilla geometry.

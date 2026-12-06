@@ -62,6 +62,10 @@ import dev.renderhud.modules.chunkborders.ChunkBordersConfigStore;
 import dev.renderhud.modules.chunkborders.ChunkBordersSettings;
 import dev.renderhud.modules.hitbox.HitboxConfigStore;
 import dev.renderhud.modules.hitbox.HitboxSettings;
+import dev.renderhud.deobfuscated.PortableModuleRegistry;
+import dev.renderhud.deobfuscated.settings.DeobfuscatedSettingsCatalog;
+import dev.renderhud.deobfuscated.settings.DeobfuscatedSettingsScreen;
+import dev.renderhud.deobfuscated.settings.PortableModuleSettingsScreen;
 
 public final class RenderHudClient implements ClientModInitializer {
     private static RenderHudClient instance;
@@ -114,6 +118,7 @@ public final class RenderHudClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         instance = this;
+        DeobfuscatedSettingsCatalog.install();
         HitboxClient.initialize();
         ChunkBordersRuntime.install(next -> {
             try { applyChunkBordersAndSave(next); }
@@ -214,8 +219,8 @@ public final class RenderHudClient implements ClientModInitializer {
                 "key.renderhud.full_bright", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.renderhud"));
         localHudRuntime.register();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            localHudRuntime.tick(client, localHudState(LocalHudModule.PING).settings());
-            DamageTintClient.tick(client);
+            if (!portableOwns("ping")) localHudRuntime.tick(client, localHudState(LocalHudModule.PING).settings());
+            if (!portableOwns("damage-tint")) DamageTintClient.tick(client);
             // The production smoke starts from the real client lifecycle but
             // does not synthesize a key press. Create its controller on the
             // first tick so it can open the same Lunar screen explicitly.
@@ -223,15 +228,18 @@ public final class RenderHudClient implements ClientModInitializer {
             if (menus != null) menus.smokeTick();
             LunarTranslations.setMinecraftLanguage(client.options.language);
             scaleRuntime.refresh(client);
-            if (client.currentScreen != zoomScreen) {
+            if (!portableOwns("zoom") && client.currentScreen != zoomScreen) {
                 if (client.currentScreen != null) zoomRuntime.screenOpened();
                 zoomRuntime.screenChanged();
                 zoomScreen = client.currentScreen;
             }
-            zoomRuntime.key(zoomKey.isPressed(), System.currentTimeMillis());
-            zoomRuntime.tick();
-            tickTimeChanger(client);
+            if (!portableOwns("zoom")) {
+                zoomRuntime.key(zoomKey.isPressed(), System.currentTimeMillis());
+                zoomRuntime.tick();
+            }
+            if (!portableOwns("time-changer")) tickTimeChanger(client);
             while (fullBrightKey.wasPressed()) {
+                if (portableOwns("lighting")) continue;
                 if (!lightingSettings.enabled) continue;
                 LightingSettings next = lightingSettings.copy();
                 next.toggleFullBright();
@@ -240,16 +248,16 @@ public final class RenderHudClient implements ClientModInitializer {
             }
             while (toggle.wasPressed()) {
                 if (client.world != null && client.currentScreen == null) {
-                    settings.enabled = !settings.enabled;
-                    save();
+                    var portable = PortableModuleRegistry.instance().find("fps");
+                    if (portable != null) { portable.enabled(!portable.enabled()); PortableModuleRegistry.instance().save(portable); }
+                    else { settings.enabled = !settings.enabled; save(); }
                 }
             }
             while (menu.wasPressed()) {
                 if (client.world != null && client.currentScreen == null) client.setScreen(new HudEditorScreen(this));
             }
             while (coordinatesSettings.wasPressed()) {
-                if (client.world != null && client.currentScreen == null && MenuController.supported())
-                    menus().openModuleSettings("coordinates");
+                if (client.world != null && client.currentScreen == null) openModuleSettings("coordinates");
             }
         });
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
@@ -277,10 +285,10 @@ public final class RenderHudClient implements ClientModInitializer {
         if (client.world == null || client.player == null) return;
         boolean chatOpen = client.currentScreen instanceof ChatScreen;
         boolean idle = preview || client.currentScreen == null;
-        if (idle && settings.enabled) {
+        if (!portableOwns("fps") && idle && settings.enabled) {
             HudEditorFrame.report(HudEditorElements.FPS, render(context, preview).placement());
         }
-        if (!preview && client.currentScreen == null && cooldownSettings.enabled) {
+        if (!portableOwns("cooldowns") && !preview && client.currentScreen == null && cooldownSettings.enabled) {
             var plan = CooldownRenderPlan.build(cooldownEntries.active(false, System.currentTimeMillis()),
                     cooldownSettings.mode, cooldownSettings.textPosition,
                     new CooldownRenderPlan.TextMetrics(client.textRenderer.fontHeight, client.textRenderer::getWidth),
@@ -298,18 +306,18 @@ public final class RenderHudClient implements ClientModInitializer {
                 context.getMatrices().pop();
             }
         }
-        if ((preview || !chatOpen || coordinates.showWhileTyping) && coordinates.enabled)
+        if (!portableOwns("coordinates") && (preview || !chatOpen || coordinates.showWhileTyping) && coordinates.enabled)
             renderCoordinates(context, preview);
-        if (idle && f3State.settings().enabled)
+        if (!portableOwns("f3-display") && idle && f3State.settings().enabled)
             MinecraftHudModuleRenderer.renderF3(context, client, f3State, scaleRuntime.decision());
-        if ((idle || directionState.settings().showWithTab) && directionState.settings().enabled)
+        if (!portableOwns("direction-hud") && (idle || directionState.settings().showWithTab) && directionState.settings().enabled)
             MinecraftHudModuleRenderer.renderDirection(context, client, directionState, scaleRuntime.decision());
-        if ((idle || armorState.settings().showWhileTyping) && armorState.settings().enabled)
+        if (!portableOwns("armor-status") && (idle || armorState.settings().showWhileTyping) && armorState.settings().enabled)
             MinecraftHudModuleRenderer.renderArmor(context, client, armorState, scaleRuntime.decision(), preview);
         if (idle) {
             for (LocalHudModule module : LocalHudModule.values()) {
                 LocalHudState state = localHudStates.get(module);
-                if (state != null && state.settings().enabled) {
+                if (!portableOwns(module.id()) && state != null && state.settings().enabled) {
                     MinecraftHudModuleRenderer.renderLocal(context, client, state,
                             scaleRuntime.decision(), playtimeStartMillis, localHudRuntime, preview);
                 }
@@ -318,6 +326,7 @@ public final class RenderHudClient implements ClientModInitializer {
     }
 
     public static RenderHudClient instance() { return instance; }
+    public static boolean portableOwns(String id) { return PortableModuleRegistry.instance().find(id) != null; }
     public void mouseButton(int button, int action) { localHudRuntime.mouseButton(button, action); }
     public void entityDamaged(net.minecraft.entity.Entity entity) { localHudRuntime.entityDamaged(entity); }
     public LightingClientRuntime lightingRuntime() { return lightingRuntime; }
@@ -326,8 +335,34 @@ public final class RenderHudClient implements ClientModInitializer {
         return menus;
     }
     public Screen newMainMenu() { return new LunarMenuScreen(menus(), true); }
-    void openModBrowser() { menus().openModBrowser(); }
-    void openModuleSettings(String id) { menus().openModuleSettings(id); }
+    public void openModBrowser() { menus().openModBrowser(); }
+    public void openModuleSettings(String id) { openModuleSettings(id, MinecraftClient.getInstance().currentScreen); }
+
+    /** Native routing facade. The parent is preserved across Inventory, portable and existing module pages. */
+    public void openModuleSettings(String id, Screen parent) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        var nativeModule = DeobfuscatedSettingsCatalog.nativeModule(id);
+        if (nativeModule != null) { client.setScreen(nativeModule.screen().apply(parent)); return; }
+        var bridge = PortableModuleRegistry.instance().find(id);
+        if (bridge != null) { client.setScreen(new PortableModuleSettingsScreen(parent, bridge)); return; }
+        // Construct the page before navigating, so unavailable entries cannot open an empty settings screen.
+        var page = id.equals("fps") ? null : NativeModuleSettingsPages.create(id, this);
+        LunarModsScreen[] browser = new LunarModsScreen[1];
+        browser[0] = new LunarModsScreen(parent, () -> client.setScreen(new HudEditorScreen(this, browser[0])),
+                next -> browser[0].openModuleSettings(NativeModuleSettingsPages.create(next, this)));
+        client.setScreen(browser[0]);
+        if (page == null) browser[0].openFpsSettings(); else browser[0].openModuleSettings(page);
+    }
+
+    public void openSettingsCatalog(Screen parent) {
+        MinecraftClient.getInstance().setScreen(new DeobfuscatedSettingsScreen(parent));
+    }
+
+    /** Actual legacy pages, plus live registered screens; keeps package-private SimpleModules behind this facade. */
+    public java.util.List<dev.renderhud.menu.LocalModuleRegistry.Entry> nativeSettingsModules() {
+        return dev.renderhud.menu.LocalModuleRegistry.installed(settings.enabled, true,
+                LunarModsScreen.implementedModuleIds());
+    }
     public Screen newLanguageMenu() { return LunarMenuScreen.language(menus(), MinecraftClient.getInstance().world == null); }
 
     /** Updates the time override from the client tick callback. */
@@ -569,12 +604,12 @@ public final class RenderHudClient implements ClientModInitializer {
 
     /** Called from the head of {@code InGameHud.renderCrosshair}. */
     public void renderCrosshair(DrawContext context, float tickDelta) {
-        if (crosshairRenderer == null) return;
+        if (portableOwns("crosshair") || crosshairRenderer == null) return;
         crosshairRenderer.render(context, tickDelta, MinecraftClient.getInstance().currentScreen instanceof HudEditorScreen);
     }
 
     public boolean crosshairReplacesVanilla() {
-        return crosshairRenderer != null && crosshairRenderer.replacesVanilla();
+        return !portableOwns("crosshair") && crosshairRenderer != null && crosshairRenderer.replacesVanilla();
     }
 
     public void applyCooldownsAndSave(CooldownSettings nextSettings) {
@@ -623,17 +658,17 @@ public final class RenderHudClient implements ClientModInitializer {
     }
 
     public float zoomFov(float original, float tickDelta) {
-        return zoomRuntime == null ? original
+        return portableOwns("zoom") || zoomRuntime == null ? original
                 : zoomRuntime.fov(original, tickDelta, MinecraftClient.getInstance().currentScreen != null);
     }
 
     public boolean zoomScroll(double amount) {
-        return zoomRuntime != null
+        return !portableOwns("zoom") && zoomRuntime != null
                 && zoomRuntime.scroll(amount, MinecraftClient.getInstance().currentScreen != null);
     }
 
     public double zoomSensitivity() {
-        return zoomRuntime == null ? 1.0 : zoomRuntime.sensitivity();
+        return portableOwns("zoom") || zoomRuntime == null ? 1.0 : zoomRuntime.sensitivity();
     }
 
     TimeChangerSettings timeChangerSettings() {

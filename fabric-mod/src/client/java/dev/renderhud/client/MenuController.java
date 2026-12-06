@@ -68,6 +68,11 @@ public final class MenuController implements AutoCloseable {
 
     /** Opens the browser and, when the module has a native page, its settings; otherwise the browser stays. */
     void openModuleSettings(String id) {
+        if (dev.renderhud.deobfuscated.PortableModuleRegistry.instance().find(id) != null
+                || dev.renderhud.deobfuscated.settings.DeobfuscatedSettingsCatalog.nativeModule(id) != null) {
+            RenderHudClient.instance().openModuleSettings(id, client.currentScreen);
+            return;
+        }
         openModBrowser();
         if (client.currentScreen instanceof LunarModsScreen screen) {
             try {

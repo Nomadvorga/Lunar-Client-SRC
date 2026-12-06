@@ -5,6 +5,7 @@ import dev.renderhud.core.CpsTracker;
 import dev.renderhud.core.LocalHudSettings;
 import dev.renderhud.core.PingTracker;
 import dev.renderhud.core.ReachTracker;
+import dev.renderhud.deobfuscated.legacy.LegacyModules;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.client.MinecraftClient;
@@ -69,12 +70,16 @@ final class LocalHudClientRuntime {
     }
 
     void tick(MinecraftClient client, LocalHudSettings pingSettings) {
+        boolean oldPing = !LegacyModules.replaces("ping");
+        boolean oldCombo = !LegacyModules.replaces("combo");
+        boolean oldReach = !LegacyModules.replaces("reach-display");
         long now = System.currentTimeMillis();
-        cps.prune(now);
+        if (!LegacyModules.replaces("cps")) cps.prune(now);
         ServerInfo server = client.getCurrentServerEntry();
-        if (pingSettings.enabled != pingActive) {
-            pingActive = pingSettings.enabled;
+        if ((oldPing && pingSettings.enabled) != pingActive) {
+            pingActive = oldPing && pingSettings.enabled;
             ping.clear();
+            if (!pingActive) pinger.cancel();
         }
         if (pingActive) {
             pinger.tick();
@@ -83,12 +88,12 @@ final class LocalHudClientRuntime {
         if (now - lastSecondMillis >= 1000L) {
             lastSecondMillis = now;
             if (client.player != null) {
-                combo.second(client.player.age);
-                reach.second(client.player.age);
+                if (oldCombo) combo.second(client.player.age);
+                if (oldReach) reach.second(client.player.age);
             }
             if (pingActive && ping.second(pingSettings.updateIntervalSec)) refreshPing(client, server, pingSettings, now);
         }
-        updateServerIcon(client);
+        if (!LegacyModules.replaces("server-address")) updateServerIcon(client);
     }
 
     private void refreshPing(MinecraftClient client, ServerInfo server, LocalHudSettings settings, long now) {
@@ -116,6 +121,7 @@ final class LocalHudClientRuntime {
     }
 
     void mouseButton(int button, int action) {
+        if (LegacyModules.replaces("cps")) return;
         MinecraftClient client = MinecraftClient.getInstance();
         if (action != GLFW.GLFW_PRESS || client.currentScreen != null) return;
         cps.press(button, client.player != null && client.player.isUsingItem(), System.currentTimeMillis());
@@ -126,19 +132,20 @@ final class LocalHudClientRuntime {
         PlayerEntity player = client.player;
         if (player == null || entity == null) return;
         if (entity == player) {
-            combo.playerHurt();
+            if (!LegacyModules.replaces("combo")) combo.playerHurt();
             return;
         }
-        if (entity instanceof PlayerEntity) combo.entityDamaged(entity.getId(), player.age);
-        reach.entityDamaged(entity.getId(), player.age, player.getEntityInteractionRange());
+        if (!LegacyModules.replaces("combo") && entity instanceof PlayerEntity) combo.entityDamaged(entity.getId(), player.age);
+        if (!LegacyModules.replaces("reach-display")) reach.entityDamaged(entity.getId(), player.age, player.getEntityInteractionRange());
     }
 
     private void attacked(PlayerEntity player, Entity target) {
+        if (LegacyModules.replaces("combo") && LegacyModules.replaces("reach-display")) return;
         Vec3d eye = player.getEyePos();
         Vec3d hit = MinecraftClient.getInstance().crosshairTarget instanceof EntityHitResult entityHit
                 && entityHit.getEntity() == target ? entityHit.getPos() : closestPoint(target, eye);
-        combo.attacked(target.getId(), player.age);
-        reach.attacked(target.getId(), eye.distanceTo(hit), player.age);
+        if (!LegacyModules.replaces("combo")) combo.attacked(target.getId(), player.age);
+        if (!LegacyModules.replaces("reach-display")) reach.attacked(target.getId(), eye.distanceTo(hit), player.age);
     }
 
     private static Vec3d closestPoint(Entity target, Vec3d from) {

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "minecraft": "1.21.4",
+  "yarn": "1.21.4+build.8",
+  "install": "dev.renderhud.deobfuscated.postprocessing.PostProcessingModules.install()",
+  "mixinConfig": "deobfuscated.postprocessing.mixins.json",
+  "rootWiringRequired": true,
+  "profile": "POST_1_21_2",
+  "sharedSlotPriority": ["menu-blur:matching-category", "motion-blur", "color-saturation"],
+  "frameLifecycle": {
+    "target": "Lnet/minecraft/client/render/GameRenderer;render(Lnet/minecraft/client/render/RenderTickCounter;Z)V",
+    "at": "HEAD",
+    "callback": "PostProcessingModules.beginFrame()",
+    "resourceReload": "SimpleSynchronousResourceReloadListener:renderhud:deobfuscated_postprocessing",
+    "shutdown": "ClientLifecycleEvents.CLIENT_STOPPING",
+    "disconnect": "ModuleBridge.disconnected() plus world-identity observation",
+    "invalidateOn": ["resource-generation", "world-identity", "main-fbo-identity", "main-color-attachment", "viewport-size", "texture-size", "slot-owner-change", "no-world", "overlay", "nonpositive-render-size", "disable", "shutdown"]
+  },
+  "modules": [
+    {
+      "id": "color-saturation",
+      "sourceId": "COLOR_SATURATION",
+      "policy": "dev.lunarmodules.modules.colorsaturation.ColorSaturation",
+      "settings": "PostProcessingOptions.Color",
+      "defaultEnabled": false,
+      "hook": {
+        "target": "Lnet/minecraft/client/render/GameRenderer;render(Lnet/minecraft/client/render/RenderTickCounter;Z)V",
+        "at": "INVOKE",
+        "invocation": "Lnet/minecraft/client/gl/Framebuffer;beginWrite(Z)V",
+        "shift": "AFTER",
+        "expectedMatches": 1,
+        "callback": "PostProcessingModules.afterWorld(RenderTickCounter)",
+        "timing": "After vanilla world/spectator postprocessing, before HUD"
+      },
+      "policyCalls": ["onRenderOrScreenEvent()", "render(Frame)"],
+      "passes": ["main -> swap:original HSBC", "swap -> main:blit"],
+      "fragment": "assets/minecraft/shaders/v1_21_2/program/lunar_colorsaturation_core.fsh",
+      "fragmentSha256": "ed57189621bbe840643da6400771d5656287e03c43d2bdc0582be0c3985f9f9d",
+      "uniforms": ["hue", "Saturation", "Brightness", "Contrast"],
+      "nativeTargets": ["swap"],
+      "deviations": ["deterministic shared-slot arbitration", "separate vanilla spectator slot", "native 1.21.4 framebuffer/quad state"]
+    },
+    {
+      "id": "motion-blur",
+      "sourceId": "MOTION_BLUR",
+      "policy": "dev.lunarmodules.modules.motionblur.MotionBlur",
+      "settings": "PostProcessingOptions.Motion",
+      "defaultEnabled": false,
+      "hook": {
+        "target": "Lnet/minecraft/client/render/GameRenderer;render(Lnet/minecraft/client/render/RenderTickCounter;Z)V",
+        "at": "INVOKE",
+        "invocation": "Lnet/minecraft/client/gl/Framebuffer;beginWrite(Z)V",
+        "shift": "AFTER",
+        "expectedMatches": 1,
+        "callback": "PostProcessingModules.afterWorld(RenderTickCounter)",
+        "timing": "After vanilla world/spectator postprocessing, before HUD"
+      },
+      "policyCalls": ["onRenderEvent(Context)", "render(Frame)"],
+      "passes": ["(main, minecraft:previous) -> swap:original phosphor", "swap -> minecraft:previous:blit", "swap -> main:blit"],
+      "fragment": "assets/minecraft/shaders/v1_21_2/program/lunar_motionblur_core.fsh",
+      "fragmentSha256": "e806a82556aa9792b497c401af687ce73225628262e401debe9f6cc4fb83268a",
+      "uniforms": ["Phosphor"],
+      "nativeTargets": ["swap", "minecraft:previous"],
+      "history": {"owner": "native-adapter", "format": "RGBA8", "initialization": "current-frame color blit", "depth": false},
+      "deviations": ["deterministic shared-slot arbitration", "separate vanilla spectator slot", "explicit RGBA8 history/current-frame seed"]
+    },
+    {
+      "id": "menu-blur",
+      "sourceId": "MENU_BLUR",
+      "policy": "dev.lunarmodules.modules.menublur.MenuBlur",
+      "settings": "PostProcessingOptions.Menu",
+      "defaultEnabled": true,
+      "hook": {
+        "target": "Lnet/minecraft/client/gui/screen/Screen;renderWithTooltip(Lnet/minecraft/client/gui/DrawContext;IIF)V",
+        "at": "HEAD",
+        "callback": "PostProcessingModules.beforeScreen(Screen, DrawContext, float)",
+        "timing": "After HUD, before screen foreground; requires a world rendered this frame"
+      },
+      "replacementHooks": [
+        "Lnet/minecraft/client/gui/screen/Screen;applyBlur()V",
+        "Lnet/minecraft/client/gui/screen/Screen;renderDarkening(Lnet/minecraft/client/gui/DrawContext;IIII)V",
+        "Lnet/minecraft/client/gui/screen/Screen;renderInGameBackground(Lnet/minecraft/client/gui/DrawContext;)V"
+      ],
+      "replacementCondition": "isMenuBackgroundManaged(theExactCurrentScreen)",
+      "categoryRegistration": "PostProcessingModules.registerScreen(MenuBlur.Category, Class<? extends Screen>)",
+      "customBackgroundGuard": "PostProcessingModules.isMenuBackgroundManaged(Screen)",
+      "policyCalls": ["consumeLunar(LunarConsumer, BackgroundCanvas, ColorContext) OR update()+background(Screen, ColorContext)", "render(Frame)"],
+      "passes": ["main -> swap:horizontal blur", "swap -> main:vertical blur", "main -> swap:horizontal blur", "swap -> main:blit", "source category background fill"],
+      "fragment": "assets/minecraft/shaders/v1_21_2/program/menu_blur_core.fsh",
+      "fragmentSha256": "67388f10ddd469f250e3a98a3d9b1777fe44a485ee499adad5d3185f2cb165d9",
+      "uniforms": ["BlurDir", "Radius", "Progress"],
+      "nativeTargets": ["swap"],
+      "deviations": ["deterministic shared-slot arbitration", "native screen category mapping", "explicit before-screen scheduling", "custom background renderers require facade guard"]
+    }
+  ],
+  "verification": {
+    "sourceInspection": true,
+    "cachedJarSignatureAndBytecodeInspection": true,
+    "sourceShaderAssetHashesMatched": 39,
+    "sourceShaderAssetHashMismatches": 0,
+    "compiledByWorker": false,
+    "gameRunByWorker": false,
+    "rootRequired": ["metadata/install wiring", "compile", "mixin injection verification", "GPU output/state/lifecycle verification", "custom screen background reconciliation"]
+  }
+}
