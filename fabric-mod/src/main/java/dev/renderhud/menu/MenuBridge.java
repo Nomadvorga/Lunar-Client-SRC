@@ -50,9 +50,15 @@ public final class MenuBridge {
         default boolean isMainMenu() { return true; }
         default double uiScale() { return 1; }
         default void playClickSound() {}
+        /** Original homeTheme operation: playSound, playSuccessSound, or playFailSound. */
+        default void playHomeSound(String operation) { playClickSound(); }
         default void setAllowKeybinds(boolean allowed) {}
         default boolean openModBrowser() { return false; }
         default void closeHudSettings() {}
+        /** Return null only when the local host does not implement this original provider. */
+        default JsonElement webPayload(String name, String argument) { return null; }
+        /** Arguments exclude provider/operation. Return false only when the operation is unhandled. */
+        default boolean webAction(String provider, String operation, JsonArray args) { return false; }
         default boolean modLoaded(String id) { return false; }
         default void openRealms() { throw new UnsupportedOperationException("Realms is unavailable"); }
         default void openModMenu() { throw new UnsupportedOperationException("Mod Menu is not installed"); }
@@ -61,6 +67,15 @@ public final class MenuBridge {
     }
 
     static final String STORE_URL = "https://store.lunarclient.com";
+    private static final Set<String> ROUTES = Set.of("/", "/home", "/home_wrapped", "/hud", "/language",
+            "/locker", "/emote_wheel", "/rewind", "/rewind_effects", "/rewinds_list", "/spirit_leap",
+            "/marker_wheel", "/screenshot_upload", "/spray_wheel", "/navigator", "/configure_waypoint", "/profile_viewer");
+    private static final Map<String, String> OVERLAY_ALIASES = Map.ofEntries(
+            Map.entry("BROWSER", "browser"), Map.entry("FRIENDS", "friends"),
+            Map.entry("LOCKER_SETTINGS", "lockerSettings"), Map.entry("HOSTED_WORLDS_CONFIRMATION", "hostedWorldsConfirmation"),
+            Map.entry("SB_STORAGE_OVERLAY_SETTINGS", "sbStorageOverlaySettings"), Map.entry("ACCOUNT_SETTINGS", "accountSettings"),
+            Map.entry("ACCOUNT_SWITCHER", "accountSwitcher"), Map.entry("THEME_SELECTOR", "themeSelector"),
+            Map.entry("SOCIAL_LINK", "socialLink"), Map.entry("mods", "lockerSettings"), Map.entry("settings", "lockerSettings"));
     /** The quickNavigation value older builds wrote; Lunar leaves it unset so defaultPinned applies. */
     private static final JsonObject LEGACY_NAVIGATION = object(
             "order", array("gui.components.btnMenu", "gui.components.btnOptions", "gui.components.btnLanguage"),
@@ -76,6 +91,7 @@ public final class MenuBridge {
     private JsonObject uiState;
     private String route = "/home";
     private String overlay = "";
+    private JsonObject overlayParams = object();
 
     public MenuBridge(Host host) {
         this.host = Objects.requireNonNull(host);
@@ -116,7 +132,8 @@ public final class MenuBridge {
             if (provider.equals("uiState") && operation.equals("setWindowState"))
                 for (int i = offset + 2; i < args.size(); i++) nativeScalar(args, i);
             if (provider.equals("language") && operation.equals("setForceUnicode")
-                    || provider.equals("settings") && operation.equals("setAdvancedMode"))
+                    || provider.equals("settings") && operation.equals("setAdvancedMode")
+                    || provider.equals("homeTheme") && operation.equals("setBalloonHighscore"))
                 if (args.size() > offset + 1) nativeScalar(args, offset + 1);
         }
         JsonElement result = dispatch(method, args);
@@ -150,12 +167,30 @@ public final class MenuBridge {
         JsonArray payloads = new JsonArray();
         for (String name : MenuPayloads.PROVIDERS) payloads.add(object("name", name, "argument", "", "payload", payload(name, "")));
         for (String name : List.of("hudModProperty", "hudModMetadata")) payloads.add(object("name", name, "argument", "fps", "payload", payload(name, "fps")));
-        return object("protocol", 1, "route", route, "state", routeState(), "payloads", payloads);
+        return object("protocol", 1, "route", route, "state", routeState(), "overlay",
+                overlay.isEmpty() ? null : object("overlay", overlay, "state", true, "params", overlayParams.deepCopy()),
+                "overlayParams", overlayParams.deepCopy(), "payloads", payloads);
     }
 
-    /** Compare only registered providers, including FPS supplied by the host; queue changed objects. */
+    /** Compare registered local providers, including values supplied by the live module host. */
     public void refresh() {
+        refresh(false);
+    }
+
+    /** Poll visible data without exporting thousands of hidden module settings on the home screen. */
+    public void refreshActive() {
+        refresh(!overlay.equals("lockerSettings") && !route.equals("/hud"));
+    }
+
+    private void refresh(boolean deferModules) {
+        JsonObject normalized = HomeThemeCatalog.normalize(uiState);
+        if (!normalized.equals(uiState)) {
+            host.persistUiState(normalized.deepCopy());
+            uiState = normalized;
+            emit("renderhud:persisted", object("kind", "uiState"));
+        }
         for (var entry : tracked.entrySet()) {
+            if (deferModules && Set.of("mods", "settings").contains(entry.getKey().name)) continue;
             JsonElement next = payload(entry.getKey().name, entry.getKey().argument);
             if (!next.equals(entry.getValue())) {
                 entry.setValue(next.deepCopy());
@@ -176,12 +211,65 @@ public final class MenuBridge {
     /** DriverRoute /language replaces the vanilla language options screen. */
     public void showLanguage() { navigate("/language"); }
 
-    /** Original reusable ca/Fn settings GUI over an empty route, not the diagnostic /hud readout. */
-    public void showHudSettings() {
+    /** Original reusable ca/Fn settings GUI; the adapter supplies the imported module categories. */
+    public void showModBrowser() {
         navigate("/");
-        overlay = "lockerSettings";
-        emit("overlay", object("overlay", overlay, "state", true, "params", object()));
+        showOverlay("lockerSettings", object("section", "mods"));
     }
+
+    public void showMods() { showModBrowser(); }
+    public void showHudSettings() { showModBrowser(); }
+
+    /** Accept a canonical FEATURE key or resolve a mods.details ID through its featureId. */
+    public void showModuleSettings(String featureId) {
+        String feature = identifier(Objects.requireNonNull(featureId));
+        JsonElement settings = payload("settings", "");
+        if (!settings.isJsonObject() || !settings.getAsJsonObject().has("features")) throw invalid("Unknown settings feature");
+        JsonObject features = settings.getAsJsonObject().getAsJsonObject("features");
+        if (!features.has(feature)) {
+            JsonElement mods = payload("mods", "");
+            String mapped = mods.isJsonObject() ? featureForMod(mods.getAsJsonObject().get("details"), feature) : null;
+            if (mapped == null) mapped = features.keySet().stream().filter(key -> key.equalsIgnoreCase(featureId)).findFirst().orElse(null);
+            if (mapped == null || !features.has(mapped)) throw invalid("Unknown settings feature");
+            feature = mapped;
+        }
+        navigate("/");
+        showOverlay("lockerSettings", object("section", "mods", "featureId", feature));
+    }
+
+    private static String featureForMod(JsonElement details, String id) {
+        if (details == null || !details.isJsonArray()) return null;
+        for (JsonElement entry : details.getAsJsonArray()) {
+            if (!entry.isJsonObject()) continue;
+            JsonObject mod = entry.getAsJsonObject();
+            if (mod.has("id") && id.equals(mod.get("id").getAsString()) && mod.has("featureId"))
+                return mod.get("featureId").getAsString();
+            String child = featureForMod(mod.get("children"), id);
+            if (child != null) return child;
+        }
+        return null;
+    }
+
+    public String route() { return route; }
+    public String overlay() { return overlay; }
+    public JsonObject homeTheme() { return HomeThemeCatalog.payload(uiState); }
+
+    /** Close the current web layer first; false lets the screen close an in-game root view. */
+    public boolean escape() {
+        if (!overlay.isEmpty()) {
+            boolean settings = overlay.equals("lockerSettings");
+            hideOverlay();
+            if (settings) finishSettings();
+            return true;
+        }
+        if (host.isMainMenu()) {
+            if (!route.equals("/home")) showHome();
+            return true;
+        }
+        return false;
+    }
+
+    public boolean handleEscape() { return escape(); }
 
     private JsonElement dispatchChecked(String method, JsonArray args) {
         switch (method) {
@@ -208,22 +296,23 @@ public final class MenuBridge {
             case "setActiveRoute" -> {
                 arity(args, 1);
                 String next = string(args, 0);
-                if (!Set.of("/", "/home", "/home_wrapped", "/hud", "/language").contains(next)) throw unavailable("This route is unavailable");
+                if (next.equals("/mods") || next.equals("/settings")) next = "/";
+                if (!ROUTES.contains(next)) throw unavailable("This route is unavailable");
                 // Router acknowledgement, not another route event (prevents navigation feedback loops).
                 route = next;
             }
             case "setActiveOverlay" -> {
                 arity(args, 1);
                 String next = string(args, 0);
-                if (!next.equals("lockerSettings")) throw unavailable("Lunar account, social and theme services are unavailable");
-                overlay = next;
-                emit("overlay", object("overlay", overlay, "state", true, "params", object()));
+                next = OVERLAY_ALIASES.getOrDefault(next, next);
+                if (!OVERLAY_ALIASES.containsValue(next)) throw unavailable("This overlay is unavailable");
+                showOverlay(next, object());
             }
             case "hideOverlay" -> {
                 arity(args, 0);
                 boolean settings = overlay.equals("lockerSettings");
                 hideOverlay();
-                if (settings) host.closeHudSettings();
+                if (settings) finishSettings();
             }
             case "copyToClipboard" -> {
                 arity(args, 1);
@@ -251,6 +340,13 @@ public final class MenuBridge {
         String operation = string(args, 0);
         JsonArray values = args.deepCopy();
         values.remove(0);
+        if (host.webAction(provider, operation, values.deepCopy())) {
+            refresh();
+            if (provider.equals("settings")) publishOptionUpdate(operation, values);
+            if (provider.equals("settings") && Set.of("update", "reset").contains(operation))
+                emit("renderhud:persisted", object("kind", provider));
+            return JsonNull.INSTANCE;
+        }
         switch (provider) {
             case "settings" -> settings(operation, values);
             case "language" -> {
@@ -263,6 +359,8 @@ public final class MenuBridge {
                 refresh();
             }
             case "uiState" -> updateUiState(operation, values);
+            case "homeTheme" -> homeTheme(operation, values);
+            case "colors" -> colors(operation, values);
             case "homeRadio" -> {
                 arity(values, 0);
                 if (!operation.equals("close")) throw unavailable("Home radio is unavailable");
@@ -270,6 +368,78 @@ public final class MenuBridge {
             default -> throw unavailable("Lunar service or operation unavailable: " + provider);
         }
         return JsonNull.INSTANCE;
+    }
+
+    /** The original reducer requires the FEATURE owner in id and the complete updated option. */
+    private void publishOptionUpdate(String operation, JsonArray args) {
+        if (!Set.of("update", "reset", "invokeAction").contains(operation) || args.size() < 3) return;
+        String scope = string(args, 0), id = string(args, 1), feature = string(args, args.size() - 1);
+        JsonElement settings = payload("settings", "");
+        if (!settings.isJsonObject()) return;
+        JsonObject model = settings.getAsJsonObject();
+        JsonElement options = scope.equals("FEATURE") && model.has("features")
+                ? model.getAsJsonObject("features").get(feature)
+                : model.get(scope.toLowerCase(java.util.Locale.ROOT));
+        JsonObject option = findOption(options, id);
+        if (option != null) emit("option:update", array(object("scope", scope, "id", feature, "option", option)));
+    }
+
+    private static JsonObject findOption(JsonElement options, String id) {
+        if (options == null || !options.isJsonArray()) return null;
+        for (JsonElement entry : options.getAsJsonArray()) {
+            if (!entry.isJsonObject()) continue;
+            JsonObject option = entry.getAsJsonObject();
+            if (option.has("id") && id.equals(option.get("id").getAsString())) return option;
+            JsonObject child = findOption(option.get("children"), id);
+            if (child != null) return child;
+        }
+        return null;
+    }
+
+    private void homeTheme(String operation, JsonArray args) {
+        JsonObject next = HomeThemeCatalog.apply(uiState.deepCopy(), operation, args.deepCopy());
+        if (next != null) {
+            saveUiState(next);
+            return;
+        }
+        arity(args, 0);
+        switch (operation) {
+            // The original transition/balloon sounds are local, even without Lunar services.
+            case "playSound", "playSuccessSound", "playFailSound" -> host.playHomeSound(operation);
+            case "openStoreCoins" -> openUri(STORE_URL + "/category/coins?utm_source=client-game&utm_medium=home&utm_campaign=lead");
+            case "openWrapped" -> throw unavailable("Lunar Wrapped requires an authenticated Lunar account");
+            case "openAdvent" -> throw unavailable("The Advent Calendar requires the Lunar Client launcher");
+            default -> throw unavailable("Home theme operation unavailable");
+        }
+    }
+
+    private void colors(String operation, JsonArray args) {
+        if (!Set.of("add", "remove").contains(operation)) throw unavailable("Color operation unavailable");
+        arity(args, 1);
+        JsonElement value = args.get(0).isJsonObject() ? args.get(0) : parse(string(args, 0));
+        JsonObject color = MenuPayloads.favoriteColor(value.getAsJsonObject());
+        JsonArray saved = MenuPayloads.favoriteColors(uiState);
+        if (operation.equals("add")) {
+            while (saved.size() >= 12) saved.remove(0);
+            saved.add(color);
+        } else {
+            for (int i = saved.size() - 1; i >= 0; i--)
+                if (sameFavorite(saved.get(i).getAsJsonObject(), color)) saved.remove(i);
+        }
+        JsonObject next = uiState.deepCopy();
+        next.add("favoriteColors", saved);
+        saveUiState(next);
+    }
+
+    /** Recovered favorite equality uses 0.015 HSBA tolerance and compares active chroma parameters. */
+    private static boolean sameFavorite(JsonObject left, JsonObject right) {
+        JsonObject chroma = left.getAsJsonObject("chroma"), other = right.getAsJsonObject("chroma");
+        if (chroma.getAsJsonObject("chroma").get("value").getAsBoolean()
+                && (!chroma.getAsJsonObject("chromaSpeed").get("value").equals(other.getAsJsonObject("chromaSpeed").get("value"))
+                || !chroma.getAsJsonObject("chromaType").get("value").equals(other.getAsJsonObject("chromaType").get("value")))) return false;
+        for (String component : List.of("hue", "saturation", "brightness", "alpha"))
+            if (Math.abs(left.get(component).getAsDouble() - right.get(component).getAsDouble()) > 0.015) return false;
+        return true;
     }
 
     private void settings(String operation, JsonArray args) {
@@ -376,7 +546,10 @@ public final class MenuBridge {
             case "gui.components.btnOptions" -> screen("SETTINGS");
             case "gui.components.btnRealms" -> screen("REALMS");
             case "gui.components.btnLanguage" -> { host.playClickSound(); navigate("/language"); }
-            case "gui.components.btnMenu" -> { if (!host.openModBrowser()) showHudSettings(); }
+            case "gui.components.btnMenu" -> {
+                host.playClickSound();
+                if (!host.openModBrowser()) showModBrowser();
+            }
             case "gui.components.btnFabricModMenu" -> {
                 if (!host.modLoaded("modmenu")) throw unavailable("Mod Menu is not installed");
                 host.playClickSound();
@@ -413,9 +586,26 @@ public final class MenuBridge {
 
     private JsonObject routeState() { return object("isMainMenu", host.isMainMenu(), "streaming", false, "creative", false); }
 
+    private void showOverlay(String id, JsonObject params) {
+        if (!overlay.isEmpty() && !overlay.equals(id)) hideOverlay();
+        boolean enteringSettings = id.equals("lockerSettings") && !overlay.equals(id);
+        overlay = id;
+        overlayParams = params.deepCopy();
+        // The original app keeps these providers subscribed even while their screen is hidden.
+        // Publish native edits before showing its cached settings again.
+        if (enteringSettings) refresh();
+        emit("overlay", object("overlay", overlay, "state", true, "params", overlayParams));
+    }
+
+    private void finishSettings() {
+        if (!route.equals("/")) return;
+        if (host.isMainMenu()) showHome(); else host.closeHudSettings();
+    }
+
     private void hideOverlay() {
-        if (!overlay.isEmpty()) emit("overlay", object("overlay", overlay, "state", false, "params", object()));
+        if (!overlay.isEmpty()) emit("overlay", object("overlay", overlay, "state", false, "params", overlayParams));
         overlay = "";
+        overlayParams = object();
     }
 
     private JsonElement payload(String name, String argument) { return MenuPayloads.provide(host, uiState, name, argument); }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-06T18:11:57.849Z",
+  "generatedAtUtc": "2026-12-07T14:15:04.081Z",
   "kind": "CURRENT_SOURCE_INTEGRATION_ONLY",
   "meaning": "Current source presence, registration and hashes only. This generator does not compile, verify artifacts, apply mixins or run the client. Root-reported validation status is recorded separately in VALIDATION-STATUS-RU.md; source acceptance is not promoted.",
   "fabricMod": {
@@ -637,15 +637,29 @@
   "buildInputs": [
     {
       "file": "build.gradle",
-      "sha256": "54a5e92fa8267f85b0ccc47b3e1c2116b5ae4eac27aa62582a096e4384eae004"
+      "sha256": "9d4f4d7765278c4eec12d5e011793de8c5e687a66c64740804bac49b58414ad1"
     },
     {
       "file": "gradle.properties",
-      "sha256": "45be0e1fde3ff3623a13e8c535cd266fffa7b8ec8c983e53afc08c0a9d2b78b1"
+      "sha256": "cfe9afbc4ec26b5670c7f54cac15dfc07e1b126dbed59c9d93a30f253db8190f"
     },
     {
       "file": "tools/VerifyDistribution.java",
-      "sha256": "b04def5ac2c0cd16992856c81d1aeeab2e3e32bdbc7582151210b40686243e36"
+      "sha256": "c163fb901b4446c33fe2e0e525db59a1ffb7291200f4cab8f70e1c2411ba3cd5"
+    }
+  ],
+  "webResources": [
+    {
+      "file": "src/main/resources/assets/renderhud/sounds.json",
+      "sha256": "b725a38e9bedd27e97383a7946bb4a4c9a6e9346803d98f4e90653e693cfd163"
+    },
+    {
+      "file": "src/main/resources/assets/renderhud/web/bridge.js",
+      "sha256": "423e21978f0689c3685c566dabf71dc6c2837db28f73762ef838ad777bd2824a"
+    },
+    {
+      "file": "src/main/resources/assets/renderhud/web/settings-compat.js",
+      "sha256": "6d4d667264d141e0513c51173745e82c2e722c017eee59b9f43b29849057dba6"
     }
   ],
   "files": [
@@ -740,6 +754,76 @@
         {
           "line": 66,
           "text": "ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {"
+        }
+      ]
+    },
+    {
+      "file": "src/client/java/dev/renderhud/client/LunarMenuScreen.java",
+      "sha256": "cb40acdc1518360f30edfcf21141570ffa52631b3e9048c7a08eaece5bcfb4c6",
+      "navigation": [
+        {
+          "line": 16,
+          "text": "public final class LunarMenuScreen extends Screen {"
+        },
+        {
+          "line": 56,
+          "text": "@Override public void tick() {"
+        },
+        {
+          "line": 65,
+          "text": "@Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {"
+        },
+        {
+          "line": 91,
+          "text": "@Override public boolean mouseClicked(double x, double y, int button) { return mouse(x, y, button, true); }"
+        },
+        {
+          "line": 92,
+          "text": "@Override public boolean mouseReleased(double x, double y, int button) { return mouse(x, y, button, false); }"
+        },
+        {
+          "line": 99,
+          "text": "@Override public void mouseMoved(double x, double y) {"
+        },
+        {
+          "line": 102,
+          "text": "@Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) { mouseMoved(x, y); return true; }"
+        },
+        {
+          "line": 103,
+          "text": "@Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {"
+        },
+        {
+          "line": 108,
+          "text": "@Override public boolean keyPressed(int key, int scanCode, int modifiers) {"
+        },
+        {
+          "line": 128,
+          "text": "@Override public boolean keyReleased(int key, int scanCode, int modifiers) {"
+        },
+        {
+          "line": 138,
+          "text": "@Override public boolean charTyped(char chr, int modifiers) {"
+        },
+        {
+          "line": 143,
+          "text": "@Override public void removed() { f9InWeb = false; menus.leave(); }"
+        },
+        {
+          "line": 144,
+          "text": "@Override public void close() {"
+        },
+        {
+          "line": 149,
+          "text": "@Override public boolean shouldCloseOnEsc() { return false; }"
+        },
+        {
+          "line": 150,
+          "text": "@Override public boolean shouldPause() { return true; }"
+        },
+        {
+          "line": 151,
+          "text": "@Override public void renderBackground(DrawContext context, int x, int y, float delta) { /* own composition */ }"
         }
       ]
     },
@@ -911,189 +995,395 @@
     },
     {
       "file": "src/client/java/dev/renderhud/client/MenuController.java",
-      "sha256": "53d1e3fc0a9fc31466bfdb75bf925465e6a561c423d9bb5727d46e8392f4d3b7",
+      "sha256": "0b78eead167dce96dc3f0f7a6ed3278e4b97b005daba79b491fa9e887373982e",
       "navigation": [
         {
-          "line": 29,
+          "line": 33,
           "text": "public final class MenuController implements AutoCloseable {"
         },
         {
-          "line": 52,
+          "line": 66,
           "text": "public static boolean supported() {"
         },
         {
-          "line": 58,
-          "text": "public void open(boolean mainMenu) { client.setScreen(new LunarMenuScreen(this, mainMenu)); }"
+          "line": 72,
+          "text": "public void open(boolean mainMenu) {"
         },
         {
-          "line": 103,
+          "line": 139,
           "text": "public String onMessage(String name, java.util.List<String> arguments) { return bridge.dispatchNative(name, arguments); }"
         },
         {
-          "line": 104,
+          "line": 140,
           "text": "public void onLog(String level, String message) {"
         },
         {
-          "line": 196,
+          "line": 144,
+          "text": "public void onCursor(String next) { cursor = next; if (focused) applyCursor(); }"
+        },
+        {
+          "line": 145,
+          "text": "public String readClipboard() { return client.keyboard.getClipboard(); }"
+        },
+        {
+          "line": 146,
+          "text": "public void writeClipboard(String text) { client.keyboard.setClipboard(text); }"
+        },
+        {
+          "line": 461,
           "text": "public String error() { return error; }"
         },
         {
-          "line": 203,
+          "line": 517,
           "text": "@Override public void close() {"
         }
       ]
     },
     {
+      "file": "src/client/java/dev/renderhud/client/MinecraftMenuHost.java",
+      "sha256": "070d73f399716dada60b7f76310f2c4d6911f9c717e94c19c2c0b654cd9ee2a9",
+      "navigation": [
+        {
+          "line": 47,
+          "text": "public String username() { return client.getSession().getUsername(); }"
+        },
+        {
+          "line": 48,
+          "text": "public String language() { return client.options.language; }"
+        },
+        {
+          "line": 49,
+          "text": "public String defaultLanguage() { return \"en_us\"; }"
+        },
+        {
+          "line": 50,
+          "text": "public List<MenuBridge.Language> languages() {"
+        },
+        {
+          "line": 54,
+          "text": "public String minecraftVersion() { return \"1.21.4\"; }"
+        },
+        {
+          "line": 55,
+          "text": "public String version() { return FabricLoader.getInstance().getModContainer(\"renderhud\").orElseThrow().getMetadata().getVersion().getFriendlyString(); }"
+        },
+        {
+          "line": 56,
+          "text": "public int fps() { return client.getCurrentFps(); }"
+        },
+        {
+          "line": 57,
+          "text": "public HudSettings hudSettings() { return hud.settings(); }"
+        },
+        {
+          "line": 58,
+          "text": "public void persistHudSettings(HudSettings settings) { hud.applyAndSave(settings); }"
+        },
+        {
+          "line": 59,
+          "text": "public JsonElement webPayload(String name, String argument) {"
+        },
+        {
+          "line": 63,
+          "text": "public boolean webAction(String provider, String operation, JsonArray args) {"
+        },
+        {
+          "line": 66,
+          "text": "public JsonObject uiState() { return ui.deepCopy(); }"
+        },
+        {
+          "line": 67,
+          "text": "public void persistUiState(JsonObject state) {"
+        },
+        {
+          "line": 71,
+          "text": "public boolean forceUnicode() { return client.options.getForceUnicodeFont().getValue(); }"
+        },
+        {
+          "line": 72,
+          "text": "public void setForceUnicode(boolean enabled) {"
+        },
+        {
+          "line": 76,
+          "text": "public void openSingleplayer() { screen(SelectWorldScreen::new); }"
+        },
+        {
+          "line": 77,
+          "text": "public void openMultiplayer() {"
+        },
+        {
+          "line": 81,
+          "text": "public void openOptions() { screen(parent -> new OptionsScreen(parent, client.options)); }"
+        },
+        {
+          "line": 82,
+          "text": "public void selectLanguage(String code) {"
+        },
+        {
+          "line": 88,
+          "text": "public void quit() { menus.enqueue(client::scheduleStop); }"
+        },
+        {
+          "line": 89,
+          "text": "public void closeGui() {"
+        },
+        {
+          "line": 97,
+          "text": "public void openHudEditor() { screen(parent -> new HudEditorScreen(hud, parent)); }"
+        },
+        {
+          "line": 98,
+          "text": "public boolean openModBrowser() { menus.enqueue(menus::openModBrowser); return true; }"
+        },
+        {
+          "line": 99,
+          "text": "public void closeHudSettings() {"
+        },
+        {
+          "line": 102,
+          "text": "public void copyToClipboard(String text) { client.keyboard.setClipboard(text); }"
+        },
+        {
+          "line": 103,
+          "text": "public String clipboard() { return client.keyboard.getClipboard(); }"
+        },
+        {
+          "line": 104,
+          "text": "public boolean isMainMenu() { return client.world == null; }"
+        },
+        {
+          "line": 105,
+          "text": "public void setAllowKeybinds(boolean allowed) { hud.setWebKeybindsAllowed(allowed); }"
+        },
+        {
+          "line": 106,
+          "text": "public void playClickSound() { client.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, 1)); }"
+        },
+        {
+          "line": 107,
+          "text": "@Override public void playHomeSound(String operation) {"
+        },
+        {
+          "line": 116,
+          "text": "public boolean modLoaded(String id) { return FabricLoader.getInstance().isModLoaded(id); }"
+        },
+        {
+          "line": 117,
+          "text": "public void openRealms() {"
+        },
+        {
+          "line": 121,
+          "text": "public void openModMenu() {"
+        },
+        {
+          "line": 134,
+          "text": "public void openUri(String uri) { Util.getOperatingSystem().open(uri); }"
+        }
+      ]
+    },
+    {
       "file": "src/client/java/dev/renderhud/client/RenderHudClient.java",
-      "sha256": "2ed8410f337b7eaf6a9c690bce8610ce166934c09d4559fcc85f6fc78e95a062",
+      "sha256": "6e2d47e7628adf29be6222382b4f742f5788eb820d1559c5f04531668c127ae3",
       "navigation": [
         {
           "line": 69,
           "text": "public final class RenderHudClient implements ClientModInitializer {"
         },
         {
-          "line": 118,
+          "line": 119,
           "text": "public void onInitializeClient() {"
         },
         {
-          "line": 175,
+          "line": 176,
           "text": "@Override public boolean smoothCamera() { return MinecraftClient.getInstance().options.smoothCameraEnabled; }"
         },
         {
-          "line": 176,
+          "line": 177,
           "text": "@Override public void setSmoothCamera(boolean enabled) { MinecraftClient.getInstance().options.smoothCameraEnabled = enabled; }"
         },
         {
-          "line": 177,
+          "line": 178,
           "text": "@Override public void scheduleTerrainUpdate() {"
         },
         {
-          "line": 219,
+          "line": 220,
           "text": "localHudRuntime.register();"
         },
         {
-          "line": 220,
+          "line": 221,
           "text": "ClientTickEvents.END_CLIENT_TICK.register(client -> {"
         },
         {
-          "line": 263,
+          "line": 268,
           "text": "ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {"
         },
         {
-          "line": 270,
+          "line": 275,
           "text": "HudRenderCallback.EVENT.register((context, tickCounter) -> {"
         },
         {
-          "line": 328,
+          "line": 333,
           "text": "public static RenderHudClient instance() { return instance; }"
         },
         {
-          "line": 329,
+          "line": 334,
           "text": "public static boolean portableOwns(String id) { return PortableModuleRegistry.instance().find(id) != null; }"
         },
         {
-          "line": 330,
+          "line": 335,
           "text": "public void mouseButton(int button, int action) { localHudRuntime.mouseButton(button, action); }"
         },
         {
-          "line": 331,
+          "line": 336,
           "text": "public void entityDamaged(net.minecraft.entity.Entity entity) { localHudRuntime.entityDamaged(entity); }"
         },
         {
-          "line": 332,
+          "line": 337,
           "text": "public LightingClientRuntime lightingRuntime() { return lightingRuntime; }"
         },
         {
-          "line": 337,
+          "line": 342,
           "text": "public Screen newMainMenu() { return new LunarMenuScreen(menus(), true); }"
         },
         {
-          "line": 338,
-          "text": "public void openModBrowser() { menus().openModBrowser(); }"
+          "line": 343,
+          "text": "public void openModBrowser() {"
         },
         {
-          "line": 339,
+          "line": 346,
           "text": "public void openModuleSettings(String id) { openModuleSettings(id, MinecraftClient.getInstance().currentScreen); }"
         },
         {
-          "line": 342,
+          "line": 349,
           "text": "public void openModuleSettings(String id, Screen parent) {"
         },
         {
-          "line": 352,
+          "line": 354,
+          "text": "public void openNativeModuleSettings(String id, Screen parent) {"
+        },
+        {
+          "line": 364,
           "text": "public void openSettingsCatalog(Screen parent) {"
         },
         {
           "line": 368,
+          "text": "public void openNativeSettingsCatalog(Screen parent) {"
+        },
+        {
+          "line": 389,
           "text": "public java.util.List<dev.renderhud.menu.LocalModuleRegistry.Entry> nativeSettingsModules() {"
         },
         {
-          "line": 372,
+          "line": 393,
           "text": "public Screen newLanguageMenu() { return LunarMenuScreen.language(menus(), MinecraftClient.getInstance().world == null); }"
         },
         {
-          "line": 592,
+          "line": 613,
           "text": "public LightingSettings lightingSettings() {"
         },
         {
-          "line": 596,
+          "line": 617,
           "text": "public CrosshairSettings crosshairSettings() { return crosshairSettings.copy(); }"
         },
         {
-          "line": 597,
+          "line": 618,
           "text": "public CooldownSettings cooldownSettings() { return cooldownSettings.copy(); }"
         },
         {
-          "line": 598,
+          "line": 619,
           "text": "public ChunkBordersSettings chunkBordersSettings() { return ChunkBordersRuntime.settings().copy(); }"
         },
         {
-          "line": 599,
+          "line": 620,
           "text": "public HitboxSettings hitboxSettings() { return dev.renderhud.modules.hitbox.HitboxRuntime.settings().copy(); }"
         },
         {
-          "line": 601,
+          "line": 622,
           "text": "public void applyCrosshairAndSave(CrosshairSettings nextSettings) {"
         },
         {
-          "line": 612,
+          "line": 633,
           "text": "public void renderCrosshair(DrawContext context, float tickDelta) {"
         },
         {
-          "line": 617,
+          "line": 638,
           "text": "public boolean crosshairReplacesVanilla() {"
         },
         {
-          "line": 621,
+          "line": 642,
           "text": "public void applyCooldownsAndSave(CooldownSettings nextSettings) {"
         },
         {
-          "line": 628,
+          "line": 649,
           "text": "public void applyChunkBordersAndSave(ChunkBordersSettings nextSettings) {"
         },
         {
-          "line": 635,
+          "line": 656,
           "text": "public void applyHitboxAndSave(HitboxSettings nextSettings) {"
         },
         {
-          "line": 642,
+          "line": 663,
           "text": "public void applyLightingAndSave(LightingSettings nextSettings) {"
         },
         {
-          "line": 666,
+          "line": 687,
           "text": "public float zoomFov(float original, float tickDelta) {"
         },
         {
-          "line": 671,
+          "line": 692,
           "text": "public boolean zoomScroll(double amount) {"
         },
         {
-          "line": 676,
+          "line": 697,
           "text": "public double zoomSensitivity() {"
         },
         {
-          "line": 696,
+          "line": 717,
           "text": "public boolean f3Enabled() {"
+        }
+      ]
+    },
+    {
+      "file": "src/client/java/dev/renderhud/client/WebModuleSettings.java",
+      "sha256": "7dfc042448abb875806042b7d09b6c647db136af23a230db916b078c9ea48086",
+      "navigation": [
+        {
+          "line": 42,
+          "text": "public final class WebModuleSettings {"
+        },
+        {
+          "line": 72,
+          "text": "public WebModuleSettings(Consumer<String> openNativeSettings) {"
+        },
+        {
+          "line": 83,
+          "text": "public synchronized JsonElement payload(String name, String argument) {"
+        },
+        {
+          "line": 99,
+          "text": "public synchronized boolean action(String provider, String operation, JsonArray args) {"
+        },
+        {
+          "line": 536,
+          "text": "@Override public List<Module> get() {"
+        }
+      ]
+    },
+    {
+      "file": "src/client/java/dev/renderhud/client/WebRestorationEvidence.java",
+      "sha256": "8806a38e5464db3467ac7a1e5ffa18e740b51636a719b6d87e61f948ffcb1173",
+      "navigation": [
+        {
+          "line": 45,
+          "text": "public final class WebRestorationEvidence {"
+        },
+        {
+          "line": 46,
+          "text": "public static final String OUTPUT_PROPERTY = \"renderhud.webRestorationEvidenceOutput\";"
+        },
+        {
+          "line": 78,
+          "text": "public static void tick(MinecraftClient client, MenuController menus) {"
         }
       ]
     },
@@ -1190,6 +1480,176 @@
     {
       "file": "src/client/java/dev/renderhud/client/mixin/ZoomMouseMixin.java",
       "sha256": "f3105e5109084bc3e75b78a03b7430afc4b5e18515ab81f20f34c0ca34184928",
+      "navigation": []
+    },
+    {
+      "file": "src/client/java/dev/renderhud/client/web/LocalUiFileSystem.java",
+      "sha256": "64f840cab057267fdcd85a40a3356c252483b0cfa3133233ef1fae423914220f",
+      "navigation": []
+    },
+    {
+      "file": "src/client/java/dev/renderhud/client/web/SoftwareTextures.java",
+      "sha256": "0e1da3e37e4800436366645fbb9a47d5dd35f5447ec4091d8ceb69086aba4b38",
+      "navigation": []
+    },
+    {
+      "file": "src/client/java/dev/renderhud/client/web/WebOsrBackend.java",
+      "sha256": "67217ea81608f5c4d84736a2f1f8e1706910c56bb0fb06282ff2b545cbc33452",
+      "navigation": [
+        {
+          "line": 25,
+          "text": "public final class WebOsrBackend implements AutoCloseable {"
+        },
+        {
+          "line": 27,
+          "text": "public interface MessageListener {"
+        },
+        {
+          "line": 41,
+          "text": "public record PixelFrame(int width, int height, int rowBytes, long sequence, ByteBuffer bgra) {"
+        },
+        {
+          "line": 42,
+          "text": "public PixelFrame { bgra = bgra.asReadOnlyBuffer(); }"
+        },
+        {
+          "line": 43,
+          "text": "@Override public ByteBuffer bgra() { return bgra.asReadOnlyBuffer(); }"
+        },
+        {
+          "line": 46,
+          "text": "public int argb(int x, int y) {"
+        },
+        {
+          "line": 59,
+          "text": "public record FrameView(int width, int height, int rowBytes, long sequence, ByteBuffer bgra) {"
+        },
+        {
+          "line": 60,
+          "text": "public FrameView { bgra = bgra.asReadOnlyBuffer(); }"
+        },
+        {
+          "line": 61,
+          "text": "@Override public ByteBuffer bgra() { return bgra.asReadOnlyBuffer(); }"
+        },
+        {
+          "line": 64,
+          "text": "public enum MouseButton { LEFT, RIGHT, MIDDLE, NONE }"
+        },
+        {
+          "line": 65,
+          "text": "public enum MouseAction { DOWN, UP, MOVED }"
+        },
+        {
+          "line": 66,
+          "text": "public enum KeyAction { DOWN, UP, CHAR, RAW_DOWN }"
+        },
+        {
+          "line": 125,
+          "text": "public static WebOsrBackend initialize(Path runtimeRoot, Path uiRoot, String bridgeJs,"
+        },
+        {
+          "line": 154,
+          "text": "@Override public Object invoke(Object proxy, java.lang.reflect.Method method, Object[] args) {"
+        },
+        {
+          "line": 312,
+          "text": "public void update() {"
+        },
+        {
+          "line": 319,
+          "text": "public record UpdateTiming(long nativeIterationNanos, long callbackNanos, int callbacksDelivered) { }"
+        },
+        {
+          "line": 321,
+          "text": "public UpdateTiming updateProfiled() {"
+        },
+        {
+          "line": 341,
+          "text": "public Optional<PixelFrame> copyFrame() {"
+        },
+        {
+          "line": 346,
+          "text": "public Optional<PixelFrame> copyFrame(long previousSequence) {"
+        },
+        {
+          "line": 355,
+          "text": "public boolean visitFrame(long previousSequence, Consumer<FrameView> consumer) {"
+        },
+        {
+          "line": 361,
+          "text": "public boolean isReady() { return ready && !closed; }"
+        },
+        {
+          "line": 362,
+          "text": "public Optional<String> loadError() { return Optional.ofNullable(loadError); }"
+        },
+        {
+          "line": 365,
+          "text": "public void resize(int width, int height) {"
+        },
+        {
+          "line": 374,
+          "text": "public void setDeviceScaleFactor(double scale) {"
+        },
+        {
+          "line": 380,
+          "text": "public void setFocus(boolean focused) {"
+        },
+        {
+          "line": 400,
+          "text": "public void mouseMove(int x, int y, int glfwModifiers) {"
+        },
+        {
+          "line": 404,
+          "text": "public void mouseButton(MouseButton button, boolean pressed, int x, int y, int glfwModifiers) {"
+        },
+        {
+          "line": 416,
+          "text": "public void mouseWheel(int deltaX, int deltaY, int x, int y, int glfwModifiers) {"
+        },
+        {
+          "line": 422,
+          "text": "public void mouseEvent(MouseButton button, MouseAction action, int x, int y, int webOsrModifiers) {"
+        },
+        {
+          "line": 429,
+          "text": "public void key(int glfwKey, int scanCode, int glfwAction, int glfwModifiers) {"
+        },
+        {
+          "line": 444,
+          "text": "public void character(int codePoint, int glfwModifiers) {"
+        },
+        {
+          "line": 456,
+          "text": "public void keyEvent(String text, int nativeKeyCode, String unmodifiedText,"
+        },
+        {
+          "line": 468,
+          "text": "public CompletableFuture<String> evaluate(String javascript) {"
+        },
+        {
+          "line": 498,
+          "text": "public void evaluateNoResult(String javascript) {"
+        },
+        {
+          "line": 504,
+          "text": "public void dispatchEvent(String name, String json) {"
+        },
+        {
+          "line": 532,
+          "text": "@Override public void close() {"
+        }
+      ]
+    },
+    {
+      "file": "src/client/java/dev/renderhud/client/web/WebOsrInput.java",
+      "sha256": "e6fa5b5df1771d2bbd6cb78b7b3717175998e48c51adebda8cc0f10b81abb93d",
+      "navigation": []
+    },
+    {
+      "file": "src/client/java/dev/renderhud/client/web/WebOsrRuntime.java",
+      "sha256": "fff04a3429a50ec7c79b5429804a9fda5179eab90dbd8f69677a08191f9b8cfd",
       "navigation": []
     },
     {
@@ -4519,7 +4979,7 @@
     },
     {
       "file": "src/client/java/dev/renderhud/deobfuscated/interfacehud/TierTaggerBridge.java",
-      "sha256": "05e7517bc21ebd232431becc8085d37c91d2e085262797389abdefe48d71b522",
+      "sha256": "92e44a11863f7e9b9ac226d9d459b538a9bad6ca79f7498777da1965f34f4b2b",
       "navigation": [
         {
           "line": 32,
@@ -4558,47 +5018,47 @@
           "text": "public final TierTagger.Settings policy = new TierTagger.Settings();"
         },
         {
-          "line": 82,
+          "line": 83,
           "text": "@Override public Object settings() { return options; }"
         },
         {
-          "line": 83,
+          "line": 84,
           "text": "@Override public boolean enabled() { return options.enabled; }"
         },
         {
-          "line": 84,
+          "line": 85,
           "text": "@Override public void enabled(boolean value) { options.enabled = value; module.setEnabled(value); }"
         },
         {
-          "line": 85,
+          "line": 86,
           "text": "@Override public String limitations() { return \"Only user-provided local provider payloads are read. Metadata: offline/multiver/tier-tagger.json; profiles: config/renderhud-portable/tier-data/SOURCE/UUID.json. Missing metadata/API/data produces no fabricated tiers. Native label layout is Minecraft's.\"; }"
         },
         {
-          "line": 86,
+          "line": 87,
           "text": "@Override public void changed() {"
         },
         {
-          "line": 99,
+          "line": 100,
           "text": "@Override public JsonObject save() {"
         },
         {
-          "line": 102,
+          "line": 103,
           "text": "@Override public void load(JsonObject json) {"
         },
         {
-          "line": 114,
+          "line": 115,
           "text": "@Override public void tick(MinecraftClient client) {"
         },
         {
-          "line": 118,
+          "line": 119,
           "text": "@Override public void disconnected() { module.worldReset(); world = null; }"
         },
         {
-          "line": 119,
+          "line": 120,
           "text": "public void close() { module.setEnabled(false); module.clearCaches(); executor.shutdownNow(); }"
         },
         {
-          "line": 138,
+          "line": 139,
           "text": "@Override public List<Action> actions() {"
         }
       ]
@@ -9251,138 +9711,138 @@
     },
     {
       "file": "src/client/java/dev/renderhud/deobfuscated/postprocessing/MinecraftPostBackend.java",
-      "sha256": "58c7007b60f329f98078c5af32c3013189615f5703693843d8a201091fbf09cd",
+      "sha256": "7b966705e0507cbbcbbf2ce11c2b786630cfe84461904a74612abdc24892e568",
       "navigation": [
         {
-          "line": 106,
+          "line": 110,
           "text": "@Override public State captureState() {"
         },
         {
-          "line": 157,
+          "line": 161,
           "text": "@Override public void restoreState(GpuPipeline.SavedState s) { restore((State) s); }"
         },
         {
-          "line": 158,
+          "line": 162,
           "text": "@Override public void restoreState(dev.lunarmodules.modules.menublur.GpuPipeline.SavedState s) { restore((State) s); }"
         },
         {
-          "line": 159,
+          "line": 163,
           "text": "@Override public void restoreState(dev.lunarmodules.modules.motionblur.GpuPipeline.SavedState s) { restore((State) s); }"
         },
         {
-          "line": 178,
+          "line": 182,
           "text": "@Override public Target createTarget(GpuPipeline.TargetSpec s) { return createTarget(s.width(), s.height()); }"
         },
         {
-          "line": 179,
+          "line": 183,
           "text": "@Override public Target createTarget(dev.lunarmodules.modules.menublur.GpuPipeline.TargetSpec s) { return createTarget(s.width(), s.height()); }"
         },
         {
-          "line": 180,
+          "line": 184,
           "text": "@Override public Target createTarget(dev.lunarmodules.modules.motionblur.GpuPipeline.TargetSpec s) { return createTarget(s.width(), s.height()); }"
         },
         {
-          "line": 181,
+          "line": 185,
           "text": "@Override public void deleteTarget(GpuPipeline.Target t) { delete((Target) t); }"
         },
         {
-          "line": 182,
+          "line": 186,
           "text": "@Override public void deleteTarget(dev.lunarmodules.modules.menublur.GpuPipeline.Target t) { delete((Target) t); }"
         },
         {
-          "line": 183,
+          "line": 187,
           "text": "@Override public void deleteTarget(dev.lunarmodules.modules.motionblur.GpuPipeline.Target t) { delete((Target) t); }"
         },
         {
-          "line": 210,
+          "line": 214,
           "text": "@Override public Program createProgram(GpuPipeline.ProgramSpec s, byte[] f, byte[] d, byte[] c) { return compile(s.identity(), f, d); }"
         },
         {
-          "line": 211,
+          "line": 215,
           "text": "@Override public Program createProgram(dev.lunarmodules.modules.menublur.GpuPipeline.ProgramSpec s, byte[] f, byte[] d, byte[] c) { return compile(s.identity(), f, d); }"
         },
         {
-          "line": 212,
+          "line": 216,
           "text": "@Override public Program createProgram(dev.lunarmodules.modules.motionblur.GpuPipeline.ProgramSpec s, byte[] f, byte[] d, byte[] c) { return compile(s.identity(), f, d); }"
         },
         {
-          "line": 214,
+          "line": 218,
           "text": "@Override public void deleteProgram(GpuPipeline.Program p) { delete((Program) p); }"
         },
         {
-          "line": 215,
+          "line": 219,
           "text": "@Override public void deleteProgram(dev.lunarmodules.modules.menublur.GpuPipeline.Program p) { delete((Program) p); }"
         },
         {
-          "line": 216,
+          "line": 220,
           "text": "@Override public void deleteProgram(dev.lunarmodules.modules.motionblur.GpuPipeline.Program p) { delete((Program) p); }"
         },
         {
-          "line": 225,
+          "line": 229,
           "text": "@Override public void prepareFullscreen(GpuPipeline.Profile p, int w, int h, float delta) { fullscreen(); }"
         },
         {
-          "line": 226,
+          "line": 230,
           "text": "@Override public void prepareFullscreen(dev.lunarmodules.modules.menublur.GpuPipeline.Profile p, int w, int h, float delta) { fullscreen(); }"
         },
         {
-          "line": 227,
+          "line": 231,
           "text": "@Override public void prepareFullscreen(dev.lunarmodules.modules.motionblur.GpuPipeline.Profile p, int w, int h, float delta) { fullscreen(); }"
         },
         {
-          "line": 228,
+          "line": 232,
           "text": "@Override public void bindTarget(GpuPipeline.Target t) { ((Target) t).framebuffer().beginWrite(true); }"
         },
         {
-          "line": 229,
+          "line": 233,
           "text": "@Override public void bindTarget(dev.lunarmodules.modules.menublur.GpuPipeline.Target t) { ((Target) t).framebuffer().beginWrite(true); }"
         },
         {
-          "line": 230,
+          "line": 234,
           "text": "@Override public void bindTarget(dev.lunarmodules.modules.motionblur.GpuPipeline.Target t) { ((Target) t).framebuffer().beginWrite(true); }"
         },
         {
-          "line": 232,
+          "line": 236,
           "text": "@Override public void useProgram(GpuPipeline.Program p) { use((Program) p); }"
         },
         {
-          "line": 233,
+          "line": 237,
           "text": "@Override public void useProgram(dev.lunarmodules.modules.menublur.GpuPipeline.Program p) { use((Program) p); }"
         },
         {
-          "line": 234,
+          "line": 238,
           "text": "@Override public void useProgram(dev.lunarmodules.modules.motionblur.GpuPipeline.Program p) { use((Program) p); }"
         },
         {
-          "line": 235,
+          "line": 239,
           "text": "@Override public void blendAddOneZero() {"
         },
         {
-          "line": 259,
+          "line": 263,
           "text": "@Override public void bindSampler(int u, String n, GpuPipeline.Target t, GpuPipeline.Filter f) { sampler(u, n, (Target) t, f != GpuPipeline.Filter.NATIVE_DEFAULT); }"
         },
         {
-          "line": 260,
+          "line": 264,
           "text": "@Override public void bindSampler(int u, String n, dev.lunarmodules.modules.menublur.GpuPipeline.Target t, dev.lunarmodules.modules.menublur.GpuPipeline.Filter f) { sampler(u, n, (Target) t, f != dev.lunarmodules.modules.menublur.GpuPipeline.Filter.NATIVE_DEFAULT); }"
         },
         {
-          "line": 261,
+          "line": 265,
           "text": "@Override public void bindSampler(int u, String n, dev.lunarmodules.modules.motionblur.GpuPipeline.Target t, dev.lunarmodules.modules.motionblur.GpuPipeline.Filter f) { sampler(u, n, (Target) t, f != dev.lunarmodules.modules.motionblur.GpuPipeline.Filter.NATIVE_DEFAULT); }"
         },
         {
-          "line": 276,
+          "line": 280,
           "text": "@Override public boolean uniform(GpuPipeline.Program p, String b, String n, List<Float> v) { return set((Program) p, b, n, v); }"
         },
         {
-          "line": 277,
+          "line": 281,
           "text": "@Override public boolean uniform(dev.lunarmodules.modules.menublur.GpuPipeline.Program p, String b, String n, List<Float> v) { return set((Program) p, b, n, v); }"
         },
         {
-          "line": 278,
+          "line": 282,
           "text": "@Override public boolean uniform(dev.lunarmodules.modules.motionblur.GpuPipeline.Program p, String b, String n, List<Float> v) { return set((Program) p, b, n, v); }"
         },
         {
-          "line": 280,
+          "line": 284,
           "text": "@Override public void drawFullscreen(String vertexIdentity, int width, int height) {"
         }
       ]
@@ -9741,122 +10201,126 @@
     },
     {
       "file": "src/client/java/dev/renderhud/deobfuscated/postprocessing/world/RecoveredWorldModules.java",
-      "sha256": "8190dc5e624c5cb63289ac32f1c79dec605fe6712b2c81ddd87daf019929d112",
+      "sha256": "ff4f5be4fe4adf753764c4dc210586217169ee3109b4ef2ca2731be0b5ae2b1c",
       "navigation": [
         {
-          "line": 37,
+          "line": 38,
           "text": "public final class RecoveredWorldModules {"
         },
         {
-          "line": 53,
+          "line": 55,
           "text": "public static synchronized void install() {"
         },
         {
-          "line": 54,
+          "line": 56,
           "text": "register(new Bridge(\"hurt-cam\", HurtCam.ID, () -> props(HURT.settings.save()), values -> {"
         },
         {
-          "line": 59,
+          "line": 61,
           "text": "register(new Bridge(\"damage-tint\", DamageTint.ID, () -> props(DAMAGE.save()), values -> {"
         },
         {
-          "line": 64,
+          "line": 66,
           "text": "@Override public void tick(MinecraftClient client) { tickDamage(client); }"
         },
         {
-          "line": 66,
+          "line": 68,
           "text": "register(new Bridge(\"chunk-borders\", ChunkBorders.ID, RecoveredWorldModules::chunkOptions, RecoveredWorldModules::loadChunks,"
         },
         {
-          "line": 69,
+          "line": 71,
           "text": "register(new Bridge(\"hitbox\", Hitbox.ID, RecoveredWorldModules::hitboxOptions, RecoveredWorldModules::loadHitboxes,"
         },
         {
-          "line": 72,
+          "line": 74,
           "text": "@Override public void tick(MinecraftClient client) {"
         },
         {
-          "line": 81,
+          "line": 85,
+          "text": "ClientLifecycleEvents.CLIENT_STARTED.register(client -> {"
+        },
+        {
+          "line": 89,
           "text": "WorldRenderEvents.AFTER_TRANSLUCENT.register(NativeWorldBackend::renderChunks);"
         },
         {
-          "line": 86,
+          "line": 94,
           "text": "private static void register(ModuleBridge bridge) {"
         },
         {
-          "line": 88,
+          "line": 96,
           "text": "PortableModuleRegistry.instance().register(bridge); installed.put(bridge.id(), bridge);"
         },
         {
-          "line": 90,
+          "line": 98,
           "text": "public static String backendFailure(String id) { return failures.getOrDefault(id, \"\"); }"
         },
         {
-          "line": 97,
+          "line": 105,
           "text": "public static Object hurtStrength(Object nativeValue) {"
         },
         {
-          "line": 102,
+          "line": 110,
           "text": "public static float damageTiltYaw(float nativeYaw) {"
         },
         {
-          "line": 125,
+          "line": 133,
           "text": "public static void renderDamageTint(DrawContext context) {"
         },
         {
-          "line": 136,
+          "line": 144,
           "text": "public static boolean renderHitbox(MatrixStack matrices, Entity entity, float tickDelta) {"
         },
         {
-          "line": 146,
+          "line": 154,
           "text": "public static void keyPressed(long window, int key, int action, int modifiers) {"
         },
         {
-          "line": 162,
-          "text": "public boolean showDebugBoundingBox() { return dispatcher.shouldRenderHitboxes(); }"
+          "line": 173,
+          "text": "public boolean showDebugBoundingBox() {"
         },
         {
-          "line": 163,
-          "text": "public void setDebugBoundingBox(boolean value) { dispatcher.setRenderHitboxes(value); }"
+          "line": 177,
+          "text": "public void setDebugBoundingBox(boolean value) {"
         },
         {
-          "line": 283,
+          "line": 303,
           "text": "public String id() { return id; }"
         },
         {
-          "line": 284,
+          "line": 304,
           "text": "public String sourceId() { return sourceId; }"
         },
         {
-          "line": 285,
+          "line": 305,
           "text": "public boolean enabled() { return enabled.getAsBoolean(); }"
         },
         {
-          "line": 286,
+          "line": 306,
           "text": "public void enabled(boolean value) { enable.accept(value); editor = null; failures.remove(id); }"
         },
         {
-          "line": 287,
+          "line": 307,
           "text": "public JsonObject save() { return serialize.get(); }"
         },
         {
-          "line": 288,
+          "line": 308,
           "text": "public void load(JsonObject values) { deserialize.accept(values); editor = null; failures.remove(id); }"
         },
         {
-          "line": 289,
+          "line": 309,
           "text": "public Object settings() { if (editor == null) editor = new CodecSettings(save()); return editor.settings(); }"
         },
         {
-          "line": 291,
+          "line": 311,
           "text": "public void changed() {"
         },
         {
-          "line": 295,
+          "line": 315,
           "text": "public List<Action> actions() { return List.of(new Action(\"Retry native renderer\", () -> failures.remove(id))); }"
         },
         {
-          "line": 296,
+          "line": 316,
           "text": "public String limitations() { return limitations + (failures.containsKey(id) ? \" Backend suspended: \" + failures.get(id) : \"\"); }"
         }
       ]
@@ -9868,7 +10332,7 @@
     },
     {
       "file": "src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/DebugRendererAccessor.java",
-      "sha256": "a3b64eaa64c24948ef3b9a5c688db4701e90d62eacd4a77b0e1bec3b21db7a46",
+      "sha256": "8bd02fdbbeef4e3707be046ff582ccd6343edeb70eff4df7ecafc8575892b0ba",
       "navigation": [
         {
           "line": 8,
@@ -14345,6 +14809,155 @@
       ]
     },
     {
+      "file": "src/main/java/dev/renderhud/menu/HomeThemeCatalog.java",
+      "sha256": "009286b2d0228edca87261e3261f9990b9217b8d628caa82ce702ceefe93ac71",
+      "navigation": [
+        {
+          "line": 20,
+          "text": "public final class HomeThemeCatalog {"
+        },
+        {
+          "line": 72,
+          "text": "public static JsonObject payload(JsonObject uiState) {"
+        },
+        {
+          "line": 77,
+          "text": "public static JsonObject payload(JsonObject uiState, LocalDate date) {"
+        },
+        {
+          "line": 95,
+          "text": "public static JsonObject apply(JsonObject uiState, String operation, JsonArray args) {"
+        },
+        {
+          "line": 99,
+          "text": "public static JsonObject apply(JsonObject uiState, String operation, JsonArray args, LocalDate date) {"
+        },
+        {
+          "line": 119,
+          "text": "public static JsonObject select(JsonObject uiState, String themeId) {"
+        },
+        {
+          "line": 123,
+          "text": "public static JsonObject select(JsonObject uiState, String themeId, LocalDate date) {"
+        },
+        {
+          "line": 135,
+          "text": "public static String panoramaResource(String themeId) {"
+        },
+        {
+          "line": 146,
+          "text": "public static JsonObject normalize(JsonObject uiState) {"
+        },
+        {
+          "line": 150,
+          "text": "public static JsonObject normalize(JsonObject uiState, LocalDate date) {"
+        },
+        {
+          "line": 160,
+          "text": "public static JsonObject setBalloonHighscore(JsonObject uiState, int score) {"
+        }
+      ]
+    },
+    {
+      "file": "src/main/java/dev/renderhud/menu/MenuBridge.java",
+      "sha256": "9abed6d6a21bd0f8212fe357068dc636b8913770d54d8c23714fcc9b2d4363ad",
+      "navigation": [
+        {
+          "line": 23,
+          "text": "public final class MenuBridge {"
+        },
+        {
+          "line": 24,
+          "text": "public record Language(String code, String name, String region) {}"
+        },
+        {
+          "line": 27,
+          "text": "public interface Host {"
+        },
+        {
+          "line": 96,
+          "text": "public MenuBridge(Host host) {"
+        },
+        {
+          "line": 105,
+          "text": "public JsonElement dispatch(String method, JsonArray args) {"
+        },
+        {
+          "line": 121,
+          "text": "public String dispatchNative(String method, List<String> values) {"
+        },
+        {
+          "line": 153,
+          "text": "public JsonObject dispatchCommand(JsonObject command) {"
+        },
+        {
+          "line": 166,
+          "text": "public JsonObject bootstrap() {"
+        },
+        {
+          "line": 176,
+          "text": "public void refresh() {"
+        },
+        {
+          "line": 181,
+          "text": "public void refreshActive() {"
+        },
+        {
+          "line": 202,
+          "text": "public JsonArray drainEvents() {"
+        },
+        {
+          "line": 209,
+          "text": "public void showHome() { navigate(\"/home\"); }"
+        },
+        {
+          "line": 212,
+          "text": "public void showLanguage() { navigate(\"/language\"); }"
+        },
+        {
+          "line": 215,
+          "text": "public void showModBrowser() {"
+        },
+        {
+          "line": 220,
+          "text": "public void showMods() { showModBrowser(); }"
+        },
+        {
+          "line": 221,
+          "text": "public void showHudSettings() { showModBrowser(); }"
+        },
+        {
+          "line": 224,
+          "text": "public void showModuleSettings(String featureId) {"
+        },
+        {
+          "line": 253,
+          "text": "public String route() { return route; }"
+        },
+        {
+          "line": 254,
+          "text": "public String overlay() { return overlay; }"
+        },
+        {
+          "line": 255,
+          "text": "public JsonObject homeTheme() { return HomeThemeCatalog.payload(uiState); }"
+        },
+        {
+          "line": 258,
+          "text": "public boolean escape() {"
+        },
+        {
+          "line": 272,
+          "text": "public boolean handleEscape() { return escape(); }"
+        }
+      ]
+    },
+    {
+      "file": "src/main/java/dev/renderhud/menu/MenuPayloads.java",
+      "sha256": "12749643178467ae99941b58c278aa3bcfcf7e097569753136c96b71e4141cf5",
+      "navigation": []
+    },
+    {
       "file": "src/main/java/dev/renderhud/menu/NativeModuleSettings.java",
       "sha256": "dea8654fcdb6a1d478609a67eb968dae39b2a00012585a537f410081d39ecee4",
       "navigation": [
@@ -14577,6 +15190,28 @@
         {
           "line": 405,
           "text": "public static List<Rect> presets(Row row) {"
+        }
+      ]
+    },
+    {
+      "file": "src/main/java/dev/renderhud/menu/WebFrameColors.java",
+      "sha256": "82691292fe4f03ec114e40d2537590fe9700a8e99312739d5ccbfb03ce494761",
+      "navigation": [
+        {
+          "line": 8,
+          "text": "public final class WebFrameColors {"
+        },
+        {
+          "line": 15,
+          "text": "public static int straightArgb(int color) {"
+        },
+        {
+          "line": 31,
+          "text": "public static IntUnaryOperator argbPixels(ByteBuffer bgra, int width, int height, int rowBytes) {"
+        },
+        {
+          "line": 40,
+          "text": "@Override public int applyAsInt(int ignored) {"
         }
       ]
     }

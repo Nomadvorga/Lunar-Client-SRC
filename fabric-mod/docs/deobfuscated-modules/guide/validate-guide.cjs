@@ -37,7 +37,7 @@ for (const r of routes.routes) {
 for (const item of yarn.jars) input(item, 'path');
 input(yarn.mappings, 'path');
 input(integration.fabricMod); input(integration.versionAuthority);
-for (const item of [...integration.files, ...integration.configs, ...integration.imports, ...integration.buildInputs]) input(item);
+for (const item of [...integration.files, ...integration.configs, ...integration.imports, ...integration.buildInputs, ...(integration.webResources || [])]) input(item);
 const metadataConfigs = integration.fabricMod.mixins.map(item => typeof item === 'string' ? item : item.config);
 const registeredConfigs = integration.configs.filter(item => item.registeredInFabricMod);
 check(new Set(metadataConfigs).size === metadataConfigs.length, 'Duplicate mixin config metadata entries');

@@ -23,6 +23,11 @@ const files = ['src/client/java/dev/renderhud/inventorypack', 'src/client/java/d
   'src/client/java/dev/renderhud/client/RenderHudClient.java', 'src/client/java/dev/renderhud/client/LocalHudClientRuntime.java',
   'src/client/java/dev/renderhud/client/LunarModsScreen.java', 'src/client/java/dev/renderhud/client/LunarWidgetSettingsPage.java',
   'src/client/java/dev/renderhud/client/LunarSettingsEvidence.java', 'src/client/java/dev/renderhud/client/MenuController.java',
+  'src/client/java/dev/renderhud/client/LunarMenuScreen.java', 'src/client/java/dev/renderhud/client/MinecraftMenuHost.java',
+  'src/client/java/dev/renderhud/client/WebModuleSettings.java', 'src/client/java/dev/renderhud/client/WebRestorationEvidence.java',
+  'src/client/java/dev/renderhud/client/web', 'src/main/java/dev/renderhud/menu/MenuBridge.java',
+   'src/main/java/dev/renderhud/menu/MenuPayloads.java', 'src/main/java/dev/renderhud/menu/HomeThemeCatalog.java',
+   'src/main/java/dev/renderhud/menu/WebFrameColors.java',
   'src/main/java/dev/renderhud/menu/NativeModuleSettings.java', 'src/main/java/dev/renderhud/menu/NativeModuleSettingsLayout.java',
   'src/client/java/dev/renderhud/client/mixin']
   .flatMap(dir => walk(path.join(root, dir))).filter(file => file.endsWith('.java')).sort().map(file => {
@@ -47,6 +52,9 @@ const configSummary = {
   mixinClasses: configs.reduce((count, item) => count + ['mixins', 'client', 'server'].reduce((n, side) => n + (item.config[side] || []).length, 0), 0),
 };
 const buildInputs = ['build.gradle', 'gradle.properties', 'tools/VerifyDistribution.java'].map(file => ({ file, sha256: hash(path.join(root, file)) }));
+const webResources = [...walk(path.join(root, 'src/main/resources/assets/renderhud/web')),
+  path.join(root, 'src/main/resources/assets/renderhud/sounds.json')].sort()
+  .map(file => ({ file: relative(file), sha256: hash(file) }));
 const versionAuthority = path.resolve(root, '../decompiled/genesis/versions.conf');
 const versionText = fs.readFileSync(versionAuthority, 'utf8');
 const versionMatch = /v1_21_4:\s*\$\{[^}]+\}\s*\{\s*ordinal:\s*(\d+)\s*major-version:\s*"([^"]+)"\s*exact-version:\s*"([^"]+)"/.exec(versionText);
@@ -62,7 +70,7 @@ const result = {
   versionAuthority: { file: relative(versionAuthority), sha256: hash(versionAuthority),
     version: versionMatch && versionMatch[3], ordinal: versionMatch && Number(versionMatch[1]),
     sourceLine: versionMatch ? versionText.slice(0, versionMatch.index).split('\n').length : null },
-  imports, configs, configSummary, buildInputs, files,
+  imports, configs, configSummary, buildInputs, webResources, files,
 };
 fs.writeFileSync(path.join(__dirname, 'integration-snapshot.json'), JSON.stringify(result, null, 2) + '\n');
 let md = '# Текущий снимок интеграции\n\n';
@@ -83,6 +91,8 @@ for (const item of configs) {
 }
 md += '\nBuild inputs: текущие исходники проверяющего инструмента/настроек, без заявления об успешном artifact check.\n\n| Файл | SHA-256 |\n| --- | --- |\n';
 for (const item of buildInputs) md += `| [${item.file}](${slash(path.relative(__dirname, path.resolve(root, item.file)))}) | \`${item.sha256}\` |\n`;
+md += '\nWeb bridge adapters and local sound declarations (frozen runtime remains a separate artifact check):\n\n| Resource | SHA-256 |\n| --- | --- |\n';
+for (const item of webResources) md += `| [${item.file}](${slash(path.relative(__dirname, path.resolve(root, item.file)))}) | \`${item.sha256}\` |\n`;
 md += '\nИмпортированные ID в explicit manifests (наличие manifest ещё не означает свежий PASS verifier):\n\n';
 for (const item of imports) md += `- \`${item.file}\`: ${item.modules.map(id => '\`' + id + '\`').join(', ')}\n`;
 md += `\nSource version authority: \`${result.versionAuthority.file}\`, строка ${result.versionAuthority.sourceLine}: exact-version \`${result.versionAuthority.version}\`, ordinal \`${result.versionAuthority.ordinal}\`. Это доказывает запись конфигурации версии; остальные source version predicates требуют своих наблюдений.\n\n`;

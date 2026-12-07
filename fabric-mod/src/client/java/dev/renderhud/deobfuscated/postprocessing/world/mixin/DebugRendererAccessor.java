@@ -6,5 +6,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(DebugRenderer.class)
 public interface DebugRendererAccessor {
+    @Accessor("showChunkBorder") boolean renderhud$getChunkBorder();
     @Accessor("showChunkBorder") void renderhud$setChunkBorder(boolean value);
 }

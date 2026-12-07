@@ -1,6 +1,6 @@
 # Текущий снимок интеграции
 
-UTC: `2026-12-06T18:11:57.849Z`. Генератор: `node docs/deobfuscated-modules/guide/capture-integration.cjs` из fabric-mod. Генератор проверяет наличие исходников/config и снимает SHA-256; сам он не выполняет compilation/artifact/transform/runtime проверки. Результаты root и receipts конкретного artifact/runtime записаны отдельно в [статусе проверки](VALIDATION-STATUS-RU.md). Полный снимок — [JSON](integration-snapshot.json).
+UTC: `2026-12-07T14:15:04.081Z`. Генератор: `node docs/deobfuscated-modules/guide/capture-integration.cjs` из fabric-mod. Генератор проверяет наличие исходников/config и снимает SHA-256; сам он не выполняет compilation/artifact/transform/runtime проверки. Результаты root и receipts конкретного artifact/runtime записаны отдельно в [статусе проверки](VALIDATION-STATUS-RU.md). Полный снимок — [JSON](integration-snapshot.json).
 
 Client entrypoints: `dev.renderhud.client.RenderHudClient`, `dev.renderhud.inventorypack.InventoryPackClient`, `dev.renderhud.deobfuscated.DeobfuscatedModulesClient`.
 
@@ -44,9 +44,17 @@ Build inputs: текущие исходники проверяющего инс�
 
 | Файл | SHA-256 |
 | --- | --- |
-| [build.gradle](../../../build.gradle) | `54a5e92fa8267f85b0ccc47b3e1c2116b5ae4eac27aa62582a096e4384eae004` |
-| [gradle.properties](../../../gradle.properties) | `45be0e1fde3ff3623a13e8c535cd266fffa7b8ec8c983e53afc08c0a9d2b78b1` |
-| [tools/VerifyDistribution.java](../../../tools/VerifyDistribution.java) | `b04def5ac2c0cd16992856c81d1aeeab2e3e32bdbc7582151210b40686243e36` |
+| [build.gradle](../../../build.gradle) | `9d4f4d7765278c4eec12d5e011793de8c5e687a66c64740804bac49b58414ad1` |
+| [gradle.properties](../../../gradle.properties) | `cfe9afbc4ec26b5670c7f54cac15dfc07e1b126dbed59c9d93a30f253db8190f` |
+| [tools/VerifyDistribution.java](../../../tools/VerifyDistribution.java) | `c163fb901b4446c33fe2e0e525db59a1ffb7291200f4cab8f70e1c2411ba3cd5` |
+
+Web bridge adapters and local sound declarations (frozen runtime remains a separate artifact check):
+
+| Resource | SHA-256 |
+| --- | --- |
+| [src/main/resources/assets/renderhud/sounds.json](../../../src/main/resources/assets/renderhud/sounds.json) | `b725a38e9bedd27e97383a7946bb4a4c9a6e9346803d98f4e90653e693cfd163` |
+| [src/main/resources/assets/renderhud/web/bridge.js](../../../src/main/resources/assets/renderhud/web/bridge.js) | `423e21978f0689c3685c566dabf71dc6c2837db28f73762ef838ad777bd2824a` |
+| [src/main/resources/assets/renderhud/web/settings-compat.js](../../../src/main/resources/assets/renderhud/web/settings-compat.js) | `6d4d667264d141e0513c51173745e82c2e722c017eee59b9f43b29849057dba6` |
 
 Импортированные ID в explicit manifests (наличие manifest ещё не означает свежий PASS verifier):
 
@@ -60,11 +68,15 @@ Source version authority: `../decompiled/genesis/versions.conf`, строка 33
 | [src/client/java/dev/renderhud/client/HudEditorElements.java](../../../src/client/java/dev/renderhud/client/HudEditorElements.java) | `7672e73b8299d885a466aa760894186d675fe8a46b6291cc641321fcb0e00899` |
 | [src/client/java/dev/renderhud/client/HudEditorScreen.java](../../../src/client/java/dev/renderhud/client/HudEditorScreen.java) | `e7a7be9a9077fffc581da3ee75f96149abfd653931d2e4e30f6de43f79dced38` |
 | [src/client/java/dev/renderhud/client/LocalHudClientRuntime.java](../../../src/client/java/dev/renderhud/client/LocalHudClientRuntime.java) | `3c48e22571aef318beb550be1652d4d414d83636e55efab79207ef375900f180` |
+| [src/client/java/dev/renderhud/client/LunarMenuScreen.java](../../../src/client/java/dev/renderhud/client/LunarMenuScreen.java) | `cb40acdc1518360f30edfcf21141570ffa52631b3e9048c7a08eaece5bcfb4c6` |
 | [src/client/java/dev/renderhud/client/LunarModsScreen.java](../../../src/client/java/dev/renderhud/client/LunarModsScreen.java) | `9a1fae5ad85cebec7664c11c80ebbb9f201fd88b909089c50575861770cf5ea4` |
 | [src/client/java/dev/renderhud/client/LunarSettingsEvidence.java](../../../src/client/java/dev/renderhud/client/LunarSettingsEvidence.java) | `8afa182a0a6acc70c5a939cc5f5980c1d2c616848518d89491cd0b14264d8cbd` |
 | [src/client/java/dev/renderhud/client/LunarWidgetSettingsPage.java](../../../src/client/java/dev/renderhud/client/LunarWidgetSettingsPage.java) | `a4216660e28b3ea69e79ed65df9544763b4f38554b4b0008adb9be5a8f222b63` |
-| [src/client/java/dev/renderhud/client/MenuController.java](../../../src/client/java/dev/renderhud/client/MenuController.java) | `53d1e3fc0a9fc31466bfdb75bf925465e6a561c423d9bb5727d46e8392f4d3b7` |
-| [src/client/java/dev/renderhud/client/RenderHudClient.java](../../../src/client/java/dev/renderhud/client/RenderHudClient.java) | `2ed8410f337b7eaf6a9c690bce8610ce166934c09d4559fcc85f6fc78e95a062` |
+| [src/client/java/dev/renderhud/client/MenuController.java](../../../src/client/java/dev/renderhud/client/MenuController.java) | `0b78eead167dce96dc3f0f7a6ed3278e4b97b005daba79b491fa9e887373982e` |
+| [src/client/java/dev/renderhud/client/MinecraftMenuHost.java](../../../src/client/java/dev/renderhud/client/MinecraftMenuHost.java) | `070d73f399716dada60b7f76310f2c4d6911f9c717e94c19c2c0b654cd9ee2a9` |
+| [src/client/java/dev/renderhud/client/RenderHudClient.java](../../../src/client/java/dev/renderhud/client/RenderHudClient.java) | `6e2d47e7628adf29be6222382b4f742f5788eb820d1559c5f04531668c127ae3` |
+| [src/client/java/dev/renderhud/client/WebModuleSettings.java](../../../src/client/java/dev/renderhud/client/WebModuleSettings.java) | `7dfc042448abb875806042b7d09b6c647db136af23a230db916b078c9ea48086` |
+| [src/client/java/dev/renderhud/client/WebRestorationEvidence.java](../../../src/client/java/dev/renderhud/client/WebRestorationEvidence.java) | `8806a38e5464db3467ac7a1e5ffa18e740b51636a719b6d87e61f948ffcb1173` |
 | [src/client/java/dev/renderhud/client/mixin/ChunkBordersDebugRendererMixin.java](../../../src/client/java/dev/renderhud/client/mixin/ChunkBordersDebugRendererMixin.java) | `56bc3630bfbae567ceb8928dc2a22113a1bd79ab6a45f74487ba28c2b7876856` |
 | [src/client/java/dev/renderhud/client/mixin/CrosshairInGameHudMixin.java](../../../src/client/java/dev/renderhud/client/mixin/CrosshairInGameHudMixin.java) | `7a20171bf2905e9ba1d4ffe2c3dc93ec9b588fc4c47109a56fc69dccb433448a` |
 | [src/client/java/dev/renderhud/client/mixin/DamageTintInGameHudMixin.java](../../../src/client/java/dev/renderhud/client/mixin/DamageTintInGameHudMixin.java) | `b8bfeeb068547b036485c398f8bd37c34c04a3b47fef6759602697a92615f2de` |
@@ -82,6 +94,11 @@ Source version authority: `../decompiled/genesis/versions.conf`, строка 33
 | [src/client/java/dev/renderhud/client/mixin/WorldRendererEntityCountAccessor.java](../../../src/client/java/dev/renderhud/client/mixin/WorldRendererEntityCountAccessor.java) | `7ebf3446dad916dec33f8611539c87cef9b29ae1a672c7dd4cce73be4332dd1c` |
 | [src/client/java/dev/renderhud/client/mixin/ZoomGameRendererMixin.java](../../../src/client/java/dev/renderhud/client/mixin/ZoomGameRendererMixin.java) | `2c18b7caec6f9eea468a16fc19a0e1cf97e7d57c1040b058d41482773775f918` |
 | [src/client/java/dev/renderhud/client/mixin/ZoomMouseMixin.java](../../../src/client/java/dev/renderhud/client/mixin/ZoomMouseMixin.java) | `f3105e5109084bc3e75b78a03b7430afc4b5e18515ab81f20f34c0ca34184928` |
+| [src/client/java/dev/renderhud/client/web/LocalUiFileSystem.java](../../../src/client/java/dev/renderhud/client/web/LocalUiFileSystem.java) | `64f840cab057267fdcd85a40a3356c252483b0cfa3133233ef1fae423914220f` |
+| [src/client/java/dev/renderhud/client/web/SoftwareTextures.java](../../../src/client/java/dev/renderhud/client/web/SoftwareTextures.java) | `0e1da3e37e4800436366645fbb9a47d5dd35f5447ec4091d8ceb69086aba4b38` |
+| [src/client/java/dev/renderhud/client/web/WebOsrBackend.java](../../../src/client/java/dev/renderhud/client/web/WebOsrBackend.java) | `67217ea81608f5c4d84736a2f1f8e1706910c56bb0fb06282ff2b545cbc33452` |
+| [src/client/java/dev/renderhud/client/web/WebOsrInput.java](../../../src/client/java/dev/renderhud/client/web/WebOsrInput.java) | `e6fa5b5df1771d2bbd6cb78b7b3717175998e48c51adebda8cc0f10b81abb93d` |
+| [src/client/java/dev/renderhud/client/web/WebOsrRuntime.java](../../../src/client/java/dev/renderhud/client/web/WebOsrRuntime.java) | `fff04a3429a50ec7c79b5429804a9fda5179eab90dbd8f69677a08191f9b8cfd` |
 | [src/client/java/dev/renderhud/deobfuscated/DeobfuscatedModulesClient.java](../../../src/client/java/dev/renderhud/deobfuscated/DeobfuscatedModulesClient.java) | `de421aea50761144887e5fb1eaa574de37ad787fb3b1def4b10ed7cc44cdd21c` |
 | [src/client/java/dev/renderhud/deobfuscated/ModuleBridge.java](../../../src/client/java/dev/renderhud/deobfuscated/ModuleBridge.java) | `7a92299a939d745df4789a88d6c98bf1efb2bba065a5b8fc1ac2c76e84381f82` |
 | [src/client/java/dev/renderhud/deobfuscated/PortableModuleRegistry.java](../../../src/client/java/dev/renderhud/deobfuscated/PortableModuleRegistry.java) | `a055b4f05afc66561add7c3f652026e8b261e14f798b482a30286b8b652dec36` |
@@ -164,7 +181,7 @@ Source version authority: `../decompiled/genesis/versions.conf`, строка 33
 | [src/client/java/dev/renderhud/deobfuscated/interfacehud/NativeHudText.java](../../../src/client/java/dev/renderhud/deobfuscated/interfacehud/NativeHudText.java) | `a04b79c5e6c54f7254d13cb5de1c8afc075d65bcc289f1489bf1bfeb0be2b0a3` |
 | [src/client/java/dev/renderhud/deobfuscated/interfacehud/ScoreboardBridge.java](../../../src/client/java/dev/renderhud/deobfuscated/interfacehud/ScoreboardBridge.java) | `757e09ec75cbd17105b4a25fa80ad080b44ad2482a0e75ee5562e0bd7748d11e` |
 | [src/client/java/dev/renderhud/deobfuscated/interfacehud/TabBridge.java](../../../src/client/java/dev/renderhud/deobfuscated/interfacehud/TabBridge.java) | `cc59d3a433ee6f323fc57d29bf6c0ec46252caebb89a455fd269cb8047938c90` |
-| [src/client/java/dev/renderhud/deobfuscated/interfacehud/TierTaggerBridge.java](../../../src/client/java/dev/renderhud/deobfuscated/interfacehud/TierTaggerBridge.java) | `05e7517bc21ebd232431becc8085d37c91d2e085262797389abdefe48d71b522` |
+| [src/client/java/dev/renderhud/deobfuscated/interfacehud/TierTaggerBridge.java](../../../src/client/java/dev/renderhud/deobfuscated/interfacehud/TierTaggerBridge.java) | `92e44a11863f7e9b9ac226d9d459b538a9bad6ca79f7498777da1965f34f4b2b` |
 | [src/client/java/dev/renderhud/deobfuscated/interfacehud/TitlesBridge.java](../../../src/client/java/dev/renderhud/deobfuscated/interfacehud/TitlesBridge.java) | `3f0e41ee5ee6c634f617bdfff063f66d61ca05006da17cd4469d402c15d6f56b` |
 | [src/client/java/dev/renderhud/deobfuscated/interfacehud/mixin/BossBarHudAccess.java](../../../src/client/java/dev/renderhud/deobfuscated/interfacehud/mixin/BossBarHudAccess.java) | `c626b312671c04b576c1420b2ad515181a4d1a61b826501c45fd34be92e45275` |
 | [src/client/java/dev/renderhud/deobfuscated/interfacehud/mixin/BossBarHudMixin.java](../../../src/client/java/dev/renderhud/deobfuscated/interfacehud/mixin/BossBarHudMixin.java) | `45a496dd544817c2592bf6015f407c8b9a767bf65eb9272e7508c19f7e3684e6` |
@@ -286,7 +303,7 @@ Source version authority: `../decompiled/genesis/versions.conf`, строка 33
 | [src/client/java/dev/renderhud/deobfuscated/navigation/WailaBridge.java](../../../src/client/java/dev/renderhud/deobfuscated/navigation/WailaBridge.java) | `04daf6a383b2058423439fa2739059bde3462ea6ceab511a82fb03c2c1b25e34` |
 | [src/client/java/dev/renderhud/deobfuscated/navigation/WaypointBridge.java](../../../src/client/java/dev/renderhud/deobfuscated/navigation/WaypointBridge.java) | `820a5fefc901bfd5c20b53e709daf4135bd9a71d5bb60fd9ed19eb65b8b64d84` |
 | [src/client/java/dev/renderhud/deobfuscated/navigation/mixin/NavigationWorldMixin.java](../../../src/client/java/dev/renderhud/deobfuscated/navigation/mixin/NavigationWorldMixin.java) | `78e907cb022f69ad539ea77ae51a0063b3dc506a42663d03411beeebcc47673d` |
-| [src/client/java/dev/renderhud/deobfuscated/postprocessing/MinecraftPostBackend.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/MinecraftPostBackend.java) | `58c7007b60f329f98078c5af32c3013189615f5703693843d8a201091fbf09cd` |
+| [src/client/java/dev/renderhud/deobfuscated/postprocessing/MinecraftPostBackend.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/MinecraftPostBackend.java) | `7b966705e0507cbbcbbf2ce11c2b786630cfe84461904a74612abdc24892e568` |
 | [src/client/java/dev/renderhud/deobfuscated/postprocessing/PostProcessingEvidence.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/PostProcessingEvidence.java) | `804860e35472674bb627d18a4d6e7a63f65c49a9ca1b56ea534551a1fad8e949` |
 | [src/client/java/dev/renderhud/deobfuscated/postprocessing/PostProcessingModules.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/PostProcessingModules.java) | `5f9083773f0ce5e5a96b53ebec5f0abc544ad687f87dada033dc0f088a10bbdb` |
 | [src/client/java/dev/renderhud/deobfuscated/postprocessing/PostProcessingOptions.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/PostProcessingOptions.java) | `054097fa89ad43eef1bd49f36af53a378846e5604c895f4bac349a0bae97c1f2` |
@@ -294,9 +311,9 @@ Source version authority: `../decompiled/genesis/versions.conf`, строка 33
 | [src/client/java/dev/renderhud/deobfuscated/postprocessing/mixin/ScreenMixin.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/mixin/ScreenMixin.java) | `712731322f69f074bbfeddc8b71676bb31dcd1f68fdf3df2a410f33a095ff8a4` |
 | [src/client/java/dev/renderhud/deobfuscated/postprocessing/world/NativeWorldBackend.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/world/NativeWorldBackend.java) | `f1b4129db3a5b0923064d69b06274374b669c8bb1e821b21baba792e7acd48fa` |
 | [src/client/java/dev/renderhud/deobfuscated/postprocessing/world/RecoveredWorldEvidence.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/world/RecoveredWorldEvidence.java) | `f4b095956a7a0f61d86e8d775d74b5e3784bde09e12ba5349a3b231d4f52579e` |
-| [src/client/java/dev/renderhud/deobfuscated/postprocessing/world/RecoveredWorldModules.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/world/RecoveredWorldModules.java) | `8190dc5e624c5cb63289ac32f1c79dec605fe6712b2c81ddd87daf019929d112` |
+| [src/client/java/dev/renderhud/deobfuscated/postprocessing/world/RecoveredWorldModules.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/world/RecoveredWorldModules.java) | `ff4f5be4fe4adf753764c4dc210586217169ee3109b4ef2ca2731be0b5ae2b1c` |
 | [src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/DamageTintMixin.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/DamageTintMixin.java) | `bd870ae66cd890c38a02b03c2be1c59494d1fa3f677fe900059413bcabec2897` |
-| [src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/DebugRendererAccessor.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/DebugRendererAccessor.java) | `a3b64eaa64c24948ef3b9a5c688db4701e90d62eacd4a77b0e1bec3b21db7a46` |
+| [src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/DebugRendererAccessor.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/DebugRendererAccessor.java) | `8bd02fdbbeef4e3707be046ff582ccd6343edeb70eff4df7ecafc8575892b0ba` |
 | [src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/HitboxMixin.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/HitboxMixin.java) | `49bf115418ff8b13c089d8f7ebe6d8636785e530213909ba7af927a00fcbfb7e` |
 | [src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/HurtCamMixin.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/HurtCamMixin.java) | `c6312d9cd26a075edb4651aee111ca97d28ef9c1c9de3c6432af157faf202f69` |
 | [src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/KeyboardMixin.java](../../../src/client/java/dev/renderhud/deobfuscated/postprocessing/world/mixin/KeyboardMixin.java) | `25dc0c001d0f6e4f7a8b61133db34e687bacd54963e25bee5225e7b220efdcc1` |
@@ -412,5 +429,9 @@ Source version authority: `../decompiled/genesis/versions.conf`, строка 33
 | [src/client/java/dev/renderhud/inventorypack/settings/NativeInventorySettingsScreen.java](../../../src/client/java/dev/renderhud/inventorypack/settings/NativeInventorySettingsScreen.java) | `14f8001f8dd86c11e57963be6ca54e8032d69cee51a70595aeba6b3876ced0e5` |
 | [src/main/java/dev/renderhud/deobfuscated/PortableSettings.java](../../../src/main/java/dev/renderhud/deobfuscated/PortableSettings.java) | `b3bc6106cdf861f168983296921a9afba58f2a2dd5784d5d11b81644df944982` |
 | [src/main/java/dev/renderhud/deobfuscated/settings/SettingsColorCodec.java](../../../src/main/java/dev/renderhud/deobfuscated/settings/SettingsColorCodec.java) | `db5b88f61304cd60b566caba18e2c1d0e80fc6881572f2319f0014839f656a83` |
+| [src/main/java/dev/renderhud/menu/HomeThemeCatalog.java](../../../src/main/java/dev/renderhud/menu/HomeThemeCatalog.java) | `009286b2d0228edca87261e3261f9990b9217b8d628caa82ce702ceefe93ac71` |
+| [src/main/java/dev/renderhud/menu/MenuBridge.java](../../../src/main/java/dev/renderhud/menu/MenuBridge.java) | `9abed6d6a21bd0f8212fe357068dc636b8913770d54d8c23714fcc9b2d4363ad` |
+| [src/main/java/dev/renderhud/menu/MenuPayloads.java](../../../src/main/java/dev/renderhud/menu/MenuPayloads.java) | `12749643178467ae99941b58c278aa3bcfcf7e097569753136c96b71e4141cf5` |
 | [src/main/java/dev/renderhud/menu/NativeModuleSettings.java](../../../src/main/java/dev/renderhud/menu/NativeModuleSettings.java) | `dea8654fcdb6a1d478609a67eb968dae39b2a00012585a537f410081d39ecee4` |
 | [src/main/java/dev/renderhud/menu/NativeModuleSettingsLayout.java](../../../src/main/java/dev/renderhud/menu/NativeModuleSettingsLayout.java) | `99aac17121586393ab40f4fb1569d437cb18010c0c11e73d501106c796dc446a` |
+| [src/main/java/dev/renderhud/menu/WebFrameColors.java](../../../src/main/java/dev/renderhud/menu/WebFrameColors.java) | `82691292fe4f03ec114e40d2537590fe9700a8e99312739d5ccbfb03ce494761` |

@@ -4,6 +4,7 @@ import java.nio.ByteBuffer;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 /** Original TextureHandler contract: upload(id, full bitmap, x, y, width, height, rowBytes). */
 final class SoftwareTextures {
@@ -17,7 +18,7 @@ final class SoftwareTextures {
                 return switch (method.getName()) {
                     case "createTexture" -> create((int) a[0], (int) a[1]);
                     case "resizeTexture" -> {
-                        textures.put((int) a[0], new Surface((int) a[1], (int) a[2]));
+                        resize((int) a[0], (int) a[1], (int) a[2]);
                         yield null;
                     }
                     case "uploadTexture" -> {
@@ -42,6 +43,11 @@ final class SoftwareTextures {
         return id;
     }
 
+    synchronized void resize(int id, int width, int height) {
+        require(id);
+        textures.put(id, new Surface(width, height));
+    }
+
     synchronized void upload(int id, ByteBuffer source, int x, int y, int width, int height, int rowBytes) {
         Surface surface = require(id);
         if (width == 0 || height == 0) return;
@@ -51,14 +57,18 @@ final class SoftwareTextures {
             throw new IllegalArgumentException("Invalid original WebOSR dirty rectangle / stride");
         }
         ByteBuffer input = source.duplicate().clear();
-        for (int row = 0; row < height; row++) {
-            input.get((y + row) * rowBytes + x * 4, surface.pixels,
-                    ((y + row) * surface.width + x) * 4, width * 4);
+        if (x == 0 && width == surface.width && rowBytes == width * 4) {
+            input.get(y * rowBytes, surface.pixels, y * rowBytes, height * rowBytes);
+        } else {
+            for (int row = 0; row < height; row++) {
+                input.get((y + row) * rowBytes + x * 4, surface.pixels,
+                        ((y + row) * surface.width + x) * 4, width * 4);
+            }
         }
         surface.sequence = ++sequence;
     }
 
-    private void read(int id, ByteBuffer target, int width, int height, int rowBytes) {
+    synchronized void read(int id, ByteBuffer target, int width, int height, int rowBytes) {
         Surface surface = require(id);
         if (width != surface.width || height != surface.height || rowBytes < width * 4
                 || (long) rowBytes * height > target.capacity()) {
@@ -69,10 +79,23 @@ final class SoftwareTextures {
     }
 
     synchronized Optional<WebOsrBackend.PixelFrame> copy(int id) {
+        return copy(id, -1);
+    }
+
+    synchronized Optional<WebOsrBackend.PixelFrame> copy(int id, long previousSequence) {
         Surface surface = textures.get(id);
-        if (surface == null || surface.sequence == 0) return Optional.empty();
+        if (surface == null || surface.sequence == 0 || surface.sequence == previousSequence) return Optional.empty();
         return Optional.of(new WebOsrBackend.PixelFrame(surface.width, surface.height, surface.width * 4,
                 surface.sequence, ByteBuffer.wrap(surface.pixels.clone()).asReadOnlyBuffer()));
+    }
+
+    /** Holds the surface lock until the synchronous consumer finishes; no framebuffer clone. */
+    synchronized boolean visit(int id, long previousSequence, Consumer<WebOsrBackend.FrameView> consumer) {
+        Surface surface = textures.get(id);
+        if (surface == null || surface.sequence == 0 || surface.sequence == previousSequence) return false;
+        consumer.accept(new WebOsrBackend.FrameView(surface.width, surface.height, surface.width * 4,
+                surface.sequence, ByteBuffer.wrap(surface.pixels).asReadOnlyBuffer()));
+        return true;
     }
 
     synchronized void clear() { textures.clear(); }

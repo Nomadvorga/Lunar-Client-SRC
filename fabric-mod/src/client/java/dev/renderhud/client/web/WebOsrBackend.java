@@ -12,6 +12,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.function.Consumer;
 
 import static dev.renderhud.client.web.WebOsrRuntime.call;
 import static dev.renderhud.client.web.WebOsrRuntime.field;
@@ -30,6 +31,10 @@ public final class WebOsrBackend implements AutoCloseable {
         default void onLog(String level, String message) { }
         default void onLoad(boolean ready, String url, String error) { }
         default void onCursor(String cursor) { }
+
+        /** Synchronous owner-thread clipboard access; null uses the backend's private clipboard. */
+        default String readClipboard() { return null; }
+        default void writeClipboard(String text) { }
     }
 
     /** Immutable snapshot: top-down, tightly packed, premultiplied BGRA8 bytes; not a GL texture. */
@@ -44,6 +49,16 @@ public final class WebOsrBackend implements AutoCloseable {
             return (bgra.get(offset + 3) & 255) << 24 | (bgra.get(offset + 2) & 255) << 16
                     | (bgra.get(offset + 1) & 255) << 8 | (bgra.get(offset) & 255);
         }
+    }
+
+    /**
+     * Borrowed premultiplied BGRA bytes, valid only during visitFrame's synchronous callback.
+     * Neither the view nor its buffers may be retained, and the callback must not re-enter the backend.
+     * Use copyFrame when independent ownership is needed.
+     */
+    public record FrameView(int width, int height, int rowBytes, long sequence, ByteBuffer bgra) {
+        public FrameView { bgra = bgra.asReadOnlyBuffer(); }
+        @Override public ByteBuffer bgra() { return bgra.asReadOnlyBuffer(); }
     }
 
     public enum MouseButton { LEFT, RIGHT, MIDDLE, NONE }
@@ -81,8 +96,11 @@ public final class WebOsrBackend implements AutoCloseable {
     private final String bridgeJs;
     private final SoftwareTextures textures = new SoftwareTextures();
     private final ConcurrentLinkedQueue<Runnable> callbacks = new ConcurrentLinkedQueue<>();
-    private final Map<String, CompletableFuture<String>> evaluations = new LinkedHashMap<>();
+    private record Evaluation(long document, CompletableFuture<String> future) { }
+    private final Map<String, Evaluation> evaluations = new LinkedHashMap<>();
+    private final Map<Integer, Integer> pressedKeys = new LinkedHashMap<>();
     private long nextEvaluation;
+    private long document;
     private final List<Object> nativeCallbacks = new ArrayList<>();
     private Object engine;
     private Object browser;
@@ -90,6 +108,7 @@ public final class WebOsrBackend implements AutoCloseable {
     private volatile boolean ready;
     private volatile String loadError;
     private int mouseButtons;
+    private int width, height;
 
     private WebOsrBackend(WebOsrRuntime runtime, String bridgeJs, MessageListener listener) {
         this.runtime = runtime;
@@ -121,6 +140,8 @@ public final class WebOsrBackend implements AutoCloseable {
     }
 
     private void start(Path uiRoot, int width, int height) throws IOException {
+        this.width = width;
+        this.height = height;
         Object config = runtime.create("config.UltralightConfig");
         field(config, "resourcePath", "__webosr_resources/");
         field(config, "system", runtime.create("config.SystemConfig"));
@@ -132,9 +153,23 @@ public final class WebOsrBackend implements AutoCloseable {
             private String value = "";
             @Override public Object invoke(Object proxy, java.lang.reflect.Method method, Object[] args) {
                 return switch (method.getName()) {
-                    case "read" -> value;
-                    case "write" -> { value = (String) args[0]; yield null; }
-                    case "clear" -> { value = ""; yield null; }
+                    case "read" -> {
+                        try {
+                            String hostValue = listener.readClipboard();
+                            if (hostValue != null) value = hostValue;
+                        } catch (RuntimeException failure) {
+                            callbacks.add(() -> listener.onLog("ERROR", "Cannot read host clipboard: " + failure.getClass().getSimpleName()));
+                        }
+                        yield value;
+                    }
+                    case "write", "clear" -> {
+                        value = method.getName().equals("clear") ? "" : Objects.toString(args[0], "");
+                        try { listener.writeClipboard(value); }
+                        catch (RuntimeException failure) {
+                            callbacks.add(() -> listener.onLog("ERROR", "Cannot write host clipboard: " + failure.getClass().getSimpleName()));
+                        }
+                        yield null;
+                    }
                     default -> throw new UnsupportedOperationException(method.toString());
                 };
             }
@@ -154,7 +189,9 @@ public final class WebOsrBackend implements AutoCloseable {
         // Null filesystem is NOT valid: it crashes native initialization while loading ICU data.
         engine = call(runtime.type("wrappers.WebOSR"), "createEngine", logger, config, null);
         if (engine == null) throw new IllegalStateException("Original WebOSR returned no engine");
-        call(engine, "setFPS", 60);
+        // Leave headroom over the 60 Hz host: the native 60 FPS cap produced alternating
+        // 17/33 ms animation steps on Windows. Keep the original Ultralight timer defaults.
+        call(engine, "setFPS", 120);
         Object browserConfig = runtime.create("config.BrowserConfig");
         field(browserConfig, "width", width);
         field(browserConfig, "height", height);
@@ -173,7 +210,12 @@ public final class WebOsrBackend implements AutoCloseable {
     private Object browserEvent(String name, Object[] args) {
         switch (name) {
             case "onBeginLoad" -> {
-                if ((boolean) args[2]) { ready = false; loadError = null; }
+                if ((boolean) args[2]) {
+                    ready = false;
+                    loadError = null;
+                    long currentDocument = ++document;
+                    callbacks.add(() -> cancelEvaluationsBefore(currentDocument));
+                }
             }
             case "onWindowObjectReady" -> {
                 if ((boolean) args[2] && isLocalDocument((String) args[3])) {
@@ -199,7 +241,9 @@ public final class WebOsrBackend implements AutoCloseable {
             }
             case "onNetworkRequest" -> { return isLocalDocument((String) args[1]); }
             case "onCursorChange" -> {
-                String cursor = String.valueOf(args[1]);
+                // Dynamic proxies intercept default interface methods, including the original
+                // int -> Mouse.Cursor adapter. JNI calls that int overload, not the enum overload.
+                String cursor = WebOsrInput.cursorName(args[1], runtime.type("input.Mouse$Cursor").getEnumConstants());
                 callbacks.add(() -> listener.onCursor(cursor));
             }
             case "onCreateChild", "onEnforcePublicKey" -> { return null; }
@@ -212,17 +256,21 @@ public final class WebOsrBackend implements AutoCloseable {
 
     private void installBridge(Object target) {
         call(target, "evalNoResult", BOOTSTRAP + "\nif (!window.__renderHudHostBridge) {"
-                + "window.__renderHudHostBridge=true;\n" + bridgeJs + "\n}");
+                + "window.__renderHudHostBridge=true;\n" + bridgeJs + "\n}"
+                + "\nif (window.renderhudBridge) window.renderhudBridge.restoreInvokeBinding();");
     }
 
     private void bindBridge(Object target) {
         Object resultFunction = runtime.proxy("handler.FunctionJS", (p, method, args) -> {
             Object promise = args[0];
             String[] values = ((String[]) args[3]).clone();
+            long originatingDocument = document;
             callbacks.add(() -> {
+                if (originatingDocument != document) return;
                 call(promise, "resolve");
                 if (values.length < 3) return;
-                CompletableFuture<String> result = evaluations.remove(values[0]);
+                Evaluation evaluation = evaluations.remove(values[0]);
+                CompletableFuture<String> result = evaluation == null ? null : evaluation.future();
                 if (result == null) return;
                 switch (values[1]) {
                     case "ok" -> result.complete(values[2]);
@@ -237,18 +285,21 @@ public final class WebOsrBackend implements AutoCloseable {
         Object function = runtime.proxy("handler.FunctionJS", (p, method, args) -> {
             Object promise = args[0];
             String[] values = ((String[]) args[3]).clone();
+            long originatingDocument = document;
             // FunctionJS receives the bound function name separately; the first JS argument is the action.
             String action = values.length == 0 ? "" : values[0];
             List<String> parameters = java.util.Collections.unmodifiableList(new ArrayList<>(
                     Arrays.asList(values).subList(Math.min(1, values.length), values.length)));
             callbacks.add(() -> {
+                if (originatingDocument != document) return;
                 try {
                     String result = listener.onMessage(action, parameters);
-                    if (closed) return;
+                    if (closed || originatingDocument != document) return;
                     if (result == null) call(promise, "resolve");
                     else call(promise, "_resolve", result);
                 } catch (Exception failure) {
-                    if (!closed) call(promise, "reject", String.valueOf(failure.getMessage()));
+                    if (!closed && originatingDocument == document)
+                        call(promise, "reject", String.valueOf(failure.getMessage()));
                 }
             });
             return null;
@@ -261,23 +312,63 @@ public final class WebOsrBackend implements AutoCloseable {
     public void update() {
         checkOpen();
         call(engine, "invokeIteration");
+        deliverCallbacks();
+    }
+
+    /** Timings for opt-in host profiling; native Update + Render are one inseparable JNI call. */
+    public record UpdateTiming(long nativeIterationNanos, long callbackNanos, int callbacksDelivered) { }
+
+    public UpdateTiming updateProfiled() {
+        checkOpen();
+        long started = System.nanoTime();
+        call(engine, "invokeIteration");
+        long rendered = System.nanoTime();
+        int delivered = deliverCallbacks();
+        return new UpdateTiming(rendered - started, System.nanoTime() - rendered, delivered);
+    }
+
+    private int deliverCallbacks() {
         int remaining = 4096;
-        for (Runnable callback; !closed && remaining-- > 0 && (callback = callbacks.poll()) != null;) callback.run();
+        int delivered = 0;
+        for (Runnable callback; !closed && remaining-- > 0 && (callback = callbacks.poll()) != null;) {
+            callback.run();
+            delivered++;
+        }
+        return delivered;
     }
 
     /** Copies the current browser surface; empty until the first native texture upload. */
     public Optional<PixelFrame> copyFrame() {
+        return copyFrame(-1);
+    }
+
+    /** Avoids allocating a full framebuffer snapshot when the native upload sequence is unchanged. */
+    public Optional<PixelFrame> copyFrame(long previousSequence) {
         checkOpen();
-        return textures.copy((int) call(browser, "getTexture"));
+        return textures.copy((int) call(browser, "getTexture"), previousSequence);
+    }
+
+    /**
+     * Visits a changed frame without allocating a bitmap snapshot. The callback runs on the owner
+     * thread while uploads are excluded by the surface lock. Returns false for an unchanged frame.
+     */
+    public boolean visitFrame(long previousSequence, Consumer<FrameView> consumer) {
+        checkOpen();
+        Objects.requireNonNull(consumer, "consumer");
+        return textures.visit((int) call(browser, "getTexture"), previousSequence, consumer);
     }
 
     public boolean isReady() { return ready && !closed; }
     public Optional<String> loadError() { return Optional.ofNullable(loadError); }
 
+    /** Physical surface dimensions. CSS viewport dimensions are divided by the device scale. */
     public void resize(int width, int height) {
         checkOpen();
         checkSize(width, height);
+        if (this.width == width && this.height == height) return;
         call(browser, "triggerResize", width, height);
+        this.width = width;
+        this.height = height;
     }
 
     public void setDeviceScaleFactor(double scale) {
@@ -286,27 +377,42 @@ public final class WebOsrBackend implements AutoCloseable {
         call(browser, "setDeviceScaleFactor", scale);
     }
 
-    public void setFocus(boolean focused) { checkOpen(); call(browser, "setFocus", focused); }
+    public void setFocus(boolean focused) {
+        checkOpen();
+        if (!focused) {
+            // Cancel outside the view so leaving a screen mid-drag cannot activate a button.
+            for (MouseButton button : List.of(MouseButton.LEFT, MouseButton.RIGHT, MouseButton.MIDDLE)) {
+                int bit = WebOsrInput.mouseButtonMask(button);
+                if ((mouseButtons & bit) == 0) continue;
+                mouseButtons &= ~bit;
+                mouseEvent(button, MouseAction.UP, -1, -1, mouseButtons);
+            }
+            for (var key : List.copyOf(pressedKeys.entrySet())) {
+                keyEvent(null, key.getValue(), null, WebOsrInput.virtualKey(key.getKey()), KeyAction.UP,
+                        WebOsrInput.keyModifiers(key.getKey(), 0, 0));
+            }
+            pressedKeys.clear();
+        }
+        call(browser, "setFocus", focused);
+    }
 
-    /** Coordinates are browser-local CSS pixels at scale 1; GLFW modifier bits are translated. */
+    /** Coordinates are browser-local CSS pixels at every device scale; GLFW modifiers are translated. */
     public void mouseMove(int x, int y, int glfwModifiers) {
         mouseEvent(MouseButton.NONE, MouseAction.MOVED, x, y, WebOsrInput.modifiers(glfwModifiers) | mouseButtons);
     }
 
     public void mouseButton(MouseButton button, boolean pressed, int x, int y, int glfwModifiers) {
         checkOpen();
-        int bit = switch (Objects.requireNonNull(button)) {
-            case LEFT -> 32;
-            case RIGHT -> 64;
-            case MIDDLE -> 128;
-            case NONE -> throw new IllegalArgumentException("A mouse button is required");
-        };
+        int bit = WebOsrInput.mouseButtonMask(Objects.requireNonNull(button));
         mouseButtons = pressed ? mouseButtons | bit : mouseButtons & ~bit;
         mouseEvent(button, pressed ? MouseAction.DOWN : MouseAction.UP, x, y,
                 WebOsrInput.modifiers(glfwModifiers) | mouseButtons);
     }
 
-    /** Wheel deltas are pixel deltas, not GLFW wheel notches; host applies its desired scroll speed. */
+    /**
+     * Wheel deltas are CSS pixel deltas with GLFW's direction (positive Y scrolls up), not wheel notches.
+     * The original engine negates them for DOM WheelEvent.deltaX/deltaY. Coordinates are CSS pixels.
+     */
     public void mouseWheel(int deltaX, int deltaY, int x, int y, int glfwModifiers) {
         checkOpen();
         call(browser, "triggerScrollEvent", deltaX, deltaY, x, y, WebOsrInput.modifiers(glfwModifiers) | mouseButtons);
@@ -325,12 +431,10 @@ public final class WebOsrBackend implements AutoCloseable {
         if (glfwAction < 0 || glfwAction > 2) throw new IllegalArgumentException("Invalid GLFW key action");
         int vk = WebOsrInput.virtualKey(glfwKey);
         if (vk == 0) return;
-        int modifiers = WebOsrInput.modifiers(glfwModifiers);
-        if (glfwAction == 2) modifiers |= 4096;
-        if (glfwKey >= 320 && glfwKey <= 336) modifiers |= 512;
-        if (glfwKey >= 340 && glfwKey <= 343) modifiers |= 1024;
-        if (glfwKey >= 344 && glfwKey <= 347) modifiers |= 2048;
+        int modifiers = WebOsrInput.keyModifiers(glfwKey, glfwAction, glfwModifiers);
         keyEvent(null, scanCode, null, vk, glfwAction == 0 ? KeyAction.UP : KeyAction.RAW_DOWN, modifiers);
+        if (glfwAction == 0) pressedKeys.remove(glfwKey);
+        else pressedKeys.put(glfwKey, scanCode);
         if (glfwAction != 0 && (glfwKey == 257 || glfwKey == 335 || glfwKey == 258)) {
             character(glfwKey == 258 ? '\t' : '\r', glfwModifiers);
         }
@@ -366,7 +470,7 @@ public final class WebOsrBackend implements AutoCloseable {
         Objects.requireNonNull(javascript, "javascript");
         String id = Long.toString(++nextEvaluation);
         CompletableFuture<String> future = new CompletableFuture<>();
-        evaluations.put(id, future);
+        evaluations.put(id, new Evaluation(document, future));
         try {
             evaluateNoResult("(function(){let id=" + quote(id) + ";"
                     + "try { Promise.resolve((0,eval)(" + quote(javascript) + ")).then("
@@ -378,6 +482,17 @@ public final class WebOsrBackend implements AutoCloseable {
             future.completeExceptionally(failure);
         }
         return future;
+    }
+
+    private void cancelEvaluationsBefore(long currentDocument) {
+        List<Evaluation> cancelled = new ArrayList<>();
+        evaluations.values().removeIf(evaluation -> {
+            if (evaluation.document() >= currentDocument) return false;
+            cancelled.add(evaluation);
+            return true;
+        });
+        for (Evaluation evaluation : cancelled)
+            evaluation.future().completeExceptionally(new IllegalStateException("WebOSR document navigated"));
     }
 
     public void evaluateNoResult(String javascript) {
@@ -421,9 +536,10 @@ public final class WebOsrBackend implements AutoCloseable {
         ready = false;
         RuntimeException failure = null;
         try {
-            for (CompletableFuture<String> evaluation : List.copyOf(evaluations.values()))
-                evaluation.completeExceptionally(new IllegalStateException("WebOSR closed"));
+            for (Evaluation evaluation : List.copyOf(evaluations.values()))
+                evaluation.future().completeExceptionally(new IllegalStateException("WebOSR closed"));
             evaluations.clear();
+            pressedKeys.clear();
             if (browser != null) {
                 try { call(browser, "close"); } catch (RuntimeException e) { failure = e; }
             }

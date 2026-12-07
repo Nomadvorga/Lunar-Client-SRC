@@ -90,7 +90,11 @@ final class MinecraftPostBackend implements GpuPipeline.Backend,
     private Program current;
 
     static byte[] bundled(String path) throws IOException {
-        try (InputStream in = MinecraftPostBackend.class.getClassLoader().getResourceAsStream(path)) {
+        // The portable graphs retain their original paths and hashes. These raw,
+        // cross-version files must stay outside Minecraft's native shader discovery.
+        String resource = path.startsWith("assets/minecraft/shaders/") || path.startsWith("assets/minecraft/post_effect/")
+                ? "assets/renderhud/recovered/minecraft/" + path.substring("assets/minecraft/".length()) : path;
+        try (InputStream in = MinecraftPostBackend.class.getClassLoader().getResourceAsStream(resource)) {
             if (in == null) throw new IOException("Missing bundled postprocessing asset: " + path);
             return in.readAllBytes();
         }

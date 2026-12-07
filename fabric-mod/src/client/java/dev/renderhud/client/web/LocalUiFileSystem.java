@@ -7,7 +7,9 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Consumer;
 
 /** Virtual file:/// root, independent of the game's working directory. */
@@ -19,16 +21,19 @@ final class LocalUiFileSystem {
     private final Consumer<String> log;
     // Original native URL loading can retain the supplied direct pointer after onRequest returns.
     // Keep immutable resource buffers alive for the complete browser/engine lifetime.
-    private final java.util.Map<Path, ByteBuffer> retained = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<Path, ByteBuffer> retained = new HashMap<>();
 
     LocalUiFileSystem(WebOsrRuntime runtime, Path ui, Consumer<String> log) throws IOException {
+        this(ui, runtime.root.resolve("resources"), runtime.type("handler.FileSystem$Payload"), log);
+    }
+
+    LocalUiFileSystem(Path ui, Path resources, Class<?> payloadType, Consumer<String> log) throws IOException {
         this.ui = ui.toRealPath();
-        resources = runtime.root.resolve("resources").toRealPath();
+        this.resources = resources.toRealPath();
         this.log = log;
         if (!Files.isRegularFile(this.ui.resolve("index.html"))) throw new IOException("UI root has no index.html");
         try {
-            payload = runtime.type("handler.FileSystem$Payload")
-                    .getConstructor(ByteBuffer.class, int.class, String.class, int.class);
+            payload = payloadType.getConstructor(ByteBuffer.class, int.class, String.class, int.class);
         } catch (ReflectiveOperationException e) { throw new IllegalStateException("WebOSR Payload API mismatch", e); }
     }
 
@@ -39,19 +44,26 @@ final class LocalUiFileSystem {
             if (!method.getName().equals("onRequest")) throw new UnsupportedOperationException(method.toString());
             if (file == null) return payload.newInstance(null, 0, "application/octet-stream", 404);
             try {
-                ByteBuffer bytes = retained.get(file);
-                if (bytes == null) {
-                    byte[] data = Files.readAllBytes(file);
-                    bytes = ByteBuffer.allocateDirect(data.length).order(ByteOrder.nativeOrder());
-                    bytes.put(data).flip();
-                    retained.put(file, bytes);
-                }
+                ByteBuffer bytes = read(file);
                 return payload.newInstance(bytes.duplicate(), bytes.capacity(), mime(file), 200);
             } catch (IOException e) {
                 log.accept("Cannot read local UI resource: " + e.getMessage());
                 return payload.newInstance(null, 0, "application/octet-stream", 500);
             }
         });
+    }
+
+    // Two simultaneous native requests must receive duplicates of the same retained allocation.
+    // Replacing an allocation can otherwise free a direct pointer still used by the native loader.
+    synchronized ByteBuffer read(Path file) throws IOException {
+        ByteBuffer bytes = retained.get(file);
+        if (bytes == null) {
+            byte[] data = Files.readAllBytes(file);
+            bytes = ByteBuffer.allocateDirect(data.length).order(ByteOrder.nativeOrder());
+            bytes.put(data).flip();
+            retained.put(file, bytes);
+        }
+        return bytes.asReadOnlyBuffer();
     }
 
     Path resolve(String url) {

@@ -3,7 +3,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.HexFormat;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.zip.ZipFile;
@@ -12,8 +14,14 @@ import java.util.zip.ZipInputStream;
 /** Checks the actual production artifact, without running Minecraft or third-party code. */
 public final class VerifyDistribution {
     public static void main(String[] args) throws Exception {
+        if (args.length == 2 && args[0].equals("--shader-assets-only")) {
+            try (ZipFile zip = new ZipFile(args[1])) { verifyShaderPackaging(zip); }
+            return;
+        }
+        if (args.length != 2) throw new IllegalArgumentException("Expected <jar> <version> or --shader-assets-only <jar>");
         Path jar = Path.of(args[0]);
         try (ZipFile zip = new ZipFile(jar.toFile())) {
+            verifyShaderPackaging(zip);
             for (String entry : Set.of("fabric.mod.json", "renderhud.client.mixins.json", "renderhud.refmap.json",
                     "dev/renderhud/client/RenderHudClient.class", "dev/renderhud/client/LunarModsScreen.class",
                     "dev/renderhud/deobfuscated/DeobfuscatedModulesClient.class",
@@ -21,7 +29,9 @@ public final class VerifyDistribution {
                     "dev/renderhud/inventorypack/InventoryPackClient.class",
                     "dev/renderhud/client/mixin/TitleScreenMixin.class", "assets/renderhud/web/bridge.js",
                     "dev/renderhud/menu/NativeFpsSettings.class", "dev/renderhud/menu/NativeFpsSettingsLayout.class",
-                    "dev/renderhud/menu/LunarShapeGeometry.class",
+                    "dev/renderhud/menu/LunarShapeGeometry.class", "dev/renderhud/menu/HomeThemeCatalog.class",
+                    "dev/renderhud/client/WebModuleSettings.class", "assets/renderhud/web/settings-compat.js",
+                    "assets/renderhud/sounds/menu/transition.ogg",
                     "assets/renderhud/lunar-ui/icons/settings/arrow-left-32x32.png",
                     "assets/renderhud/lunar-ui/icons/settings/reset-16x16.png",
                     "assets/renderhud/lunar-ui/icons/settings/arrow-right-18x18.png",
@@ -81,27 +91,104 @@ public final class VerifyDistribution {
             System.out.println("PASS " + configs.size() + " production mixin configs + refmaps, " + registeredMixins + " registered mixin classes");
             int count = 0;
             boolean nativeFound = false, jsFound = false, cssFound = false;
+            Set<String> originalResources = new LinkedHashSet<>();
+            Path runtimeRoot = Path.of("tools/web-runtime/runtime");
             try (var nested = new ZipInputStream(zip.getInputStream(zip.getEntry("assets/renderhud/web/runtime.zip")))) {
                 for (var entry = nested.getNextEntry(); entry != null; entry = nested.getNextEntry()) {
                     if (entry.isDirectory()) continue;
                     count++;
                     String name = entry.getName();
+                    if (!originalResources.add(name)) throw new IllegalStateException("Duplicate embedded runtime file: " + name);
+                    Path original = runtimeRoot.resolve(name).normalize();
+                    if (!original.startsWith(runtimeRoot) || !Files.isRegularFile(original))
+                        throw new IllegalStateException("Embedded runtime file has no original: " + name);
+                    String actual = hash(nested);
+                    try (var expected = Files.newInputStream(original)) {
+                        if (!actual.equals(hash(expected))) throw new IllegalStateException("Changed original runtime file: " + name);
+                    }
                     if (name.equals("natives/WebOSR-Binding.dll")) nativeFound = true;
                     if (name.equals("ui/static/index.js") || name.equals("ui/assets/index.css")) {
-                        String actual = hash(nested);
-                        try (var expected = Files.newInputStream(Path.of("tools/web-runtime/runtime").resolve(name))) {
-                            if (!actual.equals(hash(expected))) throw new IllegalStateException("Changed original bundle: " + name);
-                        }
                         if (name.endsWith("index.js")) jsFound = true; else cssFound = true;
                     }
                 }
             }
             if (!nativeFound || !jsFound || !cssFound || count < 950) throw new IllegalStateException("Incomplete embedded runtime");
-            System.out.println("PASS production entrypoint, client mixin + refmap, fonts, panorama, embedded runtime and byte-exact JS/CSS (" + count + " files)");
+            for (String original : Set.of("ui/index.html", "ui/curtains.png", "ui/assets/curtains.png", "ui/assets/transition.ogg",
+                    "ui/fonts/roboto-bold.ttf", "ui/fonts/roboto-light.ttf",
+                    "ui/backgrounds/panorama_0.png", "ui/backgrounds/panorama_1.png", "ui/backgrounds/panorama_2.png",
+                    "ui/backgrounds/panorama_3.png", "ui/backgrounds/panorama_4.png", "ui/backgrounds/panorama_5.png"))
+                if (!originalResources.contains(original)) throw new IllegalStateException("Missing original presentation resource: " + original);
+            int panoramaFaces = 0;
+            for (String theme : Set.of("", "classic", "bedrock", "spring", "japan", "lunarlion", "new_year", "christmas")) {
+                String directory = theme.isEmpty() ? "" : theme + "/";
+                for (int face = 0; face < 6; face++) {
+                    String relative = directory + "panorama_" + face + ".png";
+                    var panorama = zip.getEntry("assets/renderhud/textures/menu/" + relative);
+                    if (panorama == null) throw new IllegalStateException("Missing selectable panorama face: " + relative);
+                    try (var actual = zip.getInputStream(panorama);
+                         var original = Files.newInputStream(runtimeRoot.resolve("ui/backgrounds/" + relative))) {
+                        if (!hash(actual).equals(hash(original))) throw new IllegalStateException("Changed selectable panorama face: " + relative);
+                    }
+                    panoramaFaces++;
+                }
+            }
+            try (var actual = zip.getInputStream(zip.getEntry("assets/renderhud/sounds/menu/transition.ogg"));
+                 var original = Files.newInputStream(runtimeRoot.resolve("ui/assets/transition.ogg"))) {
+                if (!hash(actual).equals(hash(original))) throw new IllegalStateException("Changed original curtain transition sound");
+            }
+            System.out.println("PASS " + panoramaFaces + " original panorama faces across eight local texture sets and exact curtain audio");
+            System.out.println("PASS production entrypoint, client mixin + refmap, fonts, panorama, curtain and byte-exact embedded runtime (" + count + " files)");
         }
         try (var in = Files.newInputStream(jar)) { System.out.println("SHA-256 " + hash(in)); }
         System.out.println("Artifact " + jar + " (" + Files.size(jar) + " bytes)");
     }
+    /** Also callable by the standalone packaging regression checks, without loading game classes. */
+    static void verifyShaderPackaging(ZipFile zip) throws Exception {
+        String minecraft = "assets/minecraft/", recovered = "assets/renderhud/recovered/minecraft/";
+        Path originals = Path.of("tools/inventory-pack/resources");
+        Map<String, Path> expected = new LinkedHashMap<>();
+        int relocated = 0, nativeShaders = 0;
+        try (var files = Files.walk(originals.resolve(minecraft))) {
+            for (Path original : files.filter(Files::isRegularFile).sorted().toList()) {
+                String path = originals.relativize(original).toString().replace('\\', '/');
+                if (path.startsWith(minecraft + "shaders/") || path.startsWith(minecraft + "post_effect/")) {
+                    path = recovered + path.substring(minecraft.length());
+                    relocated++;
+                }
+                expected.put(path, original);
+            }
+        }
+        Path nativeRoot = Path.of("src/main/resources/assets/renderhud/shaders/deobfuscated");
+        try (var files = Files.walk(nativeRoot)) {
+            for (Path original : files.filter(Files::isRegularFile).sorted().toList()) {
+                expected.put("assets/renderhud/shaders/deobfuscated/" + nativeRoot.relativize(original).toString().replace('\\', '/'), original);
+                nativeShaders++;
+            }
+        }
+        if (relocated == 0 || nativeShaders == 0) throw new IllegalStateException("Missing shader verification inputs");
+        Set<String> seen = new LinkedHashSet<>();
+        var entries = zip.entries();
+        while (entries.hasMoreElements()) {
+            var entry = entries.nextElement();
+            if (entry.isDirectory()) continue;
+            String path = entry.getName();
+            if (path.startsWith(minecraft + "shaders/") || path.startsWith(minecraft + "post_effect/"))
+                throw new IllegalStateException("Recovered shader exposed to native discovery: " + path);
+            if (path.startsWith(recovered) && !expected.containsKey(path))
+                throw new IllegalStateException("Recovered asset has no original: " + path);
+            Path original = expected.get(path);
+            if (original == null) continue;
+            if (!seen.add(path)) throw new IllegalStateException("Duplicate packaged asset: " + path);
+            try (var actual = zip.getInputStream(entry); var source = Files.newInputStream(original)) {
+                if (!hash(actual).equals(hash(source))) throw new IllegalStateException("Changed packaged asset: " + path);
+            }
+        }
+        for (String path : expected.keySet())
+            if (!seen.contains(path)) throw new IllegalStateException("Missing packaged asset: " + path);
+        System.out.println("PASS " + relocated + " byte-exact recovered shader assets outside native discovery, "
+                + nativeShaders + " native shader resources, " + (expected.size() - relocated - nativeShaders) + " Minecraft resources retained");
+    }
+
     private static String hash(InputStream in) throws Exception {
         var digest = MessageDigest.getInstance("SHA-256"); byte[] bytes = new byte[65536];
         for (int n; (n = in.read(bytes)) != -1;) digest.update(bytes, 0, n);

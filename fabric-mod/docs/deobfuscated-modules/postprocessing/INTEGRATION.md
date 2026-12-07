@@ -127,8 +127,12 @@ backend is suspended; no placeholder draw or successful-backend claim is made.
 
 Effect fragments, descriptors, and chains are read from the immutable bundled
 source resources. The portable `Asset.read` checks each original SHA-256 before
-the backend sees the bytes. The `build.gradle` already includes these resources
-from `tools/inventory-pack/resources`; this wave adds no source-resource copies.
+the backend sees the bytes. `build.gradle` packages the immutable imported
+`assets/minecraft/shaders/**` and `assets/minecraft/post_effect/**` trees under
+`assets/renderhud/recovered/minecraft/`, outside native shader discovery.
+`MinecraftPostBackend.bundled` maps only these original shader paths to the
+relocated bytes. See [SHADER-PACKAGING.md](SHADER-PACKAGING.md) for the resource
+reader trace and artifact checks. Imported textures retain their Minecraft paths.
 The three owned resources under `assets/renderhud/shaders/deobfuscated` provide
 a fullscreen vertex shader equivalent to vanilla 1.21.4 `post/sobel` and the
 vanilla blit fragment/descriptor with renderhud identities. There are no effect
@@ -217,8 +221,10 @@ Root still owns all compilation, mixin injection verification, and game checks:
    resource and use Reload shaders. Check widget/tooltip rendering afterward
    for scissor, blending, texture-filter, and shader-state leaks.
 
-No Gradle, compiler, tests, or Minecraft client were run by this worker. Changes
-remain uncommitted and unpushed.
+Native compilation and Minecraft verification remain root-owned. The shader
+packaging follow-up has standalone JDK regression checks documented in
+[SHADER-PACKAGING.md](SHADER-PACKAGING.md). No Gradle build or Minecraft client
+was run for that packaging change; changes remain uncommitted and unpushed.
 
 ## Opt-in real-client evidence contributors
 

@@ -117,6 +117,241 @@ class MenuBridgeTest {
         assertEquals(List.of("close", "editor"), host.actions);
     }
 
+    @Test void homeMenuButtonOpensNativeModsAndKeepsWebHomeForReturn() {
+        host.nativeMods = true;
+        bridge.showHome();
+        bridge.drainEvents();
+        call("onClick", "gui.components.btnMenu");
+        assertEquals(List.of("native-mods"), host.actions);
+        assertEquals("/home", bridge.route());
+        assertEquals("", bridge.overlay());
+        assertTrue(bridge.drainEvents().isEmpty());
+        assertEquals(1, host.clicks);
+    }
+
+    @Test void originalWebModNavigationAndEscapePreserveTheHomeLayer() {
+        bridge.showModBrowser();
+        assertEquals("/", bridge.route());
+        assertEquals("lockerSettings", bridge.overlay());
+        JsonObject shown = event(bridge.drainEvents(), "overlay").getAsJsonObject();
+        assertEquals("mods", shown.getAsJsonObject("params").get("section").getAsString());
+        assertEquals("lockerSettings", bridge.bootstrap().getAsJsonObject("overlay").get("overlay").getAsString());
+        assertEquals("mods", bridge.bootstrap().getAsJsonObject("overlay").getAsJsonObject("params").get("section").getAsString());
+        assertTrue(bridge.escape());
+        assertEquals("/home", bridge.route());
+        assertEquals("", bridge.overlay());
+        assertTrue(host.actions.isEmpty());
+        bridge.drainEvents();
+        bridge.showModuleSettings("FPS");
+        assertEquals("FPS", event(bridge.drainEvents(), "overlay").getAsJsonObject()
+                .getAsJsonObject("params").get("featureId").getAsString());
+        assertThrows(IllegalArgumentException.class, () -> bridge.showModuleSettings("MISSING"));
+        host.mainMenu = false;
+        bridge.escape();
+        assertFalse(bridge.escape(), "The screen owns closing the in-game root after its web layer closes");
+    }
+
+    @Test void originalOverlayShellsAndRouteAcknowledgementsDoNotClaimAvailableServices() {
+        for (String id : List.of("themeSelector", "THEME_SELECTOR", "accountSwitcher", "accountSettings", "friends",
+                "socialLink", "sbStorageOverlaySettings", "hostedWorldsConfirmation", "browser")) {
+            assertTrue(call("setActiveOverlay", id).isJsonNull(), id);
+            assertFalse(bridge.overlay().isEmpty());
+            call("hideOverlay");
+        }
+        for (String route : List.of("/locker", "/navigator", "/configure_waypoint", "/profile_viewer", "/mods", "/settings"))
+            assertTrue(call("setActiveRoute", route).isJsonNull(), route);
+        assertEquals("/", bridge.route());
+        assertError(call("accounts", "addAccount"), "unavailable");
+        assertError(call("friends", "addFriend", "Player"), "unavailable");
+        assertError(call("setActiveOverlay", "missing"), "unavailable");
+        assertTrue(host.actions.isEmpty());
+    }
+
+    @Test void localThemeSelectionUsesOriginalCurtainOperationsAndPersistsAcrossReopen() {
+        JsonObject themes = payload("homeTheme", "").getAsJsonObject();
+        assertFalse(themes.getAsJsonArray("themes").isEmpty());
+        call("setActiveOverlay", "themeSelector");
+        assertTrue(call("homeTheme", "playSound").isJsonNull());
+        assertTrue(call("homeTheme", "selectTheme", "classic").isJsonNull());
+        JsonObject changed = event(bridge.drainEvents(), "data:homeTheme").getAsJsonObject();
+        assertEquals("classic", changed.get("themeId").getAsString());
+        assertEquals("classic", bridge.homeTheme().get("themeId").getAsString());
+        assertEquals("themeSelector", bridge.overlay(), "The original curtain owns closing after selection");
+        assertEquals("classic", payload(new MenuBridge(host), "homeTheme").get("themeId").getAsString());
+        assertTrue(bridge.dispatchNative("homeTheme", List.of("setBalloonHighscore", "12")) == null);
+        assertEquals(12, payload("homeTheme", "").getAsJsonObject().get("balloonHighscore").getAsInt());
+        call("homeTheme", "selectDefaultTheme");
+        assertEquals(HomeThemeCatalog.payload(object()).get("themeId"), payload("homeTheme", "").getAsJsonObject().get("themeId"));
+        assertError(call("homeTheme", "selectTheme", "missing"), "invalid_arguments");
+        assertError(call("homeTheme", "openWrapped"), "unavailable");
+    }
+
+    @Test void originalHomeSoundsPreserveTheirOperationAndDefaultToTheClickFallback() {
+        List<String> operations = List.of("playSound", "playSuccessSound", "playFailSound");
+        for (String operation : operations) assertTrue(call("homeTheme", operation).isJsonNull());
+        assertEquals(3, host.clicks);
+        List<String> played = new java.util.ArrayList<>();
+        host.homeSounds = played::add;
+        assertNull(bridge.dispatchNative("homeTheme", List.of("playSound")));
+        assertNull(bridge.dispatchNative("invoke", List.of("homeTheme", "playSuccessSound")));
+        assertTrue(call("homeTheme", "playFailSound").isJsonNull());
+        assertEquals(operations, played);
+        assertEquals(3, host.clicks, "A specific home sound must not also play the fallback");
+        assertNull(event(bridge.drainEvents(), "data:notification"));
+    }
+
+    @Test void hostPayloadsOverrideFpsFallbackAndAreDetachedForAnyArgument() {
+        JsonObject live = object("details", array(object("id", "coordinates", "enabled", true)));
+        JsonObject properties = object("x", 42);
+        host.payloads = (name, argument) -> name.equals("mods") ? live
+                : name.equals("hudModProperty") && argument.equals("coordinates") ? properties : null;
+        JsonObject result = payload("mods", "").getAsJsonObject();
+        assertEquals("coordinates", result.getAsJsonArray("details").get(0).getAsJsonObject().get("id").getAsString());
+        result.addProperty("mutated", true);
+        assertFalse(live.has("mutated"));
+        assertEquals(42, payload("hudModProperty", "coordinates").getAsJsonObject().get("x").getAsInt());
+        live.getAsJsonArray("details").get(0).getAsJsonObject().addProperty("enabled", false);
+        bridge.refresh();
+        assertNotNull(event(bridge.drainEvents(), "data:mods"));
+        assertEquals(140, payload("hudModProperty", "fps").getAsJsonObject().get("x").getAsInt());
+    }
+
+    @Test void localHostActionsRunBeforeUnavailableFallbacksAndRefreshTheirProviders() {
+        JsonObject local = object("colors", array());
+        host.payloads = (name, argument) -> name.equals("colors") ? local : null;
+        host.webAction = (provider, operation, args) -> {
+            if (!provider.equals("colors") || !operation.equals("add")) return false;
+            local.getAsJsonArray("colors").add(args.get(0).deepCopy());
+            args.remove(0);
+            return true;
+        };
+        payload("colors", "");
+        JsonArray original = array("add", "ff44aaff");
+        assertTrue(bridge.dispatch("colors", original).isJsonNull());
+        assertEquals(array("add", "ff44aaff"), original, "Host arguments must be detached");
+        assertEquals(array("ff44aaff"), event(bridge.drainEvents(), "data:colors").getAsJsonObject().get("colors"));
+        assertError(call("friends", "addFriend", "Player"), "unavailable");
+    }
+
+    @Test void homePollingDefersHiddenModulesAndSettingsEntryPublishesNativeEdits() {
+        JsonObject settings = object("features", object("FPS", array()));
+        JsonObject mods = object("details", array());
+        java.util.Map<String, Integer> reads = new java.util.HashMap<>();
+        host.payloads = (name, argument) -> {
+            reads.merge(name, 1, Integer::sum);
+            return name.equals("settings") ? settings : name.equals("mods") ? mods : null;
+        };
+        payload("settings", ""); payload("mods", ""); payload("homeTheme", "");
+        bridge.refresh();
+        bridge.drainEvents();
+        reads.clear();
+        settings.addProperty("nativeEdit", true);
+        mods.addProperty("nativeEdit", true);
+        bridge.refreshActive();
+        call("setActiveOverlay", "themeSelector");
+        bridge.refreshActive();
+        bridge.showLanguage();
+        bridge.refreshActive();
+        assertFalse(reads.containsKey("settings"));
+        assertFalse(reads.containsKey("mods"));
+        assertEquals(3, reads.get("homeTheme"));
+        assertNull(event(bridge.drainEvents(), "data:settings"));
+
+        bridge.showMods();
+        JsonArray events = bridge.drainEvents();
+        assertTrue(event(events, "data:settings").getAsJsonObject().get("nativeEdit").getAsBoolean());
+        assertTrue(event(events, "data:mods").getAsJsonObject().get("nativeEdit").getAsBoolean());
+        reads.clear();
+        bridge.refreshActive();
+        assertEquals(1, reads.get("settings"));
+        assertEquals(1, reads.get("mods"));
+    }
+
+    @Test void failedThemePersistenceKeepsSelectionAndPublishedStateUnchanged() {
+        payload("homeTheme", "");
+        payload("uiState", "");
+        JsonObject before = host.state.deepCopy();
+        host.failWrites = true;
+        JsonObject themeBefore = bridge.homeTheme();
+        assertError(call("homeTheme", "selectTheme", "classic"), "host_failure");
+        assertEquals(before, host.state);
+        assertEquals(themeBefore, bridge.homeTheme());
+        JsonArray events = bridge.drainEvents();
+        assertNull(event(events, "data:homeTheme"));
+        assertNull(event(events, "data:uiState"));
+        assertNull(event(events, "renderhud:persisted"));
+        assertNotNull(event(events, "data:notification"));
+        assertFalse(events.toString().contains("sensitive-path"));
+    }
+
+    @Test void refreshPersistsSeasonNormalizationAndDropsExpiredManualOverrides() {
+        host.state = object("homeTheme", "classic", "homeThemeAutomatic", "expired-season");
+        bridge = new MenuBridge(host);
+        payload("uiState", "");
+        bridge.refresh();
+        JsonObject normalized = HomeThemeCatalog.normalize(object());
+        assertEquals(normalized.get("homeTheme"), host.state.get("homeTheme"));
+        assertEquals(normalized.get("homeThemeAutomatic"), host.state.get("homeThemeAutomatic"));
+        assertEquals(HomeThemeCatalog.payload(object()).get("themeId"), bridge.homeTheme().get("themeId"));
+        assertNotNull(event(bridge.drainEvents(), "data:uiState"));
+        bridge.refresh();
+        assertTrue(bridge.drainEvents().isEmpty());
+    }
+
+    @Test void originalColorFavoritesStayLocalPersistChromaAndBoundThePalette() {
+        payload("colors", "");
+        String selected = "{\"hue\":0.25,\"saturation\":0.8,\"brightness\":0.9,\"opacity\":0.5,"
+                + "\"chroma\":{\"chroma\":true,\"chromaSpeed\":23,\"chromaType\":\"WAVE\"}}";
+        assertNull(bridge.dispatchNative("colors", List.of("add", selected)));
+        JsonObject changed = event(bridge.drainEvents(), "data:colors").getAsJsonObject();
+        JsonObject favorite = changed.getAsJsonArray("colors").get(0).getAsJsonObject();
+        assertEquals(23, favorite.getAsJsonObject("chroma").getAsJsonObject("chromaSpeed").get("value").getAsInt());
+        assertTrue(favorite.getAsJsonObject("chroma").getAsJsonObject("chroma").get("value").getAsBoolean());
+        assertEquals(changed, payload(new MenuBridge(host), "colors"));
+        call("colors", "remove", selected);
+        assertTrue(payload("colors", "").getAsJsonObject().getAsJsonArray("colors").isEmpty());
+        for (int i = 0; i < 13; i++) assertTrue(call("colors", "add", "{\"hex\":\"ff0000"
+                + String.format(java.util.Locale.ROOT, "%02x", i) + "\"}").isJsonNull());
+        JsonArray favorites = payload("colors", "").getAsJsonObject().getAsJsonArray("colors");
+        assertEquals(12, favorites.size());
+        assertEquals("ff000001", favorites.get(0).getAsJsonObject().get("hex").getAsString());
+        host.failWrites = true;
+        bridge.drainEvents();
+        assertError(call("colors", "add", "{\"hex\":\"ff44aaff\"}"), "host_failure");
+        assertEquals(favorites, payload("colors", "").getAsJsonObject().get("colors"));
+        JsonArray events = bridge.drainEvents();
+        assertNull(event(events, "data:colors"));
+        assertNull(event(events, "renderhud:persisted"));
+    }
+
+    @Test void handledHostSettingsActionsRefreshLivePayloadsAndEmitTheOriginalOwnerOption() {
+        JsonObject option = object("id", "visible", "value", true, "children", array());
+        JsonObject liveSettings = object("general", array(), "features", object("COORDINATES",
+                array(object("id", "display", "children", array(option)))));
+        JsonObject liveMods = object("details", array(object("id", "coordinates", "enabled", true)));
+        host.payloads = (name, argument) -> name.equals("settings") ? liveSettings : name.equals("mods") ? liveMods : null;
+        host.webAction = (provider, operation, args) -> {
+            if (!provider.equals("settings") || !operation.equals("update")) return false;
+            assertEquals(array("FEATURE", "visible", "false", "COORDINATES"), args);
+            option.addProperty("value", false);
+            liveMods.getAsJsonArray("details").get(0).getAsJsonObject().addProperty("enabled", false);
+            return true;
+        };
+        payload("settings", ""); payload("mods", "");
+        assertTrue(call("invoke", "settings", "update", "FEATURE", "visible", "false", "COORDINATES").isJsonNull());
+        assertEquals(0, host.hudWrites);
+        JsonArray events = bridge.drainEvents();
+        assertNotNull(event(events, "data:settings"));
+        assertNotNull(event(events, "data:mods"));
+        JsonObject updated = event(events, "option:update").getAsJsonArray().get(0).getAsJsonObject();
+        assertEquals("COORDINATES", updated.get("id").getAsString());
+        assertEquals("visible", updated.getAsJsonObject("option").get("id").getAsString());
+        assertFalse(updated.getAsJsonObject("option").get("value").getAsBoolean());
+        liveMods.getAsJsonArray("details").get(0).getAsJsonObject().addProperty("featureId", "COORDINATES");
+        bridge.showModuleSettings("coordinates");
+        assertEquals("COORDINATES", bridge.bootstrap().getAsJsonObject("overlay").getAsJsonObject("params").get("featureId").getAsString());
+    }
+
     @Test void installedFpsIsTheOnlyModAndBothOriginalSettingsScopesAreComplete() {
         JsonArray mods = payload("mods", "").getAsJsonObject().getAsJsonArray("details");
         assertEquals(1, mods.size());

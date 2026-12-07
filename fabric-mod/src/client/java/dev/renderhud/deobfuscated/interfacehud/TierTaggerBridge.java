@@ -55,7 +55,8 @@ public final class TierTaggerBridge extends HudBridge {
     TierTaggerBridge() { super("tier-tagger", TierTagger.ID); rebuild(); syncOptions(); }
     private void rebuild() {
         var metadata = new TierData.Metadata(28, id -> { int ordinal = VERSIONS.indexOf(id); return ordinal < 0 ? OptionalInt.empty() : OptionalInt.of(ordinal); }, 28, LOG::info);
-        metadata.initialize(ignored -> Files.isRegularFile(metadataFile) ? Files.readString(metadataFile, StandardCharsets.UTF_8) : null,
+        // The local provider file is optional. Leave the empty metadata model intact when absent.
+        if (Files.exists(metadataFile)) metadata.initialize(ignored -> Files.readString(metadataFile, StandardCharsets.UTF_8),
                 failure -> LOG.error("Cannot read local tier metadata {}", metadataFile, failure));
         var providers = new EnumMap<TierData.Source, TierData.Provider>(TierData.Source.class);
         Path profileRoot = dataRoot;

@@ -1,0 +1,8 @@
+PASS: exhaustive channel rounding, padded rows, borrowed ownership/locking, snapshot stability and actual NativeImage parity
+CPU BENCHMARK Java=21.0.11 surface=1920x1001 warmup=30 samples=80 (no native renderer / GL upload)
+mostly-transparent clone+setColorArgb: median=4.728ms p95=7.173ms mean=5.254ms allocated=7687976 bytes/frame
+mostly-transparent borrow+NativeImage.apply+lookup: median=3.743ms p95=7.075ms mean=4.432ms allocated=432 bytes/frame
+translucent clone+setColorArgb: median=14.933ms p95=26.923ms mean=15.570ms allocated=7687976 bytes/frame
+translucent borrow+NativeImage.apply+lookup: median=8.742ms p95=19.198ms mean=9.094ms allocated=432 bytes/frame
+opaque clone+setColorArgb: median=4.168ms p95=5.779ms mean=4.479ms allocated=7687976 bytes/frame
+opaque borrow+NativeImage.apply+lookup: median=3.635ms p95=5.967ms mean=4.225ms allocated=432 bytes/frame

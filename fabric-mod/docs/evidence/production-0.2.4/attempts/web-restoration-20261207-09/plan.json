@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "minimumScreenshots": 26,
+  "coverage": "Original home/theme selector/curtain, two local themes, actual options screen; explicit web adapter contracts for settings registry, numbers/drafts/disk reload/toggle/reset, FPS/Inventory/Slot Binding; language, GUI scale/window resize; default translucent native MODS cards, FPS/Inventory settings and Escape back to original home",
+  "steps": [
+    {
+      "id": "original-home-ready",
+      "type": "wait",
+      "js": "!!window.lunar && document.body.innerText.includes('Singleplayer')",
+      "timeoutMs": 90000,
+      "critical": true
+    },
+    {
+      "id": "restored-world-settings-after-startup",
+      "type": "host",
+      "action": "worldStartupSettings",
+      "critical": true
+    },
+    {
+      "id": "install-read-only-dom-probes",
+      "type": "eval",
+      "js": "(() => {\n    const visible = e => { const r=e.getBoundingClientRect(),s=getComputedStyle(e); return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'; };\n    const nodes = () => [...document.querySelectorAll('*')].filter(visible);\n    const payload = async name => JSON.parse(await lunar.requestPayload(name,''));\n    const walk = list => (list||[]).flatMap(o=>[o,...walk(o.children)]);\n    const pageTitles = () => nodes().filter(e=>!e.children.length&&getComputedStyle(e).fontSize==='24px').map(e=>e.textContent.trim());\n    const summary = () => ({passed:true,viewport:{width:innerWidth,height:innerHeight},bodyScrollWidth:document.body.scrollWidth,\n      text:document.body.innerText.slice(0,16000),pageTitles:pageTitles(),fonts:document.fonts?document.fonts.status:'unavailable',\n       domRoots:[...document.body.children].map(e=>({tag:e.tagName,id:e.id,children:e.children.length})),\n       inputControls:[...document.querySelectorAll('input')].filter(visible).map(e=>({type:e.type,value:e.value,\n         placeholder:e.placeholder,ariaLabel:e.getAttribute('aria-label'),ariaInvalid:e.getAttribute('aria-invalid'),\n         valid:e.checkValidity(),background:getComputedStyle(e).backgroundColor,parentText:e.parentElement.innerText})),\n      brokenVisibleImages:[...document.images].filter(visible).filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src')),\n      curtainPanels:nodes().filter(e=>getComputedStyle(e).backgroundImage.includes('curtains.png')).map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,transform:getComputedStyle(e).transform}})});\n    const elementPoint = (e,text) => { if(!e)throw Error('No visible original DOM target: '+text);\n       e.scrollIntoView({block:'center',inline:'nearest'});\n       const r=e.getBoundingClientRect();if(r.right<0||r.bottom<0||r.x>=innerWidth||r.y>=innerHeight)throw Error('DOM target is outside viewport');\n       return{x:Math.max(1,Math.min(innerWidth-1,r.x+r.width/2)),y:Math.max(1,Math.min(innerHeight-1,r.y+r.height/2)),text,tag:e.tagName}; };\n    const point = text => elementPoint(nodes().reverse().find(e=>e.textContent.trim()===text),text);\n    const groupPoint = name => {\n      const leaves=nodes().filter(e=>!e.children.length),isView=e=>/^View [0-9]+ settings$/.test(e.textContent.trim());\n      const named=e=>e&&[e,...e.querySelectorAll('*')].some(n=>!n.children.length&&n.textContent.trim()===name);\n      for(const leaf of leaves.filter(isView))for(let p=leaf.parentElement;p&&p!==document.body;p=p.parentElement){\n        if([...p.querySelectorAll('*')].filter(e=>!e.children.length&&isView(e)).length>1)break;\n        if(named(p)||named(p.previousElementSibling))return elementPoint(leaf,name+' settings');\n      }\n      throw Error('No original View button for group: '+name);\n    };\n    const page = name => ({...summary(),passed:pageTitles().includes(name),expectedPage:name});\n    const numberInput = label => [...document.querySelectorAll('input')].find(e=>e.getAttribute('aria-label')===label);\n    const numberState = label => {\n      const input=numberInput(label);if(!input)return {label,mounted:false,valid:false};\n      const errorClasses=[...input.parentElement.classList].filter(c=>/-error-true$/.test(c));\n      return {label,mounted:true,value:input.value,ariaInvalid:input.getAttribute('aria-invalid'),errorClasses,\n        valid:input.getAttribute('aria-invalid')==='false'&&errorClasses.length===0};\n    };\n    const editNumber = (label,value,commit=true) => {\n      const input=numberInput(label);if(!input)throw Error('No labeled original input: '+label);\n      input.focus();Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,String(value));\n      input.dispatchEvent(new Event('input',{bubbles:true}));if(commit)input.blur();\n      return {input:'programmatic native value setter + original input/focusout handlers',label,value,commit};\n    };\n    const numberPage = async name => {\n      const result=page(name),settings=await payload('settings'),feature=__webQa.fps.featureId||'FPS';\n      const group=walk(settings.features[feature]).find(o=>o.name===name&&o.type==='category');\n      const expected=(group?.children||[]).filter(o=>o.nativeKind==='NUMBER'&&!o.isHidden).map(o=>o.name);\n      result.expectedNumberLabels=expected;result.missingNumberLabels=expected.filter(label=>!document.body.innerText.includes(label));\n      result.numberControls=expected.map(numberState);\n      result.passed=result.passed&&expected.length>0&&result.missingNumberLabels.length===0&&result.numberControls.every(c=>c.valid);return result;\n    };\n    window.__webQa={visible,nodes,payload,walk,summary,point,groupPoint,pageTitles,page,numberPage,numberInput,numberState,editNumber}; return {installed:true,input:'programmatic synthetic; original DOM unmodified'};\n  })()",
+      "critical": true
+    },
+    {
+      "id": "choose-current-local-themes",
+      "type": "eval",
+      "js": "(async()=>{\n    const p=await __webQa.payload('homeTheme'),themes=p.themes||[];\n    const first=themes.find(t=>t.id==='bedrock')||themes.find(t=>t.id==='classic')||themes.find(t=>t.id!==p.themeId);\n    const second=themes.find(t=>t.id==='spring'&&t.id!==first?.id)||themes.find(t=>t.id==='japan'&&t.id!==first?.id)\n      ||themes.find(t=>t.id==='classic'&&t.id!==first?.id)||themes.find(t=>t.id!==first?.id&&t.id!==p.themeId)||themes.find(t=>t.id!==first?.id);\n    if(!first||!second||first.id===second.id)throw Error('Two distinct locally available themes are required');\n    __webQa.themeOne=first;__webQa.themeTwo=second;\n    return {initial:{themeId:p.themeId,selection:p.selection,automatic:p.automatic},available:themes.map(t=>({id:t.id,name:t.name})),first,second};\n  })()",
+      "critical": true
+    },
+    {
+      "id": "01-home-wide",
+      "type": "capture",
+      "js": "__webQa.summary()",
+      "settleMs": 500
+    },
+    {
+      "id": "open-original-theme-selector",
+      "type": "eval",
+      "js": "lunar.setActiveOverlay('themeSelector').then(()=>true)"
+    },
+    {
+      "id": "theme-selector-mounted",
+      "type": "wait",
+      "js": "document.body.innerText.includes('Select Theme')&&document.body.innerText.includes(__webQa.themeOne.name)"
+    },
+    {
+      "id": "02-theme-selector-wide",
+      "type": "capture",
+      "js": "__webQa.summary()",
+      "settleMs": 500
+    },
+    {
+      "id": "select-theme-one-original-card",
+      "type": "click",
+      "js": "__webQa.point(__webQa.themeOne.name)"
+    },
+    {
+      "id": "03-curtain-theme-one",
+      "type": "capture",
+      "js": "(()=>{const s=__webQa.summary();s.selectedTheme=__webQa.themeOne;s.passed=s.curtainPanels.some(r=>r.x<innerWidth&&r.x+r.width>0);return s})()",
+      "settleMs": 550
+    },
+    {
+      "id": "theme-one-selected-after-curtain",
+      "type": "wait",
+      "js": "__webQa.payload('homeTheme').then(p=>p.themeId===__webQa.themeOne.id&&__webQa.summary().curtainPanels.length===0)",
+      "timeoutMs": 15000
+    },
+    {
+      "id": "close-selector-theme-one",
+      "type": "eval",
+      "js": "lunar.hideOverlay().then(()=>true)"
+    },
+    {
+      "id": "04-home-theme-one",
+      "type": "capture",
+      "js": "__webQa.payload('homeTheme').then(theme=>({...__webQa.summary(),theme}))",
+      "settleMs": 500
+    },
+    {
+      "id": "open-selector-second-theme",
+      "type": "eval",
+      "js": "lunar.setActiveOverlay('themeSelector').then(()=>true)"
+    },
+    {
+      "id": "second-selector-mounted",
+      "type": "wait",
+      "js": "document.body.innerText.includes('Select Theme')&&document.body.innerText.includes(__webQa.themeTwo.name)"
+    },
+    {
+      "id": "select-theme-two-original-card",
+      "type": "click",
+      "js": "__webQa.point(__webQa.themeTwo.name)"
+    },
+    {
+      "id": "05-curtain-theme-two",
+      "type": "capture",
+      "js": "(()=>{const s=__webQa.summary();s.selectedTheme=__webQa.themeTwo;s.passed=s.curtainPanels.some(r=>r.x<innerWidth&&r.x+r.width>0);return s})()",
+      "settleMs": 550
+    },
+    {
+      "id": "theme-two-selected-after-curtain",
+      "type": "wait",
+      "js": "__webQa.payload('homeTheme').then(p=>p.themeId===__webQa.themeTwo.id&&__webQa.summary().curtainPanels.length===0)"
+    },
+    {
+      "id": "close-selector-theme-two",
+      "type": "eval",
+      "js": "lunar.hideOverlay().then(()=>true)"
+    },
+    {
+      "id": "06-home-theme-two",
+      "type": "capture",
+      "js": "__webQa.payload('homeTheme').then(theme=>({...__webQa.summary(),theme}))",
+      "settleMs": 500
+    },
+    {
+      "id": "original-options-callback",
+      "type": "eval",
+      "js": "(()=>{lunar.onClick('gui.components.btnOptions');return true})()"
+    },
+    {
+      "id": "vanilla-options-screen",
+      "type": "screen",
+      "contains": "OptionsScreen"
+    },
+    {
+      "id": "07-minecraft-options",
+      "type": "capture",
+      "settleMs": 600
+    },
+    {
+      "id": "return-from-options",
+      "type": "host",
+      "action": "home"
+    },
+    {
+      "id": "home-returned-from-options",
+      "type": "wait",
+      "js": "document.body.innerText.includes('Singleplayer')"
+    },
+    {
+      "id": "open-original-mods-route",
+      "type": "host",
+      "action": "webModsAdapter"
+    },
+    {
+      "id": "original-mods-ready",
+      "type": "wait",
+      "js": "/FPS/i.test(document.body.innerText)&&/Inventory/i.test(document.body.innerText)"
+    },
+    {
+      "id": "08-original-mods",
+      "type": "capture",
+      "js": "__webQa.summary()",
+      "settleMs": 500
+    },
+    {
+      "id": "settings-registry-hierarchy",
+      "type": "assert",
+      "js": "(async()=>{\n    const [mods,settings]=await Promise.all([__webQa.payload('mods'),__webQa.payload('settings')]);\n    const features=settings.features||{},owners=Object.keys(features),details=__webQa.walk(mods.details||[]);\n    const trees=owners.map(id=>({id,nodes:__webQa.walk(features[id])}));\n    const duplicates=trees.filter(t=>new Set(t.nodes.map(o=>o.id)).size!==t.nodes.length).map(t=>t.id);\n    const exportedNodes=trees.reduce((n,t)=>n+t.nodes.filter(o=>o.type!=='category').length,0),options=settings.optionCount;\n    __webQa.registry={owners:owners.length,options,exportedNodes,duplicates,detailCount:details.length};\n    __webQa.details=details;\n    __webQa.fps=details.find(o=>o.id==='fps'||o.featureId==='FPS'||/^FPS/.test(o.name));\n    return {passed:owners.length>=99&&options>=3867&&exportedNodes>=options&&duplicates.length===0&&!!__webQa.fps,\n      owners:owners.length,options,exportedNodes,duplicates,detailCount:details.length,featureIds:owners,fps:__webQa.fps};\n  })()"
+    },
+    {
+      "id": "open-fps-original-page",
+      "type": "host",
+      "action": "webModuleAdapter",
+      "module": "fps"
+    },
+    {
+      "id": "fps-page-mounted",
+      "type": "wait",
+      "js": "__webQa.pageTitles().includes(__webQa.fps.name)&&/settings|General|GENERAL/i.test(document.body.innerText)"
+    },
+    {
+      "id": "09-fps-original-settings",
+      "type": "capture",
+      "js": "__webQa.page(__webQa.fps.name)",
+      "settleMs": 500
+    },
+    {
+      "id": "open-fps-hud-original-control",
+      "type": "click",
+      "js": "__webQa.groupPoint('Hud')"
+    },
+    {
+      "id": "fps-hud-controls-mounted",
+      "type": "wait",
+      "js": "__webQa.pageTitles().includes('Hud')&&/shadow/i.test(document.body.innerText)"
+    },
+    {
+      "id": "09b-fps-hud-controls",
+      "type": "capture",
+      "js": "__webQa.numberPage('Hud')",
+      "settleMs": 500
+    },
+    {
+      "id": "scroll-fps-hud-original-panel",
+      "type": "eval",
+      "js": "(()=>{const input=__webQa.numberInput('Position Grid Factor');if(!input)throw Error('Missing lower FPS field');input.scrollIntoView({block:'end'});return {scrolledTo:input.getAttribute('aria-label')}})()"
+    },
+    {
+      "id": "09c-fps-hud-controls-lower",
+      "type": "capture",
+      "js": "__webQa.numberPage('Hud')",
+      "settleMs": 500
+    },
+    {
+      "id": "number-invalid-draft-in-original-input",
+      "type": "eval",
+      "js": "(async()=>{\n    const s=await __webQa.payload('settings'),feature=__webQa.fps.featureId||'FPS';\n    const group=__webQa.walk(s.features[feature]).find(o=>o.name==='Hud'&&o.type==='category');\n    const o=(group?.children||[]).find(o=>o.nativeKind==='NUMBER'&&!o.isHidden&&o.enabled!==false&&String(o.value).trim()!==''&&Number.isFinite(Number(o.value)));\n    if(!o)throw Error('No editable FPS number');\n    const before=Number(o.value),step=o.step>0?o.step:1,up=before+step,down=before-step;\n    const changed=o.hasRange===false||!Number.isFinite(o.max)||up<=o.max?up:down;\n    if(changed===before||(o.hasRange!==false&&Number.isFinite(o.min)&&changed<o.min))throw Error('No alternate number in range');\n    __webQa.numberEdit={feature,id:o.id,name:o.name,before:o.value,changed};\n    return {...__webQa.numberEdit,...__webQa.editNumber(o.name,'not-a-number',false)};\n  })()"
+    },
+    {
+      "id": "number-invalid-draft-feedback",
+      "type": "wait",
+      "js": "(async()=>{\n    const edit=__webQa.numberEdit,state=__webQa.numberState(edit.name),s=await __webQa.payload('settings');\n    return state.ariaInvalid==='true'&&state.errorClasses.length>0&&__webQa.walk(s.features[edit.feature]).find(o=>o.id===edit.id).value===edit.before;\n  })()"
+    },
+    {
+      "id": "number-valid-edit-in-original-input",
+      "type": "eval",
+      "js": "__webQa.editNumber(__webQa.numberEdit.name,__webQa.numberEdit.changed)"
+    },
+    {
+      "id": "number-valid-edit-saved",
+      "type": "wait",
+      "js": "(async()=>{\n    const edit=__webQa.numberEdit,s=await __webQa.payload('settings');\n    return __webQa.numberState(edit.name).valid&&Number(__webQa.walk(s.features[edit.feature]).find(o=>o.id===edit.id).value)===edit.changed;\n  })()"
+    },
+    {
+      "id": "fps-number-actual-disk-reload",
+      "type": "reloadPortable",
+      "module": "fps"
+    },
+    {
+      "id": "reopen-fps-after-number-disk-reload",
+      "type": "host",
+      "action": "webModuleAdapter",
+      "module": "fps"
+    },
+    {
+      "id": "fps-owner-after-number-reload",
+      "type": "wait",
+      "js": "__webQa.pageTitles().includes(__webQa.fps.name)"
+    },
+    {
+      "id": "reopen-fps-hud-after-number-reload",
+      "type": "click",
+      "js": "__webQa.groupPoint('Hud')"
+    },
+    {
+      "id": "number-survives-disk-and-remount",
+      "type": "wait",
+      "js": "(async()=>{\n    const edit=__webQa.numberEdit,s=await __webQa.payload('settings'),state=__webQa.numberState(edit.name);\n    return __webQa.pageTitles().includes('Hud')&&state.valid&&Number(state.value)===edit.changed&&Number(__webQa.walk(s.features[edit.feature]).find(o=>o.id===edit.id).value)===edit.changed;\n  })()"
+    },
+    {
+      "id": "restore-number-through-original-input",
+      "type": "eval",
+      "js": "__webQa.editNumber(__webQa.numberEdit.name,__webQa.numberEdit.before)"
+    },
+    {
+      "id": "number-restored-and-valid",
+      "type": "wait",
+      "js": "__webQa.payload('settings').then(s=>__webQa.numberState(__webQa.numberEdit.name).valid&&__webQa.walk(s.features[__webQa.numberEdit.feature]).find(o=>o.id===__webQa.numberEdit.id).value===__webQa.numberEdit.before)"
+    },
+    {
+      "id": "back-from-fps-hud-controls",
+      "type": "key",
+      "key": 256
+    },
+    {
+      "id": "fps-owner-returned-from-hud",
+      "type": "wait",
+      "js": "__webQa.pageTitles().includes(__webQa.fps.name)"
+    },
+    {
+      "id": "representative-toggle-through-original-bridge",
+      "type": "eval",
+      "js": "(async()=>{\n    const s=await __webQa.payload('settings'),f=__webQa.fps.featureId||'FPS';\n    const o=__webQa.walk(s.features[f]).find(o=>o.id==='textShadow')||__webQa.walk(s.features[f]).find(o=>o.type==='toggle'&&typeof o.value==='boolean'&&o.id!=='enabled');\n    if(!o)throw Error('No original boolean widget in FPS tree');\n    __webQa.edited={feature:f,id:o.id,before:o.value,changed:!o.value,default:o.default};\n    const response=await lunar.invoke('settings','update','FEATURE',o.id,String(!o.value),f);\n    if(response&&response.ok===false)throw Error(JSON.stringify(response));return __webQa.edited;\n  })()"
+    },
+    {
+      "id": "toggle-value-propagated",
+      "type": "wait",
+      "js": "__webQa.payload('settings').then(s=>__webQa.walk(s.features[__webQa.edited.feature]).find(o=>o.id===__webQa.edited.id).value===__webQa.edited.changed)"
+    },
+    {
+      "id": "fps-actual-disk-reload",
+      "type": "reloadPortable",
+      "module": "fps"
+    },
+    {
+      "id": "reopen-fps-after-codec-reload",
+      "type": "host",
+      "action": "webModuleAdapter",
+      "module": "fps"
+    },
+    {
+      "id": "fps-toggle-survives-reload",
+      "type": "wait",
+      "js": "__webQa.payload('settings').then(s=>__webQa.walk(s.features[__webQa.edited.feature]).find(o=>o.id===__webQa.edited.id).value===__webQa.edited.changed)"
+    },
+    {
+      "id": "reset-through-original-settings-action",
+      "type": "eval",
+      "js": "lunar.invoke('settings','reset','FEATURE',__webQa.edited.id,__webQa.edited.feature).then(()=>true)"
+    },
+    {
+      "id": "reset-owner-default-propagated",
+      "type": "wait",
+      "js": "__webQa.payload('settings').then(s=>{const o=__webQa.walk(s.features[__webQa.edited.feature]).find(o=>o.id===__webQa.edited.id);return JSON.stringify(o.value)===JSON.stringify(o.default)})"
+    },
+    {
+      "id": "10-fps-reset-and-reload",
+      "type": "capture",
+      "js": "__webQa.page(__webQa.fps.name)",
+      "settleMs": 500
+    },
+    {
+      "id": "back-from-fps-original-page",
+      "type": "key",
+      "key": 256
+    },
+    {
+      "id": "escape-returned-to-module-list",
+      "type": "wait",
+      "js": "__webQa.pageTitles().includes('Mods Settings')"
+    },
+    {
+      "id": "inventory-original-route",
+      "type": "host",
+      "action": "webModuleAdapter",
+      "module": "inventory-mod"
+    },
+    {
+      "id": "inventory-settings-mounted",
+      "type": "wait",
+      "js": "__webQa.pageTitles().includes(__webQa.details.find(d=>d.id==='inventory-mod').name)&&/Slot|slot|settings/i.test(document.body.innerText)"
+    },
+    {
+      "id": "11-inventory-original-settings",
+      "type": "capture",
+      "js": "__webQa.page(__webQa.details.find(d=>d.id==='inventory-mod').name)",
+      "settleMs": 500
+    },
+    {
+      "id": "open-inventory-slot-binding-group",
+      "type": "click",
+      "js": "__webQa.groupPoint('Slot Binding')"
+    },
+    {
+      "id": "inventory-slot-binding-controls-mounted",
+      "type": "wait",
+      "js": "__webQa.pageTitles().includes('Slot Binding')"
+    },
+    {
+      "id": "11b-inventory-slot-binding-controls",
+      "type": "capture",
+      "js": "__webQa.page('Slot Binding')",
+      "settleMs": 500
+    },
+    {
+      "id": "back-from-inventory-slot-binding-group",
+      "type": "key",
+      "key": 256
+    },
+    {
+      "id": "inventory-owner-returned-from-group",
+      "type": "wait",
+      "js": "__webQa.pageTitles().includes(__webQa.details.find(d=>d.id==='inventory-mod').name)"
+    },
+    {
+      "id": "inventory-child-slot-binding",
+      "type": "host",
+      "action": "webModuleAdapter",
+      "module": "slot-binding"
+    },
+    {
+      "id": "slot-binding-settings-mounted",
+      "type": "wait",
+      "js": "__webQa.pageTitles().includes(__webQa.details.find(d=>d.id==='slot-binding').name)"
+    },
+    {
+      "id": "12-slot-binding-original-settings",
+      "type": "capture",
+      "js": "__webQa.page(__webQa.details.find(d=>d.id==='slot-binding').name)",
+      "settleMs": 500
+    },
+    {
+      "id": "open-slot-binding-general-group",
+      "type": "click",
+      "js": "__webQa.groupPoint('General')"
+    },
+    {
+      "id": "slot-binding-general-controls-mounted",
+      "type": "wait",
+      "js": "__webQa.pageTitles().includes('General')"
+    },
+    {
+      "id": "12b-slot-binding-general-controls",
+      "type": "capture",
+      "js": "__webQa.page('General')",
+      "settleMs": 500
+    },
+    {
+      "id": "back-from-slot-binding-general-group",
+      "type": "key",
+      "key": 256
+    },
+    {
+      "id": "slot-binding-owner-returned-from-group",
+      "type": "wait",
+      "js": "__webQa.pageTitles().includes(__webQa.details.find(d=>d.id==='slot-binding').name)"
+    },
+    {
+      "id": "return-home-for-language",
+      "type": "host",
+      "action": "home"
+    },
+    {
+      "id": "original-language-route",
+      "type": "host",
+      "action": "language"
+    },
+    {
+      "id": "original-language-mounted",
+      "type": "wait",
+      "js": "/Language|Languages/.test(document.body.innerText)&&/Selected/.test(document.body.innerText)"
+    },
+    {
+      "id": "13-language-original",
+      "type": "capture",
+      "js": "__webQa.summary()",
+      "settleMs": 500
+    },
+    {
+      "id": "select-installed-russian-language",
+      "type": "eval",
+      "js": "lunar.invoke('language','selectLanguage','ru_ru').then(()=>true)"
+    },
+    {
+      "id": "installed-russian-language-live",
+      "type": "wait",
+      "js": "__webQa.payload('language').then(p=>p.active==='ru_ru')",
+      "timeoutMs": 45000,
+      "settleMs": 2000
+    },
+    {
+      "id": "14-language-russian",
+      "type": "capture",
+      "js": "__webQa.summary()",
+      "settleMs": 500
+    },
+    {
+      "id": "restore-english-for-responsive-scenes",
+      "type": "eval",
+      "js": "lunar.invoke('language','selectLanguage','en_us').then(()=>true)"
+    },
+    {
+      "id": "english-language-live",
+      "type": "wait",
+      "js": "__webQa.payload('language').then(p=>p.active==='en_us')",
+      "timeoutMs": 45000,
+      "settleMs": 1500
+    },
+    {
+      "id": "home-before-resize",
+      "type": "host",
+      "action": "home"
+    },
+    {
+      "id": "set-gui-scale-three",
+      "type": "guiScale",
+      "value": 3
+    },
+    {
+      "id": "resize-768-window",
+      "type": "resize",
+      "width": 768,
+      "height": 768
+    },
+    {
+      "id": "original-viewport-768",
+      "type": "wait",
+      "js": "innerWidth===768",
+      "settleMs": 700
+    },
+    {
+      "id": "15-home-768",
+      "type": "capture",
+      "js": "__webQa.summary()",
+      "settleMs": 500
+    },
+    {
+      "id": "mods-at-768",
+      "type": "host",
+      "action": "webModsAdapter"
+    },
+    {
+      "id": "mods-768-mounted",
+      "type": "wait",
+      "js": "/Inventory/i.test(document.body.innerText)"
+    },
+    {
+      "id": "16-mods-768",
+      "type": "capture",
+      "js": "__webQa.summary()",
+      "settleMs": 500
+    },
+    {
+      "id": "home-before-375",
+      "type": "host",
+      "action": "home"
+    },
+    {
+      "id": "resize-375-window",
+      "type": "resize",
+      "width": 375,
+      "height": 700
+    },
+    {
+      "id": "original-viewport-375",
+      "type": "wait",
+      "js": "innerWidth===375",
+      "settleMs": 700
+    },
+    {
+      "id": "17-home-375",
+      "type": "capture",
+      "js": "__webQa.summary()",
+      "settleMs": 500
+    },
+    {
+      "id": "mods-at-375",
+      "type": "host",
+      "action": "webModsAdapter"
+    },
+    {
+      "id": "mods-375-mounted",
+      "type": "wait",
+      "js": "/Inventory/i.test(document.body.innerText)"
+    },
+    {
+      "id": "18-mods-375",
+      "type": "capture",
+      "js": "__webQa.summary()",
+      "settleMs": 500
+    },
+    {
+      "id": "return-original-wide-window",
+      "type": "resize",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "id": "restore-gui-scale-two",
+      "type": "guiScale",
+      "value": 2
+    },
+    {
+      "id": "final-home-route",
+      "type": "host",
+      "action": "home"
+    },
+    {
+      "id": "final-home-ready",
+      "type": "wait",
+      "js": "innerWidth===1440&&document.body.innerText.includes('Singleplayer')",
+      "settleMs": 700
+    },
+    {
+      "id": "19-home-returned",
+      "type": "capture",
+      "js": "__webQa.summary()",
+      "settleMs": 500
+    },
+    {
+      "id": "open-default-translucent-mods",
+      "type": "eval",
+      "js": "(()=>{lunar.onClick('gui.components.btnMenu');return true})()"
+    },
+    {
+      "id": "default-mods-is-native",
+      "type": "screen",
+      "contains": "LunarModsScreen"
+    },
+    {
+      "id": "20-default-lunar-mods-cards",
+      "type": "capture",
+      "settleMs": 700
+    },
+    {
+      "id": "open-default-fps-settings",
+      "type": "host",
+      "action": "module",
+      "module": "fps"
+    },
+    {
+      "id": "default-fps-is-native",
+      "type": "screen",
+      "contains": "LunarModsScreen"
+    },
+    {
+      "id": "21-default-fps-settings",
+      "type": "capture",
+      "settleMs": 500
+    },
+    {
+      "id": "back-from-default-fps",
+      "type": "key",
+      "key": 256
+    },
+    {
+      "id": "default-mods-after-fps",
+      "type": "screen",
+      "contains": "LunarModsScreen"
+    },
+    {
+      "id": "open-default-inventory-settings",
+      "type": "host",
+      "action": "module",
+      "module": "inventory-mod"
+    },
+    {
+      "id": "default-inventory-is-native",
+      "type": "screen",
+      "contains": "LunarModsScreen"
+    },
+    {
+      "id": "22-default-inventory-settings",
+      "type": "capture",
+      "settleMs": 500
+    },
+    {
+      "id": "back-from-default-inventory",
+      "type": "key",
+      "key": 256
+    },
+    {
+      "id": "close-default-mods-to-web-home",
+      "type": "key",
+      "key": 256
+    },
+    {
+      "id": "default-mods-parent-preserved",
+      "type": "screen",
+      "contains": "LunarMenuScreen"
+    },
+    {
+      "id": "web-home-after-native-mods",
+      "type": "wait",
+      "js": "document.body.innerText.includes('Singleplayer')"
+    }
+  ]
+}

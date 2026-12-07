@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "minimumScreenshots": 1,
+  "coverage": "Dedicated 1920x1001 Christmas home animation requestAnimationFrame cadence after warmup; no gameplay or physical input claim",
+  "steps": [
+    {"id":"home-ready","type":"wait","js":"!!window.lunar && document.body.innerText.includes('Singleplayer')","timeoutMs":90000,"critical":true},
+    {"id":"set-user-window-size","type":"resize","width":1920,"height":1001},
+    {"id":"home-viewport-ready","type":"wait","js":"innerWidth===1920 && innerHeight===1001","settleMs":1500,"critical":true},
+    {"id":"snow-warmup","type":"delay","settleMs":4000},
+    {"id":"begin-animation-cadence","type":"eval","js":"(()=>{const q=window.__snowQa={started:performance.now(),samples:[],finished:false};let last=0;function frame(){const now=performance.now();if(last)q.samples.push(now-last);last=now;if(now-q.started<8000)requestAnimationFrame(frame);else q.finished=true;}requestAnimationFrame(frame);return {started:true,clock:'performance.now',driver:'original document requestAnimationFrame',durationMs:8000};})()"},
+    {"id":"animation-measurement-complete","type":"wait","js":"window.__snowQa.finished","settleMs":8500,"timeoutMs":20000},
+    {"id":"01-christmas-snow-cadence","type":"capture","settleMs":200,"js":"(async()=>{const samples=__snowQa.samples,sorted=[...samples].sort((a,b)=>a-b),mean=samples.reduce((a,b)=>a+b,0)/samples.length;return {passed:samples.length>20,viewport:{width:innerWidth,height:innerHeight},theme:JSON.parse(await lunar.requestPayload('homeTheme','')),measurement:'Actual original-document requestAnimationFrame callbacks; timings include native update/render and Minecraft frame cadence',samples:samples.length,meanMs:mean,medianMs:sorted[Math.floor(sorted.length*.5)],p95Ms:sorted[Math.floor(sorted.length*.95)],p99Ms:sorted[Math.floor(sorted.length*.99)],maxMs:sorted.at(-1),over25Ms:samples.filter(n=>n>25).length,over50Ms:samples.filter(n=>n>50).length,rawIntervalsMs:samples};})()"}
+  ]
+}

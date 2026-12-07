@@ -65,11 +65,34 @@ tasks.withType(JavaCompile).configureEach {
 processResources {
     dependsOn 'bundleWebRuntime'
     from(layout.buildDirectory.dir('generated-web'))
-    // Preserve the exact selected Minecraft namespace alongside lunar/conversion assets.
-    from('tools/inventory-pack/resources') { include 'assets/minecraft/**' }
+    // Native discovery must not parse the recovered shaders from other game versions.
+    from('tools/inventory-pack/resources') {
+        include 'assets/minecraft/**'
+        exclude 'assets/minecraft/shaders/**', 'assets/minecraft/post_effect/**'
+    }
+    // Keep every original byte; MinecraftPostBackend maps the portable paths here.
+    from('tools/inventory-pack/resources/assets/minecraft') {
+        include 'shaders/**', 'post_effect/**'
+        into 'assets/renderhud/recovered/minecraft'
+    }
+    // Remove only known old copies when rebuilding without clean; keep native shader outputs.
+    doFirst {
+        def importedRoot = file('tools/inventory-pack/resources').toPath()
+        def outputRoot = destinationDir.toPath()
+        fileTree('tools/inventory-pack/resources') {
+            include 'assets/minecraft/shaders/**', 'assets/minecraft/post_effect/**'
+        }.files.each { original ->
+            def stale = outputRoot.resolve(importedRoot.relativize(original.toPath()))
+            if (java.nio.file.Files.isRegularFile(stale)) java.nio.file.Files.delete(stale)
+        }
+    }
     from('tools/web-runtime/runtime/ui/backgrounds') {
-        include 'panorama_?.png'
+        include '**/panorama_?.png', '**/splash.png'
         into 'assets/renderhud/textures/menu'
+    }
+    from('tools/web-runtime/runtime/ui/assets') {
+        include 'transition.ogg'
+        into 'assets/renderhud/sounds/menu'
     }
     from('tools/web-runtime/runtime/translations') { into 'assets/renderhud/web/lang' }
     from('tools/web-runtime/runtime/ui') {
@@ -213,6 +236,12 @@ tasks.register('nativeMenuSmoke', JavaExec) {
     jvmArgs '-XX:-CreateCoredumpOnCrash'
 }
 
+tasks.register('webModuleSettingsChecks', JavaExec) {
+    dependsOn testClasses, clientClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.renderhud.client.WebModuleSettingsContractTest'
+}
+
 tasks.register('saveMenuEvidence', Copy) {
     from('build/game-smoke/menu-smoke') { include '*.png', 'result.json' }
     into 'docs/evidence/menu'
@@ -228,6 +257,14 @@ tasks.register('verifyDistribution', JavaExec) {
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
     mainClass = 'tools/VerifyDistribution.java'
     args layout.buildDirectory.file("libs/${archives_base_name}-${version}.jar").get().asFile.toString(), project.version.toString()
+}
+
+// Loom can retain removed entries when remapping into an existing archive.
+// Recreate only each executing task's declared output; preserve dev inputs and build history.
+tasks.matching { it.name in ['remapJar', 'remapSourcesJar'] }.configureEach { remapTask ->
+    doFirst {
+        java.nio.file.Files.deleteIfExists(remapTask.archiveFile.get().asFile.toPath())
+    }
 }
 
 tasks.register('productionArtifactSmoke', JavaExec) {

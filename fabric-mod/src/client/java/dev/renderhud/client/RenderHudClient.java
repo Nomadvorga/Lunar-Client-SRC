@@ -113,6 +113,7 @@ public final class RenderHudClient implements ClientModInitializer {
     private Path directionStatePath;
     private Path armorStatePath;
     private MenuController menus;
+    private boolean webKeybindsAllowed = true;
 
     @Override
     public void onInitializeClient() {
@@ -221,11 +222,14 @@ public final class RenderHudClient implements ClientModInitializer {
             LunarModsScreen.resumeNestedSettings(client);
             if (!portableOwns("ping")) localHudRuntime.tick(client, localHudState(LocalHudModule.PING).settings());
             if (!portableOwns("damage-tint")) DamageTintClient.tick(client);
-            // The production smoke starts from the real client lifecycle but
-            // does not synthesize a key press. Create its controller on the
-            // first tick so it can open the same Lunar screen explicitly.
-            if (menus == null && Boolean.getBoolean("renderhud.gameSmoke")) menus = new MenuController(this);
-            if (menus != null) menus.smokeTick();
+            // Opt-in evidence starts from the client lifecycle without a menu key press.
+            if (menus == null && (Boolean.getBoolean("renderhud.gameSmoke")
+                    || !System.getProperty(WebRestorationEvidence.OUTPUT_PROPERTY, "").isBlank()))
+                menus = new MenuController(this);
+            if (menus != null) {
+                menus.smokeTick();
+                WebRestorationEvidence.tick(client, menus);
+            }
             LunarTranslations.setMinecraftLanguage(client.options.language);
             scaleRuntime.refresh(client);
             if (!portableOwns("zoom") && client.currentScreen != zoomScreen) {
@@ -239,6 +243,7 @@ public final class RenderHudClient implements ClientModInitializer {
             }
             if (!portableOwns("time-changer")) tickTimeChanger(client);
             while (fullBrightKey.wasPressed()) {
+                if (!webKeybindsAllowed()) continue;
                 if (portableOwns("lighting")) continue;
                 if (!lightingSettings.enabled) continue;
                 LightingSettings next = lightingSettings.copy();
@@ -254,7 +259,7 @@ public final class RenderHudClient implements ClientModInitializer {
                 }
             }
             while (menu.wasPressed()) {
-                if (client.world != null && client.currentScreen == null) client.setScreen(new HudEditorScreen(this));
+                if (webKeybindsAllowed() && client.world != null && client.currentScreen == null) menus().openModBrowser();
             }
             while (coordinatesSettings.wasPressed()) {
                 if (client.world != null && client.currentScreen == null) openModuleSettings("coordinates");
@@ -276,7 +281,7 @@ public final class RenderHudClient implements ClientModInitializer {
             }
             renderHuds(context, false);
         });
-        LOGGER.info("Render HUD with original web menu loaded (Right Shift HUD editor, F8 HUD, F10 vanilla escape)");
+        LOGGER.info("Render HUD with original web menu loaded (Right Shift mods/settings, F8 HUD, F10 vanilla escape)");
     }
 
     /** Draws every enabled HUD; {@code preview} is the movement editor, which shows them under any screen. */
@@ -335,11 +340,18 @@ public final class RenderHudClient implements ClientModInitializer {
         return menus;
     }
     public Screen newMainMenu() { return new LunarMenuScreen(menus(), true); }
-    public void openModBrowser() { menus().openModBrowser(); }
+    public void openModBrowser() {
+        menus().openModBrowser();
+    }
     public void openModuleSettings(String id) { openModuleSettings(id, MinecraftClient.getInstance().currentScreen); }
 
-    /** Opens every module inside the existing Lunar browser, preserving its navigation state. */
+    /** Module cards and settings share the previous translucent Lunar MODS screen. */
     public void openModuleSettings(String id, Screen parent) {
+        openNativeModuleSettings(id, parent);
+    }
+
+    /** Native canvas/widget editors must return here directly rather than re-entering the web route. */
+    public void openNativeModuleSettings(String id, Screen parent) {
         MinecraftClient client = MinecraftClient.getInstance();
         var page = RecoveredModuleSettingsPages.create(id);
         if (page == null && !id.equals("fps")) page = NativeModuleSettingsPages.create(id, this);
@@ -350,6 +362,10 @@ public final class RenderHudClient implements ClientModInitializer {
     }
 
     public void openSettingsCatalog(Screen parent) {
+        openNativeSettingsCatalog(parent);
+    }
+
+    public void openNativeSettingsCatalog(Screen parent) {
         MinecraftClient client = MinecraftClient.getInstance();
         LunarModsScreen browser = parent instanceof LunarModsScreen existing ? existing : newModBrowser(parent);
         if (client.currentScreen != browser) client.setScreen(browser);
@@ -360,8 +376,13 @@ public final class RenderHudClient implements ClientModInitializer {
         MinecraftClient client = MinecraftClient.getInstance();
         LunarModsScreen[] browser = new LunarModsScreen[1];
         browser[0] = new LunarModsScreen(parent, () -> client.setScreen(new HudEditorScreen(this, browser[0])),
-                next -> openModuleSettings(next, browser[0]));
+                next -> openNativeModuleSettings(next, browser[0]));
         return browser[0];
+    }
+
+    void setWebKeybindsAllowed(boolean allowed) { webKeybindsAllowed = allowed; }
+    boolean webKeybindsAllowed() {
+        return !(MinecraftClient.getInstance().currentScreen instanceof LunarMenuScreen) || webKeybindsAllowed;
     }
 
     /** Actual legacy pages, plus live registered screens; keeps package-private SimpleModules behind this facade. */
@@ -373,8 +394,8 @@ public final class RenderHudClient implements ClientModInitializer {
 
     /** Updates the time override from the client tick callback. */
     private void tickTimeChanger(MinecraftClient client) {
-        boolean increase = timeIncreaseKey.isPressed();
-        boolean decrease = timeDecreaseKey.isPressed();
+        boolean increase = webKeybindsAllowed() && timeIncreaseKey.isPressed();
+        boolean decrease = webKeybindsAllowed() && timeDecreaseKey.isPressed();
         if (timeChangerAdapter.tick(increase, decrease, client.world != null)) {
             timeChangerSettings.timeChangerTime = timeChangerAdapter.readback().timeChangerTime;
             timeChangerDirty = true;

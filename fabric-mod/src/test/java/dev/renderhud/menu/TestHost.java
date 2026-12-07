@@ -1,5 +1,7 @@
 package dev.renderhud.menu;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.renderhud.core.HudSettings;
 
@@ -12,8 +14,12 @@ final class TestHost implements MenuBridge.Host {
     JsonObject state = new JsonObject();
     final List<String> actions = new ArrayList<>();
     String language = "en_us", clipboard = "";
-    int fps = 83, hudWrites;
-    boolean unicode, mainMenu = true, failWrites, modMenu;
+    int fps = 83, hudWrites, clicks;
+    boolean unicode, mainMenu = true, failWrites, modMenu, nativeMods;
+    java.util.function.BiFunction<String, String, JsonElement> payloads = (name, argument) -> null;
+    WebAction webAction = (provider, operation, args) -> false;
+    java.util.function.Consumer<String> homeSounds;
+    interface WebAction { boolean handle(String provider, String operation, JsonArray args); }
     public String username() { return "CurrentPlayer"; }
     public String language() { return language; }
     public String defaultLanguage() { return "en_us"; }
@@ -27,7 +33,10 @@ final class TestHost implements MenuBridge.Host {
         hud = FpsSettingsModel.copy(settings); hudWrites++;
     }
     public JsonObject uiState() { return state; }
-    public void persistUiState(JsonObject value) { state = value.deepCopy(); }
+    public void persistUiState(JsonObject value) {
+        if (failWrites) throw new RuntimeException("sensitive-path");
+        state = value.deepCopy();
+    }
     public boolean forceUnicode() { return unicode; }
     public void setForceUnicode(boolean value) { unicode = value; actions.add("unicode:" + value); }
     public void openSingleplayer() { actions.add("singleplayer"); }
@@ -37,11 +46,22 @@ final class TestHost implements MenuBridge.Host {
     public void quit() { actions.add("quit"); }
     public void closeGui() { actions.add("close"); }
     public void openHudEditor() { actions.add("editor"); }
+    public boolean openModBrowser() {
+        if (nativeMods) actions.add("native-mods");
+        return nativeMods;
+    }
     public void copyToClipboard(String value) { clipboard = value; actions.add("clipboard"); }
     public String clipboard() { return clipboard; }
     public boolean isMainMenu() { return mainMenu; }
+    public void playClickSound() { clicks++; }
+    public void playHomeSound(String operation) {
+        if (homeSounds == null) MenuBridge.Host.super.playHomeSound(operation);
+        else homeSounds.accept(operation);
+    }
     public boolean modLoaded(String id) { return modMenu && id.equals("modmenu"); }
     public void openRealms() { actions.add("realms"); }
     public void openModMenu() { actions.add("modmenu"); }
     public void openUri(String uri) { actions.add("uri:" + uri); }
+    public JsonElement webPayload(String name, String argument) { return payloads.apply(name, argument); }
+    public boolean webAction(String provider, String operation, JsonArray args) { return webAction.handle(provider, operation, args); }
 }

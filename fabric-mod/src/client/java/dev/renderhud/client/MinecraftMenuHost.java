@@ -1,5 +1,7 @@
 package dev.renderhud.client;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.renderhud.core.HudSettings;
 import dev.renderhud.menu.MenuBridge;
@@ -12,24 +14,32 @@ import net.minecraft.client.gui.screen.option.OptionsScreen;
 import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 import net.minecraft.client.realms.gui.screen.RealmsMainScreen;
 import net.minecraft.client.sound.PositionedSoundInstance;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.Util;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
+import java.util.function.Function;
 
 /** Minecraft operations are deferred until outside the browser's render/callback iteration. */
 final class MinecraftMenuHost implements MenuBridge.Host {
     private final MinecraftClient client = MinecraftClient.getInstance();
     private final MenuController menus;
     private final RenderHudClient hud;
+    private final WebModuleSettings moduleSettings;
     private final UiStateStore uiStore = new UiStateStore(FabricLoader.getInstance().getConfigDir().resolve("renderhud-ui.json"));
     private JsonObject ui;
 
     MinecraftMenuHost(MenuController menus, RenderHudClient hud) {
         this.menus = menus;
         this.hud = hud;
+        moduleSettings = new WebModuleSettings(id -> {
+            Screen parent = parent();
+            menus.enqueue(() -> hud.openNativeModuleSettings(id, parent));
+        });
         try { ui = uiStore.load(); }
         catch (IOException failure) { ui = new JsonObject(); }
     }
@@ -46,6 +56,13 @@ final class MinecraftMenuHost implements MenuBridge.Host {
     public int fps() { return client.getCurrentFps(); }
     public HudSettings hudSettings() { return hud.settings(); }
     public void persistHudSettings(HudSettings settings) { hud.applyAndSave(settings); }
+    public JsonElement webPayload(String name, String argument) {
+        if (name.equals("accounts") && argument.isEmpty()) return accounts();
+        return moduleSettings.payload(name, argument);
+    }
+    public boolean webAction(String provider, String operation, JsonArray args) {
+        return moduleSettings.action(provider, operation, args);
+    }
     public JsonObject uiState() { return ui.deepCopy(); }
     public void persistUiState(JsonObject state) {
         try { uiStore.save(state); ui = state.deepCopy(); }
@@ -56,12 +73,12 @@ final class MinecraftMenuHost implements MenuBridge.Host {
         client.options.getForceUnicodeFont().setValue(enabled);
         client.options.write();
     }
-    public void openSingleplayer() { screen(new SelectWorldScreen(parent())); }
+    public void openSingleplayer() { screen(SelectWorldScreen::new); }
     public void openMultiplayer() {
         if (!client.isMultiplayerEnabled()) throw new UnsupportedOperationException("Multiplayer is disabled for this Minecraft account");
-        screen(new MultiplayerScreen(parent()));
+        screen(MultiplayerScreen::new);
     }
-    public void openOptions() { screen(new OptionsScreen(parent(), client.options)); }
+    public void openOptions() { screen(parent -> new OptionsScreen(parent, client.options)); }
     public void selectLanguage(String code) {
         client.options.language = code;
         client.getLanguageManager().setLanguage(code);
@@ -69,8 +86,15 @@ final class MinecraftMenuHost implements MenuBridge.Host {
         menus.enqueue(() -> client.reloadResources());
     }
     public void quit() { menus.enqueue(client::scheduleStop); }
-    public void closeGui() { menus.enqueue(() -> { if (client.world == null) menus.open(true); else client.setScreen(null); }); }
-    public void openHudEditor() { screen(new HudEditorScreen(hud, parent())); }
+    public void closeGui() {
+        Screen screen = parent();
+        menus.enqueue(() -> {
+            if (screen instanceof LunarMenuScreen menu) menu.close();
+            else if (client.world == null) menus.open(true);
+            else client.setScreen(null);
+        });
+    }
+    public void openHudEditor() { screen(parent -> new HudEditorScreen(hud, parent)); }
     public boolean openModBrowser() { menus.enqueue(menus::openModBrowser); return true; }
     public void closeHudSettings() {
         if (client.currentScreen instanceof LunarMenuScreen screen) menus.enqueue(screen::close);
@@ -78,10 +102,24 @@ final class MinecraftMenuHost implements MenuBridge.Host {
     public void copyToClipboard(String text) { client.keyboard.setClipboard(text); }
     public String clipboard() { return client.keyboard.getClipboard(); }
     public boolean isMainMenu() { return client.world == null; }
+    public void setAllowKeybinds(boolean allowed) { hud.setWebKeybindsAllowed(allowed); }
     public void playClickSound() { client.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, 1)); }
+    @Override public void playHomeSound(String operation) {
+        SoundEvent sound = switch (operation) {
+            case "playSound" -> SoundEvent.of(Identifier.of("renderhud", "menu.transition"));
+            case "playSuccessSound" -> SoundEvents.ENTITY_FIREWORK_ROCKET_BLAST;
+            case "playFailSound" -> SoundEvents.ENTITY_VILLAGER_HURT;
+            default -> throw new IllegalArgumentException("Unknown home sound operation");
+        };
+        client.getSoundManager().play(PositionedSoundInstance.master(sound, 1));
+    }
     public boolean modLoaded(String id) { return FabricLoader.getInstance().isModLoaded(id); }
-    public void openRealms() { screen(new RealmsMainScreen(parent())); }
+    public void openRealms() {
+        if (!client.isRealmsEnabled()) throw new UnsupportedOperationException("Realms is disabled for this Minecraft account");
+        screen(RealmsMainScreen::new);
+    }
     public void openModMenu() {
+        if (!modLoaded("modmenu")) throw new UnsupportedOperationException("Mod Menu is not installed");
         Screen parent = parent();
         menus.enqueue(() -> {
             try {
@@ -94,6 +132,31 @@ final class MinecraftMenuHost implements MenuBridge.Host {
         });
     }
     public void openUri(String uri) { Util.getOperatingSystem().open(uri); }
+
+    /** The current Minecraft session is local identity; this does not authenticate any Lunar service. */
+    private JsonObject accounts() {
+        JsonObject account = new JsonObject();
+        account.addProperty("username", username());
+        var uuid = client.getSession().getUuidOrNull();
+        account.addProperty("uuid", uuid == null ? "" : uuid.toString());
+        account.addProperty("localId", "minecraft-session");
+        account.addProperty("localOnly", true);
+        account.addProperty("loading", false);
+        account.addProperty("invalid", false);
+        JsonArray accounts = new JsonArray();
+        accounts.add(account.deepCopy());
+        JsonObject payload = new JsonObject();
+        payload.add("accounts", accounts);
+        payload.add("selectedAccount", account);
+        payload.addProperty("loggingIn", false);
+        payload.addProperty("addingAccount", false);
+        payload.addProperty("available", false);
+        return payload;
+    }
+
     private Screen parent() { return client.currentScreen; }
-    private void screen(Screen screen) { menus.enqueue(() -> client.setScreen(screen)); }
+    private void screen(Function<Screen, Screen> create) {
+        Screen parent = parent();
+        menus.enqueue(() -> client.setScreen(create.apply(parent)));
+    }
 }

@@ -10,6 +10,33 @@ final class WebOsrInput {
                 | ((glfw & 16) != 0 ? 1 : 0) | ((glfw & 32) != 0 ? 256 : 0);
     }
 
+    static int keyModifiers(int glfwKey, int glfwAction, int glfwModifiers) {
+        int mask = modifiers(glfwModifiers);
+        if (glfwAction == 2) mask |= 4096;
+        if (glfwKey >= 320 && glfwKey <= 336) mask |= 512;
+        if (glfwKey >= 340 && glfwKey <= 343) mask |= 1024;
+        if (glfwKey >= 344 && glfwKey <= 347) mask |= 2048;
+        return mask;
+    }
+
+    static int mouseButtonMask(WebOsrBackend.MouseButton button) {
+        return switch (button) {
+            case LEFT -> 32;
+            case RIGHT -> 64;
+            case MIDDLE -> 128;
+            case NONE -> throw new IllegalArgumentException("A mouse button is required");
+        };
+    }
+
+    static String cursorName(Object cursor, Object[] cursors) {
+        if (cursor instanceof Number index) {
+            int value = index.intValue();
+            if (value < 0 || value >= cursors.length) return "POINTER";
+            cursor = cursors[value];
+        }
+        return cursor instanceof Enum<?> value ? value.name() : "POINTER";
+    }
+
     static int virtualKey(int glfw) {
         if (glfw >= 48 && glfw <= 57 || glfw >= 65 && glfw <= 90) return glfw;
         if (glfw >= 290 && glfw <= 313) return 0x70 + glfw - 290; // F1-F24

@@ -145,7 +145,10 @@ void close();
   `dispatchEvent` parses the provided JSON and calls `lunarInternalAccept`.
 - `initialize`, frame access, input, evaluation, resize and `close` run on the
   **same owner/render thread**. Call `update()` once per rendered game frame.
-  Native rendering is configured for 60 FPS. `isReady` means document readiness,
+   Native rendering has a 120 FPS cap so a 60 Hz host receives a fresh surface on
+   each frame; the old 60 FPS cap produced alternating 17/33 ms animation steps
+   on Windows. Original Ultralight animation/scroll timer defaults are retained.
+   This cap does not establish presentation at 120 Hz. `isReady` means document readiness,
   not successful completion of the game's payload/provider setup.
 - Initialize **once per client lifetime**, keep the backend across screens, and
   close it at client shutdown. `close()` is idempotent. A second engine is

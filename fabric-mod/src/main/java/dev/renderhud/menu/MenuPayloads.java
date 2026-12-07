@@ -23,6 +23,8 @@ final class MenuPayloads {
     private MenuPayloads() {}
 
     static JsonElement provide(MenuBridge.Host host, JsonObject uiState, String name, String argument) {
+        JsonElement provided = host.webPayload(name, argument);
+        if (provided != null) return provided.deepCopy();
         HudSettings hud = FpsSettingsModel.copy(host.hudSettings());
         if (name.equals("hudModProperty") || name.equals("hudModMetadata")) {
             if (!argument.equals("fps")) return JsonNull.INSTANCE;
@@ -48,12 +50,7 @@ final class MenuPayloads {
                     button("gui.components.multiplayer", 973, "primary", "lunar"),
                     button("settings.labels.store", 713, "secondary", "lunar")));
             case "homeNavigation" -> navigation(host);
-            // Theme catalog is intentionally not fabricated: theme selection is
-            // server/asset-backed in the original client and no local catalog was
-            // recovered by the deobfuscator. Keep the default-theme contract so
-            // the original home bundle renders without a fake "local" theme.
-            case "homeTheme" -> object("themes", array(), "theme", "", "additions", array(),
-                    "year", java.time.LocalDate.now().getYear(), "balloonHighscore", 0);
+            case "homeTheme" -> HomeThemeCatalog.payload(uiState);
             case "homeRadio" -> object("currentSong", "", "musicPlaying", false, "volume", 0, "available", false);
             case "alerts" -> object("alerts", array(), "dismissed", array());
             case "blogPosts" -> object("blogPosts", array());
@@ -70,7 +67,7 @@ final class MenuPayloads {
                     "whitelistedUUIDs", array(), "title", "", "description", "", "available", false);
             case "conversations" -> object("available", false, "service", object("participantLimit", 0, "totalConversations", 0,
                     "maxMessageLength", 0, "stickerPacks", array(), "emojiCategories", array()), "threads", array());
-            case "colors" -> object("colors", array());
+            case "colors" -> object("colors", favoriteColors(uiState));
             case "skyblock" -> object("spiritLeap", object("defaultMapView", "MAP"), "isOnSkyBlock", false, "locationId", "NONE", "locations", array());
             case "waypoints" -> object("waypoints", object(), "groups", array(), "server", "", "loadedWorld", "",
                     "knownDimensions", object(), "activeSortIndex", 0, "available", false);
@@ -87,6 +84,32 @@ final class MenuPayloads {
                         object("id", "advancedMode", "name", "Advanced mode", "type", "toggle", "value", advanced,
                                 "default", false, "isDefault", !advanced, "isHidden", false, "children", array(), "badges", array())),
                 "controls", array(), "performance", array(), "rewind", array(), "features", object("FPS", feature));
+    }
+
+    static JsonArray favoriteColors(JsonObject uiState) {
+        JsonElement colors = uiState.get("favoriteColors");
+        return colors != null && colors.isJsonArray() ? colors.getAsJsonArray().deepCopy() : array();
+    }
+
+    /** Original colors.add/remove receive the same JSON patch that Ny sends to a color setting. */
+    static JsonObject favoriteColor(JsonObject patch) {
+        JsonObject color = patch.deepCopy();
+        JsonElement chromaValue = color.remove("chroma");
+        HudSettings decoded = FpsSettingsModel.update(new HudSettings(), "textColor", color.toString(), false);
+        JsonObject result = FpsSettingsModel.option(decoded, "textColor");
+        result.addProperty("id", "favoriteColor");
+        JsonObject chroma = chromaValue == null ? object() : chromaValue.getAsJsonObject();
+        for (String key : chroma.keySet())
+            if (!List.of("chroma", "chromaSpeed", "chromaType").contains(key)) throw invalid("Unknown chroma field");
+        boolean animated = chroma.has("chroma") && bool(chroma.get("chroma"));
+        double speed = chroma.has("chromaSpeed") ? number(chroma.get("chromaSpeed")) : 40;
+        if (speed < 1 || speed > 100 || speed != Math.rint(speed)) throw invalid("Invalid chroma speed");
+        String type = chroma.has("chromaType") ? string(array(chroma.get("chromaType")), 0) : "WAVE";
+        if (!type.matches("[a-zA-Z0-9_.:-]{1,128}")) throw invalid("Invalid chroma type");
+        result.add("chroma", object("chroma", object("value", animated),
+                "chromaSpeed", object("value", (int) speed, "min", 1, "max", 100),
+                "chromaType", object("value", type, "choices", array(object("id", type, "name", type)))));
+        return result;
     }
 
     /**
@@ -126,7 +149,7 @@ final class MenuPayloads {
         for (MenuBridge.Language language : host.languages()) available.add(object("code", language.code(), "name", language.name(),
                 "region", language.region(), "lunarSupported", false));
         JsonObject english = object("gui", object("components", object("singleplayer", "Singleplayer", "multiplayer", "Multiplayer",
-                "btnMenu", "FPS HUD settings", "btnOptions", "Options", "btnLanguage", "Language", "languageSelectorTitle", "Language",
+                "btnMenu", "Mods", "btnOptions", "Options", "btnLanguage", "Language", "languageSelectorTitle", "Language",
                 "languages", "Languages", "selected", "Selected", "resetToDefault", "Reset to default", "search", "Search")),
                 "settings", object("forceUnicode", "Force Unicode font", "forceUnicodeDescription", "Use the game's Unicode font"));
         JsonObject fallback = dictionary("en_US", english);

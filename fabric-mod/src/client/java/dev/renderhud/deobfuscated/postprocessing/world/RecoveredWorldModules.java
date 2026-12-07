@@ -11,6 +11,7 @@ import dev.renderhud.deobfuscated.ModuleBridge;
 import dev.renderhud.deobfuscated.PortableModuleRegistry;
 import dev.renderhud.deobfuscated.postprocessing.world.mixin.DebugRendererAccessor;
 import dev.renderhud.deobfuscated.visual.CodecSettings;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -42,6 +43,7 @@ public final class RecoveredWorldModules {
     static final Map<String, String> failures = new LinkedHashMap<>();
     private static final Map<String, ModuleBridge> installed = new LinkedHashMap<>();
     private static boolean callbacks;
+    private static Boolean pendingVanillaChunks, pendingHitboxEnabled;
     static long hurtCalls, yawCalls, damageTicks, damageDraws, heartbeatSounds, chunkFrames, chunkLines, hitboxCalls, hitboxDraws, hitboxLines;
     static String lastHitboxType = "";
     static float lastHurtIntensity;
@@ -78,6 +80,12 @@ public final class RecoveredWorldModules {
         });
         if (!callbacks) {
             callbacks = true;
+            // Fabric entrypoints run before Minecraft constructs its debug renderers.
+            // Apply the latest saved state once those native owners exist.
+            ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
+                if (pendingVanillaChunks != null) vanillaChunks(pendingVanillaChunks);
+                if (pendingHitboxEnabled != null) dispatcher().setDebugBoundingBox(pendingHitboxEnabled);
+            });
             WorldRenderEvents.AFTER_TRANSLUCENT.register(NativeWorldBackend::renderChunks);
             RecoveredWorldEvidence.install();
         }
@@ -154,13 +162,25 @@ public final class RecoveredWorldModules {
         CHUNKS.onToggleKeybind();
     }
     private static void vanillaChunks(boolean value) {
-        ((DebugRendererAccessor) MinecraftClient.getInstance().debugRenderer).renderhud$setChunkBorder(value);
+        pendingVanillaChunks = value;
+        var renderer = MinecraftClient.getInstance().debugRenderer;
+        if (renderer == null) return;
+        ((DebugRendererAccessor) renderer).renderhud$setChunkBorder(value);
+        pendingVanillaChunks = null;
     }
     static Hitbox.DebugBoundingBoxes dispatcher() {
-        var dispatcher = MinecraftClient.getInstance().getEntityRenderDispatcher();
         return new Hitbox.DebugBoundingBoxes() {
-            public boolean showDebugBoundingBox() { return dispatcher.shouldRenderHitboxes(); }
-            public void setDebugBoundingBox(boolean value) { dispatcher.setRenderHitboxes(value); }
+            public boolean showDebugBoundingBox() {
+                var dispatcher = MinecraftClient.getInstance().getEntityRenderDispatcher();
+                return dispatcher == null ? HITBOX.isEnabled() : dispatcher.shouldRenderHitboxes();
+            }
+            public void setDebugBoundingBox(boolean value) {
+                pendingHitboxEnabled = value;
+                var dispatcher = MinecraftClient.getInstance().getEntityRenderDispatcher();
+                if (dispatcher == null) return;
+                dispatcher.setRenderHitboxes(value);
+                pendingHitboxEnabled = null;
+            }
         };
     }
 
