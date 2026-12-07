@@ -23,12 +23,18 @@ const files = ['src/client/java/dev/renderhud/inventorypack', 'src/client/java/d
   'src/client/java/dev/renderhud/client/RenderHudClient.java', 'src/client/java/dev/renderhud/client/LocalHudClientRuntime.java',
   'src/client/java/dev/renderhud/client/LunarModsScreen.java', 'src/client/java/dev/renderhud/client/LunarWidgetSettingsPage.java',
   'src/client/java/dev/renderhud/client/LunarSettingsEvidence.java', 'src/client/java/dev/renderhud/client/MenuController.java',
+  'src/client/java/dev/renderhud/client/LunarGlobalSettingsPage.java', 'src/client/java/dev/renderhud/client/NativeGuiEvidence.java',
+  'src/client/java/dev/renderhud/client/NativeHudEvidence.java', 'src/client/java/dev/renderhud/client/NativeSettingsValues.java',
+  'src/client/java/dev/renderhud/client/NativeModuleSettingsPages.java', 'src/client/java/dev/renderhud/client/LunarWaypointScreenOpener.java',
   'src/client/java/dev/renderhud/client/LunarMenuScreen.java', 'src/client/java/dev/renderhud/client/MinecraftMenuHost.java',
   'src/client/java/dev/renderhud/client/WebModuleSettings.java', 'src/client/java/dev/renderhud/client/WebRestorationEvidence.java',
   'src/client/java/dev/renderhud/client/web', 'src/main/java/dev/renderhud/menu/MenuBridge.java',
    'src/main/java/dev/renderhud/menu/MenuPayloads.java', 'src/main/java/dev/renderhud/menu/HomeThemeCatalog.java',
    'src/main/java/dev/renderhud/menu/WebFrameColors.java',
   'src/main/java/dev/renderhud/menu/NativeModuleSettings.java', 'src/main/java/dev/renderhud/menu/NativeModuleSettingsLayout.java',
+  'src/main/java/dev/renderhud/menu/ModBrowserLayout.java', 'src/main/java/dev/renderhud/menu/UiStateStore.java',
+  'src/main/java/dev/renderhud/menu/ModBrowserMetadata.java', 'src/main/java/dev/renderhud/menu/ModBrowserPreferences.java',
+  'src/main/java/dev/renderhud/menu/LunarGlobalSettingsCatalog.java', 'src/main/java/dev/renderhud/menu/LunarGlobalSettingsStore.java',
   'src/client/java/dev/renderhud/client/mixin']
   .flatMap(dir => walk(path.join(root, dir))).filter(file => file.endsWith('.java')).sort().map(file => {
     const text = fs.readFileSync(file, 'utf8');

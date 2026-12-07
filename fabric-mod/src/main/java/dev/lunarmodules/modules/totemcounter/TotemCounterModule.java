@@ -1,5 +1,7 @@
 package dev.lunarmodules.modules.totemcounter;
 
+import dev.lunarmodules.core.Anchor;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -36,6 +38,7 @@ public final class TotemCounterModule {
         public boolean iconMode = true, showPrefix = true, flip = false;
         public HudType totemHudType = HudType.COUNT;
         public float x = 10, y = 10, scale = 1;
+        public Anchor anchor = Anchor.BOTTOM_RIGHT;
         public final String defaultAnchor = "BOTTOM_RIGHT";
         public boolean background = true, brackets = true;
         public boolean staticBackgroundWidth = true, staticBackgroundHeight = true;

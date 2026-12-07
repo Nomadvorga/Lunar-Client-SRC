@@ -67,6 +67,8 @@ public final class Cooldowns {
         public boolean expired(long now) { return startTime < now - length; }
     }
     public record Size(float width, float height) {}
+    /** Actual anchor resolution and size used by one invocation of the source painter. */
+    public record Layout(HudPlacement placement, Size size) {}
     public final Settings settings = new Settings();
     private static final Map<String,Entry> GLOBAL_ENTRIES = new HashMap<>();
     private final Map<String, Entry> active;
@@ -95,9 +97,17 @@ public final class Cooldowns {
     public Size renderAtViewport(HudCanvas canvas, RenderServices services, ItemRegistry registry,
                                  long now, boolean editing, double viewportWidth, double viewportHeight,
                                  double pixelGridFactor) {
+        return renderAtViewportLayout(canvas, services, registry, now, editing, viewportWidth, viewportHeight,
+                pixelGridFactor).size();
+    }
+
+    public Layout renderAtViewportLayout(HudCanvas canvas, RenderServices services, ItemRegistry registry,
+                                         long now, boolean editing, double viewportWidth, double viewportHeight,
+                                         double pixelGridFactor) {
         HudPlacement placement = HudPlacement.calculate(settings.position, viewportWidth, viewportHeight,
             previousSize.width(), previousSize.height(), settings.x, settings.y, settings.scale).pixelAligned(pixelGridFactor);
-        return render(canvas, services, registry, now, editing, placement.x(), placement.y());
+        Size size = render(canvas, services, registry, now, editing, placement.x(), placement.y());
+        return new Layout(new HudPlacement(placement.x(), placement.y(), placement.scale(), size.width(), size.height()), size);
     }
 
     public static Size entrySize(HudCanvas canvas, TextPosition position) {

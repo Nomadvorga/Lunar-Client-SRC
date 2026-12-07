@@ -1,0 +1,5 @@
+package com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+
+public interface CRRRHIIOROHIIOHRHHHRHOHIHCROHC {
+   boolean isEditing();
+}

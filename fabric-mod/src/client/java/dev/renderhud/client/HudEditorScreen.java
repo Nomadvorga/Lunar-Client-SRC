@@ -527,9 +527,32 @@ final class HudEditorScreen extends Screen implements dev.renderhud.deobfuscated
         return null;
     }
 
+    /** Current real renderer bindings; the opt-in evidence runner uses these without inventing HUD boxes. */
+    List<HudEditorElements.Element> smokeElements() {
+        return List.copyOf(elements);
+    }
+
+    /** A point on the painted HUD that avoids settings, delete, resize and central navigation controls. */
+    double[] smokeDragPoint(HudEditorElements.Element element) {
+        HudPlacement p = element.drawn();
+        for (double fy : new double[]{.5, .25, .75}) for (double fx : new double[]{.5, .25, .75}) {
+            float x = (float) (p.screenX() + p.screenWidth() * fx);
+            float y = (float) (p.screenY() + p.screenHeight() * fy);
+            if (!contains(modsButton(), x, y) && !iconHit(x, y, cogPosition(element))
+                    && !iconHit(x, y, deletePosition(element)) && !nearCorner(element, x, y))
+                return new double[]{x, y};
+        }
+        throw new IllegalStateException("No unobstructed drag point on " + element.id() + ": " + p);
+    }
+
     /** Synthetic input (smoke) has no preceding hover frame, so resolve the box under the press. */
     private void hoverAt(float mx, float my) {
-        if (candidate != null || contains(modsButton(), mx, my)) return;
+        if (contains(modsButton(), mx, my)) {
+            candidate = null;
+            handle = null;
+            return;
+        }
+        if (candidate != null) return;
         for (HudEditorElements.Element element : elements) {
             HudPlacement p = element.drawn();
             if (mx >= p.screenX() && mx <= p.screenX() + p.screenWidth()

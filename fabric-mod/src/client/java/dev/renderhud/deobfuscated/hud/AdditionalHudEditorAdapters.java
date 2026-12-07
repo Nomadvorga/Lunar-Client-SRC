@@ -2,8 +2,12 @@ package dev.renderhud.deobfuscated.hud;
 
 import dev.lunarmodules.core.Anchor;
 import dev.lunarmodules.core.HudPlacement;
+import dev.lunarmodules.modules.itemcounter.ItemCounter;
 import dev.lunarmodules.modules.potioneffects.PotionEffects;
 import dev.lunarmodules.modules.saturation.SaturationModule;
+import dev.lunarmodules.modules.stopwatch.RunningStopwatch;
+import dev.lunarmodules.modules.stopwatch.StopwatchModule;
+import dev.lunarmodules.modules.stopwatch.Timer;
 import dev.renderhud.deobfuscated.ModuleBridge;
 import dev.renderhud.deobfuscated.editor.PortableHudEditor;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -22,7 +26,78 @@ public final class AdditionalHudEditorAdapters {
             case "pack-display" -> pack();
             case "saturation" -> saturation();
             case "potion-effects" -> potions();
+            case "item-counter" -> itemCounter();
+            case "stopwatch" -> stopwatch();
             default -> PortableHudEditor.NONE;
+        };
+    }
+
+    private static PortableHudEditor itemCounter() {
+        var module = AdditionalHudModules.itemCounter();
+        return (client, context, counter) -> {
+            if (module == null || !module.settings.enabled) return List.of();
+            try (var canvas = new HudModuleCanvas(context)) {
+                var result = module.render(canvas, context.getScaledWindowWidth(), context.getScaledWindowHeight(),
+                        (float) client.getWindow().getScaleFactor());
+                if (module.settings.itemCounterGrouped) {
+                    // Group layout is measured on the first source pass and painted on the next one.
+                    if (result.visible() && result.capturedBounds())
+                        result = module.render(canvas, context.getScaledWindowWidth(), context.getScaledWindowHeight(),
+                                (float) client.getWindow().getScaleFactor());
+                    var group = module.settings.placement;
+                    if (!result.visible() || group.width <= 0 || group.height <= 0) return List.of();
+                    var binding = PortableHudEditor.binding(
+                            () -> new PortableHudEditor.State(Anchor.valueOf(group.anchor.name()), group.x, group.y,
+                                    group.scale, module.settings.enabled),
+                            (anchor, x, y) -> { group.anchor = ItemCounter.Anchor.valueOf(anchor.name()); group.x = x; group.y = y; },
+                            value -> group.scale = value, value -> module.settings.enabled = value);
+                    return PortableHudEditor.painted("group", new HudPlacement(group.absoluteX(), group.absoluteY(),
+                            group.scale, group.width, group.height), binding);
+                }
+                var features = new java.util.ArrayList<PortableHudEditor.Feature>();
+                for (var child : module.children().values()) {
+                    var settings = child.settings;
+                    var placement = settings.placement;
+                    if (!settings.enabled || !(settings.background || settings.renderItemIcon || settings.textSide != ItemCounter.TextSide.NONE)
+                            || placement.width <= 0 || placement.height <= 0) continue;
+                    var binding = PortableHudEditor.binding(
+                            () -> new PortableHudEditor.State(Anchor.valueOf(placement.anchor.name()), placement.x, placement.y,
+                                    child.scale(), settings.enabled),
+                            (anchor, x, y) -> { placement.anchor = ItemCounter.Anchor.valueOf(anchor.name()); placement.x = x; placement.y = y; },
+                            value -> placement.scale = value, child::setEnabled);
+                    features.add(new PortableHudEditor.Feature(child.getId(), new HudPlacement(placement.absoluteX(),
+                            placement.absoluteY(), child.scale(), placement.width, placement.height), binding));
+                }
+                return List.copyOf(features);
+            }
+        };
+    }
+
+    private static PortableHudEditor stopwatch() {
+        var module = AdditionalHudModules.stopwatch();
+        return (client, context, counter) -> {
+            if (client.player == null || !module.settings().enabled) return List.of();
+            try (var canvas = new HudModuleCanvas(context)) {
+                var rendered = module.render(canvas, new StopwatchModule.Input(System.currentTimeMillis(), true, true,
+                                java.util.Locale.getDefault()), new StopwatchModule.ChildStateProvider() {
+                            public boolean overridePresent(String id) { return false; }
+                            public boolean effectiveEnabled(String id) { return true; }
+                        }, context.getScaledWindowWidth(), context.getScaledWindowHeight());
+                var features = new java.util.ArrayList<PortableHudEditor.Feature>();
+                for (var item : rendered) {
+                    var timer = module.timers().get(item.id());
+                    var stopwatch = module.stopwatches().get(item.id());
+                    var hud = timer != null ? timer.settings().hud : stopwatch != null ? stopwatch.settings().hud : null;
+                    if (hud == null || !hud.enabled || item.layout() == null) continue;
+                    var owner = timer != null ? timer : stopwatch;
+                    var binding = PortableHudEditor.hud(hud, value -> {
+                        if (owner instanceof Timer child) child.setEnabled(value);
+                        else ((RunningStopwatch) owner).setEnabled(value);
+                    });
+                    features.addAll(PortableHudEditor.painted(item.id(), item.layout().placement(), binding));
+                }
+                return List.copyOf(features);
+            }
         };
     }
 

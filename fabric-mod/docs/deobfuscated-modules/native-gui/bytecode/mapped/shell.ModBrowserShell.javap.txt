@@ -1,0 +1,1608 @@
+public class recovered.nativegui.shell.ModBrowserShell extends recovered.nativegui.base.GuiComponent implements recovered.nativegui.base.EditingState {
+  private java.util.List<recovered.nativegui.shell.HeaderTab> HRIHRCOCOIOCCCIHCOHCRIORCOHRII;
+    descriptor: Ljava/util/List;
+
+  private recovered.nativegui.shell.EditHudLayoutButton ORHOCOHOHCICCRRIOIRCHCOOHHRORI;
+    descriptor: Lrecovered/nativegui/shell/EditHudLayoutButton;
+
+  private recovered.nativegui.shell.HeaderTab OROOCRROOHIRIORIICRCRIRRORHORC;
+    descriptor: Lrecovered/nativegui/shell/HeaderTab;
+
+  private recovered.nativegui.mods.ModGridPanel CRCIOHRRIHOCCRRRHOIOCHIHIRHIOR;
+    descriptor: Lrecovered/nativegui/mods/ModGridPanel;
+
+  private recovered.nativegui.mods.StaffModsPanel CCHOHCOIHHICRIHHIHHHHRCCHOCHHI;
+    descriptor: Lrecovered/nativegui/mods/StaffModsPanel;
+
+  private recovered.nativegui.settings.GeneralSettingsPanel HHHHICRCOHOIRRIHCOOHOHHCHICOHH;
+    descriptor: Lrecovered/nativegui/settings/GeneralSettingsPanel;
+
+  private recovered.nativegui.base.GuiComponent CRHRHOCRRHCICIRHCOCOHHIRHCCOCO;
+    descriptor: Lrecovered/nativegui/base/GuiComponent;
+
+  private com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CICIOCIOOCROCIORCRHOHHRRIOOHHI IOOCHRCCRORRIIRRICHCCICCHOIOCH;
+    descriptor: Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI;
+
+  private java.util.Map<com.moonsworth.lunar.client.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC, recovered.nativegui.shell.ProfileRow> ICRIHHHOIOHIHHOHHOOHHRHCCIHCCO;
+    descriptor: Ljava/util/Map;
+
+  private com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR HICOOCORCICRIICCCRRRIIRHHOIRRH;
+    descriptor: Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+
+  private com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR RCCHICICRCOIHRIOCICORHROCRICIO;
+    descriptor: Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+
+  private final recovered.nativegui.shell.ModBrowserScreen HOHIOHOHRRIIIHHOHIOICOIRCRIIOR;
+    descriptor: Lrecovered/nativegui/shell/ModBrowserScreen;
+
+  public recovered.nativegui.shell.ModBrowserShell(recovered.nativegui.shell.ModBrowserScreen, recovered.nativegui.base.GuiComponent);
+    descriptor: (Lrecovered/nativegui/shell/ModBrowserScreen;Lrecovered/nativegui/base/GuiComponent;)V
+    Code:
+       0: aload_0
+       1: aload_2
+       2: invokespecial #46                 // Method recovered/nativegui/base/GuiComponent."<init>":(Lrecovered/nativegui/base/GuiComponent;)V
+       5: aload_0
+       6: new           #48                 // class java/util/ArrayList
+       9: dup
+      10: invokespecial #51                 // Method java/util/ArrayList."<init>":()V
+      13: putfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+      16: aload_0
+      17: new           #55                 // class java/util/LinkedHashMap
+      20: dup
+      21: invokespecial #56                 // Method java/util/LinkedHashMap."<init>":()V
+      24: putfield      #58                 // Field ICRIHHHOIOHIHHOHHOOHHRHCCIHCCO:Ljava/util/Map;
+      27: aload_0
+      28: ldc           #60                 // String lunar
+      30: ldc           #62                 // String icons/pencil-64.png
+      32: invokestatic  #68                 // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR.create:(Ljava/lang/String;Ljava/lang/String;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+      35: putfield      #70                 // Field HICOOCORCICRIICCCRRRIIRHHOIRRH:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+      38: aload_0
+      39: ldc           #60                 // String lunar
+      41: ldc           #72                 // String icons/exit-17x17.png
+      43: invokestatic  #68                 // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR.create:(Ljava/lang/String;Ljava/lang/String;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+      46: putfield      #74                 // Field RCCHICICRCOIHRIOCICORHROCRICIO:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+      49: aload_0
+      50: aload_1
+      51: putfield      #76                 // Field HOHIOHOHRRIIIHHOHIOICOIRCRIIOR:Lrecovered/nativegui/shell/ModBrowserScreen;
+      54: aload_0
+      55: new           #78                 // class recovered/nativegui/mods/ModGridPanel
+      58: dup
+      59: aload_0
+      60: invokespecial #79                 // Method recovered/nativegui/mods/ModGridPanel."<init>":(Lrecovered/nativegui/base/GuiComponent;)V
+      63: putfield      #81                 // Field CRCIOHRRIHOCCRRRHOIOCHIHIRHIOR:Lrecovered/nativegui/mods/ModGridPanel;
+      66: aload_0
+      67: new           #83                 // class recovered/nativegui/settings/GeneralSettingsPanel
+      70: dup
+      71: aload_0
+      72: invokespecial #84                 // Method recovered/nativegui/settings/GeneralSettingsPanel."<init>":(Lrecovered/nativegui/base/GuiComponent;)V
+      75: putfield      #86                 // Field HHHHICRCOHOIRRIHCOOHOHHCHICOHH:Lrecovered/nativegui/settings/GeneralSettingsPanel;
+      78: aload_0
+      79: new           #88                 // class recovered/nativegui/mods/StaffModsPanel
+      82: dup
+      83: aload_0
+      84: invokespecial #89                 // Method recovered/nativegui/mods/StaffModsPanel."<init>":(Lrecovered/nativegui/base/GuiComponent;)V
+      87: putfield      #91                 // Field CCHOHCOIHHICRIHHIHHHHRCCHOCHHI:Lrecovered/nativegui/mods/StaffModsPanel;
+      90: aload_0
+      91: aload_0
+      92: getfield      #81                 // Field CRCIOHRRIHOCCRRRHOIOCHIHIRHIOR:Lrecovered/nativegui/mods/ModGridPanel;
+      95: putfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+      98: aload_0
+      99: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+     102: new           #95                 // class recovered/nativegui/shell/HeaderTab
+     105: dup
+     106: aload_0
+     107: ldc           #97                 // String mods
+     109: invokespecial #100                // Method recovered/nativegui/shell/HeaderTab."<init>":(Lrecovered/nativegui/base/GuiComponent;Ljava/lang/String;)V
+     112: dup
+     113: astore_3
+     114: invokeinterface #106,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     119: pop
+     120: aload_3
+     121: iconst_1
+     122: invokevirtual #110                // Method recovered/nativegui/shell/HeaderTab.setActive:(Z)V
+     125: aload_0
+     126: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+     129: new           #95                 // class recovered/nativegui/shell/HeaderTab
+     132: dup
+     133: aload_0
+     134: ldc           #112                // String settings
+     136: invokespecial #100                // Method recovered/nativegui/shell/HeaderTab."<init>":(Lrecovered/nativegui/base/GuiComponent;Ljava/lang/String;)V
+     139: dup
+     140: astore        4
+     142: invokeinterface #106,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     147: pop
+     148: aload_0
+     149: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+     152: new           #95                 // class recovered/nativegui/shell/HeaderTab
+     155: dup
+     156: aload_0
+     157: ldc           #114                // String waypoints
+     159: invokespecial #100                // Method recovered/nativegui/shell/HeaderTab."<init>":(Lrecovered/nativegui/base/GuiComponent;Ljava/lang/String;)V
+     162: dup
+     163: astore        5
+     165: invokeinterface #106,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     170: pop
+     171: aconst_null
+     172: astore        6
+     174: invokestatic  #120                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+     177: invokevirtual #126                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CICCOROOHCHIIHRRROCIICIHHHOIOI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OIHIOOCCCHCCROOIHIRCOIIRRRHRCC;
+     180: invokevirtual #132                // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OIHIOOCCCHCCROOIHIRCOIIRRRHRCC.IROOOHHROICCHORCICOCRCORHIRROH:()Ljava/util/Set;
+     183: invokeinterface #138,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     188: astore        7
+     190: aload         7
+     192: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     197: ifeq          260
+     200: aload         7
+     202: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     207: checkcast     #152                // class com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC
+     210: astore        8
+     212: aload         8
+     214: getstatic     #158                // Field com/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/CRHICOOOCRHRIIHHOHHCRHICHIHROC.CCRIOCHICIORHRIRIRICCRORICCIOR:Lcom/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/RHRIIIOICIOOICOHOIHHIIRORHORIR;
+     217: invokeinterface #162,  2          // InterfaceMethod com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI:(Lcom/moonsworth/lunar/client/ORHHHIOORROROCCHCIRHHCIHHHIHRC/RHRIIIOICIOOICOHOIHHIIRORHORIR;)Ljava/lang/Object;
+     222: checkcast     #164                // class com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CHROIIOOOOICOOOROICIRHHOOORHHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+     225: invokevirtual #167                // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CHROIIOOOOICOOOROICIRHHOOORHHR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CCRCRRCHHRHCICRHCOOCCICORRICOH:()Z
+     228: ifeq          257
+     231: aload_0
+     232: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+     235: new           #95                 // class recovered/nativegui/shell/HeaderTab
+     238: dup
+     239: aload_0
+     240: ldc           #169                // String staff
+     242: invokespecial #100                // Method recovered/nativegui/shell/HeaderTab."<init>":(Lrecovered/nativegui/base/GuiComponent;Ljava/lang/String;)V
+     245: dup
+     246: astore        6
+     248: invokeinterface #106,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     253: pop
+     254: goto          260
+     257: goto          190
+     260: aload_0
+     261: new           #171                // class com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI
+     264: dup
+     265: aconst_null
+     266: ldc           #60                 // String lunar
+     268: ldc           #173                // String icons/mainmenu/exit-17x17.png
+     270: invokestatic  #68                 // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR.create:(Ljava/lang/String;Ljava/lang/String;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+     273: invokespecial #176                // Method com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI."<init>":(Lrecovered/nativegui/base/GuiComponent;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;)V
+     276: putfield      #178                // Field IOOCHRCCRORRIIRRICHCCICCHOIOCH:Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI;
+     279: aload_0
+     280: new           #180                // class recovered/nativegui/shell/EditHudLayoutButton
+     283: dup
+     284: aload_0
+     285: ldc           #182                // String editHudLayout
+     287: invokestatic  #188                // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OCHHRRCRIHOHCHIRHHHRRRHOCRCIHC:()Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+     290: invokespecial #191                // Method recovered/nativegui/shell/EditHudLayoutButton."<init>":(Lrecovered/nativegui/base/GuiComponent;Ljava/lang/String;Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V
+     293: putfield      #193                // Field ORHOCOHOHCICCRRIOIRCHCOOHHRORI:Lrecovered/nativegui/shell/EditHudLayoutButton;
+     296: aload_0
+     297: new           #95                 // class recovered/nativegui/shell/HeaderTab
+     300: dup
+     301: aload_0
+     302: ldc           #195                // String saveNewProfile
+     304: invokestatic  #188                // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OCHHRRCRIHOHCHIRHHHRRRHOCRCIHC:()Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+     307: invokespecial #196                // Method recovered/nativegui/shell/HeaderTab."<init>":(Lrecovered/nativegui/base/GuiComponent;Ljava/lang/String;Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V
+     310: putfield      #198                // Field OROOCRROOHIRIORIICRCRIRRORHORC:Lrecovered/nativegui/shell/HeaderTab;
+     313: aload_0
+     314: invokevirtual #201                // Method rebuildProfiles:()V
+     317: aload_0
+     318: aload_0
+     319: invokedynamic #218,  0            // InvokeDynamic #0:accept:(Lrecovered/nativegui/shell/ModBrowserShell;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+     324: invokevirtual #222                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+     327: aload_0
+     328: aload_0
+     329: invokedynamic #227,  0            // InvokeDynamic #1:accept:(Lrecovered/nativegui/shell/ModBrowserShell;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+     334: invokevirtual #230                // Method OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+     337: aload_0
+     338: aload_0
+     339: aload_1
+     340: invokedynamic #237,  0            // InvokeDynamic #2:accept:(Lrecovered/nativegui/shell/ModBrowserShell;Lrecovered/nativegui/shell/ModBrowserScreen;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+     345: invokevirtual #240                // Method CRRRHIIOROHIIOHRHHHRHOHIHCROHC:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+     348: aload_3
+     349: aload_0
+     350: invokedynamic #245,  0            // InvokeDynamic #3:accept:(Lrecovered/nativegui/shell/ModBrowserShell;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+     355: invokevirtual #246                // Method recovered/nativegui/shell/HeaderTab.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+     358: aload         4
+     360: aload_0
+     361: invokedynamic #251,  0            // InvokeDynamic #4:accept:(Lrecovered/nativegui/shell/ModBrowserShell;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+     366: invokevirtual #246                // Method recovered/nativegui/shell/HeaderTab.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+     369: aload         5
+     371: aload_0
+     372: invokedynamic #256,  0            // InvokeDynamic #5:accept:(Lrecovered/nativegui/shell/ModBrowserShell;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+     377: invokevirtual #246                // Method recovered/nativegui/shell/HeaderTab.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+     380: aload         6
+     382: ifnull        396
+     385: aload         6
+     387: aload_0
+     388: invokedynamic #261,  0            // InvokeDynamic #6:accept:(Lrecovered/nativegui/shell/ModBrowserShell;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+     393: invokevirtual #246                // Method recovered/nativegui/shell/HeaderTab.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+     396: aload_0
+     397: getfield      #198                // Field OROOCRROOHIRIORIICRCRIRRORHORC:Lrecovered/nativegui/shell/HeaderTab;
+     400: aload_0
+     401: aload_1
+     402: invokedynamic #265,  0            // InvokeDynamic #7:accept:(Lrecovered/nativegui/shell/ModBrowserShell;Lrecovered/nativegui/shell/ModBrowserScreen;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+     407: invokevirtual #246                // Method recovered/nativegui/shell/HeaderTab.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+     410: aload_0
+     411: getfield      #193                // Field ORHOCOHOHCICCRRIOIRCHCOOHHRORI:Lrecovered/nativegui/shell/EditHudLayoutButton;
+     414: invokedynamic #272,  0            // InvokeDynamic #8:accept:()Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+     419: invokevirtual #273                // Method recovered/nativegui/shell/EditHudLayoutButton.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+     422: return
+
+  public void rebuildProfiles();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #58                 // Field ICRIHHHOIOHIHHOHHOOHHRHCCIHCCO:Ljava/util/Map;
+       4: invokeinterface #276,  1          // InterfaceMethod java/util/Map.clear:()V
+       9: invokestatic  #120                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+      12: invokevirtual #280                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHOOIRRROIHOCRHHHOICCHCRRRORIR:()Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+      15: invokevirtual #286                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROCIHHOOHHHRCIHHHOHCRHCOCOHOIR:()Ljava/util/List;
+      18: astore_1
+      19: aload_1
+      20: invokestatic  #292                // Method java/util/Collections.reverse:(Ljava/util/List;)V
+      23: aload_1
+      24: invokeinterface #293,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      29: astore_2
+      30: aload_2
+      31: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      36: ifeq          74
+      39: aload_2
+      40: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      45: checkcast     #295                // class com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+      48: astore_3
+      49: aload_0
+      50: getfield      #58                 // Field ICRIHHHOIOHIHHOHHOOHHRHCCIHCCO:Ljava/util/Map;
+      53: aload_3
+      54: new           #297                // class recovered/nativegui/shell/ProfileRow
+      57: dup
+      58: aload_0
+      59: ldc_w         #299                // String
+      62: invokespecial #300                // Method recovered/nativegui/shell/ProfileRow."<init>":(Lrecovered/nativegui/base/GuiComponent;Ljava/lang/String;)V
+      65: invokeinterface #304,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      70: pop
+      71: goto          30
+      74: ldc_w         #305                // float 43.0f
+      77: fstore_2
+      78: aload_0
+      79: getfield      #58                 // Field ICRIHHHOIOHIHHOHHOOHHRHCCIHCCO:Ljava/util/Map;
+      82: invokeinterface #308,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      87: invokeinterface #138,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      92: astore_3
+      93: aload_3
+      94: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      99: ifeq          148
+     102: aload_3
+     103: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     108: checkcast     #8                  // class java/util/Map$Entry
+     111: astore        4
+     113: fload_2
+     114: fstore        5
+     116: aload         4
+     118: invokeinterface #311,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     123: checkcast     #297                // class recovered/nativegui/shell/ProfileRow
+     126: aload_0
+     127: fload         5
+     129: aload         4
+     131: invokedynamic #318,  0            // InvokeDynamic #9:accept:(Lrecovered/nativegui/shell/ModBrowserShell;FLjava/util/Map$Entry;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+     136: invokevirtual #319                // Method recovered/nativegui/shell/ProfileRow.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+     139: fload_2
+     140: ldc_w         #320                // float 16.0f
+     143: fadd
+     144: fstore_2
+     145: goto          93
+     148: return
+
+  public void setActivePanel(recovered.nativegui.base.GuiComponent);
+    descriptor: (Lrecovered/nativegui/base/GuiComponent;)V
+    Code:
+       0: aload_0
+       1: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+       4: instanceof    #78                 // class recovered/nativegui/mods/ModGridPanel
+       7: ifeq          26
+      10: aload_1
+      11: instanceof    #78                 // class recovered/nativegui/mods/ModGridPanel
+      14: ifne          26
+      17: invokestatic  #120                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+      20: invokevirtual #325                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;
+      23: invokevirtual #330                // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HHRCIRORROORRCRIICRRHCROCOHOOH:()V
+      26: aload_0
+      27: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+      30: astore_3
+      31: aload_3
+      32: instanceof    #332                // class com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+      35: ifeq          49
+      38: aload_3
+      39: checkcast     #332                // class com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+      42: astore_2
+      43: aload_2
+      44: invokeinterface #335,  1          // InterfaceMethod com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.onClose:()V
+      49: aload_0
+      50: aload_1
+      51: putfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+      54: aload_0
+      55: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+      58: astore_3
+      59: aload_3
+      60: instanceof    #332                // class com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+      63: ifeq          77
+      66: aload_3
+      67: checkcast     #332                // class com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+      70: astore_2
+      71: aload_2
+      72: invokeinterface #338,  1          // InterfaceMethod com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HCCCHIRHIHCHIHRHRIRCOCCHHRRRCR:()V
+      77: return
+
+  public void setActiveTab(int);
+    descriptor: (I)V
+    Code:
+       0: iconst_0
+       1: istore_2
+       2: iload_2
+       3: aload_0
+       4: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+       7: invokeinterface #344,  1          // InterfaceMethod java/util/List.size:()I
+      12: if_icmpge     47
+      15: aload_0
+      16: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+      19: iload_2
+      20: invokeinterface #348,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      25: checkcast     #95                 // class recovered/nativegui/shell/HeaderTab
+      28: iload_2
+      29: iload_1
+      30: if_icmpne     37
+      33: iconst_1
+      34: goto          38
+      37: iconst_0
+      38: invokevirtual #110                // Method recovered/nativegui/shell/HeaderTab.setActive:(Z)V
+      41: iinc          2, 1
+      44: goto          2
+      47: return
+
+  public void setBounds(float, float, float, float);
+    descriptor: (FFFF)V
+    Code:
+       0: aload_0
+       1: fload_1
+       2: fload_2
+       3: fload_3
+       4: fload         4
+       6: invokespecial #352                // Method recovered/nativegui/base/GuiComponent.setBounds:(FFFF)V
+       9: fconst_0
+      10: fstore        5
+      12: fconst_0
+      13: fstore        6
+      15: aload_0
+      16: getfield      #178                // Field IOOCHRCCRORRIIRRICHCCICCHOIOCH:Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI;
+      19: fload_1
+      20: aload_0
+      21: invokevirtual #356                // Method getWidth:()F
+      24: fadd
+      25: ldc_w         #357                // float 24.0f
+      28: fsub
+      29: fload_2
+      30: ldc_w         #358                // float 8.0f
+      33: fadd
+      34: ldc_w         #320                // float 16.0f
+      37: ldc_w         #320                // float 16.0f
+      40: invokevirtual #359                // Method com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI.setBounds:(FFFF)V
+      43: aload_0
+      44: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+      47: invokeinterface #293,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      52: astore        7
+      54: aload         7
+      56: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      61: ifeq          122
+      64: aload         7
+      66: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      71: checkcast     #95                 // class recovered/nativegui/shell/HeaderTab
+      74: astore        8
+      76: fload         6
+      78: aload         8
+      80: invokevirtual #360                // Method recovered/nativegui/shell/HeaderTab.getWidth:()F
+      83: aload_0
+      84: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+      87: aload         8
+      89: invokeinterface #364,  2          // InterfaceMethod java/util/List.indexOf:(Ljava/lang/Object;)I
+      94: aload_0
+      95: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+      98: invokeinterface #344,  1          // InterfaceMethod java/util/List.size:()I
+     103: iconst_1
+     104: isub
+     105: if_icmpne     112
+     108: fconst_0
+     109: goto          115
+     112: ldc_w         #358                // float 8.0f
+     115: fadd
+     116: fadd
+     117: fstore        6
+     119: goto          54
+     122: aload_0
+     123: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+     126: invokeinterface #293,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     131: astore        7
+     133: aload         7
+     135: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     140: ifeq          227
+     143: aload         7
+     145: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     150: checkcast     #95                 // class recovered/nativegui/shell/HeaderTab
+     153: astore        8
+     155: aload         8
+     157: fload_1
+     158: aload_0
+     159: invokevirtual #356                // Method getWidth:()F
+     162: fconst_2
+     163: fdiv
+     164: fadd
+     165: fload         6
+     167: fconst_2
+     168: fdiv
+     169: fsub
+     170: fload         5
+     172: fadd
+     173: fload_2
+     174: ldc_w         #358                // float 8.0f
+     177: fadd
+     178: invokevirtual #368                // Method recovered/nativegui/shell/HeaderTab.CICIOCIOOCROCIORCRHOHHRRIOOHHI:(FF)V
+     181: fload         5
+     183: aload         8
+     185: invokevirtual #360                // Method recovered/nativegui/shell/HeaderTab.getWidth:()F
+     188: aload_0
+     189: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+     192: aload         8
+     194: invokeinterface #364,  2          // InterfaceMethod java/util/List.indexOf:(Ljava/lang/Object;)I
+     199: aload_0
+     200: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+     203: invokeinterface #344,  1          // InterfaceMethod java/util/List.size:()I
+     208: iconst_1
+     209: isub
+     210: if_icmpne     217
+     213: fconst_0
+     214: goto          220
+     217: ldc_w         #358                // float 8.0f
+     220: fadd
+     221: fadd
+     222: fstore        5
+     224: goto          133
+     227: ldc_w         #305                // float 43.0f
+     230: fstore        7
+     232: aload_0
+     233: getfield      #58                 // Field ICRIHHHOIOHIHHOHHOOHHRHCCIHCCO:Ljava/util/Map;
+     236: invokeinterface #308,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     241: invokeinterface #138,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     246: astore        8
+     248: aload         8
+     250: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     255: ifeq          334
+     258: aload         8
+     260: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     265: checkcast     #8                  // class java/util/Map$Entry
+     268: astore        9
+     270: invokestatic  #371                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+     273: invokevirtual #280                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHOOIRRROIHOCRHHHOICCHCRRRORIR:()Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+     276: invokevirtual #286                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROCIHHOOHHHRCIHHHOHCRHCOCOHOIR:()Ljava/util/List;
+     279: aload         9
+     281: invokeinterface #374,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     286: invokeinterface #377,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+     291: ifne          297
+     294: goto          248
+     297: aload         9
+     299: invokeinterface #311,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     304: checkcast     #297                // class recovered/nativegui/shell/ProfileRow
+     307: fload_1
+     308: fload_2
+     309: fload         7
+     311: fconst_1
+     312: fsub
+     313: fadd
+     314: ldc_w         #378                // float 105.0f
+     317: ldc_w         #320                // float 16.0f
+     320: invokevirtual #379                // Method recovered/nativegui/shell/ProfileRow.setBounds:(FFFF)V
+     323: fload         7
+     325: ldc_w         #320                // float 16.0f
+     328: fadd
+     329: fstore        7
+     331: goto          248
+     334: aload_0
+     335: getfield      #193                // Field ORHOCOHOHCICCRRIOIRCHCOOHHRORI:Lrecovered/nativegui/shell/EditHudLayoutButton;
+     338: fload_1
+     339: ldc_w         #358                // float 8.0f
+     342: fadd
+     343: fload_2
+     344: fload         4
+     346: fadd
+     347: ldc_w         #380                // float 15.5f
+     350: fsub
+     351: ldc_w         #381                // float 88.0f
+     354: ldc_w         #382                // float 11.0f
+     357: invokevirtual #383                // Method recovered/nativegui/shell/EditHudLayoutButton.setBounds:(FFFF)V
+     360: aload_0
+     361: getfield      #198                // Field OROOCRROOHIRIORIICRCRIRRORHORC:Lrecovered/nativegui/shell/HeaderTab;
+     364: fload_1
+     365: ldc_w         #384                // float 5.0f
+     368: fadd
+     369: fload_2
+     370: fload         4
+     372: fadd
+     373: ldc_w         #385                // float 46.0f
+     376: fsub
+     377: ldc_w         #386                // float 94.0f
+     380: ldc_w         #387                // float 12.0f
+     383: invokevirtual #388                // Method recovered/nativegui/shell/HeaderTab.setBounds:(FFFF)V
+     386: aload_0
+     387: getfield      #198                // Field OROOCRROOHIRIORIICRCRIRRORHORC:Lrecovered/nativegui/shell/HeaderTab;
+     390: fconst_1
+     391: invokevirtual #392                // Method recovered/nativegui/shell/HeaderTab.RORRORIHIIOIOOIRHIHIIIHROCOHHR:(F)V
+     394: return
+
+  public void update();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+       4: invokevirtual #395                // Method recovered/nativegui/base/GuiComponent.update:()V
+       7: return
+
+  public boolean dispatchPrimaryInput(float, float, int);
+    descriptor: (FFI)Z
+    Code:
+       0: aload_0
+       1: getfield      #400                // Field HCICHCRICCRICOOCOCOOIOOROCRORC:Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+       4: ifnull        26
+       7: aload_0
+       8: getfield      #400                // Field HCICHCRICCRICOOCOCOOIOOROCRORC:Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+      11: fload_1
+      12: fload_2
+      13: iload_3
+      14: invokeinterface #404,  4          // InterfaceMethod com/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR.accept:(FFI)Z
+      19: ifeq          26
+      22: iconst_1
+      23: goto          27
+      26: iconst_0
+      27: ireturn
+
+  public void renderComponent(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR, float, float, boolean);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #410                // Field x:F
+       5: fconst_1
+       6: fsub
+       7: aload_0
+       8: getfield      #413                // Field y:F
+      11: aload_0
+      12: getfield      #416                // Field width:F
+      15: fconst_2
+      16: fadd
+      17: aload_0
+      18: getfield      #419                // Field height:F
+      21: ldc_w         #420                // float 4.0f
+      24: ldc_w         #421                // int 1612586526
+      27: invokestatic  #426                // Method recovered/nativegui/base/NativeScreenAndDraw.CRRRHIIOROHIIOHRHHHRHOHIHCROHC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFFFI)V
+      30: aload_1
+      31: aload_0
+      32: getfield      #410                // Field x:F
+      35: aload_0
+      36: getfield      #413                // Field y:F
+      39: fconst_1
+      40: fadd
+      41: aload_0
+      42: getfield      #416                // Field width:F
+      45: aload_0
+      46: getfield      #419                // Field height:F
+      49: fconst_2
+      50: fsub
+      51: ldc_w         #427                // float 3.25f
+      54: ldc_w         #428                // int 1075715614
+      57: invokestatic  #426                // Method recovered/nativegui/base/NativeScreenAndDraw.CRRRHIIOROHIIOHRHHHRHOHIHCROHC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFFFI)V
+      60: aload_1
+      61: aload_0
+      62: getfield      #410                // Field x:F
+      65: aload_0
+      66: getfield      #413                // Field y:F
+      69: fconst_1
+      70: fadd
+      71: aload_0
+      72: getfield      #416                // Field width:F
+      75: aload_0
+      76: getfield      #419                // Field height:F
+      79: fconst_2
+      80: fsub
+      81: ldc_w         #384                // float 5.0f
+      84: ldc_w         #429                // int -1306912744
+      87: invokestatic  #432                // Method recovered/nativegui/base/NativeScreenAndDraw.RRHICHRIRRRCORIIIOICHIOIROCCRO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFFFI)V
+      90: aload_1
+      91: aload_0
+      92: getfield      #410                // Field x:F
+      95: aload_0
+      96: getfield      #413                // Field y:F
+      99: fconst_1
+     100: fadd
+     101: aload_0
+     102: getfield      #416                // Field width:F
+     105: ldc_w         #433                // float 32.0f
+     108: ldc_w         #384                // float 5.0f
+     111: ldc_w         #434                // int 905969664
+     114: invokestatic  #437                // Method recovered/nativegui/base/NativeScreenAndDraw.CRIHCRIRROOHHOHCCHOCIICHHIRRHR:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFFFI)V
+     117: aload_1
+     118: aload_0
+     119: getfield      #410                // Field x:F
+     122: aload_0
+     123: getfield      #413                // Field y:F
+     126: ldc_w         #438                // float 32.5f
+     129: fadd
+     130: aload_0
+     131: getfield      #416                // Field width:F
+     134: ldc_w         #439                // float 0.5f
+     137: ldc_w         #440                // int 553648127
+     140: invokestatic  #444                // Method recovered/nativegui/base/NativeScreenAndDraw.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFFI)V
+     143: aload_1
+     144: aload_0
+     145: getfield      #410                // Field x:F
+     148: aload_0
+     149: getfield      #413                // Field y:F
+     152: aload_0
+     153: getfield      #419                // Field height:F
+     156: fadd
+     157: ldc_w         #445                // float 20.0f
+     160: fsub
+     161: ldc_w         #378                // float 105.0f
+     164: ldc_w         #446                // float 19.0f
+     167: ldc_w         #447                // float 7.0f
+     170: ldc_w         #448                // int 536870912
+     173: iconst_0
+     174: iconst_1
+     175: iconst_1
+     176: iconst_0
+     177: invokestatic  #451                // Method recovered/nativegui/base/NativeScreenAndDraw.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFFFIZZZZ)V
+     180: aload_1
+     181: aload_0
+     182: getfield      #410                // Field x:F
+     185: aload_0
+     186: getfield      #413                // Field y:F
+     189: ldc_w         #452                // float 42.0f
+     192: fadd
+     193: ldc_w         #378                // float 105.0f
+     196: aload_0
+     197: getfield      #419                // Field height:F
+     200: ldc_w         #453                // float 70.0f
+     203: fsub
+     204: ldc_w         #358                // float 8.0f
+     207: ldc_w         #448                // int 536870912
+     210: iconst_0
+     211: iconst_1
+     212: iconst_0
+     213: iconst_1
+     214: invokestatic  #451                // Method recovered/nativegui/base/NativeScreenAndDraw.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFFFIZZZZ)V
+     217: aload_1
+     218: aload_0
+     219: getfield      #410                // Field x:F
+     222: aload_0
+     223: getfield      #413                // Field y:F
+     226: aload_0
+     227: getfield      #419                // Field height:F
+     230: fadd
+     231: ldc_w         #454                // float 52.0f
+     234: fsub
+     235: ldc_w         #378                // float 105.0f
+     238: ldc_w         #357                // float 24.0f
+     241: ldc_w         #358                // float 8.0f
+     244: ldc_w         #455                // int 1073741824
+     247: iconst_0
+     248: iconst_0
+     249: iconst_0
+     250: iconst_1
+     251: invokestatic  #451                // Method recovered/nativegui/base/NativeScreenAndDraw.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFFFIZZZZ)V
+     254: aload_1
+     255: aload_0
+     256: getfield      #410                // Field x:F
+     259: ldc_w         #456                // float 9.0f
+     262: fadd
+     263: aload_0
+     264: getfield      #413                // Field y:F
+     267: ldc_w         #358                // float 8.0f
+     270: fadd
+     271: iconst_1
+     272: iconst_0
+     273: invokestatic  #459                // Method recovered/nativegui/base/NativeScreenAndDraw.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZZ)V
+     276: aload_0
+     277: getfield      #178                // Field IOOCHRCCRORRIIRRICHCCICCHOIOCH:Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI;
+     280: aload_1
+     281: fload_2
+     282: fload_3
+     283: iload         4
+     285: ifeq          304
+     288: aload_0
+     289: getfield      #178                // Field IOOCHRCCRORRIIRRICHCCICCHOIOCH:Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI;
+     292: fload_2
+     293: fload_3
+     294: invokevirtual #463                // Method com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI.containsPointer:(FF)Z
+     297: ifeq          304
+     300: iconst_1
+     301: goto          305
+     304: iconst_0
+     305: invokevirtual #467                // Method com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI.renderComponent:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+     308: ldc_w         #305                // float 43.0f
+     311: fstore        5
+     313: iconst_0
+     314: istore        6
+     316: aload_0
+     317: getfield      #58                 // Field ICRIHHHOIOHIHHOHHOOHHRHCCIHCCO:Ljava/util/Map;
+     320: invokeinterface #470,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+     325: invokeinterface #138,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     330: astore        7
+     332: aload         7
+     334: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     339: ifeq          737
+     342: aload         7
+     344: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     349: checkcast     #295                // class com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+     352: astore        8
+     354: iload         6
+     356: ifne          363
+     359: iconst_1
+     360: goto          364
+     363: iconst_0
+     364: istore        9
+     366: aload         8
+     368: invokevirtual #473                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.isActive:()Z
+     371: ifeq          408
+     374: aload_1
+     375: aload_0
+     376: getfield      #410                // Field x:F
+     379: aload_0
+     380: getfield      #413                // Field y:F
+     383: fload         5
+     385: fadd
+     386: fconst_1
+     387: fsub
+     388: ldc_w         #378                // float 105.0f
+     391: ldc_w         #320                // float 16.0f
+     394: ldc_w         #358                // float 8.0f
+     397: ldc_w         #440                // int 553648127
+     400: iconst_0
+     401: iload         9
+     403: iconst_0
+     404: iconst_0
+     405: invokestatic  #451                // Method recovered/nativegui/base/NativeScreenAndDraw.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFFFIZZZZ)V
+     408: aload_1
+     409: aload_0
+     410: getfield      #410                // Field x:F
+     413: aload_0
+     414: getfield      #413                // Field y:F
+     417: fload         5
+     419: fadd
+     420: ldc_w         #474                // float 104.0f
+     423: ldc_w         #475                // float 14.0f
+     426: ldc_w         #384                // float 5.0f
+     429: ldc_w         #440                // int 553648127
+     432: iconst_0
+     433: iload         9
+     435: iconst_0
+     436: iconst_0
+     437: invokestatic  #477                // Method recovered/nativegui/base/NativeScreenAndDraw.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFFFFIZZZZ)V
+     440: aload_1
+     441: aload_0
+     442: getfield      #70                 // Field HICOOCORCICRIICCCRRRIIRHHOIRRH:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+     445: ldc_w         #478                // float 3.5f
+     448: aload_0
+     449: getfield      #410                // Field x:F
+     452: ldc_w         #479                // float 95.0f
+     455: fadd
+     456: aload_0
+     457: getfield      #413                // Field y:F
+     460: fload         5
+     462: ldc_w         #478                // float 3.5f
+     465: fadd
+     466: fadd
+     467: ldc_w         #480                // int 872415231
+     470: invokestatic  #483                // Method recovered/nativegui/base/NativeScreenAndDraw.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;FFFI)V
+     473: aload_0
+     474: fload_2
+     475: fload_3
+     476: invokevirtual #484                // Method containsPointer:(FF)Z
+     479: ifeq          569
+     482: fload_3
+     483: aload_0
+     484: getfield      #413                // Field y:F
+     487: fload         5
+     489: fadd
+     490: fcmpl
+     491: ifle          569
+     494: fload_3
+     495: aload_0
+     496: getfield      #413                // Field y:F
+     499: fload         5
+     501: fadd
+     502: ldc_w         #475                // float 14.0f
+     505: fadd
+     506: fcmpg
+     507: ifge          569
+     510: fload_2
+     511: aload_0
+     512: getfield      #410                // Field x:F
+     515: ldc_w         #479                // float 95.0f
+     518: fadd
+     519: fcmpl
+     520: iflt          569
+     523: fload_2
+     524: aload_0
+     525: getfield      #410                // Field x:F
+     528: ldc_w         #474                // float 104.0f
+     531: fadd
+     532: fcmpg
+     533: ifgt          569
+     536: aload_1
+     537: aload_0
+     538: getfield      #70                 // Field HICOOCORCICRIICCCRRRIIRHHOIRRH:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+     541: ldc_w         #478                // float 3.5f
+     544: aload_0
+     545: getfield      #410                // Field x:F
+     548: ldc_w         #479                // float 95.0f
+     551: fadd
+     552: aload_0
+     553: getfield      #413                // Field y:F
+     556: fload         5
+     558: ldc_w         #478                // float 3.5f
+     561: fadd
+     562: fadd
+     563: ldc_w         #480                // int 872415231
+     566: invokestatic  #483                // Method recovered/nativegui/base/NativeScreenAndDraw.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;FFFI)V
+     569: ldc_w         #358                // float 8.0f
+     572: fstore        10
+     574: aload         8
+     576: invokevirtual #488                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getIcon:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+     579: ifnull        625
+     582: aload_1
+     583: aload         8
+     585: invokevirtual #488                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getIcon:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+     588: aload_0
+     589: getfield      #410                // Field x:F
+     592: fconst_2
+     593: fadd
+     594: aload_0
+     595: getfield      #413                // Field y:F
+     598: fload         5
+     600: ldc_w         #478                // float 3.5f
+     603: fadd
+     604: fadd
+     605: ldc_w         #358                // float 8.0f
+     608: ldc_w         #358                // float 8.0f
+     611: ldc_w         #489                // int -1493172225
+     614: invokestatic  #492                // Method recovered/nativegui/base/NativeScreenAndDraw.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;FFFFI)V
+     617: fload         10
+     619: ldc_w         #493                // float 6.0f
+     622: fadd
+     623: fstore        10
+     625: new           #495                // class java/lang/StringBuilder
+     628: dup
+     629: invokespecial #496                // Method java/lang/StringBuilder."<init>":()V
+     632: astore        11
+     634: aload         8
+     636: invokevirtual #500                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.getDisplayName:()Ljava/lang/String;
+     639: invokevirtual #506                // Method java/lang/String.toCharArray:()[C
+     642: astore        12
+     644: aload         12
+     646: arraylength
+     647: istore        13
+     649: iconst_0
+     650: istore        14
+     652: iload         14
+     654: iload         13
+     656: if_icmpge     689
+     659: aload         12
+     661: iload         14
+     663: caload
+     664: invokestatic  #514                // Method java/lang/Character.valueOf:(C)Ljava/lang/Character;
+     667: astore        15
+     669: aload         11
+     671: aload         15
+     673: invokevirtual #518                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     676: ldc_w         #520                // String
+     679: invokevirtual #523                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     682: pop
+     683: iinc          14, 1
+     686: goto          652
+     689: invokestatic  #526                // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OIOCIIHCCRCCOIHICOORHCHCRCIRHR:()Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+     692: aload_1
+     693: aload         11
+     695: invokevirtual #529                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     698: aload_0
+     699: getfield      #410                // Field x:F
+     702: fload         10
+     704: fadd
+     705: aload_0
+     706: getfield      #413                // Field y:F
+     709: fload         5
+     711: ldc_w         #478                // float 3.5f
+     714: fadd
+     715: fadd
+     716: ldc_w         #530                // int -1342177281
+     719: invokevirtual #536                // Method com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;Ljava/lang/String;FFI)F
+     722: pop
+     723: fload         5
+     725: ldc_w         #320                // float 16.0f
+     728: fadd
+     729: fstore        5
+     731: iinc          6, 1
+     734: goto          332
+     737: aload_0
+     738: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+     741: aload_0
+     742: getfield      #410                // Field x:F
+     745: ldc_w         #537                // float 110.0f
+     748: fadd
+     749: aload_0
+     750: getfield      #413                // Field y:F
+     753: ldc_w         #538                // float 42.5f
+     756: fadd
+     757: aload_0
+     758: getfield      #416                // Field width:F
+     761: ldc_w         #539                // float 115.0f
+     764: fsub
+     765: aload_0
+     766: getfield      #419                // Field height:F
+     769: ldc_w         #540                // float 48.0f
+     772: fsub
+     773: invokevirtual #352                // Method recovered/nativegui/base/GuiComponent.setBounds:(FFFF)V
+     776: aload_0
+     777: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+     780: invokeinterface #293,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     785: astore        7
+     787: aload         7
+     789: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     794: ifeq          822
+     797: aload         7
+     799: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     804: checkcast     #4                  // class recovered/nativegui/base/GuiComponent
+     807: astore        8
+     809: aload         8
+     811: aload_1
+     812: fload_2
+     813: fload_3
+     814: iload         4
+     816: invokevirtual #541                // Method recovered/nativegui/base/GuiComponent.renderComponent:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+     819: goto          787
+     822: aload_0
+     823: getfield      #193                // Field ORHOCOHOHCICCRRIOIRCHCOOHHRORI:Lrecovered/nativegui/shell/EditHudLayoutButton;
+     826: aload_1
+     827: fload_2
+     828: fload_3
+     829: iload         4
+     831: invokevirtual #542                // Method recovered/nativegui/shell/EditHudLayoutButton.renderComponent:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+     834: aload_0
+     835: getfield      #198                // Field OROOCRROOHIRIORIICRCRIRRORHORC:Lrecovered/nativegui/shell/HeaderTab;
+     838: aload_1
+     839: fload_2
+     840: fload_3
+     841: iload         4
+     843: ifeq          869
+     846: invokestatic  #120                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+     849: invokevirtual #280                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHOOIRRROIHOCRHHHOICCHCRRRORIR:()Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+     852: invokevirtual #286                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROCIHHOOHHHRCIHHHOHCRHCOCOHOIR:()Ljava/util/List;
+     855: invokeinterface #344,  1          // InterfaceMethod java/util/List.size:()I
+     860: bipush        7
+     862: if_icmpge     869
+     865: iconst_1
+     866: goto          870
+     869: iconst_0
+     870: invokevirtual #543                // Method recovered/nativegui/shell/HeaderTab.renderComponent:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+     873: aload_0
+     874: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+     877: aload_1
+     878: fload_2
+     879: fload_3
+     880: iload         4
+     882: invokevirtual #541                // Method recovered/nativegui/base/GuiComponent.renderComponent:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+     885: return
+
+  public void onTypedKey(char, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+    descriptor: (CLcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V
+    Code:
+       0: aload_0
+       1: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+       4: iload_1
+       5: aload_2
+       6: invokevirtual #547                // Method recovered/nativegui/base/GuiComponent.onTypedKey:(CLcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V
+       9: return
+
+  public boolean onMouseWheel(int);
+    descriptor: (I)Z
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokespecial #551                // Method recovered/nativegui/base/GuiComponent.onMouseWheel:(I)Z
+       5: ifne          19
+       8: aload_0
+       9: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+      12: iload_1
+      13: invokevirtual #551                // Method recovered/nativegui/base/GuiComponent.onMouseWheel:(I)Z
+      16: ifeq          23
+      19: iconst_1
+      20: goto          24
+      23: iconst_0
+      24: ireturn
+
+  public void close();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+       4: astore_2
+       5: aload_2
+       6: instanceof    #332                // class com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+       9: ifeq          23
+      12: aload_2
+      13: checkcast     #332                // class com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+      16: astore_1
+      17: aload_1
+      18: invokeinterface #335,  1          // InterfaceMethod com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.onClose:()V
+      23: aload_0
+      24: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+      27: invokevirtual #554                // Method recovered/nativegui/base/GuiComponent.close:()V
+      30: invokestatic  #560                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+      33: iconst_0
+      34: invokeinterface #565,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHICOOOCRHRIIHHOHHCRHICHIHROC:(Z)V
+      39: return
+
+  public boolean isEditing();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+       4: instanceof    #6                  // class recovered/nativegui/base/EditingState
+       7: ifeq          29
+      10: aload_0
+      11: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+      14: checkcast     #6                  // class recovered/nativegui/base/EditingState
+      17: invokeinterface #568,  1          // InterfaceMethod recovered/nativegui/base/EditingState.isEditing:()Z
+      22: ifeq          29
+      25: iconst_1
+      26: goto          30
+      29: iconst_0
+      30: ireturn
+
+  public java.util.List<recovered.nativegui.shell.HeaderTab> CRIROIOIHOICOHHRRCOIIRHRHORIOC();
+    descriptor: ()Ljava/util/List;
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+       4: areturn
+
+  public recovered.nativegui.mods.ModGridPanel ORHOHHIHRCIICIOROHHORCHIRCHHCH();
+    descriptor: ()Lrecovered/nativegui/mods/ModGridPanel;
+    Code:
+       0: aload_0
+       1: getfield      #81                 // Field CRCIOHRRIHOCCRRRHOIOCHIHIRHIOR:Lrecovered/nativegui/mods/ModGridPanel;
+       4: areturn
+
+  public recovered.nativegui.mods.StaffModsPanel HIOCIROOCIRICIOICHHROCRIHROHII();
+    descriptor: ()Lrecovered/nativegui/mods/StaffModsPanel;
+    Code:
+       0: aload_0
+       1: getfield      #91                 // Field CCHOHCOIHHICRIHHIHHHHRCCHOCHHI:Lrecovered/nativegui/mods/StaffModsPanel;
+       4: areturn
+
+  public recovered.nativegui.settings.GeneralSettingsPanel HIHIIRCCRCOIRCOCOOHICCHIOOCICC();
+    descriptor: ()Lrecovered/nativegui/settings/GeneralSettingsPanel;
+    Code:
+       0: aload_0
+       1: getfield      #86                 // Field HHHHICRCOHOIRRIHCOOHOHHCHICOHH:Lrecovered/nativegui/settings/GeneralSettingsPanel;
+       4: areturn
+
+  public recovered.nativegui.base.GuiComponent HHCHICIRCRIHCORHRIICIRROHIOCCO();
+    descriptor: ()Lrecovered/nativegui/base/GuiComponent;
+    Code:
+       0: aload_0
+       1: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+       4: areturn
+
+  public java.util.Map<com.moonsworth.lunar.client.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC, recovered.nativegui.shell.ProfileRow> HIOOHHROROHCIHRHOHRHCIRRRIIHII();
+    descriptor: ()Ljava/util/Map;
+    Code:
+       0: aload_0
+       1: getfield      #58                 // Field ICRIHHHOIOHIHHOHHOOHHRHCCIHCCO:Ljava/util/Map;
+       4: areturn
+
+  private boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(float, java.util.Map$Entry, float, float, int);
+    descriptor: (FLjava/util/Map$Entry;FFI)Z
+    Code:
+       0: aload_0
+       1: fload_3
+       2: fload         4
+       4: invokevirtual #484                // Method containsPointer:(FF)Z
+       7: ifeq          167
+      10: fload         4
+      12: aload_0
+      13: getfield      #413                // Field y:F
+      16: fload_1
+      17: fadd
+      18: fcmpl
+      19: ifle          167
+      22: fload         4
+      24: aload_0
+      25: getfield      #413                // Field y:F
+      28: fload_1
+      29: fadd
+      30: ldc_w         #475                // float 14.0f
+      33: fadd
+      34: fcmpg
+      35: ifge          167
+      38: fload_3
+      39: aload_0
+      40: getfield      #410                // Field x:F
+      43: ldc_w         #479                // float 95.0f
+      46: fadd
+      47: fcmpl
+      48: iflt          167
+      51: fload_3
+      52: aload_0
+      53: getfield      #410                // Field x:F
+      56: ldc_w         #474                // float 104.0f
+      59: fadd
+      60: fcmpg
+      61: ifgt          167
+      64: invokestatic  #586                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+      67: invokeinterface #592,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$getWorld:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+      72: ifnonnull     125
+      75: invokestatic  #586                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+      78: invokestatic  #596                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+      81: new           #598                // class recovered/nativegui/base/MenuBackgroundScreen
+      84: dup
+      85: new           #600                // class com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/COCIOCRRHIIRIROIHICIROOIIHCHIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+      88: dup
+      89: invokestatic  #586                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+      92: invokeinterface #604,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$getCurrentScreen:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;
+      97: aload_2
+      98: invokeinterface #374,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     103: checkcast     #295                // class com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+     106: invokespecial #607                // Method com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/COCIOCRRHIIRIROIHICIROOIIHCHIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC."<init>":(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V
+     109: invokespecial #610                // Method recovered/nativegui/base/MenuBackgroundScreen."<init>":(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;)V
+     112: invokeinterface #615,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CORCRIRHROCICICHRHCIRCIHRHCIIO;
+     117: invokeinterface #619,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$displayScreen:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;)V
+     122: goto          165
+     125: invokestatic  #586                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+     128: invokestatic  #596                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+     131: new           #600                // class com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/COCIOCRRHIIRIROIHICIROOIIHCHIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+     134: dup
+     135: invokestatic  #586                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+     138: invokeinterface #604,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$getCurrentScreen:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;
+     143: aload_2
+     144: invokeinterface #374,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     149: checkcast     #295                // class com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+     152: invokespecial #607                // Method com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/COCIOCRRHIIRIROIHICIROOIIHCHIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC."<init>":(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V
+     155: invokeinterface #615,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CORCRIRHROCICICHRHCIRCIHRHCIIO;
+     160: invokeinterface #619,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$displayScreen:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;)V
+     165: iconst_1
+     166: ireturn
+     167: invokestatic  #120                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+     170: invokevirtual #280                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHOOIRRROIHOCRHHHOICCHCRRRORIR:()Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+     173: invokevirtual #623                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRHRIRRCCCOOOHICIIHCIOIORIICOH:()Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+     176: aload_2
+     177: invokeinterface #374,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     182: invokevirtual #626                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.equals:(Ljava/lang/Object;)Z
+     185: ifeq          190
+     188: iconst_0
+     189: ireturn
+     190: invokestatic  #120                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+     193: invokevirtual #280                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHOOIRRROIHOCRHHHOICCHCRRRORIR:()Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+     196: aload_2
+     197: invokeinterface #374,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     202: checkcast     #295                // class com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+     205: invokevirtual #629                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V
+     208: aload_0
+     209: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+     212: astore        7
+     214: aload         7
+     216: instanceof    #631                // class recovered/nativegui/settings/ModuleSettingsPanel
+     219: ifeq          234
+     222: aload         7
+     224: checkcast     #631                // class recovered/nativegui/settings/ModuleSettingsPanel
+     227: astore        6
+     229: aload         6
+     231: invokevirtual #634                // Method recovered/nativegui/settings/ModuleSettingsPanel.rebuildModuleOptionRows:()V
+     234: aload_0
+     235: getfield      #76                 // Field HOHIOHOHRRIIIHHOHIOICOIRCRIIOR:Lrecovered/nativegui/shell/ModBrowserScreen;
+     238: invokevirtual #637                // Method recovered/nativegui/shell/ModBrowserScreen.init:()V
+     241: iconst_1
+     242: ireturn
+
+  private static boolean RRIIHIRHRCOROIRHHIRRIROHCOCRRH(float, float, int);
+    descriptor: (FFI)Z
+    Code:
+       0: invokestatic  #586                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+       3: invokeinterface #592,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$getWorld:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+       8: ifnonnull     44
+      11: invokestatic  #586                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+      14: invokestatic  #596                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+      17: new           #598                // class recovered/nativegui/base/MenuBackgroundScreen
+      20: dup
+      21: new           #641                // class recovered/nativegui/editor/HudMovementScreen
+      24: dup
+      25: invokespecial #642                // Method recovered/nativegui/editor/HudMovementScreen."<init>":()V
+      28: invokespecial #610                // Method recovered/nativegui/base/MenuBackgroundScreen."<init>":(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;)V
+      31: invokeinterface #615,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CORCRIRHROCICICHRHCIRCIHRHCIIO;
+      36: invokeinterface #619,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$displayScreen:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;)V
+      41: goto          67
+      44: invokestatic  #586                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+      47: invokestatic  #596                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+      50: new           #641                // class recovered/nativegui/editor/HudMovementScreen
+      53: dup
+      54: invokespecial #642                // Method recovered/nativegui/editor/HudMovementScreen."<init>":()V
+      57: invokeinterface #615,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CORCRIRHROCICICHRHCIRCIHRHCIIO;
+      62: invokeinterface #619,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$displayScreen:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;)V
+      67: goto          75
+      70: astore_3
+      71: aload_3
+      72: invokevirtual #645                // Method java/lang/Exception.printStackTrace:()V
+      75: iconst_1
+      76: ireturn
+    Exception table:
+       from    to  target type
+           0    67    70   Class java/lang/Exception
+
+  private boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(recovered.nativegui.shell.ModBrowserScreen, float, float, int);
+    descriptor: (Lrecovered/nativegui/shell/ModBrowserScreen;FFI)Z
+    Code:
+       0: invokestatic  #120                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+       3: invokevirtual #280                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHOOIRRROIHOCRHHHOICCHCRRRORIR:()Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+       6: invokevirtual #286                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROCIHHOOHHHRCIHHHOHCRHCOCOHOIR:()Ljava/util/List;
+       9: invokeinterface #344,  1          // InterfaceMethod java/util/List.size:()I
+      14: bipush        8
+      16: if_icmplt     21
+      19: iconst_0
+      20: ireturn
+      21: invokestatic  #120                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+      24: invokevirtual #280                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHOOIRRROIHOCRHHHOICCHCRRRORIR:()Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+      27: aload_0
+      28: ldc_w         #647                // String profile
+      31: iconst_1
+      32: anewarray     #649                // class java/lang/Object
+      35: dup
+      36: iconst_0
+      37: invokestatic  #655                // Method java/util/concurrent/ThreadLocalRandom.current:()Ljava/util/concurrent/ThreadLocalRandom;
+      40: invokevirtual #658                // Method java/util/concurrent/ThreadLocalRandom.nextInt:()I
+      43: invokestatic  #663                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      46: aastore
+      47: invokevirtual #666                // Method ICOIIRIRRICCHHCCHRIHCHIROCOOHO:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      50: invokevirtual #670                // Method com/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIRCRCCOOICHROIROIIHCCICCRIIHH:(Ljava/lang/String;)Lcom/moonsworth/lunar/client/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+      53: pop
+      54: aload_0
+      55: invokevirtual #201                // Method rebuildProfiles:()V
+      58: aload_1
+      59: invokevirtual #637                // Method recovered/nativegui/shell/ModBrowserScreen.init:()V
+      62: iconst_1
+      63: ireturn
+
+  private boolean HRIOHIIRHHRHHCRORHHIIIICCRRICC(float, float, int);
+    descriptor: (FFI)Z
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #91                 // Field CCHOHCOIHHICRIHHIHHHHRCCHOCHHI:Lrecovered/nativegui/mods/StaffModsPanel;
+       5: invokevirtual #672                // Method setActivePanel:(Lrecovered/nativegui/base/GuiComponent;)V
+       8: aload_0
+       9: iconst_3
+      10: invokevirtual #674                // Method setActiveTab:(I)V
+      13: iconst_1
+      14: ireturn
+
+  private boolean OICHIRCRICRRCCOCCIRIIOCOOHOHCR(float, float, int);
+    descriptor: (FFI)Z
+    Code:
+       0: invokestatic  #680                // Method recovered/nativegui/waypoints/DriverScreenManager.COOHHOHROOCRICIRHRICICHOROCCRO:()Lrecovered/nativegui/waypoints/DriverScreenManager;
+       3: getstatic     #686                // Field recovered/nativegui/waypoints/DriverRoutes.NAVIGATOR:Lrecovered/nativegui/waypoints/DriverRoutes;
+       6: invokevirtual #689                // Method recovered/nativegui/waypoints/DriverScreenManager.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lrecovered/nativegui/waypoints/DriverRoutes;)V
+       9: aload_0
+      10: iconst_2
+      11: invokevirtual #674                // Method setActiveTab:(I)V
+      14: iconst_1
+      15: ireturn
+
+  private boolean IRIRRICCOHORHCCCIIOHOOCOIIROHI(float, float, int);
+    descriptor: (FFI)Z
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #86                 // Field HHHHICRCOHOIRRIHCOOHOHHCHICOHH:Lrecovered/nativegui/settings/GeneralSettingsPanel;
+       5: invokevirtual #672                // Method setActivePanel:(Lrecovered/nativegui/base/GuiComponent;)V
+       8: aload_0
+       9: iconst_1
+      10: invokevirtual #674                // Method setActiveTab:(I)V
+      13: iconst_1
+      14: ireturn
+
+  private boolean COCRHOOHOCCIIRORRHHCRCHOHHCHCI(float, float, int);
+    descriptor: (FFI)Z
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #81                 // Field CRCIOHRRIHOCCRRRHOIOCHIHIRHIOR:Lrecovered/nativegui/mods/ModGridPanel;
+       5: invokevirtual #672                // Method setActivePanel:(Lrecovered/nativegui/base/GuiComponent;)V
+       8: aload_0
+       9: iconst_0
+      10: invokevirtual #674                // Method setActiveTab:(I)V
+      13: iconst_1
+      14: ireturn
+
+  private boolean OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(recovered.nativegui.shell.ModBrowserScreen, float, float, int);
+    descriptor: (Lrecovered/nativegui/shell/ModBrowserScreen;FFI)Z
+    Code:
+       0: aload_0
+       1: getfield      #178                // Field IOOCHRCCRORRIIRRICHCCICCHOIOCH:Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI;
+       4: fload_2
+       5: fload_3
+       6: invokevirtual #463                // Method com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CICIOCIOOCROCIORCRHOHHRRIOOHHI.containsPointer:(FF)Z
+       9: ifeq          26
+      12: invokestatic  #586                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+      15: aload_1
+      16: invokevirtual #692                // Method recovered/nativegui/shell/ModBrowserScreen.OHRIOCOIRRORCIRCOHCIIIHHRIRCRH:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;
+      19: invokeinterface #619,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$displayScreen:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;)V
+      24: iconst_1
+      25: ireturn
+      26: aload_0
+      27: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+      30: invokeinterface #293,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      35: astore        5
+      37: aload         5
+      39: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      44: ifeq          82
+      47: aload         5
+      49: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      54: checkcast     #4                  // class recovered/nativegui/base/GuiComponent
+      57: astore        6
+      59: aload         6
+      61: fload_2
+      62: fload_3
+      63: invokevirtual #693                // Method recovered/nativegui/base/GuiComponent.containsPointer:(FF)Z
+      66: ifeq          79
+      69: aload         6
+      71: fload_2
+      72: fload_3
+      73: iload         4
+      75: invokevirtual #696                // Method recovered/nativegui/base/GuiComponent.dispatchReleaseInput:(FFI)Z
+      78: ireturn
+      79: goto          37
+      82: aload_0
+      83: getfield      #58                 // Field ICRIHHHOIOHIHHOHHOOHHRHCCIHCCO:Ljava/util/Map;
+      86: invokeinterface #700,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      91: invokeinterface #703,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      96: astore        5
+      98: aload         5
+     100: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     105: ifeq          143
+     108: aload         5
+     110: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     115: checkcast     #297                // class recovered/nativegui/shell/ProfileRow
+     118: astore        6
+     120: aload         6
+     122: fload_2
+     123: fload_3
+     124: invokevirtual #704                // Method recovered/nativegui/shell/ProfileRow.containsPointer:(FF)Z
+     127: ifeq          140
+     130: aload         6
+     132: fload_2
+     133: fload_3
+     134: iload         4
+     136: invokevirtual #705                // Method recovered/nativegui/shell/ProfileRow.dispatchReleaseInput:(FFI)Z
+     139: pop
+     140: goto          98
+     143: aload_0
+     144: getfield      #193                // Field ORHOCOHOHCICCRRIOIRCHCOOHHRORI:Lrecovered/nativegui/shell/EditHudLayoutButton;
+     147: fload_2
+     148: fload_3
+     149: invokevirtual #706                // Method recovered/nativegui/shell/EditHudLayoutButton.containsPointer:(FF)Z
+     152: ifeq          167
+     155: aload_0
+     156: getfield      #193                // Field ORHOCOHOHCICCRRIOIRCHCOOHHRORI:Lrecovered/nativegui/shell/EditHudLayoutButton;
+     159: fload_2
+     160: fload_3
+     161: iload         4
+     163: invokevirtual #707                // Method recovered/nativegui/shell/EditHudLayoutButton.dispatchReleaseInput:(FFI)Z
+     166: ireturn
+     167: aload_0
+     168: getfield      #198                // Field OROOCRROOHIRIORIICRCRIRRORHORC:Lrecovered/nativegui/shell/HeaderTab;
+     171: fload_2
+     172: fload_3
+     173: invokevirtual #708                // Method recovered/nativegui/shell/HeaderTab.containsPointer:(FF)Z
+     176: ifeq          191
+     179: aload_0
+     180: getfield      #198                // Field OROOCRROOHIRIORIICRCRIRRORHORC:Lrecovered/nativegui/shell/HeaderTab;
+     183: fload_2
+     184: fload_3
+     185: iload         4
+     187: invokevirtual #709                // Method recovered/nativegui/shell/HeaderTab.dispatchReleaseInput:(FFI)Z
+     190: ireturn
+     191: aload_0
+     192: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+     195: fload_2
+     196: fload_3
+     197: invokevirtual #693                // Method recovered/nativegui/base/GuiComponent.containsPointer:(FF)Z
+     200: ifeq          215
+     203: aload_0
+     204: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+     207: fload_2
+     208: fload_3
+     209: iload         4
+     211: invokevirtual #696                // Method recovered/nativegui/base/GuiComponent.dispatchReleaseInput:(FFI)Z
+     214: ireturn
+     215: iconst_0
+     216: ireturn
+
+  private boolean OIHIOOCCCHCCROOIHIRCOIIRRRHRCC(float, float, int);
+    descriptor: (FFI)Z
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+       4: invokeinterface #293,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore        4
+      11: aload         4
+      13: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      18: ifeq          55
+      21: aload         4
+      23: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      28: checkcast     #4                  // class recovered/nativegui/base/GuiComponent
+      31: astore        5
+      33: aload         5
+      35: fload_1
+      36: fload_2
+      37: invokevirtual #693                // Method recovered/nativegui/base/GuiComponent.containsPointer:(FF)Z
+      40: ifeq          52
+      43: aload         5
+      45: fload_1
+      46: fload_2
+      47: iload_3
+      48: invokevirtual #712                // Method recovered/nativegui/base/GuiComponent.dispatchSecondaryInput:(FFI)Z
+      51: ireturn
+      52: goto          11
+      55: aload_0
+      56: getfield      #58                 // Field ICRIHHHOIOHIHHOHHOOHHRHCCIHCCO:Ljava/util/Map;
+      59: invokeinterface #700,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      64: invokeinterface #703,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      69: astore        4
+      71: aload         4
+      73: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      78: ifeq          115
+      81: aload         4
+      83: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      88: checkcast     #297                // class recovered/nativegui/shell/ProfileRow
+      91: astore        5
+      93: aload         5
+      95: fload_1
+      96: fload_2
+      97: invokevirtual #704                // Method recovered/nativegui/shell/ProfileRow.containsPointer:(FF)Z
+     100: ifeq          112
+     103: aload         5
+     105: fload_1
+     106: fload_2
+     107: iload_3
+     108: invokevirtual #713                // Method recovered/nativegui/shell/ProfileRow.dispatchSecondaryInput:(FFI)Z
+     111: pop
+     112: goto          71
+     115: aload_0
+     116: getfield      #193                // Field ORHOCOHOHCICCRRIOIRCHCOOHHRORI:Lrecovered/nativegui/shell/EditHudLayoutButton;
+     119: fload_1
+     120: fload_2
+     121: invokevirtual #706                // Method recovered/nativegui/shell/EditHudLayoutButton.containsPointer:(FF)Z
+     124: ifne          138
+     127: aload_0
+     128: getfield      #193                // Field ORHOCOHOHCICCRRIOIRCHCOOHHRORI:Lrecovered/nativegui/shell/EditHudLayoutButton;
+     131: fload_1
+     132: fload_2
+     133: iload_3
+     134: invokevirtual #714                // Method recovered/nativegui/shell/EditHudLayoutButton.dispatchSecondaryInput:(FFI)Z
+     137: ireturn
+     138: aload_0
+     139: getfield      #198                // Field OROOCRROOHIRIORIICRCRIRRORHORC:Lrecovered/nativegui/shell/HeaderTab;
+     142: fload_1
+     143: fload_2
+     144: invokevirtual #708                // Method recovered/nativegui/shell/HeaderTab.containsPointer:(FF)Z
+     147: ifne          161
+     150: aload_0
+     151: getfield      #198                // Field OROOCRROOHIRIORIICRCRIRRORHORC:Lrecovered/nativegui/shell/HeaderTab;
+     154: fload_1
+     155: fload_2
+     156: iload_3
+     157: invokevirtual #715                // Method recovered/nativegui/shell/HeaderTab.dispatchSecondaryInput:(FFI)Z
+     160: ireturn
+     161: aload_0
+     162: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+     165: ifnull        183
+     168: aload_0
+     169: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+     172: fload_1
+     173: fload_2
+     174: iload_3
+     175: invokevirtual #712                // Method recovered/nativegui/base/GuiComponent.dispatchSecondaryInput:(FFI)Z
+     178: ifeq          183
+     181: iconst_1
+     182: ireturn
+     183: iconst_0
+     184: ireturn
+
+  private boolean RHRIIIOICIOOICOHOIHHIIRORHORIR(float, float, int);
+    descriptor: (FFI)Z
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field HRIHRCOCOIOCCCIHCOHCRIORCOHRII:Ljava/util/List;
+       4: invokeinterface #293,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore        4
+      11: aload         4
+      13: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      18: ifeq          55
+      21: aload         4
+      23: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      28: checkcast     #4                  // class recovered/nativegui/base/GuiComponent
+      31: astore        5
+      33: aload         5
+      35: fload_1
+      36: fload_2
+      37: invokevirtual #693                // Method recovered/nativegui/base/GuiComponent.containsPointer:(FF)Z
+      40: ifeq          52
+      43: aload         5
+      45: fload_1
+      46: fload_2
+      47: iload_3
+      48: invokevirtual #717                // Method recovered/nativegui/base/GuiComponent.dispatchPrimaryInput:(FFI)Z
+      51: ireturn
+      52: goto          11
+      55: aload_0
+      56: getfield      #58                 // Field ICRIHHHOIOHIHHOHHOOHHRHCCIHCCO:Ljava/util/Map;
+      59: invokeinterface #700,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      64: invokeinterface #703,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      69: astore        4
+      71: aload         4
+      73: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      78: ifeq          115
+      81: aload         4
+      83: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      88: checkcast     #297                // class recovered/nativegui/shell/ProfileRow
+      91: astore        5
+      93: aload         5
+      95: fload_1
+      96: fload_2
+      97: invokevirtual #704                // Method recovered/nativegui/shell/ProfileRow.containsPointer:(FF)Z
+     100: ifeq          112
+     103: aload         5
+     105: fload_1
+     106: fload_2
+     107: iload_3
+     108: invokevirtual #718                // Method recovered/nativegui/shell/ProfileRow.dispatchPrimaryInput:(FFI)Z
+     111: pop
+     112: goto          71
+     115: aload_0
+     116: getfield      #193                // Field ORHOCOHOHCICCRRIOIRCHCOOHHRORI:Lrecovered/nativegui/shell/EditHudLayoutButton;
+     119: fload_1
+     120: fload_2
+     121: invokevirtual #706                // Method recovered/nativegui/shell/EditHudLayoutButton.containsPointer:(FF)Z
+     124: ifeq          138
+     127: aload_0
+     128: getfield      #193                // Field ORHOCOHOHCICCRRIOIRCHCOOHHRORI:Lrecovered/nativegui/shell/EditHudLayoutButton;
+     131: fload_1
+     132: fload_2
+     133: iload_3
+     134: invokevirtual #719                // Method recovered/nativegui/shell/EditHudLayoutButton.dispatchPrimaryInput:(FFI)Z
+     137: ireturn
+     138: aload_0
+     139: getfield      #198                // Field OROOCRROOHIRIORIICRCRIRRORHORC:Lrecovered/nativegui/shell/HeaderTab;
+     142: fload_1
+     143: fload_2
+     144: invokevirtual #708                // Method recovered/nativegui/shell/HeaderTab.containsPointer:(FF)Z
+     147: ifeq          161
+     150: aload_0
+     151: getfield      #198                // Field OROOCRROOHIRIORIICRCRIRRORHORC:Lrecovered/nativegui/shell/HeaderTab;
+     154: fload_1
+     155: fload_2
+     156: iload_3
+     157: invokevirtual #720                // Method recovered/nativegui/shell/HeaderTab.dispatchPrimaryInput:(FFI)Z
+     160: ireturn
+     161: aload_0
+     162: getfield      #93                 // Field CRHRHOCRRHCICIRHCOCOHHIRHCCOCO:Lrecovered/nativegui/base/GuiComponent;
+     165: fload_1
+     166: fload_2
+     167: iload_3
+     168: invokevirtual #717                // Method recovered/nativegui/base/GuiComponent.dispatchPrimaryInput:(FFI)Z
+     171: ifeq          176
+     174: iconst_1
+     175: ireturn
+     176: iconst_0
+     177: ireturn
+}

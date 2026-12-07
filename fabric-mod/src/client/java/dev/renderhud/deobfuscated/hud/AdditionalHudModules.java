@@ -15,6 +15,7 @@ import dev.lunarmodules.modules.totemcounter.TotemCounterModule;
 import dev.renderhud.deobfuscated.ModuleBridge;
 import dev.renderhud.deobfuscated.PortableModuleRegistry;
 import dev.renderhud.deobfuscated.PortableSettings;
+import dev.renderhud.deobfuscated.editor.PortableHudEditor;
 import dev.renderhud.core.LunarTranslations;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -230,12 +231,9 @@ public final class AdditionalHudModules {
                 })); }
         public void disconnected() { TOTEMS.onWorldReset(); }
         public void render(MinecraftClient client, DrawContext context, RenderTickCounter counter) {
-            var inv = client.player.getInventory();
-            var player = new TotemCounterModule.Player(client.player.getUuid(), new TotemCounterModule.Inventory(
-                    inv.main.stream().map(AdditionalHudModules::totemStack).toList(), inv.armor.stream().map(AdditionalHudModules::totemStack).toList(),
-                    inv.offHand.stream().map(AdditionalHudModules::totemStack).toList()));
+            var player = totemPlayer(client);
             var hud = TOTEMS.hudSettings();
-            var origin = HudPlacement.calculate(Anchor.BOTTOM_RIGHT, context.getScaledWindowWidth(), context.getScaledWindowHeight(),
+            var origin = HudPlacement.calculate(hud.anchor, context.getScaledWindowWidth(), context.getScaledWindowHeight(),
                     width, height, hud.x, hud.y, hud.scale).pixelAligned(client.getWindow().getScaleFactor());
             try (var canvas = new HudModuleCanvas(context)) {
                 var result = TOTEMS.render(canvas, new TotemCounterModule.HudFrame(origin.x(), origin.y(), hud.scale, player));
@@ -243,7 +241,33 @@ public final class AdditionalHudModules {
                 HudEvidenceScenes.rendered(id(), result);
             }
         }
+        @Override public PortableHudEditor hudEditor() {
+            var hud = TOTEMS.hudSettings();
+            var binding = PortableHudEditor.binding(
+                    () -> new PortableHudEditor.State(hud.anchor, hud.x, hud.y, hud.scale, hud.enabled),
+                    (anchor, x, y) -> { hud.anchor = anchor; hud.x = x; hud.y = y; },
+                    value -> hud.scale = value, value -> hud.enabled = value);
+            return (client, context, counter) -> {
+                if (client.player == null || !enabled() || !hud.enabled) return List.of();
+                var placement = HudPlacement.calculate(hud.anchor, context.getScaledWindowWidth(), context.getScaledWindowHeight(),
+                        width, height, hud.x, hud.y, hud.scale).pixelAligned(client.getWindow().getScaleFactor());
+                try (var canvas = new HudModuleCanvas(context)) {
+                    var result = TOTEMS.render(canvas, new TotemCounterModule.HudFrame(placement.x(), placement.y(), hud.scale,
+                            totemPlayer(client)));
+                    width = result.width(); height = result.height();
+                    return PortableHudEditor.painted("hud", new HudPlacement(placement.x(), placement.y(), hud.scale,
+                            result.width(), result.height()), binding);
+                }
+            };
+        }
         public String limitations() { return "Live inventory count, entity-status 35 pop events and reset key are adapted. Name/tab decoration is composed by the interface HUD adapter; original font/pixel equivalence is unproved."; }
+    }
+    private static TotemCounterModule.Player totemPlayer(MinecraftClient client) {
+        var inv = client.player.getInventory();
+        return new TotemCounterModule.Player(client.player.getUuid(), new TotemCounterModule.Inventory(
+                inv.main.stream().map(AdditionalHudModules::totemStack).toList(),
+                inv.armor.stream().map(AdditionalHudModules::totemStack).toList(),
+                inv.offHand.stream().map(AdditionalHudModules::totemStack).toList()));
     }
     private static TotemCounterModule.Stack totemStack(ItemStack value) {
         return new TotemCounterModule.Stack(value.isOf(Items.TOTEM_OF_UNDYING) ? TotemCounterModule.Item.TOTEM_OF_UNDYING : TotemCounterModule.Item.OTHER, value.getCount());
@@ -375,11 +399,15 @@ public final class AdditionalHudModules {
         }
         public void load(JsonObject values) {
             PortableSettings.load(counter.settings, values);
-            if (values.has("selectedChildren")) values.getAsJsonObject("selectedChildren").entrySet().forEach(entry -> {
-                if (!counter.catalog().containsKey(entry.getKey())) throw new IllegalArgumentException("Unknown counted item " + entry.getKey());
-                counter.select(entry.getKey(), true);
-                PortableSettings.load(counter.children().get(entry.getKey()).settings, entry.getValue().getAsJsonObject());
-            });
+            if (values.has("selectedChildren")) {
+                JsonObject selected = values.getAsJsonObject("selectedChildren");
+                for (String id : List.copyOf(counter.children().keySet())) if (!selected.has(id)) counter.select(id, false);
+                selected.entrySet().forEach(entry -> {
+                    if (!counter.catalog().containsKey(entry.getKey())) throw new IllegalArgumentException("Unknown counted item " + entry.getKey());
+                    counter.select(entry.getKey(), true);
+                    PortableSettings.load(counter.children().get(entry.getKey()).settings, entry.getValue().getAsJsonObject());
+                });
+            }
             counter.onInventoryChanged();
         }
         public void tick(MinecraftClient client) {

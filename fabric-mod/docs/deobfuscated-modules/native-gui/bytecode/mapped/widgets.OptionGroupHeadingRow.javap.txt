@@ -1,0 +1,80 @@
+public class recovered.nativegui.widgets.OptionGroupHeadingRow extends recovered.nativegui.widgets.OptionRow<recovered.nativegui.options.OptionGroup> {
+  public recovered.nativegui.widgets.OptionGroupHeadingRow(recovered.nativegui.options.OptionGroup, recovered.nativegui.base.GuiComponent);
+    descriptor: (Lrecovered/nativegui/options/OptionGroup;Lrecovered/nativegui/base/GuiComponent;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #10                 // Method recovered/nativegui/widgets/OptionRow."<init>":(Lrecovered/nativegui/options/Option;Lrecovered/nativegui/base/GuiComponent;)V
+       6: return
+
+  public float getHeight();
+    descriptor: ()F
+    Code:
+       0: aload_0
+       1: invokevirtual #16                 // Method getOption:()Lrecovered/nativegui/options/Option;
+       4: checkcast     #18                 // class recovered/nativegui/options/OptionGroup
+       7: invokevirtual #22                 // Method recovered/nativegui/options/OptionGroup.isHidden:()Z
+      10: ifeq          17
+      13: fconst_0
+      14: goto          19
+      17: ldc           #23                 // float 12.0f
+      19: freturn
+
+  public boolean usesHalfWidth();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: invokevirtual #16                 // Method getOption:()Lrecovered/nativegui/options/Option;
+       4: checkcast     #18                 // class recovered/nativegui/options/OptionGroup
+       7: invokevirtual #27                 // Method recovered/nativegui/options/OptionGroup.HIHCORCRIIROIHORHRCHCOHHRHIOHC:()Z
+      10: ireturn
+
+  public void update();
+    descriptor: ()V
+    Code:
+       0: return
+
+  public void renderComponent(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR, float, float, boolean);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+    Code:
+       0: invokestatic  #37                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OIOCIIHCCRCCOIHICOORHCHCRCIRHR:()Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+       3: aload_1
+       4: aload_0
+       5: getfield      #41                 // Field option:Lrecovered/nativegui/options/Option;
+       8: checkcast     #18                 // class recovered/nativegui/options/OptionGroup
+      11: invokevirtual #45                 // Method recovered/nativegui/options/OptionGroup.get:()Ljava/lang/String;
+      14: invokevirtual #50                 // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+      17: aload_0
+      18: getfield      #54                 // Field x:F
+      21: aload_0
+      22: getfield      #41                 // Field option:Lrecovered/nativegui/options/Option;
+      25: checkcast     #18                 // class recovered/nativegui/options/OptionGroup
+      28: invokevirtual #57                 // Method recovered/nativegui/options/OptionGroup.IICIROOCHORIOIIHHHOOCCCCCICCHH:()Z
+      31: ifeq          38
+      34: fconst_0
+      35: goto          40
+      38: ldc           #62                 // float 8.0f
+      40: fadd
+      41: aload_0
+      42: getfield      #65                 // Field y:F
+      45: ldc           #66                 // float 3.0f
+      47: fadd
+      48: aload_0
+      49: invokevirtual #16                 // Method getOption:()Lrecovered/nativegui/options/Option;
+      52: checkcast     #18                 // class recovered/nativegui/options/OptionGroup
+      55: invokevirtual #70                 // Method recovered/nativegui/options/OptionGroup.getColor:()I
+      58: invokevirtual #74                 // Method com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;Ljava/lang/String;FFI)F
+      61: pop
+      62: return
+
+  public void onTypedKey(char, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+    descriptor: (CLcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V
+    Code:
+       0: return
+
+  public void close();
+    descriptor: ()V
+    Code:
+       0: return
+}

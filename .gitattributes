@@ -15,3 +15,10 @@ gradlew text eol=lf
 /fabric-mod/docs/evidence/production-0.2.4/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Captured logs retain the original process output, including whitespace.
 /fabric-mod/docs/evidence/production-0.2.4/**/*.log -whitespace
+# Native GUI recovery and runtime receipts also pin exact captured bytes.
+/fabric-mod/docs/deobfuscated-modules/native-gui/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/tools/native-gui-recovery/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/fabric-mod/docs/evidence/production-0.2.5/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Empty TSV columns and captured javap whitespace are part of the recovery data.
+/fabric-mod/docs/deobfuscated-modules/native-gui/DEPENDENCY-EDGES.tsv -whitespace
+/fabric-mod/docs/deobfuscated-modules/native-gui/bytecode/**/*.javap.txt -whitespace

@@ -38,6 +38,14 @@ public final class NavigationEvidence {
     private static Set<String> observing = Set.of();
     private static boolean installed;
     private static Scenes activeScenes;
+    private static dev.lunarmodules.core.HudPlacement wailaChatPlacement;
+
+    public static void resetWailaChat() { wailaChatPlacement = null; }
+    public static dev.lunarmodules.core.HudPlacement wailaChatPlacement() { return wailaChatPlacement; }
+    static void wailaChatPlacement(dev.lunarmodules.core.HudPlacement placement) {
+        if (ModuleEvidence.enabled() && MinecraftClient.getInstance().currentScreen instanceof net.minecraft.client.gui.screen.ChatScreen)
+            wailaChatPlacement = placement;
+    }
 
     private NavigationEvidence() {}
     public static void install() {
@@ -79,6 +87,7 @@ public final class NavigationEvidence {
         private float yaw, pitch;
         private long nextMapDiagnostic;
         private boolean mapReadyReported;
+        private dev.lunarmodules.modules.waypoints.Projection.Screen waypointScreen;
 
         Scenes(ModuleEvidence.Plan plan, MinecraftClient client) { this.plan = plan; this.client = client; }
         private void contribute() {
@@ -150,7 +159,20 @@ public final class NavigationEvidence {
                                 "Local native identity/dimension passes the portable waypoint filter");
                         plan.assertThat("navigation-waypoint-projection-and-draw", bridge.owner.labels().stream().anyMatch(label -> label.waypoint() == waypoint)
                                         && rendered("waypoints-world") && painted("waypoints", waypoint.name),
-                                "Native world projection, vertices and HUD font calls ran for " + waypoint.name);
+                                 "Native world projection, vertices and HUD font calls ran for " + waypoint.name);
+                        waypointScreen = bridge.owner.labels().stream().filter(label -> label.waypoint() == waypoint).findFirst().orElseThrow().position();
+                    });
+            plan.scene("305-navigation-rotated-waypoint", List.of("waypoints"), "native-camera-rotation-with-local-waypoint",
+                    "Rotate the actual camera while retaining the same world waypoint and verify the projected label moves with the view",
+                    () -> {
+                        if (waypoint == null || waypointScreen == null) throw new IllegalStateException("Waypoint baseline scene must pass first");
+                        DRAWS.clear(); TEXT.clear(); move(.5, .5, 20, -5);
+                    }, () -> ready() && painted("waypoints", waypoint.name), () -> {
+                        var screen = NavigationModules.waypoints.owner.labels().stream().filter(label -> label.waypoint() == waypoint)
+                                .findFirst().orElseThrow().position();
+                        plan.assertThat("navigation-waypoint-rotates-with-camera", screen.x() < waypointScreen.x() - 5
+                                        && Double.isFinite(screen.y()) && rendered("waypoints-world"),
+                                "Camera yaw 0 -> 20: projected label " + waypointScreen + " -> " + screen);
                     });
             plan.scene("306-navigation-local-marker", List.of("markers"), "native-raycast-with-synthetic-marker-input",
                     "Harness invokes local placement against the real chest using portable DDA/native block shapes; no peer or sharing transport claim",

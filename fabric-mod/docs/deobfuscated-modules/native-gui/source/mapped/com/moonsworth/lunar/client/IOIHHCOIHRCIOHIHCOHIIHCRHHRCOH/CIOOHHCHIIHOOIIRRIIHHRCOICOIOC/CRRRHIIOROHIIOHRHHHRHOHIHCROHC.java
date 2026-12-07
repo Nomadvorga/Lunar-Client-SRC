@@ -1,0 +1,49 @@
+package com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.gson.JsonObject;
+import com.lunarclient.dfu.serialization.Codec;
+import com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import java.util.Optional;
+import lombok.Generated;
+import recovered.nativegui.base.GuiComponent;
+import recovered.nativegui.options.Option;
+import recovered.nativegui.widgets.OptionRow;
+
+public class CRRRHIIOROHIIOHRHHHRHOHIHCROHC extends Option<Integer> {
+   private final com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC IOHHCOHIIHIOICIORCOICHHORIIIOC;
+
+   public CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+      com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var1
+   ) {
+      super("crosshairPreview", Codec.INT, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.UNKNOWN, 0, null);
+      this.IOHHCOHIIHIOICIORCOICHHORIIIOC = var1;
+   }
+
+   @Override
+   public void RROROORHOCIHOHRICIOICCHICCRORH(String var1) {
+   }
+
+   public Optional<Integer> CHCHHICOCCCOCHRIHRICCOIHOIOCIO(String var1) {
+      return Optional.empty();
+   }
+
+   @Override
+   public void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(JsonObject var1) {
+   }
+
+   @Override
+   public void load(JsonObject var1) {
+   }
+
+   @Override
+   public OptionRow<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> createRow(GuiComponent var1) {
+      return new com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+         this, var1
+      );
+   }
+
+   @Generated
+   public com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC RCCRCRCROOCHCIOHCCCRRRICOHRCHC() {
+      return this.IOHHCOHIIHIOICIORCOICHHORIIIOC;
+   }
+}

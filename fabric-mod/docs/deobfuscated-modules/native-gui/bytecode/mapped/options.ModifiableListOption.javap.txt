@@ -1,0 +1,257 @@
+public class recovered.nativegui.options.ModifiableListOption<T> extends recovered.nativegui.options.Option<java.util.List<T>> {
+  protected java.util.function.Consumer<T> OCCRRHIICCRHIRRRIRIOHRRCCRCHOI;
+    descriptor: Ljava/util/function/Consumer;
+
+  public recovered.nativegui.options.ModifiableListOption(java.lang.String, com.lunarclient.dfu.serialization.Codec<T>, java.util.List<T>);
+    descriptor: (Ljava/lang/String;Lcom/lunarclient/dfu/serialization/Codec;Ljava/util/List;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokeinterface #26,  1           // InterfaceMethod com/lunarclient/dfu/serialization/Codec.listOf:()Lcom/lunarclient/dfu/serialization/Codec;
+       8: getstatic     #32                 // Field com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.MODIFIABLE_LIST:Lcom/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+      11: aload_3
+      12: invokespecial #35                 // Method recovered/nativegui/options/Option."<init>":(Ljava/lang/String;Lcom/lunarclient/dfu/serialization/Codec;Lcom/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;Ljava/lang/Object;)V
+      15: aload_0
+      16: aconst_null
+      17: putfield      #37                 // Field OCCRRHIICCRHIRRRIRIOHRRCCRCHOI:Ljava/util/function/Consumer;
+      20: return
+
+  public void RROROORHOCIHOHRICIOICCHICCRORH(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+       0: return
+
+  public void HRRIRIIHRHHHCHCRIHCRROCOOCOICI(java.util.List<T>);
+    descriptor: (Ljava/util/List;)V
+    Code:
+       0: aload_0
+       1: new           #44                 // class java/util/ArrayList
+       4: dup
+       5: aload_1
+       6: invokespecial #47                 // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+       9: invokespecial #51                 // Method recovered/nativegui/options/Option.RCOOHCHOIROIOIOHIOHIHIOOIRHOOR:(Ljava/lang/Object;)V
+      12: return
+
+  public java.util.Optional<java.util.List<T>> CHCHHICOCCCOCHRIHRICCOIHOIOCIO(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+    Code:
+       0: invokestatic  #60                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+       3: areturn
+
+  public boolean add(T);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+       0: new           #44                 // class java/util/ArrayList
+       3: dup
+       4: aload_0
+       5: invokevirtual #69                 // Method get:()Ljava/lang/Object;
+       8: checkcast     #71                 // class java/util/Collection
+      11: invokespecial #47                 // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      14: astore_2
+      15: aload_2
+      16: aload_1
+      17: invokeinterface #75,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      22: istore_3
+      23: aload_0
+      24: getfield      #37                 // Field OCCRRHIICCRHIRRRIRIOHRRCCRCHOI:Ljava/util/function/Consumer;
+      27: ifnull        40
+      30: aload_0
+      31: getfield      #37                 // Field OCCRRHIICCRHIRRRIRIOHRRCCRCHOI:Ljava/util/function/Consumer;
+      34: aload_1
+      35: invokeinterface #80,  2           // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      40: aload_0
+      41: aload_2
+      42: invokevirtual #82                 // Method HRRIRIIHRHHHCHCRIHCRROCOOCOICI:(Ljava/util/List;)V
+      45: iload_3
+      46: ireturn
+      47: astore_2
+      48: aload_2
+      49: invokevirtual #86                 // Method java/lang/Exception.printStackTrace:()V
+      52: iconst_0
+      53: ireturn
+    Exception table:
+       from    to  target type
+           0    46    47   Class java/lang/Exception
+
+  public boolean remove(T);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+       0: new           #44                 // class java/util/ArrayList
+       3: dup
+       4: aload_0
+       5: invokevirtual #69                 // Method get:()Ljava/lang/Object;
+       8: checkcast     #71                 // class java/util/Collection
+      11: invokespecial #47                 // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      14: astore_2
+      15: aload_2
+      16: aload_1
+      17: invokeinterface #89,  2           // InterfaceMethod java/util/List.remove:(Ljava/lang/Object;)Z
+      22: istore_3
+      23: aload_0
+      24: getfield      #37                 // Field OCCRRHIICCRHIRRRIRIOHRRCCRCHOI:Ljava/util/function/Consumer;
+      27: ifnull        40
+      30: aload_0
+      31: getfield      #37                 // Field OCCRRHIICCRHIRRRIRIOHRRCCRCHOI:Ljava/util/function/Consumer;
+      34: aload_1
+      35: invokeinterface #80,  2           // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+      40: aload_0
+      41: aload_2
+      42: invokevirtual #82                 // Method HRRIRIIHRHHHCHCRIHCRROCOOCOICI:(Ljava/util/List;)V
+      45: iload_3
+      46: ireturn
+      47: astore_2
+      48: aload_2
+      49: invokevirtual #86                 // Method java/lang/Exception.printStackTrace:()V
+      52: iconst_0
+      53: ireturn
+    Exception table:
+       from    to  target type
+           0    46    47   Class java/lang/Exception
+
+  public boolean contains(T);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+       0: aload_0
+       1: invokevirtual #69                 // Method get:()Ljava/lang/Object;
+       4: checkcast     #73                 // class java/util/List
+       7: aload_1
+       8: invokeinterface #92,  2           // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+      13: ireturn
+      14: astore_2
+      15: aload_2
+      16: invokevirtual #86                 // Method java/lang/Exception.printStackTrace:()V
+      19: iconst_0
+      20: ireturn
+    Exception table:
+       from    to  target type
+           0    13    14   Class java/lang/Exception
+
+  public recovered.nativegui.widgets.OptionRow<?> createRow(recovered.nativegui.base.GuiComponent);
+    descriptor: (Lrecovered/nativegui/base/GuiComponent;)Lrecovered/nativegui/widgets/OptionRow;
+    Code:
+       0: new           #97                 // class recovered/nativegui/widgets/ModifiableListRow
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: invokespecial #100                // Method recovered/nativegui/widgets/ModifiableListRow."<init>":(Lrecovered/nativegui/options/ModifiableListOption;Lrecovered/nativegui/base/GuiComponent;)V
+       9: areturn
+
+  public com.google.gson.JsonElement provide();
+    descriptor: ()Lcom/google/gson/JsonElement;
+    Code:
+       0: aload_0
+       1: invokespecial #104                // Method recovered/nativegui/options/Option.provide:()Lcom/google/gson/JsonElement;
+       4: checkcast     #106                // class com/google/gson/JsonObject
+       7: astore_1
+       8: aload_1
+       9: ldc           #108                // String value
+      11: aload_0
+      12: iconst_1
+      13: invokevirtual #112                // Method HRORHRCOCCRRRCOOCICOOIIHHOIORO:(Z)Lcom/google/gson/JsonArray;
+      16: invokevirtual #115                // Method com/google/gson/JsonObject.add:(Ljava/lang/String;Lcom/google/gson/JsonElement;)V
+      19: aload_1
+      20: areturn
+
+  public com.google.gson.JsonElement IRHOORHHHHOHCCCHORHCICHIIHHCII();
+    descriptor: ()Lcom/google/gson/JsonElement;
+    Code:
+       0: aload_0
+       1: invokevirtual #118                // Method provide:()Lcom/google/gson/JsonElement;
+       4: areturn
+
+  private com.google.gson.JsonArray HRORHRCOCCRRRCOOCICOOIIHHOIORO(boolean);
+    descriptor: (Z)Lcom/google/gson/JsonArray;
+    Code:
+       0: new           #120                // class com/google/gson/JsonArray
+       3: dup
+       4: invokespecial #122                // Method com/google/gson/JsonArray."<init>":()V
+       7: astore_2
+       8: aload_0
+       9: invokevirtual #125                // Method getValue:()Ljava/lang/Object;
+      12: checkcast     #73                 // class java/util/List
+      15: invokeinterface #129,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      20: astore_3
+      21: aload_3
+      22: invokeinterface #135,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      27: ifeq          97
+      30: aload_3
+      31: invokeinterface #138,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      36: astore        4
+      38: iload_1
+      39: ifeq          85
+      42: new           #106                // class com/google/gson/JsonObject
+      45: dup
+      46: invokespecial #139                // Method com/google/gson/JsonObject."<init>":()V
+      49: astore        5
+      51: aload         5
+      53: ldc           #141                // String name
+      55: aload_0
+      56: aload         4
+      58: invokevirtual #145                // Method CROHIIIHCIROOIIIRHORHOIIHOICHO:(Ljava/lang/Object;)Ljava/lang/String;
+      61: invokevirtual #149                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      64: aload         5
+      66: ldc           #108                // String value
+      68: aload         4
+      70: invokevirtual #155                // Method java/lang/Object.toString:()Ljava/lang/String;
+      73: invokevirtual #149                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      76: aload_2
+      77: aload         5
+      79: invokevirtual #158                // Method com/google/gson/JsonArray.add:(Lcom/google/gson/JsonElement;)V
+      82: goto          94
+      85: aload_2
+      86: aload         4
+      88: invokevirtual #155                // Method java/lang/Object.toString:()Ljava/lang/String;
+      91: invokevirtual #160                // Method com/google/gson/JsonArray.add:(Ljava/lang/String;)V
+      94: goto          21
+      97: aload_2
+      98: areturn
+
+  protected java.lang.String CROHIIIHCIROOIIIRHORHOIIHOICHO(T);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/String;
+    Code:
+       0: aload_1
+       1: invokevirtual #155                // Method java/lang/Object.toString:()Ljava/lang/String;
+       4: areturn
+
+  public recovered.nativegui.options.Option<java.util.List<T>> IOOROROCOIIIHHHIIRCORRHRORORRO();
+    descriptor: ()Lrecovered/nativegui/options/Option;
+    Code:
+       0: aload_0
+       1: invokespecial #166                // Method recovered/nativegui/options/Option.IOOROROCOIIIHHHIIRCORRHRORORRO:()Lrecovered/nativegui/options/Option;
+       4: astore_1
+       5: aload_1
+       6: new           #44                 // class java/util/ArrayList
+       9: dup
+      10: aload_0
+      11: invokevirtual #69                 // Method get:()Ljava/lang/Object;
+      14: checkcast     #71                 // class java/util/Collection
+      17: invokespecial #47                 // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      20: invokevirtual #51                 // Method recovered/nativegui/options/Option.RCOOHCHOIROIOIOHIOHIHIOOIRHOOR:(Ljava/lang/Object;)V
+      23: aload_1
+      24: areturn
+
+  public void ORROHCOIIRHIHRRRICICIHOOCIOIRO(java.util.function.Consumer<T>);
+    descriptor: (Ljava/util/function/Consumer;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #37                 // Field OCCRRHIICCRHIRRRIRIOHRRCCRCHOI:Ljava/util/function/Consumer;
+       5: return
+
+  public void RCOOHCHOIROIOIOHIOHIHIOOIRHOOR(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #73                 // class java/util/List
+       5: invokevirtual #82                 // Method HRRIRIIHRHHHCHCRIHCRROCOOCOICI:(Ljava/util/List;)V
+       8: return
+
+  public java.lang.Object clone();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+       0: aload_0
+       1: invokevirtual #172                // Method IOOROROCOIIIHHHIIRCORRHRORORRO:()Lrecovered/nativegui/options/Option;
+       4: areturn
+}

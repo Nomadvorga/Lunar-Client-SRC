@@ -6,8 +6,11 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 import dev.lunarmodules.core.HudColor;
+import dev.lunarmodules.core.Anchor;
+import dev.lunarmodules.core.HudPlacement;
 import dev.lunarmodules.modules.minimap.*;
 import dev.renderhud.deobfuscated.evidence.ModuleEvidence;
+import dev.renderhud.deobfuscated.editor.PortableHudEditor;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -207,5 +210,20 @@ final class MinimapBridge extends NavigationBridge {
             owner.render(canvas, context.getScaledWindowWidth(), context.getScaledWindowHeight(), false,
                     frame(client, counter.getTickDelta(false)), resolution(client));
         }
+    }
+    @Override public PortableHudEditor hudEditor() {
+        var hud = owner.hud();
+        var binding = PortableHudEditor.binding(
+                () -> new PortableHudEditor.State(hud.anchor, hud.x, hud.y, hud.scale, desired),
+                (anchor, x, y) -> { hud.anchor = anchor; hud.x = x; hud.y = y; },
+                value -> hud.scale = value, this::enabled);
+        return (client, context, counter) -> {
+            if (!desired || !owner.enabled() || world == null || client.player == null) return java.util.List.of();
+            try (var canvas = new NavigationMapCanvas(context)) {
+                HudPlacement placement = owner.render(canvas, context.getScaledWindowWidth(), context.getScaledWindowHeight(), true,
+                        frame(client, counter.getTickDelta(false)), resolution(client));
+                return PortableHudEditor.painted("hud", placement, binding);
+            }
+        };
     }
 }

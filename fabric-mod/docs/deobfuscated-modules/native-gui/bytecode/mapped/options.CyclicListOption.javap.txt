@@ -1,0 +1,178 @@
+public class recovered.nativegui.options.CyclicListOption<T> extends recovered.nativegui.options.Option<T> {
+  private java.util.List<T> options;
+    descriptor: Ljava/util/List;
+
+  private java.util.function.Function<T, java.lang.String> OCCHIIIRCOIHHICRHCHRRCOHCOIOHR;
+    descriptor: Ljava/util/function/Function;
+
+  private final java.util.function.Function<java.lang.String, T> ICRICRRIHHIRRCCCOOCIOIHHRRCOHH;
+    descriptor: Ljava/util/function/Function;
+
+  public recovered.nativegui.options.CyclicListOption(java.lang.String, T, com.lunarclient.dfu.serialization.Codec<T>, java.util.List<T>, java.util.function.Function<java.lang.String, T>);
+    descriptor: (Ljava/lang/String;Ljava/lang/Object;Lcom/lunarclient/dfu/serialization/Codec;Ljava/util/List;Ljava/util/function/Function;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_3
+       3: getstatic     #24                 // Field com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.DROPDOWN:Lcom/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+       6: aload_2
+       7: invokespecial #27                 // Method recovered/nativegui/options/Option."<init>":(Ljava/lang/String;Lcom/lunarclient/dfu/serialization/Codec;Lcom/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;Ljava/lang/Object;)V
+      10: aload_0
+      11: aconst_null
+      12: putfield      #29                 // Field OCCHIIIRCOIHHICRHCHRRCOHCOIOHR:Ljava/util/function/Function;
+      15: aload_0
+      16: aload         4
+      18: putfield      #31                 // Field options:Ljava/util/List;
+      21: aload_0
+      22: aload         5
+      24: putfield      #33                 // Field ICRICRRIHHIRRCCCOOCIOIHHRRCOHH:Ljava/util/function/Function;
+      27: return
+
+  public recovered.nativegui.options.CyclicListOption<T> COCIOCRRHIIRIROIHICIROOIIHCHIR(java.util.function.Function<T, java.lang.String>);
+    descriptor: (Ljava/util/function/Function;)Lrecovered/nativegui/options/CyclicListOption;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #29                 // Field OCCHIIIRCOIHHICRHCHRRCOHCOIOHR:Ljava/util/function/Function;
+       5: aload_0
+       6: areturn
+
+  public void RROROORHOCIHOHRICIOICCHICCRORH(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field ICRICRRIHHIRRCCCOOCIOIHHRRCOHH:Ljava/util/function/Function;
+       4: aload_1
+       5: invokeinterface #44,  2           // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: astore_2
+      11: aload_0
+      12: aload_2
+      13: ifnonnull     23
+      16: aload_0
+      17: invokevirtual #48                 // Method getDefaultValue:()Ljava/lang/Object;
+      20: goto          24
+      23: aload_2
+      24: invokespecial #54                 // Method recovered/nativegui/options/Option.RCOOHCHOIROIOIOHIOHIHIOOIRHOOR:(Ljava/lang/Object;)V
+      27: return
+
+  public java.util.Optional<T> CHCHHICOCCCOCHRIHRICCOIHOIOCIO(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field ICRICRRIHHIRRCCCOOCIOIHHRRCOHH:Ljava/util/function/Function;
+       4: aload_1
+       5: invokeinterface #44,  2           // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: invokestatic  #63                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      13: areturn
+
+  public recovered.nativegui.widgets.OptionRow<?> createRow(recovered.nativegui.base.GuiComponent);
+    descriptor: (Lrecovered/nativegui/base/GuiComponent;)Lrecovered/nativegui/widgets/OptionRow;
+    Code:
+       0: new           #68                 // class recovered/nativegui/widgets/CyclicListRow
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: aload_0
+       7: getfield      #29                 // Field OCCHIIIRCOIHHICRHCHRRCOHCOIOHR:Ljava/util/function/Function;
+      10: invokespecial #71                 // Method recovered/nativegui/widgets/CyclicListRow."<init>":(Lrecovered/nativegui/options/CyclicListOption;Lrecovered/nativegui/base/GuiComponent;Ljava/util/function/Function;)V
+      13: areturn
+
+  public com.google.gson.JsonElement provide();
+    descriptor: ()Lcom/google/gson/JsonElement;
+    Code:
+       0: aload_0
+       1: invokespecial #75                 // Method recovered/nativegui/options/Option.provide:()Lcom/google/gson/JsonElement;
+       4: invokevirtual #81                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       7: astore_1
+       8: aload_0
+       9: invokevirtual #84                 // Method getValue:()Ljava/lang/Object;
+      12: ifnull        132
+      15: new           #86                 // class com/google/gson/JsonArray
+      18: dup
+      19: invokespecial #89                 // Method com/google/gson/JsonArray."<init>":()V
+      22: astore_2
+      23: aload_0
+      24: getfield      #31                 // Field options:Ljava/util/List;
+      27: invokeinterface #95,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      32: astore_3
+      33: aload_3
+      34: invokeinterface #103,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      39: ifeq          125
+      42: aload_3
+      43: invokeinterface #106,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      48: astore        4
+      50: new           #97                 // class com/google/gson/JsonObject
+      53: dup
+      54: invokespecial #107                // Method com/google/gson/JsonObject."<init>":()V
+      57: astore        5
+      59: aload         5
+      61: ldc           #109                // String id
+      63: aload         4
+      65: invokevirtual #113                // Method java/lang/Object.toString:()Ljava/lang/String;
+      68: invokevirtual #117                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      71: aload         5
+      73: ldc           #119                // String name
+      75: aload_0
+      76: getfield      #29                 // Field OCCHIIIRCOIHHICRHCHRRCOHCOIOHR:Ljava/util/function/Function;
+      79: ifnull        99
+      82: aload_0
+      83: getfield      #29                 // Field OCCHIIIRCOIHHICRHCHRRCOHCOIOHR:Ljava/util/function/Function;
+      86: aload         4
+      88: invokeinterface #44,  2           // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      93: checkcast     #121                // class java/lang/String
+      96: goto          104
+      99: aload         4
+     101: invokevirtual #113                // Method java/lang/Object.toString:()Ljava/lang/String;
+     104: invokevirtual #117                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+     107: aload         5
+     109: ldc           #123                // String description
+     111: ldc           #125                // String
+     113: invokevirtual #117                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+     116: aload_2
+     117: aload         5
+     119: invokevirtual #129                // Method com/google/gson/JsonArray.add:(Lcom/google/gson/JsonElement;)V
+     122: goto          33
+     125: aload_1
+     126: ldc           #131                // String choices
+     128: aload_2
+     129: invokevirtual #134                // Method com/google/gson/JsonObject.add:(Ljava/lang/String;Lcom/google/gson/JsonElement;)V
+     132: aload_1
+     133: areturn
+
+  public void HCCHCOOHHRCRCCOROCHHCHRIIRCIRR(java.util.List<T>);
+    descriptor: (Ljava/util/List;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #31                 // Field options:Ljava/util/List;
+       5: return
+
+  public void HCOOHOOCIIIHOICIOCHCOCCOIIIIIH(java.util.function.Function<T, java.lang.String>);
+    descriptor: (Ljava/util/function/Function;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #29                 // Field OCCHIIIRCOIHHICRHCHRRCOHCOIOHR:Ljava/util/function/Function;
+       5: return
+
+  public java.util.List<T> ICHCCIHRRRICCCRIHCHIIRICHCIOOI();
+    descriptor: ()Ljava/util/List;
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field options:Ljava/util/List;
+       4: areturn
+
+  public java.util.function.Function<T, java.lang.String> OIIHCICHOCHCCIOHRORCCROIOIOOHO();
+    descriptor: ()Ljava/util/function/Function;
+    Code:
+       0: aload_0
+       1: getfield      #29                 // Field OCCHIIIRCOIHHICRHCHRRCOHCOIOHR:Ljava/util/function/Function;
+       4: areturn
+
+  public java.util.function.Function<java.lang.String, T> RRHCIROOIOHCOHROHIRHIOHRCICRRC();
+    descriptor: ()Ljava/util/function/Function;
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field ICRICRRIHHIRRCCCOOCIOIHHRRCOHH:Ljava/util/function/Function;
+       4: areturn
+}

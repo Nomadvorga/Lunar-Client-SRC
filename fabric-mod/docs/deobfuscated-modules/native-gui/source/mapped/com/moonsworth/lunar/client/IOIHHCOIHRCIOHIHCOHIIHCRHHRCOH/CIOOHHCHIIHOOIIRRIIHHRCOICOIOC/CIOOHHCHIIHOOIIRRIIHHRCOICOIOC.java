@@ -1,0 +1,72 @@
+package com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.lunarclient.dfu.serialization.Codec;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import java.util.Optional;
+import lombok.Generated;
+import org.jetbrains.annotations.Nullable;
+import recovered.nativegui.base.GuiComponent;
+import recovered.nativegui.options.Option;
+import recovered.nativegui.widgets.OptionRow;
+
+public class CIOOHHCHIIHOOIIRRIIHHRCOICOIOC extends Option<Boolean> {
+   private final com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC ROCRHRICCOIRIICICOIORIHRCCOCCO;
+   private final ICOIIRIRRICCHHCCHRIHCHIROCOOHO ORIHCHOOHCHHHRHOOHHORIHRIHOOOO = new ICOIIRIRRICCHHCCHRIHCHIROCOOHO(200L);
+
+   public CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var1
+   ) {
+      super("crosshairDraw", Codec.BOOL, CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.UNKNOWN, true, null);
+      this.ROCRHRICCOIRIICICOIORIHRCCOCCO = var1;
+      this.ORIHCHOOHCHHHRHOOHHORIHRIHOOOO.start();
+   }
+
+   @Override
+   public void RROROORHOCIHOHRICIOICCHICCRORH(String var1) {
+   }
+
+   public float RRCRHOHCIRROIRICRIRIIHOIOCHHOO() {
+      return this.get()
+         ? this.ORIHCHOOHCHHHRHOOHHORIHRIHOOOO.RRCCOOCROOIICIIHROCRHCOHHCCOIR()
+         : 1.0F - this.ORIHCHOOHCHHHRHOOHHORIHRIHOOOO.RRCCOOCROOIICIIHROCRHCOHHCCOIR();
+   }
+
+   public void HRHCOORRHICCORIOHHHIRIHHROOCIH() {
+      this.RCOOHCHOIROIOIOHIOHIHIOOIRHOOR(!this.get());
+      this.ORIHCHOOHCHHHRHOOHHORIHRIHOOOO.start();
+   }
+
+   public Optional<Boolean> CHCHHICOCCCOCHRIHRICCOIHOIOCIO(String var1) {
+      return Optional.empty();
+   }
+
+   @Override
+   public OptionRow<com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> createRow(
+      GuiComponent var1
+   ) {
+      return new com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         this, var1
+      );
+   }
+
+   @Override
+   public JsonElement provide() {
+      JsonObject var1 = (JsonObject)super.provide();
+      var1.addProperty("helpBoxOpen", this.get());
+      return var1;
+   }
+
+   @Nullable
+   @Override
+   public JsonElement IRHOORHHHHOHCCCHORHCICHIIHHCII() {
+      return this.provide();
+   }
+
+   @Generated
+   public com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC RCCRCRCROOCHCIOHCCCRRRICOHRCHC() {
+      return this.ROCRHRICCOIRIICICOIORIHRCCOCCO;
+   }
+}

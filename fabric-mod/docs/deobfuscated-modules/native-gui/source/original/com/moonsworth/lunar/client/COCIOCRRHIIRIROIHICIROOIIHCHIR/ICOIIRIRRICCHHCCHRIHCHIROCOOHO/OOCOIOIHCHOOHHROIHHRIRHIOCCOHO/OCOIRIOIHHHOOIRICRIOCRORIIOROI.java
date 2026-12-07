@@ -1,0 +1,52 @@
+package com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+public class OCOIRIOIHHHOOIRICRIOCRORIIOROI
+   extends HRHHIHCRCCIORIOOIIHROOIIRHIOHH<com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CRHICOOOCRHRIIHHOHHCRHICHIHROC> {
+   public OCOIRIOIHHHOOIRICRIOCRORIIOROI(
+      com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.CRHICOOOCRHRIIHHOHHCRHICHIHROC var1,
+      com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var2
+   ) {
+      super(var1, var2);
+   }
+
+   @Override
+   public float getHeight() {
+      return this.getOption().isHidden() ? 0.0F : 12.0F;
+   }
+
+   @Override
+   public boolean COIRIRRHOOOIHCRHCHOCOHOHRIIHCC() {
+      return this.getOption().HIHCORCRIIROIHORHRCHCOHHRHIOHC();
+   }
+
+   @Override
+   public void update() {
+   }
+
+   @Override
+   public void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var1,
+      float var2,
+      float var3,
+      boolean var4
+   ) {
+      com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OIOCIIHCCRCCOIHICOORHCHCRCIRHR()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(
+            var1,
+            this.option.get().toUpperCase(),
+            this.x + (this.option.IICIROOCHORIOIIHHHOOCCCCCICCHH() ? 0.0F : 8.0F),
+            this.y + 3.0F,
+            this.getOption().getColor()
+         );
+   }
+
+   @Override
+   public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      char var1, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var2
+   ) {
+   }
+
+   @Override
+   public void close() {
+   }
+}

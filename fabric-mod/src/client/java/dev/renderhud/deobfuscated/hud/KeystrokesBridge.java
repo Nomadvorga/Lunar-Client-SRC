@@ -4,9 +4,12 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 import dev.lunarmodules.api.HudCanvas;
+import dev.lunarmodules.core.Anchor;
+import dev.lunarmodules.core.HudPlacement;
 import dev.lunarmodules.modules.keystrokes.KeyAnimations;
 import dev.lunarmodules.modules.keystrokes.Keystrokes;
 import dev.renderhud.deobfuscated.ModuleBridge;
+import dev.renderhud.deobfuscated.editor.PortableHudEditor;
 import dev.renderhud.inventorypack.render.PortableDrawContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -69,6 +72,48 @@ public final class KeystrokesBridge implements ModuleBridge, Keystrokes.Input, K
                     System.nanoTime(), random, context.getScaledWindowWidth(), context.getScaledWindowHeight(), client.getWindow().getScaleFactor());
             HudEvidenceScenes.rendered(id(), result);
         }
+    }
+    @Override public PortableHudEditor hudEditor() {
+        return (client, context, counter) -> {
+            try (var canvas = new HudModuleCanvas(context)) {
+                var layout = module.renderAtViewport(canvas, this, this, Keystrokes.HUD_COLORS,
+                        System.currentTimeMillis(), System.nanoTime(), random, context.getScaledWindowWidth(),
+                        context.getScaledWindowHeight(), client.getWindow().getScaleFactor());
+                List<PortableHudEditor.Feature> features = new ArrayList<>();
+                if (module.settings.keystrokesMode == Keystrokes.Mode.GROUPED) {
+                    HudPlacement origin = module.lastParentPlacement();
+                    if (origin == null || layout.width() <= 0 || layout.height() <= 0) return List.of();
+                    var settings = module.settings;
+                    var binding = PortableHudEditor.binding(
+                            () -> new PortableHudEditor.State(settings.position, settings.x, settings.y, settings.scale, settings.enabled),
+                            (anchor, x, y) -> { settings.position = anchor; settings.x = x; settings.y = y; },
+                            value -> settings.scale = value, this::enabled);
+                    features.add(new PortableHudEditor.Feature("group",
+                            new HudPlacement(origin.x(), origin.y(), settings.scale, layout.width(), layout.height()), binding));
+                } else {
+                    for (Keystrokes.Box box : layout.boxes()) {
+                        if (!box.visible()) continue;
+                        Keystrokes.Child child = child(box.id());
+                        if (child == null) continue;
+                        var binding = PortableHudEditor.binding(
+                                () -> new PortableHudEditor.State(child.position, child.x, child.y, child.scale, child.enabled),
+                                (anchor, x, y) -> { child.position = anchor; child.x = x; child.y = y; },
+                                value -> child.scale = value, value -> child.enabled = value);
+                        features.addAll(PortableHudEditor.painted(child.id(),
+                                new HudPlacement(box.x(), box.y(), child.scale, box.width(), box.height()), binding));
+                    }
+                }
+                return List.copyOf(features);
+            }
+        };
+    }
+    private Keystrokes.Child child(String id) {
+        for (Keystrokes.Key key : Keystrokes.Key.values()) {
+            Keystrokes.Child child = module.child(key);
+            if (child.id().equals(id)) return child;
+        }
+        for (Keystrokes.Child child : module.customChildren()) if (child.id().equals(id)) return child;
+        return null;
     }
     public void disconnected() { leftClicks.clear(); rightClicks.clear(); }
     public static void mouseButton(int button, int action) {

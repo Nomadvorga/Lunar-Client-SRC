@@ -65,7 +65,10 @@ final class MinecraftMenuHost implements MenuBridge.Host {
     }
     public JsonObject uiState() { return ui.deepCopy(); }
     public void persistUiState(JsonObject state) {
-        try { uiStore.save(state); ui = state.deepCopy(); }
+        // The web bridge holds a snapshot while native tabs can update the same file.
+        // Retain the last submitted snapshot for the next delta, rather than importing
+        // native changes into that baseline and treating the bridge's older copy as edits.
+        try { uiStore.saveChanges(ui, state); ui = state.deepCopy(); }
         catch (IOException failure) { throw new UncheckedIOException(failure); }
     }
     public boolean forceUnicode() { return client.options.getForceUnicodeFont().getValue(); }

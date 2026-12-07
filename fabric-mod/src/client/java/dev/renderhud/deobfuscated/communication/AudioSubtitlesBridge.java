@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import dev.lunarmodules.modules.audiosubtitles.AudioSubtitles;
 import dev.renderhud.deobfuscated.ModuleBridge;
 import dev.renderhud.deobfuscated.PortableSettings;
+import dev.renderhud.deobfuscated.editor.PortableHudEditor;
 import dev.renderhud.inventorypack.render.PortableDrawContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -48,14 +49,32 @@ final class AudioSubtitlesBridge implements ModuleBridge {
     }
     public void render(MinecraftClient c, DrawContext draw, RenderTickCounter counter) {
         if (c.world == null || c.options.hudHidden) return;
+        paint(c, draw, false);
+    }
+    @Override public PortableHudEditor hudEditor() {
+        var settings = model.settings;
+        var binding = PortableHudEditor.binding(
+                () -> new PortableHudEditor.State(settings.anchor, settings.x, settings.y, settings.scale, enabled()),
+                (anchor, x, y) -> { settings.anchor = anchor; settings.x = x; settings.y = y; },
+                value -> settings.scale = value, this::enabled);
+        return (client, draw, counter) -> {
+            if (client.world == null || client.player == null || client.options.hudHidden) return List.of();
+            var layout = paint(client, draw, true);
+            return layout == null || !layout.visible() ? List.of()
+                    : PortableHudEditor.painted("hud", new dev.lunarmodules.core.HudPlacement(
+                            layout.placement().x(), layout.placement().y(), settings.scale, layout.width(), layout.height()), binding);
+        };
+    }
+    private AudioSubtitles.Layout paint(MinecraftClient c, DrawContext draw, boolean preview) {
         try (Painter painter = new Painter(draw)) {
-            var layout = model.render(painter, new AudioSubtitles.Frame(true, c.options.getShowSubtitles().getValue(), false,
+            var layout = model.render(painter, new AudioSubtitles.Frame(true, c.options.getShowSubtitles().getValue(), preview,
                     c.options.getNotificationDisplayTime().getValue(), 21, draw.getScaledWindowWidth(), draw.getScaledWindowHeight(), true,
                     new AudioSubtitles.NativeVectors() {
                         public AudioSubtitles.Vec3 normalize(AudioSubtitles.Vec3 v) { return vector(vector(v).normalize()); }
                         public double dot(AudioSubtitles.Vec3 a, AudioSubtitles.Vec3 b) { return vector(a).dotProduct(vector(b)); }
                     }));
-            CommunicationEvidence.subtitleRender(layout);
+            if (!preview) CommunicationEvidence.subtitleRender(layout);
+            return layout;
         }
     }
     public void disconnected() { enabled(enabled()); }

@@ -1,0 +1,21 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def checks = [
+        'RecoveredModuleSettingsPages': 'dev.renderhud.deobfuscated.settings.RecoveredModuleSettingsPagesTest',
+        'RecoveredSettingsSchema': 'dev.renderhud.deobfuscated.settings.RecoveredSettingsSchemaTest',
+        'NativeSettingsAdapter': 'dev.renderhud.client.NativeSettingsAdapterTest',
+        'GlobalSettings': 'dev.renderhud.menu.LunarGlobalSettingsCheck',
+        'BrowserDelta': 'dev.renderhud.menu.ModBrowserPreferencesDeltaCheck'
+    ]
+    checks.each { label, entry ->
+        project.tasks.register('deliveryCheck' + label, JavaExec) {
+            dependsOn project.tasks.named('testClasses'), project.tasks.named('clientClasses')
+            classpath = project.sourceSets.test.runtimeClasspath + project.sourceSets.client.runtimeClasspath
+            mainClass = entry
+            if (label == 'GlobalSettings') args project.layout.buildDirectory.dir('delivery-global-settings-' + UUID.randomUUID()).get().asFile.absolutePath
+        }
+    }
+    project.tasks.register('deliveryAdapterChecks') {
+        dependsOn checks.keySet().collect { 'deliveryCheck' + it }
+    }
+}

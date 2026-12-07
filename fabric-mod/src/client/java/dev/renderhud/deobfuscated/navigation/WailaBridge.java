@@ -5,6 +5,8 @@ import dev.lunarmodules.modules.waila.PreviewRenderer;
 import dev.lunarmodules.modules.waila.Targeting;
 import dev.lunarmodules.modules.waila.Waila;
 import dev.renderhud.inventorypack.render.PortableDrawContext;
+import dev.renderhud.deobfuscated.editor.PortableHudEditor;
+import dev.lunarmodules.core.HudPlacement;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -62,6 +64,32 @@ final class WailaBridge extends NavigationBridge {
     public boolean enabled() { return owner.hud.enabled; }
     public void enabled(boolean value) { owner.hud.enabled = value; }
     public String limitations() { return "Live vanilla block/entity targets, native names/items, coordinates, tool tags, hardness and light. Break time follows portable base hardness policy, not held-tool mining speed. Lunar cosmetics, sprays, companions, Gecko and Hypixel NPC classification are unavailable."; }
+
+    /**
+     * WAILA is a real HUD owner, not just a target-information module.  Keep its editor
+     * preview on the same owner and canvas as the in-game draw so dragging the preview
+     * changes the coordinates used while chat is open as well.
+     */
+    @Override
+    public PortableHudEditor hudEditor() {
+        PortableHudEditor.Binding binding = PortableHudEditor.hud(owner.hud, this::enabled);
+        return (client, context, counter) -> {
+            if (!enabled()) return List.of();
+
+            // The normal tick deliberately has no target while the movement screen is open.
+            // Ask the recovered owner for its source editor row so the preview remains
+            // selectable even when the crosshair is not over a block or entity.
+            owner.tick(new Waila.Input(true, null, null, false, NavigationModules.MODERN_CAPABILITIES,
+                    false, false, false, false, null, List.of(), List.of(), null,
+                    new Waila.Item("waila-editor", true, false, "WAILA")));
+            try (var canvas = new Canvas(context)) {
+                HudPlacement placement = owner.render(canvas, context.getScaledWindowWidth(),
+                        context.getScaledWindowHeight(), NavigationModules.MODERN_CAPABILITIES, null);
+                return PortableHudEditor.painted("hud", placement, binding);
+            }
+        };
+    }
+
     public void changed() {
         owner.settings.spacing(Math.max(1, Math.min(10, owner.settings.verticalSpacing)), Math.max(1, Math.min(10, owner.settings.horizontalSpacing)));
         owner.settings.thickness(Math.max(.5f, Math.min(3, owner.settings.borderThickness)));
@@ -136,7 +164,8 @@ final class WailaBridge extends NavigationBridge {
     public void render(MinecraftClient client, DrawContext context, RenderTickCounter counter) {
         if (!enabled() || client.world == null) return;
         try (var canvas = new Canvas(context)) {
-            owner.render(canvas, context.getScaledWindowWidth(), context.getScaledWindowHeight(), NavigationModules.MODERN_CAPABILITIES, null);
+            var placement = owner.render(canvas, context.getScaledWindowWidth(), context.getScaledWindowHeight(), NavigationModules.MODERN_CAPABILITIES, null);
+            NavigationEvidence.wailaChatPlacement(placement);
         }
     }
     private final class Canvas extends PortableDrawContext implements Waila.Canvas {

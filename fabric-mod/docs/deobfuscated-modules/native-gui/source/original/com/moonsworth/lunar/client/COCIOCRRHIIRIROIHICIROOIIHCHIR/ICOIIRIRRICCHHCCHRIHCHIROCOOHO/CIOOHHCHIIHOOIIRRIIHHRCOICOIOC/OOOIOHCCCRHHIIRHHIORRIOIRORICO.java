@@ -1,0 +1,13 @@
+package com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+public class OOOIOHCCCRHHIIRHHIORRIOIRORICO extends RRHICHRIRRRCORIIIOICHIOIROCCRO {
+   public OOOIOHCCCRHHIIRHHIORRIOIRORICO(long var1) {
+      super(var1);
+   }
+
+   @Override
+   protected float RCCRRHCRCCORHRRORCRCROHOHCOOIO() {
+      float var1 = super.RCCRRHCRCCORHRRORCRCROHOHCOOIO();
+      return (float)(var1 >= 1.0F ? 1.0 : 1.0 - Math.pow(2.0, -10.0F * var1));
+   }
+}

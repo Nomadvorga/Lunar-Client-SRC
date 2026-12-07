@@ -1,0 +1,46 @@
+package com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import java.util.Iterator;
+import java.util.Set;
+
+public class OOCOIOIHCHOOHHROIHHRIRHIOCCOHO extends CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+   public static final String OOOOCOIOCHHHOIIHHCHOIOHORHOIRO = "test";
+   private static final int RIOROOROCHCCROHRCHOCCCHCRHOORH = 20;
+   private static final int IRORCIRIHHOOHCHCIHHROOHCIRCICO = 30;
+   private int ORIRRRICRCRHIHHHOCOHCOIHRCIHHI = 0;
+
+   public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(String var1) {
+      super(var1);
+      if (!var1.equals("test") && com.moonsworth.lunar.client.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RIOHICOHHCOICORRHIRICCOOCIICHC) {
+         throw new IllegalAccessError("DevOptionBaker can only be used in a development environment!");
+      }
+   }
+
+   @Override
+   protected void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC var1,
+      Set<com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC> var2
+   ) {
+      Iterator var3 = var1.getChildren().iterator();
+
+      while (var3.hasNext()) {
+         com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC var4 = (com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC)var3.next();
+         if (var4.HHCHHOROHHCOHHCHIROIRRHROICIOO() || this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var4, var2)) {
+            var3.remove();
+            var2.add(var4);
+         }
+
+         if (this.ORIRRRICRCRHIHHHOCOHCOIHRCIHHI > 30) {
+            throw new StackOverflowError("Found option with hierarchy deeper than 30 for id: " + this.getId());
+         }
+
+         if (this.ORIRRRICRCRHIHHHOCOHCOIHRCIHHI > 20) {
+            System.out.println("Depth detection: " + var4.HHRHCOHCHCCOOCHCOIHORRICCRCCHR().getId());
+         }
+
+         this.ORIRRRICRCRHIHHHOCOHCOIHRCIHHI++;
+         this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var4, var2);
+         this.ORIRRRICRCRHIHHHOCOHCOIHRCIHHI--;
+      }
+   }
+}

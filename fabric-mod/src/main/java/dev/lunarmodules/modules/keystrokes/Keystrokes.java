@@ -90,6 +90,7 @@ public final class Keystrokes {
     private final EnumMap<Key,Child> builtins = new EnumMap<>(Key.class);
     private final List<Child> custom = new ArrayList<>();
     private float previousWidth, previousHeight, resolvedX, resolvedY;
+    private HudPlacement lastParentPlacement;
     public Keystrokes() {
         for (Key key : Key.values()) builtins.put(key, new Child(key,0));
         resetBuiltinPositions();
@@ -216,13 +217,14 @@ public final class Keystrokes {
     }
     /** Resolve anchors before updating dimensions, retaining C_04309's frame ordering. */
     public Layout renderAtViewport(HudCanvas canvas,KeyAnimations.RenderServices services,Input input,Colors colors,
-                                    long wallMillis,long nanoTime,RandomGenerator random,
-                                    double viewportWidth,double viewportHeight,double pixelGridFactor) {
+                                     long wallMillis,long nanoTime,RandomGenerator random,
+                                     double viewportWidth,double viewportHeight,double pixelGridFactor) {
         Layout layout=measure(canvas,input);
         boolean grouped=settings.keystrokesMode==Mode.GROUPED;
         if(!grouped) {previousWidth=0;previousHeight=0;}
         HudPlacement parent=HudPlacement.calculate(settings.position,viewportWidth,viewportHeight,
             previousWidth,previousHeight,settings.x,settings.y,settings.scale).pixelAligned(pixelGridFactor);
+        lastParentPlacement=parent;
         if(!grouped) {
             List<Box> boxes=new ArrayList<>();
             List<Child> children=allChildren();
@@ -236,6 +238,8 @@ public final class Keystrokes {
         }
         return renderLayout(canvas,services,input,colors,wallMillis,nanoTime,random,parent.x(),parent.y(),layout);
     }
+    /** Anchor-resolved origin from the most recent viewport render, for the live HUD editor. */
+    public HudPlacement lastParentPlacement() { return lastParentPlacement; }
     /** x/y are resolved parent coordinates; individual child x/y are used directly in this low-level entry. */
     public Layout render(HudCanvas canvas,KeyAnimations.RenderServices services,Input input,Colors colors,
                          long wallMillis,long nanoTime,RandomGenerator random,float x,float y) {

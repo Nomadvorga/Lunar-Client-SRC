@@ -1,7 +1,5 @@
 package dev.renderhud.client;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import dev.renderhud.core.ArmorStatusSettings;
 import dev.renderhud.core.CoordinatesSettings;
 import dev.renderhud.core.DirectionHudSettings;
@@ -22,8 +20,11 @@ import dev.renderhud.modules.hitbox.HitboxSettings;
 import dev.renderhud.modules.lighting.LightingSettings;
 
 import java.lang.reflect.Field;
-import java.awt.Color;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -89,7 +90,10 @@ final class NativeModuleSettingsPages {
         return reflective("coordinates", "Coordinates", "Display coordinates and direction on the HUD.",
                 CoordinatesSettings.class, hud::coordinatesSettings, CoordinatesSettings::new,
                 value -> ((CoordinatesSettings) value).normalize(), value -> hud.applyCoordinatesAndSave((CoordinatesSettings) value),
-                options, nodes, action -> { if (action.equals("copyCoords")) hud.copyCoordinates(); });
+                options, nodes, action -> {
+                    if (!action.equals("copyCoords")) throw new IllegalArgumentException("Unknown coordinates action: " + action);
+                    hud.copyCoordinates();
+                });
     }
 
     private static NativeModuleSettings.Page f3(RenderHudClient hud) {
@@ -274,12 +278,14 @@ final class NativeModuleSettingsPages {
     /**
      * Lunar: one sub-page per child (NORMAL, FRIENDLY, ENEMY), each with GENERAL {mode, presets, simple shape,
      * dot, colour, outline} and "extraRenderOptions" {blending, health shift, dynamics, spectator, scale};
-     * FRIENDLY/ENEMY add "copyFromNormal". The custom bitmap editor and live preview are not ported.
+     * FRIENDLY/ENEMY add "copyFromNormal". CUSTOM opens the source's complete 37 by 37 bitmap.
      */
     private static NativeModuleSettings.Page crosshair(RenderHudClient hud) {
         NativeModuleSettings.Option showInF5 = lunarToggle("showInF5", "showInF5");
         List<NativeModuleSettings.Option> options = new ArrayList<>(List.of(showInF5));
         List<NativeModuleSettings.Node> nodes = new ArrayList<>(List.of(new NativeModuleSettings.Item(showInF5)));
+        Map<CrosshairSettings.Type, List<NativeModuleSettings.Node>> childNodes = new LinkedHashMap<>();
+        Map<CrosshairSettings.Type, String> childNames = new LinkedHashMap<>();
         for (CrosshairSettings.Type type : CrosshairSettings.Type.values()) {
             String p = type == CrosshairSettings.Type.NORMAL ? "" : type.name() + ".";
             String childName = LunarTranslations.translate("features." + type.id + ".details", "name");
@@ -320,6 +326,8 @@ final class NativeModuleSettingsPages {
             List<NativeModuleSettings.Node> general = List.of(
                     new NativeModuleSettings.Item(mode),
                     new NativeModuleSettings.Group(p + "presets", lunarLabel("crosshairModePreset"), presets, true, preset),
+                    new NativeModuleSettings.Action(p + "customBitmap", lunarLabel("crosshairModeCustom"),
+                            page -> "CUSTOM".equals(String.valueOf(page.value(p + "mode")))),
                     new NativeModuleSettings.Item(thickness, simple), new NativeModuleSettings.Item(width, simple),
                     new NativeModuleSettings.Item(height, simple), new NativeModuleSettings.Item(gap, simple),
                     new NativeModuleSettings.Group(p + "dot", dot.label(), List.of(new NativeModuleSettings.Item(dot),
@@ -341,20 +349,23 @@ final class NativeModuleSettingsPages {
                 extra.add(new NativeModuleSettings.Action(p + "copyFromNormal",
                         LunarTranslations.translate("settings.buttons", "copyFromNormal")));
             }
-            String name = childName.toUpperCase(Locale.ROOT);
-            nodes.add(new NativeModuleSettings.Group(NativeModuleSettingsLayout.SECTION_PREFIX + type.id, name,
-                    List.of(new NativeModuleSettings.Item(childEnabled)), false));
-            nodes.add(new NativeModuleSettings.Group(NativeModuleSettingsLayout.SECTION_PREFIX + p + "generalOptions",
-                    name + " - " + LunarTranslations.translate("settings.labels", "generalOptions").toUpperCase(Locale.ROOT),
-                    general, false));
-            nodes.add(new NativeModuleSettings.Group(NativeModuleSettingsLayout.SECTION_PREFIX + p + "extraRenderOptions",
-                    name + " - " + LunarTranslations.translate("settings.labels", "extraRenderOptions").toUpperCase(Locale.ROOT),
-                    extra, false));
+            childNames.put(type, childName);
+            childNodes.put(type, List.of(new NativeModuleSettings.Item(childEnabled),
+                    category("generalOptions", general), category("extraRenderOptions", extra)));
+            nodes.add(new NativeModuleSettings.Action("child:" + type.name(), childName));
         }
-        return reflective("crosshair", "Crosshair", "Render the recovered textured Lunar crosshair.",
+        PageAdapter page = (PageAdapter) reflective("crosshair", "Crosshair", "Render the recovered textured Lunar crosshair.",
                 CrosshairSettings.class, hud::crosshairSettings, CrosshairSettings::new,
                 value -> ((CrosshairSettings) value).normalize(), value -> hud.applyCrosshairAndSave((CrosshairSettings) value),
                 options, nodes, action -> crosshairAction(hud, action));
+        for (CrosshairSettings.Type type : CrosshairSettings.Type.values()) {
+            String prefix = type == CrosshairSettings.Type.NORMAL ? "" : type.name() + ".";
+            page.children.put("child:" + type.name(), () -> new ScopedPage(page, "crosshair:" + type.name(),
+                    childNames.get(type), childNodes.get(type)));
+            page.children.put(prefix + "customBitmap", () -> new CrosshairBitmapPage(type, hud::crosshairSettings,
+                    hud::applyCrosshairAndSave));
+        }
+        return page;
     }
 
     private static void crosshairAction(RenderHudClient hud, String action) {
@@ -362,13 +373,13 @@ final class NativeModuleSettingsPages {
         CrosshairSettings.Type type = dot < 0 ? CrosshairSettings.Type.NORMAL
                 : CrosshairSettings.Type.valueOf(action.substring(0, dot));
         String leaf = action.substring(dot + 1);
-        CrosshairSettings next = hud.crosshairSettings();
+        CrosshairSettings next = hud.crosshairSettings().copy();
         CrosshairSettings child = next.child(type);
         if (leaf.equals("copyFromNormal")) {
             CrosshairSettings.copyOptions(next, child);
         } else if (leaf.startsWith("preset:")) {
             boolean[] bitmap = CrosshairPresets.decode(CrosshairPresets.PRESETS.get(Integer.parseInt(leaf.substring(7))));
-            if (bitmap == null) return;
+            if (bitmap == null) throw new IllegalStateException("Invalid recovered crosshair preset: " + action);
             System.arraycopy(bitmap, 0, child.customBitmap, 0, child.customBitmap.length);
         } else {
             throw new IllegalArgumentException("Unknown crosshair action: " + action);
@@ -786,6 +797,92 @@ final class NativeModuleSettingsPages {
         return List.of(styles).contains(String.valueOf(page.value("style")));
     }
 
+    /** A source child page shares its owner's identities and persistence, with an independent shell history entry. */
+    private static final class ScopedPage implements NativeModuleSettings.Page {
+        private final PageAdapter owner;
+        private final String id, title;
+        private final List<NativeModuleSettings.Node> nodes;
+        private final List<NativeModuleSettings.Option> options;
+
+        ScopedPage(PageAdapter owner, String id, String title, List<NativeModuleSettings.Node> nodes) {
+            this.owner = owner; this.id = id; this.title = title; this.nodes = List.copyOf(nodes);
+            List<NativeModuleSettings.Option> options = new ArrayList<>();
+            collectOptions(nodes, options); this.options = List.copyOf(options);
+        }
+        private static void collectOptions(List<NativeModuleSettings.Node> nodes, List<NativeModuleSettings.Option> options) {
+            for (var node : nodes) {
+                if (node instanceof NativeModuleSettings.Item item) options.add(item.option());
+                else if (node instanceof NativeModuleSettings.Group group) collectOptions(group.children(), options);
+            }
+        }
+        public String id() { return id; }
+        public String title() { return title; }
+        public String description() { return owner.description(); }
+        public List<NativeModuleSettings.Option> options() { return options; }
+        public List<NativeModuleSettings.Node> nodes() { return nodes; }
+        public boolean structured() { return true; }
+        public Object value(String id) { return owner.value(id); }
+        public Object defaultValue(String id) { return owner.defaultValue(id); }
+        public boolean enabled(String id) { return owner.enabled(id); }
+        public boolean canReset(String id) { return owner.canReset(id); }
+        public void update(String id, String encoded) { owner.update(id, encoded); }
+        public void reset(String id) { owner.reset(id); }
+        public void resetAll() { owner.resetOptions(options); }
+        public NativeModuleSettings.Page childPage(String actionId) { return owner.childPage(actionId); }
+        public void performAction(String id) { owner.performAction(id); }
+    }
+
+    /** All source bitmap cells remain editable even in a shell without a dedicated bitmap drawing surface. */
+    private static final class CrosshairBitmapPage implements NativeModuleSettings.Page {
+        private static final int SIZE = 37;
+        private final CrosshairSettings.Type type;
+        private final Supplier<CrosshairSettings> current;
+        private final Consumer<CrosshairSettings> save;
+        private final List<NativeModuleSettings.Option> options;
+        private final List<NativeModuleSettings.Node> nodes;
+
+        CrosshairBitmapPage(CrosshairSettings.Type type, Supplier<CrosshairSettings> current, Consumer<CrosshairSettings> save) {
+            this.type = type; this.current = current; this.save = save;
+            List<NativeModuleSettings.Option> options = new ArrayList<>();
+            List<NativeModuleSettings.Node> nodes = new ArrayList<>();
+            for (int y = 0; y < SIZE; y++) {
+                List<NativeModuleSettings.Node> row = new ArrayList<>();
+                for (int x = 0; x < SIZE; x++) {
+                    var option = NativeModuleSettings.Option.toggle("pixel:" + x + ":" + y,
+                            "Pixel (" + (x + 1) + ", " + (y + 1) + ")");
+                    options.add(option); row.add(new NativeModuleSettings.Item(option));
+                }
+                nodes.add(new NativeModuleSettings.Group("row:" + y, "Row " + (y + 1), row, false));
+            }
+            this.options = List.copyOf(options); this.nodes = List.copyOf(nodes);
+        }
+        public String id() { return "crosshair:" + type.name() + ":bitmap"; }
+        public String title() { return "Custom crosshair"; }
+        public String description() { return "Edit the 37 × 37 custom crosshair bitmap."; }
+        public List<NativeModuleSettings.Option> options() { return options; }
+        public List<NativeModuleSettings.Node> nodes() { return nodes; }
+        public boolean structured() { return true; }
+        public Object value(String id) { return current.get().child(type).customBitmap[index(id)]; }
+        public Object defaultValue(String id) { index(id); return false; }
+        public void update(String id, String encoded) {
+            if (!encoded.equals("true") && !encoded.equals("false")) throw new IllegalArgumentException("A boolean value is required");
+            int index = index(id);
+            CrosshairSettings next = current.get().copy();
+            next.child(type).customBitmap[index] = Boolean.parseBoolean(encoded); save.accept(next);
+        }
+        public void reset(String id) { update(id, "false"); }
+        public void resetAll() {
+            CrosshairSettings next = current.get().copy(); Arrays.fill(next.child(type).customBitmap, false); save.accept(next);
+        }
+        private static int index(String id) {
+            String[] parts = id.split(":", -1);
+            if (parts.length != 3 || !parts[0].equals("pixel")) throw new IllegalArgumentException("Unknown bitmap cell: " + id);
+            int x = Integer.parseInt(parts[1]), y = Integer.parseInt(parts[2]);
+            if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) throw new IllegalArgumentException("Unknown bitmap cell: " + id);
+            return y * SIZE + x;
+        }
+    }
+
     private static final class PageAdapter implements NativeModuleSettings.Page {
         private final String id;
         private final String title;
@@ -798,6 +895,7 @@ final class NativeModuleSettingsPages {
         private final List<NativeModuleSettings.Option> options;
         private final List<NativeModuleSettings.Node> nodes;
         private final Consumer<String> action;
+        private final Map<String, Supplier<NativeModuleSettings.Page>> children = new LinkedHashMap<>();
 
         private PageAdapter(String id, String title, String description, Class<?> type,
                             Supplier<?> current, Supplier<?> defaults, Consumer<Object> normalize,
@@ -826,16 +924,31 @@ final class NativeModuleSettingsPages {
         @Override public Object value(String id) { return field(current.get(), id); }
         @Override public Object defaultValue(String id) { return field(defaults.get(), id); }
 
+        private NativeModuleSettings.Option option(String id) {
+            return options.stream().filter(option -> option.id().equals(id)).findFirst()
+                    .orElseThrow(() -> new IllegalArgumentException("Unknown setting: " + id));
+        }
+
         @Override public void update(String id, String encoded) {
             Object next = copy(current.get());
-            set(next, id, encoded);
+            set(next, id, encoded, option(id).kind() == NativeModuleSettings.Kind.COLOR);
             commit(next);
         }
 
         @Override public void reset(String id) {
+            option(id);
             Object next = copy(current.get());
             Object value = field(defaults.get(), id);
-            set(next, id, encode(value));
+            set(next, id, encode(value), false);
+            commit(next);
+        }
+
+        private void resetOptions(List<NativeModuleSettings.Option> options) {
+            Object next = copy(current.get()), defaults = this.defaults.get();
+            for (var option : options) {
+                if (leaf(option.id()).equals("enabled") || option.id().equals("normalEnabled")) continue;
+                set(next, option.id(), encode(field(defaults, option.id())), false);
+            }
             commit(next);
         }
 
@@ -849,12 +962,22 @@ final class NativeModuleSettingsPages {
             } catch (IllegalAccessException failure) {
                 throw new IllegalStateException("Cannot keep enabled state of " + type.getName(), failure);
             }
+            if (next instanceof CrosshairSettings crosshair && current.get() instanceof CrosshairSettings before) {
+                crosshair.normalEnabled = before.normalEnabled;
+                crosshair.friendly.enabled = before.friendly.enabled;
+                crosshair.enemy.enabled = before.enemy.enabled;
+            }
             commit(next);
         }
 
         @Override public void performAction(String id) {
             if (action == null) throw new UnsupportedOperationException(id);
             action.accept(id);
+        }
+
+        @Override public NativeModuleSettings.Page childPage(String actionId) {
+            Supplier<NativeModuleSettings.Page> child = children.get(actionId);
+            return child == null ? null : child.get();
         }
 
         private void commit(Object next) {
@@ -866,14 +989,27 @@ final class NativeModuleSettingsPages {
             try {
                 var method = type.getMethod("copy");
                 return method.invoke(source);
-            } catch (ReflectiveOperationException ignored) {
+            } catch (NoSuchMethodException missingCopyMethod) {
                 try {
                     Object target = type.getConstructor().newInstance();
-                    for (Field field : type.getFields()) field.set(target, field.get(source));
+                    for (Field field : type.getFields()) {
+                        if (Modifier.isStatic(field.getModifiers()) || Modifier.isFinal(field.getModifiers())) continue;
+                        Class<?> fieldType = field.getType();
+                        if (!fieldType.isPrimitive() && !fieldType.isEnum() && fieldType != String.class)
+                            throw new IllegalStateException("Mutable setting needs an explicit copy method: " + field);
+                        field.set(target, field.get(source));
+                    }
                     return target;
                 } catch (ReflectiveOperationException failure) {
                     throw new IllegalStateException("Cannot copy settings " + type.getName(), failure);
                 }
+            } catch (InvocationTargetException failure) {
+                Throwable cause = failure.getCause();
+                if (cause instanceof RuntimeException runtime) throw runtime;
+                if (cause instanceof Error error) throw error;
+                throw new IllegalStateException("Cannot copy settings " + type.getName(), cause);
+            } catch (IllegalAccessException failure) {
+                throw new IllegalStateException("Cannot copy settings " + type.getName(), failure);
             }
         }
 
@@ -902,7 +1038,7 @@ final class NativeModuleSettingsPages {
             catch (ReflectiveOperationException failure) { throw new IllegalArgumentException("Unknown setting: " + id, failure); }
         }
 
-        private static void set(Object root, String id, String encoded) {
+        private static void set(Object root, String id, String encoded, boolean color) {
             try {
                 Object target = owner(root, id);
                 Field field = target.getClass().getField(leaf(id));
@@ -913,8 +1049,8 @@ final class NativeModuleSettingsPages {
                         throw new IllegalArgumentException("Invalid boolean");
                     value = Boolean.parseBoolean(encoded);
                 }
-                else if (type == int.class && encoded.trim().startsWith("{")) value = colorPatch(field.getInt(target), encoded);
-                else if (type == int.class) value = parseInt(encoded);
+                else if (type == int.class && color) value = NativeSettingsValues.color(field.getInt(target), encoded);
+                else if (type == int.class) value = NativeSettingsValues.integer(encoded);
                 else if (type == float.class) value = finite(Float.parseFloat(encoded));
                 else if (type == double.class) value = finite(Double.parseDouble(encoded));
                 else if (type.isEnum()) value = enumValue(type, encoded);
@@ -926,13 +1062,6 @@ final class NativeModuleSettingsPages {
             }
         }
 
-        private static int parseInt(String encoded) {
-            String value = encoded.trim();
-            if (value.matches("#?[0-9a-fA-F]{6}")) return (int) Long.parseLong("FF" + value.replace("#", ""), 16);
-            if (value.matches("#?[0-9a-fA-F]{8}")) return (int) Long.parseLong(value.replace("#", ""), 16);
-            return Integer.parseInt(value);
-        }
-
         private static float finite(float value) {
             if (!Float.isFinite(value)) throw new IllegalArgumentException("Non-finite float");
             return value;
@@ -941,18 +1070,6 @@ final class NativeModuleSettingsPages {
         private static double finite(double value) {
             if (!Double.isFinite(value)) throw new IllegalArgumentException("Non-finite double");
             return value;
-        }
-
-        private static int colorPatch(int current, String encoded) {
-            JsonObject patch = JsonParser.parseString(encoded).getAsJsonObject();
-            if (patch.has("hex")) return parseInt(patch.get("hex").getAsString());
-            float[] hsv = Color.RGBtoHSB(current >> 16 & 255, current >> 8 & 255, current & 255, null);
-            float hue = patch.has("hue") ? patch.get("hue").getAsFloat() : hsv[0];
-            float saturation = patch.has("saturation") ? patch.get("saturation").getAsFloat() : hsv[1];
-            float brightness = patch.has("brightness") ? patch.get("brightness").getAsFloat() : hsv[2];
-            int alpha = patch.has("opacity") ? Math.clamp(Math.round(patch.get("opacity").getAsFloat() * 255), 0, 255)
-                    : current >>> 24;
-            return (alpha << 24) | (Color.HSBtoRGB(hue, saturation, brightness) & 0x00FFFFFF);
         }
 
         private static Object enumValue(Class<?> type, String encoded) {

@@ -1,0 +1,39 @@
+package recovered.nativegui.widgets;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.util.CCCCROOICIHRIRRCOOHHRROHOHOOIH;
+import com.moonsworth.lunar.client.util.CCCCROOICIHRIRRCOOHHRROHOHOOIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import recovered.nativegui.base.GuiComponent;
+import recovered.nativegui.base.NativeScreenAndDraw;
+
+public class SearchField extends TextField {
+   public SearchField(
+      GuiComponent var1,
+      HHHIHHHCCHIORIOORIHOICHOORCOOR var2,
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var3,
+      @CCCCROOICIHRIRRCOOHHRROHOHOOIH(ICCOICCHHHCRRRCCOIIRRCIORIOOHO = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.GUI_COMPONENT) String var4,
+      int var5,
+      int var6
+   ) {
+      super(var1, var2, var3, var4, var5, var6);
+   }
+
+   public SearchField(
+      GuiComponent var1,
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var2,
+      @CCCCROOICIHRIRRCOOHHRROHOHOOIH(ICCOICCHHHCRRRCCOIIRRCIORIOOHO = CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.GUI_COMPONENT) String var3,
+      int var4,
+      int var5
+   ) {
+      super(var1, var2, var3, var4, var5);
+   }
+
+   @Override
+   public void CORCRIRHROCICICHRHCIRCIHRHCIIO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var1) {
+      NativeScreenAndDraw.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         var1, this.x, this.y, this.width, this.height, 5.0F, this.OHRROCORRIOOOICCOHCOOCIHIIRHRO(), 553648127, this.getColor()
+      );
+   }
+}

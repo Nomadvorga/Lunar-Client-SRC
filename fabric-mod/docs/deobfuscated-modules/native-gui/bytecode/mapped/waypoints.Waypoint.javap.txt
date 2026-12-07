@@ -1,0 +1,936 @@
+public class recovered.nativegui.waypoints.Waypoint implements com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI {
+  private transient double distance;
+    descriptor: D
+
+  private java.lang.String name;
+    descriptor: Ljava/lang/String;
+
+  private com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.COCRHOOHOCCIIRORRHHCRCHOHHCHCI HIHRCOIROCOROOCHIHRIRIOCIRIIOO;
+    descriptor: Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+
+  private java.lang.String world;
+    descriptor: Ljava/lang/String;
+
+  private int dimension;
+    descriptor: I
+
+  private com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC IICIHRORORIOCIRCCHRIRCRIHIOCCC;
+    descriptor: Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+
+  private boolean RHHIOORIOIRCIOOOCHHCHOCHROOCHI;
+    descriptor: Z
+
+  private boolean HHICHHOIHOOIHOOOCIRCCRCRIIHOCR;
+    descriptor: Z
+
+  private java.lang.String CHIIOHROHRHICRRHRRRHRCCRCOHOOO;
+    descriptor: Ljava/lang/String;
+
+  private boolean visible;
+    descriptor: Z
+
+  private boolean HIOHCCHRRICCCRROCIIRROIHOIIOCI;
+    descriptor: Z
+
+  private java.lang.String server;
+    descriptor: Ljava/lang/String;
+
+  private boolean HOHHOIOHRHHHHCCOHCOHRHCORRCHOO;
+    descriptor: Z
+
+  private long ICICOHRRCCIOOCOCROIIIOIRCIROCH;
+    descriptor: J
+
+  private int HHIOHHRIICIHCHRCOIOIOOORRRCICI;
+    descriptor: I
+
+  private recovered.nativegui.waypoints.WaypointGroup ROHRHIRCRCCHROCCHOHIOOICRHRHIO;
+    descriptor: Lrecovered/nativegui/waypoints/WaypointGroup;
+
+  private int ICIHOROHIROHRIOCOHCICCCOIIHCCI;
+    descriptor: I
+
+  private recovered.nativegui.waypoints.WaypointDisplayOptions ORHCOCIORROCIRIIHIOHHHIRIOHROC;
+    descriptor: Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+
+  public boolean shouldRender();
+    descriptor: ()Z
+    Code:
+       0: invokestatic  #51                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+       3: invokevirtual #55                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;
+       6: invokevirtual #61                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.CHOCIRHRCOHCCIROHRCCORIRIHOCHC:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCOIIIHIRCIHIRRROHHRIRIHHOOCR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+       9: invokevirtual #66                 // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/COCOIIIHIRCIHIRRROHHRIRIHHOOCR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRHHOCROHHIOHRRHIHRICRIOORICRO:()Z
+      12: ifne          150
+      15: invokestatic  #72                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.HIRRCRCOOCOCCIIHOOIOCCIICIRROO:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+      18: ifnull        150
+      21: invokestatic  #51                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+      24: aload_0
+      25: getfield      #74                 // Field world:Ljava/lang/String;
+      28: invokevirtual #78                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ORIIIROHHCIROHHRIRRHOIROOCOICO:(Ljava/lang/String;)Z
+      31: ifeq          150
+      34: aload_0
+      35: getfield      #80                 // Field dimension:I
+      38: sipush        -999
+      41: if_icmpeq     59
+      44: invokestatic  #72                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.HIRRCRCOOCOCCIIHOOIOCCIICIRROO:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+      47: invokeinterface #86,  1           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$getDimensionId:()I
+      52: aload_0
+      53: getfield      #80                 // Field dimension:I
+      56: if_icmpne     150
+      59: aload_0
+      60: getfield      #88                 // Field RHHIOORIOIRCIOOOCHHCHOCHROOCHI:Z
+      63: ifne          79
+      66: aload_0
+      67: getfield      #90                 // Field server:Ljava/lang/String;
+      70: invokestatic  #96                 // Method recovered/nativegui/waypoints/WaypointManager.IIOIIHOOOCIOCOHOIOIHHIHROCHIHI:()Ljava/lang/String;
+      73: invokevirtual #102                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      76: ifeq          150
+      79: aload_0
+      80: getfield      #88                 // Field RHHIOORIOIRCIOOOCHHCHOCHROOCHI:Z
+      83: ifeq          101
+      86: invokestatic  #105                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+      89: invokevirtual #55                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;
+      92: invokevirtual #109                // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.ICHCRCHCRHOOCIHOHCHIHCHICCCOOC:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+      95: invokevirtual #114                // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.isEnabled:()Z
+      98: ifeq          150
+     101: aload_0
+     102: getfield      #88                 // Field RHHIOORIOIRCIOOOCHHCHOCHROOCHI:Z
+     105: ifeq          118
+     108: invokestatic  #120                // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/RRHICHRIRRRCORIIIOICHIOIROCCRO/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR/OHICCRROROHOORIOHHOIHIHHIRCOHC.IRCRRROCOHCHCHCOHCOIORCCCRIHHH:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+     111: aload_0
+     112: getfield      #122                // Field IICIHRORORIOCIRCCHRIRCRIHIOCCC:Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+     115: if_acmpne     150
+     118: aload_0
+     119: getfield      #124                // Field HHICHHOIHOOIHOOOCIRCCRCRIIHOCR:Z
+     122: ifeq          146
+     125: invokestatic  #105                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+     128: invokevirtual #55                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;
+     131: invokevirtual #128                // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.IHCOIOROHCIIIIHHCCIOHRIIRIHRHR:()Lrecovered/nativegui/waypoints/WaypointModule;
+     134: invokevirtual #134                // Method recovered/nativegui/waypoints/WaypointModule.CICRCIHIICCRIIIIHRHHRRRRHRIORH:()Lrecovered/nativegui/options/BooleanOption;
+     137: invokevirtual #140                // Method recovered/nativegui/options/BooleanOption.CRROCOHOCHOCHHCOCRCRHCOROOIIIR:()Ljava/lang/Boolean;
+     140: invokevirtual #145                // Method java/lang/Boolean.booleanValue:()Z
+     143: ifeq          150
+     146: iconst_1
+     147: goto          151
+     150: iconst_0
+     151: ireturn
+
+  public boolean ORIIIROHHCIROHHRIRRHOIROOCOICO(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+    Code:
+       0: aload_1
+       1: invokevirtual #148                // Method java/lang/String.isEmpty:()Z
+       4: ifne          27
+       7: aload_0
+       8: getfield      #74                 // Field world:Ljava/lang/String;
+      11: invokevirtual #148                // Method java/lang/String.isEmpty:()Z
+      14: ifne          27
+      17: invokestatic  #51                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+      20: aload_1
+      21: invokevirtual #78                 // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ORIIIROHHCIROHHRIRRHOIROOCOICO:(Ljava/lang/String;)Z
+      24: ifeq          31
+      27: iconst_1
+      28: goto          32
+      31: iconst_0
+      32: ireturn
+
+  public java.lang.String getLabel();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #151                // Field name:Ljava/lang/String;
+       4: invokevirtual #148                // Method java/lang/String.isEmpty:()Z
+       7: ifeq          15
+      10: ldc           #153                // String W
+      12: goto          27
+      15: aload_0
+      16: getfield      #151                // Field name:Ljava/lang/String;
+      19: iconst_0
+      20: iconst_1
+      21: invokevirtual #157                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      24: invokevirtual #160                // Method java/lang/String.toUpperCase:()Ljava/lang/String;
+      27: areturn
+
+  public void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(recovered.nativegui.waypoints.Waypoint);
+    descriptor: (Lrecovered/nativegui/waypoints/Waypoint;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: getfield      #151                // Field name:Ljava/lang/String;
+       5: putfield      #151                // Field name:Ljava/lang/String;
+       8: aload_0
+       9: aload_1
+      10: getfield      #164                // Field HIHRCOIROCOROOCHIHRIRIOCIRIIOO:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+      13: putfield      #164                // Field HIHRCOIROCOROOCHIHRIRIOCIRIIOO:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+      16: aload_0
+      17: aload_1
+      18: getfield      #80                 // Field dimension:I
+      21: putfield      #80                 // Field dimension:I
+      24: aload_0
+      25: aload_1
+      26: getfield      #166                // Field CHIIOHROHRHICRRHRRRHRCCRCOHOOO:Ljava/lang/String;
+      29: putfield      #166                // Field CHIIOHROHRHICRRHRRRHRCCRCOHOOO:Ljava/lang/String;
+      32: aload_0
+      33: aload_1
+      34: getfield      #122                // Field IICIHRORORIOCIRCCHRIRCRIHIOCCC:Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+      37: putfield      #122                // Field IICIHRORORIOCIRCCHRIRCRIHIOCCC:Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+      40: aload_0
+      41: aload_1
+      42: getfield      #88                 // Field RHHIOORIOIRCIOOOCHHCHOCHROOCHI:Z
+      45: putfield      #88                 // Field RHHIOORIOIRCIOOOCHHCHOCHROOCHI:Z
+      48: aload_0
+      49: aload_1
+      50: getfield      #168                // Field ROHRHIRCRCCHROCCHOHIOOICRHRHIO:Lrecovered/nativegui/waypoints/WaypointGroup;
+      53: putfield      #168                // Field ROHRHIRCRCCHROCCHOHIOOICRHRHIO:Lrecovered/nativegui/waypoints/WaypointGroup;
+      56: aload_0
+      57: getfield      #170                // Field ORHCOCIORROCIRIIHIOHHHIRIOHROC:Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+      60: aload_1
+      61: getfield      #170                // Field ORHCOCIORROCIRIIHIOHHHIRIOHROC:Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+      64: invokevirtual #176                // Method recovered/nativegui/waypoints/WaypointDisplayOptions.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC:(Lrecovered/nativegui/waypoints/WaypointDisplayOptions;)V
+      67: return
+
+  public com.google.gson.JsonElement IRHOORHHHHOHCCCHORHCICHIIHHCII();
+    descriptor: ()Lcom/google/gson/JsonElement;
+    Code:
+       0: new           #180                // class com/google/gson/JsonObject
+       3: dup
+       4: invokespecial #184                // Method com/google/gson/JsonObject."<init>":()V
+       7: astore_1
+       8: aload_1
+       9: ldc           #185                // String name
+      11: aload_0
+      12: getfield      #151                // Field name:Ljava/lang/String;
+      15: invokevirtual #189                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      18: aload_1
+      19: ldc           #191                // String icon
+      21: aload_0
+      22: getfield      #170                // Field ORHCOCIORROCIRIIHIOHHHIRIOHROC:Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+      25: invokevirtual #195                // Method recovered/nativegui/waypoints/WaypointDisplayOptions.getIcon:()Lcom/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+      28: invokevirtual #199                // Method com/moonsworth/lunar/client/COCRHOOHOCCIIRORRHHCRCHOHHCHCI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.name:()Ljava/lang/String;
+      31: invokevirtual #189                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      34: aload_1
+      35: ldc           #200                // String server
+      37: aload_0
+      38: getfield      #90                 // Field server:Ljava/lang/String;
+      41: invokevirtual #189                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      44: aload_1
+      45: ldc           #202                // String isHandledByServer
+      47: aload_0
+      48: invokevirtual #205                // Method CHHCIHOCCIRIIOICROOCRHHCRHRHHR:()Z
+      51: invokestatic  #209                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      54: invokevirtual #212                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+      57: aload_1
+      58: ldc           #214                // String isDeathWaypoint
+      60: aload_0
+      61: getfield      #124                // Field HHICHHOIHOOIHOOOCIRCCRCRIIHOCR:Z
+      64: invokestatic  #209                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      67: invokevirtual #212                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+      70: aload_1
+      71: ldc           #216                // String skyBlockLocation
+      73: aload_0
+      74: getfield      #122                // Field IICIHRORORIOCIRCCHRIRCRIHIOCCC:Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+      77: invokevirtual #219                // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.name:()Ljava/lang/String;
+      80: invokevirtual #189                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      83: aload_1
+      84: ldc           #221                // String skyBlockLocationName
+      86: aload_0
+      87: getfield      #122                // Field IICIHRORORIOCIRCCHRIRCRIHIOCCC:Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+      90: invokevirtual #224                // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.getMapValue:()Ljava/lang/String;
+      93: invokevirtual #189                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      96: new           #180                // class com/google/gson/JsonObject
+      99: dup
+     100: invokespecial #184                // Method com/google/gson/JsonObject."<init>":()V
+     103: astore_2
+     104: aload_2
+     105: ldc           #226                // String x
+     107: aload_0
+     108: getfield      #164                // Field HIHRCOIROCOROOCHIHRIRIOCIRIIOO:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+     111: invokeinterface #232,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI.bridge$xCoord:()D
+     116: invokestatic  #237                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     119: invokevirtual #240                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     122: aload_2
+     123: ldc           #242                // String y
+     125: aload_0
+     126: getfield      #164                // Field HIHRCOIROCOROOCHIHRIRIOCIRIIOO:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+     129: invokeinterface #245,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI.bridge$yCoord:()D
+     134: invokestatic  #237                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     137: invokevirtual #240                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     140: aload_2
+     141: ldc           #247                // String z
+     143: aload_0
+     144: getfield      #164                // Field HIHRCOIROCOROOCHIHRIRIOCIRIIOO:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+     147: invokeinterface #250,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI.bridge$zCoord:()D
+     152: invokestatic  #237                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     155: invokevirtual #240                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     158: new           #180                // class com/google/gson/JsonObject
+     161: dup
+     162: invokespecial #184                // Method com/google/gson/JsonObject."<init>":()V
+     165: astore_3
+     166: aload_3
+     167: ldc           #185                // String name
+     169: aload_0
+     170: getfield      #74                 // Field world:Ljava/lang/String;
+     173: invokevirtual #189                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+     176: aload_2
+     177: ldc           #251                // String world
+     179: aload_3
+     180: invokevirtual #255                // Method com/google/gson/JsonObject.add:(Ljava/lang/String;Lcom/google/gson/JsonElement;)V
+     183: aload_1
+     184: ldc_w         #257                // String location
+     187: aload_2
+     188: invokevirtual #255                // Method com/google/gson/JsonObject.add:(Ljava/lang/String;Lcom/google/gson/JsonElement;)V
+     191: aload_1
+     192: ldc_w         #258                // String dimension
+     195: aload_0
+     196: getfield      #80                 // Field dimension:I
+     199: invokestatic  #263                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     202: invokevirtual #240                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     205: aload_0
+     206: invokevirtual #266                // Method OOOIRHOOHIHHRIRCOIHRIIIOHHRIIC:()Ljava/lang/String;
+     209: ifnull        252
+     212: aload_0
+     213: invokevirtual #266                // Method OOOIRHOOHIHHRIRCOIHRIIIOHHRIIC:()Ljava/lang/String;
+     216: invokevirtual #148                // Method java/lang/String.isEmpty:()Z
+     219: ifne          252
+     222: aload_0
+     223: getfield      #80                 // Field dimension:I
+     226: iconst_m1
+     227: if_icmplt     238
+     230: aload_0
+     231: getfield      #80                 // Field dimension:I
+     234: iconst_1
+     235: if_icmple     252
+     238: aload_1
+     239: ldc_w         #268                // String dimensionKey
+     242: aload_0
+     243: invokevirtual #266                // Method OOOIRHOOHIHHRIRCOIHRIIIOHHRIIC:()Ljava/lang/String;
+     246: invokestatic  #272                // Method ROHRRROHHICRHHICOHOCHIRHCRHHIR:(Ljava/lang/String;)Ljava/lang/String;
+     249: invokevirtual #189                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+     252: aload_1
+     253: ldc_w         #273                // String visible
+     256: aload_0
+     257: getfield      #275                // Field visible:Z
+     260: invokestatic  #209                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     263: invokevirtual #212                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     266: aload_1
+     267: ldc_w         #277                // String renderConfig
+     270: aload_0
+     271: getfield      #170                // Field ORHCOCIORROCIRIIHIOHHHIRIOHROC:Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+     274: invokevirtual #279                // Method recovered/nativegui/waypoints/WaypointDisplayOptions.IRHOORHHHHOHCCCHORHCICHIIHHCII:()Lcom/google/gson/JsonElement;
+     277: invokevirtual #255                // Method com/google/gson/JsonObject.add:(Ljava/lang/String;Lcom/google/gson/JsonElement;)V
+     280: aload_1
+     281: ldc_w         #281                // String sortIndex
+     284: aload_0
+     285: getfield      #283                // Field HHIOHHRIICIHCHRCOIOIOOORRRCICI:I
+     288: invokestatic  #263                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     291: invokevirtual #240                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     294: aload_0
+     295: getfield      #168                // Field ROHRHIRCRCCHROCCHOHIOOICRHRHIO:Lrecovered/nativegui/waypoints/WaypointGroup;
+     298: ifnull        318
+     301: aload_1
+     302: ldc_w         #285                // String groupId
+     305: aload_0
+     306: getfield      #168                // Field ROHRHIRCRCCHROCCHOHIOOICRHRHIO:Lrecovered/nativegui/waypoints/WaypointGroup;
+     309: invokevirtual #291                // Method recovered/nativegui/waypoints/WaypointGroup.getId:()Ljava/util/UUID;
+     312: invokevirtual #296                // Method java/util/UUID.toString:()Ljava/lang/String;
+     315: invokevirtual #189                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+     318: aload_1
+     319: ldc_w         #298                // String addedAt
+     322: aload_0
+     323: getfield      #300                // Field ICICOHRRCCIOOCOCROIIIOIRCIROCH:J
+     326: invokestatic  #306                // Method com/moonsworth/lunar/client/util/OCOIRIOIHHHOOIRICRIOCRORIIOROI.CHROIIOOOOICOOOROICIRHHOOORHHR:(J)Ljava/lang/String;
+     329: invokevirtual #189                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+     332: aload_1
+     333: areturn
+
+  public static java.lang.String ROHRRROHHICRHHICOHOCHIRHCRHHIR(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: invokestatic  #315                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HIROCRRRRIOROOOCOHRIHICHCIRRIC:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+       3: aload_0
+       4: invokeinterface #320,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RRRHRHICRHOCRRIIROORCHRHOICHCO:(Ljava/lang/String;)Ljava/lang/String;
+       9: astore_0
+      10: aload_0
+      11: ldc_w         #322                // String :
+      14: invokevirtual #326                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      17: ifeq          43
+      20: aload_0
+      21: aload_0
+      22: bipush        58
+      24: invokevirtual #330                // Method java/lang/String.indexOf:(I)I
+      27: iconst_1
+      28: iadd
+      29: invokevirtual #333                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      32: bipush        95
+      34: bipush        32
+      36: invokevirtual #337                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+      39: invokestatic  #342                // Method org/apache/commons/lang3/text/WordUtils.capitalizeFully:(Ljava/lang/String;)Ljava/lang/String;
+      42: areturn
+      43: aload_0
+      44: areturn
+
+  private static double HCOOHIRORIHOROIRIOIIHRCRIIIHCH();
+    descriptor: ()D
+    Code:
+       0: ldc2_w        #345                // double -1.0d
+       3: dreturn
+
+  private static java.lang.String HRRCCOOOOCIIORIIROCIRICHIOHRCI();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: ldc_w         #349                // String
+       3: areturn
+
+  private static int CHIHOIHHIOOOICICIIHRCHRIIOCCRR();
+    descriptor: ()I
+    Code:
+       0: sipush        -999
+       3: ireturn
+
+  private static com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC HICCRHCCCCRIHIOCHIOIOHRCHHCIIR();
+    descriptor: ()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+    Code:
+       0: getstatic     #354                // Field com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.NONE:Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+       3: areturn
+
+  private static boolean OOROICCRRHCOCHCOHHRCCROHOICRHI();
+    descriptor: ()Z
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  private static boolean CICCIROOCIOIIORRRHHHHHHRIRRRIC();
+    descriptor: ()Z
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  private static boolean CICICIOHICHIICHOOIHCIRCCCRHRRO();
+    descriptor: ()Z
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  private static boolean OHHROIOIIHRRHCIIOIRHOROCHHORCC();
+    descriptor: ()Z
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  private static boolean CIOIRRCHICOCIICRRIORRORRIICIRC();
+    descriptor: ()Z
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  private static long OIORRRORCOIHIHRCRHOIRCCROICORO();
+    descriptor: ()J
+    Code:
+       0: invokestatic  #366                // Method java/lang/System.currentTimeMillis:()J
+       3: lreturn
+
+  private static int ICRRORICHHHOROIROHOHIHRIOICIHC();
+    descriptor: ()I
+    Code:
+       0: iconst_m1
+       1: ireturn
+
+  private static int OOHROIOICICCOOHHIRHHOOOCOHROII();
+    descriptor: ()I
+    Code:
+       0: iconst_m1
+       1: ireturn
+
+  private static recovered.nativegui.waypoints.WaypointDisplayOptions CIOICHIOCIROOOHRICHRRCHHRORROO();
+    descriptor: ()Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+    Code:
+       0: getstatic     #373                // Field recovered/nativegui/waypoints/WaypointDisplayOptions.HIHOOHHRCCHRROHROIRCCROCIIOORO:Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+       3: areturn
+
+  public static recovered.nativegui.waypoints.Waypoint$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC HCICOORORIORHIOHRRHCCOOOICIOCR();
+    descriptor: ()Lrecovered/nativegui/waypoints/Waypoint$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+    Code:
+       0: new           #8                  // class recovered/nativegui/waypoints/Waypoint$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+       3: dup
+       4: invokespecial #376                // Method recovered/nativegui/waypoints/Waypoint$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC."<init>":()V
+       7: areturn
+
+  public void HCHOIHIRCROIOHHRHIOIOIOORRRIRC(double);
+    descriptor: (D)V
+    Code:
+       0: aload_0
+       1: dload_1
+       2: putfield      #380                // Field distance:D
+       5: return
+
+  public void setName(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     15
+       4: new           #384                // class java/lang/NullPointerException
+       7: dup
+       8: ldc_w         #386                // String name is marked non-null but is null
+      11: invokespecial #388                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      14: athrow
+      15: aload_0
+      16: aload_1
+      17: putfield      #151                // Field name:Ljava/lang/String;
+      20: return
+
+  public void COCIOCRRHIIRIROIHICIROOIIHCHIR(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.COCRHOOHOCCIIRORRHHCRCHOHHCHCI);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     15
+       4: new           #384                // class java/lang/NullPointerException
+       7: dup
+       8: ldc_w         #392                // String location is marked non-null but is null
+      11: invokespecial #388                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      14: athrow
+      15: aload_0
+      16: aload_1
+      17: putfield      #164                // Field HIHRCOIROCOROOCHIHRIRIOCIRIIOO:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+      20: return
+
+  public void OHCHCIIRRHCIOICIRRHHCRICOHCIOO(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     15
+       4: new           #384                // class java/lang/NullPointerException
+       7: dup
+       8: ldc_w         #395                // String world is marked non-null but is null
+      11: invokespecial #388                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      14: athrow
+      15: aload_0
+      16: aload_1
+      17: putfield      #74                 // Field world:Ljava/lang/String;
+      20: return
+
+  public void CHRHRRCRCRORROCROOOCOOCHIOHOHO(int);
+    descriptor: (I)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #80                 // Field dimension:I
+       5: return
+
+  public void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+    descriptor: (Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #122                // Field IICIHRORORIOCIRCCHRIRCRIHIOCCC:Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+       5: return
+
+  public void ORIIIROHHCIROHHRIRRHOIROOCOICO(boolean);
+    descriptor: (Z)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #88                 // Field RHHIOORIOIRCIOOOCHHCHOCHROOCHI:Z
+       5: return
+
+  public void OHCHCIIRRHCIOICIRRHHCRICOHCIOO(boolean);
+    descriptor: (Z)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #124                // Field HHICHHOIHOOIHOOOCIRCCRCRIIHOCR:Z
+       5: return
+
+  public void CHOCHCRIRRCCRHCIHOHRHORORCCICC(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #166                // Field CHIIOHROHRHICRRHRRRHRCCRCOHOOO:Ljava/lang/String;
+       5: return
+
+  public void setVisible(boolean);
+    descriptor: (Z)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #275                // Field visible:Z
+       5: return
+
+  public void CHCCRIHCHHCOIOCHICOIIRIRCRRRCC(boolean);
+    descriptor: (Z)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #404                // Field HIOHCCHRRICCCRROCIIRROIHOIIOCI:Z
+       5: return
+
+  public void RHOHOHIRCCOIIRIRIHOROIIOCCRHHC(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    Code:
+       0: aload_1
+       1: ifnonnull     15
+       4: new           #384                // class java/lang/NullPointerException
+       7: dup
+       8: ldc_w         #407                // String server is marked non-null but is null
+      11: invokespecial #388                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      14: athrow
+      15: aload_0
+      16: aload_1
+      17: putfield      #90                 // Field server:Ljava/lang/String;
+      20: return
+
+  public void OHHIIRHIHORROIHCOCCRIHCRRHRCHC(boolean);
+    descriptor: (Z)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #410                // Field HOHHOIOHRHHHHCCOHCOHRHCORRCHOO:Z
+       5: return
+
+  public void IIOCHICCOCIOOHOOIRIROHRHHIOIHH(long);
+    descriptor: (J)V
+    Code:
+       0: aload_0
+       1: lload_1
+       2: putfield      #300                // Field ICICOHRRCCIOOCOCROIIIOIRCIROCH:J
+       5: return
+
+  public void HIHCRHHRRCCOOCIRHHOROHRROOIHCO(int);
+    descriptor: (I)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #283                // Field HHIOHHRIICIHCHRCOIOIOOORRRCICI:I
+       5: return
+
+  public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(recovered.nativegui.waypoints.WaypointGroup);
+    descriptor: (Lrecovered/nativegui/waypoints/WaypointGroup;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #168                // Field ROHRHIRCRCCHROCCHOHIOOICRHRHIO:Lrecovered/nativegui/waypoints/WaypointGroup;
+       5: return
+
+  public void ICRRCCIHHHOCCCHCHHOICHRRHRIROR(int);
+    descriptor: (I)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #417                // Field ICIHOROHIROHRIOCOHCICCCOIIHCCI:I
+       5: return
+
+  public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(recovered.nativegui.waypoints.WaypointDisplayOptions);
+    descriptor: (Lrecovered/nativegui/waypoints/WaypointDisplayOptions;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #170                // Field ORHCOCIORROCIRIIHIOHHHIRIOHROC:Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+       5: return
+
+  public double getDistance();
+    descriptor: ()D
+    Code:
+       0: aload_0
+       1: getfield      #380                // Field distance:D
+       4: dreturn
+
+  public java.lang.String getName();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #151                // Field name:Ljava/lang/String;
+       4: areturn
+
+  public com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.COCRHOOHOCCIIRORRHHCRCHOHHCHCI RROROHIROIIHRCICHHRHICOOROCCCH();
+    descriptor: ()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+    Code:
+       0: aload_0
+       1: getfield      #164                // Field HIHRCOIROCOROOCHIHRIRIOCIRIIOO:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+       4: areturn
+
+  public java.lang.String getWorld();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #74                 // Field world:Ljava/lang/String;
+       4: areturn
+
+  public int getDimension();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: getfield      #80                 // Field dimension:I
+       4: ireturn
+
+  public com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC RHICIIOCROHROHIROIOOCIIHIHROCI();
+    descriptor: ()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+    Code:
+       0: aload_0
+       1: getfield      #122                // Field IICIHRORORIOCIRCCHRIRCRIHIOCCC:Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+       4: areturn
+
+  public boolean ORROCOCIOHORHOIRICORHIIOHHIHHO();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #88                 // Field RHHIOORIOIRCIOOOCHHCHOCHROOCHI:Z
+       4: ireturn
+
+  public boolean HCIHCCIHHIOCRCIIIIIICCIOCOHRRC();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #124                // Field HHICHHOIHOOIHOOOCIRCCRCRIIHOCR:Z
+       4: ireturn
+
+  public java.lang.String OOOIRHOOHIHHRIRCOIHRIIIOHHRIIC();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #166                // Field CHIIOHROHRHICRRHRRRHRCCRCOHOOO:Ljava/lang/String;
+       4: areturn
+
+  public boolean isVisible();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #275                // Field visible:Z
+       4: ireturn
+
+  public boolean RCHCIOCHRIOIORIOCOICIRHHOOIRIR();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #404                // Field HIOHCCHRRICCCRROCIIRROIHOIIOCI:Z
+       4: ireturn
+
+  public java.lang.String getServer();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #90                 // Field server:Ljava/lang/String;
+       4: areturn
+
+  public boolean CHHCIHOCCIRIIOICROOCRHHCRHRHHR();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #410                // Field HOHHOIOHRHHHHCCOHCOHRHCORRCHOO:Z
+       4: ireturn
+
+  public long HIOCCCRIOOOHCIRCRHIOCCHROOOCIR();
+    descriptor: ()J
+    Code:
+       0: aload_0
+       1: getfield      #300                // Field ICICOHRRCCIOOCOCROIIIOIRCIROCH:J
+       4: lreturn
+
+  public int RRHOHCIOIHHCIIRRORRHCOHCOROOOI();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: getfield      #283                // Field HHIOHHRIICIHCHRCOIOIOOORRRCICI:I
+       4: ireturn
+
+  public recovered.nativegui.waypoints.WaypointGroup CHCICCRROICIRICOIIIOHCICCCIHIH();
+    descriptor: ()Lrecovered/nativegui/waypoints/WaypointGroup;
+    Code:
+       0: aload_0
+       1: getfield      #168                // Field ROHRHIRCRCCHROCCHOHIOOICRHRHIO:Lrecovered/nativegui/waypoints/WaypointGroup;
+       4: areturn
+
+  public int IRCIIRHRIHCICCIOHCCOCCRIIHHRHO();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: getfield      #417                // Field ICIHOROHIROHRIOCOHCICCCOIIHCCI:I
+       4: ireturn
+
+  public recovered.nativegui.waypoints.WaypointDisplayOptions HROICCRIHOICROORCIOHIHIRHROHII();
+    descriptor: ()Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+    Code:
+       0: aload_0
+       1: getfield      #170                // Field ORHCOCIORROCIRIIHIOHHHIRIOHROC:Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+       4: areturn
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: invokevirtual #437                // Method getDistance:()D
+       4: aload_0
+       5: invokevirtual #439                // Method getName:()Ljava/lang/String;
+       8: aload_0
+       9: invokevirtual #441                // Method RROROHIROIIHRCICHHRHICOOROCCCH:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+      12: invokestatic  #444                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      15: aload_0
+      16: invokevirtual #446                // Method getWorld:()Ljava/lang/String;
+      19: aload_0
+      20: invokevirtual #448                // Method getDimension:()I
+      23: aload_0
+      24: invokevirtual #450                // Method RHICIIOCROHROHIROIOOCIIHIHROCI:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+      27: invokestatic  #444                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      30: aload_0
+      31: invokevirtual #452                // Method ORROCOCIOHORHOIRICORHIIOHHIHHO:()Z
+      34: aload_0
+      35: invokevirtual #454                // Method HCIHCCIHHIOCRCIIIIIICCIOCOHRRC:()Z
+      38: aload_0
+      39: invokevirtual #266                // Method OOOIRHOOHIHHRIRCOIHRIIIOHHRIIC:()Ljava/lang/String;
+      42: aload_0
+      43: invokevirtual #456                // Method isVisible:()Z
+      46: aload_0
+      47: invokevirtual #458                // Method RCHCIOCHRIOIORIOCOICIRHHOOIRIR:()Z
+      50: aload_0
+      51: invokevirtual #460                // Method getServer:()Ljava/lang/String;
+      54: aload_0
+      55: invokevirtual #205                // Method CHHCIHOCCIRIIOICROOCRHHCRHRHHR:()Z
+      58: aload_0
+      59: invokevirtual #462                // Method HIOCCCRIOOOHCIRCRHIOCCHROOOCIR:()J
+      62: aload_0
+      63: invokevirtual #464                // Method RRHOHCIOIHHCIIRRORRHCOHCOROOOI:()I
+      66: aload_0
+      67: invokevirtual #466                // Method CHCICCRROICIRICOIIIOHCICCCIHIH:()Lrecovered/nativegui/waypoints/WaypointGroup;
+      70: invokestatic  #444                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      73: aload_0
+      74: invokevirtual #468                // Method IRCIIRHRIHCICCIOHCCOCCRIIHHRHO:()I
+      77: aload_0
+      78: invokevirtual #470                // Method HROICCRIHOICROORCIOHIHIRHROHII:()Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+      81: invokestatic  #444                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      84: invokedynamic #482,  0            // InvokeDynamic #0:makeConcatWithConstants:(DLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ZZLjava/lang/String;ZZLjava/lang/String;ZJILjava/lang/String;ILjava/lang/String;)Ljava/lang/String;
+      89: areturn
+
+  public recovered.nativegui.waypoints.Waypoint(double, java.lang.String, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.COCRHOOHOCCIIRORRHHCRCHOHHCHCI, java.lang.String, int, com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RRRHHRIRCHOHIRORRCRCHIROOHCHRO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, boolean, long, int, recovered.nativegui.waypoints.WaypointGroup, int, recovered.nativegui.waypoints.WaypointDisplayOptions);
+    descriptor: (DLjava/lang/String;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;Ljava/lang/String;ILcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;ZZLjava/lang/String;ZZLjava/lang/String;ZJILrecovered/nativegui/waypoints/WaypointGroup;ILrecovered/nativegui/waypoints/WaypointDisplayOptions;)V
+    Code:
+       0: aload_0
+       1: invokespecial #484                // Method java/lang/Object."<init>":()V
+       4: aload_3
+       5: ifnonnull     19
+       8: new           #384                // class java/lang/NullPointerException
+      11: dup
+      12: ldc_w         #386                // String name is marked non-null but is null
+      15: invokespecial #388                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      18: athrow
+      19: aload         4
+      21: ifnonnull     35
+      24: new           #384                // class java/lang/NullPointerException
+      27: dup
+      28: ldc_w         #392                // String location is marked non-null but is null
+      31: invokespecial #388                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      34: athrow
+      35: aload         5
+      37: ifnonnull     51
+      40: new           #384                // class java/lang/NullPointerException
+      43: dup
+      44: ldc_w         #395                // String world is marked non-null but is null
+      47: invokespecial #388                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      50: athrow
+      51: aload         13
+      53: ifnonnull     67
+      56: new           #384                // class java/lang/NullPointerException
+      59: dup
+      60: ldc_w         #407                // String server is marked non-null but is null
+      63: invokespecial #388                // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+      66: athrow
+      67: aload_0
+      68: dload_1
+      69: putfield      #380                // Field distance:D
+      72: aload_0
+      73: aload_3
+      74: putfield      #151                // Field name:Ljava/lang/String;
+      77: aload_0
+      78: aload         4
+      80: putfield      #164                // Field HIHRCOIROCOROOCHIHRIRIOCIRIIOO:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/COCRHOOHOCCIIRORRHHCRCHOHHCHCI;
+      83: aload_0
+      84: aload         5
+      86: putfield      #74                 // Field world:Ljava/lang/String;
+      89: aload_0
+      90: iload         6
+      92: putfield      #80                 // Field dimension:I
+      95: aload_0
+      96: aload         7
+      98: putfield      #122                // Field IICIHRORORIOCIRCCHRIRCRIHIOCCC:Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+     101: aload_0
+     102: iload         8
+     104: putfield      #88                 // Field RHHIOORIOIRCIOOOCHHCHOCHROOCHI:Z
+     107: aload_0
+     108: iload         9
+     110: putfield      #124                // Field HHICHHOIHOOIHOOOCIRCCRCRIIHOCR:Z
+     113: aload_0
+     114: aload         10
+     116: putfield      #166                // Field CHIIOHROHRHICRRHRRRHRCCRCOHOOO:Ljava/lang/String;
+     119: aload_0
+     120: iload         11
+     122: putfield      #275                // Field visible:Z
+     125: aload_0
+     126: iload         12
+     128: putfield      #404                // Field HIOHCCHRRICCCRROCIIRROIHOIIOCI:Z
+     131: aload_0
+     132: aload         13
+     134: putfield      #90                 // Field server:Ljava/lang/String;
+     137: aload_0
+     138: iload         14
+     140: putfield      #410                // Field HOHHOIOHRHHHHCCOHCOHRHCORRCHOO:Z
+     143: aload_0
+     144: lload         15
+     146: putfield      #300                // Field ICICOHRRCCIOOCOCROIIIOIRCIROCH:J
+     149: aload_0
+     150: iload         17
+     152: putfield      #283                // Field HHIOHHRIICIHCHRCOIOIOOORRRCICI:I
+     155: aload_0
+     156: aload         18
+     158: putfield      #168                // Field ROHRHIRCRCCHROCCHOHIOOICRHRHIO:Lrecovered/nativegui/waypoints/WaypointGroup;
+     161: aload_0
+     162: iload         19
+     164: putfield      #417                // Field ICIHOROHIROHRIOCOHCICCCOIIHCCI:I
+     167: aload_0
+     168: aload         20
+     170: putfield      #170                // Field ORHCOCIORROCIRIIHIOHHHIRIOHROC:Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+     173: return
+
+  public recovered.nativegui.waypoints.Waypoint();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #484                // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokestatic  #486                // Method HCOOHIRORIHOROIRIOIIHRCRIIIHCH:()D
+       8: putfield      #380                // Field distance:D
+      11: aload_0
+      12: invokestatic  #488                // Method HRRCCOOOOCIIORIIROCIRICHIOHRCI:()Ljava/lang/String;
+      15: putfield      #151                // Field name:Ljava/lang/String;
+      18: aload_0
+      19: invokestatic  #490                // Method CHIHOIHHIOOOICICIIHRCHRIIOCCRR:()I
+      22: putfield      #80                 // Field dimension:I
+      25: aload_0
+      26: invokestatic  #492                // Method HICCRHCCCCRIHIOCHIOIOHRCHHCIIR:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+      29: putfield      #122                // Field IICIHRORORIOCIRCCHRIRCRIHIOCCC:Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RRRHHRIRCHOHIRORRCRCHIROOHCHRO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+      32: aload_0
+      33: invokestatic  #494                // Method OOROICCRRHCOCHCOHHRCCROHOICRHI:()Z
+      36: putfield      #88                 // Field RHHIOORIOIRCIOOOCHHCHOCHROOCHI:Z
+      39: aload_0
+      40: invokestatic  #496                // Method CICCIROOCIOIIORRRHHHHHHRIRRRIC:()Z
+      43: putfield      #124                // Field HHICHHOIHOOIHOOOCIRCCRCRIIHOCR:Z
+      46: aload_0
+      47: invokestatic  #498                // Method CICICIOHICHIICHOOIHCIRCCCRHRRO:()Z
+      50: putfield      #275                // Field visible:Z
+      53: aload_0
+      54: invokestatic  #500                // Method OHHROIOIIHRRHCIIOIRHOROCHHORCC:()Z
+      57: putfield      #404                // Field HIOHCCHRRICCCRROCIIRROIHOIIOCI:Z
+      60: aload_0
+      61: invokestatic  #502                // Method CIOIRRCHICOCIICRRIORRORRIICIRC:()Z
+      64: putfield      #410                // Field HOHHOIOHRHHHHCCOHCOHRHCORRCHOO:Z
+      67: aload_0
+      68: invokestatic  #504                // Method OIORRRORCOIHIHRCRHOIRCCROICORO:()J
+      71: putfield      #300                // Field ICICOHRRCCIOOCOCROIIIOIRCIROCH:J
+      74: aload_0
+      75: invokestatic  #506                // Method ICRRORICHHHOROIROHOHIHRIOICIHC:()I
+      78: putfield      #283                // Field HHIOHHRIICIHCHRCOIOIOOORRRCICI:I
+      81: aload_0
+      82: invokestatic  #508                // Method OOHROIOICICCOOHHIRHHOOOCOHROII:()I
+      85: putfield      #417                // Field ICIHOROHIROHRIOCOHCICCCOIIHCCI:I
+      88: aload_0
+      89: invokestatic  #510                // Method CIOICHIOCIROOOHRICHRRCHHRORROO:()Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+      92: putfield      #170                // Field ORHCOCIORROCIRIIHIOHHHIRIOHROC:Lrecovered/nativegui/waypoints/WaypointDisplayOptions;
+      95: return
+}

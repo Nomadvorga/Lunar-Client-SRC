@@ -82,6 +82,7 @@ public final class LunarSettingsEvidence {
     private CompletableFuture<String> screenshotPending;
     private String screenshotName;
     private BridgeState nestedState;
+    private JsonObject nestedCodec;
 
     private LunarSettingsEvidence(MinecraftClient client) {
         this.client = client;
@@ -231,6 +232,23 @@ public final class LunarSettingsEvidence {
                 represented.add(node.id());
             } else if (node instanceof NativeModuleSettings.Action) {
                 counts[2]++; represented.add(node.id());
+                Page child = page.childPage(node.id());
+                if (child != null) {
+                    child.tick();
+                    Map<String, Option> childOptions = new LinkedHashMap<>();
+                    for (Option option : child.options())
+                        require(child.id() + ":unique:" + option.id(), !option.id().isBlank()
+                                && childOptions.putIfAbsent(option.id(), option) == null, "Child option ids are nonblank and unique");
+                    Set<String> childRepresented = new HashSet<>();
+                    inspectNodes(child, child.nodes(), childOptions, childRepresented, groups, counts, depth + 1);
+                    for (Option option : childOptions.values()) {
+                        require(child.id() + ":node:" + option.id(), childRepresented.contains(option.id()),
+                                "Declared child option is present in its own node tree");
+                        require(child.id() + ":value-default:" + option.id(), finite(child.value(option.id()))
+                                && finite(child.defaultValue(option.id())), "Child live/default access succeeds");
+                    }
+                    represented.addAll(childRepresented);
+                }
             } else if (node instanceof NativeModuleSettings.Group group) {
                 groups.add(group.id());
                 inspectNodes(page, group.children(), options, represented, groups, counts, depth + 1);
@@ -303,27 +321,28 @@ public final class LunarSettingsEvidence {
     private void fpsControls() throws Exception {
         Page page = page("fps");
         try (var saved = new BridgeState("fps")) {
-            Option toggle = option(page, Kind.TOGGLE, candidate -> !candidate.id().endsWith("enabled"));
+            Option toggle = option(page, Kind.TOGGLE, candidate -> candidate.id().equals("reverseOrder"));
             boolean before = Boolean.TRUE.equals(page.value(toggle.id()));
             reveal(toggle.id()); click(row(toggle.id()).control());
             require("toggle-click", Boolean.TRUE.equals(page.value(toggle.id())) != before, toggle.id());
             interaction(page, toggle, "mouseClicked/mouseReleased", "Boolean toggled through real screen handler");
-            Option choice = option(page, Kind.CHOICE, candidate -> candidate.choices().size() > 1);
+            Option choice = option(page, Kind.CHOICE, candidate -> candidate.id().endsWith("textAlignment"));
             String original = encoded(page.value(choice.id()));
-            reveal(choice.id()); click(row(choice.id()).control());
+            reveal(choice.id()); click(row(choice.id()).choiceNext());
             require("choice-click", !original.equals(encoded(page.value(choice.id()))), choice.id());
             interaction(page, choice, "mouseClicked/mouseReleased", "Choice advanced through real screen handler");
-            Option number = option(page, Kind.NUMBER, candidate -> candidate.id().endsWith("backgroundWidth"));
-            edit(number, "83");
-            require("number-typed", number(page, number.id()) == 83, number.id());
+            Option number = page.options().stream().filter(candidate -> candidate.id().endsWith("backgroundWidth")
+                    && (candidate.kind() == Kind.NUMBER || candidate.kind() == Kind.SLIDER)).findFirst().orElseThrow();
+            edit(number, "60");
+            require("number-typed", number(page, number.id()) == 60, number.id());
             edit(number, "not-a-number");
-            require("invalid-number-preserves-value", number(page, number.id()) == 83, number.id());
+            require("invalid-number-preserves-value", number(page, number.id()) == 60, number.id());
             screen.keyPressed(GLFW.GLFW_KEY_ESCAPE, 0, 0);
             interaction(page, number, "charTyped + Enter", "Valid NUMBER commits; invalid text leaves value unchanged");
             persistenceRoundtrip(page, saved);
             Option color = option(page, Kind.COLOR, candidate -> candidate.id().endsWith("textColor"));
             exerciseColor(page, color);
-            nestedSearch(page);
+            nestedSearch(page("inventory-mod"));
             page.tick();
         }
         open("fps");
@@ -332,6 +351,7 @@ public final class LunarSettingsEvidence {
     private void textInput() throws Exception {
         Page page = page("chat");
         try (var ignored = new BridgeState("chat")) {
+            page.update("hoverImagePreview", "true");
             Option text = option(page, Kind.TEXT, candidate -> candidate.id().equals("customWhitelistedDomains"));
             String input = "qa-" + "a".repeat(320) + ".invalid";
             edit(text, input);
@@ -346,7 +366,8 @@ public final class LunarSettingsEvidence {
     private void codecNumber() throws Exception {
         Page page = page("3d-skins");
         try (var saved = new BridgeState("3d-skins")) {
-            Option value = option(page, Kind.NUMBER, candidate -> candidate.id().equals("renderDistanceLod"));
+            Option value = page.options().stream().filter(candidate -> candidate.id().equals("renderDistanceLod")
+                    && (candidate.kind() == Kind.NUMBER || candidate.kind() == Kind.SLIDER)).findFirst().orElseThrow();
             edit(value, "23");
             require("codec-private-number", number(page, value.id()) == 23,
                     "Properties-backed private renderDistanceLod accepts typed input");
@@ -402,6 +423,8 @@ public final class LunarSettingsEvidence {
     private void codecColor(String id, boolean properties) throws Exception {
         Page page = page(id);
         try (var saved = new BridgeState(id)) {
+            if (id.equals("fog")) page.update("renderDistanceFogColorToggle", "true");
+            if (id.equals("weather-changer")) page.update("weatherMode", "rain");
             Option color = option(page, Kind.COLOR, candidate -> properties ? candidate.id().contains("%2E")
                     : id.equals("weather-changer") ? candidate.id().equals("rainColor.value") : candidate.id().endsWith(".value"));
             exerciseColor(page, color);
@@ -443,7 +466,17 @@ public final class LunarSettingsEvidence {
         Map<String, List<String>> ancestors = new LinkedHashMap<>();
         collectAncestors(page.nodes(), List.of(), ancestors);
         String target = page.options().stream().filter(option -> !ancestors.getOrDefault(option.id(), List.of()).isEmpty())
-                .map(Option::id).filter(id -> layout().row(id).isEmpty()).findFirst().orElseThrow();
+                .map(Option::id).filter(id -> ancestors.get(id).stream()
+                         .anyMatch(groupId -> layout().groups().stream().anyMatch(group -> group.id().equals(groupId)
+                                && group.header().y() >= layout().viewport().y()
+                                && group.header().bottom() <= layout().viewport().bottom()))).findFirst().orElseThrow();
+        var ancestor = layout().groups().stream().filter(group -> ancestors.get(target).contains(group.id())
+                && group.header().y() >= layout().viewport().y()
+                && group.header().bottom() <= layout().viewport().bottom()).findFirst().orElseThrow();
+        if (!ancestor.expanded()) click(ancestor.header());
+        require("nested-expand-shows-option", layout().row(target).isPresent(), target);
+        click(ancestor.header());
+        require("nested-collapse-hides-option", layout().row(target).isEmpty(), target);
         reveal(target);
         require("nested-search-reveals-option", layout().row(target).isPresent(), target);
         for (String group : ancestors.get(target)) {
@@ -491,6 +524,8 @@ public final class LunarSettingsEvidence {
     private void openTrackerEditor() throws Exception {
         nestedState = new BridgeState("item-tracker");
         open("item-tracker"); reveal("action:0"); click(row("action:0").control());
+        // Compare staged text against the state after the owning action has finished its setup.
+        nestedCodec = nestedState.bridge.save().deepCopy();
         require("nested-editor-same-screen", client.currentScreen == screen, "Supplemental action stays in the same Lunar screen");
         require("nested-editor-wrapper", field("moduleSettingsPage", Page.class) instanceof LunarWidgetSettingsPage,
                 "Recovered technical editor is represented by LunarWidgetSettingsPage");
@@ -505,7 +540,7 @@ public final class LunarSettingsEvidence {
         edit(text, value);
         require("widget-max-length", String.valueOf(nested.value(text.id())).length() == 2048,
                 "Real widget and Lunar input clamp to the recovered 2048-character limit");
-        require("widget-staged-edit", nestedState.codec.equals(nestedState.bridge.save()),
+        require("widget-staged-edit", nestedCodec.equals(nestedState.bridge.save()),
                 "Technical editor text remains staged until its own Save button");
         interaction(nested, text, "charTyped + Enter", "Synthetic staged text at the actual recovered widget maximum; no Apply/Save invoked");
         // Restore widget text before the screenshot while keeping the technical editor open.

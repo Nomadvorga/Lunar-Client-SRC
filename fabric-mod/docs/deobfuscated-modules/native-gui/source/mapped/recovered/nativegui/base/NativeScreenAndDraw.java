@@ -1,0 +1,2586 @@
+package recovered.nativegui.base;
+
+import com.google.common.collect.Sets;
+import com.lunarclient.apollo.common.icon.AdvancedResourceLocationIcon;
+import com.lunarclient.apollo.common.icon.Icon;
+import com.lunarclient.apollo.common.icon.SimpleResourceLocationIcon;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.COIRICIRIIORIRCORHOHICHOHHHRHO;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.COOCOOOHIOOOOCHRIRIRORHOHIOCHR;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CORCRIRHROCICICHRHCIRCIHRHCIIO;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HRRIHIOIRHRCOCIHRHIRIHRROCOOHI;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH;
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.RRHICHRIRRRCORIIIOICHIOIROCCRO;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ORHHHIOORROROCCHCIRHHCIHHHIHRC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+import com.moonsworth.lunar.client.ORROHCOIIRHIHRRRICICIHOOCIOIRO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.util.HRHHIHCRCCIORIOOIIHROOIIRHIOHH;
+import com.moonsworth.lunar.client.util.IICICHCOORCHOCOHHHRIICIRCOOROC;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import com.moonsworth.lunar.client.util.RHOOCIRCIOICHIOOOCHOIHRRROIIOC;
+import com.moonsworth.lunar.client.util.ROHRORIOICHORHHHCRCIIRRHCCCOIR;
+import java.awt.Point;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.CopyOnWriteArrayList;
+import lombok.Generated;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextComponent;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import recovered.nativegui.editor.HudMovementScreen;
+import recovered.nativegui.options.ColorOption;
+import recovered.nativegui.options.Option;
+import recovered.nativegui.settings.GeneralOptions;
+import recovered.nativegui.settings.ModuleSettingsPanel;
+import recovered.nativegui.shell.ModBrowserScreen;
+import recovered.nativegui.waypoints.DriverRoutes;
+import recovered.nativegui.waypoints.DriverScreenManager;
+import recovered.nativegui.widgets.OptionRow;
+
+public abstract class NativeScreenAndDraw
+   implements CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC,
+   com.moonsworth.lunar.client.COIRICIRIIORIRCORHOHICHOHHHRHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC,
+   OOOIOHCCCRHHIIRHHIORRIOIRORICO {
+   public static final HHHIHHHCCHIORIOORIHOICHOORCOOR OIOOROOOHOIHICCIRHROCOIHCCIRRR = HHHIHHHCCHIORIOORIHOICHOORCOOR.create(
+      "lunar", "icons/settings/reset-16x16.png"
+   );
+   public static final HHHIHHHCCHIORIOORIHOICHOORCOOR HROOIHOORROOCCOICIRRHOCHOICIRH = HHHIHHHCCHIORIOORIHOICHOORCOOR.create(
+      "lunar", "icons/stars/star-64x64.png"
+   );
+   private static final OOCOIOIHCHOOHHROIHHRIRHIOCCOHO OOCOCHIOIHIOHCOOCRHICHRCCCHIIC = new OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(1000L, -1338261932, -12861868);
+   private static boolean ORCHCRHCIORIIHICOHCCCHHOCHIIIR;
+   public static boolean CIOHOIRCOHROIRHRHCCCIOOCIIOCHR = false;
+   private static boolean OROROOCROIRIHHCRHIHIHCHIOROROR = false;
+   private boolean ROOHIHCRRHCIRIIIHHORIORORIIHIC;
+   public static double z = 0.0;
+   protected int width;
+   protected int height;
+   protected float HORHOOIHHCHHHHOOHCCOCICCRCHHHI;
+   protected float HOCCHRROIRICHOHIIHOICOIORIHRIO;
+   protected List<GuiComponent> CCCICCRHORIRCCORRRCIHCIOIICOII = new CopyOnWriteArrayList<>(this.ROOCHCRRHORROCOHIIOCRIICHORCOI());
+   private static final List<int[]> OOHOHOCRCRHOHCRRIHICCCOHCRIOOH = new ArrayList<>();
+   private static IICICHCOORCHOCOHHHRIICIRCOOROC CCHCHCIIHRRIIIOIHORROORCOOCRHI;
+   private static final HHHIHHHCCHIORIOORIHOICHOORCOOR ORHRHIIIHRCCIOCCROIRICCIRRHCIR = HHHIHHHCCHIORIOORIHOICHOORCOOR.create("gui.button.press");
+   private static final HHHIHHHCCHIORIOORIHOICHOORCOOR IRHOHRICOCROHIOCRIHCOROOIHICHC = HHHIHHHCCHIORIOORIHOICHOORCOOR.create("ui.button.click");
+   private static HHHIHHHCCHIORIOORIHOICHOORCOOR CRHIOCIIOOHHCIORORCHHORHCRRROH;
+   private static long OCRIOCHHOHOIOHRRRIHOHRHIHICHRC = System.currentTimeMillis();
+
+   protected abstract List<GuiComponent> ORRRHRHIOORIRIOHCIIOCOHHOICRIH();
+
+   protected List<Option<?>> CCHICOCIOIOCROOHOIORRCOOCHRRCI() {
+      return new ArrayList<>();
+   }
+
+   public String getLanguagePath() {
+      return "gui";
+   }
+
+   public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(ICOIIRIRRICCHHCCHRIHCHIROCOOHO var1, int var2, int var3) {
+      this.width = var2;
+      this.height = var3;
+      if (!OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC()
+         .HCHOCOCCCICHICOCHCCCORIOOHCIRI()
+         .ICHORIOHHRRRHHHICOIRHCIOHHIIHH()
+         .HIHOORCRIIHRIRIOCOCCOCIHIICCIC()) {
+         CCHCHCIIHRRIIIOIHORROORCOOCRHI = new IICICHCOORCHOCOHHHRIICIRCOOROC(var1);
+      }
+
+      float var4 = getScale();
+      this.HORHOOIHHCHHHHOOHCCOCICCRCHHHI = (float)(CCHCHCIIHRRIIIOIHORROORCOOCRHI.CIOHIIOHHRHCRIRIRROCORHCOOCOCR() / var4);
+      this.HOCCHRROIRICHOHIIHOICOIORIHRIO = (float)(CCHCHCIIHRRIIIOIHORROORCOOCRHI.OOHIROHRCRCHIHCIHCRRCIRHCHHRII() / var4);
+      this.initGui();
+   }
+
+   public void initGui() {
+      this.init();
+   }
+
+   protected List<GuiComponent> ROOCHCRRHORROCOHIIOCRIICHORCOI() {
+      return this.ORRRHRHIOORIRIOHCIIOCOHHOICRIH();
+   }
+
+   public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var1, int var2, int var3, float var4) {
+      CIOHOIRCOHROIRHRHCCCIOOCIIOCHR = true;
+      float var5 = getScale();
+      float var6 = var2 / var5;
+      float var7 = var3 / var5;
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var8 = com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC()
+         .HCHOCOCCCICHICOCHCCCORIOOHCIRI()
+         .CHORCOCIICIIHROOHRHHROIRRHOOCI();
+      if (!this.ROOHIHCRRHCIRIIIHHORIORORIIHIC
+         && var8.isEnabled()
+         && var8.ORCHRHOCHOHCRCIOOHHHHIOIIOIOOO().OHHHIRIIIORIORCHIHHICCHCOOORIH().CRROCOHOCHOCHHCOCRCRHCOROOIIIR()
+         && DriverScreenManager.COOHHOHROOCRICIRHRICICHOROCCRO().OHRHRCCICHCIROCICHRCHORCIRIROR() != DriverRoutes.OCHRIICRCCRHOIHCIRIRCCRRIORIOI
+         && DriverScreenManager.COOHHOHROOCRICIRHRICICHOROCCRO().OHRHRCCICHCIROCICHRCHORCIRIROR() != DriverRoutes.IIIOOICRCHORIRHHHOCHCRRRORIIOH
+         && DriverScreenManager.COOHHOHROOCRICIRHRICICHOROCCRO().OHRHRCCICHCIROCICHRCHORCIRIROR() != DriverRoutes.HHCOIROOCOCHIIHORRIHCIOIIOOIRH
+         && DriverScreenManager.COOHHOHROOCRICIRHRICICHOROCCRO().COCHIIHCHHIIIICICOOIOOIICRRIRH()
+            != com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.HROIOOHCOHOHRRCCHIRIRIIHOCHIIC
+         )
+       {
+         var8.HHIOCHROCHICHIHIOICRHOCCCOOCRC();
+         ColorOption var9 = var8.ORCHRHOCHOHCRCIOOHHHHIOIIOIOOO().COOCHCIRRRCRHHRCHROIIRRRRRHHOO();
+         var9.OCRRHOIHRICOCOOCCCCRCRRORRRIRR(Math.min(var9.HIRORRCIHHIOCCORIRCHHHOIRCOOCI(), 0.75F));
+         var9.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+            var1, 0.0F, 0.0F, CCHCHCIIHRRIIIOIHORROORCOOCRHI.getScaledWidth(), CCHCHCIIHRRIIIOIHORROORCOOCRHI.getScaledHeight()
+         );
+      }
+
+      var1.push();
+      var1.scale(var5, var5, var5);
+      this.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(var1, var6, var7);
+
+      for (GuiComponent var10 : this.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+         if (var10.OHHOOCRCHIHIHICCCOOHOOHHRRHHOO()
+            && var10.RRIOHHIRCCHRIRCOCICOICHOOCHCIC()
+            && !(var10 instanceof OptionRow var11 && var11.getOption().isHidden())) {
+            var10.renderComponent(var1, var6, var7, this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var10, var6, var7));
+         }
+      }
+
+      var1.pop();
+      CIOHOIRCOHROIRHRHCCCIOOCIIOCHR = false;
+   }
+
+   public void mouseClicked(int var1, int var2, int var3) {
+      float var4 = getScale();
+      float var5 = var1 / var4;
+      float var6 = var2 / var4;
+
+      try {
+         for (GuiComponent var8 : this.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+            if (var8.OHHOOCRCHIHIHICCCOOHOOHHRRHHOO()) {
+               var8.dispatchSecondaryInput(var5, var6, var3);
+            }
+         }
+
+         Object var16 = null;
+         synchronized (this.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+            for (GuiComponent var10 : this.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+               if (var10.OHHOOCRCHIHIHICCCOOHOOHHRRHHOO()
+                  && var10.containsPointer(var5, var6)
+                  && this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var10, var5, var6)
+                  && var10.dispatchPrimaryInput(var5, var6, var3)) {
+                  COIIRORIOORICRRHCHOIHICHOIHOOR();
+                  return;
+               }
+            }
+         }
+
+         if (var16 != null) {
+            synchronized (this.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+               int var19 = this.CCCICCRHORIRCCORRRCIHCIOIICOII.indexOf(var16);
+               if (var19 != -1) {
+                  this.CCCICCRHORIRCCORRRCIHCIOIICOII.add(this.CCCICCRHORIRCCORRRCIHCIOIICOII.remove(var19));
+               }
+            }
+         }
+      } catch (Exception var15) {
+         var15.printStackTrace();
+         CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var15, "LCUI: Mouse Clicked");
+      }
+
+      this.COIRICIRIIORIRCORHOHICHOHHHRHO(var5, var6, var3);
+   }
+
+   public void mouseReleased(int var1, int var2, int var3) {
+      float var4 = getScale();
+      float var5 = var1 / var4;
+      float var6 = var2 / var4;
+      this.CRHICOOOCRHRIIHHOHHCRHICHIHROC(var5, var6, var3);
+
+      for (GuiComponent var8 : this.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+         if (var8.OHHOOCRCHIHIHICCCOOHOOHHRRHHOO()
+            && var8.containsPointer(var5, var6)
+            && this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var8, var5, var6)
+            && var8.dispatchReleaseInput(var5, var6, var3)) {
+            COIIRORIOORICRRHCHOIHICHOIHOOR();
+            break;
+         }
+      }
+   }
+
+   public void onGuiClosed() {
+      this.close();
+
+      for (GuiComponent var2 : this.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+         var2.close();
+      }
+   }
+
+   public void updateScreen() {
+      this.update();
+
+      for (GuiComponent var2 : this.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+         var2.update();
+      }
+   }
+
+   public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      char var1, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var2
+   ) {
+      this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var1, var2);
+
+      for (GuiComponent var4 : this.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+         if (var4.OHHOOCRCHIHIHICCCOOHOOHHRRHHOO()) {
+            var4.onTypedKey(var1, var2);
+         }
+      }
+   }
+
+   public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(int var1, double var2, double var4) {
+      this.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var1, var2, var4);
+
+      for (GuiComponent var7 : this.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+         if (var7.OHHOOCRCHIHIHICCCOOHOOHHRRHHOO()) {
+            var7.onMouseWheel(var1);
+         }
+      }
+   }
+
+   public abstract void init();
+
+   public abstract void update();
+
+   public abstract void OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var1, float var2, float var3);
+
+   public abstract void COIRICIRIIORIRCORHOHICHOHHHRHO(float var1, float var2, int var3);
+
+   public abstract void CRHICOOOCRHRIIHHOHHCRHICHIHROC(float var1, float var2, int var3);
+
+   public void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(int var1, double var2, double var4) {
+   }
+
+   public abstract void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      char var1, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var2
+   );
+
+   public abstract void close();
+
+   public static void COIIRORIOORICRRHCHOIHICHOIHOOR() {
+      if (System.currentTimeMillis() - OCRIOCHHOHOIOHRRRIHOHRHIHICHRC > 50L) {
+         com.moonsworth.lunar.RHRIIIOICIOOICOHOIHHIIRORHORIR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var0 = com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getMinecraftVersion();
+         if (var0.RHIIHRCRCOIOROOIHHROHOORHIOOIH()) {
+            OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getSoundHandler().bridge$playSound(ORHRHIIIHRCCIOCCROIRICCIRRHCIR);
+         } else {
+            OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getSoundHandler().bridge$playSound(IRHOHRICOCROHIOCRIHCOROOIHICHC);
+         }
+
+         OCRIOCHHOHOIOHRRRIHOHRHIHICHRC = System.currentTimeMillis();
+      }
+   }
+
+   public boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(GuiComponent var1, float var2, float var3, GuiComponent... var4) {
+      List var5 = Arrays.asList(var4);
+      boolean var6 = true;
+
+      for (int var7 = this.CCCICCRHORIRCCORRRCIHCIOIICOII.size() - 1; var7 >= 0; var7--) {
+         GuiComponent var8 = this.CCCICCRHORIRCCORRRCIHCIOIICOII.get(var7);
+         if (var8 == var1) {
+            break;
+         }
+
+         if (!var5.contains(var8) && var8.containsPointer(var2, var3)) {
+            var6 = false;
+            break;
+         }
+      }
+
+      return var6;
+   }
+
+   public static float getScale() {
+      if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC() != null
+         && OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC().RCORCIHOIIRIHOIROIOCCCCHHOCHHC() != null) {
+         GeneralOptions var0 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC()
+            .RCORCIHOIIRIHOIROIOCCCCHHOCHHC()
+            .IHHRIHHRIROIICHHCHHRHRHCRRICIR();
+         if (var0 != null) {
+            GeneralOptions.CRRRHIIOROHIIOHRHHHRHOHIHCROHC var1 = var0.CIRCCIRROCCRHCCCOOCORIOOROROOR();
+            boolean var2 = var1 == GeneralOptions.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ALL;
+            if (var2) {
+               return 1.0F;
+            }
+
+            boolean var3 = var1 == GeneralOptions.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.MODS
+               && (
+                  OCCCRIOCCCOCOHHROCOICRIIHCICIC.IHORCCRIHROICOIRHOCICHIOOIHIIR() == null
+                     || OCCCRIOCCCOCOHHROCOICRIIHCICIC.IHORCCRIHROICOIRHOCICHIOOIHIIR() == HudMovementScreen.class
+                     || OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 7
+                        && OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getCurrentScreen() instanceof com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR
+               );
+            if (var3) {
+               return 1.0F;
+            }
+         }
+      }
+
+      return HCCRHIHICCIOHOROCHRHRIIHOCOCCC();
+   }
+
+   public static float HCCRHIHICCIOHOROCHRHRIIHOCOCCC() {
+      if (CCHCHCIIHRRIIIOIHORROORCOOCRHI == null) {
+         return 1.0F;
+      }
+
+      float var0 = 2.0F;
+      if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC().CIOCIOHHHHIORCOOOHHCCRHHHHHRRC()) {
+         GeneralOptions var1 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC()
+            .RCORCIHOIIRIHOIROIOCCCCHHOCHHC()
+            .IHHRIHHRIROIICHHCHHRHRHCRRICIR();
+         if (var1.OHHCHHCIHIHCHORHCCOHIHRHRRHIRI().get() == GeneralOptions.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.AUTO
+            && CCHCHCIIHRRIIIOIHORROORCOOCRHI.ICIRRRIRIIHOHIHRIIOHCCHOIRRRRO() > 4) {
+            var0 = 4.0F;
+         }
+      }
+
+      float var2 = HOIRRHROCIHCRCRROHIHIOOCOCRCRI() ? (float)DriverScreenManager.RRHHHHOROCCIOHRIRRROOORRICRRCC() : 1.0F;
+      return var0 / (int)(CCHCHCIIHRRIIIOIHORROORCOOCRHI.ICIRRRIRIIHOHIHRIIOHCCHOIRRRRO() / var2);
+   }
+
+   public static int CHRCIRCOIORRHHICIORRIORROOCCHR() {
+      return IROICCOROICCRCOCCOHHHRORCHRIRR() == null ? 2 : (int)(IROICCOROICCRCOCCOHHHRORCHRIRR().ICIRRRIRIIHOHIHRIIOHCCHOIRRRRO() * getScale());
+   }
+
+   public static boolean HOIRRHROCIHCRCRROHIHIOOCOCRCRI() {
+      return !OROROOCROIRIHHCRHIHIHCHIOROROR
+            && OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION > 5
+            && OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC() != null
+            && OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC().RCORCIHOIIRIHOIROIOCCCCHHOCHHC() != null
+         ? OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC()
+            .RCORCIHOIIRIHOIROIOCCCCHHOCHHC()
+            .IHHRIHHRIROIICHHCHHRHRHCRRICIR()
+            .HOOCHIHIRRRIIHCRIIHCCRCOIRIOCH()
+            .CRROCOHOCHOCHHCOCRCRHCOROOIIIR()
+         : false;
+   }
+
+   public float IOHHROROHRRIROCHHIOCRIHCHRIOHC() {
+      return this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this.width, this.HORHOOIHHCHHHHOOHCCOCICCRCHHHI);
+   }
+
+   public float RIOICRRCIHCOORIOHIRHCIHOHOIHOI() {
+      return this.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this.height, this.HOCCHRROIRICHOHIIHOICOIORIHRIO);
+   }
+
+   private float CRRRHIIOROHIIOHRHHHRHOHIHCROHC(int var1, float var2) {
+      boolean var3 = false;
+      HRRIHIOIRHRCOCIHRHIRIHRROCOOHI var4 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getCurrentScreen();
+      if (var4 != null) {
+         if (var4 instanceof CORCRIRHROCICICHRHCIRCIHRHCIIO
+            && ((CORCRIRHROCICICHRHCIRCIHRHCIIO)var4).HOCOICHCHHHCIOHCIIIOOCCRHOHCCO() instanceof HudMovementScreen) {
+            var3 = true;
+         }
+      } else {
+         var3 = true;
+      }
+
+      return OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC()
+                  .RCORCIHOIIRIHOIROIOCCCCHHOCHHC()
+                  .IHHRIHHRIROIICHHCHHRHRHCRRICIR()
+                  .CIRCCIRROCCRHCCCOOCORIOOROROOR()
+               != GeneralOptions.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ALL
+            && (
+               OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC()
+                        .RCORCIHOIIRIHOIROIOCCCCHHOCHHC()
+                        .IHHRIHHRIROIICHHCHHRHRHCRRICIR()
+                        .CIRCCIRROCCRHCCCOOCORIOOROROOR()
+                     != GeneralOptions.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.MODS
+                  || !var3
+            )
+         ? var2
+         : var1;
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, int var4) {
+      var1 -= var3 / 2.0F;
+      float var5 = var1 + var3;
+      float var6 = var2 + var3 / 1.5F;
+      var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var1 + var3 / 2.0F, var6)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var5, var2)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var1, var2)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, float var6, int var7
+   ) {
+      var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var1, var2)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var7)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var3, var4)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var7)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var5, var6)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var7)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, int var4) {
+      var1 -= var3 / 2.0F;
+      float var5 = var1 + var3;
+      float var6 = var2 + var3;
+      var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var5, var6)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var5, var2)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var1, var2 + (var6 - var2) / 2.0F)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, int var4) {
+      var1 -= var3 / 2.0F;
+      float var5 = var1 + var3;
+      float var6 = var2 + var3;
+      var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var1, var2)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var1, var6)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var5, var2 + (var6 - var2) / 2.0F)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int var6) {
+      int var7 = 1076176165;
+      int var8 = 553648127;
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1, var2, var3, var4, var5, var7, var8, var6);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1, float var2, float var3, float var4, float var5, int var6
+   ) {
+      if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 30) {
+         COOCOOOHIOOOOCHRIRIRORHOHIOCHR var7 = (COOCOOOHIOOOOCHRIRIRORHOHIOCHR)var0.ORORRCIRHORCOHRCRHOHRCHHCCCIRH()
+            .RIRCHOHHRCORHIRHHCORCRHHHIHROR()
+            .orElseThrow();
+         int var8 = Math.round(var2);
+         int var9 = Math.round(var3);
+         int var10 = Math.round(var4);
+         int var11 = Math.round(var5);
+         var7.bridge$blit$v1_21_6(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICCRHICROOCCCOROOCOROCOHCRIOIC,
+            var1,
+            var8,
+            var9,
+            var10,
+            var11,
+            var10,
+            var11,
+            var10,
+            var11,
+            var6
+         );
+      } else if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 26) {
+         CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getRenderBuffers().bridge$getGuiTextured(var1),
+            var0,
+            var2,
+            var3,
+            0.0F,
+            0.0F,
+            0.0F,
+            var4,
+            var5,
+            var4,
+            var5,
+            var6
+         );
+      } else {
+         CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var0, var1, var2, var3, var4, var5, 0.0F, 0.0F, 1.0F, 1.0F, var6);
+      }
+   }
+
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0,
+      @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1,
+      float var2,
+      float var3,
+      float var4,
+      float var5,
+      float var6,
+      float var7,
+      float var8,
+      float var9,
+      int var10
+   ) {
+      CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var0, var1, var2, var3, var6, var7, var4 / var8, var5 / var9, (var4 + var6) / var8, (var5 + var7) / var9, var10);
+   }
+
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1, float var2, float var3, float var4, float var5, int var6
+   ) {
+      CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var0, var1, var2, var3, var4, var5, 0.0F, 0.0F, 1.0F, 1.0F, var6);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1, float var2, float var3, float var4, float var5, int var6, boolean var7
+   ) {
+      if (var7 && OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 30) {
+         COOCOOOHIOOOOCHRIRIRORHOHIOCHR var8 = (COOCOOOHIOOOOCHRIRIRORHOHIOCHR)var0.ORORRCIRHORCOHRCRHOHRCHHCCCIRH()
+            .RIRCHOHHRCORHIRHHCORCRHHHIHROR()
+            .orElseThrow();
+         int var9 = Math.round(var4);
+         int var10 = Math.round(var5);
+         var8.bridge$blit$v1_21_6(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICCRHICROOCCCOROOCOROCOHCRIOIC,
+            var1,
+            Math.round(var2),
+            Math.round(var3),
+            0.0F,
+            0.0F,
+            var9,
+            var10,
+            var9,
+            var10,
+            var6
+         );
+      } else {
+         CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var0, var1, var2, var3, var4, var5, 0.0F, 0.0F, 1.0F, 1.0F, var6);
+      }
+   }
+
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0,
+      @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1,
+      float var2,
+      float var3,
+      float var4,
+      float var5,
+      float var6,
+      float var7,
+      float var8,
+      float var9
+   ) {
+      CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var0, var1, var2, var3, var4, var5, var6, var7, var8, var9, -1);
+   }
+
+   public static void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0,
+      HHHIHHHCCHIORIOORIHOICHOORCOOR var1,
+      float var2,
+      float var3,
+      float var4,
+      float var5,
+      float var6,
+      float var7,
+      float var8,
+      float var9,
+      int var10
+   ) {
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var11 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CROHOCIIIIIRRCRIICOCHIIHHICIRR
+               .get(var1)
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI();
+      var11.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2, var3, z)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var7)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var10)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var11.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2, var3 + var5, z)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var9)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var10)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var11.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + var4, var3 + var5, z)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var8, var9)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var10)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var11.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + var4, var3, z)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var8, var7)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var10)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var11.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+   }
+
+   public static void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0,
+      @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1,
+      float var2,
+      float var3,
+      float var4,
+      float var5,
+      float var6,
+      float var7,
+      float var8,
+      float var9,
+      int var10
+   ) {
+      if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 30) {
+         COOCOOOHIOOOOCHRIRIRORHOHIOCHR var17 = (COOCOOOHIOOOOCHRIRIRORHOHIOCHR)var0.ORORRCIRHORCOHRCRHOHRCHHCCCIRH()
+            .RIRCHOHHRCORHIRHHCORCRHHHIHROR()
+            .orElseThrow();
+         var17.bridge$blit$v1_21_6(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICCRHICROOCCCOROOCOROCOHCRIOIC,
+            var1,
+            (int)var2,
+            (int)var3,
+            (int)var6,
+            (int)var7,
+            (int)(var8 - var6),
+            (int)(var9 - var7),
+            (int)var4,
+            (int)var5,
+            var10
+         );
+      } else {
+         float var11 = var6 / var4;
+         float var12 = var7 / var5;
+         float var13 = var8 / var4;
+         float var14 = var9 / var5;
+         float var15 = var8 - var6;
+         float var16 = var9 - var7;
+         CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var0, var1, var2, var3, var15, var16, var11, var12, var13, var14, var10);
+      }
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, HHHIHHHCCHIORIOORIHOICHOORCOOR var1, float var2, float var3, float var4, int var5
+   ) {
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var3, var4, var2 * 2.0F, var2 * 2.0F, var5);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0,
+      @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1,
+      float var2,
+      float var3,
+      float var4,
+      float var5,
+      float var6,
+      float var7,
+      float var8,
+      float var9,
+      float var10,
+      int var11
+   ) {
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CROHOCIIIIIRRCRIICOCHIIHHICIRR
+            .get(var1),
+         var0,
+         var2,
+         var3,
+         var4,
+         var5,
+         var6,
+         var7,
+         var8,
+         var9,
+         var10,
+         var11
+      );
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      COIRICIRIIORIRCORHOHICHOHHHRHO var0,
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var1,
+      float var2,
+      float var3,
+      float var4,
+      float var5,
+      float var6,
+      float var7,
+      float var8,
+      float var9,
+      float var10,
+      int var11
+   ) {
+      float var12 = 1.0F / var9;
+      float var13 = 1.0F / var10;
+      var1.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0)
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2, var3 + var8, var4)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var5 * var12, (var6 + var8) * var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var11)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + var7, var3 + var8, var4)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO((var5 + var7) * var12, (var6 + var8) * var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var11)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + var7, var3, var4)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO((var5 + var7) * var12, var6 * var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var11)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2, var3, var4)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var5 * var12, var6 * var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var11)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0,
+      @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1,
+      float var2,
+      float var3,
+      float var4,
+      float var5,
+      float var6,
+      float var7,
+      float var8,
+      float var9,
+      int var10,
+      int var11,
+      int var12,
+      int var13
+   ) {
+      float var14 = 1.0F / var8;
+      float var15 = 1.0F / var9;
+      var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CROHOCIIIIIRRCRIICOCHIIHHICIRR
+               .get(var1)
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var2, var3 + var7)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var4 * var14, (var5 + var7) * var15)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var10)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var2 + var6, var3 + var7)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO((var4 + var6) * var14, (var5 + var7) * var15)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var11)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var2 + var6, var3)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO((var4 + var6) * var14, var5 * var15)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var12)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var2, var3)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var4 * var14, var5 * var15)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void ICOIIRIRRICCHHCCHRIHCHIROCOOHO(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0,
+      @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1,
+      float var2,
+      float var3,
+      float var4,
+      float var5,
+      float var6,
+      float var7,
+      float var8,
+      float var9,
+      int var10
+   ) {
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1, var2, var3, 0.0F, var4, var5, var6, var7, var8, var9, var10);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0,
+      @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1,
+      float var2,
+      float var3,
+      int var4,
+      int var5,
+      int var6,
+      int var7,
+      int var8
+   ) {
+      float var9 = 0.00390625F;
+      float var10 = 0.00390625F;
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var11 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CROHOCIIIIIRRCRIICOCHIIHHICIRR
+            .get(var1)
+      );
+      var11.HRICHORICCCRCCHOICIRRHOROORIHI();
+      var11.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + 0.0F, var3 + var7, 0.0)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var4 * var9, (var5 + var7) * var10)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var8)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var11.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + var6, var3 + var7, 0.0)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO((var4 + var6) * var9, (var5 + var7) * var10)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var8)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var11.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + var6, var3 + 0.0F, 0.0)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO((var4 + var6) * var9, var5 * var10)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var8)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var11.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + 0.0F, var3 + 0.0F, 0.0)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var4 * var9, var5 * var10)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var8)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var11.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1, float var2, float var3, int var4, Icon var5, int var6
+   ) {
+      if (var5 instanceof AdvancedResourceLocationIcon var7) {
+         if (!var1.bridge$getPath().endsWith(".svg")) {
+            CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+               var0,
+               var1,
+               var2 + (var4 - var7.getWidth()) / 2.0F,
+               var3 + (var4 - var7.getHeight()) / 2.0F,
+               var7.getWidth(),
+               var7.getHeight(),
+               var7.getMinU(),
+               var7.getMinV(),
+               var7.getMaxU(),
+               var7.getMaxV(),
+               var6
+            );
+         }
+      } else if (var5 instanceof SimpleResourceLocationIcon var8 && !var1.bridge$getPath().endsWith(".svg")) {
+         float var9 = var8.getSize();
+         OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var2 + (var4 - var9) / 2.0F, var3 + (var4 - var9) / 2.0F, var9, var9, var6);
+      }
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, @Nullable HHHIHHHCCHIORIOORIHOICHOORCOOR var1, float var2, float var3, int var4
+   ) {
+      if (var1 != null) {
+         CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1, var2, var3, var4, true);
+      }
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, @NotNull HHHIHHHCCHIORIOORIHOICHOORCOOR var1, float var2, float var3, int var4, boolean var5
+   ) {
+      float var6 = 0.015625F;
+      float var7 = 0.015625F;
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var8 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CROHOCIIIIIRRCRIICOCHIIHHICIRR
+            .get(var1)
+      );
+      var8.HRICHORICCCRCCHOICIRRHOROORIHI();
+      var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2, var3 + 8.0F, 0.0)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(8.0F * var6, 16.0F * var7)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + 8.0F, var3 + 8.0F, 0.0)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(16.0F * var6, 16.0F * var7)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + 8.0F, var3, 0.0)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(16.0F * var6, 8.0F * var7)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2, var3, 0.0)
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(8.0F * var6, 8.0F * var7)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      if (var5) {
+         var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2, var3 + 8.0F, 0.0)
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(40.0F * var6, 16.0F * var7)
+            .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + 8.0F, var3 + 8.0F, 0.0)
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(48.0F * var6, 16.0F * var7)
+            .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2 + 8.0F, var3, 0.0)
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(48.0F * var6, 8.0F * var7)
+            .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var2, var3, 0.0)
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(40.0F * var6, 8.0F * var7)
+            .CCIHRCIHIIRIRCCRORROORHRRRICCC(var4)
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      }
+
+      var8.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0,
+      float var1,
+      float var2,
+      float var3,
+      float var4,
+      float var5,
+      int var6,
+      boolean var7,
+      boolean var8,
+      boolean var9,
+      boolean var10
+   ) {
+      double var11 = var5 - 1.0F;
+      byte var13 = 4;
+      byte var14 = 0;
+      byte var15 = 10;
+      if (var10) {
+         CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var3 - var5 + 1.0F, var2 + var4 - var5 + 1.0F, var5, var11, 0.0, var13, var14, var6, var15);
+      } else {
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 + var3 - var5 + 1.0F, var1 + var3, var2 + var4, var6);
+         ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 + var3, var2 + var4 - var5, var2 + var4, var6);
+      }
+
+      if (var9) {
+         CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var5 - 1.0F, var2 + var4 - var5 + 1.0F, var5, var11, 1.0, var13, var14, var6, var15);
+      } else {
+         ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 - 1.0F, var2 + var4 - var5, var2 + var4, var6);
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 - 1.0F, var1 + var5 - 2.0F, var2 + var4, var6);
+      }
+
+      if (var7) {
+         CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var5 - 1.0F, var2 + var5 - 1.0F, var5, var11, 2.0, var13, var14, var6, var15);
+      } else {
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 - 1.0F, var1 + var5 - 2.0F, var2 - 1.0F, var6);
+         ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 - 1.0F, var2 - 1.0F, var2 + var5 - 1.0F, var6);
+      }
+
+      if (var8) {
+         CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var3 - var5 + 1.0F, var2 + var5 - 1.0F, var5, var11, 3.0, var13, var14, var6, var15);
+      } else {
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 + var3 - var5 + 1.0F, var1 + var3 - 1.0F, var2 - 1.0F, var6);
+         ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 + var3, var2 - 2.0F, var2 + var5 - 1.0F, var6);
+      }
+
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 + var5 - 1.0F, var1 + var3 - var5, var2 + var4, var6);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 + var5 - 1.0F, var1 + var3 - var5, var2 - 1.0F, var6);
+      ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 - 1.0F, var2 + var5 - 2.0F, var2 + var4 - var5 + 1.0F, var6);
+      ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 + var3, var2 + var5 - 2.0F, var2 + var4 - var5 + 1.0F, var6);
+   }
+
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int var6) {
+      var5++;
+      double var7 = var5 - 1.0F;
+      byte var9 = 4;
+      byte var10 = 0;
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var3 - var5 + 1.0F, var2 + var4 - var5 + 1.0F, var5, var7, 0.0, var9, var10, var6);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var5 - 1.0F, var2 + var4 - var5 + 1.0F, var5, var7, 1.0, var9, var10, var6);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var5 - 1.0F, var2 + var5 - 1.0F, var5, var7, 2.0, var9, var10, var6);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var3 - var5 + 1.0F, var2 + var5 - 1.0F, var5, var7, 3.0, var9, var10, var6);
+
+      for (int var11 = 0; var11 < (int)((var3 - var5) / 10.0F) - 1; var11++) {
+         float var12 = var1 + var5 - 1.0F + var11 * 10;
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var12 + 5.0F, var12 + 10.0F, var2 + var4, var6);
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var12 + 5.0F, var12 + 10.0F, var2 - 1.0F, var6);
+      }
+
+      for (int var14 = 0; var14 < (int)((var4 - var5) / 10.0F); var14++) {
+         float var15 = var2 + var5 - 1.0F + var14 * 10;
+         ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 - 1.0F, var15 + 5.0F, var15 + 10.0F, var6);
+         ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 + var3, var15 + 5.0F, var15 + 10.0F, var6);
+      }
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int var6, int var7, int var8
+   ) {
+      RRHICHRIRRRCORIIIOICHIOIROCCRO(var0, var1, var2, var3, var4, ++var5, var8);
+      CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var0, var1, var2, var3, var4, var5 - 1.0F, var6);
+      CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var0, var1 + 1.0F, var2 + 1.0F, var3 - 2.0F, var4 - 2.0F, var5 - 2.25F, var7);
+   }
+
+   public static void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int var6) {
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var2, var3, var4, 1.0F, var5, var6);
+   }
+
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, float var6, int var7
+   ) {
+      double var8 = var6 - var5;
+      byte var10 = 4;
+      byte var11 = 0;
+      byte var12 = 10;
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var3 - var6 + 1.0F, var2 + var4 - var6 + 1.0F, var6, var8, 0.0, var10, var11, var7, var12);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var6 - 1.0F, var2 + var4 - var6 + 1.0F, var6, var8, 1.0, var10, var11, var7, var12);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var6 - 1.0F, var2 + var6 - 1.0F, var6, var8, 2.0, var10, var11, var7, var12);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var3 - var6 + 1.0F, var2 + var6 - 1.0F, var6, var8, 3.0, var10, var11, var7, var12);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 + var6 - 1.0F, var1 + var3 - var6, var2 + var4, var7);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 + var6 - 1.0F, var1 + var3 - var6, var2 - 1.0F, var7);
+      ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 - 1.0F, var2 + var6 - 2.0F, var2 + var4 - var6 + 1.0F, var7);
+      ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 + var3, var2 + var6 - 2.0F, var2 + var4 - var6 + 1.0F, var7);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, double var1, double var3, double var5, double var7, double var9, double var11, double var13, int var15
+   ) {
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1, var3, var5, var7, var9, var11, var13, var15, (int)(var11 * 90.0));
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, double var1, double var3, double var5, double var7, double var9, double var11, double var13, int var15, int var16
+   ) {
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var17 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI();
+      var9 = (var9 + var11) % var11;
+      double var18 = 360.0 / var11 * (var9 + var13);
+      double var20 = 360.0 / var11 * (var9 + 1.0 - var13);
+
+      for (int var22 = 0; var22 < var16; var22++) {
+         double var23 = var18 + (var20 - var18) * ((double)var22 / var16);
+         double var25 = var18 + (var20 - var18) * ((double)(var22 + 1) / var16);
+         double var27 = -var23 * Math.PI / 180.0;
+         double var29 = -var25 * Math.PI / 180.0;
+         double var31 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var27) * var7;
+         double var33 = -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var27) * var7;
+         double var35 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var29) * var7;
+         double var37 = -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var29) * var7;
+         double var39 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var27) * var5;
+         double var41 = -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var27) * var5;
+         double var43 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var29) * var5;
+         double var45 = -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var29) * var5;
+         var17.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1 + var31, var3 + var33, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var15).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var17.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1 + var35, var3 + var37, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var15).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var17.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1 + var39, var3 + var41, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var15).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var17.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1 + var35, var3 + var37, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var15).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var17.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1 + var43, var3 + var45, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var15).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var17.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1 + var39, var3 + var41, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var15).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      }
+
+      var17.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, double var1, double var3, double var5, double var7, double var9, int var11, double var12, int var14
+   ) {
+      var9 = (var9 + var11) % var11;
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var15 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HHCCHOCOIHROIIOOIHCOOICRCIORIC
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI();
+
+      for (double var16 = 360.0 / var11 * var9; var16 < 360.0 / var11 * (var9 + var12); var16++) {
+         double var18 = var16 * Math.PI / 180.0;
+         double var20 = (var16 - 1.0) * Math.PI / 180.0;
+         double[] var22 = new double[]{
+            HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var18) * var5,
+            -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var18) * var5,
+            HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var20) * var5,
+            -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var20) * var5
+         };
+         double[] var23 = new double[]{
+            HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var18) * var7,
+            -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var18) * var7,
+            HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var20) * var7,
+            -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var20) * var7
+         };
+         var15.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1 + var23[0], var3 + var23[1], 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var14).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var15.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1 + var23[2], var3 + var23[3], 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var14).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var15.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1 + var22[2], var3 + var22[3], 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var14).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var15.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1 + var22[0], var3 + var22[1], 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var14).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      }
+
+      var15.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+   }
+
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, double var1, double var3, double var5, double var7, double var9, double var11, int var13
+   ) {
+      for (double var14 = var9; var14 < var11; var14 += 0.5) {
+         double var16 = var14 * Math.PI / 180.0;
+         double var18 = (var14 - 1.0) * Math.PI / 180.0;
+         double[] var20 = new double[]{
+            HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var16) * var5,
+            -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var16) * var5,
+            HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var18) * var5,
+            -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var18) * var5
+         };
+         double[] var21 = new double[]{
+            HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var16) * var7,
+            -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var16) * var7,
+            HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var18) * var7,
+            -HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var18) * var7
+         };
+         var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+               com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HHCCHOCOIHROIIOOIHCOOICRCIORIC
+            )
+            .HRICHORICCCRCCHOICIRRHOROORIHI()
+            .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 + var21[0], var3 + var21[1])
+            .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+            .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 + var21[2], var3 + var21[3])
+            .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+            .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 + var20[2], var3 + var20[3])
+            .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+            .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 + var20[0], var3 + var20[1])
+            .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+            .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+               com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+            );
+      }
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, double[] var4, int[] var5) {
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1, var2, var3, var4, var5, null);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, double[] var4, int[] var5, Integer var6
+   ) {
+      if (var4.length != 0) {
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var7 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+               com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+            )
+            .HRICHORICCCRCCHOICIRRHOROORIHI();
+         double var8 = 0.0;
+
+         for (int var10 = 0; var10 < var4.length; var10++) {
+            double var11 = var8 + (Math.PI * 2) * var4[var10] / 100.0;
+            if (var10 == var4.length - 1) {
+               var11 = Math.PI * 2;
+            }
+
+            int var13 = var5[var10 % var5.length];
+            if (var6 != null && var10 == 0) {
+               var13 = var6;
+            }
+
+            var13 = ROHRORIOICHORHHHCRCIIRRHCCCOIR.ORHCIRRHIIIOHOCOOIOIRORIOCCICR(var13, 255);
+            int var14 = ROHRORIOICHORHHHCRCIIRRHCCCOIR.ORHCIRRHIIIOHOCOOIOIRORIOCCICR(var13, 0);
+            int var15 = Math.max(1, (int)(var4[var10] / 100.0 * 90.0));
+
+            for (int var16 = 0; var16 < var15; var16++) {
+               double var17 = -(var8 + (var11 - var8) * ((double)var16 / var15));
+               double var19 = -(var8 + (var11 - var8) * ((double)(var16 + 1) / var15));
+               var7.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var13).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+               var7.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(
+                     var1 + HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var19) * var3,
+                     var2 - HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var19) * var3,
+                     z
+                  )
+                  .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+                  .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+               var7.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(
+                     var1 + HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var17) * var3,
+                     var2 - HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var17) * var3,
+                     z
+                  )
+                  .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+                  .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+               float var21 = var3 + 0.5F;
+               float var22 = var3 - 0.05F;
+               float var23 = (float)(var1 + HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var17) * var22);
+               float var24 = (float)(var2 - HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var17) * var22);
+               float var25 = (float)(var1 + HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var17) * var21);
+               float var26 = (float)(var2 - HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var17) * var21);
+               float var27 = (float)(var1 + HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var19) * var22);
+               float var28 = (float)(var2 - HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var19) * var22);
+               float var29 = (float)(var1 + HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var19) * var21);
+               float var30 = (float)(var2 - HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var19) * var21);
+               var7.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var23, var24, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var13).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+               var7.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var27, var28, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var13).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+               var7.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var29, var30, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var14).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+               var7.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var23, var24, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var13).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+               var7.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var29, var30, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var14).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+               var7.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var25, var26, z).CCIHRCIHIIRIRCCRORROORHRRRICCC(var14).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+            }
+
+            var8 = var11;
+         }
+
+         var7.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+      }
+   }
+
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, int var5) {
+      if (var1 < var3) {
+         float var6 = var1;
+         var1 = var3;
+         var3 = var6;
+      }
+
+      if (var2 < var4) {
+         float var7 = var2;
+         var2 = var4;
+         var4 = var7;
+      }
+
+      var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var4, z)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var3, var4, z)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, z)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var3, var4, z)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var3, var2, z)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, z)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, int var4) {
+      if (var2 < var1) {
+         float var5 = var1;
+         var1 = var2;
+         var2 = var5;
+      }
+
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var3, var2 + 1.0F, var3 + 1.0F, var4);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, GuiComponent var1) {
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1, -1);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, GuiComponent var1, int var2) {
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1.getX() + var1.getWidth() - 1.25F, var1.getY() + 1.25F, var2);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, double var1, double var3, int var5) {
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var3, 2.5, var5);
+   }
+
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, double var1, double var3, double var5, int var7) {
+      if (ORCHCRHCIORIIHICOHCCCHHOCHIIIR && OOCOCHIOIHIOHCOOCRHICHRCCCHIIC.HHICRRIHHOHORRHOOHOOOIHCIHIHRO()) {
+         ORCHCRHCIORIIHICOHCCCHHOCHIIIR = false;
+      } else if (!ORCHCRHCIORIIHICOHCCCHHOCHIIIR && OOCOCHIOIHIOHCOOCRHICHRCCCHIIC.HHICRRIHHOHORRHOOHOOOIHCIHIHRO()) {
+         ORCHCRHCIORIIHICOHCCCHHOCHIIIR = true;
+      }
+
+      int var8 = ROHRORIOICHORHHHCRCIIRRHCCCOIR.RHOOCIRCIOICHIOOOCHOIHRRROIIOC(
+         OOCOCHIOIHIOHCOOCRHICHRCCCHIIC.OHCOOCHRIORIROIHHCOOIRRCCHOCOC(ORCHCRHCIORIIHICOHCCCHHOCHIIIR), var7
+      );
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var3, var5, var8);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, double var1, double var3, double var5, double var7) {
+      double var9 = var1 + var5;
+      double var11 = var3 + var7;
+      byte var13 = -1;
+      var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HIHICCRICCIRCRICHIOIOROOHCOOCO
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var11, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var9, var11, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var3, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var9, var11, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var9, var3, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var3, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var13)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, double var1, double var3, double var5, double var7, int var9) {
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var10 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+      );
+      byte var11 = 64;
+      double var12 = (Math.PI * 2) / var11;
+      var0.push();
+      var0.translate(var1, var3, 0.0);
+      double var14 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(0.0);
+      double var16 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(0.0);
+      double var18 = var5;
+      double var20 = var7;
+      var10.HRICHORICCCRCCHOICIRRHOROORIHI();
+
+      for (int var22 = 0; var22 < var11; var22++) {
+         double var23 = (var22 + 1) * var12;
+         double var25 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(-var23);
+         double var27 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(-var23);
+         var10.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var14 * var20, var16 * var20, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var9).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var10.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var14 * var18, var16 * var18, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var9).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var10.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var25 * var18, var27 * var18, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var9).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var10.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var25 * var18, var27 * var18, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var9).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var10.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var25 * var20, var27 * var20, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var9).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var10.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var14 * var20, var16 * var20, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var9).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var14 = var25;
+         var16 = var27;
+      }
+
+      var0.pop();
+      var10.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+   }
+
+   public static void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, double var1, double var3, double var5, int var7) {
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var8 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HIHICCRICCIRCRICHIOIOROOHCOOCO
+      );
+      byte var9 = 64;
+      double var10 = (Math.PI * 2) / var9;
+      var0.push();
+      var0.translate(var1, var3, 0.0);
+      double var12 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(0.0);
+      double var14 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(0.0);
+      double var16 = var5 / Math.max(Math.abs(var12), Math.abs(var14)) + 0.5;
+      var8.HRICHORICCCRCCHOICIRRHOROORIHI();
+
+      for (int var18 = 0; var18 < var9; var18++) {
+         double var19 = (var18 + 1) * var10;
+         double var21 = var5
+               / Math.max(Math.abs(HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var19)), Math.abs(HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var19)))
+            + 0.5;
+         double var23 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(-var19);
+         double var25 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(-var19);
+         var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var12 * var5, var14 * var5, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var7).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var12 * var16, var14 * var16, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var7).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var23 * var21, var25 * var21, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var7).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var23 * var21, var25 * var21, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var7).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var23 * var5, var25 * var5, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var7).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var12 * var5, var14 * var5, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var7).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var12 = var23;
+         var14 = var25;
+         var16 = var21;
+      }
+
+      var0.pop();
+      var8.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+   }
+
+   public static void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, double var1, double var3, double var5, int var7) {
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var8 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HCHOROICOIOOCOOCHOROCRIICCRCRO
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var3, 1.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var7)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      double var9 = Math.PI * 2;
+      double var11 = var9 / 30.0;
+
+      for (double var13 = -var11; var13 < var9; var13 += var11) {
+         var8.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(
+               var1 + var5 * HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(-var13),
+               var3 + var5 * HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(-var13),
+               10.0
+            )
+            .CCIHRCIHIIRIRCCRORROORHRRRICCC(var7)
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      }
+
+      var8.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+      if (var0.OICOHIHIOROHRIRIIHCHOCOHHCCHOH()) {
+         Optional var16 = var0.ORORRCIRHORCOHRCRHOHRCHHCCCIRH().OCHOHCIHCCICROHHRRHCCOCIIRHRHI();
+         if (var16.isPresent()
+            && var16.get() instanceof com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var14
+            )
+          {
+            var14.bridge$endBatch(
+               com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HCHOROICOIOOCOOCHOROCRIICCRCRO
+            );
+         }
+      }
+   }
+
+   public static void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, double var1, double var3, double var5, double var7, int var9) {
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var10 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HCHOROICOIOOCOOCHOROCRIICCRCRO
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var3, 1.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var9)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      double var11 = (Math.PI * 2) * var7;
+      double var13 = var11 / 64.0;
+
+      for (double var15 = var11; var15 > 0.0; var15 -= var13) {
+         var10.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(
+               var1 + var5 * HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(var15), var3 - var5 * HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(var15), 1.0
+            )
+            .CCIHRCIHIIRIRCCRORROORHRRRICCC(var9)
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      }
+
+      var10.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+      if (var0.OICOHIHIOROHRIRIIHCHOCOHHCCHOH()) {
+         Optional var18 = var0.ORORRCIRHORCOHRCRHOHRCHHCCCIRH().OCHOHCIHCCICROHHRRHCCOCIIRHRHI();
+         if (var18.isPresent()
+            && var18.get() instanceof com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var16
+            )
+          {
+            var16.bridge$endBatch(
+               com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.HCHOROICOIOOCOOCHOROCRIICCRCRO
+            );
+         }
+      }
+   }
+
+   public static void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, int var5) {
+      float var6 = 4.0F;
+      float var7 = var6 / 4.0F;
+      int var8 = 553648127;
+      ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1, var2, var2 + var4 - var7, var8);
+      ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 + var3 - var7, var2, var2 + var4 - var7, var8);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var1 + var3 - var7, var2, var8);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var1 + var3 - var7, var2 + var4 - var7, var8);
+      RRHICHRIRRRCORIIIOICHIOIROCCRO(var0, var1, var2, var3, var4, var6, var5);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var0,
+      List<String> var1,
+      int var2,
+      int var3
+   ) {
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var2 - 8, var3 + 16);
+   }
+
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var0,
+      List<Component> var1,
+      int var2,
+      int var3
+   ) {
+      CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var0, var1, var2 - 8, var3 + 16);
+   }
+
+   public static void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var0,
+      List<Component> var1,
+      int var2,
+      int var3
+   ) {
+      int var4 = 0;
+
+      for (Component var6 : var1) {
+         float var7 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO().bridge$getStringWidth(var6);
+         if (var7 > var4) {
+            var4 = (int)var7;
+         }
+      }
+
+      int var10 = var2 + 12;
+      int var11 = var3 - 12;
+      int var12 = 8;
+      if (var1.size() > 1) {
+         var12 += 2 + (var1.size() - 1) * 10;
+      }
+
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var10, var11, var4, var12);
+      var0.OHICCRROROHOORIOHHOIHIHHIRCOHC(0.0F, 0.0F, 201.0F);
+
+      for (int var8 = 0; var8 < var1.size(); var8++) {
+         Component var9 = (Component)var1.get(var8);
+         var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO(), var9, var10, var11, -1, true);
+         if (var8 == 0) {
+            var11 += 2;
+         }
+
+         var11 += 10;
+      }
+
+      var0.OHICCRROROHOORIOHHOIHIHHIRCOHC(0.0F, 0.0F, -201.0F);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, List<Component> var1, int var2, int var3) {
+      int var4 = 0;
+
+      for (Component var6 : var1) {
+         float var7 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO().bridge$getStringWidth(var6);
+         if (var7 > var4) {
+            var4 = (int)var7;
+         }
+      }
+
+      int var10 = var2 + 12;
+      int var11 = var3 - 12;
+      int var12 = 8;
+      if (var1.size() > 1) {
+         var12 += 2 + (var1.size() - 1) * 10;
+      }
+
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var10, var11, var4, var12);
+      var0.translate(0.0, 0.0, 201.0);
+
+      for (int var8 = 0; var8 < var1.size(); var8++) {
+         Component var9 = (Component)var1.get(var8);
+         OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO().bridge$drawString(var0, var9, var10, var11, -1, true);
+         if (var8 == 0) {
+            var11 += 2;
+         }
+
+         var11 += 10;
+      }
+
+      var0.translate(0.0, 0.0, -201.0);
+   }
+
+   public static void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var0,
+      List<String> var1,
+      int var2,
+      int var3
+   ) {
+      int var4 = 0;
+
+      for (String var6 : var1) {
+         float var7 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO().bridge$getStringWidth(var6);
+         if (var7 > var4) {
+            var4 = (int)var7;
+         }
+      }
+
+      int var10 = var2 + 12;
+      int var11 = var3 - 12;
+      int var12 = 8;
+      if (var1.size() > 1) {
+         var12 += 2 + (var1.size() - 1) * 10;
+      }
+
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var10, var11, var4, var12);
+      var0.OHICCRROROHOORIOHHOIHIHHIRCOHC(0.0F, 0.0F, 201.0F);
+
+      for (int var8 = 0; var8 < var1.size(); var8++) {
+         String var9 = (String)var1.get(var8);
+         var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO(), var9, var10, var11, -1, true);
+         if (var8 == 0) {
+            var11 += 2;
+         }
+
+         var11 += 10;
+      }
+
+      var0.OHICCRROROHOORIOHHOIHIHHIRCOHC(0.0F, 0.0F, -201.0F);
+   }
+
+   private static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var0,
+      int var1,
+      int var2,
+      int var3,
+      int var4
+   ) {
+      int var5 = -267386864;
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 - 3, var2 - 4, var1 + var3 + 3, var2 - 3, var5, var5);
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 - 3, var2 + var4 + 3, var1 + var3 + 3, var2 + var4 + 4, var5, var5);
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 - 3, var2 - 3, var1 + var3 + 3, var2 + var4 + 3, var5, var5);
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 - 4, var2 - 3, var1 - 3, var2 + var4 + 3, var5, var5);
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 + var3 + 3, var2 - 3, var1 + var3 + 4, var2 + var4 + 3, var5, var5);
+      int var6 = 1347420415;
+      int var7 = (var6 & 16711422) >> 1 | var6 & 0xFF000000;
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 - 3, var2 - 3 + 1, var1 - 3 + 1, var2 + var4 + 3 - 1, var6, var7);
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 + var3 + 2, var2 - 3 + 1, var1 + var3 + 3, var2 + var4 + 3 - 1, var6, var7);
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 - 3, var2 - 3, var1 + var3 + 3, var2 - 3 + 1, var6, var6);
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1 - 3, var2 + var4 + 2, var1 + var3 + 3, var2 + var4 + 3, var7, var7);
+   }
+
+   private static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, int var1, int var2, int var3, int var4) {
+      int var5 = -267386864;
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 - 3, var2 - 4, var1 + var3 + 3, var2 - 3, var5, var5);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 - 3, var2 + var4 + 3, var1 + var3 + 3, var2 + var4 + 4, var5, var5);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 - 3, var2 - 3, var1 + var3 + 3, var2 + var4 + 3, var5, var5);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 - 4, var2 - 3, var1 - 3, var2 + var4 + 3, var5, var5);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var3 + 3, var2 - 3, var1 + var3 + 4, var2 + var4 + 3, var5, var5);
+      int var6 = 1347420415;
+      int var7 = (var6 & 16711422) >> 1 | var6 & 0xFF000000;
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 - 3, var2 - 3 + 1, var1 - 3 + 1, var2 + var4 + 3 - 1, var6, var7);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var3 + 2, var2 - 3 + 1, var1 + var3 + 3, var2 + var4 + 3 - 1, var6, var7);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 - 3, var2 - 3, var1 + var3 + 3, var2 - 3 + 1, var6, var6);
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 - 3, var2 + var4 + 2, var1 + var3 + 3, var2 + var4 + 3, var7, var7);
+   }
+
+   private static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, int var1, int var2, int var3, int var4, int var5, int var6) {
+      float var7 = (var5 >> 24 & 0xFF) / 255.0F;
+      float var8 = (var5 >> 16 & 0xFF) / 255.0F;
+      float var9 = (var5 >> 8 & 0xFF) / 255.0F;
+      float var10 = (var5 & 0xFF) / 255.0F;
+      float var11 = (var6 >> 24 & 0xFF) / 255.0F;
+      float var12 = (var6 >> 16 & 0xFF) / 255.0F;
+      float var13 = (var6 >> 8 & 0xFF) / 255.0F;
+      float var14 = (var6 & 0xFF) / 255.0F;
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var15 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI();
+      var15.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var3, var2, 0.0);
+      var15.ROHRORIOICHORHHHCRCIIRRHCCCOIR(var8, var9, var10, var7);
+      var15.OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var15.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, 0.0);
+      var15.ROHRORIOICHORHHHCRCIIRRHCCCOIR(var8, var9, var10, var7);
+      var15.OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var15.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var3, var4, 0.0);
+      var15.ROHRORIOICHORHHHCRCIIRRHCCCOIR(var12, var13, var14, var11);
+      var15.OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var15.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, 0.0);
+      var15.ROHRORIOICHORHHHCRCIIRRHCCCOIR(var8, var9, var10, var7);
+      var15.OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var15.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var4, 0.0);
+      var15.ROHRORIOICHORHHHCRCIIRRHCCCOIR(var12, var13, var14, var11);
+      var15.OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var15.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var3, var4, 0.0);
+      var15.ROHRORIOICHORHHHCRCIIRRHCCCOIR(var12, var13, var14, var11);
+      var15.OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var15.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+   }
+
+   @com.moonsworth.lunar.ichor.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(min = 30)
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC var0,
+      List<String> var1,
+      int var2,
+      int var3
+   ) {
+      int var4 = 0;
+
+      for (String var6 : var1) {
+         float var7 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO().bridge$getStringWidth(var6);
+         if (var7 > var4) {
+            var4 = (int)var7;
+         }
+      }
+
+      int var13 = var2 + 12;
+      int var14 = var3 - 12;
+      int var15 = 8;
+      if (var1.size() > 1) {
+         var15 += 2 + (var1.size() - 1) * 10;
+      }
+
+      int var8 = -267386864;
+      var0.CIHICHRHICROOCOROORRICCICRROHI().bridge$fillGradient$v1_20_0(var13 - 3, var14 - 4, var13 + var4 + 3, var14 - 3, var8, var8);
+      var0.CIHICHRHICROOCOROORRICCICRROHI().bridge$fillGradient$v1_20_0(var13 - 3, var14 + var15 + 3, var13 + var4 + 3, var14 + var15 + 4, var8, var8);
+      var0.CIHICHRHICROOCOROORRICCICRROHI().bridge$fillGradient$v1_20_0(var13 - 3, var14 - 3, var13 + var4 + 3, var14 + var15 + 3, var8, var8);
+      var0.CIHICHRHICROOCOROORRICCICRROHI().bridge$fillGradient$v1_20_0(var13 - 4, var14 - 3, var13 - 3, var14 + var15 + 3, var8, var8);
+      var0.CIHICHRHICROOCOROORRICCICRROHI().bridge$fillGradient$v1_20_0(var13 + var4 + 3, var14 - 3, var13 + var4 + 4, var14 + var15 + 3, var8, var8);
+      int var9 = 1347420415;
+      int var10 = (var9 & 16711422) >> 1 | var9 & 0xFF000000;
+      var0.CIHICHRHICROOCOROORRICCICRROHI().bridge$fillGradient$v1_20_0(var13 - 3, var14 - 3 + 1, var13 - 3 + 1, var14 + var15 + 3 - 1, var9, var10);
+      var0.CIHICHRHICROOCOROORRICCICRROHI().bridge$fillGradient$v1_20_0(var13 + var4 + 2, var14 - 3 + 1, var13 + var4 + 3, var14 + var15 + 3 - 1, var9, var10);
+      var0.CIHICHRHICROOCOROORRICCICRROHI().bridge$fillGradient$v1_20_0(var13 - 3, var14 - 3, var13 + var4 + 3, var14 - 3 + 1, var9, var9);
+      var0.CIHICHRHICROOCOROORRICCICRROHI().bridge$fillGradient$v1_20_0(var13 - 3, var14 + var15 + 2, var13 + var4 + 3, var14 + var15 + 3, var10, var10);
+      var0.OHICCRROROHOORIOHHOIHIHHIRCOHC(0.0F, 0.0F, 201.0F);
+
+      for (int var11 = 0; var11 < var1.size(); var11++) {
+         String var12 = (String)var1.get(var11);
+         var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO(), var12, var13, var14, -1, true);
+         if (var11 == 0) {
+            var14 += 2;
+         }
+
+         var14 += 10;
+      }
+
+      var0.OHICCRROROHOORIOHHOIHIHHIRCOHC(0.0F, 0.0F, -201.0F);
+   }
+
+   public static void ICOIIRIRRICCHHCCHRIHCHIROCOOHO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, int var4) {
+      if (var3 < var2) {
+         float var5 = var2;
+         var2 = var3;
+         var3 = var5;
+      }
+
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var2 + 1.0F, var1 + 1.0F, var3, var4);
+   }
+
+   public static void RCORHCHCCORHIOICHIHCOOHHHOOHHH(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0) {
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.GL_SMOOTH
+      );
+      var0.COHHCRIOIOOIIIHRCIHIIICHOCCOHH();
+   }
+
+   public static void HRHHIHCRCCIORIOOIIHROOIIRHIOHH(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0) {
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.GL_FLAT
+      );
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float[] var1, float var2, int var3) {
+      if (var1.length >= 4 && var1.length % 4 == 0) {
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var4 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            var2
+         );
+         var4.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(var3);
+
+         for (byte var5 = 0; var5 < var1.length; var5 += 4) {
+            var4.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var1[var5], var1[var5 + 1], 0.0, var1[var5 + 2], var1[var5 + 3], 0.0);
+         }
+
+         var4.end();
+      } else {
+         com.moonsworth.lunar.client.OICHIRCRICRRCCOCCIRIIOCOOHOHCR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+            "Attempting to call drawLines with wrong number of points.", new Object[0]
+         );
+      }
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, int var5, boolean var6
+   ) {
+      if (!var6) {
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var2, var3, var4, var5);
+      } else if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 17) {
+         COOCOOOHIOOOOCHRIRIRORHOHIOCHR var7 = (COOCOOOHIOOOOCHRIRIRORHOHIOCHR)var0.ORORRCIRHORCOHRCRHOHRCHHCCCIRH()
+            .RIRCHOHHRCORHIRHHCORCRHHHIHROR()
+            .orElseThrow();
+         int var8 = Math.round(var1);
+         int var9 = var8 + Math.round(var3);
+         int var10 = Math.round(var2);
+         int var11 = var10 + Math.round(var4);
+         var7.bridge$fill$v1_20_0(var8, var10, var9, var11, var5);
+      } else {
+         throw new RuntimeException("Gui graphics not supported on versions below 1.20");
+      }
+   }
+
+   public static void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, int var5) {
+      float var6 = var1 + var3;
+      float var7 = var2 + var4;
+      var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void ICOIIRIRRICCHHCCHRIHCHIROCOOHO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, int var5) {
+      float var6 = var1 + var3;
+      float var7 = var2 + var4;
+      var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.RCRRHCIOOIRCCCOCIROOHHRHRCCHRR
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void HRIIORRRCCIIHRRIOHOHHIHROCIOHI(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, int var4) {
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var5 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRCCCOROIRORHIOHHHCIOIOOHCHRI
+      );
+      byte var6 = 64;
+      double var7 = (Math.PI * 2) / var6;
+      var0.push();
+      var0.translate(var1, var2, 0.0);
+
+      for (int var9 = 0; var9 < var6; var9++) {
+         double var10 = var9 * var7;
+         double var12 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(-var10);
+         double var14 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(-var10);
+         var10 += var7;
+         double var16 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.IOHORHROICOIIHOCIHCRCCIOHHIHRH(-var10);
+         double var18 = HRHHIHCRCCIORIOOIIHROOIIRHIOHH.sin(-var10);
+         var5.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(0.0, 0.0, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var4).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var5.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var12 * var3, var14 * var3, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var4).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+         var5.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var16 * var3, var18 * var3, 0.0).CCIHRCIHIIRIRCCRORROORHRRRICCC(var4).OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      }
+
+      var0.pop();
+      var5.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+   }
+
+   public static void HRIIORRRCCIIHRRIOHOHHIHROCIOHI(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, int var5) {
+      float var6 = var1 + var3;
+      float var7 = var2 + var4;
+      var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRCCCOROIRORHIOHHHCIOIOOHCHRI
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void OOOIOHCCCRHHIIRHHIORRIOIRORICO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, int var5) {
+      float var6 = var1 + var3;
+      float var7 = var2 + var4;
+      var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.RHHCCROIRIHICICIICIRCHRRCORCRO
+         )
+         .HRICHORICCCRCCHOICIRRHOROORIHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var7, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var6, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, 0.0)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(var5)
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+         );
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, int[] var5) {
+      if (var5.length == 1) {
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var2, var3, var4, var5[0]);
+      } else {
+         var0.push();
+         float var6 = var1 + var3;
+         float var7 = var2 + var4;
+         int[] var8;
+         int[] var9;
+         int[] var10;
+         int[] var11;
+         if (var5.length == 4) {
+            var8 = CHCCRIHCHHCOIOCHICOIIRIRCRRRCC(var5[0]);
+            var9 = CHCCRIHCHHCOIOCHICOIIRIRCRRRCC(var5[1]);
+            var10 = CHCCRIHCHHCOIOCHICOIIRIRCRRRCC(var5[2]);
+            var11 = CHCCRIHCHHCOIOCHICOIIRIRCRRRCC(var5[3]);
+         } else {
+            if (var5.length != 2) {
+               throw new IllegalArgumentException("Invalid color length (" + var5.length + "), requires 2 or 4!");
+            }
+
+            var8 = CHCCRIHCHHCOIOCHICOIIRIRCRRRCC(var5[0]);
+            var9 = CHCCRIHCHHCOIOCHICOIIRIRCRRRCC(var5[1]);
+            var10 = CHCCRIHCHHCOIOCHICOIIRIRCRRRCC(var5[1]);
+            var11 = CHCCRIHCHHCOIOCHICOIIRIRCRRRCC(var5[0]);
+         }
+
+         float var12 = Math.min(var1, var6);
+         float var13 = Math.min(var2, var7);
+         float var14 = Math.max(var1, var6);
+         float var15 = Math.max(var2, var7);
+         var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+               com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+            )
+            .HRICHORICCCRCCHOICIRRHOROORIHI()
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var12, var15, 0.0)
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var8[0], var8[1], var8[2], var8[3])
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var14, var15, 0.0)
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var9[0], var9[1], var9[2], var9[3])
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var12, var13, 0.0)
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var11[0], var11[1], var11[2], var11[3])
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var12, var13, 0.0)
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var11[0], var11[1], var11[2], var11[3])
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var14, var15, 0.0)
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var9[0], var9[1], var9[2], var9[3])
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var14, var13, 0.0)
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var10[0], var10[1], var10[2], var10[3])
+            .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI()
+            .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+               com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+            );
+         var0.pop();
+      }
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int[] var6
+   ) {
+      float var7 = var5 * 2.0F;
+      float var8 = var1 - var7;
+      float var9 = var1;
+      float var10 = var1 + var3;
+      float var11 = var1 + var3 + var7;
+      float var12 = var2 - var7;
+      float var13 = var2;
+      float var14 = var2 + var4;
+      float var15 = var2 + var4 + var7;
+      int[] var16 = var6;
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var17 = var0.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OCCIROHOCRHICIHCIOIIIOCOCIHICH
+      );
+      var17.HRICHORICCCRCCHOICIRRHOROORIHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var8, var12)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var8, var12))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var8, var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var8, var13))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var11, var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var11, var13))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var11, var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var11, var13))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var11, var12)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var11, var12))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var8, var12)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var8, var12))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var8, var14)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var8, var14))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var8, var15)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var8, var15))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var11, var15)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var11, var15))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var11, var15)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var11, var15))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var11, var14)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var11, var14))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var8, var14)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var8, var14))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var8, var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var8, var13))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var8, var14)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var8, var14))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var9, var14)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var9, var14))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var9, var14)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var9, var14))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var9, var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var9, var13))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var8, var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var8, var13))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var10, var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var10, var13))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var10, var14)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var10, var14))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var11, var14)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var11, var14))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var11, var14)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var11, var14))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var11, var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var11, var13))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var10, var13)
+         .CCIHRCIHIIRIRCCRORROORHRRRICCC(CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, var2, var3, var4, var16, var10, var13))
+         .OCHCHHRHHCIIIHRHIROOIHRCIRIHHI();
+      var17.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.BATCHED
+      );
+   }
+
+   public static int CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(float var0, float var1, float var2, float var3, int[] var4, float var5, float var6) {
+      if (var4.length == 1) {
+         return var4[0];
+      } else if (var4.length == 2) {
+         return ROHRORIOICHORHHHCRCIIRRHCCCOIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var4[0], var4[1], (var5 - var0) / var2);
+      } else if (var4.length == 4) {
+         float var7 = (var5 - var0) / var2;
+         float var8 = (var6 - var1) / var3;
+         int var9 = ROHRORIOICHORHHHCRCIIRRHCCCOIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var4[0], var4[1], var7);
+         int var10 = ROHRORIOICHORHHHCRCIIRRHCCCOIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var4[3], var4[2], var7);
+         return ROHRORIOICHORHHHCRCIIRRHCCCOIR.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var9, var10, var8);
+      } else {
+         throw new IllegalArgumentException("Invalid color length (" + var4.length + "), requires 2 or 4!");
+      }
+   }
+
+   private static int[] CHCCRIHCHHCOIOCHICOIIRIRCRRRCC(int var0) {
+      int var1 = var0 >> 24 & 0xFF;
+      int var2 = var0 >> 16 & 0xFF;
+      int var3 = var0 >> 8 & 0xFF;
+      int var4 = var0 & 0xFF;
+      return new int[]{var2, var3, var4, var1};
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int var6, int var7
+   ) {
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var2, var3, var4, var7);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 - var5, var2 - var5, var3 + var5 * 2.0F, var5, var6);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 - var5, var2 + var4, var3 + var5 * 2.0F, var5, var6);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 - var5, var2, var5, var4, var6);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 + var3, var2, var5, var4, var6);
+   }
+
+   public static void CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int var6) {
+      double var7 = var5 - 1.0F;
+      byte var9 = 4;
+      byte var10 = 0;
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var3 - var5 + 1.0F, var2 + var5 - 1.0F, var5, var7, 3.0, var9, var10, var6);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var1 + var3, var2 + var4, var6);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var1 + var3 - var5, var2 - 1.0F, var6);
+      ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var1 + var3, var2 + var5 - 2.0F, var2 + var4, var6);
+   }
+
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0,
+      float var1,
+      float var2,
+      float var3,
+      float var4,
+      float var5,
+      int var6,
+      boolean var7,
+      boolean var8,
+      boolean var9,
+      boolean var10
+   ) {
+      var5 = Math.min(var5, Math.min(var3, var4));
+      float var11 = var5 / 2.0F;
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 + var11, var2, var3 - var11 * 2.0F, var4, var6);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var2 + var11, var11, var4 - var11 * 2.0F, var6);
+      CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 + var3 - var11, var2 + var11, var11, var4 - var11 * 2.0F, var6);
+      if (var7) {
+         CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var11, var2 + var11, var11, 0.0, 2.0, 4.0, 0.0, var6, 10);
+      } else {
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var2, var11, var11, var6);
+      }
+
+      if (var8) {
+         CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var3 - var11, var2 + var11, var11, 0.0, 3.0, 4.0, 0.0, var6, 10);
+      } else {
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 + var3 - var11, var2, var11, var11, var6);
+      }
+
+      if (var9) {
+         CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var11, var2 + var4 - var11, var11, 0.0, 1.0, 4.0, 0.0, var6, 10);
+      } else {
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1, var2 + var4 - var11, var11, var11, var6);
+      }
+
+      if (var10) {
+         CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 + var3 - var11, var2 + var4 - var11, var11, 0.0, 0.0, 4.0, 0.0, var6, 10);
+      } else {
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0, var1 + var3 - var11, var2 + var4 - var11, var11, var11, var6);
+      }
+   }
+
+   public static void ICOIIRIRRICCHHCCHRIHCHIROCOOHO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int var6) {
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var2, var3, var4, var5, var6, true, true, false, false);
+   }
+
+   public static void HRIIORRRCCIIHRRIOHOHHIHROCIOHI(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int var6) {
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var2, var3, var4, var5, var6, true, false, true, false);
+   }
+
+   public static void OOOIOHCCCRHHIIRHHIORRIOIRORICO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int var6) {
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var2, var3, var4, var5, var6, false, false, true, false);
+   }
+
+   public static void CRIHCRIRROOHHOHCCHOCIICHHIRRHR(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int var6) {
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var2, var3, var4, var5, var6, true, true, false, false);
+   }
+
+   public static boolean CRRRHIIOROHIIOHRHHHRHOHIHCROHC(int var0, int var1, int var2, int var3, int var4, int var5) {
+      return var0 >= var2 && var0 <= var4 && var1 >= var3 && var1 <= var5;
+   }
+
+   public static boolean CORIOIOROCIHCHICOCHRROIOCCRICC() {
+      return OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.size() > 0;
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, int var1, int var2, int var3, int var4, float var5, int var6) {
+      if (var0.OICOHIHIOROHRIRIIHCHOCOHHCCHOH()) {
+         var0.ORORRCIRHORCOHRCRHOHRCHHCCCIRH().CIOOHROCRROCCORRIOOORORRCIRIOH();
+      }
+
+      int var7 = var4 - var2;
+      int var8 = var3 - var1;
+      int var9 = var6 - var4;
+      int var10 = (int)(var1 * var5);
+      int var11 = (int)(var9 * var5);
+      int var12 = (int)(var8 * var5);
+      int var13 = (int)(var7 * var5);
+      if (OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.isEmpty()) {
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROHRCOCIOHCROOHCICRRCRHIHHOIOI()
+            .OHICCRROROHOORIOHHOIHIHHIRCOHC(true);
+      } else {
+         int[] var14 = OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.get(OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.size() - 1);
+         int var15 = Math.max(var14[0], var10);
+         int var16 = Math.min(var14[0] + var14[2], var10 + var12);
+         var10 = var15;
+         var12 = var16 - var15;
+         int var17 = Math.max(var14[1], var11);
+         int var18 = Math.min(var14[1] + var14[3], var11 + var13);
+         var11 = var17;
+         var13 = var18 - var17;
+      }
+
+      OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.add(new int[]{var10, var11, var12, var13});
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROHRCOCIOHCROOHCICRRCRHIHHOIOI()
+         .CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var10, var11, var12, var13);
+   }
+
+   public static int[] ORRHOCCIOCCOHRHRRCRHRCROROCIOI(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0) {
+      if (var0.OICOHIHIOROHRIRIIHCHOCOHHCCHOH()) {
+         var0.ORORRCIRHORCOHRCRHOHRCHHCCCIRH().CIOOHROCRROCCORRIOOORORRCIRIOH();
+      }
+
+      int[] var1 = OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.remove(OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.size() - 1);
+      if (OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.isEmpty()) {
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROHRCOCIOHCROOHCICRRCRHIHHOIOI()
+            .OHICCRROROHOORIOHHOIHIHHIRCOHC(false);
+      } else {
+         int[] var2 = OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.get(OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.size() - 1);
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROHRCOCIOHCROOHCICRRCRHIHHOIOI()
+            .CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var2[0], var2[1], var2[2], var2[3]);
+      }
+
+      return var1;
+   }
+
+   public static void CCIHRCIHIIRIRCCRORROORHRRRICCC(int[] var0) {
+      if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 29) {
+         OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getRenderBuffers().bridge$bufferSource().bridge$endBatch();
+      }
+
+      if (OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.isEmpty()) {
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROHRCOCIOHCROOHCICRRCRHIHHOIOI()
+            .OHICCRROROHOORIOHHOIHIHHIRCOHC(true);
+      }
+
+      OOHOHOCRCRHOHCRRIHICCCOHCRIOOH.add(var0);
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.ROHRCOCIOHCROOHCICRRCRHIHHOIOI()
+         .CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var0[0], var0[1], var0[2], var0[3]);
+   }
+
+   public static void RRHICHRIRRRCORIIIOICHIOIROCCRO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, float var3, float var4, float var5, int var6) {
+      OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var2, var3, var4, var5, var6, true, true, true, true);
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2, boolean var3, boolean var4) {
+      var0.push();
+      int var5 = -1;
+      var0.COHHCRIOIOOIIIHRCIHIIICHOCCOHH();
+      if (var3) {
+         var5 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC()
+            .RCORCIHOIIRIHOIROIOCCCCHHOCHHC()
+            .IHHRIHHRIROIICHHCHHRHRHCRRICIR()
+            .IOHIICOIRHIRCIHCIIOORRCRHHRCOC()
+            .HHOOHHCICIICOHRRCORRHIOOCORHII(0.0F);
+      }
+
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, RRHICHRIRRRCORIIIOICHIOIROCCRO.RIOCOIHHHOHRRIRIIHRIRRRRIIOCRC, var1, var2, 107.5F, 16.5F, var5, var4);
+      var0.pop();
+   }
+
+   public static void COCIOCRRHIIRIROIHICIROOIIHCHIR(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, float var1, float var2) {
+      HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OHIHIIRCOOOIRCCIORHIOCICROHICO
+         .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+            var0,
+            "Version " + com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HOIRCRRROIRCHRICROCRCHHHOCOCRC(),
+            10.0,
+            var2 - 16.0F,
+            -1597125171,
+            false,
+            OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 30
+         );
+      CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var0, var1 - 115.0F, var2 - 20.0F, true, OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION >= 30);
+   }
+
+   public static boolean isCtrlKeyDown() {
+      return RHOOCIRCIOICHIOOOCHOIHRRROIIOC.isMacos()
+         ? com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO()
+               .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+                  com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_LCOMMAND
+               )
+            || com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO()
+               .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+                  com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_RCOMMAND
+               )
+         : com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO()
+               .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+                  com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_LCONTROL
+               )
+            || com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO()
+               .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+                  com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_RCONTROL
+               );
+   }
+
+   public static boolean isShiftKeyDown() {
+      return com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO()
+            .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+               com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_LSHIFT
+            )
+         || com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO()
+            .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+               com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_RSHIFT
+            );
+   }
+
+   public static boolean ROHIOCIORHIHOIHIHHOHRHOCIOOCCR() {
+      return com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO()
+            .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+               com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_LMENU
+            )
+         || com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO()
+            .CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+               com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_RMENU
+            );
+   }
+
+   public boolean HOCHIIRIOIRORCHIRHCOORORCIOCHR() {
+      return false;
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0, int var1, int var2, int var3, float var4) {
+      com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+         var0, var1, var2, var3 + var4
+      );
+   }
+
+   public static boolean CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(int var0, int var1, int var2, int var3, int var4, int var5) {
+      return OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(var0, var1, var2, var3, var4, var5);
+   }
+
+   public static boolean OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(float var0, float var1, float var2, float var3, float var4, float var5) {
+      return var0 > var2 && var0 < var2 + var4 && var1 > var3 && var1 < var3 + var5;
+   }
+
+   public static Point HHRORCOIORCORROCIRORIIOROOCOHC(int var0, int var1) {
+      return new Point(
+         var0 * CCHCHCIIHRRIIIOIHORROORCOOCRHI.getScaledWidth() / OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$displayWidth(),
+         CCHCHCIIHRRIIIOIHORROORCOOCRHI.getScaledHeight()
+            - var1 * CCHCHCIIHRRIIIOIHORROORCOOCRHI.getScaledHeight() / OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$displayHeight()
+            - 1
+      );
+   }
+
+   public static Point ORHOHOICRICHRORIOCRHOHOICIOHOR() {
+      return HHRORCOIORCORROCIRORIIOROOCOHC(
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIROCHRHRCOOIIRIOROIOICOOHHORH().getX(),
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIROCHRHRCOOIIRIOROIOICOOHHORH().getY()
+      );
+   }
+
+   public void handleMouseInput() {
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var0,
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var1,
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ROHRORIOICHORHHHCRCIIRRHCCCOIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO var2,
+      int var3
+   ) {
+      int var4 = var1.bridge$getGuiLeft() + var2.bridge$getXDisplayPosition();
+      int var5 = var1.bridge$getGuiTop() + var2.bridge$getYDisplayPosition();
+      var0.push();
+      var0.OHICCRROROHOORIOHHOIHIHHIRCOHC(0.0F, 0.0F, 10.001F);
+      var0.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var4, var5, var4 + 16, var5 + 16, var3);
+      var0.pop();
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var0,
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var1,
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ROHRORIOICHORHHHCRCIIRRHCCCOIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO var2,
+      TextComponent var3
+   ) {
+      int var4 = var1.bridge$getGuiLeft() + var2.bridge$getXDisplayPosition() + 8;
+      int var5 = var1.bridge$getGuiTop() + var2.bridge$getYDisplayPosition() + 5;
+      var0.push();
+      var0.OHICCRROROHOORIOHHOIHIHHIRCOHC(0.0F, 0.0F, 301.0F);
+      var0.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(OCCCRIOCCCOCOHHROCOICRIIHCICIC.HCICROIRIRHCCICIHROOIHRHHRCORO(), var3, var4, var5, -1, true);
+      var0.pop();
+   }
+
+   public Optional<String> IOCCCCHCCRCROCHROIRCHCHHHRIOHC() {
+      return Optional.of("LCUI " + this.HRRCOORRIHHROCIIRCRRHOIOOORCOH());
+   }
+
+   public String HRRCOORRIHHROCIIRCRRHOIOOORCOH() {
+      return this.getLanguagePath();
+   }
+
+   public static Optional<ModBrowserScreen> HHIRCCHOCCCOOHORHICROIIIOOIHOH() {
+      if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getCurrentScreen() instanceof CORCRIRHROCICICHRHCIRCIHRHCIIO var0) {
+         CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var5 = var0.HOCOICHCHHHCIOHCIIIOOCCRHOHCCO();
+         if (var5 instanceof ModBrowserScreen var6) {
+            return Optional.of(var6);
+         }
+
+         if (var5 instanceof MenuBackgroundScreen var2 && var2.IRRCOROOROOHCCIRRICCRHRHOCROCO() instanceof ModBrowserScreen var3) {
+            return Optional.of(var3);
+         }
+      }
+
+      return Optional.empty();
+   }
+
+   public static float CCOICHHORHHIHOCCROHHOHORCOOCII(float var0) {
+      return HRHHIHCRCCIORIOOIIHROOIIRHIOHH(var0, CHRCIRCOIORRHHICIORRIORROOCCHR());
+   }
+
+   public static double IIOCHICCOCIOOHOOIRIROHRHHIOIHH(double var0) {
+      return ROHRORIOICHORHHHCRCIIRRHCCCOIR(var0, CHRCIRCOIORRHHICIORRIORROOCCHR());
+   }
+
+   public static float HRHHIHCRCCIORIOOIIHROOIIRHIOHH(float var0, float var1) {
+      return Math.round(var0 * var1) / var1;
+   }
+
+   public static double ROHRORIOICHORHHHCRCIIRRHCCCOIR(double var0, double var2) {
+      return Math.round(var0 * var2) / var2;
+   }
+
+   public static String CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH var0) {
+      String var1 = var0.ORHHCRHCCHCRRCCCOHHHRCRHHOCRCR().getName();
+      boolean var2 = var0.HHOIHOHCROHOCIHORICHHCOCRCROII() || var0.CRHCRRIIIRIIIRORCIRRRROCHHRRRO() || var0.RHCRIIICHRROORIIHROROORORCHROI();
+      String var3 = var0.HHOIHOHCROHOCIHORICHHCOCRCROII() ? "ALT" : (var0.CRHCRRIIIRIIIRORCIRRRROCHHRRRO() ? "SHIFT" : "CTRL");
+      return var2 ? var3 + " + " + var1 : var1;
+   }
+
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var0,
+      String var1,
+      com.moonsworth.lunar.client.COIRICIRIIORIRCORHOHICHOHHHRHO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var2,
+      com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH var3,
+      com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var4,
+      float var5,
+      float var6,
+      boolean var7,
+      int var8,
+      int var9,
+      int var10
+   ) {
+      String var11 = var3.ORHHCRHCCHCRRCCCOHHHRCRHHOCRCR().getName();
+      boolean var12 = var3.HHOIHOHCROHOCIHORICHHCOCRCROII() || var3.CRHCRRIIIRIIIRORCIRRRROCHHRRRO() || var3.RHCRIIICHRROORIIHROROORORCHROI();
+      String var13 = var3.HHOIHOHCROHOCIHORICHHCOCRCROII() ? "ALT" : (var3.CRHCRRIIIRIIIRORCIRRRROCHHRRRO() ? "SHIFT" : "CTRL");
+      String var14 = var2.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, new Object[]{"$0"});
+      String[] var15 = var14.split("\\$0");
+      String var16 = var14.replace("$0", var12 ? "  " + var13 + " + " + var11 + "  " : "  " + var11 + "  ");
+      float var17 = var4.HRHCHCIOHHHHHOOHRCHIIOCCCIRIOR(var16);
+      float var18 = var4.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var15[0], var5 - (var7 ? var17 / 2.0F : 0.0F), var6, var8);
+      float var19 = var4.HRHCHCIOHHHHHOOHRCHIIOCCCIRIOR(" ");
+      if (var12) {
+         float var20 = var4.HRHCHCIOHHHHHOOHRCHIIOCCCIRIOR(var13);
+         RRHICHRIRRRCORIIIOICHIOIROCCRO(
+            var0, var18 + var19 + 1.0F, var6, var20 + 2.0F, var4.ROCHCRIHORRCCRCIICOCRIHIOOORRO().getSize() / 2.0F + 2.0F, 4.0F, var10
+         );
+         var18 = var4.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, "  " + var13 + " ", var18, var6, var9);
+         var18 = var4.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, " + ", var18, var6, var10);
+      } else {
+         var18 += var19;
+      }
+
+      float var24 = var4.HRHCHCIOHHHHHOOHRCHIIOCCCIRIOR(var11);
+      RRHICHRIRRRCORIIIOICHIOIROCCRO(var0, var18 + var19 - 1.0F, var6, var24 + 2.0F, var4.ROCHCRIHORRCCRCIICOCRIHIOOORRO().getSize() / 2.0F + 2.0F, 4.0F, var10);
+      var18 = var4.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, " " + var11 + "  ", var18, var6, var9);
+      var4.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var0, var15[1], var18, var6, var8);
+   }
+
+   public boolean doesGuiPauseGame() {
+      return true;
+   }
+
+   protected LinkedHashSet<GuiComponent> CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(GuiComponent... var1) {
+      LinkedHashSet var2 = Sets.newLinkedHashSet();
+      var2.addAll(Arrays.asList(var1));
+      return var2;
+   }
+
+   public boolean CROCCRRRHRROCIRCCRHHRIOROCOCOI() {
+      for (GuiComponent var2 : this.CCCICCRHORIRCCORRRCIHCIOIICOII) {
+         if (var2 instanceof EditingState var3 && var3.isEditing()) {
+            return true;
+         }
+      }
+
+      return false;
+   }
+
+   public static void RRRRCHORIRIOOHCOIIOHIRIHRRRCRI() {
+      HHIRCCHOCCCOOHORHICROIIIOOIHOH().ifPresent(var0 -> {
+         if (var0.HHOROCIIICIOICHICIRIRCORROIHIR().HHCHICIRCRIHCORHRIICIRROHIOCCO() instanceof ModuleSettingsPanel var1) {
+            var1.CCCICCRHORIRCCORRRCIHCIOIICOII.clear();
+            var1.buildModuleOptionRows();
+         }
+      });
+   }
+
+   public static void IHRRIIOOHOIHIHIHCHOHIIRHRRCRIR() {
+      HHIRCCHOCCCOOHORHICROIIIOOIHOH().ifPresent(var0 -> {
+         if (var0.HHOROCIIICIOICHICIRIRCORROIHIR().HHCHICIRCRIHCORHRIICIRROHIOCCO() instanceof ModuleSettingsPanel var1) {
+            var1.rebuildModuleOptionRows();
+            var1.IIIRCROHRCIHRRHCOCROHOOOOCHHCC();
+         }
+      });
+   }
+
+   @Generated
+   public static void CCHHCOOCCCIHHHOOIHHOHHOROOIOHI(boolean var0) {
+      OROROOCROIRIHHCRHIHIHCHIOROROR = var0;
+   }
+
+   @Generated
+   public void OOIROCIOIHOIOHCHROIRHCORRCIOOO(boolean var1) {
+      this.ROOHIHCRRHCIRIIIHHORIORORIIHIC = var1;
+   }
+
+   @Generated
+   public int getWidth() {
+      return this.width;
+   }
+
+   @Generated
+   public int getHeight() {
+      return this.height;
+   }
+
+   @Generated
+   public List<GuiComponent> OHCOCCHIHOHHICHOOIICIOHRCHOHIH() {
+      return this.CCCICCRHORIRCCORRRCIHCIOIICOII;
+   }
+
+   @Generated
+   public void CCIOOIIHCICRRIRHCOHCOIOCORRIRC(List<GuiComponent> var1) {
+      this.CCCICCRHORIRCCORRRCIHCIOIICOII = var1;
+   }
+
+   @Generated
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(IICICHCOORCHOCOHHHRIICIRCOOROC var0) {
+      CCHCHCIIHRRIIIOIHORROORCOOCRHI = var0;
+   }
+
+   @Generated
+   public static IICICHCOORCHOCOHHHRIICIRCOOROC IROICCOROICCRCOCCOHHHRORCHRIRR() {
+      return CCHCHCIIHRRIIIOIHORROORCOOCRHI;
+   }
+}

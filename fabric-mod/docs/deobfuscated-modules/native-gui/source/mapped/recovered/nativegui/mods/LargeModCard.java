@@ -1,0 +1,136 @@
+package recovered.nativegui.mods;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OHICCRROROHOORIOHHOIHIHHIRCOHC;
+import com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.OOOIOHCCCRHHIIRHHIORRIOIRORICO;
+import com.moonsworth.lunar.client.ORHHHIOORROROCCHCIRHHCIHHHIHRC.CRHICOOOCRHRIIHHOHHCRHICHIHROC;
+import recovered.nativegui.base.GuiComponent;
+import recovered.nativegui.base.NativeScreenAndDraw;
+import recovered.nativegui.options.BooleanOption;
+import recovered.nativegui.shell.ModBrowserShell;
+
+public class LargeModCard extends CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC<CRRRHIIOROHIIOHRHHHRHOHIHCROHC> {
+   public static final float CCHHORHIOIIIIRHCRRIOCHCOOICCIO = 112.0F;
+   public static final float HRRRRCCRIIRCCHOHHORROHROHHIHOR = 115.0F;
+   private final ModEnabledButton CHOCHRRHHHIIOORIHIROOOHCRIHICR;
+   private final ModOptionsButton HCHHOCCHOCCIHRHHHCHRICHIICIRII;
+   private final OOCOIOIHCHOOHHROIHHRIRHIOCCOHO IORHHCHCHRIOOORCCOOOICHCHOOCCH = new OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(542594903, 1348953959);
+
+   public LargeModCard(GuiComponent var1, ModBrowserShell var2, CRRRHIIOROHIIOHRHHHRHOHIHCROHC var3) {
+      super(var1, var3);
+      this.CHRCRHIHIIIHCRIHHOHHCCCHHHICOC(115.0F);
+      this.IICICHCOORCHOCOHHHRIICIRCOOROC(112.0F);
+      com.moonsworth.lunar.client.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC var4 = (com.moonsworth.lunar.client.COOCOOOHIOOOOCHRIRIRORHOHIOCHR.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC)var3.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(
+         CRHICOOOCRHRIIHHOHHCRHICHIHROC.RIOIHCHHHRIHRCOOHCICOCOOHRIORI
+      );
+      BooleanOption var5 = var3.CORCRIRHROCICICHRHCIRCIHRHCIIO(CRHICOOOCRHRIIHHOHHCRHICHIHROC.RCCICIHRCHHHCHRCOHHCRROCOHROOR)
+         .<BooleanOption>flatMap(OHICCRROROHOORIOHHOIHIHHIRCOHC::CIRHCRCOOHRICHHIIRRRICIRRRICHH)
+         .orElse(null);
+      OOOIOHCCCRHHIIRHHIORRIOIRORICO var6 = (OOOIOHCCCRHHIIRHHIORRIOIRORICO)var3.HRHHIHCRCCIORIOOIIHROOIIRHIOHH(
+         CRHICOOOCRHRIIHHOHHCRHICHIHROC.ROCOCICIOIIIRHRHOHRRHROORROOHC
+      );
+      this.CHOCHRRHHHIIOORIHIROOOHCRIHICR = new ModEnabledButton(
+         this,
+         var5,
+         var6 != null ? var6.getName() : var3.getId(),
+         var4 == null ? null : (Boolean)var4.IHOORRIHIRHRHOIOOOICHRCOIHIIRH().orElse(null),
+         var4 == null ? null : var4.IRHHORRHICRCCCHRCRHRCRIROIRCHH()
+      );
+      this.HCHHOCCHOCCIHRHHHCHRICHIICIRII = new ModOptionsButton(this, var2, var3);
+      this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         (var1x, var2x, var3x) -> {
+            if (this.CHOCHRRHHHIIOORIHIROOOHCRIHICR.containsPointer(var1x, var2x)) {
+               return this.CHOCHRRHHHIIOORIHIROOOHCRIHICR.dispatchPrimaryInput(var1x, var2x, var3x);
+            }
+
+            if (this.HCHHOCCHOCCIHRHHHCHRICHIICIRII.containsPointer(var1x, var2x)) {
+               CRIHCRIRROOHHOHCCHOCIICHHIRRHR var4x = (CRIHCRIRROOHHOHCCHOCIICHHIRRHR)this.CRRIIORRCORIOIOIOIRHOCIRHHIOHR
+                  .HRHHIHCRCCIORIOOIIHROOIIRHIOHH(CRHICOOOCRHRIIHHOHHCRHICHIHROC.HHHICHCORHRRIOCOHCCHICCRRCIRCO);
+               if (var4x != null) {
+                  var4x.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR(System.currentTimeMillis());
+               }
+
+               return this.HCHHOCCHOCCIHRHHHCHRICHIICIRII.dispatchPrimaryInput(var1x, var2x, var3x);
+            } else {
+               return false;
+            }
+         }
+      );
+   }
+
+   @Override
+   public void update() {
+   }
+
+   @Override
+   public void setBounds(float var1, float var2, float var3, float var4) {
+      super.setBounds(var1, var2, var3, var4);
+      this.CHOCHRRHHHIIOORIHIROOOHCRIHICR.setBounds(var1, var2 + var4 - 20.0F, var3, 20.0F);
+      this.HCHHOCCHOCCIHRHHHCHRICHIICIRII.setBounds(var1, var2 + var4 - 40.0F, var3, 20.0F);
+   }
+
+   @Override
+   public void renderComponent(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var1, float var2, float var3, boolean var4) {
+      NativeScreenAndDraw.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         var1,
+         this.x,
+         this.y,
+         this.width,
+         this.height,
+         6.0F,
+         0,
+         0,
+         this.IORHHCHCHRIOOORCCOOOICHCHOOCCH.OHCOOCHRIORIROIHHCOOIRRCCHOCOC(var4 && this.containsPointer(var2, var3))
+      );
+      NativeScreenAndDraw.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var1, this.x, this.y, this.width, this.height, 6.0F, 551740130);
+      OOOIOHCCCRHHIIRHHIORRIOIRORICO var5 = (OOOIOHCCCRHHIIRHHIORRIOIRORICO)this.CRRIIORRCORIOIOIOIRHOCIRHHIOHR
+         .HRHHIHCRCCIORIOOIIHROOIIRHIOHH(CRHICOOOCRHRIIHHOHHCRHICHIHROC.ROCOCICIOIIIRHRHOHRRHROORROOHC);
+      String var6 = var5 != null ? var5.getName() : this.CRRIIORRCORIOIOIOIRHOCIRHHIOHR.getId();
+      CRIHCRIRROOHHOHCCHOCIICHHIRRHR var7 = (CRIHCRIRROOHHOHCCHOCIICHHIRRHR)this.CRRIIORRCORIOIOIOIRHOCIRHHIOHR
+         .HRHHIHCRCCIORIOOIIHROOIIRHIOHH(CRHICOOOCRHRIIHHOHHCRHICHIHROC.HHHICHCORHRRIOCOHCCHICCRRCIRCO);
+      if (var7 != null) {
+         HHHIHHHCCHIORIOORIHOICHOORCOOR var8 = var7.ROICHIRIIROOHOICCRHIRIHOCRRROC();
+         if (var8 != null) {
+            NativeScreenAndDraw.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+               var1, var8, this.x + this.width / 2.0F - 13.0F, this.y + this.height / 2.0F - 40.0F, 26.0F, 26.0F, -637534209
+            );
+         } else {
+            var7.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, this.x, this.y, this.width, this.height / 2.0F, var2, var3, var4);
+         }
+
+         if (var5 != null
+            && var5.HIIHCIRCRCCIIIOOCICIICRCRCRCCR()
+               .contains(com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CCCOOICOOIOICHROCRIHHCOORHCORH)
+            && !var7.OCIRHOROCOHIICRCORROCRRHIICICO()) {
+            float var9 = HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOIOCRHRIHRCOROCCIIOIHCIRROCOH().HRHCHCIOHHHHHOOHRCHIIOCCCIRIOR(var6);
+            HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OIOCIIHCCRCCOIHICOORHCHCRCIRHR()
+               .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(
+                  var1,
+                  this.ICOIIRIRRICCHHCCHRIHCHIROCOOHO("new", new Object[0]).toUpperCase(),
+                  this.x + this.width / 2.0F + var9 / 2.0F,
+                  this.y + this.height / 2.0F - 8.0F,
+                  -1879104990
+               );
+         }
+      }
+
+      HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOIOCRHRIHRCOROCCIIOIHCIRROCOH()
+         .HRIIORRRCCIIHRRIOHOHHIHROCIOHI(var1, var6, this.x + this.width / 2.0F, this.y + this.height / 2.0F - 3.0F, -8487555);
+      this.HCHHOCCHOCCIHRHHHCHRICHIICIRII.renderComponent(var1, var2, var3, var4);
+      this.CHOCHRRHHHIIOORIHIROOOHCRIHICR.renderComponent(var1, var2, var3, var4);
+   }
+
+   @Override
+   public void onTypedKey(char var1, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var2) {
+   }
+
+   @Override
+   public void close() {
+   }
+}

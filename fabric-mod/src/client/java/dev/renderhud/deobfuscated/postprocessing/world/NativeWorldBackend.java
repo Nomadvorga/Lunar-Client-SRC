@@ -121,11 +121,14 @@ final class NativeWorldBackend {
                 }
                 public void close() {
                     drawLines(vertices, matrices.peek().getPositionMatrix(), width);
+                    if (dev.renderhud.deobfuscated.evidence.ModuleEvidence.enabled()) chunkColors.put(pass,
+                            vertices.stream().map(Segment::color).collect(java.util.stream.Collectors.toSet()));
                     lines += vertices.size();
                 }
             };
         }
     }
+    static final java.util.Map<ChunkBorders.Pass, java.util.Set<Integer>> chunkColors = new java.util.EnumMap<>(ChunkBorders.Pass.class);
     private static int rgba(ChunkBorders.Rgba value) {
         return (int) (value.alpha() * 255) << 24 | (int) (value.red() * 255) << 16
                 | (int) (value.green() * 255) << 8 | (int) (value.blue() * 255);

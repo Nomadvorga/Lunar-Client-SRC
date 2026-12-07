@@ -191,6 +191,16 @@ public final class ModuleEvidence {
                 for (Consumer<Plan> contributor : List.copyOf(CONTRIBUTORS)) contributor.accept(plan);
                 catalogCoverage = CatalogCoverage.inspect(plan);
                 plan.checkBehaviorCoverage();
+                String selected = System.getProperty("renderhud.evidence.scenePrefixes", "");
+                if (!selected.isBlank()) {
+                    List<String> prefixes = java.util.Arrays.stream(selected.split(",")).map(String::strip)
+                            .filter(value -> !value.isEmpty()).toList();
+                    for (String prefix : prefixes) if (plan.scenes.stream().noneMatch(scene -> scene.id.startsWith(prefix)))
+                        throw new IllegalArgumentException("No evidence scene matches " + prefix);
+                    plan.scenes.removeIf(scene -> !scene.id.equals("001-world-fixture")
+                            && prefixes.stream().noneMatch(scene.id::startsWith));
+                    plan.blocked("all-modules", "selected scene run", "This run executes only scene prefixes: " + selected);
+                }
                 plan.sealed = true;
                 writeResult(false);
                 phase = 4;
@@ -294,6 +304,7 @@ public final class ModuleEvidence {
         result.add("assertions", assertions); result.add("scenes", results);
         result.add("catalogCoverage", catalogCoverage);
         result.addProperty("artifactSha256", artifactSha256);
+        result.addProperty("scenePrefixes", System.getProperty("renderhud.evidence.scenePrefixes", ""));
         result.add("blockers", new com.google.gson.Gson().toJsonTree(plan.blockers));
         if (fatal != null) result.addProperty("failure", fatal);
         if (failureScreenshot != null) result.add("failureScreenshot", failureScreenshot);

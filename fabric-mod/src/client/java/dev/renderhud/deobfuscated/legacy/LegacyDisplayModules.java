@@ -55,6 +55,7 @@ public final class LegacyDisplayModules {
     public static Crosshair crosshair() { return CROSSHAIR; }
     public static Keystrokes keystrokes() { return KeystrokesBridge.instance().module(); }
     public static Cooldowns cooldowns() { return COOLDOWNS; }
+    static Cooldowns.ItemRegistry cooldownItems() { return ITEMS; }
     static ItemStack nativeStack(Armorstatus.Stack stack) { return STACKS.getOrDefault(stack, ItemStack.EMPTY); }
     static Map<String, Object> map(JsonObject value) { return JSON.fromJson(value, new TypeToken<Map<String, Object>>() {}.getType()); }
 

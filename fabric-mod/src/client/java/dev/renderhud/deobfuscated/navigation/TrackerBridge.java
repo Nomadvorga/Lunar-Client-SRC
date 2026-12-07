@@ -3,6 +3,7 @@ package dev.renderhud.deobfuscated.navigation;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import dev.lunarmodules.modules.itemtracker.ItemTracker;
+import dev.renderhud.deobfuscated.editor.PortableHudEditor;
 import dev.renderhud.inventorypack.render.PortableDrawContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -54,5 +55,19 @@ final class TrackerBridge extends NavigationBridge {
         }) {
             owner.render(canvas, context.getScaledWindowWidth(), context.getScaledWindowHeight(), false);
         }
+    }
+    @Override public PortableHudEditor hudEditor() {
+        var hud = owner.hud();
+        var binding = PortableHudEditor.binding(
+                () -> new PortableHudEditor.State(hud.anchor, hud.x, hud.y, hud.scale, enabled()),
+                (anchor, x, y) -> { hud.anchor = anchor; hud.x = x; hud.y = y; },
+                value -> hud.scale = value, this::enabled);
+        return (client, context, counter) -> {
+            if (client.player == null || !enabled()) return List.of();
+            try (var canvas = new PortableDrawContext(context)) {
+                var placement = owner.render(canvas, context.getScaledWindowWidth(), context.getScaledWindowHeight(), true);
+                return PortableHudEditor.painted("hud", placement, binding);
+            }
+        };
     }
 }

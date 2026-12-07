@@ -1,0 +1,10 @@
+package com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import java.util.List;
+import recovered.nativegui.widgets.OptionRow;
+
+public interface COOCOOOHIOOOOCHRIRIRORHOHIOCHR {
+   List<OptionRow<?>> ICHCCIHRRRICCCRIHCHIIRICHCIOOI();
+
+   boolean HRHOOHOHROORIOHOIIIOORHCCHCRCR();
+}

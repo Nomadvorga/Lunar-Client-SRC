@@ -1,0 +1,702 @@
+{
+  "required": 85,
+  "nativeOwners": 99,
+  "importedOwners": 85,
+  "additionalChildParents": {
+    "hypixel-bedwars-resources": "hypixel-bedwars",
+    "hypixel-bedwars-upgrades": "hypixel-bedwars",
+    "hypixel-bedwars-height-limit": "hypixel-bedwars",
+    "hypixel-tps": "hypixel-mod",
+    "pvp-info-projectile": "pvp-info",
+    "slot-binding": "inventory-mod",
+    "hypixel-bedwars-stats": "hypixel-bedwars",
+    "slot-locking": "inventory-mod",
+    "hypixel-bedwars-team": "hypixel-bedwars",
+    "inventory-hud": "inventory-mod",
+    "hypixel-bedwars-timers": "hypixel-bedwars",
+    "pvp-info-melee": "pvp-info",
+    "pvp-info-health": "pvp-info",
+    "inventory-search": "inventory-mod"
+  },
+  "owners": [
+    {
+      "id": "potion-effects",
+      "owner": "dev.renderhud.deobfuscated.hud.AdditionalHudModules$PotionBridge",
+      "sourceId": "POTION_EFFECTS",
+      "boundary": "Native status-effect IDs are mapped explicitly to recovered exclusion IDs. Native inventory and HUD icon suppression are supplied by targeted mixins; original font/pixel equivalence is unproved.",
+      "actions": 0
+    },
+    {
+      "id": "saturation",
+      "owner": "dev.renderhud.deobfuscated.hud.AdditionalHudModules$SaturationBridge",
+      "sourceId": "SATURATION",
+      "boundary": "Live food/consumable components, harmful-effect detection, food tooltip and numeric child are adapted. Apollo/Skyblock overrides are absent; original RNG/font/pixels are unproved.",
+      "actions": 0
+    },
+    {
+      "id": "totem-counter",
+      "owner": "dev.renderhud.deobfuscated.hud.AdditionalHudModules$TotemBridge",
+      "sourceId": "TOTEM_COUNTER",
+      "boundary": "Live inventory count, entity-status 35 pop events and reset key are adapted. Name/tab decoration is composed by the interface HUD adapter; original font/pixel equivalence is unproved.",
+      "actions": 2
+    },
+    {
+      "id": "horse-stats",
+      "owner": "dev.renderhud.deobfuscated.hud.AdditionalHudModules$HorseBridge",
+      "sourceId": "HORSE_STATS",
+      "boundary": "HorseScreen tail hook supplies native horse attributes and recovered speed/jump conversion; native stat icons/font still need original-client visual comparison.",
+      "actions": 0
+    },
+    {
+      "id": "stopwatch",
+      "owner": "dev.renderhud.deobfuscated.hud.AdditionalHudModules$StopwatchBridge",
+      "sourceId": "STOPWATCH",
+      "boundary": "Source timers/stopwatches, child editors, keyboard dispatch, titles, sound/chat and asynchronous system-tray notifications are adapted. Desktop notifications require a supported non-headless AWT desktop; original notification UI/font equivalence is unproved.",
+      "actions": 1
+    },
+    {
+      "id": "keystrokes",
+      "owner": "dev.renderhud.deobfuscated.hud.KeystrokesBridge",
+      "sourceId": "KEYSTROKES",
+      "boundary": "Physical rebound keyboard/mouse inputs, live CPS, all nineteen recovered animations, player skin/hat and source persistence are adapted. Original key-name enum and native font equivalence remain boundaries.",
+      "actions": 1
+    },
+    {
+      "id": "item-counter",
+      "owner": "dev.renderhud.deobfuscated.hud.AdditionalHudModules$CounterBridge",
+      "sourceId": "ITEM_COUNTER",
+      "boundary": "Live main/armor/offhand inventory, registered item identities and potion descriptors. Legacy potion damage catalogs are retained but do not substitute for modern components. Counted-item and child editor use source save/load operations.",
+      "actions": 1
+    },
+    {
+      "id": "fps",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyHudModules$TextBridge",
+      "sourceId": "FPS",
+      "boundary": "Native live inputs and actual portable value/layout/render policy. Rewind/Apollo and original font/pixel equivalence are unavailable.",
+      "actions": 0
+    },
+    {
+      "id": "clock",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyHudModules$ClockBridge",
+      "sourceId": "CLOCK",
+      "boundary": "Portable event-updated clock with private option callbacks; Fabric supplies one timer event per second. Original dispatcher cadence is unverified.",
+      "actions": 2
+    },
+    {
+      "id": "memory",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyHudModules$TextBridge",
+      "sourceId": "MEMORY",
+      "boundary": "Native live inputs and actual portable value/layout/render policy. Rewind/Apollo and original font/pixel equivalence are unavailable.",
+      "actions": 0
+    },
+    {
+      "id": "day-counter",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyHudModules$TextBridge",
+      "sourceId": "DAY_COUNTER",
+      "boundary": "Native live inputs and actual portable value/layout/render policy. Rewind/Apollo and original font/pixel equivalence are unavailable.",
+      "actions": 0
+    },
+    {
+      "id": "playtime",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyHudModules$TextBridge",
+      "sourceId": "PLAYTIME",
+      "boundary": "Native live inputs and actual portable value/layout/render policy. Rewind/Apollo and original font/pixel equivalence are unavailable.",
+      "actions": 0
+    },
+    {
+      "id": "cps",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyHudModules$CpsBridge",
+      "sourceId": "CPS",
+      "boundary": "Native live inputs and actual portable value/layout/render policy. Rewind/Apollo and original font/pixel equivalence are unavailable.",
+      "actions": 1
+    },
+    {
+      "id": "combo",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyHudModules$TextBridge",
+      "sourceId": "COMBO",
+      "boundary": "Portable identity-based player status and hurt/timeout policies. Native entity wrappers keep identity until removal/disconnect. Fabric supplies one timer event per second; original dispatcher cadence is unverified.",
+      "actions": 0
+    },
+    {
+      "id": "reach-display",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyHudModules$TextBridge",
+      "sourceId": "REACH_DISPLAY",
+      "boundary": "Portable pre-attack/status-2 confirmation/timeout and HUD. Native entity-status and player-model tint mixins are configured; source renderPlayerHighlight selects the actual pointed player. Native RGB tint composition retains model alpha; original GPU/pixel equivalence and live multiplayer behavior are unverified.",
+      "actions": 0
+    },
+    {
+      "id": "momentum",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyHudModules$MomentumBridge",
+      "sourceId": "MOMENTUM",
+      "boundary": "Native live inputs and actual portable value/layout/render policy. Rewind/Apollo and original font/pixel equivalence are unavailable.",
+      "actions": 1
+    },
+    {
+      "id": "ping",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyHudModules$PingBridge",
+      "sourceId": "PING",
+      "boundary": "Portable sampling, HUD, icon bars and primary-player nametag composition are connected. Populated multiplayer latency/nametag evidence remains unexecuted. Rewind/Apollo are absent.",
+      "actions": 0
+    },
+    {
+      "id": "server-address",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyHudModules$ServerBridge",
+      "sourceId": "SERVER_ADDRESS",
+      "boundary": "Portable address/icon lifecycle and painter. No Realms hosted-world owner or replay interception service is supplied.",
+      "actions": 0
+    },
+    {
+      "id": "time-changer",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyCameraModules$TimeBridge",
+      "sourceId": "TIME_CHANGER",
+      "boundary": "Portable tick/key/time/real-time/horizon/sky policies. Native client properties have no immediate/smoothed setter distinction. Version-28 disable leaves the last applied local time until vanilla advances or updates it; server game time is preserved.",
+      "actions": 0
+    },
+    {
+      "id": "zoom",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyCameraModules$ZoomBridge",
+      "sourceId": "ZOOM",
+      "boundary": "Portable key/toggle/smoothing/FOV/scroll lifecycle. Vanilla has no native zoom key or external zoom owner. Applying cameraSensitivity to native mouse deltas is adapter policy; Rewind recording/playback is absent.",
+      "actions": 3
+    },
+    {
+      "id": "lighting",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyCameraModules$LightingBridge",
+      "sourceId": "LIGHTING",
+      "boundary": "Portable gamma/fullbright/key policy with a native lightmap override layer. Optional Iris status/disable uses the existing integration and verifies success. The unnamed recovered warning-version predicate is unsupplied; vanilla actionbar duration differs from the original notification manager.",
+      "actions": 0
+    },
+    {
+      "id": "coordinates",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyDisplayModules$CoordinatesBridge",
+      "sourceId": "COORDINATES",
+      "boundary": "Portable aggregate/six-child painter, native player/minY/chunk counts/biome and clipboard. Missing recovered biome preset colors use the configured biome text color. copyCoords numeric key dispatch still needs a recovered ordinal-to-key contract; the Copy action is active.",
+      "actions": 2
+    },
+    {
+      "id": "direction-hud",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyDisplayModules$DirectionBridge",
+      "sourceId": "DIRECTION_HUD",
+      "boundary": "All four portable compass painters use native yaw and imported textures. Waypoint/team/external categories are explicitly disabled until their owning runtime supplies a marker snapshot.",
+      "actions": 0
+    },
+    {
+      "id": "armor-status",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyDisplayModules$ArmorBridge",
+      "sourceId": "ARMORSTATUS",
+      "boundary": "Portable group/slot/protection painters with native component-preserving item copies and enchantments. Armor material/toughness map vanilla equipment identities; custom attribute-component toughness overrides and original legacy GL equivalence are unproved.",
+      "actions": 0
+    },
+    {
+      "id": "cooldowns",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyDisplayModules$CooldownsBridge",
+      "sourceId": "COOLDOWNS",
+      "boundary": "Portable entry store/expiry/ring/item/texture painters. Native callers can add typed entries via cooldowns(); no Apollo receiver or original numeric item-ID mapping is supplied.",
+      "actions": 0
+    },
+    {
+      "id": "crosshair",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyDisplayModules$CrosshairBridge",
+      "sourceId": "CROSSHAIR",
+      "boundary": "All three source crosshair children, bitmap/preset/simple generation, outline worker, health/bow/attack scale and native invert blend. Friendship uses vanilla scoreboard teams; no Lunar friend service is available. Native vanilla crosshair cancellation must use denyVanillaCrosshair().",
+      "actions": 3
+    },
+    {
+      "id": "f3-display",
+      "owner": "dev.renderhud.deobfuscated.legacy.LegacyDebugBridge",
+      "sourceId": "F3_DISPLAY",
+      "boundary": "Portable F3 child graph, target properties/tags, two-pass painting, animations and charts. Native profiler capture requires the profiler access mixin and vanilla profiler collection. Ping charts sample player-list latency each tick. Bandwidth byte hooks and proprietary Lunar Resources/Turbo/JIT rows are absent; no bandwidth chart is installed by default.",
+      "actions": 164
+    },
+    {
+      "id": "3d-skins",
+      "owner": "dev.renderhud.deobfuscated.model.ModelModules$1",
+      "sourceId": "3D_SKINS",
+      "boundary": "Native player/head/body/first-person/skull voxel rendering. No Lunar suits/emotes or external cosmetic stack; original corner-join ambiguity remains.",
+      "actions": 1
+    },
+    {
+      "id": "one-seven-visuals",
+      "owner": "dev.renderhud.deobfuscated.model.ModelModules$2",
+      "sourceId": "ONE_SEVEN_VISUALS",
+      "boundary": "Version-28 modern child transforms, attack swing and native eye-height easing. Child defaults remain disabled. Legacy GL glint listener applies only to versions 1/5, not 28.",
+      "actions": 1
+    },
+    {
+      "id": "overlay-mod",
+      "owner": "dev.renderhud.deobfuscated.model.ModelModules$3",
+      "sourceId": "OVERLAY_MOD",
+      "boundary": "Native sprite processing and render consumers. Texture changes reload the active resource packs. OptiFine CTM metadata, missing Lunar barrier image and external Turbo cache are unavailable.",
+      "actions": 1
+    },
+    {
+      "id": "shields",
+      "owner": "dev.renderhud.deobfuscated.model.ModelModules$4",
+      "sourceId": "SHIELDS",
+      "boundary": "Recovered remote shield use/countdowns/status/sounds and tint on the native held shield. Source MISMATCH/code-length retained. Original cosmetic mesh/Molang and canShieldBeAttacked are absent; pre-attack/area synthesis is not registered.",
+      "actions": 1
+    },
+    {
+      "id": "shulker-preview",
+      "owner": "dev.renderhud.deobfuscated.model.ModelModules$5",
+      "sourceId": "SHULKER_PREVIEW",
+      "boundary": "Native container component, tooltip cancellation, texture/title/item rendering. Uses 1.21.4 GUI item depth instead of the removed global item-renderer z field.",
+      "actions": 0
+    },
+    {
+      "id": "freelook",
+      "owner": "dev.renderhud.deobfuscated.movement.MovementModules$FreelookBridge",
+      "sourceId": "FREELOOK",
+      "boundary": "Portable camera/input policy with native view rotation and perspective. Rotation units and distance easing are explicit native adaptations; emote/replay providers remain external. See movement/README.md.",
+      "actions": 1
+    },
+    {
+      "id": "snaplook",
+      "owner": "dev.renderhud.deobfuscated.movement.MovementModules$SnaplookBridge",
+      "sourceId": "SNAPLOOK",
+      "boundary": "Portable hold/toggle and key-conflict policy; actual native perspectives share Freelook\u0027s transition. Original easing consumer, replay and emote runtime are unavailable. See movement/README.md.",
+      "actions": 1
+    },
+    {
+      "id": "toggle-sneak",
+      "owner": "dev.renderhud.deobfuscated.movement.ToggleSneakBridge",
+      "sourceId": "TOGGLE_SNEAK",
+      "boundary": "Native sprint/sneak input, container policy, creative flight and child HUD. External replay/server predicates need a provider; doubleTap has no recovered consumer. See movement/README.md.",
+      "actions": 1
+    },
+    {
+      "id": "fov",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$Bridge",
+      "sourceId": "FOV",
+      "boundary": "Base degrees and native player multiplier, source smoothing. Replay and external-client option providers are unavailable.",
+      "actions": 0
+    },
+    {
+      "id": "fog",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$Bridge",
+      "sourceId": "FOG",
+      "boundary": "Version-28 distances and color; native thick fog does not distinguish boss from dimension fog.",
+      "actions": 0
+    },
+    {
+      "id": "weather-changer",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$Bridge",
+      "sourceId": "WEATHER_CHANGER",
+      "boundary": "Native precipitation mode, strength, color, particles and rain sound. Recovered source supplies no lightning scheduler or thunder synthesis.",
+      "actions": 0
+    },
+    {
+      "id": "2d-items",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$Bridge",
+      "sourceId": "2D_ITEMS",
+      "boundary": "Recovered dispatch and ItemPhysics precedence; new Fabric camera-facing sprite / flattened GUI model compositor. Sprite uses the native particle sprite; one icon per stack.",
+      "actions": 0
+    },
+    {
+      "id": "item-physics",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$1",
+      "sourceId": "ITEM_PHYSICS",
+      "boundary": "Source tick/rotation, half model spread. Height-offset exact-version/block predicates and original model renderSeed are unresolved.",
+      "actions": 0
+    },
+    {
+      "id": "hit-color",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$Bridge",
+      "sourceId": "HIT_COLOR",
+      "boundary": "Native damage-overlay pixels and equipped armor glint cancellation. OverlayMod observation is supplied through overlayState().",
+      "actions": 0
+    },
+    {
+      "id": "glint-colorizer",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$Bridge",
+      "sourceId": "GLINT_COLORIZER",
+      "boundary": "Version-28 native glint color and source showGlint cancellation. Legacy Lunar equation, texture passes and shader-mod integration are not implemented.",
+      "actions": 0
+    },
+    {
+      "id": "particle-changer",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$Bridge",
+      "sourceId": "PARTICLE_CHANGER",
+      "boundary": "Native spawn cancellation, amount, color/alpha/scale, duplicate jitter, block hiding and enchant attacks. Blood renderer/sound and non-emitter first-person sites are absent.",
+      "actions": 0
+    },
+    {
+      "id": "mob-size",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$Bridge",
+      "sourceId": "MOB_SIZE",
+      "boundary": "Exact vanilla runtime-class options, player/NPC scaling and label correction. Skyblock admission requires an external predicate; no turbo entity cache exists.",
+      "actions": 0
+    },
+    {
+      "id": "item-customizer",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$2",
+      "sourceId": "ITEM_CUSTOMIZER",
+      "boundary": "Source held before/after transforms, empty arms and dropped-item scale. Maps and animation host consumers are not yet supplied.",
+      "actions": 4
+    },
+    {
+      "id": "block-outline",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$3",
+      "sourceId": "BLOCK_OUTLINE",
+      "boundary": "Source modern outline/overlay geometry, colors, width and multi-block selection. Spectator selection remains subject to the vanilla host gate.",
+      "actions": 0
+    },
+    {
+      "id": "shiny-pots",
+      "owner": "dev.renderhud.deobfuscated.visual.VisualModules$Bridge",
+      "sourceId": "SHINY_POTS",
+      "boundary": "Recovered version-28 layer tint/request with new Fabric square/bottle/18px GUI-slot glint passes. Bottle masks use native sprite alpha frame zero; special model renderers are not intercepted.",
+      "actions": 0
+    },
+    {
+      "id": "minimap",
+      "owner": "dev.renderhud.deobfuscated.navigation.MinimapBridge",
+      "sourceId": "MINIMAP",
+      "boundary": "Loaded-client-chunk terrain, portable height/fluid shading, Guava cache, per-connection/dimension region storage, square/circle HUD and pan/zoom full map with local waypoints. Sampling runs in a queued client-thread worker; full refresh jobs may cost frame time. Fabric chunk events and the navigation block-write mixin supply changes, with round-robin refresh as fallback. Proxy subserver identity, server permission negotiation, original fonts/pipelines and pixel parity are unproved. Entity overlay follows the portable multiplayer gate.",
+      "actions": 2
+    },
+    {
+      "id": "waypoints",
+      "owner": "dev.renderhud.deobfuscated.navigation.WaypointBridge",
+      "sourceId": "WAYPOINTS",
+      "boundary": "Saved waypoints, death markers, beams, block highlights, labels and native CRUD/import/export pages. Connections use the local save path or server address with a separate dimension. Proxy subservers, Apollo/SkyBlock/replay identity and chat component links require their original integrations. The compressed Badlion importer remains unfinished in the recovered source.",
+      "actions": 2
+    },
+    {
+      "id": "markers",
+      "owner": "dev.renderhud.deobfuscated.navigation.MarkerBridge",
+      "sourceId": "MARKERS",
+      "boundary": "Local raycast markers, quick G placement, held-G flag menu, native registry/item/skin/rich labels, expiration and cooldown. Lunar/Apollo/websocket delivery, friends/party membership and Hypixel NPC classification are unavailable. Native toast replaces Lunar notifications; vanilla chat has no Lunar message-removal ID. Legacy component serialization reduces RGB colors to the nearest section-code color.",
+      "actions": 1
+    },
+    {
+      "id": "worldedit-cui",
+      "owner": "dev.renderhud.deobfuscated.navigation.CuiBridge",
+      "sourceId": "WORLDEDIT_CUI",
+      "boundary": "Modern worldedit:cui v3 handshake and portable s/p selection updates; cuboid outline and point boxes. Requires a server advertising WECUI and its WorldEdit permissions. /navigation pos1 and pos2 provide a local preview only. Legacy WECUI channel identifiers and additional shape event opcodes are unavailable.",
+      "actions": 1
+    },
+    {
+      "id": "waila",
+      "owner": "dev.renderhud.deobfuscated.navigation.WailaBridge",
+      "sourceId": "WAILA",
+      "boundary": "Live vanilla block/entity targets, native names/items, coordinates, tool tags, hardness and light. Break time follows portable base hardness policy, not held-tool mining speed. Lunar cosmetics, sprays, companions, Gecko and Hypixel NPC classification are unavailable.",
+      "actions": 1
+    },
+    {
+      "id": "item-tracker",
+      "owner": "dev.renderhud.deobfuscated.navigation.TrackerBridge",
+      "sourceId": "ITEM_TRACKER",
+      "boundary": "Live main/offhand/armor deltas. Skyblock detection is unavailable; skyblockOnly suppresses output when selected. Private blacklist/slot preferences are persisted by the portable State transport.",
+      "actions": 2
+    },
+    {
+      "id": "tnt-countdown",
+      "owner": "dev.renderhud.deobfuscated.navigation.TntBridge",
+      "sourceId": "TNT_COUNTDOWN",
+      "boundary": "Live TNT tracked-data fuse and portable depth-tested countdown labels. Late-observed TNT uses its actual remaining fuse as its initial maximum, avoiding a reset to 80 ticks. Apollo fuse packets and legacy Bedwars detection are unavailable. No local explosion simulation is changed.",
+      "actions": 1
+    },
+    {
+      "id": "audio-subtitles",
+      "owner": "dev.renderhud.deobfuscated.communication.AudioSubtitlesBridge",
+      "sourceId": "AUDIO_SUBTITLES",
+      "boundary": "Uses native audible entries, expiry, nearest sound and listener vectors. Vanilla subtitles must be enabled. Lunar version support gate is mapped to this native version.",
+      "actions": 0
+    },
+    {
+      "id": "auto-text-actions",
+      "owner": "dev.renderhud.deobfuscated.communication.TextActionsBridge",
+      "sourceId": "AUTO_TEXT_ACTIONS",
+      "boundary": "Matching, hide-message cancellation, local titles, ping and in-game notices. Desktop notifications unavailable. Actions never send chat.",
+      "actions": 1
+    },
+    {
+      "id": "auto-text-hotkey",
+      "owner": "dev.renderhud.deobfuscated.communication.HotkeyBridge",
+      "sourceId": "AUTO_TEXT_HOTKEY",
+      "boundary": "Native keyboard/mouse bindings and chat/command dispatch. Apollo restrictions require the serverContext provider. Commands are suppressed during smoke.",
+      "actions": 1
+    },
+    {
+      "id": "chat",
+      "owner": "dev.renderhud.deobfuscated.communication.ChatBridge",
+      "sourceId": "CHAT",
+      "boundary": "MISMATCH retained. Native history/filter/timestamps/stacking/copy/aliases/visibility. Built-in profanity lists, remote image preview, original smooth/layout/input compositor are unavailable. Vanilla network length limits remain.",
+      "actions": 1
+    },
+    {
+      "id": "screenshot",
+      "owner": "dev.renderhud.deobfuscated.communication.ScreenshotBridge",
+      "sourceId": "SCREENSHOT",
+      "boundary": "MISMATCH retained. Native RGBA capture, source PNG composition/naming and local clipboard/actions. Upload/auth/tweet/record services unavailable. Metadata has session and adapter version only; world/cosmetic/location metadata omitted.",
+      "actions": 1
+    },
+    {
+      "id": "scrollable-tooltips",
+      "owner": "dev.renderhud.deobfuscated.communication.TooltipBridge",
+      "sourceId": "SCROLLABLE_TOOLTIPS",
+      "boundary": "Native item/slot identity, line removal, wheel animation, position and scale. Bundle tooltips bypass transforms; original excluded screen classes have no identified 1.21.4 equivalent.",
+      "actions": 1
+    },
+    {
+      "id": "sound-changer",
+      "owner": "dev.renderhud.deobfuscated.communication.SoundChangerBridge",
+      "sourceId": "SOUND_CHANGER",
+      "boundary": "MISMATCH retained. Per-sound factors affect new/ticking/current sources. sound_settings.txt is separate. Disabled callbacks retain source runtime-volume behavior.",
+      "actions": 1
+    },
+    {
+      "id": "kill-sounds",
+      "owner": "dev.renderhud.deobfuscated.communication.KillSoundsBridge",
+      "sourceId": "KILL_SOUNDS",
+      "boundary": "Native melee/projectile hit/removal correlation, translated death messages and BEDWARS title gate. Server patterns/game identity require local data/provider. WAV/MP3 decoding depends on Java Sound providers; failures are reported. Smoke suppresses playback.",
+      "actions": 1
+    },
+    {
+      "id": "quickplay",
+      "owner": "dev.renderhud.deobfuscated.communication.QuickplayBridge",
+      "sourceId": "QUICKPLAY",
+      "boundary": "Native game/mode/favorite/keybind screens and commands. Requires hypixel/quickplay.json resource or explicit local catalog. Hostname fallback is not Apollo brand proof; serverContext can supply the original predicate. Native widget styling differs.",
+      "actions": 1
+    },
+    {
+      "id": "nick-hider",
+      "owner": "dev.renderhud.deobfuscated.communication.NickHiderBridge",
+      "sourceId": "NICK_HIDER",
+      "boundary": "Native chat/tab/player-nameplate and skin hooks; own/nick aliases and lobby chat suppression. Other-player aliases require profilePolicy with the original Apollo predicates. Prohibited-name catalog, book/sign observation and original renderer cache hook unavailable.",
+      "actions": 1
+    },
+    {
+      "id": "radio",
+      "owner": "dev.renderhud.deobfuscated.communication.RadioBridge",
+      "sourceId": "RADIO",
+      "boundary": "MISMATCH retained. Recovered Radio controls/polling/painter with explicit local JDK audio stations. STYNGR catalog/RPC/auth, player-state publication, remote covers, Roboto font metrics and original offscreen marquee pipeline remain external. PCM/WAV supported by installed JDK codecs; MP3/AAC/OGG/HLS are not guaranteed. Never auto-connects.",
+      "actions": 1
+    },
+    {
+      "id": "bossbar",
+      "owner": "dev.renderhud.deobfuscated.interfacehud.BossbarBridge",
+      "sourceId": "BOSSBAR",
+      "boundary": "Live native bosses/progress/style. Original replay bridge and pixel equivalence are unverified.",
+      "actions": 0
+    },
+    {
+      "id": "scoreboard",
+      "owner": "dev.renderhud.deobfuscated.interfacehud.ScoreboardBridge",
+      "sourceId": "SCOREBOARD",
+      "boundary": "Native scoreboard, teams and number formats. Unknown original special-slot predicate/replay/nick-hider gates are not asserted; source catalog retains MISMATCH.",
+      "actions": 0
+    },
+    {
+      "id": "tab",
+      "owner": "dev.renderhud.deobfuscated.interfacehud.TabBridge",
+      "sourceId": "TAB",
+      "boundary": "Uses Minecraft 1.21.4 list compositor and hearts. Original compositor, NPC/Skyblock predicates, pingRow layout and Lunar cosmetics service are absent. Numeric ping uses vanilla icon space; full-list pixel parity is unverified.",
+      "actions": 2
+    },
+    {
+      "id": "titles",
+      "owner": "dev.renderhud.deobfuscated.interfacehud.TitlesBridge",
+      "sourceId": "TITLES",
+      "boundary": "Native title/subtitle/timers, server-feature Bedwars title colors and source fade painter. Original GUI scale interpolation, external replay visibility and the Bedwars title replacement gate remain unavailable.",
+      "actions": 1
+    },
+    {
+      "id": "nametag",
+      "owner": "dev.renderhud.deobfuscated.interfacehud.NametagBridge",
+      "sourceId": "NAMETAG",
+      "boundary": "Source primary name-event policy applied to labels vanilla emits. Original cache/compositor and opacity predicate are absent; native GameOptions opacity is multiplied by the setting. Own-name replacement handles literal nodes and preserves other native content.",
+      "actions": 4
+    },
+    {
+      "id": "tier-tagger",
+      "owner": "dev.renderhud.deobfuscated.interfacehud.TierTaggerBridge",
+      "sourceId": "TIER_TAGGER",
+      "boundary": "Only user-provided local provider payloads are read. Metadata: offline/multiver/tier-tagger.json; profiles: config/renderhud-portable/tier-data/SOURCE/UUID.json. Missing metadata/API/data produces no fabricated tiers. Native label layout is Minecraft\u0027s.",
+      "actions": 6
+    },
+    {
+      "id": "pvp-info",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.PvpBridge",
+      "sourceId": "PVP_INFO",
+      "boundary": "Local native statistics; attack accuracy counts aimed player swings, not server acceptance. Combo requires a matching authoritative player-attack damage packet within four local ticks of the aimed swing. W-tap flag, rod accuracy and pearl distance have no recovered native input. Arrow hits need observed ownership/collision or an authoritative damage packet. Original runtime/pixel equivalence is unverified.",
+      "actions": 1
+    },
+    {
+      "id": "pvp-info-melee",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.PvpBridge$1",
+      "sourceId": "PVP_INFO_MELEE_CHILD",
+      "boundary": "Local native statistics; attack accuracy counts aimed player swings, not server acceptance. Combo requires a matching authoritative player-attack damage packet within four local ticks of the aimed swing. W-tap flag, rod accuracy and pearl distance have no recovered native input. Arrow hits need observed ownership/collision or an authoritative damage packet. Original runtime/pixel equivalence is unverified.",
+      "actions": 0
+    },
+    {
+      "id": "pvp-info-health",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.PvpBridge$1",
+      "sourceId": "PVP_INFO_HEALTH_CHILD",
+      "boundary": "Local native statistics; attack accuracy counts aimed player swings, not server acceptance. Combo requires a matching authoritative player-attack damage packet within four local ticks of the aimed swing. W-tap flag, rod accuracy and pearl distance have no recovered native input. Arrow hits need observed ownership/collision or an authoritative damage packet. Original runtime/pixel equivalence is unverified.",
+      "actions": 0
+    },
+    {
+      "id": "pvp-info-projectile",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.PvpBridge$1",
+      "sourceId": "PVP_INFO_PROJECTILE_CHILD",
+      "boundary": "Local native statistics; attack accuracy counts aimed player swings, not server acceptance. Combo requires a matching authoritative player-attack damage packet within four local ticks of the aimed swing. W-tap flag, rod accuracy and pearl distance have no recovered native input. Arrow hits need observed ownership/collision or an authoritative damage packet. Original runtime/pixel equivalence is unverified.",
+      "actions": 0
+    },
+    {
+      "id": "hypixel-mod",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.HypixelBridge",
+      "sourceId": "HYPIXEL_MOD",
+      "boundary": "Native Hypixel connection/chat/tab policy. Location requires a real provider or /locraw response. Automatic command policies queue suggestions for the explicit send action. Autocomplete requires actual party data and the source autocomplete resource. Level requests require a real provider; level nametag composition requires the shared host to call levelHeadLines. TPS derives observed world-time packet deltas; historical owner remains MISMATCH/code-length; pixel parity is unverified.",
+      "actions": 6
+    },
+    {
+      "id": "hypixel-tps",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.HypixelBridge$3",
+      "sourceId": "HYPIXEL_TPS",
+      "boundary": "Native Hypixel connection/chat/tab policy. Location requires a real provider or /locraw response. Automatic command policies queue suggestions for the explicit send action. Autocomplete requires actual party data and the source autocomplete resource. Level requests require a real provider; level nametag composition requires the shared host to call levelHeadLines. TPS derives observed world-time packet deltas; historical owner remains MISMATCH/code-length; pixel parity is unverified.",
+      "actions": 1
+    },
+    {
+      "id": "hypixel-bedwars",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.BedwarsBridge",
+      "sourceId": "HYPIXEL_BEDWARS",
+      "boundary": "Native inventory, scoreboard, chat, HUD, modern bed color selection and passive badlion:timers input. Hypixel location and optional bedwars.json must be supplied by a real provider, local data file or locraw. Legacy bed/wool bake geometry, height-limit wool darkening and source Titles compositor remain unavailable. Editor UUIDs are generated samples as in the source constructor; original runtime/pixel equivalence is unverified.",
+      "actions": 1
+    },
+    {
+      "id": "hypixel-bedwars-stats",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.BedwarsBridge$2",
+      "sourceId": "HYPIXEL_BEDWARS_STATS_CHILD",
+      "boundary": "Native inventory, scoreboard, chat, HUD, modern bed color selection and passive badlion:timers input. Hypixel location and optional bedwars.json must be supplied by a real provider, local data file or locraw. Legacy bed/wool bake geometry, height-limit wool darkening and source Titles compositor remain unavailable. Editor UUIDs are generated samples as in the source constructor; original runtime/pixel equivalence is unverified.",
+      "actions": 0
+    },
+    {
+      "id": "hypixel-bedwars-height-limit",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.BedwarsBridge$2",
+      "sourceId": "HYPIXEL_BEDWARS_HEIGHT_LIMIT_CHILD",
+      "boundary": "Native inventory, scoreboard, chat, HUD, modern bed color selection and passive badlion:timers input. Hypixel location and optional bedwars.json must be supplied by a real provider, local data file or locraw. Legacy bed/wool bake geometry, height-limit wool darkening and source Titles compositor remain unavailable. Editor UUIDs are generated samples as in the source constructor; original runtime/pixel equivalence is unverified.",
+      "actions": 0
+    },
+    {
+      "id": "hypixel-bedwars-resources",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.BedwarsBridge$2",
+      "sourceId": "HYPIXEL_BEDWARS_RESOURCE_COUNTER_CHILD",
+      "boundary": "Native inventory, scoreboard, chat, HUD, modern bed color selection and passive badlion:timers input. Hypixel location and optional bedwars.json must be supplied by a real provider, local data file or locraw. Legacy bed/wool bake geometry, height-limit wool darkening and source Titles compositor remain unavailable. Editor UUIDs are generated samples as in the source constructor; original runtime/pixel equivalence is unverified.",
+      "actions": 0
+    },
+    {
+      "id": "hypixel-bedwars-upgrades",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.BedwarsBridge$2",
+      "sourceId": "HYPIXEL_BEDWARS_UPGRADE_DISPLAY_CHILD",
+      "boundary": "Native inventory, scoreboard, chat, HUD, modern bed color selection and passive badlion:timers input. Hypixel location and optional bedwars.json must be supplied by a real provider, local data file or locraw. Legacy bed/wool bake geometry, height-limit wool darkening and source Titles compositor remain unavailable. Editor UUIDs are generated samples as in the source constructor; original runtime/pixel equivalence is unverified.",
+      "actions": 8
+    },
+    {
+      "id": "hypixel-bedwars-team",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.BedwarsBridge$2",
+      "sourceId": "HYPIXEL_BEDWARS_TEAM_DISPLAY_CHILD",
+      "boundary": "Native inventory, scoreboard, chat, HUD, modern bed color selection and passive badlion:timers input. Hypixel location and optional bedwars.json must be supplied by a real provider, local data file or locraw. Legacy bed/wool bake geometry, height-limit wool darkening and source Titles compositor remain unavailable. Editor UUIDs are generated samples as in the source constructor; original runtime/pixel equivalence is unverified.",
+      "actions": 0
+    },
+    {
+      "id": "hypixel-bedwars-timers",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.BedwarsBridge$2",
+      "sourceId": "HYPIXEL_BEDWARS_TIMERS_CHILD_HUD",
+      "boundary": "Native inventory, scoreboard, chat, HUD, modern bed color selection and passive badlion:timers input. Hypixel location and optional bedwars.json must be supplied by a real provider, local data file or locraw. Legacy bed/wool bake geometry, height-limit wool darkening and source Titles compositor remain unavailable. Editor UUIDs are generated samples as in the source constructor; original runtime/pixel equivalence is unverified.",
+      "actions": 0
+    },
+    {
+      "id": "team-view",
+      "owner": "dev.renderhud.deobfuscated.serverfeatures.TeamViewBridge",
+      "sourceId": "TEAM_VIEW",
+      "boundary": "Native rich tab/sidebar text and world markers preserve complete Style identity. Hypixel membership requires an actual location. Apollo positions/party membership require an available provider. No remote teammate data is fabricated; absent teamview.json rules and original shader/pixel equivalence remain unverified.",
+      "actions": 0
+    },
+    {
+      "id": "color-saturation",
+      "owner": "dev.renderhud.deobfuscated.postprocessing.PostProcessingModules$Bridge",
+      "sourceId": "COLOR_SATURATION",
+      "boundary": "Source HSBC math and two-pass POST_1_21_2 graph. Shared native slot: menu \u003e motion \u003e color; spectator shaders remain separate. Replay/rewind context providers are unavailable.",
+      "actions": 1
+    },
+    {
+      "id": "motion-blur",
+      "owner": "dev.renderhud.deobfuscated.postprocessing.PostProcessingModules$Bridge",
+      "sourceId": "MOTION_BLUR",
+      "boundary": "Source V1/V2/V3 phosphor and three-pass graph. External RGBA8 history starts from the current frame; shared slot: menu \u003e motion \u003e color. Replay/rewind context providers are unavailable.",
+      "actions": 1
+    },
+    {
+      "id": "menu-blur",
+      "owner": "dev.renderhud.deobfuscated.postprocessing.PostProcessingModules$Bridge",
+      "sourceId": "MENU_BLUR",
+      "boundary": "Source three blur passes plus blit, category colors and 125ms animation. Native categories are registered classes; title screens keep vanilla backgrounds. Custom screens must skip legacy background passes through isMenuBackgroundManaged(). Replay/rewind context providers are unavailable.",
+      "actions": 1
+    },
+    {
+      "id": "hurt-cam",
+      "owner": "dev.renderhud.deobfuscated.postprocessing.world.RecoveredWorldModules$Bridge",
+      "sourceId": "HURT_CAM",
+      "boundary": "Recovered intensity clamp/disable and raw old-camera option; native consumer applies old tilt only while enabled.",
+      "actions": 1
+    },
+    {
+      "id": "damage-tint",
+      "owner": "dev.renderhud.deobfuscated.postprocessing.world.RecoveredWorldModules$1",
+      "sourceId": "DAMAGE_TINT",
+      "boundary": "Source cached tick-health ratio, threshold/complement color, quad vertices and heartbeat cadence. Native vignette texture and existing renderhud heartbeat event; no legacy-client pixel claim.",
+      "actions": 1
+    },
+    {
+      "id": "chunk-borders",
+      "owner": "dev.renderhud.deobfuscated.postprocessing.world.RecoveredWorldModules$Bridge",
+      "sourceId": "CHUNK_BORDERS",
+      "boundary": "Source chunk/build-height lookup, ordered outer/grid/inner passes, half-grid spacing and camera-Y split. Native depth-tested line backend; unresolved source capability IDs mapped explicitly. F3+G remains root-owned.",
+      "actions": 1
+    },
+    {
+      "id": "hitbox",
+      "owner": "dev.renderhud.deobfuscated.postprocessing.world.RecoveredWorldModules$2",
+      "sourceId": "HITBOX",
+      "boundary": "Source ordered classification, local-player integer/block distance, 14 family settings and dispatcher synchronization. New native AABB/look/pattern renderer: original injected geometry consumer is absent from recovered source.",
+      "actions": 1
+    },
+    {
+      "id": "pack-display",
+      "owner": "dev.renderhud.deobfuscated.hud.AdditionalHudModules$PackBridge",
+      "sourceId": "PACK_DISPLAY",
+      "boundary": "Actual enabled resource packs, thumbnails and native wrapped descriptions feed the portable painter. Pack names use native display names; original rich description serialization/font behavior remains a conformance boundary.",
+      "actions": 0
+    },
+    {
+      "id": "inventory-mod",
+      "owner": "InventoryPackRuntime"
+    },
+    {
+      "id": "pack-organizer",
+      "owner": "InventoryPackRuntime"
+    },
+    {
+      "id": "slot-locking",
+      "owner": "InventoryPackRuntime"
+    },
+    {
+      "id": "slot-binding",
+      "owner": "InventoryPackRuntime"
+    },
+    {
+      "id": "inventory-hud",
+      "owner": "InventoryPackRuntime"
+    },
+    {
+      "id": "inventory-search",
+      "owner": "InventoryPackRuntime"
+    }
+  ],
+  "missing": [],
+  "unexpected": [],
+  "duplicate": [],
+  "limit": "Owner registration is distinct from executed behavior and original-runtime equivalence"
+}

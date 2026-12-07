@@ -1,0 +1,30 @@
+package com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+
+public class CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC {
+   public JsonElement HIHOHOORIICROOCIHIOHCRIHCIORHR() {
+      JsonObject var1 = new JsonObject();
+      var1.addProperty("isMainMenu", OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII().bridge$getWorld() == null);
+      var1.addProperty(
+         "streaming",
+         com.moonsworth.lunar.client.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC()
+            .IRIIHHRRIRHICOOHRRCCIRHCCOHHHI()
+            .IHCOHRRIHCRCICORCHOCCIRIHIIHHH()
+      );
+      if (OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH() != null
+         && OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH().bridge$getPlayerCapabilities() != null) {
+         com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.RRHICHRIRRRCORIIIOICHIOIROCCRO.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var2 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.CCIHIHOOROCICIHIOIHCRHHRIHCORH()
+            .bridge$getPlayerCapabilities();
+         var1.addProperty("creative", var2.bridge$isCreativeMode());
+      }
+
+      this.ROHRORIOICHORHHHCRCIIRRHCCCOIR(var1);
+      return var1;
+   }
+
+   protected void ROHRORIOICHORHHHCRCIIRRHCCCOIR(JsonObject var1) {
+   }
+}

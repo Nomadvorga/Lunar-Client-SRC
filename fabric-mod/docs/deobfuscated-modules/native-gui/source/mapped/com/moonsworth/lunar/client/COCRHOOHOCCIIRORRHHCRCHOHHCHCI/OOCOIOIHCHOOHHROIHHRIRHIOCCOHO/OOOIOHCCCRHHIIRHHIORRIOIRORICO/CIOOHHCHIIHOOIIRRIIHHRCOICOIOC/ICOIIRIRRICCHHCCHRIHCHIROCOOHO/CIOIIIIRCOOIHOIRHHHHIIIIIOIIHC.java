@@ -1,0 +1,95 @@
+package com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+
+import com.google.gson.JsonElement;
+import com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+import com.moonsworth.lunar.client.util.OCCCRIOCCCOCOHHROCOICRIIHCICIC;
+import com.moonsworth.webosr.javascript.CallbackJS;
+import org.jetbrains.annotations.Nullable;
+
+public class CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC implements CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+   public static int ICICOCICIORHHHIICCCOCHHRCIIROR;
+   public static int HICICRRHHCHORORRIHIOCRHORCHOOI;
+   private static float IOIORCCCHICHIIRIOCCOHRCRORCIOO = 3.0F;
+   private static float HCCIICROHRCCOORRIOCRHIRIRHIRIO = 0.0F;
+   private static float RIRIRIHOHOOOOIRCICHORIOOIOOHIC = 0.0F;
+
+   @CallbackJS("setMapDimensions")
+   public static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(Integer var0, Integer var1) {
+      ICICOCICIORHHHIICCCOCHHRCIIROR = var0;
+      HICICRRHHCHORORRIHIOCRHORCHOOI = var1;
+   }
+
+   @CallbackJS("mapDrag")
+   public static void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(Integer var0, Integer var1) {
+      if (var0 != null) {
+         HCCIICROHRCCOORRIOCRHIRIRHIRIO = HCCIICROHRCCOORRIOCRHIRIRHIRIO + var0.intValue();
+      }
+
+      if (var1 != null) {
+         RIRIRIHOHOOOOIRCICHORIOOIOOHIC = RIRIRIHOHOOOOIRCICHORIOOIOOHIC + var1.intValue();
+      }
+   }
+
+   @CallbackJS("mapZoomBy")
+   public static void CROHOCIHCIORCIRRCHOHHRORIOHRHH(Integer var0) {
+      float var1 = 0.25F;
+      if (var0 != null && var0 > 0) {
+         IOIORCCCHICHIIRIOCCOHRCRORCIOO -= var1;
+      } else if (var0 != null && var0 < 0) {
+         IOIORCCCHICHIIRIOCCOHRCRORCIOO += var1;
+      }
+
+      if (IOIORCCCHICHIIRIOCCOHRCRORCIOO < -1.75F) {
+         IOIORCCCHICHIIRIOCCOHRCRORCIOO = -1.75F;
+      }
+
+      if (IOIORCCCHICHIIRIOCCOHRCRORCIOO > 20.0F) {
+         IOIORCCCHICHIIRIOCCOHRCRORCIOO = 20.0F;
+      }
+   }
+
+   public static float getZoom() {
+      return IOIORCCCHICHIIRIOCCOHRCRORCIOO;
+   }
+
+   public static float CIRROHIOICOIIHIRHRHRHRIOCHCRCR() {
+      return HCCIICROHRCCOORRIOCRHIRIRHIRIO;
+   }
+
+   public static float IIHCROHIIRRHIIICHOHCOCIHROCHHI() {
+      return RIRIRIHOHOOOOIRCICHORIOOIOOHIC;
+   }
+
+   @CallbackJS("resetMapInteraction")
+   public static void IIIRRIRCICRCICCIOHICICHRIRRICH() {
+      OIIHCHHCORRCOOCCHCRHCHCCHRIIIH(3.0F);
+   }
+
+   @CallbackJS("resetMapInteractionZoom")
+   public static void COOCOOOHIOOOOCHRIRIRORHOHIOCHR(Float var0) {
+      OIIHCHHCORRCOOCCHCRHCHCCHRIIIH(var0 == null ? 3.0F : var0);
+   }
+
+   private static void OIIHCHHCORRCOOCCHCRHCHCCHRIIIH(float var0) {
+      HCCIICROHRCCOORRIOCRHIRIRHIRIO = 0.0F;
+      RIRIRIHOHOOOOIRCICHORIOOIOOHIC = 0.0F;
+      IOIORCCCHICHIIRIOCCOHRCRORCIOO = var0;
+   }
+
+   @CallbackJS("showMap")
+   public static String IIRHHOHORHRORORRCIOHROCRRHHHCI() {
+      com.moonsworth.lunar.client.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC var0 = OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC()
+         .HCHOCOCCCICHICOCHCCCORIOOHCIRI()
+         .OIHCHRICHOCRHIIICCHRIOICHOICOR();
+      return var0.isEnabled() && OCCCRIOCCCOCOHHROCOICRIIHCICIC.HIRRCRCOOCOCCIIHOOIOCCIICIRROO() != null ? "true" : "false";
+   }
+
+   @Nullable
+   public JsonElement IRHOORHHHHOHCCCHORHCICHIIHHCII() {
+      return null;
+   }
+
+   public JsonElement provide() {
+      return null;
+   }
+}

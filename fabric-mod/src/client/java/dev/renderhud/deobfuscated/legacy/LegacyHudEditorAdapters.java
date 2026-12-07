@@ -2,6 +2,7 @@ package dev.renderhud.deobfuscated.legacy;
 
 import dev.lunarmodules.core.HudPlacement;
 import dev.lunarmodules.core.HudSettings;
+import dev.lunarmodules.modules.cooldowns.Cooldowns;
 import dev.lunarmodules.modules.coordinates.Coordinates;
 import dev.lunarmodules.modules.directionhud.DirectionHud;
 import dev.lunarmodules.modules.f3display.F3Display;
@@ -47,6 +48,7 @@ public final class LegacyHudEditorAdapters {
             case "coordinates" -> coordinates();
             case "direction-hud" -> direction();
             case "armor-status" -> LegacyArmorEditor::render;
+            case "cooldowns" -> cooldowns();
             case "f3-display" -> debug();
             default -> PortableHudEditor.NONE;
         };
@@ -126,6 +128,25 @@ public final class LegacyHudEditorAdapters {
                         () -> new DirectionHud.MarkerSnapshot(false, List.of(), null, List.of(), false, List.of(), false, List.of()));
                 return layout.rendered() ? PortableHudEditor.painted("hud", new HudPlacement(layout.x(), layout.y(), layout.scale(),
                         layout.size().width(), layout.size().height()), binding) : List.of();
+            }
+        };
+    }
+
+    private static PortableHudEditor cooldowns() {
+        var module = LegacyDisplayModules.cooldowns();
+        var settings = module.settings;
+        var binding = PortableHudEditor.binding(
+                () -> new PortableHudEditor.State(settings.position, settings.x, settings.y, settings.scale, settings.enabled),
+                (anchor, x, y) -> { settings.position = anchor; settings.x = x; settings.y = y; },
+                value -> settings.scale = value, value -> settings.enabled = value);
+        return (client, context, counter) -> {
+            if (!settings.enabled) return List.of();
+            try (var canvas = new LegacyCanvas(context, "cooldowns")) {
+                Cooldowns.Layout layout = module.renderAtViewportLayout(canvas, canvas, LegacyDisplayModules.cooldownItems(),
+                        System.currentTimeMillis(), true, context.getScaledWindowWidth(), context.getScaledWindowHeight(),
+                        client.getWindow().getScaleFactor());
+                canvas.painted();
+                return PortableHudEditor.painted("hud", layout.placement(), binding);
             }
         };
     }

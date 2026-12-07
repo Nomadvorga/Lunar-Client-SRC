@@ -53,6 +53,7 @@ public final class NavigationModules {
         toggle = key("toggle_waypoints", GLFW.GLFW_KEY_M);
         ping = key("marker", GLFW.GLFW_KEY_G);
         clear = key("clear_markers", GLFW.GLFW_KEY_UNKNOWN);
+        waypointKeysChanged();
         NativeMapAssets.install();
         ClientChunkEvents.CHUNK_LOAD.register((world, chunk) -> map.chunkChanged(world, chunk.getPos().x, chunk.getPos().z));
         ClientChunkEvents.CHUNK_UNLOAD.register((world, chunk) -> map.chunkUnloaded(world, chunk.getPos().x, chunk.getPos().z));
@@ -110,6 +111,54 @@ public final class NavigationModules {
     }
 
     private static void drain(KeyBinding key) { while (key.wasPressed()) { /* consume queued edge */ } }
+
+    static void waypointKeysChanged() {
+        if (waypoints == null || add == null || toggle == null) return;
+        add.setBoundKey(waypointKey(waypoints.owner.settings.addWaypoint));
+        toggle.setBoundKey(waypointKey(waypoints.owner.settings.toggleWaypoints));
+        KeyBinding.updateKeysByCode();
+    }
+
+    private static InputUtil.Key waypointKey(String name) {
+        if (name != null && name.startsWith("MOUSE_")) {
+            try { return InputUtil.Type.MOUSE.createFromCode(Integer.parseInt(name.substring(6))); }
+            catch (NumberFormatException ignored) { return InputUtil.UNKNOWN_KEY; }
+        }
+        if (name != null && name.startsWith("KEY_")) {
+            String symbolic = name.substring(4);
+            if (symbolic.length() == 1 && Character.isLetterOrDigit(symbolic.charAt(0)))
+                return InputUtil.Type.KEYSYM.createFromCode(Character.toUpperCase(symbolic.charAt(0)));
+            int code = switch (symbolic) {
+                case "NONE" -> GLFW.GLFW_KEY_UNKNOWN;
+                case "RETURN", "NUMPADENTER" -> GLFW.GLFW_KEY_ENTER;
+                case "ESCAPE" -> GLFW.GLFW_KEY_ESCAPE;
+                case "SPACE" -> GLFW.GLFW_KEY_SPACE;
+                case "TAB" -> GLFW.GLFW_KEY_TAB;
+                case "BACK", "BACKSPACE" -> GLFW.GLFW_KEY_BACKSPACE;
+                case "DELETE" -> GLFW.GLFW_KEY_DELETE;
+                case "UP" -> GLFW.GLFW_KEY_UP;
+                case "DOWN" -> GLFW.GLFW_KEY_DOWN;
+                case "LEFT" -> GLFW.GLFW_KEY_LEFT;
+                case "RIGHT" -> GLFW.GLFW_KEY_RIGHT;
+                case "LSHIFT" -> GLFW.GLFW_KEY_LEFT_SHIFT;
+                case "RSHIFT" -> GLFW.GLFW_KEY_RIGHT_SHIFT;
+                case "LCONTROL" -> GLFW.GLFW_KEY_LEFT_CONTROL;
+                case "RCONTROL" -> GLFW.GLFW_KEY_RIGHT_CONTROL;
+                case "LMENU" -> GLFW.GLFW_KEY_LEFT_ALT;
+                case "RMENU" -> GLFW.GLFW_KEY_RIGHT_ALT;
+                case "GRAVE" -> GLFW.GLFW_KEY_GRAVE_ACCENT;
+                default -> -1;
+            };
+            if (code >= 0 || symbolic.equals("NONE")) return InputUtil.Type.KEYSYM.createFromCode(code);
+            try { return InputUtil.Type.KEYSYM.createFromCode(Integer.parseInt(symbolic)); }
+            catch (NumberFormatException ignored) { return InputUtil.UNKNOWN_KEY; }
+        }
+        if (name == null || name.isBlank()) return InputUtil.UNKNOWN_KEY;
+        String token = name.toLowerCase(java.util.Locale.ROOT);
+        if (token.length() == 1 && Character.isLetter(token.charAt(0))) return InputUtil.Type.KEYSYM.createFromCode(Character.toUpperCase(token.charAt(0)));
+        if (token.length() == 1 && Character.isDigit(token.charAt(0))) return InputUtil.Type.KEYSYM.createFromCode(token.charAt(0));
+        return InputUtil.fromTranslationKey(token.startsWith("key.") ? token : "key.keyboard." + token);
+    }
 
     public static void open(Screen parent) { MinecraftClient.getInstance().setScreen(new NavigationScreen(parent)); }
     public static void openMap(Screen parent) { MinecraftClient.getInstance().setScreen(new NavigationMapScreen(parent)); }

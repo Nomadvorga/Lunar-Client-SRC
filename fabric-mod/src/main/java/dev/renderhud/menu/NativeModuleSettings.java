@@ -163,6 +163,15 @@ public final class NativeModuleSettings {
 
         default void tick() { }
 
+        /**
+         * Resolves an action that opens a native child page backed by this page's live owner.
+         * The shell calls this before {@link #performAction(String)}; a non-null result pushes
+         * the current page (including search, scroll and expansion state) and opens the child.
+         * Returning null leaves the action to {@code performAction}. Resolving a child must
+         * not also execute the action or replace the current Minecraft screen.
+         */
+        default Page childPage(String actionId) { return null; }
+
         default void performAction(String id) {
             throw new UnsupportedOperationException("Unsupported settings action: " + id);
         }

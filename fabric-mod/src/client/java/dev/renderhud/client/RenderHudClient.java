@@ -259,11 +259,12 @@ public final class RenderHudClient implements ClientModInitializer {
                 }
             }
             while (menu.wasPressed()) {
-                if (webKeybindsAllowed() && client.world != null && client.currentScreen == null) menus().openModBrowser();
+                if (webKeybindsAllowed() && client.world != null && client.currentScreen == null) openHudEditor();
             }
             while (coordinatesSettings.wasPressed()) {
                 if (client.world != null && client.currentScreen == null) openModuleSettings("coordinates");
             }
+            NativeGuiEvidence.tick(client);
         });
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
             if (timeChangerDirty) saveTimeChanger();
@@ -281,7 +282,7 @@ public final class RenderHudClient implements ClientModInitializer {
             }
             renderHuds(context, false);
         });
-        LOGGER.info("Render HUD with original web menu loaded (Right Shift mods/settings, F8 HUD, F10 vanilla escape)");
+        LOGGER.info("Render HUD with original web menu loaded (Right Shift HUD editor, MODS settings, F8 HUD, F10 vanilla escape)");
     }
 
     /** Draws every enabled HUD; {@code preview} is the movement editor, which shows them under any screen. */
@@ -340,6 +341,12 @@ public final class RenderHudClient implements ClientModInitializer {
         return menus;
     }
     public Screen newMainMenu() { return new LunarMenuScreen(menus(), true); }
+    /** The menu key first opens Lunar's movement editor; MODS opens the tabbed browser from there. */
+    public void openHudEditor() {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (!(client.currentScreen instanceof HudEditorScreen))
+            client.setScreen(new HudEditorScreen(this, client.currentScreen));
+    }
     public void openModBrowser() {
         menus().openModBrowser();
     }
@@ -375,7 +382,8 @@ public final class RenderHudClient implements ClientModInitializer {
     private LunarModsScreen newModBrowser(Screen parent) {
         MinecraftClient client = MinecraftClient.getInstance();
         LunarModsScreen[] browser = new LunarModsScreen[1];
-        browser[0] = new LunarModsScreen(parent, () -> client.setScreen(new HudEditorScreen(this, browser[0])),
+        browser[0] = new LunarModsScreen(parent, () -> client.setScreen(parent instanceof HudEditorScreen
+                        ? parent : new HudEditorScreen(this, browser[0])),
                 next -> openNativeModuleSettings(next, browser[0]));
         return browser[0];
     }

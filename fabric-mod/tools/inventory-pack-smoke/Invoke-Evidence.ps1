@@ -8,7 +8,8 @@ param(
     [string] $RewritePathTo,
     [ValidateRange(60, 1800)][int] $TimeoutSeconds = 480,
     [switch] $PrepareOnly,
-    [switch] $AllowIncompleteCoverage
+    [switch] $AllowIncompleteCoverage,
+    [string] $ScenePrefixes
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -77,6 +78,7 @@ $evidence = Join-Path $run 'evidence'
 $natives = Join-Path $run 'natives'
 [void][IO.Directory]::CreateDirectory((Join-Path $game 'mods'))
 [void][IO.Directory]::CreateDirectory($natives)
+[IO.File]::WriteAllLines((Join-Path $game 'options.txt'), [string[]]@('onboardAccessibility:false', 'pauseOnLostFocus:false'))
 $installed = Join-Path $game 'mods/renderhud.jar'
 Copy-Item -LiteralPath $artifactPath -Destination $installed
 Copy-Item -LiteralPath $fabricApi -Destination (Join-Path $game 'mods/fabric-api.jar')
@@ -94,6 +96,7 @@ for ($i = 0; $i -lt $main; $i++) {
 }
 $jvm.Add('-Dfabric.development=false')
 $jvm.Add('-Drenderhud.moduleEvidence=true')
+if ($ScenePrefixes) { $jvm.Add("-Drenderhud.evidence.scenePrefixes=$ScenePrefixes") }
 $jvm.Add("-Drenderhud.evidence.output=$evidence")
 $jvm.Add("-Drenderhud.evidence.timeoutSeconds=$TimeoutSeconds")
 $jvm.Add("-Drenderhud.evidence.catalog=$catalogSnapshot")

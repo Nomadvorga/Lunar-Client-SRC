@@ -22,8 +22,11 @@ public final class VerifyDistribution {
         Path jar = Path.of(args[0]);
         try (ZipFile zip = new ZipFile(jar.toFile())) {
             verifyShaderPackaging(zip);
+            verifyBrowserIcons(zip);
             for (String entry : Set.of("fabric.mod.json", "renderhud.client.mixins.json", "renderhud.refmap.json",
                     "dev/renderhud/client/RenderHudClient.class", "dev/renderhud/client/LunarModsScreen.class",
+                    "dev/renderhud/client/LunarGlobalSettingsPage.class",
+                    "dev/renderhud/deobfuscated/navigation/LunarWaypointPages.class",
                     "dev/renderhud/deobfuscated/DeobfuscatedModulesClient.class",
                     "dev/renderhud/deobfuscated/PortableModuleRegistry.class",
                     "dev/renderhud/inventorypack/InventoryPackClient.class",
@@ -142,6 +145,26 @@ public final class VerifyDistribution {
         try (var in = Files.newInputStream(jar)) { System.out.println("SHA-256 " + hash(in)); }
         System.out.println("Artifact " + jar + " (" + Files.size(jar) + " bytes)");
     }
+    private static void verifyBrowserIcons(ZipFile zip) throws Exception {
+        Path root = Path.of("tools/web-runtime/runtime/ui");
+        int count = 0;
+        for (String directory : Set.of("icons/features", "icons/sort_icons")) {
+            try (var files = Files.walk(root.resolve(directory))) {
+                for (Path original : files.filter(Files::isRegularFile).toList()) {
+                    String path = root.relativize(original).toString().replace('\\', '/');
+                    var entry = zip.getEntry("assets/renderhud/lunar-ui/" + path);
+                    if (entry == null) throw new IllegalStateException("Missing native browser icon: " + path);
+                    try (var actual = zip.getInputStream(entry); var expected = Files.newInputStream(original)) {
+                        if (!hash(actual).equals(hash(expected))) throw new IllegalStateException("Changed native browser icon: " + path);
+                    }
+                    count++;
+                }
+            }
+        }
+        if (count < 215) throw new IllegalStateException("Incomplete original browser icon inputs: " + count);
+        System.out.println("PASS " + count + " byte-exact original feature and sort icons exposed to the native browser");
+    }
+
     /** Also callable by the standalone packaging regression checks, without loading game classes. */
     static void verifyShaderPackaging(ZipFile zip) throws Exception {
         String minecraft = "assets/minecraft/", recovered = "assets/renderhud/recovered/minecraft/";

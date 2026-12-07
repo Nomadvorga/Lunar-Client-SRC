@@ -1,0 +1,153 @@
+package com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+public class IHRRIHORRHOCOIOROOCIHROHHCOIRH
+   extends OICHIRCRICRRCCOCCIRIIOCOOHOHCR<com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.COOCOOOHIOOOOCHRIRIRORHOHIOCHR>
+   implements com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC {
+   private final RHRIIIOICIOOICOHOIHHIIRORHORIR OOHCRHHHOCHOCHRHCIROICCCOIHIRI;
+   private boolean OORCIRHCIRRROICCRIHCOCCHHIIICI;
+
+   public IHRRIHORRHOCOIOROOCIHROHHCOIRH(
+      com.moonsworth.lunar.client.IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH.COOCOOOHIOOOOCHRIRIRORHOHIOCHR var1,
+      com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC var2
+   ) {
+      super(var1, var2);
+      this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC = new CRRRHIIOROHIIOHRHHHRHOHIHCROHC(this, this.getName());
+      this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.HHRORCOIORCORROCIRORIIOROOCOHC(() -> !this.OORCIRHCIRRROICCRIHCOCCHHIIICI && !var1.isUnique() ? -2538942 : -4275267);
+      this.OOHCRHHHOCHOCHRHCIROICCCOIHIRI = new RHRIIIOICIOOICOHOIHHIIRORHORIR(
+         this,
+         "resetToDefaults",
+         com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OIOOROOOHOIHICCIRHROCOIHCCIRRR
+      );
+      this.OOHCRHHHOCHOCHRHCIROICCCOIHIRI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC((var1x, var2x, var3) -> {
+         this.OORCIRHCIRRROICCRIHCOCCHHIIICI = false;
+         this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.setActive(false);
+         this.ROIOIOOIHROROHHCHRHROHROIROIRO();
+         this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.setText(this.getName());
+         return true;
+      });
+      this.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+         (var2x, var3, var4) -> {
+            if ((var4 == 4 || var4 == 5 || var4 == 3 || var4 == 2) && this.OORCIRHCIRRROICCRIHCOCCHHIIICI) {
+               this.OORCIRHCIRRROICCRIHCOCCHHIIICI = false;
+               this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.setActive(false);
+               var1.RROROORHOCIHOHRICIOICCHICCRORH(
+                  com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.valueOf(
+                        "KEY_MOUSE" + (var4 + 1)
+                     )
+                     .name()
+               );
+               this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.setText(var1.get());
+               return true;
+            }
+
+            if (this.OOHCRHHHOCHOCHRHCIROICCCOIHIRI.COCIOCRRHIIRIROIHICIROOIIHCHIR(var2x, var3)) {
+               return this.OOHCRHHHOCHOCHRHCIROICCCOIHIRI.CORCRIRHROCICICHRHCIRCIHRHCIIO(var2x, var3, var4);
+            }
+
+            if (!this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.COCIOCRRHIIRIROIHICIROOIIHCHIR(var2x, var3)) {
+               return false;
+            }
+
+            if (var4 == 1 && !this.OORCIRHCIRRROICCRIHCOCCHHIIICI) {
+               var1.RROROORHOCIHOHRICIOICCHICCRORH(
+                  com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_NONE.name()
+               );
+               this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.setText(this.getName());
+            } else {
+               this.OORCIRHCIRRROICCRIHCOCCHHIIICI = !this.OORCIRHCIRRROICCRIHCOCCHHIIICI;
+               if (this.OORCIRHCIRRROICCRIHCOCCHHIIICI) {
+                  this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.setText("?");
+               } else {
+                  this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.setText(this.getName());
+               }
+            }
+
+            return true;
+         }
+      );
+   }
+
+   @Override
+   public float getHeight() {
+      return this.getOption().isHidden() ? 0.0F : 14.0F;
+   }
+
+   @Override
+   public boolean COIRIRRHOOOIHCRHCHOCOHOHRIIHCC() {
+      return false;
+   }
+
+   @Override
+   public void update() {
+      this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.update();
+   }
+
+   @Override
+   public void COIRICIRIIORIRCORHOHICHOHHHRHO(float var1, float var2, float var3) {
+      super.CRHICOOOCRHRIIHHOHHCRHICHIHROC(var1, var2, var3, this.getHeight());
+      this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.CRHICOOOCRHRIIHHOHHCRHICHIHROC(var1 + var3 - 82.0F, var2 + 2.0F, 70.0F, 12.0F);
+      this.OOHCRHHHOCHOCHRHCIROICCCOIHIRI.CRHICOOOCRHRIIHHOHHCRHICHIHROC(var1 + var3 - 9.0F, var2 + 3.0F, 8.0F, 8.0F);
+   }
+
+   @Override
+   public void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var1,
+      float var2,
+      float var3,
+      boolean var4
+   ) {
+      com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.IOIHIHIRIIRRRICHOOIHRRHRHIOOCH()
+         .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, this.option.getName(), this.x, this.y + 1.5F, -4079426);
+      this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var1, var2, var3, var4);
+      if (!this.option.isDefault()) {
+         this.OOHCRHHHOCHOCHRHCIROICCCOIHIRI.CRRRHIIOROHIIOHRHHHRHOHIHCROHC(var1, var2, var3, var4);
+      }
+   }
+
+   @Override
+   public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      char var1, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var2
+   ) {
+      if (this.OORCIRHCIRRROICCRIHCOCCHHIIICI) {
+         if (var2 == com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_ESCAPE) {
+            this.option
+               .RROROORHOCIHOHRICIOICCHICCRORH(
+                  com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_NONE.name()
+               );
+            this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.setText(this.getName());
+            this.OORCIRHCIRRROICCRIHCOCCHHIIICI = false;
+            return;
+         }
+
+         this.OORCIRHCIRRROICCRIHCOCCHHIIICI = false;
+         this.option.RROROORHOCIHOHRICIOICCHICCRORH(var2.name());
+         this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.setText(this.getName());
+      }
+   }
+
+   @Override
+   public void close() {
+   }
+
+   private String getName() {
+      return com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.valueOf(this.option.get())
+         .getName();
+   }
+
+   @Override
+   public boolean CORCRIRHROCICICHRHCIRCIHRHCIIO(float var1, float var2) {
+      return super.CORCRIRHROCICICHRHCIRCIHRHCIIO(var1, var2)
+         && !this.OHRCOIRROHCOCCCROOCIIOHHCOCOHC.COCIOCRRHIIRIROIHICIROOIIHCHIR(var1, var2)
+         && !this.OOHCRHHHOCHOCHRHCIROICCCOIHIRI.COCIOCRRHIIRIROIHICIROOIIHCHIR(var1, var2);
+   }
+
+   @Override
+   public boolean isEditing() {
+      return this.OORCIRHCIRRROICCRIHCOCCHHIIICI;
+   }
+
+   @Override
+   public boolean COCIOCRRHIIRIROIHICIROOIIHCHIR(float var1, float var2) {
+      return super.COCIOCRRHIIRIROIHICIROOIIHCHIR(var1, var2) || this.isEditing();
+   }
+}

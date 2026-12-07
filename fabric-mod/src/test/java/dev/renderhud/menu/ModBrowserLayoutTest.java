@@ -9,6 +9,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.Locale;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -232,6 +233,116 @@ class ModBrowserLayoutTest {
             assertEquals("framerate", normalizeQuery("FRÁME-RATE"));
             assertEquals("i.fps", normalizeQuery("I.FPS"));
         } finally { Locale.setDefault(old); }
+    }
+
+    @Test void sortModesFollowSourceEnumOrderAndWrapInBothDirections() {
+        assertArrayEquals(new Sort[]{Sort.LAST_MODIFIED, Sort.ALPHABETICAL, Sort.CUSTOM}, Sort.values());
+        assertEquals(Sort.LAST_MODIFIED, Sort.CUSTOM.cycle(true));
+        assertEquals(Sort.CUSTOM, Sort.LAST_MODIFIED.cycle(false));
+        assertEquals(Sort.CUSTOM, Sort.ALPHABETICAL.cycle(true));
+        assertEquals("icons/sort_icons/last_modified.png", Sort.LAST_MODIFIED.iconPath());
+        assertEquals("icons/sort_icons/alphabetical.png", Sort.ALPHABETICAL.iconPath());
+        assertEquals("icons/sort_icons/custom.png", Sort.CUSTOM.iconPath());
+    }
+
+    @Test void sortsUseNamesAndRealTimestampsAndPreserveTies() {
+        List<Mod> mods = List.of(new Mod("zoom", "Zoom", Set.of(), List.of(), false),
+                new Mod("fps", "FPS", Set.of(Category.HUD), List.of(), true),
+                new Mod("clock", "Clock", Set.of(Category.HUD), List.of(), false));
+        var state = ModBrowserPreferences.State.defaults();
+        assertEquals(List.of("clock", "fps", "zoom"),
+                ids(sortMods(mods, state.withSort(Sort.ALPHABETICAL))));
+        assertEquals(ids(mods), ids(sortMods(mods, state.withSort(Sort.LAST_MODIFIED))));
+        state = state.touched("fps", 40).touched("clock", 40).touched("zoom", 10);
+        assertEquals(List.of("fps", "clock", "zoom"),
+                ids(sortMods(mods, state.withSort(Sort.LAST_MODIFIED))));
+        assertEquals(List.of("clock", "fps", "zoom"), ids(sortMods(List.of(
+                        new Mod("zoom", null, Set.of(), List.of(), false), mods.get(1), mods.get(2)),
+                state.withSort(Sort.ALPHABETICAL))));
+    }
+
+    @Test void customPositionsApplyOnlyWithNoCategoryOrSearchFilter() {
+        var mods = installedMods(true, true, Set.of("clock"));
+        var state = ModBrowserPreferences.State.defaults().withCustomOrder(List.of("clock", "fps"));
+        assertEquals(List.of("clock", "fps", "coordinates"), ids(sortMods(mods, state)));
+        assertEquals(ids(mods), ids(sortMods(mods, state, "fps")));
+        assertEquals(ids(mods), ids(sortMods(mods, state, " ")));
+        assertEquals(ids(mods), ids(sortMods(mods, state.withCategory(Category.HUD))));
+    }
+
+    @Test void sortedRenderingListAndHitTestingKeepTheSameModuleIds() {
+        var layout = layout(1000, 700, .8, View.COMPACT);
+        var visible = sortMods(installedMods(true, true, Set.of("clock")),
+                ModBrowserPreferences.State.defaults().withSort(Sort.ALPHABETICAL));
+        assertEquals(List.of("clock", "coordinates", "fps"), ids(visible));
+        Rect first = layout.transform().toViewport(layout.cardToggle(0));
+        var hit = layout.hitTest(first.x() + first.width() / 2, first.y() + first.height() / 2, visible, 0);
+        assertEquals(Target.CARD_TOGGLE, hit.target());
+        assertEquals("clock", hit.modId());
+        Rect last = layout.transform().toViewport(layout.cardSettings(2));
+        assertEquals(Target.FPS_SETTINGS, layout.hitTest(last.x() + 1, last.y() + 1, visible, 0).target());
+    }
+
+    @Test void scrollExtentUsesActualViewAndOnlyOccupiedRows() {
+        var cards = layout(1000, 700, 1, View.CARDS);
+        var compact = layout(1000, 700, 1, View.COMPACT);
+        assertEquals(new Rect(481, 62.5, 4, 235), cards.cardsScrollbar());
+        assertEquals(0, cards.cardsContentHeight(0));
+        assertEquals(116, cards.cardsContentHeight(1));
+        assertEquals(116, cards.cardsContentHeight(3));
+        assertEquals(236, cards.cardsContentHeight(4));
+        assertEquals(121, cards.maxCardsScroll(7));
+        assertEquals(0, compact.maxCardsScroll(21));
+        assertEquals(1, compact.maxCardsScroll(24));
+        assertEquals(31, compact.maxCardsScroll(25));
+        assertEquals(121, cards.clampCardsScroll(7, Double.POSITIVE_INFINITY));
+        assertEquals(0, cards.clampCardsScroll(7, -20));
+        assertEquals(0, cards.clampCardsScroll(7, Double.NaN));
+        assertThrows(IllegalArgumentException.class, () -> cards.cardsContentHeight(-1));
+    }
+
+    @Test void proportionalScrollbarKeepsThumbAndDragWithinTrack() {
+        var layout = layout(1000, 700, 1, View.CARDS);
+        var top = layout.cardsScroll(25, 0);
+        var bottom = layout.cardsScroll(25, Double.POSITIVE_INFINITY);
+        assertTrue(top.scrollable());
+        assertEquals(top.track().height() * top.track().height() / top.contentHeight(), top.thumb().height(), EPSILON);
+        assertEquals(top.track().y(), top.thumb().y(), EPSILON);
+        assertEquals(bottom.track().bottom(), bottom.thumb().bottom(), EPSILON);
+        double grab = 5;
+        assertEquals(0, top.scrollAt(top.thumb().y() + grab, grab), EPSILON);
+        assertEquals(top.maxScroll(), top.scrollAt(bottom.thumb().y() + grab, grab), EPSILON);
+        assertEquals(0, top.scrollAt(-1000, grab), EPSILON);
+        assertEquals(top.maxScroll(), top.scrollAt(1000, grab), EPSILON);
+        var empty = layout.cardsScroll(0, 500);
+        assertFalse(empty.scrollable());
+        assertEquals(empty.track(), empty.thumb());
+        assertEquals(0, empty.scrollAt(500, grab));
+    }
+
+    @Test void scrollbarHitsDoNotTriggerCardsAndScrollUsesClampedOffset() {
+        var layout = layout(1000, 700, 1, View.COMPACT);
+        List<Mod> visible = java.util.stream.IntStream.range(0, 25)
+                .mapToObj(i -> new Mod("module-" + i, "Module " + i, Set.of(), List.of(), false)).toList();
+        Rect track = layout.transform().toViewport(layout.cardsScrollbar());
+        assertEquals(Target.CARDS_SCROLLBAR, layout.hitTest(track.x() + 1, track.y() + 10, visible, 0).target());
+        assertEquals(Target.NONE, layout.hitTest(track.x() + 1, track.y() + 10, visible.subList(0, 3), 0).target());
+        var last = layout.cardToggle(24);
+        double scroll = layout.maxCardsScroll(visible.size());
+        Rect scrolled = layout.transform().toViewport(new Rect(last.x(), last.y() - scroll, last.width(), last.height()));
+        var hit = layout.hitTest(scrolled.x() + 1, scrolled.y() + 1, visible, 10000);
+        assertEquals("module-24", hit.modId());
+    }
+
+    @Test void originalIconRectanglesUseHalfTheSourceResourceDimensions() {
+        var cards = layout(1000, 700, 1, View.CARDS);
+        var compact = layout(1000, 700, 1, View.COMPACT);
+        assertEquals(new Rect(154.5, 80.5, 26, 26), cards.cardIcon(0));
+        assertEquals(new Rect(116, 70.5, 10, 10), compact.cardIcon(0));
+    }
+
+    private static List<String> ids(List<Mod> mods) {
+        return mods.stream().map(Mod::id).toList();
     }
 
     private void assertHit(ModBrowserLayout layout, Rect logical, Target target, String query, Category category) {

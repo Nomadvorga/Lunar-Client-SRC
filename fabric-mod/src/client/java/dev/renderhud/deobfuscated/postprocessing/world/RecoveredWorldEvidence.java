@@ -115,13 +115,23 @@ final class RecoveredWorldEvidence {
                         if (!RecoveredWorldModules.CHUNKS.isVisible()) RecoveredWorldModules.CHUNKS.onToggleKeybind();
                         chunksBefore = RecoveredWorldModules.chunkFrames; linesBefore = RecoveredWorldModules.chunkLines;
                     }, () -> RecoveredWorldModules.chunkFrames >= chunksBefore + 3,
-                    () -> plan.assertThat("world-chunk-native-geometry", RecoveredWorldModules.chunkLines > linesBefore + 100,
-                            "Recovered policy emitted " + (RecoveredWorldModules.chunkLines - linesBefore) + " lines to native RENDERTYPE_LINES"));
+                    () -> {
+                        plan.assertThat("world-chunk-native-geometry", RecoveredWorldModules.chunkLines > linesBefore + 100,
+                                "Recovered policy emitted " + (RecoveredWorldModules.chunkLines - linesBefore) + " lines to native RENDERTYPE_LINES");
+                        chunkColors(-256, -16776961, -65536);
+                    });
             scene("world-041-chunk-visibility", List.of("chunk-borders"), "Recovered transient visibility toggle suppresses actual world draw submissions",
                     () -> { RecoveredWorldModules.CHUNKS.onToggleKeybind(); chunksBefore = RecoveredWorldModules.chunkFrames; },
                     () -> true, () -> plan.assertThat("world-chunk-transient-hidden", !RecoveredWorldModules.CHUNKS.isVisible()
                                     && RecoveredWorldModules.chunkFrames == chunksBefore,
-                            "Portable visible flag changed; module remains enabled and native frames stopped"));
+                             "Portable visible flag changed; module remains enabled and native frames stopped"));
+            scene("world-042-chunk-recolored", List.of("chunk-borders"), "Changed preferences reach all three native line color passes",
+                    () -> {
+                        configure("chunk-borders", "gridColor", "-16711936", "innerChunkCornerColor", "-65281", "outerChunkCornerColor", "-16711681");
+                        if (!RecoveredWorldModules.CHUNKS.isVisible()) RecoveredWorldModules.CHUNKS.onToggleKeybind();
+                        chunksBefore = RecoveredWorldModules.chunkFrames;
+                    }, () -> RecoveredWorldModules.chunkFrames >= chunksBefore + 3,
+                    () -> chunkColors(-16711936, -65281, -16711681));
 
             scene("world-050-hitbox-native-passive", List.of("hitbox"), "Recovered classifier admits actual server cow and native renderer submits its configured AABB/look lines",
                     () -> {
@@ -181,6 +191,14 @@ final class RecoveredWorldEvidence {
             });
         }
         long cowDraws() { return NativeWorldBackend.observedDraws; }
+        void chunkColors(int grid, int inner, int outer) {
+            var actual = NativeWorldBackend.chunkColors;
+            for (var expected : java.util.Map.of(dev.lunarmodules.modules.chunkborders.ChunkBorders.Pass.GRID, grid,
+                    dev.lunarmodules.modules.chunkborders.ChunkBorders.Pass.INNER_CORNERS, inner,
+                    dev.lunarmodules.modules.chunkborders.ChunkBorders.Pass.OUTER_CORNERS, outer).entrySet())
+                plan.assertThat("world-chunk-color-" + expected.getKey(), actual.getOrDefault(expected.getKey(), java.util.Set.of()).contains(expected.getValue()),
+                        "Actual native vertex colors for " + expected.getKey() + ": " + actual.get(expected.getKey()));
+        }
         CowEntity cow() {
             for (var entity : client.world.getEntities()) if (entity instanceof CowEntity cow && cow.getUuid().equals(cowUuid)) return cow;
             throw new IllegalStateException("Server-seeded cow missing from real client world");

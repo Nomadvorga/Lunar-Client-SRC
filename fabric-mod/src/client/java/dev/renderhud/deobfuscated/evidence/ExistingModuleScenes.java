@@ -155,6 +155,7 @@ final class ExistingModuleScenes {
                                 "The old settings model supplied no second box for the replaced owner");
                     }
                 });
+        dev.renderhud.client.NativeHudEvidence.contribute(plan);
     }
 
     private static LunarModsScreen browser(MinecraftClient client) {

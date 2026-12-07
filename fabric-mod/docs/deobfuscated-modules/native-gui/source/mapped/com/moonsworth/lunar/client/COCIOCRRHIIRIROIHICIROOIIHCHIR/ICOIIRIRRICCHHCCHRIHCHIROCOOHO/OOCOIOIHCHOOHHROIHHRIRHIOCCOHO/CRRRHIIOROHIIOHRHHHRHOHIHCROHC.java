@@ -1,0 +1,235 @@
+package com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR;
+import com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+import com.moonsworth.lunar.client.util.ROHRORIOICHORHHHCRCIIRRHCCCOIR;
+import java.util.function.Supplier;
+import lombok.Generated;
+import recovered.nativegui.base.GuiComponent;
+import recovered.nativegui.base.NativeScreenAndDraw;
+
+public class CRRRHIIOROHIIOHRHHHRHOHIHCROHC extends GuiComponent {
+   private String text;
+   protected final OOCOIOIHCHOOHHROIHHRIRHIOCCOHO HICHOHHOOOHOOOIORHOCCCIIHCIRRI;
+   protected HHHIHHHCCHIORIOORIHOICHOORCOOR ICOCRRROOHRHHHIRHCHHIOCOIRORIO = null;
+   protected HHHIHHHCCHIORIOORIHOICHOORCOOR RIIRCCIHRHCRCCOCOHHRIRCHRHIHHI = null;
+   private boolean HCICCIRRIRCHHOHHCRORROIIIRCIOR = true;
+   protected float IICCICOOIRCIOICRHCHRCOHRIHIIIC = 14.0F;
+   private com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO RRIORHCCRIRICIOOIHOCHCHHHIIOOC = new com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      1076176165, 1076176165
+   );
+   protected com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO OCCOHIHORRCRCHIIHRCCRORIHHHORI = new com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      553648127, 1174405119
+   );
+   private int textColor = -4275267;
+   protected Supplier<Integer> ORROOHHRRIROCCIOHRORHHHICOCHIR = null;
+   protected boolean active;
+   protected boolean RHIRHCCIIRROHOOHHIIIIICIICIORH;
+   private boolean CHCCIIHCCIICIIRCORCIHHICIRIIRH;
+   protected int RROOICHIOCOIRCHCROOCRRHCOHHRIO;
+   protected float CIIHOOIOIICRIOCIHRIIHROIRICICH = 0.0F;
+
+   public CRRRHIIOROHIIOHRHHHRHOHIHCROHC(GuiComponent var1, String var2) {
+      this(
+         var1,
+         var2,
+         com.moonsworth.lunar.client.OCOIRIOIHHHOOIRICRIOCRORIIOROI.OOOIOHCCCRHHIIRHHIORRIOIRORICO.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.HORROOCCIICCIRCIHICOROHOHIHICC
+      );
+   }
+
+   public CRRRHIIOROHIIOHRHHHRHOHIHCROHC(GuiComponent var1, String var2, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var3) {
+      this(var1, var2, var3, true);
+   }
+
+   public CRRRHIIOROHIIOHRHHHRHOHIHCROHC(GuiComponent var1, String var2, OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var3, boolean var4) {
+      super(var1);
+      this.RHIRHCCIIRROHOOHHIIIIICIICIORH = !var4;
+      this.text = var2;
+      this.HICHOHHOOOHOOOIORHOCCCIIHCIRRI = var3;
+      this.IRHIOOCHHORIOROOCRCIOHHRHIORIH = false;
+      this.HCOCOHIRCRCRHHRHHCRHIHHRHOCROC = true;
+   }
+
+   public void setText(String var1) {
+      this.COOCOOOHIOOOOCHRIRIRORHOHIOCHR(var1, false);
+   }
+
+   public void COOCOOOHIOOOOCHRIRIRORHOHIOCHR(String var1, boolean var2) {
+      this.RHIRHCCIIRROHOOHHIIIIICIICIORH = var2;
+      this.text = var1;
+   }
+
+   @Override
+   public void update() {
+      this.RROOICHIOCOIRCHCROOCRRHCOHHRIO++;
+   }
+
+   @Override
+   public void close() {
+   }
+
+   @Override
+   public void onTypedKey(char var1, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var2) {
+   }
+
+   protected void ICOIIRIRRICCHHCCHRIHCHIROCOOHO(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var1, float var2, float var3, boolean var4) {
+      int var5 = this.RRIORHCCRIRICIOOIHOCHCHHHIIOOC.OHCOOCHRIORIROIHHCOOIRRCCHOCOC(this.active || var4 && this.containsPointer(var2, var3));
+      int var6 = this.OCCOHIHORRCRCHIIHRCCRORIHHHORI.OHCOOCHRIORIROIHHCOOIRRCCHOCOC(this.active || var4 && this.containsPointer(var2, var3));
+      NativeScreenAndDraw.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(var1, this.x, this.y, this.width, this.height, 4.0F, var5, 553648127, var6);
+   }
+
+   @Override
+   public void renderComponent(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var1, float var2, float var3, boolean var4) {
+      this.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(var1, var2, var3, var4);
+      this.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC(var1, var2, var3, var4);
+      int var5 = this.OCCOHIHORRCRCHIIHRCCRORIHHHORI.OHCOOCHRIORIROIHHCOOIRRCCHOCOC(this.active || var4 && this.containsPointer(var2, var3));
+      float var6 = this.HICHOHHOOOHOOOIORHOCCCIIHCIRRI.getHeight();
+      int var7 = ROHRORIOICHORHHHCRCIIRRHCCCOIR.CCIHRCIHIIRIRCCRORROORHRRRICCC(
+         1.0F, 1.0F, 1.0F, ROHRORIOICHORHHHCRCIIRRHCCCOIR.HOOHCIRIHIHIHRHOROHORROHCOROOC(var5) * 2.5F
+      );
+      if (this.ICOCRRROOHRHHHIRHCHHIOCOIRORIO != null) {
+         NativeScreenAndDraw.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+            var1,
+            this.ICOCRRROOHRHHHIRHCHHIOCOIRORIO,
+            this.x + this.width / 2.0F - this.IICCICOOIRCIOICRHCHRCOHRIHIIIC / 2.0F,
+            this.y + this.height / 2.0F - this.IICCICOOIRCIOICRHCHRCOHRIHIIIC / 2.0F,
+            this.IICCICOOIRCIOICRHCHRCOHRIHIIIC,
+            this.IICCICOOIRCIOICRHCHRCOHRIHIIIC,
+            var7
+         );
+      } else {
+         String var8 = this.OIHCROORRICCORCOHICROIIOCHRRRH();
+         int var9 = this.ORROOHHRRIROCCIOHRORHHHICOCHIR == null ? this.textColor : this.ORROOHHRRIROCCIOHRORHHHICOCHIR.get();
+         float var10 = this.RIIRCCIHRHCRCCOCOHHRIRCHRHIHHI == null
+            ? this.x
+            : (
+               this.HCICCIRRIRCHHOHHCRORROIIIRCIOR
+                  ? this.x - this.IICCICOOIRCIOICRHCHRCOHRIHIIIC / 2.0F
+                  : this.x + this.IICCICOOIRCIOICRHCHRCOHRIHIIIC / 2.0F + 1.0F
+            );
+         this.HICHOHHOOOHOOOIORHOCCCIIHCIRRI
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(
+               var1,
+               var8 + (this.CHCCIIHCCIICIIRCORCIHHICIRIIRH && this.active && this.RROOICHIOCOIRCHCROOCRRHCOHHRIO / 6 % 2 == 0 ? "_" : ""),
+               var10 + this.width / 2.0F + 1.0F - this.HICHOHHOOOHOOOIORHOCCCIIHCIRRI.HRHCHCIOHHHHHOOHRCHIIOCCCIRIOR(var8) / 2.0F,
+               this.y + this.height / 2.0F - var6 + 1.0F + this.CIIHOOIOIICRIOCIHRIIHROIRICICH,
+               536870912
+            );
+         var10 = this.HICHOHHOOOHOOOIORHOCCCIIHCIRRI
+            .ICOIIRIRRICCHHCCHRIHCHIROCOOHO(
+               var1,
+               var8 + (this.CHCCIIHCCIICIIRCORCIHHICIRIIRH && this.active && this.RROOICHIOCOIRCHCROOCRRHCOHHRIO / 6 % 2 == 0 ? "_" : ""),
+               var10 + this.width / 2.0F - this.HICHOHHOOOHOOOIORHOCCCIIHCIRRI.HRHCHCIOHHHHHOOHRCHIIOCCCIRIOR(var8) / 2.0F,
+               this.y + this.height / 2.0F - var6 + this.CIIHOOIOIICRIOCIHRIIHROIRICICH,
+               var9
+            );
+         if (this.RIIRCCIHRHCRCCOCOHHRIRCHRHIHHI != null) {
+            NativeScreenAndDraw.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+               var1,
+               this.RIIRCCIHRHCRCCOCOHHRIRCHRHIHHI,
+               this.HCICCIRRIRCHHOHHCRORROIIIRCIOR
+                  ? var10 + this.IICCICOOIRCIOICRHCHRCOHRIHIIIC / 2.0F
+                  : this.x
+                     + this.width / 2.0F
+                     - this.HICHOHHOOOHOOOIORHOCCCIIHCIRRI.HRHCHCIOHHHHHOOHRCHIIOCCCIRIOR(var8) / 2.0F
+                     - this.IICCICOOIRCIOICRHCHRCOHRIHIIIC / 2.0F,
+               this.y + this.height / 2.0F - this.IICCICOOIRCIOICRHCHRCOHRIHIIIC / 2.0F,
+               this.IICCICOOIRCIOICRHCHRCOHRIHIIIC,
+               this.IICCICOOIRCIOICRHCHRCOHRIHIIIC,
+               var7
+            );
+         }
+      }
+   }
+
+   public String OIHCROORRICCORCOHICROIIOCHRRRH() {
+      return !this.RHIRHCCIIRROHOOHHIIIIICIICIORH
+         ? this.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(this.text, new Object[0]).toUpperCase().replace("", " ").trim()
+         : this.ICOIIRIRRICCHHCCHRIHCHIROCOOHO(this.text, new Object[0]);
+   }
+
+   @Generated
+   public String getText() {
+      return this.text;
+   }
+
+   @Generated
+   public OOCOIOIHCHOOHHROIHHRIRHIOCCOHO IIIIOCIHCICHIOHOIHOOIOHCIRIHHO() {
+      return this.HICHOHHOOOHOOOIORHOCCCIIHCIRRI;
+   }
+
+   @Generated
+   public void IHIHROICRRHCROCIIIOOHIIHICORIH(HHHIHHHCCHIORIOORIHOICHOORCOOR var1) {
+      this.ICOCRRROOHRHHHIRHCHHIOCOIRORIO = var1;
+   }
+
+   @Generated
+   public void ORHHHIOORROROCCHCIRHHCIHHHIHRC(HHHIHHHCCHIORIOORIHOICHOORCOOR var1) {
+      this.RIIRCCIHRHCRCCOCOHHRIRCHRHIHHI = var1;
+   }
+
+   @Generated
+   public void HORHOHRHCIHRRCHOHRRRCOHIOCHCIC(boolean var1) {
+      this.HCICCIRRIRCHHOHHCRORROIIIRCIOR = var1;
+   }
+
+   @Generated
+   public void HOCHCCRHOCCRIIRHHOCHOOCRIHOIHH(float var1) {
+      this.IICCICOOIRCIOICRHCHRCOHRIHIIIC = var1;
+   }
+
+   @Generated
+   public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1
+   ) {
+      this.RRIORHCCRIRICIOOIHOCHCHHHIIOOC = var1;
+   }
+
+   @Generated
+   public void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(
+      com.moonsworth.lunar.client.COCIOCRRHIIRIROIHICIROOIIHCHIR.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1
+   ) {
+      this.OCCOHIHORRCRCHIIHRCCRORIHHHORI = var1;
+   }
+
+   @Generated
+   public void ORROIOIIHCCHIRHCOOHIOHICRHHROH(int var1) {
+      this.textColor = var1;
+   }
+
+   @Generated
+   public int IRCCCRHOIHIICRHCIORRHOHHHHHRRC() {
+      return this.textColor;
+   }
+
+   @Generated
+   public void HHRORCOIORCORROCIRORIIOROOCOHC(Supplier<Integer> var1) {
+      this.ORROOHHRRIROCCIOHRORHHHICOCHIR = var1;
+   }
+
+   @Generated
+   public boolean isActive() {
+      return this.active;
+   }
+
+   @Generated
+   public void setActive(boolean var1) {
+      this.active = var1;
+   }
+
+   @Generated
+   public boolean OHHOROOHHHCCCCRIOIIRRHROIICCCC() {
+      return this.CHCCIIHCCIICIIRCORCIHHICIRIIRH;
+   }
+
+   @Generated
+   public void OORCIRIHOOHOOIIOIICCOCICOORIIC(boolean var1) {
+      this.CHCCIIHCCIICIIRCORCIHHICIRIIRH = var1;
+   }
+
+   @Generated
+   public void HOCOROROOHOOCRHOROHHCIOOHIIIRO(float var1) {
+      this.CIIHOOIOIICRIOCIHRIIHROIRICICH = var1;
+   }
+}

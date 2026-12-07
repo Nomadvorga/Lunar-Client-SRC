@@ -1,5 +1,22 @@
 # Статус интеграции и Lunar GUI
 
+## Native GUI 0.2.5: 2026-12-07
+
+Версия **0.2.5** установлена в Prism, профиль `Моя`. Правый Shift открывает HUD
+editor; MODS ведёт в native browser с исходными иконками, глобальными SETTINGS
+и Waypoints CRUD. Проверены сохранение/загрузка положения 11 HUD, WAILA в чате,
+Pack Organizer, Shiny Pots, цвета Chunk Borders и Waypoints при повороте камеры.
+Конфиги, `options.txt` и `instance.cfg` сохранены byte-for-byte: **711 файлов**.
+
+Финальный JAR: **72 105 997 bytes**, SHA-256
+`ba4f49e91846cdb5f8074f64077a1c3ffc59ebce6a740bb0640df9660489791f`.
+JUnit: **841 cases / 0 failures / 0 errors / 1 skipped**. На этом hash прошли
+production transform/full launch, settings **32 555 assertions / 99 страниц**,
+native GUI **24 сцены / 397 assertions / 22 PNG** и targeted world
+**44 сцены / 121 assertions / 44 PNG**. Последний сохраняет неполное покрытие и
+15 blockers; это не полный all-module gameplay PASS. Команды, отчёты, кадры,
+границы проверки и installation receipt: [Native GUI validation](../native-gui/VALIDATION.md).
+
 ## Восстановление web-рендера 0.2.4: 2026-12-07
 
 JAR 0.2.4 использует исходные HTML/JS/CSS главного меню, языка, selector тем и шторы через единый WebOSR/Ultralight. Правый Shift и значок Lunar открывают прежний полупрозрачный **LUNAR CLIENT / MODS**. Веб-каталог модулей — адаптация исходных общих settings widgets для явных QA-маршрутов; его исходный Lunar counterpart был native. Owners, значения, defaults, Inventory/Pack children и persistence берутся из существующих settings pages. Подробности и ограничения — в [WEB-RESTORATION-RU.md](WEB-RESTORATION-RU.md) и [аудите исходных home-компонентов](WEB-HOME-SOURCE.md).

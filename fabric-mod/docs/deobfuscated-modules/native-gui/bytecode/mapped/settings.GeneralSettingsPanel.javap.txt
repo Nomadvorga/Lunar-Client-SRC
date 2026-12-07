@@ -1,0 +1,1193 @@
+public class recovered.nativegui.settings.GeneralSettingsPanel extends recovered.nativegui.base.GuiContainer<recovered.nativegui.base.GuiComponent> {
+  private java.util.List<recovered.nativegui.settings.GeneralSettingsCategoryButton> categoryButtons;
+    descriptor: Ljava/util/List;
+
+  private java.util.Map<recovered.nativegui.settings.GeneralSettingsCategory, java.util.List<recovered.nativegui.widgets.OptionRow<?>>> rowsByCategory;
+    descriptor: Ljava/util/Map;
+
+  private recovered.nativegui.settings.GeneralSettingsCategory activeCategory;
+    descriptor: Lrecovered/nativegui/settings/GeneralSettingsCategory;
+
+  private recovered.nativegui.widgets.SearchField searchField;
+    descriptor: Lrecovered/nativegui/widgets/SearchField;
+
+  private recovered.nativegui.widgets.Scrollbar scrollbar;
+    descriptor: Lrecovered/nativegui/widgets/Scrollbar;
+
+  private java.util.Set<recovered.nativegui.options.ColorOption> expandedColorOptions;
+    descriptor: Ljava/util/Set;
+
+  private boolean first;
+    descriptor: Z
+
+  public recovered.nativegui.settings.GeneralSettingsPanel(recovered.nativegui.base.GuiComponent);
+    descriptor: (Lrecovered/nativegui/base/GuiComponent;)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #36                 // Method recovered/nativegui/base/GuiContainer."<init>":(Lrecovered/nativegui/base/GuiComponent;)V
+       5: aload_0
+       6: getstatic     #41                 // Field recovered/nativegui/settings/GeneralSettingsCategory.GENERAL:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+       9: putfield      #43                 // Field activeCategory:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+      12: aload_0
+      13: new           #45                 // class java/util/HashSet
+      16: dup
+      17: invokespecial #48                 // Method java/util/HashSet."<init>":()V
+      20: putfield      #50                 // Field expandedColorOptions:Ljava/util/Set;
+      23: aload_0
+      24: iconst_1
+      25: putfield      #52                 // Field first:Z
+      28: aload_0
+      29: new           #54                 // class recovered/nativegui/widgets/Scrollbar
+      32: dup
+      33: aload_0
+      34: invokespecial #55                 // Method recovered/nativegui/widgets/Scrollbar."<init>":(Lrecovered/nativegui/base/GuiComponent;)V
+      37: putfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+      40: aload_0
+      41: aload_0
+      42: invokedynamic #74,  0             // InvokeDynamic #0:accept:(Lrecovered/nativegui/settings/GeneralSettingsPanel;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+      47: invokevirtual #78                 // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+      50: aload_0
+      51: aload_0
+      52: invokedynamic #83,  0             // InvokeDynamic #1:accept:(Lrecovered/nativegui/settings/GeneralSettingsPanel;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+      57: invokevirtual #86                 // Method OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+      60: aload_0
+      61: new           #88                 // class java/util/ArrayList
+      64: dup
+      65: invokespecial #89                 // Method java/util/ArrayList."<init>":()V
+      68: putfield      #91                 // Field categoryButtons:Ljava/util/List;
+      71: invokestatic  #95                 // Method recovered/nativegui/settings/GeneralSettingsCategory.values:()[Lrecovered/nativegui/settings/GeneralSettingsCategory;
+      74: astore_2
+      75: aload_2
+      76: arraylength
+      77: istore_3
+      78: iconst_0
+      79: istore        4
+      81: iload         4
+      83: iload_3
+      84: if_icmpge     149
+      87: aload_2
+      88: iload         4
+      90: aaload
+      91: astore        5
+      93: aload_0
+      94: getfield      #91                 // Field categoryButtons:Ljava/util/List;
+      97: new           #99                 // class recovered/nativegui/settings/GeneralSettingsCategoryButton
+     100: dup
+     101: aload         5
+     103: aload_0
+     104: invokespecial #102                // Method recovered/nativegui/settings/GeneralSettingsCategoryButton."<init>":(Lrecovered/nativegui/settings/GeneralSettingsCategory;Lrecovered/nativegui/base/GuiComponent;)V
+     107: dup
+     108: astore        6
+     110: invokeinterface #108,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     115: pop
+     116: aload         5
+     118: getstatic     #41                 // Field recovered/nativegui/settings/GeneralSettingsCategory.GENERAL:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+     121: if_acmpne     130
+     124: aload         6
+     126: iconst_1
+     127: invokevirtual #112                // Method recovered/nativegui/settings/GeneralSettingsCategoryButton.setActive:(Z)V
+     130: aload         6
+     132: aload_0
+     133: aload         6
+     135: invokedynamic #119,  0            // InvokeDynamic #2:accept:(Lrecovered/nativegui/settings/GeneralSettingsPanel;Lrecovered/nativegui/settings/GeneralSettingsCategoryButton;)Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;
+     140: invokevirtual #120                // Method recovered/nativegui/settings/GeneralSettingsCategoryButton.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/util/ORICIOIIIIIORCHCICCRHRORRRCCHR;)V
+     143: iinc          4, 1
+     146: goto          81
+     149: aload_0
+     150: new           #122                // class java/util/HashMap
+     153: dup
+     154: invokespecial #123                // Method java/util/HashMap."<init>":()V
+     157: putfield      #125                // Field rowsByCategory:Ljava/util/Map;
+     160: aload_0
+     161: getfield      #129                // Field OOOHIOOIHROOICRRRHORIOCHCCHHIC:Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+     164: invokevirtual #135                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RCORCIHOIIRIHOIROIOCCCCHHOCHHC:()Lrecovered/nativegui/settings/SettingsRegistry;
+     167: invokevirtual #141                // Method recovered/nativegui/settings/SettingsRegistry.getEntries:()Ljava/util/Map;
+     170: invokeinterface #145,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     175: invokeinterface #151,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     180: astore_2
+     181: aload_2
+     182: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     187: ifeq          315
+     190: aload_2
+     191: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     196: checkcast     #7                  // class java/util/Map$Entry
+     199: astore_3
+     200: aload_0
+     201: getfield      #125                // Field rowsByCategory:Ljava/util/Map;
+     204: aload_3
+     205: invokeinterface #164,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     210: checkcast     #38                 // class recovered/nativegui/settings/GeneralSettingsCategory
+     213: new           #88                 // class java/util/ArrayList
+     216: dup
+     217: invokespecial #89                 // Method java/util/ArrayList."<init>":()V
+     220: invokeinterface #168,  3          // InterfaceMethod java/util/Map.putIfAbsent:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     225: pop
+     226: aload_3
+     227: invokeinterface #171,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     232: checkcast     #173                // class recovered/nativegui/settings/SettingsSection
+     235: astore        4
+     237: aload         4
+     239: invokevirtual #176                // Method recovered/nativegui/settings/SettingsSection.getRootOptions:()Ljava/util/Set;
+     242: invokeinterface #151,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     247: astore        5
+     249: aload         5
+     251: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     256: ifeq          312
+     259: aload         5
+     261: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     266: checkcast     #178                // class recovered/nativegui/options/Option
+     269: astore        6
+     271: aload         6
+     273: invokevirtual #181                // Method recovered/nativegui/options/Option.isHidden:()Z
+     276: ifne          309
+     279: aload_0
+     280: getfield      #125                // Field rowsByCategory:Ljava/util/Map;
+     283: aload_3
+     284: invokeinterface #164,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     289: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     294: checkcast     #104                // class java/util/List
+     297: aload         6
+     299: aload_0
+     300: invokevirtual #189                // Method recovered/nativegui/options/Option.createRow:(Lrecovered/nativegui/base/GuiComponent;)Lrecovered/nativegui/widgets/OptionRow;
+     303: invokeinterface #108,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     308: pop
+     309: goto          249
+     312: goto          181
+     315: return
+
+  public void setBounds(float, float, float, float);
+    descriptor: (FFFF)V
+    Code:
+       0: aload_0
+       1: fload_1
+       2: fload_2
+       3: fload_3
+       4: fload         4
+       6: invokespecial #193                // Method recovered/nativegui/base/GuiContainer.setBounds:(FFFF)V
+       9: ldc           #194                // float 100.0f
+      11: fstore        5
+      13: ldc           #195                // float 14.0f
+      15: fstore        6
+      17: aload_0
+      18: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+      21: fload_1
+      22: fload_3
+      23: fadd
+      24: fload         5
+      26: fsub
+      27: ldc           #198                // float 4.0f
+      29: fsub
+      30: fload_2
+      31: fconst_1
+      32: fadd
+      33: fload         5
+      35: fload         6
+      37: invokevirtual #201                // Method recovered/nativegui/widgets/SearchField.setBounds:(FFFF)V
+      40: fconst_0
+      41: fstore        7
+      43: aload_0
+      44: getfield      #91                 // Field categoryButtons:Ljava/util/List;
+      47: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      52: astore        8
+      54: aload         8
+      56: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      61: ifeq          104
+      64: aload         8
+      66: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      71: checkcast     #99                 // class recovered/nativegui/settings/GeneralSettingsCategoryButton
+      74: astore        9
+      76: aload         9
+      78: fload_1
+      79: fload         7
+      81: fadd
+      82: fload_2
+      83: fconst_1
+      84: fadd
+      85: invokevirtual #206                // Method recovered/nativegui/settings/GeneralSettingsCategoryButton.CICIOCIOOCROCIORCRHOHHRRIOOHHI:(FF)V
+      88: fload         7
+      90: aload         9
+      92: invokevirtual #210                // Method recovered/nativegui/settings/GeneralSettingsCategoryButton.getWidth:()F
+      95: ldc           #198                // float 4.0f
+      97: fadd
+      98: fadd
+      99: fstore        7
+     101: goto          54
+     104: aload_0
+     105: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     108: fload_1
+     109: fload_3
+     110: fadd
+     111: ldc           #211                // float 6.0f
+     113: fsub
+     114: fload_2
+     115: ldc           #212                // float 20.0f
+     117: fadd
+     118: ldc           #198                // float 4.0f
+     120: fload         4
+     122: ldc           #212                // float 20.0f
+     124: fsub
+     125: invokevirtual #213                // Method recovered/nativegui/widgets/Scrollbar.setBounds:(FFFF)V
+     128: new           #45                 // class java/util/HashSet
+     131: dup
+     132: invokespecial #48                 // Method java/util/HashSet."<init>":()V
+     135: astore        8
+     137: fload_3
+     138: ldc           #214                // float 30.0f
+     140: fsub
+     141: fstore_3
+     142: fload_2
+     143: ldc           #215                // float 27.0f
+     145: fadd
+     146: fstore        9
+     148: fconst_0
+     149: fstore        10
+     151: iconst_0
+     152: istore        11
+     154: new           #88                 // class java/util/ArrayList
+     157: dup
+     158: invokespecial #89                 // Method java/util/ArrayList."<init>":()V
+     161: astore        12
+     163: aload_0
+     164: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+     167: invokevirtual #219                // Method recovered/nativegui/widgets/SearchField.getText:()Ljava/lang/String;
+     170: invokevirtual #224                // Method java/lang/String.isEmpty:()Z
+     173: ifne          409
+     176: aload_0
+     177: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+     180: invokevirtual #219                // Method recovered/nativegui/widgets/SearchField.getText:()Ljava/lang/String;
+     183: invokestatic  #230                // Method com/moonsworth/lunar/client/util/HHCRICOHICCHRIORHROHRICHRCRRCH.RICIHIHORRICCHIOOIORROHIHRRHHI:(Ljava/lang/String;)Ljava/lang/String;
+     186: astore        13
+     188: aload_0
+     189: getfield      #125                // Field rowsByCategory:Ljava/util/Map;
+     192: aload_0
+     193: getfield      #43                 // Field activeCategory:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+     196: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     201: checkcast     #104                // class java/util/List
+     204: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     209: astore        14
+     211: aload         14
+     213: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     218: ifeq          406
+     221: aload         14
+     223: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     228: checkcast     #232                // class recovered/nativegui/widgets/OptionRow
+     231: astore        15
+     233: aload         15
+     235: instanceof    #234                // class recovered/nativegui/widgets/OptionGroupHeadingRow
+     238: ifeq          244
+     241: goto          211
+     244: aload         15
+     246: instanceof    #236                // class recovered/nativegui/widgets/ExpandableOptionRow
+     249: ifeq          287
+     252: aload         15
+     254: checkcast     #236                // class recovered/nativegui/widgets/ExpandableOptionRow
+     257: astore        16
+     259: aload         16
+     261: aload_0
+     262: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+     265: invokevirtual #219                // Method recovered/nativegui/widgets/SearchField.getText:()Ljava/lang/String;
+     268: invokevirtual #240                // Method recovered/nativegui/widgets/ExpandableOptionRow.OOHRCOCCHRRRRCIOHORHRIHIHRIHII:(Ljava/lang/String;)Z
+     271: ifeq          211
+     274: aload         12
+     276: aload         15
+     278: invokeinterface #108,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     283: pop
+     284: goto          211
+     287: aload         15
+     289: invokevirtual #244                // Method recovered/nativegui/widgets/OptionRow.getOption:()Lrecovered/nativegui/options/Option;
+     292: astore        16
+     294: aload         16
+     296: invokevirtual #247                // Method recovered/nativegui/options/Option.getName:()Ljava/lang/String;
+     299: invokevirtual #250                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+     302: aload_0
+     303: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+     306: invokevirtual #219                // Method recovered/nativegui/widgets/SearchField.getText:()Ljava/lang/String;
+     309: invokevirtual #250                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+     312: invokevirtual #254                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     315: ifeq          331
+     318: aload         12
+     320: aload         15
+     322: invokeinterface #108,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     327: pop
+     328: goto          403
+     331: aload         16
+     333: invokevirtual #247                // Method recovered/nativegui/options/Option.getName:()Ljava/lang/String;
+     336: ldc_w         #256                // String
+     339: invokevirtual #260                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+     342: astore        17
+     344: aload         17
+     346: astore        18
+     348: aload         18
+     350: arraylength
+     351: istore        19
+     353: iconst_0
+     354: istore        20
+     356: iload         20
+     358: iload         19
+     360: if_icmpge     403
+     363: aload         18
+     365: iload         20
+     367: aaload
+     368: astore        21
+     370: aload         21
+     372: invokestatic  #230                // Method com/moonsworth/lunar/client/util/HHCRICOHICCHRIORHROHRICHRCRRCH.RICIHIHORRICCHIOOIORROHIHRRHHI:(Ljava/lang/String;)Ljava/lang/String;
+     375: astore        21
+     377: aload         21
+     379: aload         13
+     381: invokevirtual #265                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+     384: ifeq          397
+     387: aload         12
+     389: aload         15
+     391: invokeinterface #108,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     396: pop
+     397: iinc          20, 1
+     400: goto          356
+     403: goto          211
+     406: goto          481
+     409: aload_0
+     410: getfield      #125                // Field rowsByCategory:Ljava/util/Map;
+     413: aload_0
+     414: getfield      #43                 // Field activeCategory:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+     417: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     422: checkcast     #104                // class java/util/List
+     425: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     430: astore        13
+     432: aload         13
+     434: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     439: ifeq          481
+     442: aload         13
+     444: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     449: checkcast     #232                // class recovered/nativegui/widgets/OptionRow
+     452: astore        14
+     454: aload         14
+     456: instanceof    #236                // class recovered/nativegui/widgets/ExpandableOptionRow
+     459: ifeq          478
+     462: aload         14
+     464: checkcast     #236                // class recovered/nativegui/widgets/ExpandableOptionRow
+     467: astore        15
+     469: aload         15
+     471: ldc_w         #267                // String
+     474: invokevirtual #240                // Method recovered/nativegui/widgets/ExpandableOptionRow.OOHRCOCCHRRRRCIOHORHRIHIHRIHII:(Ljava/lang/String;)Z
+     477: pop
+     478: goto          432
+     481: aload_0
+     482: getfield      #125                // Field rowsByCategory:Ljava/util/Map;
+     485: aload_0
+     486: getfield      #43                 // Field activeCategory:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+     489: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     494: checkcast     #104                // class java/util/List
+     497: astore        13
+     499: iconst_0
+     500: istore        14
+     502: iload         14
+     504: aload         13
+     506: invokeinterface #271,  1          // InterfaceMethod java/util/List.size:()I
+     511: if_icmpge     769
+     514: aload         13
+     516: iload         14
+     518: invokeinterface #274,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     523: checkcast     #232                // class recovered/nativegui/widgets/OptionRow
+     526: astore        15
+     528: aload_0
+     529: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+     532: invokevirtual #219                // Method recovered/nativegui/widgets/SearchField.getText:()Ljava/lang/String;
+     535: invokevirtual #224                // Method java/lang/String.isEmpty:()Z
+     538: ifne          566
+     541: aload         12
+     543: aload         15
+     545: invokeinterface #276,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+     550: ifne          566
+     553: aload         15
+     555: fload_1
+     556: fload_3
+     557: fsub
+     558: fload_2
+     559: fload_3
+     560: invokevirtual #280                // Method recovered/nativegui/widgets/OptionRow.layoutRow:(FFF)V
+     563: goto          763
+     566: aload         15
+     568: instanceof    #282                // class recovered/nativegui/widgets/ColorPickerRow
+     571: ifeq          604
+     574: aload         15
+     576: checkcast     #282                // class recovered/nativegui/widgets/ColorPickerRow
+     579: invokevirtual #285                // Method recovered/nativegui/widgets/ColorPickerRow.isExtended:()Z
+     582: ifeq          604
+     585: aload         8
+     587: aload         15
+     589: checkcast     #282                // class recovered/nativegui/widgets/ColorPickerRow
+     592: invokevirtual #286                // Method recovered/nativegui/widgets/ColorPickerRow.getOption:()Lrecovered/nativegui/options/Option;
+     595: checkcast     #288                // class recovered/nativegui/options/ColorOption
+     598: invokeinterface #289,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     603: pop
+     604: aload         15
+     606: invokevirtual #292                // Method recovered/nativegui/widgets/OptionRow.usesHalfWidth:()Z
+     609: istore        16
+     611: aload         15
+     613: invokevirtual #244                // Method recovered/nativegui/widgets/OptionRow.getOption:()Lrecovered/nativegui/options/Option;
+     616: instanceof    #294                // class recovered/nativegui/options/OptionGroup
+     619: istore        17
+     621: iload         16
+     623: ifeq          632
+     626: fload_3
+     627: fconst_2
+     628: fdiv
+     629: goto          633
+     632: fload_3
+     633: fstore        18
+     635: iload         11
+     637: iconst_2
+     638: if_icmpne     654
+     641: iconst_0
+     642: istore        11
+     644: fload         9
+     646: fload         10
+     648: fadd
+     649: fstore        9
+     651: fconst_0
+     652: fstore        10
+     654: iload         16
+     656: ifne          672
+     659: iconst_0
+     660: istore        11
+     662: fload         9
+     664: fload         10
+     666: fadd
+     667: fstore        9
+     669: fconst_0
+     670: fstore        10
+     672: aload         15
+     674: fload_1
+     675: iload         17
+     677: ifeq          684
+     680: fconst_0
+     681: goto          687
+     684: ldc_w         #295                // float 15.0f
+     687: fadd
+     688: iload         11
+     690: i2f
+     691: fload_3
+     692: fconst_2
+     693: fdiv
+     694: fmul
+     695: fadd
+     696: fload         9
+     698: fload         18
+     700: invokevirtual #280                // Method recovered/nativegui/widgets/OptionRow.layoutRow:(FFF)V
+     703: aload         15
+     705: invokevirtual #298                // Method recovered/nativegui/widgets/OptionRow.getHeight:()F
+     708: fload         10
+     710: fcmpl
+     711: ifle          721
+     714: aload         15
+     716: invokevirtual #298                // Method recovered/nativegui/widgets/OptionRow.getHeight:()F
+     719: fstore        10
+     721: iload         16
+     723: ifne          739
+     726: fload         9
+     728: fload         10
+     730: fadd
+     731: fstore        9
+     733: fconst_0
+     734: fstore        10
+     736: goto          763
+     739: iload         14
+     741: aload         13
+     743: invokeinterface #271,  1          // InterfaceMethod java/util/List.size:()I
+     748: iconst_1
+     749: isub
+     750: if_icmpne     760
+     753: fload         9
+     755: fload         10
+     757: fadd
+     758: fstore        9
+     760: iinc          11, 1
+     763: iinc          14, 1
+     766: goto          502
+     769: aload_0
+     770: getfield      #50                 // Field expandedColorOptions:Ljava/util/Set;
+     773: aload         8
+     775: invokeinterface #301,  2          // InterfaceMethod java/util/Set.equals:(Ljava/lang/Object;)Z
+     780: ifne          827
+     783: aload_0
+     784: getfield      #52                 // Field first:Z
+     787: ifne          827
+     790: aload_0
+     791: getfield      #50                 // Field expandedColorOptions:Ljava/util/Set;
+     794: invokeinterface #302,  1          // InterfaceMethod java/util/Set.size:()I
+     799: aload         8
+     801: invokeinterface #302,  1          // InterfaceMethod java/util/Set.size:()I
+     806: if_icmpgt     827
+     809: aload_0
+     810: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     813: aload_0
+     814: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     817: invokevirtual #305                // Method recovered/nativegui/widgets/Scrollbar.HIIICRCHICHHHOOHRHHORRIHRIIOHH:()F
+     820: ldc_w         #306                // float 65.0f
+     823: fsub
+     824: invokevirtual #310                // Method recovered/nativegui/widgets/Scrollbar.RHRCHOOIIHCRHHHOIOHIHRIIIOOCHI:(F)V
+     827: aload_0
+     828: aload         8
+     830: putfield      #50                 // Field expandedColorOptions:Ljava/util/Set;
+     833: aload_0
+     834: iconst_0
+     835: putfield      #52                 // Field first:Z
+     838: aload_0
+     839: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     842: fload         9
+     844: fload_2
+     845: ldc           #215                // float 27.0f
+     847: fadd
+     848: fsub
+     849: ldc           #211                // float 6.0f
+     851: fadd
+     852: invokevirtual #313                // Method recovered/nativegui/widgets/Scrollbar.ORICIOIIIIIORCHCICCRHRORRRCCHR:(F)V
+     855: invokestatic  #319                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+     858: iconst_1
+     859: invokeinterface #324,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHICOOOCRHRIIHHOHHCRHICHIHROC:(Z)V
+     864: return
+
+  protected java.util.List<recovered.nativegui.base.GuiComponent> ORRRHRHIOORIRIOHCIIOCOHHOICRIH();
+    descriptor: ()Ljava/util/List;
+    Code:
+       0: iconst_1
+       1: anewarray     #329                // class recovered/nativegui/base/GuiComponent
+       4: dup
+       5: iconst_0
+       6: aload_0
+       7: new           #200                // class recovered/nativegui/widgets/SearchField
+      10: dup
+      11: aload_0
+      12: ldc_w         #331                // String lunar
+      15: ldc_w         #333                // String icons/assets/magnifying-glass-12x12.png
+      18: invokestatic  #339                // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR.create:(Ljava/lang/String;Ljava/lang/String;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+      21: getstatic     #345                // Field com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.CRRRCRHICCRHICIIOHOICRIORICIIR:Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+      24: ldc_w         #347                // String searchPlaceholder
+      27: ldc_w         #348                // int 553648127
+      30: ldc_w         #349                // int 905969663
+      33: invokespecial #352                // Method recovered/nativegui/widgets/SearchField."<init>":(Lrecovered/nativegui/base/GuiComponent;Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Ljava/lang/String;II)V
+      36: dup_x1
+      37: putfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+      40: aastore
+      41: invokestatic  #358                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      44: areturn
+
+  public void renderComponent(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR, float, float, boolean);
+    descriptor: (Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+    Code:
+       0: aload_0
+       1: getfield      #91                 // Field categoryButtons:Ljava/util/List;
+       4: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore        5
+      11: aload         5
+      13: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      18: ifeq          46
+      21: aload         5
+      23: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      28: checkcast     #329                // class recovered/nativegui/base/GuiComponent
+      31: astore        6
+      33: aload         6
+      35: aload_1
+      36: fload_2
+      37: fload_3
+      38: iload         4
+      40: invokevirtual #362                // Method recovered/nativegui/base/GuiComponent.renderComponent:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+      43: goto          11
+      46: aload_1
+      47: invokevirtual #367                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR.push:()V
+      50: aload_0
+      51: invokevirtual #370                // Method IRHIHCICOOCRICRRHCIOOIRCOOIOIH:()F
+      54: fstore        5
+      56: aload_1
+      57: aload_0
+      58: getfield      #374                // Field x:F
+      61: fconst_2
+      62: fsub
+      63: f2i
+      64: aload_0
+      65: getfield      #377                // Field y:F
+      68: ldc           #212                // float 20.0f
+      70: fadd
+      71: f2i
+      72: aload_0
+      73: getfield      #374                // Field x:F
+      76: aload_0
+      77: getfield      #380                // Field width:F
+      80: fadd
+      81: fconst_2
+      82: fadd
+      83: f2i
+      84: aload_0
+      85: getfield      #377                // Field y:F
+      88: aload_0
+      89: getfield      #383                // Field height:F
+      92: fadd
+      93: ldc_w         #384                // float 5.0f
+      96: fadd
+      97: f2i
+      98: invokestatic  #390                // Method recovered/nativegui/base/NativeScreenAndDraw.IROICCOROICCRCOCCOHHHRORCHRIRR:()Lcom/moonsworth/lunar/client/util/IICICHCOORCHOCOHHHRIICIRCOOROC;
+     101: invokevirtual #395                // Method com/moonsworth/lunar/client/util/IICICHCOORCHOCOHHHRIICIRCOOROC.ICIRRRIRIIHOHIHRIIOHCCHOIRRRRO:()I
+     104: i2f
+     105: invokestatic  #398                // Method recovered/nativegui/base/NativeScreenAndDraw.getScale:()F
+     108: fmul
+     109: f2i
+     110: i2f
+     111: fload         5
+     113: f2i
+     114: invokestatic  #401                // Method recovered/nativegui/base/NativeScreenAndDraw.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;IIIIFI)V
+     117: aload_0
+     118: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     121: aload_1
+     122: fload_2
+     123: fload_3
+     124: iload         4
+     126: invokevirtual #404                // Method recovered/nativegui/widgets/Scrollbar.HRIIORRRCCIIHRRIOHOHHIHROCIOHI:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+     129: aload_0
+     130: getfield      #125                // Field rowsByCategory:Ljava/util/Map;
+     133: aload_0
+     134: getfield      #43                 // Field activeCategory:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+     137: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     142: checkcast     #104                // class java/util/List
+     145: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     150: astore        6
+     152: aload         6
+     154: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     159: ifeq          320
+     162: aload         6
+     164: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     169: checkcast     #329                // class recovered/nativegui/base/GuiComponent
+     172: astore        7
+     174: aload         7
+     176: invokevirtual #407                // Method recovered/nativegui/base/GuiComponent.getY:()F
+     179: aload         7
+     181: invokevirtual #408                // Method recovered/nativegui/base/GuiComponent.getHeight:()F
+     184: fadd
+     185: aload_0
+     186: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     189: invokevirtual #305                // Method recovered/nativegui/widgets/Scrollbar.HIIICRCHICHHHOOHRHHORRIHRIIOHH:()F
+     192: fadd
+     193: aload_0
+     194: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     197: invokevirtual #409                // Method recovered/nativegui/widgets/Scrollbar.getY:()F
+     200: fcmpg
+     201: ifge          208
+     204: iconst_1
+     205: goto          209
+     208: iconst_0
+     209: istore        8
+     211: aload         7
+     213: invokevirtual #407                // Method recovered/nativegui/base/GuiComponent.getY:()F
+     216: aload_0
+     217: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     220: invokevirtual #305                // Method recovered/nativegui/widgets/Scrollbar.HIIICRCHICHHHOOHRHHORRIHRIIOHH:()F
+     223: fadd
+     224: aload_0
+     225: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     228: invokevirtual #409                // Method recovered/nativegui/widgets/Scrollbar.getY:()F
+     231: aload_0
+     232: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     235: invokevirtual #410                // Method recovered/nativegui/widgets/Scrollbar.getHeight:()F
+     238: fadd
+     239: fcmpl
+     240: ifle          247
+     243: iconst_1
+     244: goto          248
+     247: iconst_0
+     248: istore        9
+     250: aload         7
+     252: invokevirtual #413                // Method recovered/nativegui/base/GuiComponent.getX:()F
+     255: aload_0
+     256: getfield      #374                // Field x:F
+     259: fcmpl
+     260: iflt          317
+     263: iload         8
+     265: ifne          317
+     268: iload         9
+     270: ifne          317
+     273: aload         7
+     275: invokevirtual #416                // Method recovered/nativegui/base/GuiComponent.RRIOHHIRCCHRIRCOCICOICHOOCHCIC:()Z
+     278: ifeq          317
+     281: aload         7
+     283: aload_1
+     284: fload_2
+     285: fload_3
+     286: aload_0
+     287: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     290: invokevirtual #305                // Method recovered/nativegui/widgets/Scrollbar.HIIICRCHICHHHOOHRHHORRIHRIIOHH:()F
+     293: fsub
+     294: iload         4
+     296: ifeq          313
+     299: aload_0
+     300: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     303: invokevirtual #419                // Method recovered/nativegui/widgets/Scrollbar.CRRCHCROHRCCRORHCCRROHHOCIRIIR:()Z
+     306: ifne          313
+     309: iconst_1
+     310: goto          314
+     313: iconst_0
+     314: invokevirtual #362                // Method recovered/nativegui/base/GuiComponent.renderComponent:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+     317: goto          152
+     320: aload_0
+     321: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     324: aload_1
+     325: fload_2
+     326: fload_3
+     327: iload         4
+     329: invokevirtual #422                // Method recovered/nativegui/widgets/Scrollbar.RRHICHRIRRRCORIIIOICHIOIROCCRO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+     332: aload_1
+     333: invokestatic  #426                // Method recovered/nativegui/base/NativeScreenAndDraw.ORRHOCCIOCCOHRHRRCRHRCROROCIOI:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;)[I
+     336: pop
+     337: aload_1
+     338: invokevirtual #429                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR.pop:()V
+     341: aload_0
+     342: getfield      #125                // Field rowsByCategory:Ljava/util/Map;
+     345: aload_0
+     346: getfield      #43                 // Field activeCategory:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+     349: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     354: checkcast     #104                // class java/util/List
+     357: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     362: astore        6
+     364: aload         6
+     366: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     371: ifeq          548
+     374: aload         6
+     376: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     381: checkcast     #232                // class recovered/nativegui/widgets/OptionRow
+     384: astore        7
+     386: aload         7
+     388: invokevirtual #430                // Method recovered/nativegui/widgets/OptionRow.getY:()F
+     391: aload         7
+     393: invokevirtual #298                // Method recovered/nativegui/widgets/OptionRow.getHeight:()F
+     396: fadd
+     397: aload_0
+     398: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     401: invokevirtual #305                // Method recovered/nativegui/widgets/Scrollbar.HIIICRCHICHHHOOHRHHORRIHRIIOHH:()F
+     404: fadd
+     405: aload_0
+     406: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     409: invokevirtual #409                // Method recovered/nativegui/widgets/Scrollbar.getY:()F
+     412: fcmpg
+     413: ifge          420
+     416: iconst_1
+     417: goto          421
+     420: iconst_0
+     421: istore        8
+     423: aload         7
+     425: invokevirtual #430                // Method recovered/nativegui/widgets/OptionRow.getY:()F
+     428: aload_0
+     429: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     432: invokevirtual #305                // Method recovered/nativegui/widgets/Scrollbar.HIIICRCHICHHHOOHRHHORRIHRIIOHH:()F
+     435: fadd
+     436: aload_0
+     437: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     440: invokevirtual #409                // Method recovered/nativegui/widgets/Scrollbar.getY:()F
+     443: aload_0
+     444: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     447: invokevirtual #410                // Method recovered/nativegui/widgets/Scrollbar.getHeight:()F
+     450: fadd
+     451: fcmpl
+     452: ifle          459
+     455: iconst_1
+     456: goto          460
+     459: iconst_0
+     460: istore        9
+     462: iload         8
+     464: ifne          364
+     467: iload         9
+     469: ifeq          475
+     472: goto          364
+     475: aload         7
+     477: fload_2
+     478: fload_3
+     479: aload_0
+     480: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     483: invokevirtual #305                // Method recovered/nativegui/widgets/Scrollbar.HIIICRCHICHHHOOHRHHORRIHRIIOHH:()F
+     486: fsub
+     487: invokevirtual #434                // Method recovered/nativegui/widgets/OptionRow.containsTooltipPointer:(FF)Z
+     490: ifeq          501
+     493: aload         7
+     495: aload_1
+     496: fload_2
+     497: fload_3
+     498: invokevirtual #438                // Method recovered/nativegui/widgets/OptionRow.renderDescriptionTooltip:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FF)V
+     501: aload         7
+     503: instanceof    #440                // class recovered/nativegui/widgets/LabelledInputRow
+     506: ifeq          545
+     509: aload         7
+     511: checkcast     #440                // class recovered/nativegui/widgets/LabelledInputRow
+     514: astore        10
+     516: aload         10
+     518: invokevirtual #444                // Method recovered/nativegui/widgets/LabelledInputRow.IHICIRRHOCHHCHHHCIOIRIHRCRIIOI:()Lcom/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+     521: fload_2
+     522: fload_3
+     523: aload_0
+     524: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     527: invokevirtual #305                // Method recovered/nativegui/widgets/Scrollbar.HIIICRCHICHHHOOHRHHORRIHRIIOHH:()F
+     530: fsub
+     531: invokevirtual #449                // Method com/moonsworth/lunar/client/COCIOCRRHIIRIROIHICIROOIIHCHIR/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.containsPointer:(FF)Z
+     534: ifeq          545
+     537: aload         10
+     539: aload_1
+     540: fload_2
+     541: fload_3
+     542: invokevirtual #452                // Method recovered/nativegui/widgets/LabelledInputRow.COOCOOOHIOOOOCHRIRIRORHOHIOCHR:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FF)V
+     545: goto          364
+     548: aload_0
+     549: aload_1
+     550: fload_2
+     551: fload_3
+     552: iload         4
+     554: invokespecial #453                // Method recovered/nativegui/base/GuiContainer.renderComponent:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;FFZ)V
+     557: return
+
+  public void update();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #456                // Method recovered/nativegui/base/GuiContainer.update:()V
+       4: aload_0
+       5: getfield      #125                // Field rowsByCategory:Ljava/util/Map;
+       8: aload_0
+       9: getfield      #43                 // Field activeCategory:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+      12: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      17: checkcast     #104                // class java/util/List
+      20: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      25: astore_1
+      26: aload_1
+      27: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      32: ifeq          52
+      35: aload_1
+      36: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      41: checkcast     #329                // class recovered/nativegui/base/GuiComponent
+      44: astore_2
+      45: aload_2
+      46: invokevirtual #457                // Method recovered/nativegui/base/GuiComponent.update:()V
+      49: goto          26
+      52: return
+
+  public void onTypedKey(char, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO);
+    descriptor: (CLcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V
+    Code:
+       0: aload_0
+       1: getfield      #125                // Field rowsByCategory:Ljava/util/Map;
+       4: aload_0
+       5: getfield      #43                 // Field activeCategory:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+       8: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      13: checkcast     #104                // class java/util/List
+      16: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      21: astore_3
+      22: aload_3
+      23: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      28: ifeq          52
+      31: aload_3
+      32: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      37: checkcast     #329                // class recovered/nativegui/base/GuiComponent
+      40: astore        4
+      42: aload         4
+      44: iload_1
+      45: aload_2
+      46: invokevirtual #461                // Method recovered/nativegui/base/GuiComponent.onTypedKey:(CLcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V
+      49: goto          22
+      52: aload_0
+      53: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+      56: invokevirtual #464                // Method recovered/nativegui/widgets/SearchField.OIIHHRRIHCRRICCOOIOORIIROOCIRI:()Z
+      59: ifeq          97
+      62: aload_2
+      63: getstatic     #470                // Field com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.KEY_ESCAPE:Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+      66: if_acmpne     88
+      69: aload_0
+      70: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+      73: ldc_w         #267                // String
+      76: invokevirtual #474                // Method recovered/nativegui/widgets/SearchField.setText:(Ljava/lang/String;)V
+      79: aload_0
+      80: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+      83: iconst_0
+      84: invokevirtual #477                // Method recovered/nativegui/widgets/SearchField.COCIOHCCRRICOHHIOOIRCRHRIIRIRC:(Z)V
+      87: return
+      88: aload_0
+      89: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+      92: iload_1
+      93: aload_2
+      94: invokevirtual #478                // Method recovered/nativegui/widgets/SearchField.onTypedKey:(CLcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V
+      97: aload_0
+      98: aload_0
+      99: getfield      #374                // Field x:F
+     102: aload_0
+     103: getfield      #377                // Field y:F
+     106: aload_0
+     107: getfield      #380                // Field width:F
+     110: aload_0
+     111: getfield      #383                // Field height:F
+     114: invokevirtual #479                // Method setBounds:(FFFF)V
+     117: return
+
+  public boolean onMouseWheel(int);
+    descriptor: (I)Z
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokespecial #483                // Method recovered/nativegui/base/GuiContainer.onMouseWheel:(I)Z
+       5: ifne          19
+       8: aload_0
+       9: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+      12: iload_1
+      13: invokevirtual #484                // Method recovered/nativegui/widgets/Scrollbar.onMouseWheel:(I)Z
+      16: ifeq          23
+      19: iconst_1
+      20: goto          24
+      23: iconst_0
+      24: ireturn
+
+  public void close();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #487                // Method recovered/nativegui/base/GuiContainer.close:()V
+       4: invokestatic  #319                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOHOHORRHICIRHROHCORROIIOIRICO:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+       7: iconst_0
+       8: invokeinterface #324,  2          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HCOOHOOCIIIHOICIOCHCOCCOIIIIIH/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CRHICOOOCRHRIIHHOHHCRHICHIHROC:(Z)V
+      13: return
+
+  public boolean isEditing();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: invokespecial #490                // Method recovered/nativegui/base/GuiContainer.isEditing:()Z
+       4: ifne          41
+       7: aload_0
+       8: getfield      #125                // Field rowsByCategory:Ljava/util/Map;
+      11: aload_0
+      12: getfield      #43                 // Field activeCategory:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+      15: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      20: checkcast     #104                // class java/util/List
+      23: invokeinterface #494,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+      28: invokedynamic #505,  0            // InvokeDynamic #3:test:()Ljava/util/function/Predicate;
+      33: invokeinterface #511,  2          // InterfaceMethod java/util/stream/Stream.anyMatch:(Ljava/util/function/Predicate;)Z
+      38: ifeq          45
+      41: iconst_1
+      42: goto          46
+      45: iconst_0
+      46: ireturn
+
+  public recovered.nativegui.widgets.SearchField OHIHRHCRCOICRCHIRHROCCOCHCIRCR();
+    descriptor: ()Lrecovered/nativegui/widgets/SearchField;
+    Code:
+       0: aload_0
+       1: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+       4: areturn
+
+  public recovered.nativegui.widgets.Scrollbar OCIRROCRHOHCOORIOCOCOIHRIRRRRI();
+    descriptor: ()Lrecovered/nativegui/widgets/Scrollbar;
+    Code:
+       0: aload_0
+       1: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+       4: areturn
+
+  private static boolean ICOIIRIRRICCHHCCHRIHCHIROCOOHO(recovered.nativegui.widgets.OptionRow);
+    descriptor: (Lrecovered/nativegui/widgets/OptionRow;)Z
+    Code:
+       0: aload_0
+       1: instanceof    #518                // class recovered/nativegui/base/EditingState
+       4: ifeq          23
+       7: aload_0
+       8: checkcast     #518                // class recovered/nativegui/base/EditingState
+      11: invokeinterface #519,  1          // InterfaceMethod recovered/nativegui/base/EditingState.isEditing:()Z
+      16: ifeq          23
+      19: iconst_1
+      20: goto          24
+      23: iconst_0
+      24: ireturn
+
+  private boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(recovered.nativegui.settings.GeneralSettingsCategoryButton, float, float, int);
+    descriptor: (Lrecovered/nativegui/settings/GeneralSettingsCategoryButton;FFI)Z
+    Code:
+       0: aload_0
+       1: getfield      #91                 // Field categoryButtons:Ljava/util/List;
+       4: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore        5
+      11: aload         5
+      13: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      18: ifeq          42
+      21: aload         5
+      23: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      28: checkcast     #99                 // class recovered/nativegui/settings/GeneralSettingsCategoryButton
+      31: astore        6
+      33: aload         6
+      35: iconst_0
+      36: invokevirtual #112                // Method recovered/nativegui/settings/GeneralSettingsCategoryButton.setActive:(Z)V
+      39: goto          11
+      42: aload_1
+      43: iconst_1
+      44: invokevirtual #112                // Method recovered/nativegui/settings/GeneralSettingsCategoryButton.setActive:(Z)V
+      47: aload_0
+      48: aload_1
+      49: invokevirtual #523                // Method recovered/nativegui/settings/GeneralSettingsCategoryButton.CCOOOOOIIIHOHORRHIOHOCROHCHICC:()Lrecovered/nativegui/settings/GeneralSettingsCategory;
+      52: putfield      #43                 // Field activeCategory:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+      55: aload_0
+      56: aload_0
+      57: getfield      #374                // Field x:F
+      60: aload_0
+      61: getfield      #377                // Field y:F
+      64: aload_0
+      65: getfield      #380                // Field width:F
+      68: aload_0
+      69: getfield      #383                // Field height:F
+      72: invokevirtual #479                // Method setBounds:(FFFF)V
+      75: iconst_1
+      76: ireturn
+
+  private boolean OIHIOOCCCHCCROOIHIRCOIIRRRHRCC(float, float, int);
+    descriptor: (FFI)Z
+    Code:
+       0: aload_0
+       1: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+       4: fload_1
+       5: fload_2
+       6: iload_3
+       7: invokevirtual #526                // Method recovered/nativegui/widgets/SearchField.dispatchSecondaryInput:(FFI)Z
+      10: ireturn
+
+  private boolean RHRIIIOICIOOICOHOIHHIIRORHORIR(float, float, int);
+    descriptor: (FFI)Z
+    Code:
+       0: aload_0
+       1: getfield      #91                 // Field categoryButtons:Ljava/util/List;
+       4: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore        4
+      11: aload         4
+      13: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      18: ifeq          55
+      21: aload         4
+      23: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      28: checkcast     #99                 // class recovered/nativegui/settings/GeneralSettingsCategoryButton
+      31: astore        5
+      33: aload         5
+      35: fload_1
+      36: fload_2
+      37: invokevirtual #527                // Method recovered/nativegui/settings/GeneralSettingsCategoryButton.containsPointer:(FF)Z
+      40: ifeq          52
+      43: aload         5
+      45: fload_1
+      46: fload_2
+      47: iload_3
+      48: invokevirtual #530                // Method recovered/nativegui/settings/GeneralSettingsCategoryButton.dispatchPrimaryInput:(FFI)Z
+      51: ireturn
+      52: goto          11
+      55: aload_0
+      56: getfield      #533                // Field CCCICCRHORIRCCORRRCIHCIOIICOII:Ljava/util/List;
+      59: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      64: astore        4
+      66: aload         4
+      68: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      73: ifeq          104
+      76: aload         4
+      78: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      83: checkcast     #329                // class recovered/nativegui/base/GuiComponent
+      86: astore        5
+      88: aload         5
+      90: fload_1
+      91: fload_2
+      92: iload_3
+      93: invokevirtual #534                // Method recovered/nativegui/base/GuiComponent.dispatchSecondaryInput:(FFI)Z
+      96: ifeq          101
+      99: iconst_1
+     100: ireturn
+     101: goto          66
+     104: aload_0
+     105: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+     108: fload_1
+     109: fload_2
+     110: invokevirtual #535                // Method recovered/nativegui/widgets/SearchField.containsPointer:(FF)Z
+     113: ifeq          144
+     116: iload_3
+     117: iconst_1
+     118: if_icmpne     133
+     121: aload_0
+     122: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+     125: ldc_w         #267                // String
+     128: invokevirtual #474                // Method recovered/nativegui/widgets/SearchField.setText:(Ljava/lang/String;)V
+     131: iconst_1
+     132: ireturn
+     133: aload_0
+     134: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+     137: fload_1
+     138: fload_2
+     139: iload_3
+     140: invokevirtual #536                // Method recovered/nativegui/widgets/SearchField.dispatchPrimaryInput:(FFI)Z
+     143: ireturn
+     144: fload_2
+     145: aload_0
+     146: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+     149: invokevirtual #537                // Method recovered/nativegui/widgets/SearchField.getY:()F
+     152: aload_0
+     153: getfield      #197                // Field searchField:Lrecovered/nativegui/widgets/SearchField;
+     156: invokevirtual #538                // Method recovered/nativegui/widgets/SearchField.getHeight:()F
+     159: fadd
+     160: ldc_w         #539                // float 3.0f
+     163: fadd
+     164: fcmpl
+     165: ifle          272
+     168: aload_0
+     169: getfield      #125                // Field rowsByCategory:Ljava/util/Map;
+     172: aload_0
+     173: getfield      #43                 // Field activeCategory:Lrecovered/nativegui/settings/GeneralSettingsCategory;
+     176: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     181: checkcast     #104                // class java/util/List
+     184: invokeinterface #202,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     189: astore        4
+     191: aload         4
+     193: invokeinterface #157,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     198: ifeq          272
+     201: aload         4
+     203: invokeinterface #161,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     208: checkcast     #232                // class recovered/nativegui/widgets/OptionRow
+     211: astore        5
+     213: aload         5
+     215: fload_1
+     216: fload_2
+     217: aload_0
+     218: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     221: invokevirtual #305                // Method recovered/nativegui/widgets/Scrollbar.HIIICRCHICHHHOOHRHHORRIHRIIOHH:()F
+     224: fsub
+     225: iload_3
+     226: invokevirtual #540                // Method recovered/nativegui/widgets/OptionRow.dispatchSecondaryInput:(FFI)Z
+     229: ifeq          234
+     232: iconst_1
+     233: ireturn
+     234: aload         5
+     236: fload_1
+     237: fload_2
+     238: aload_0
+     239: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     242: invokevirtual #305                // Method recovered/nativegui/widgets/Scrollbar.HIIICRCHICHHHOOHRHHORRIHRIIOHH:()F
+     245: fsub
+     246: invokevirtual #541                // Method recovered/nativegui/widgets/OptionRow.containsPointer:(FF)Z
+     249: ifeq          269
+     252: aload         5
+     254: fload_1
+     255: fload_2
+     256: aload_0
+     257: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     260: invokevirtual #305                // Method recovered/nativegui/widgets/Scrollbar.HIIICRCHICHHHOOHRHHORRIHRIIOHH:()F
+     263: fsub
+     264: iload_3
+     265: invokevirtual #542                // Method recovered/nativegui/widgets/OptionRow.dispatchPrimaryInput:(FFI)Z
+     268: ireturn
+     269: goto          191
+     272: aload_0
+     273: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     276: fload_1
+     277: fload_2
+     278: invokevirtual #543                // Method recovered/nativegui/widgets/Scrollbar.containsPointer:(FF)Z
+     281: ifeq          301
+     284: aload_0
+     285: getfield      #57                 // Field scrollbar:Lrecovered/nativegui/widgets/Scrollbar;
+     288: fload_1
+     289: fload_2
+     290: iload_3
+     291: invokevirtual #544                // Method recovered/nativegui/widgets/Scrollbar.dispatchPrimaryInput:(FFI)Z
+     294: ifeq          301
+     297: iconst_1
+     298: goto          302
+     301: iconst_0
+     302: ireturn
+}

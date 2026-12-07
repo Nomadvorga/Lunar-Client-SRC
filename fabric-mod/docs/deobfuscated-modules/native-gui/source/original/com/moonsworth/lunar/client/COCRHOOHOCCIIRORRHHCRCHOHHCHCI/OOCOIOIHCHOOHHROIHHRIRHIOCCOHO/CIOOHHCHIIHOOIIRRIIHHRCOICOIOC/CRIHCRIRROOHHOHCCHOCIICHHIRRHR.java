@@ -1,0 +1,37 @@
+package com.moonsworth.lunar.client.COCRHOOHOCCIIRORRHHCRCHOHHCHCI.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+
+import com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRIHCRIRROOHHOHCCHOCIICHHIRRHR.OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;
+import java.nio.file.Path;
+import java.util.List;
+
+public interface CRIHCRIRROOHHOHCCHOCIICHHIRRHR {
+   default void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(OCOCOCCRHCHOHCCHOROCHRHOIIIIRR var1, double var2, double var4) {
+   }
+
+   default void RCOROIRCCIOOIOHIOICHOHIHCRIRRO(int var1, int var2) {
+   }
+
+   default void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(
+      com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.HCOOHOOCIIIHOICIOCHCOCCOIIIIIH.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO var1,
+      int var2,
+      int var3,
+      int var4,
+      int var5
+   ) {
+   }
+
+   default void ORRHOCCIOCCOHRHRRCRHRCROROCIOI(int var1, int var2, int var3) {
+   }
+
+   default void ICOIIRIRRICCHHCCHRIHCHIROCOOHO(double var1, double var3) {
+   }
+
+   default void OCRRHOIHRICOCOOCCCCRCRRORRRIRR(List<Path> var1) {
+   }
+
+   default void onClose() {
+   }
+
+   default void CRIRRHHRCIHOCCIHHCCRRCRHCRHIHH() {
+   }
+}
