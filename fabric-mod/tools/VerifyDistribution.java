@@ -23,9 +23,13 @@ public final class VerifyDistribution {
         try (ZipFile zip = new ZipFile(jar.toFile())) {
             verifyShaderPackaging(zip);
             verifyBrowserIcons(zip);
+            verifyCosmeticPackaging(zip);
             for (String entry : Set.of("fabric.mod.json", "renderhud.client.mixins.json", "renderhud.refmap.json",
                     "dev/renderhud/client/RenderHudClient.class", "dev/renderhud/client/LunarModsScreen.class",
                     "dev/renderhud/client/LunarGlobalSettingsPage.class",
+                    "dev/renderhud/cosmetics/render/CosmeticRenderRuntime.class",
+                    "dev/renderhud/cosmetics/wardrobe/LocalWardrobe.class",
+                    "dev/renderhud/menu/WebCosmetics.class",
                     "dev/renderhud/deobfuscated/navigation/LunarWaypointPages.class",
                     "dev/renderhud/deobfuscated/DeobfuscatedModulesClient.class",
                     "dev/renderhud/deobfuscated/PortableModuleRegistry.class",
@@ -85,7 +89,7 @@ public final class VerifyDistribution {
                 }
             }
             for (String name : Set.of("deobfuscated.hud.mixins.json", "deobfuscated.legacy.mixins.json",
-                    "deobfuscated.model.mixins.json", "deobfuscated.movement.mixins.json", "deobfuscated.visual.mixins.json",
+                    "deobfuscated.model.mixins.json", "cosmetic-render.mixins.json", "deobfuscated.movement.mixins.json", "deobfuscated.visual.mixins.json",
                     "deobfuscated.navigation.mixins.json", "deobfuscated.communication.mixins.json",
                     "deobfuscated.interfacehud.mixins.json", "deobfuscated.serverfeatures.mixins.json",
                     "deobfuscated.postprocessing.mixins.json", "deobfuscated.postprocessing.world.mixins.json",
@@ -163,6 +167,55 @@ public final class VerifyDistribution {
         }
         if (count < 215) throw new IllegalStateException("Incomplete original browser icon inputs: " + count);
         System.out.println("PASS " + count + " byte-exact original feature and sort icons exposed to the native browser");
+    }
+
+    /** Check the actual delivered catalog and every recorded original/decoded asset. */
+    private static void verifyCosmeticPackaging(ZipFile zip) throws Exception {
+        String prefix = "assets/renderhud/cosmetics/";
+        Path originalRoot = Path.of("src/main/resources").resolve(prefix);
+        var inventory = zip.getEntry(prefix + "SHA256SUMS");
+        var catalog = zip.getEntry(prefix + "catalog.json");
+        if (inventory == null || catalog == null) throw new IllegalStateException("Missing local cosmetic catalog/inventory");
+        for (String name : Set.of("catalog.json", "SHA256SUMS")) {
+            try (var actual = zip.getInputStream(zip.getEntry(prefix + name));
+                 var expected = Files.newInputStream(originalRoot.resolve(name))) {
+                if (!hash(actual).equals(hash(expected))) throw new IllegalStateException("Changed cosmetic catalog/inventory: " + name);
+            }
+        }
+        String sums;
+        try (var input = zip.getInputStream(inventory)) { sums = new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8); }
+        Set<String> recorded = new LinkedHashSet<>();
+        long bytes = 0;
+        int originals = 0, decoded = 0;
+        for (String line : sums.lines().filter(value -> !value.isBlank()).toList()) {
+            if (line.length() < 67 || !line.substring(0, 64).matches("[0-9a-f]{64}") || !line.substring(64, 66).equals("  "))
+                throw new IllegalStateException("Malformed cosmetic asset inventory");
+            String expected = line.substring(0, 64), path = line.substring(66);
+            if ((!path.startsWith("original/") && !path.startsWith("decoded/")) || path.contains("\\")
+                    || java.util.Arrays.stream(path.split("/", -1)).anyMatch(part -> part.isEmpty() || part.equals(".") || part.equals("..")))
+                throw new IllegalStateException("Unsafe cosmetic asset inventory path: " + path);
+            if (!recorded.add(prefix + path)) throw new IllegalStateException("Duplicate cosmetic inventory asset: " + path);
+            var entry = zip.getEntry(prefix + path);
+            if (entry == null || entry.isDirectory()) throw new IllegalStateException("Missing packaged cosmetic asset: " + path);
+            try (var input = zip.getInputStream(entry)) {
+                if (!hash(input).equals(expected)) throw new IllegalStateException("Changed packaged cosmetic asset: " + path);
+            }
+            bytes += entry.getSize();
+            if (path.startsWith("original/")) originals++; else decoded++;
+        }
+        var entries = zip.entries();
+        while (entries.hasMoreElements()) {
+            var entry = entries.nextElement();
+            if (entry.isDirectory()) continue;
+            String name = entry.getName();
+            if ((name.startsWith(prefix + "original/") || name.startsWith(prefix + "decoded/")) && !recorded.contains(name))
+                throw new IllegalStateException("Unrecorded packaged cosmetic asset: " + name);
+        }
+        if (originals == 0 || decoded == 0) throw new IllegalStateException("Incomplete offline cosmetic assets");
+        if (zip.getEntry("dev/renderhud/cosmetics/catalog/CosmeticCatalog.class") == null)
+            throw new IllegalStateException("Missing local cosmetic catalog reader");
+        System.out.println("PASS byte-exact cosmetic catalog/inventory, " + originals + " original files + " + decoded
+                + " decoded textures (" + bytes + " uncompressed bytes), no unrecorded assets");
     }
 
     /** Also callable by the standalone packaging regression checks, without loading game classes. */

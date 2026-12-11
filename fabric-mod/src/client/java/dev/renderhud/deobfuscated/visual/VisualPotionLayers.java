@@ -1,5 +1,6 @@
 package dev.renderhud.deobfuscated.visual;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import dev.lunarmodules.modules.shinypots.ShinyPotsModule;
 import dev.renderhud.deobfuscated.visual.mixin.ItemLayerTintAccessor;
 import dev.lunarmodules.modules.glintcolorizer.GlintColorizer;
@@ -15,6 +16,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -31,6 +33,10 @@ public final class VisualPotionLayers {
     private record Strip(float minX, float minY, float maxX, float maxY) {}
     private static final Map<BakedModel, List<Strip>> MASKS = new WeakHashMap<>();
     private static final Map<Sprite, List<Strip>> SPRITE_MASKS = new WeakHashMap<>();
+    private record LayerColor(int argb, boolean gui) {}
+    private static final Map<LayerColor, RenderLayer> LAYERS = new LinkedHashMap<>(32, .75f, true) {
+        @Override protected boolean removeEldestEntry(Map.Entry<LayerColor, RenderLayer> entry) { return size() > 128; }
+    };
     public static boolean render(ItemRenderState.LayerRenderState state, ModelTransformationMode mode,
                                  MatrixStack matrices, VertexConsumerProvider previousConsumers, int light, int overlay,
                                  int[] tints, BakedModel model, RenderLayer baseLayer) {
@@ -65,7 +71,12 @@ public final class VisualPotionLayers {
         boolean hidden = VisualGlint.hidden(mode == ModelTransformationMode.GUI ? GlintColorizer.Kind.GUI : GlintColorizer.Kind.ITEM);
         // A private immediate buffer gives each requested pass a concrete draw order, including behind.
         // Glint writes color only; the ordinary native potion model still owns depth/lighting/tints.
-        if (previousConsumers instanceof VertexConsumerProvider.Immediate immediate) immediate.drawCurrentLayer();
+        if (previousConsumers instanceof VertexConsumerProvider.Immediate immediate) {
+            // GUI backgrounds and previously rendered icons can occupy fixed buffers, which
+            // drawCurrentLayer() does not flush. They must precede our private ordered passes.
+            if (mode == ModelTransformationMode.GUI) immediate.draw();
+            else immediate.drawCurrentLayer();
+        }
         try (BufferAllocator allocator = new BufferAllocator(4096)) {
             var consumers = VertexConsumerProvider.immediate(allocator);
             if (!hidden && request.renderBehindPotion()) { glintDraw.accept(consumers); consumers.draw(); }
@@ -76,7 +87,8 @@ public final class VisualPotionLayers {
     }
     private static void emit(ShinyPotsModule.GlintRequest request, ModelTransformationMode mode, Supplier<List<Strip>> mask,
                              MatrixStack matrices, VertexConsumerProvider consumers) {
-        var out = consumers.getBuffer(VisualGlint.tintedLayer(VisualRenderLayers.potion(), request.color()));
+        if ((request.color() >>> 24) == 0) return;
+        var out = consumers.getBuffer(layer(request.color(), mode == ModelTransformationMode.GUI));
         float z = request.renderBehindPotion() ? .46f : .54f;
         if (request.entireSlot() && mode == ModelTransformationMode.GUI) {
             // Native item icons are 16 px; a slot including its one-pixel border is 18 px.
@@ -86,6 +98,35 @@ public final class VisualPotionLayers {
         } else for (Strip strip : mask.get()) {
             quad(out, matrices, strip.minX, strip.minY, strip.maxX, strip.maxY, z);
         }
+    }
+    private static RenderLayer layer(int argb, boolean gui) {
+        return LAYERS.computeIfAbsent(new LayerColor(argb, gui), key -> {
+            var original = VisualRenderLayers.potion();
+            float[][] previousColor = new float[1][];
+            Fog[] previousFog = new Fog[1];
+            return new RenderLayer("renderhud_potion_" + Integer.toHexString(argb) + (gui ? "_gui" : "_world"),
+                    original.getVertexFormat(), original.getDrawMode(), original.getExpectedBufferSize(), false, false,
+                    () -> {
+                        previousColor[0] = RenderSystem.getShaderColor().clone();
+                        previousFog[0] = RenderSystem.getShaderFog();
+                        original.startDrawing();
+                        float alpha = (argb >>> 24) / 255f;
+                        // glint.fsh discards alpha < .1 and vanilla glint blending ignores alpha.
+                        // Carry opacity in the additive RGB contribution, retaining even low alpha.
+                        RenderSystem.setShaderColor((argb >> 16 & 255) / 255f * alpha,
+                                (argb >> 8 & 255) / 255f * alpha, (argb & 255) / 255f * alpha, 1);
+                        // Vanilla clears fog before the GUI. Isolate this pass too, since its
+                        // screen-pixel positions are not world distances in other GUI hosts either.
+                        if (gui) RenderSystem.setShaderFog(Fog.DUMMY);
+                    }, () -> {
+                        try { original.endDrawing(); }
+                        finally {
+                            float[] color = previousColor[0];
+                            RenderSystem.setShaderColor(color[0], color[1], color[2], color[3]);
+                            RenderSystem.setShaderFog(previousFog[0]);
+                        }
+                    }) {};
+        });
     }
     private static void quad(VertexConsumer out, MatrixStack matrices, float x, float y, float X, float Y, float z) {
         var pose = matrices.peek();

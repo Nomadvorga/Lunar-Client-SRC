@@ -1,0 +1,87 @@
+public class com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR {
+  private final java.util.List<it.unimi.dsi.fastutil.Pair<com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR, com.eliotlash.molang.ast.Evaluatable>> HIORHIRROHIOOHOCOOROCRICCCOOOR;
+
+  public com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(java.util.List<it.unimi.dsi.fastutil.Pair<com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR, com.eliotlash.molang.ast.Evaluatable>>);
+    Code:
+         0: aload_0
+         1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #18                 // Field HIORHIRROHIOOHOCOOROCRICCCOOOR:Ljava/util/List;
+         9: return
+
+  public com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRIHCRIRROOHHOHCCHOCIICHHIRRHR(java.lang.String);
+    Code:
+         0: aload_0
+         1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #14                 // class java/util/ArrayList
+         8: dup
+         9: invokespecial #23                 // Method java/util/ArrayList."<init>":()V
+        12: putfield      #18                 // Field HIORHIRROHIOOHOCOOROCRICCCOOOR:Ljava/util/List;
+        15: aload_1
+        16: invokestatic  #26                 // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR.create:(Ljava/lang/String;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+        19: astore_2
+        20: aload_2
+        21: invokestatic  #20                 // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.RHOIROOICIIRHHIHICCHOCCHIOHROO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+        24: astore_2
+        25: aload_0
+        26: getfield      #18                 // Field HIORHIRROHIOOHOCOOROCRICCCOOOR:Ljava/util/List;
+        29: aload_2
+        30: new           #4                  // class com/eliotlash/molang/ast/Expr$Constant
+        33: dup
+        34: dconst_1
+        35: invokespecial #19                 // Method com/eliotlash/molang/ast/Expr$Constant."<init>":(D)V
+        38: invokestatic  #25                 // InterfaceMethod com/eliotlash/molang/ast/Evaluatable.of:(Lcom/eliotlash/molang/ast/Expr;)Lcom/eliotlash/molang/ast/Evaluatable;
+        41: invokestatic  #28                 // InterfaceMethod it/unimi/dsi/fastutil/Pair.of:(Ljava/lang/Object;Ljava/lang/Object;)Lit/unimi/dsi/fastutil/Pair;
+        44: invokeinterface #32,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        49: pop
+        50: return
+
+  public com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.eliotlash.molang.ast.Evaluator);
+    Code:
+         0: aload_1
+         1: ifnull        66
+         4: aload_0
+         5: getfield      #18                 // Field HIORHIRROHIOOHOCOOROCRICCCOOOR:Ljava/util/List;
+         8: invokeinterface #34,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        13: astore_2
+        14: aload_2
+        15: invokeinterface #30,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        20: ifeq          66
+        23: aload_2
+        24: invokeinterface #31,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        29: checkcast     #9                  // class it/unimi/dsi/fastutil/Pair
+        32: astore_3
+        33: aload_3
+        34: invokeinterface #29,  1           // InterfaceMethod it/unimi/dsi/fastutil/Pair.second:()Ljava/lang/Object;
+        39: checkcast     #1                  // class com/eliotlash/molang/ast/Evaluatable
+        42: aload_1
+        43: invokeinterface #24,  2           // InterfaceMethod com/eliotlash/molang/ast/Evaluatable.evaluate:(Lcom/eliotlash/molang/ast/Evaluator;)D
+        48: dconst_1
+        49: dcmpl
+        50: ifne          63
+        53: aload_3
+        54: invokeinterface #27,  1           // InterfaceMethod it/unimi/dsi/fastutil/Pair.first:()Ljava/lang/Object;
+        59: checkcast     #5                  // class com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR
+        62: areturn
+        63: goto          14
+        66: aload_0
+        67: getfield      #18                 // Field HIORHIRROHIOOHOCOOROCRICCCOOOR:Ljava/util/List;
+        70: iconst_0
+        71: invokeinterface #33,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        76: checkcast     #9                  // class it/unimi/dsi/fastutil/Pair
+        79: invokeinterface #27,  1           // InterfaceMethod it/unimi/dsi/fastutil/Pair.first:()Ljava/lang/Object;
+        84: checkcast     #5                  // class com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR
+        87: areturn
+
+  public java.util.List<com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR> OCRORCHHOCOIOCHHHRHOIOIOOROOHI();
+    Code:
+         0: aload_0
+         1: getfield      #18                 // Field HIORHIRROHIOOHOCOOROCRICCCOOOR:Ljava/util/List;
+         4: invokeinterface #35,  1           // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+         9: invokedynamic #38,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        14: invokeinterface #36,  2           // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        19: invokeinterface #37,  1           // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+        24: areturn
+}

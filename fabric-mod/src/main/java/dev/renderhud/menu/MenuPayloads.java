@@ -18,7 +18,7 @@ final class MenuPayloads {
     private static final Map<String, JsonObject> DICTIONARIES = new ConcurrentHashMap<>();
     static final List<String> PROVIDERS = List.of("metadata", "language", "accounts", "mods", "settings", "uiState",
             "homeButtons", "homeNavigation", "homeTheme", "homeRadio", "alerts", "blogPosts", "socialMedia", "promotion",
-            "outfits", "lunarPlus", "assetsClient", "friends", "hostedWorlds", "conversations", "colors", "skyblock", "waypoints");
+            "outfits", "lunarPlus", "assetsClient", "friends", "hostedWorlds", "conversations", "colors", "skyblock", "waypoints", "player", "markers");
 
     private MenuPayloads() {}
 
@@ -70,7 +70,8 @@ final class MenuPayloads {
             case "colors" -> object("colors", favoriteColors(uiState));
             case "skyblock" -> object("spiritLeap", object("defaultMapView", "MAP"), "isOnSkyBlock", false, "locationId", "NONE", "locations", array());
             case "waypoints" -> object("waypoints", object(), "groups", array(), "server", "", "loadedWorld", "",
-                    "knownDimensions", object(), "activeSortIndex", 0, "available", false);
+                     "knownDimensions", object(), "activeSortIndex", 0, "available", false);
+            case "player" -> JsonNull.INSTANCE;
             default -> JsonNull.INSTANCE;
         };
     }
@@ -113,17 +114,19 @@ final class MenuPayloads {
     }
 
     /**
-     * Lunar's homeNavigation order. Locker, Satellite, Rewind, ReplayMod and Flashback entries are
-     * omitted: they need Lunar account services or integrations this mod does not ship.
+     * Lunar's homeNavigation order. Locker is supplied by the local wardrobe host.
+     * Satellite, Rewind, ReplayMod and Flashback need services or separate integrations.
      */
     static final List<String> NAVIGATION = List.of("gui.components.btnMenu", "gui.components.btnOptions",
             "gui.components.btnLanguage", "gui.components.btnRealms", "gui.components.btnFabricModMenu");
 
     private static JsonArray navigation(MenuBridge.Host host) {
-        JsonArray buttons = array(button("gui.components.btnMenu", "icons/mainmenu/logo.svg", "primary", "lunar"),
-                button("gui.components.btnOptions", "icons/mainmenu/cog.svg", "primary", "vanilla"),
-                button("gui.components.btnLanguage", "icons/mainmenu/globe.svg", "primary", "lunar"),
-                button("gui.components.btnRealms", "icons/mainmenu/gem.svg", "primary", "vanilla"));
+        JsonArray buttons = array(button("gui.components.btnMenu", "icons/mainmenu/logo.svg", "primary", "lunar"));
+        if (host.localLockerAvailable())
+            buttons.add(button("gui.components.btnLocker", "icons/mainmenu/cosmetics.svg", "primary", "lunar"));
+        buttons.add(button("gui.components.btnOptions", "icons/mainmenu/cog.svg", "primary", "vanilla"));
+        buttons.add(button("gui.components.btnLanguage", "icons/mainmenu/globe.svg", "primary", "lunar"));
+        buttons.add(button("gui.components.btnRealms", "icons/mainmenu/gem.svg", "primary", "vanilla"));
         if (host.modLoaded("modmenu"))
             buttons.add(button("gui.components.btnFabricModMenu", "icons/mainmenu/modmenu.svg", "primary", "external"));
         return buttons;

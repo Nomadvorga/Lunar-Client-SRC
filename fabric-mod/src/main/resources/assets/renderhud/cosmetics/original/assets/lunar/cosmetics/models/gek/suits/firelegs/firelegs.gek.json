@@ -1,0 +1,32 @@
+{
+  "type": "pet",
+  "compat": "suits_bottom",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/suits/firelegs/firelegs.geo.json",
+  "texture": "lunar:cosmetics/models/gek/suits/firelegs/firelegs.webp",
+  "animation": "lunar:cosmetics/models/gek/suits/firelegs/firelegs.anim.json",
+  "show_during_emote": false,
+  "animated_texture": true,
+  "hide_left_leg": true,
+  "hide_right_leg": true,
+  "render_first_person": "NONE",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "8",
+        "states": [
+          {
+            "anim": "static",
+            "plays_when": "q.is_swimming || q.is_elytra_flying"
+          },
+          {
+            "anim": "main",
+            "plays_when": "1"
+          }
+        ]
+      }
+    ]
+  }
+}

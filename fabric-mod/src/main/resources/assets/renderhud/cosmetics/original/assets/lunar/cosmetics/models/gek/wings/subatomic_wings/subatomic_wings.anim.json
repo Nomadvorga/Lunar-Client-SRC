@@ -1,0 +1,76 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"molang": {
+			"loop": true,
+			"bones": {
+				"molang": {
+					"rotation": {
+						"vector": [
+							"v.time = q.life_time * 180 + c.distance_moved * 180;readout.distance_moved = c.distance_moved;t.is_moving = (q.ground_speed > 0.25) || q.is_flying;t.duration = 0.75;(q.life_time >= v.end) ? {  v.prev = v.next;  v.next = t.is_moving;  (v.prev == v.next) ? {    v.end = q.life_time;  } : {    v.start = v.end;    v.end = q.life_time + t.duration;  };} : 0;t.progress = (q.life_time - v.start) / (v.end - v.start);t.easing = -(math.cos(180 * t.progress) - 1) / 2;v.is_moving_smoothed = math.lerp(v.prev, v.next, t.easing); return 0;",
+							0,
+							0
+						]
+					}
+				},
+				"scale_origin": {
+					"scale": {
+						"vector": ["math.clamp((option.size ?? 5) / 5, 0, 2)", "math.clamp((option.size ?? 5) / 5, 0, 2)", "math.clamp((option.size ?? 5) / 5, 0, 2)"]
+					}
+				}
+			}
+		},
+		"main": {
+			"loop": true,
+			"bones": {
+				"left_wing": {
+					"rotation": {
+						"vector": ["math.sin(v.time / 2 - 22.5) * 10;", "math.sin(v.time / 2) * 22.5;", 0]
+					}
+				},
+				"top_left": {
+					"rotation": {
+						"vector": [
+							0,
+							"math.lerp(  (math.cos(v.time / 2) * -12.25),  (math.cos(v.time / 2) * -30) + 5,  v.is_moving_smoothed)",
+							"math.lerp(  (0),  (math.sin(v.time / 2 + 22.5) * 12.25),  v.is_moving_smoothed)"
+						]
+					}
+				},
+				"bottom_left": {
+					"rotation": {
+						"vector": [
+							0,
+							"math.lerp(  (math.cos(v.time / 2 - 45) * -22.5),  (math.cos(v.time / 2 - 45) * -45),  v.is_moving_smoothed)",
+							"math.lerp(  (0),  (math.sin(v.time / 2 + 22.5) * 12.25),  v.is_moving_smoothed)"
+						]
+					}
+				},
+				"right_wing": {
+					"rotation": {
+						"vector": ["math.sin(v.time / 2 - 22.5) * 10;", "math.sin(v.time / 2) * -22.5;", 0]
+					}
+				},
+				"top_right": {
+					"rotation": {
+						"vector": [
+							0,
+							"math.lerp(  (math.cos(v.time / 2) * 12.25),  (math.cos(v.time / 2) * 30) - 5,  v.is_moving_smoothed)",
+							"math.lerp(  (0),  (math.sin(v.time / 2 + 22.5) * -12.25),  v.is_moving_smoothed)"
+						]
+					}
+				},
+				"bottom_right": {
+					"rotation": {
+						"vector": [
+							0,
+							"math.lerp(  (math.cos(v.time / 2 - 45) * 22.5),  (math.cos(v.time / 2 - 45) * 45),  v.is_moving_smoothed)",
+							"math.lerp(  (0),  (math.sin(v.time / 2 + 22.5) * -12.25),  v.is_moving_smoothed)"
+						]
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

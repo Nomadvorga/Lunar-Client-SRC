@@ -1,0 +1,53 @@
+# Portable Gecko animation runtime handoff
+
+For root and native renderer session `ses_d9f9e35afffePxgGWV7cNdt4N4`. Implementation stays in `dev.renderhud.cosmetics.model`; native renderer wiring belongs to its owner. Existing decoder signatures and numeric-only `Track.sample` remain intact.
+
+```java
+var machine = GeckoStateMachine.decode(definitionJson); // actual entry.resource() bytes
+var queries = MolangExpression.Queries.preview(true, slimModel);
+String modelResource = machine.modelResource(queries); // wide/slim conditional geometry
+var model = GeckoModelDecoder.decode(modelJson);
+var clips = GeckoAnimationDecoder.decode(animationJson);
+var runtime = new GeckoAnimationRuntime(model, clips, machine);
+
+// Retain runtime per cosmetic + player/preview + selected model. Advance on render thread.
+var frame = runtime.advance(elapsedTicksWithPartialTick, queries);
+var pose = frame.pose(bone); // positionPixels(), rotationRadians(), scale()
+
+// Current native renderer callback (wiring belongs to the native owner):
+NativeCosmeticMesh.draw(model, matrices, buffers, texture, uv, light,
+        bone -> new NativeCosmeticMesh.Pose(
+                frame.transform(bone), frame.normalTransform(bone), false));
+```
+
+`Frame.transform(Bone)` produces the LOCAL bone matrix, including the final initial-pose-plus-animation rotation. Native mesh traversal still composes parent, child and cube matrices, and attaches the result to the actual biped. Do not add initial bone rotation a second time. `Frame.normalTransform(Bone)` uses the matching rotations and scale signs. Zero particle scale is valid; the original normal stack treats zero as positive. These poses also preserve negative scale.
+
+`advance(double lifeTick, MolangExpression.Queries)` owns `query.life_time=lifeTick/20` and `query.anim_time=localTick/20`. Supply a monotonically increasing elapsed tick with fractional ticks, retaining the runtime across frames. Same-tick calls return the same frame, as Gecko skips repeated render passes for a given entity. Call `reset()` or create a fresh runtime for a new clock/model/cosmetic. Switching GUI or slim flags is an input change; change the selected model and runtime together when geometry changes. `Queries.of(Map<String, ? extends Number>)` supplies explicit inputs. Aliases `q/c/t/v/o/l` canonicalize to `query/context/temp/variable/option/lunar`.
+
+`Queries.preview(gui, slim)` supplies only two flags. Products needing velocity, equipment, biped rotations, environment, smoothing, timers or cosmetic options require additional native inputs. The corpus report lists `requiredCallerInputNames` per product. Its synthetic zero defaults establish executable coverage only; they are not production input providers. Apply actual `cosmetic_options` defaults when building the caller's option map.
+
+`lunar.get_light_level(a,b)` is a recovered native operation. `Queries.of(inputValues, LightLevels)` supplies its callback; an existing custom `Queries` can override `lightLevel(boolean, boolean)`. The callback reads the block **one above the player's block position**, passing the original two flags in order (`a != 0`, `b != 0`), and returns **15** if the world/player is absent. Missing callbacks throw explicitly. The portable layer does not calculate world lighting or infer the two flags' native meanings. `requiredCallerFunctions` identifies products needing this operation; the audit uses declared synthetic callback results.
+
+`GeckoStateMachine` supports `single` and ordered `molang` controllers with one clip per state, transition duration expressions, easing/arguments, and optional loop overrides. String animation providers explicitly force looping in the original builder. State and resource predicates select the first value exactly equal to **1**; ordinary expression truth uses nonzero. Model selection falls back to entry zero when no condition matches, as the recovered resource provider does. Like original `AnimationData`, registration keeps the last controller with a given name at the first insertion's position. Original state DTOs have no `weight` or state-level `default_transition_ticks`; the original controller DTO has no `transition_ticks`. The audit records these ignored fields.
+
+The controller follows observed render ticks. It starts on a transition frame at the prior pose; the embedded `initializingModel` flag ends that initial transition on the next observed frame. Later switches capture a pose snapshot, blend toward the destination segment's start value evaluated on each frame, and restart local clip time at transition completion. A finite looping clip resets local time to zero on the first observed frame at/after the end and discards overshoot. It does not use modulo time. Stopped/unwritten channels reset from their last saved animation snapshot toward initial pose using the original default one-tick reset duration (`setResetSpeedTicks` can override it). Controllers write in declaration order. Small Particles' GUI-only root channels become unwritten on the frame after returning to `main`, so that return uses the processor reset rather than a complete eight-tick blend; see [runtime evidence](RUNTIME-EVIDENCE.md).
+
+Actual definitions:
+
+| ID | Definition behavior |
+| --- | --- |
+| 5650 Earmuffs | `single`, `idle`, transition 10, HEAD. All seven animation bone names are **absent** from its actual 15-bone geometry. The runtime reports them in `ignoredAnimationBones()` and applies no invented motion. Its 14 expression strings are still validated and can be evaluated with `GeckoAnimationSampler`. |
+| 5596 Small Particles | `molang`, `main_controller`, transition 8. `gui` when `q.is_in_gui == 1`, otherwise `main`. GUI transition easing is `easeInOutSine`; the other state uses the controller default linear easing. 69 distinct animation expressions drive the actual particle mesh bones. `q.life_time` continues through state changes. |
+| 5594 Flame Hands | `single`, `animation`, transition 10, NONE. Select wide/slim resource using `!q.is_slim_model` / `q.is_slim_model`. The clip has no bone tracks. Animation comes from native biped pose and the actual animated texture; this runtime does not create arm motion. |
+
+`MolangExpression.compile(source).evaluate(queries)` supports numeric statements, assignments to `temp.*` and `variable.*`, semicolon sequences, blocks with local `return`, nullable access through `??`, arithmetic, parentheses, unary minus/not, comparisons, short-circuit logical operators, and conditional expressions. Embedded operator behavior includes epsilon equality (`abs(a-b)<1e-5`), left-associated exponentiation, and replacing a zero divisor with one. Supported standard functions are `math.cos/sin` (degrees), `cosradians/sinradians`, `clamp`, `abs`, `asin`, `atan`, `pow`, `mod`, `min/max`, `floor/ceil/round/trunc`, `lerp/lerprotate`, and `random/random_integer`. `asin` returns radians and zero outside [-1,1]; `mod` is Java remainder; `round` follows Java `Math.round`. The recovered `random_integer` rounds its unseeded unit draw **before** scaling, so a two-argument call selects endpoints. Its third-argument seeded branch uses unbounded Java `Random.nextInt()` before scaling. These quirks are intentional; unseeded results do not establish replay equivalence.
+
+For direct persistent expression evaluation, retain `new MolangExpression.Session(inputs)` and call `session.inputs(nextInputs)` as external inputs change. Both internal namespaces persist until `session.clear()`. Missing internal values read as zero, while `??` distinguishes an absent variable from assigned zero. A plain `Queries` permits local temporary writes within one evaluation; persistent variable writes require `Session`. The runtime owns one session across its controllers, tracks and frames, and `reset()` clears it. Cross-controller clock/context equivalence remains bounded as described below.
+
+Missing external inputs and unsupported functions throw explicitly. `Queries.find(name)` is an additive nullable lookup used by `??`; existing `Queries` lambdas still work. Writes to caller-owned `context/query/option/lunar` inputs, `readout.*` structs, bare variables, `math.pi`, the other Lunar custom helpers, string expressions, loops and foreign contexts remain unsupported. Do not substitute zero on exceptions in native wiring: expose a diagnostic or mark the product unsupported.
+
+`GeckoAnimationSampler.sample(track,tick,isRotation,queries)` evaluates expressions, the original keyframe segment lookup, and recovered Gecko easing formulas with float interpolation outputs. Constants were converted by the decoder; expression rotations are converted to signed radians only after evaluation. `transitionTarget` exposes the original segment-start sampling behavior separately. `Track.sample` remains its previous narrower numeric API.
+
+Explicit boundaries: queued/conditional animation providers, companion task/state simulation, unsupported Molang features above, pre/post splines, animation speed policies, timeline/sound/particle dispatch, cloth simulation and native attachment. The runtime follows the original loader's boolean coercion of `"hold_on_last_frame"` to false and its omission of `override_previous_animation`; decoder diagnostics remain intact and frames disclose those original policies. Expressions and known easing diagnostics from the decoder are satisfied by this companion runtime; other policy diagnostics remain meaningful. Arbitrary multi-controller or time-dependent predicate equivalence is not claimed: the portable predicate context uses the current clip clock, whereas the embedded execution context can retain the previous frame's `anim_time` before predicate execution. The three original target definitions do not use that query in predicates. Native image/frame playback and biped integration remain required for screenshots. Existing decoder records and runtime constructor/advance signatures remain unchanged; context APIs are additive.
+
+Validation and original class hashes are published in `runtime-check.json`, `runtime-asset-check.json`, `runtime-source-manifest.json` and [RUNTIME-EVIDENCE.md](RUNTIME-EVIDENCE.md). [RUNTIME-CORPUS-COVERAGE.json](RUNTIME-CORPUS-COVERAGE.json) and its [coverage notes](RUNTIME-CORPUS-COVERAGE.md) extend the audit to every catalog Gecko product and every local animation resource. A product's `runtimeStatus` describes complete-machine execution with synthetic inputs; `allDeclaredStateProbesPassed` separately covers forced isolated states. `fullyExercisedPortableProducts` requires both. None of these statuses certifies a rendered screenshot or complete original-renderer equivalence.

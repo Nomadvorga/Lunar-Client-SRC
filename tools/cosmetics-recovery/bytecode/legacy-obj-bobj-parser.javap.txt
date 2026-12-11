@@ -1,0 +1,988 @@
+public class mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader {
+  public mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader();
+    Code:
+         0: aload_0
+         1: invokespecial #106                // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void merge(mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader$BOBJData, mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader$BOBJData);
+    Code:
+         0: aload_0
+         1: getfield      #81                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.vertices:Ljava/util/List;
+         4: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+         9: istore_2
+        10: aload_0
+        11: getfield      #79                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.normals:Ljava/util/List;
+        14: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+        19: istore_3
+        20: aload_0
+        21: getfield      #80                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.textures:Ljava/util/List;
+        24: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+        29: istore        4
+        31: aload_0
+        32: getfield      #81                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.vertices:Ljava/util/List;
+        35: aload_1
+        36: getfield      #81                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.vertices:Ljava/util/List;
+        39: invokeinterface #141,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+        44: pop
+        45: aload_0
+        46: getfield      #79                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.normals:Ljava/util/List;
+        49: aload_1
+        50: getfield      #79                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.normals:Ljava/util/List;
+        53: invokeinterface #141,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+        58: pop
+        59: aload_0
+        60: getfield      #80                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.textures:Ljava/util/List;
+        63: aload_1
+        64: getfield      #80                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.textures:Ljava/util/List;
+        67: invokeinterface #141,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+        72: pop
+        73: aload_0
+        74: getfield      #77                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.armatures:Ljava/util/Map;
+        77: aload_1
+        78: getfield      #77                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.armatures:Ljava/util/Map;
+        81: invokeinterface #148,  2          // InterfaceMethod java/util/Map.putAll:(Ljava/util/Map;)V
+        86: aload_1
+        87: getfield      #78                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.meshes:Ljava/util/List;
+        90: invokeinterface #143,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        95: astore        5
+        97: aload         5
+        99: invokeinterface #138,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       104: ifeq          167
+       107: aload         5
+       109: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       114: checkcast     #57                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh
+       117: astore        6
+       119: aload         6
+       121: iload_2
+       122: iload_3
+       123: iload         4
+       125: invokevirtual #131                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh.add:(III)Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh;
+       128: astore        7
+       130: aload         7
+       132: aload_0
+       133: getfield      #77                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.armatures:Ljava/util/Map;
+       136: aload         7
+       138: getfield      #83                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh.armatureName:Ljava/lang/String;
+       141: invokeinterface #146,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       146: checkcast     #49                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJArmature
+       149: putfield      #82                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh.armature:Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJArmature;
+       152: aload_0
+       153: getfield      #78                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.meshes:Ljava/util/List;
+       156: aload         7
+       158: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       163: pop
+       164: goto          97
+       167: return
+
+  public static java.util.List<java.lang.String> readAllLines(java.io.InputStream);
+    Code:
+         0: new           #39                 // class java/util/ArrayList
+         3: dup
+         4: invokespecial #110                // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: new           #25                 // class java/io/BufferedReader
+        11: dup
+        12: new           #27                 // class java/io/InputStreamReader
+        15: dup
+        16: aload_0
+        17: invokespecial #99                 // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+        20: invokespecial #96                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        23: astore_2
+        24: aload_2
+        25: invokevirtual #98                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        28: dup
+        29: astore_3
+        30: ifnull        44
+        33: aload_1
+        34: aload_3
+        35: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        40: pop
+        41: goto          24
+        44: aload_2
+        45: invokevirtual #97                 // Method java/io/BufferedReader.close:()V
+        48: goto          56
+        51: astore_2
+        52: aload_2
+        53: invokevirtual #101                // Method java/lang/Exception.printStackTrace:()V
+        56: aload_1
+        57: areturn
+      Exception table:
+         from    to  target type
+             8    48    51   Class java/lang/Exception
+
+  public static mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader$BOBJData readData(java.io.InputStream);
+    Code:
+         0: aload_0
+         1: invokestatic  #128                // Method readAllLines:(Ljava/io/InputStream;)Ljava/util/List;
+         4: astore_1
+         5: new           #39                 // class java/util/ArrayList
+         8: dup
+         9: invokespecial #110                // Method java/util/ArrayList."<init>":()V
+        12: astore_2
+        13: new           #39                 // class java/util/ArrayList
+        16: dup
+        17: invokespecial #110                // Method java/util/ArrayList."<init>":()V
+        20: astore_3
+        21: new           #39                 // class java/util/ArrayList
+        24: dup
+        25: invokespecial #110                // Method java/util/ArrayList."<init>":()V
+        28: astore        4
+        30: new           #39                 // class java/util/ArrayList
+        33: dup
+        34: invokespecial #110                // Method java/util/ArrayList."<init>":()V
+        37: astore        5
+        39: new           #41                 // class java/util/HashMap
+        42: dup
+        43: invokespecial #113                // Method java/util/HashMap."<init>":()V
+        46: astore        6
+        48: new           #41                 // class java/util/HashMap
+        51: dup
+        52: invokespecial #113                // Method java/util/HashMap."<init>":()V
+        55: astore        7
+        57: aconst_null
+        58: astore        8
+        60: aconst_null
+        61: astore        9
+        63: aconst_null
+        64: astore        10
+        66: aconst_null
+        67: astore        11
+        69: aconst_null
+        70: astore        12
+        72: aconst_null
+        73: astore        13
+        75: aconst_null
+        76: astore        14
+        78: iconst_0
+        79: istore        15
+        81: aload_1
+        82: invokeinterface #143,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        87: astore        16
+        89: aload         16
+        91: invokeinterface #138,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        96: ifeq          917
+        99: aload         16
+       101: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       106: checkcast     #34                 // class java/lang/String
+       109: astore        17
+       111: aload         17
+       113: ldc           #3                  // String \\s
+       115: invokevirtual #108                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+       118: astore        18
+       120: aload         18
+       122: iconst_0
+       123: aaload
+       124: astore        19
+       126: aload         19
+       128: ldc           #13                 // String o
+       130: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       133: ifeq          167
+       136: aload         5
+       138: new           #57                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh
+       141: dup
+       142: aload         18
+       144: iconst_1
+       145: aaload
+       146: invokespecial #130                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh."<init>":(Ljava/lang/String;)V
+       149: dup
+       150: astore        8
+       152: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       157: pop
+       158: aconst_null
+       159: astore        12
+       161: aconst_null
+       162: astore        14
+       164: goto          914
+       167: aload         19
+       169: ldc           #14                 // String o_arm
+       171: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       174: ifeq          189
+       177: aload         8
+       179: aload         18
+       181: iconst_1
+       182: aaload
+       183: putfield      #83                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh.armatureName:Ljava/lang/String;
+       186: goto          914
+       189: aload         19
+       191: ldc           #16                 // String v
+       193: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       196: ifeq          250
+       199: aload         14
+       201: ifnull        209
+       204: aload         14
+       206: invokevirtual #135                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex.eliminateTinyWeights:()V
+       209: aload_2
+       210: new           #61                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex
+       213: dup
+       214: aload         18
+       216: iconst_1
+       217: aaload
+       218: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       221: aload         18
+       223: iconst_2
+       224: aaload
+       225: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       228: aload         18
+       230: iconst_3
+       231: aaload
+       232: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       235: invokespecial #134                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex."<init>":(FFF)V
+       238: dup
+       239: astore        14
+       241: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       246: pop
+       247: goto          914
+       250: aload         19
+       252: ldc           #19                 // String vw
+       254: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       257: ifeq          303
+       260: aload         18
+       262: iconst_2
+       263: aaload
+       264: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       267: fstore        20
+       269: fload         20
+       271: fconst_0
+       272: fcmpl
+       273: ifeq          300
+       276: aload         14
+       278: getfield      #90                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex.weights:Ljava/util/List;
+       281: new           #62                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Weight
+       284: dup
+       285: aload         18
+       287: iconst_1
+       288: aaload
+       289: fload         20
+       291: invokespecial #136                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Weight."<init>":(Ljava/lang/String;F)V
+       294: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       299: pop
+       300: goto          914
+       303: aload         19
+       305: ldc           #18                 // String vt
+       307: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       310: ifeq          344
+       313: aload_3
+       314: new           #46                 // class javax/vecmath/Vector2f
+       317: dup
+       318: aload         18
+       320: iconst_1
+       321: aaload
+       322: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       325: aload         18
+       327: iconst_2
+       328: aaload
+       329: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       332: invokespecial #116                // Method javax/vecmath/Vector2f."<init>":(FF)V
+       335: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       340: pop
+       341: goto          914
+       344: aload         19
+       346: ldc           #17                 // String vn
+       348: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       351: ifeq          393
+       354: aload         4
+       356: new           #47                 // class javax/vecmath/Vector3f
+       359: dup
+       360: aload         18
+       362: iconst_1
+       363: aaload
+       364: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       367: aload         18
+       369: iconst_2
+       370: aaload
+       371: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       374: aload         18
+       376: iconst_3
+       377: aaload
+       378: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       381: invokespecial #117                // Method javax/vecmath/Vector3f."<init>":(FFF)V
+       384: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       389: pop
+       390: goto          914
+       393: aload         19
+       395: ldc           #11                 // String f
+       397: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       400: ifeq          436
+       403: aload         8
+       405: getfield      #84                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh.faces:Ljava/util/List;
+       408: new           #59                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Face
+       411: dup
+       412: aload         18
+       414: iconst_1
+       415: aaload
+       416: aload         18
+       418: iconst_2
+       419: aaload
+       420: aload         18
+       422: iconst_3
+       423: aaload
+       424: invokespecial #133                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Face."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+       427: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       432: pop
+       433: goto          914
+       436: aload         19
+       438: ldc           #10                 // String arm_name
+       440: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       443: ifeq          483
+       446: iconst_0
+       447: istore        15
+       449: aconst_null
+       450: astore        13
+       452: new           #49                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJArmature
+       455: dup
+       456: aload         18
+       458: iconst_1
+       459: aaload
+       460: invokespecial #119                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJArmature."<init>":(Ljava/lang/String;)V
+       463: astore        12
+       465: aload         7
+       467: aload         12
+       469: getfield      #73                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJArmature.name:Ljava/lang/String;
+       472: aload         12
+       474: invokeinterface #147,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       479: pop
+       480: goto          914
+       483: aload         19
+       485: ldc           #7                  // String arm_action
+       487: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       490: ifeq          505
+       493: aload         12
+       495: aload         18
+       497: iconst_1
+       498: aaload
+       499: putfield      #71                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJArmature.action:Ljava/lang/String;
+       502: goto          914
+       505: aload         19
+       507: ldc           #8                  // String arm_bone
+       509: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       512: ifeq          636
+       515: new           #47                 // class javax/vecmath/Vector3f
+       518: dup
+       519: aload         18
+       521: iconst_3
+       522: aaload
+       523: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       526: aload         18
+       528: iconst_4
+       529: aaload
+       530: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       533: aload         18
+       535: iconst_5
+       536: aaload
+       537: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       540: invokespecial #117                // Method javax/vecmath/Vector3f."<init>":(FFF)V
+       543: astore        20
+       545: new           #45                 // class javax/vecmath/Matrix4f
+       548: dup
+       549: invokespecial #114                // Method javax/vecmath/Matrix4f."<init>":()V
+       552: astore        21
+       554: bipush        16
+       556: newarray       float
+       558: astore        22
+       560: bipush        6
+       562: istore        23
+       564: iload         23
+       566: bipush        22
+       568: if_icmpge     593
+       571: aload         22
+       573: iload         23
+       575: bipush        6
+       577: isub
+       578: aload         18
+       580: iload         23
+       582: aaload
+       583: invokestatic  #102                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       586: fastore
+       587: iinc          23, 1
+       590: goto          564
+       593: aload         21
+       595: aload         22
+       597: invokevirtual #115                // Method javax/vecmath/Matrix4f.set:([F)V
+       600: new           #50                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJBone
+       603: dup
+       604: iload         15
+       606: iinc          15, 1
+       609: aload         18
+       611: iconst_1
+       612: aaload
+       613: aload         18
+       615: iconst_2
+       616: aaload
+       617: aload         20
+       619: aload         21
+       621: invokespecial #121                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJBone."<init>":(ILjava/lang/String;Ljava/lang/String;Ljavax/vecmath/Vector3f;Ljavax/vecmath/Matrix4f;)V
+       624: astore        13
+       626: aload         12
+       628: aload         13
+       630: invokevirtual #120                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJArmature.addBone:(Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJBone;)V
+       633: goto          914
+       636: aload         19
+       638: ldc           #9                  // String arm_ik
+       640: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       643: ifeq          762
+       646: aload         18
+       648: arraylength
+       649: iconst_2
+       650: if_icmplt     762
+       653: aload         12
+       655: getfield      #72                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJArmature.bones:Ljava/util/Map;
+       658: aload         18
+       660: iconst_1
+       661: aaload
+       662: invokeinterface #146,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       667: checkcast     #50                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJBone
+       670: astore        20
+       672: aload         13
+       674: ifnonnull     695
+       677: getstatic     #64                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       680: aload         18
+       682: iconst_1
+       683: aaload
+       684: invokedynamic #149,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       689: invokevirtual #100                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       692: goto          89
+       695: aload         18
+       697: arraylength
+       698: iconst_3
+       699: if_icmplt     712
+       702: aload         18
+       704: iconst_2
+       705: aaload
+       706: invokestatic  #103                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+       709: goto          713
+       712: iconst_1
+       713: istore        21
+       715: aload         18
+       717: arraylength
+       718: iconst_4
+       719: if_icmplt     738
+       722: aload         18
+       724: iconst_3
+       725: aaload
+       726: ldc           #15                 // String true
+       728: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       731: ifeq          738
+       734: iconst_1
+       735: goto          739
+       738: iconst_0
+       739: istore        22
+       741: aload         13
+       743: new           #51                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJBoneModifier
+       746: dup
+       747: aload         20
+       749: iload         21
+       751: iload         22
+       753: invokespecial #123                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJBoneModifier."<init>":(Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJBone;IZ)V
+       756: invokevirtual #122                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJBone.addModifier:(Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJBoneModifier;)V
+       759: goto          914
+       762: aload         19
+       764: ldc           #5                  // String an
+       766: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       769: ifeq          801
+       772: aload         6
+       774: aload         18
+       776: iconst_1
+       777: aaload
+       778: new           #48                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJAction
+       781: dup
+       782: aload         18
+       784: iconst_1
+       785: aaload
+       786: invokespecial #118                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJAction."<init>":(Ljava/lang/String;)V
+       789: dup
+       790: astore        9
+       792: invokeinterface #147,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       797: pop
+       798: goto          914
+       801: aload         19
+       803: ldc           #6                  // String ao
+       805: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       808: ifeq          843
+       811: aload         9
+       813: getfield      #70                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJAction.groups:Ljava/util/Map;
+       816: aload         18
+       818: iconst_1
+       819: aaload
+       820: new           #53                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJGroup
+       823: dup
+       824: aload         18
+       826: iconst_1
+       827: aaload
+       828: invokespecial #125                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJGroup."<init>":(Ljava/lang/String;)V
+       831: dup
+       832: astore        10
+       834: invokeinterface #147,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       839: pop
+       840: goto          914
+       843: aload         19
+       845: ldc           #4                  // String ag
+       847: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       850: ifeq          888
+       853: aload         10
+       855: getfield      #76                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJGroup.channels:Ljava/util/List;
+       858: new           #52                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJChannel
+       861: dup
+       862: aload         18
+       864: iconst_1
+       865: aaload
+       866: aload         18
+       868: iconst_2
+       869: aaload
+       870: invokestatic  #103                // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+       873: invokespecial #124                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJChannel."<init>":(Ljava/lang/String;I)V
+       876: dup
+       877: astore        11
+       879: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       884: pop
+       885: goto          914
+       888: aload         19
+       890: ldc           #12                 // String kf
+       892: invokevirtual #107                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       895: ifeq          914
+       898: aload         11
+       900: getfield      #75                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJChannel.keyframes:Ljava/util/List;
+       903: aload         18
+       905: invokestatic  #126                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJKeyframe.parse:([Ljava/lang/String;)Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJKeyframe;
+       908: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       913: pop
+       914: goto          89
+       917: aload         14
+       919: ifnull        927
+       922: aload         14
+       924: invokevirtual #135                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex.eliminateTinyWeights:()V
+       927: new           #56                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData
+       930: dup
+       931: aload_2
+       932: aload_3
+       933: aload         4
+       935: aload         5
+       937: aload         6
+       939: aload         7
+       941: invokespecial #129                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData."<init>":(Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/util/Map;)V
+       944: areturn
+
+  public static java.util.Map<java.lang.String, mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader$CompiledData> loadMeshes(mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader$BOBJData);
+    Code:
+         0: new           #41                 // class java/util/HashMap
+         3: dup
+         4: invokespecial #113                // Method java/util/HashMap."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: getfield      #78                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.meshes:Ljava/util/List;
+        12: invokeinterface #143,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        17: astore_2
+        18: aload_2
+        19: invokeinterface #138,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        24: ifeq          293
+        27: aload_2
+        28: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        33: checkcast     #57                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh
+        36: astore_3
+        37: new           #39                 // class java/util/ArrayList
+        40: dup
+        41: invokespecial #110                // Method java/util/ArrayList."<init>":()V
+        44: astore        4
+        46: aload_3
+        47: getfield      #84                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh.faces:Ljava/util/List;
+        50: astore        5
+        52: aload         5
+        54: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+        59: iconst_3
+        60: imul
+        61: iconst_4
+        62: imul
+        63: newarray       int
+        65: astore        6
+        67: aload         5
+        69: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+        74: iconst_3
+        75: imul
+        76: iconst_4
+        77: imul
+        78: newarray       float
+        80: astore        7
+        82: aload         5
+        84: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+        89: iconst_3
+        90: imul
+        91: iconst_4
+        92: imul
+        93: newarray       float
+        95: astore        8
+        97: aload         5
+        99: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+       104: iconst_3
+       105: imul
+       106: iconst_2
+       107: imul
+       108: newarray       float
+       110: astore        9
+       112: aload         5
+       114: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+       119: iconst_3
+       120: imul
+       121: iconst_3
+       122: imul
+       123: newarray       float
+       125: astore        10
+       127: aload         6
+       129: iconst_m1
+       130: invokestatic  #112                // Method java/util/Arrays.fill:([II)V
+       133: aload         7
+       135: ldc           #1                  // float -1.0f
+       137: invokestatic  #111                // Method java/util/Arrays.fill:([FF)V
+       140: iconst_0
+       141: istore        11
+       143: aload         5
+       145: invokeinterface #143,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       150: astore        12
+       152: aload         12
+       154: invokeinterface #138,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       159: ifeq          236
+       162: aload         12
+       164: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       169: checkcast     #59                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Face
+       172: astore        13
+       174: aload         13
+       176: getfield      #86                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Face.idxGroups:[Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$IndexGroup;
+       179: astore        14
+       181: aload         14
+       183: arraylength
+       184: istore        15
+       186: iconst_0
+       187: istore        16
+       189: iload         16
+       191: iload         15
+       193: if_icmpge     233
+       196: aload         14
+       198: iload         16
+       200: aaload
+       201: astore        17
+       203: iload         11
+       205: aload         17
+       207: aload_3
+       208: aload_0
+       209: aload         4
+       211: aload         8
+       213: aload         9
+       215: aload         10
+       217: aload         7
+       219: aload         6
+       221: invokestatic  #127                // Method processFaceVertex:(ILmchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$IndexGroup;Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh;Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData;Ljava/util/List;[F[F[F[F[I)V
+       224: iinc          11, 1
+       227: iinc          16, 1
+       230: goto          189
+       233: goto          152
+       236: aload         4
+       238: iconst_0
+       239: anewarray     #31                 // class java/lang/Integer
+       242: invokeinterface #145,  2          // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+       247: checkcast     #22                 // class "[Ljava/lang/Integer;"
+       250: astore        12
+       252: aload         12
+       254: invokestatic  #137                // Method org/apache/commons/lang3/ArrayUtils.toPrimitive:([Ljava/lang/Integer;)[I
+       257: astore        13
+       259: aload_1
+       260: aload_3
+       261: getfield      #85                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh.name:Ljava/lang/String;
+       264: new           #58                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$CompiledData
+       267: dup
+       268: aload         8
+       270: aload         9
+       272: aload         10
+       274: aload         7
+       276: aload         6
+       278: aload         13
+       280: aload_3
+       281: invokespecial #132                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$CompiledData."<init>":([F[F[F[F[I[ILmchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh;)V
+       284: invokeinterface #147,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       289: pop
+       290: goto          18
+       293: aload_1
+       294: areturn
+
+  public static mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader$CompiledData loadMesh(mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader$BOBJData);
+    Code:
+         0: new           #39                 // class java/util/ArrayList
+         3: dup
+         4: invokespecial #110                // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: new           #39                 // class java/util/ArrayList
+        11: dup
+        12: invokespecial #110                // Method java/util/ArrayList."<init>":()V
+        15: astore_2
+        16: aload_0
+        17: getfield      #78                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.meshes:Ljava/util/List;
+        20: invokeinterface #143,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        25: astore_3
+        26: aload_3
+        27: invokeinterface #138,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        32: ifeq          61
+        35: aload_3
+        36: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        41: checkcast     #57                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh
+        44: astore        4
+        46: aload_2
+        47: aload         4
+        49: getfield      #84                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh.faces:Ljava/util/List;
+        52: invokeinterface #141,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+        57: pop
+        58: goto          26
+        61: aload_2
+        62: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+        67: iconst_3
+        68: imul
+        69: iconst_4
+        70: imul
+        71: newarray       float
+        73: astore_3
+        74: aload_2
+        75: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+        80: iconst_3
+        81: imul
+        82: iconst_2
+        83: imul
+        84: newarray       float
+        86: astore        4
+        88: aload_2
+        89: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+        94: iconst_3
+        95: imul
+        96: iconst_3
+        97: imul
+        98: newarray       float
+       100: astore        5
+       102: iconst_0
+       103: istore        6
+       105: aload_2
+       106: invokeinterface #143,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       111: astore        7
+       113: aload         7
+       115: invokeinterface #138,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       120: ifeq          193
+       123: aload         7
+       125: invokeinterface #139,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       130: checkcast     #59                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Face
+       133: astore        8
+       135: aload         8
+       137: getfield      #86                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Face.idxGroups:[Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$IndexGroup;
+       140: astore        9
+       142: aload         9
+       144: arraylength
+       145: istore        10
+       147: iconst_0
+       148: istore        11
+       150: iload         11
+       152: iload         10
+       154: if_icmpge     190
+       157: aload         9
+       159: iload         11
+       161: aaload
+       162: astore        12
+       164: iload         6
+       166: aload         12
+       168: aconst_null
+       169: aload_0
+       170: aload_1
+       171: aload_3
+       172: aload         4
+       174: aload         5
+       176: aconst_null
+       177: aconst_null
+       178: invokestatic  #127                // Method processFaceVertex:(ILmchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$IndexGroup;Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh;Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData;Ljava/util/List;[F[F[F[F[I)V
+       181: iinc          6, 1
+       184: iinc          11, 1
+       187: goto          150
+       190: goto          113
+       193: aload_1
+       194: iconst_0
+       195: anewarray     #31                 // class java/lang/Integer
+       198: invokeinterface #145,  2          // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+       203: checkcast     #22                 // class "[Ljava/lang/Integer;"
+       206: astore        7
+       208: aload         7
+       210: invokestatic  #137                // Method org/apache/commons/lang3/ArrayUtils.toPrimitive:([Ljava/lang/Integer;)[I
+       213: astore        8
+       215: new           #58                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$CompiledData
+       218: dup
+       219: aload_3
+       220: aload         4
+       222: aload         5
+       224: aconst_null
+       225: aconst_null
+       226: aload         8
+       228: aconst_null
+       229: invokespecial #132                // Method mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$CompiledData."<init>":([F[F[F[F[I[ILmchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh;)V
+       232: areturn
+
+  private static void processFaceVertex(int, mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader$IndexGroup, mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader$BOBJMesh, mchorse.emoticons.skin_n_bones.api.bobj.BOBJLoader$BOBJData, java.util.List<java.lang.Integer>, float[], float[], float[], float[], int[]);
+    Code:
+         0: aload         4
+         2: iload_0
+         3: invokestatic  #104                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+         6: invokeinterface #140,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        11: pop
+        12: aload_1
+        13: getfield      #87                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$IndexGroup.idxPos:I
+        16: iflt          204
+        19: aload_3
+        20: getfield      #81                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.vertices:Ljava/util/List;
+        23: aload_1
+        24: getfield      #87                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$IndexGroup.idxPos:I
+        27: invokeinterface #142,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        32: checkcast     #61                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex
+        35: astore        10
+        37: aload         5
+        39: iload_0
+        40: iconst_4
+        41: imul
+        42: aload         10
+        44: getfield      #91                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex.x:F
+        47: fastore
+        48: aload         5
+        50: iload_0
+        51: iconst_4
+        52: imul
+        53: iconst_1
+        54: iadd
+        55: aload         10
+        57: getfield      #92                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex.y:F
+        60: fastore
+        61: aload         5
+        63: iload_0
+        64: iconst_4
+        65: imul
+        66: iconst_2
+        67: iadd
+        68: aload         10
+        70: getfield      #93                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex.z:F
+        73: fastore
+        74: aload         5
+        76: iload_0
+        77: iconst_4
+        78: imul
+        79: iconst_3
+        80: iadd
+        81: fconst_1
+        82: fastore
+        83: aload_2
+        84: ifnull        204
+        87: iconst_0
+        88: istore        11
+        90: aload         10
+        92: getfield      #90                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex.weights:Ljava/util/List;
+        95: invokeinterface #144,  1          // InterfaceMethod java/util/List.size:()I
+       100: iconst_4
+       101: invokestatic  #105                // Method java/lang/Math.min:(II)I
+       104: istore        12
+       106: iload         11
+       108: iload         12
+       110: if_icmpge     204
+       113: aload         10
+       115: getfield      #90                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex.weights:Ljava/util/List;
+       118: iload         11
+       120: invokeinterface #142,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       125: checkcast     #62                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Weight
+       128: astore        13
+       130: aload_2
+       131: getfield      #82                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh.armature:Lmchorse/emoticons/skin_n_bones/api/bobj/BOBJArmature;
+       134: getfield      #72                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJArmature.bones:Ljava/util/Map;
+       137: aload         13
+       139: getfield      #95                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Weight.name:Ljava/lang/String;
+       142: invokeinterface #146,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       147: checkcast     #50                 // class mchorse/emoticons/skin_n_bones/api/bobj/BOBJBone
+       150: astore        14
+       152: aload         8
+       154: iload_0
+       155: iconst_4
+       156: imul
+       157: iload         11
+       159: iadd
+       160: aload         14
+       162: ifnonnull     169
+       165: fconst_0
+       166: goto          174
+       169: aload         13
+       171: getfield      #94                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Weight.factor:F
+       174: fastore
+       175: aload         9
+       177: iload_0
+       178: iconst_4
+       179: imul
+       180: iload         11
+       182: iadd
+       183: aload         14
+       185: ifnonnull     192
+       188: iconst_m1
+       189: goto          197
+       192: aload         14
+       194: getfield      #74                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJBone.index:I
+       197: iastore
+       198: iinc          11, 1
+       201: goto          106
+       204: aload_1
+       205: getfield      #88                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$IndexGroup.idxTextCoord:I
+       208: iflt          255
+       211: aload_3
+       212: getfield      #80                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.textures:Ljava/util/List;
+       215: aload_1
+       216: getfield      #88                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$IndexGroup.idxTextCoord:I
+       219: invokeinterface #142,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       224: checkcast     #46                 // class javax/vecmath/Vector2f
+       227: astore        10
+       229: aload         6
+       231: iload_0
+       232: iconst_2
+       233: imul
+       234: aload         10
+       236: getfield      #65                 // Field javax/vecmath/Vector2f.x:F
+       239: fastore
+       240: aload         6
+       242: iload_0
+       243: iconst_2
+       244: imul
+       245: iconst_1
+       246: iadd
+       247: fconst_1
+       248: aload         10
+       250: getfield      #66                 // Field javax/vecmath/Vector2f.y:F
+       253: fsub
+       254: fastore
+       255: aload_1
+       256: getfield      #89                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$IndexGroup.idxVecNormal:I
+       259: iflt          317
+       262: aload_3
+       263: getfield      #79                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.normals:Ljava/util/List;
+       266: aload_1
+       267: getfield      #89                 // Field mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$IndexGroup.idxVecNormal:I
+       270: invokeinterface #142,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       275: checkcast     #47                 // class javax/vecmath/Vector3f
+       278: astore        10
+       280: aload         7
+       282: iload_0
+       283: iconst_3
+       284: imul
+       285: aload         10
+       287: getfield      #67                 // Field javax/vecmath/Vector3f.x:F
+       290: fastore
+       291: aload         7
+       293: iload_0
+       294: iconst_3
+       295: imul
+       296: iconst_1
+       297: iadd
+       298: aload         10
+       300: getfield      #68                 // Field javax/vecmath/Vector3f.y:F
+       303: fastore
+       304: aload         7
+       306: iload_0
+       307: iconst_3
+       308: imul
+       309: iconst_2
+       310: iadd
+       311: aload         10
+       313: getfield      #69                 // Field javax/vecmath/Vector3f.z:F
+       316: fastore
+       317: return
+}

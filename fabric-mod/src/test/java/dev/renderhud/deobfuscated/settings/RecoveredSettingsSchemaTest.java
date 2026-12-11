@@ -15,6 +15,7 @@ public final class RecoveredSettingsSchemaTest {
         sparseDefaults();
         sparseCollectionDefaults();
         dynamicVisibility();
+        painterOwnersAndSourceOrder();
         escapedItemVisibility();
         escapedCodecPaths();
         scopedReset();
@@ -112,6 +113,111 @@ public final class RecoveredSettingsSchemaTest {
                 "overlay opacity uses the exact source constructor bounds");
         check(RecoveredSettingsSchema.range("item-customizer", "CUSTOM_DROPPED_ITEMS.options.diamondScale").step() == .5,
                 "dynamic dropped-item scale uses the recovered half-step range");
+        var width = RecoveredSettingsSchema.range("hitbox", "hitboxPlayerLineWidth");
+        check(width.min() == 1 && width.max() == 5 && width.step() == 0 && width.normalize("2.375").equals("2.375"),
+                "hitbox widths follow the source's continuous range without losing precision");
+        check(new RecoveredSettingsSchema.Range(1, 0, 5, .1, false).normalize("2.34").equals("2.3"),
+                "decimal steps do not leak binary rounding digits into the owner codec");
+        for (String module : List.of("coordinates", "direction-hud", "fps", "memory", "day-counter", "playtime",
+                "combo", "reach-display", "armor-status", "audio-subtitles", "clock", "cps", "momentum", "ping",
+                "server-address", "potion-effects", "saturation", "totem-counter", "horse-stats", "stopwatch",
+                "item-counter", "pack-display", "waila", "radio", "pvp-info-melee", "hypixel-bedwars-stats")) {
+            for (String path : List.of("borderThickness", "hud.borderThickness", "children.X.borderThickness")) {
+                var border = RecoveredSettingsSchema.range(module, path);
+                check(border != null && border.min() == .5 && border.max() == 3
+                                && border.normalize("0").equals("0.5") && border.normalize("99").equals("3")
+                                && border.normalize("1.375").equals("1.375"),
+                        module + ":" + path + " clamps to the common continuous source border range");
+            }
+        }
+        check(RecoveredSettingsSchema.range("minimap", "options.borderThickness").min() == 1
+                        && RecoveredSettingsSchema.range("minimap", "options.borderThickness").max() == 5
+                        && RecoveredSettingsSchema.range("keystrokes", "owner.borderThickness").defaults() == 1,
+                "specialized border owners retain their own bounds and defaults");
+        check(RecoveredSettingsSchema.range("coordinates", "placement.scale").normalize("0").equals("0.25")
+                        && RecoveredSettingsSchema.range("coordinates", "children.X.placement.scale").normalize("99").equals("5"),
+                "Coordinates root and child placement scale use the range enforced by its renderer");
+        check(RecoveredSettingsSchema.range("coordinates", "placement.x") == null,
+                "signed placement offsets have no fabricated zero-to-zero range");
+    }
+
+    private static void painterOwnersAndSourceOrder() {
+        for (String module : List.of("waila", "minimap", "item-tracker")) {
+            check(!RecoveredSettingsSchema.userOption(module, "hud.backgroundColor")
+                            && !RecoveredSettingsSchema.userOption(module, "hud.borderThickness")
+                            && !RecoveredSettingsSchema.userOption(module, "hud.textShadow"),
+                    module + " omits mover style fields that its painter never reads");
+            check(RecoveredSettingsSchema.userOption(module, "hud.scale")
+                            && RecoveredSettingsSchema.userOption(module, "options.textShadow"),
+                    module + " retains placement and source painter controls");
+        }
+        check(!RecoveredSettingsSchema.userOption("pvp-info-melee", "position.textColor")
+                        && RecoveredSettingsSchema.userOption("pvp-info-melee", "display.headingColor")
+                        && RecoveredSettingsSchema.userOption("pvp-info-melee", "position.enabled"),
+                "PvP children expose their display owner and active placement toggle");
+        check(!RecoveredSettingsSchema.userOption("pvp-info-health", "display.hitAccuracy")
+                        && RecoveredSettingsSchema.userOption("pvp-info-health", "display.lostHealth")
+                        && !RecoveredSettingsSchema.userOption("hypixel-bedwars-stats", "position.width"),
+                "composite children omit unrelated metrics and computed dimensions");
+        check(!RecoveredSettingsSchema.userOption("pack-display", "hud.textColor")
+                        && RecoveredSettingsSchema.userOption("pack-display", "textColor")
+                        && RecoveredSettingsSchema.userOption("pack-display", "hud.borderColor"),
+                "pack title color has one source-facing control while active decoration stays editable");
+        for (String key : List.of("textColor", "textAlignment", "staticBackgroundWidth", "staticBackgroundHeight", "backgroundWidth"))
+            check(!RecoveredSettingsSchema.userOption("pack-display", "hud." + key),
+                    "Pack Display omits the proven unused HUD field " + key);
+        for (String key : List.of("enabled", "x", "y", "anchor", "scale", "brackets", "bracketColor", "textShadow",
+                "background", "backgroundHeight", "backgroundColor", "border", "borderColor", "borderThickness"))
+            check(RecoveredSettingsSchema.userOption("pack-display", "hud." + key),
+                    "Pack Display retains the source painter's active HUD control " + key);
+        for (String key : List.of("packIcon", "packDescription", "packExtension", "packOrder", "titleReplacement", "textColor",
+                "descriptionReplacement", "descriptionReplacementColor", "moveTitleDown", "keepBold", "keepItalic",
+                "keepUnderline", "keepStrikethrough", "keepObfuscated"))
+            check(RecoveredSettingsSchema.userOption("pack-display", key),
+                    "Pack Display retains the source module's own control " + key);
+        check(!RecoveredSettingsSchema.userOption("clock", "hud.backgroundOverride")
+                        && !RecoveredSettingsSchema.userOption("clock", "hud.positionGridFactor"),
+                "runtime HUD policies are not published as user preferences");
+        check(!RecoveredSettingsSchema.userOption("radio", "hud.textShadow")
+                        && RecoveredSettingsSchema.userOption("radio", "hud.borderThickness")
+                        && RecoveredSettingsSchema.userOption("radio", "colors.songNameTextColor"),
+                "radio exposes the actual decoration and source text colors without its unused generic text controls");
+        for (String module : List.of("day-counter", "playtime", "memory", "server-address")) {
+            check(!RecoveredSettingsSchema.userOption(module, "hud.staticBackgroundWidth")
+                            && !RecoveredSettingsSchema.userOption(module, "hud.backgroundWidth")
+                            && RecoveredSettingsSchema.userOption(module, "hud.staticBackgroundHeight"),
+                    module + " omits the fixed width policy's inactive controls and keeps active height controls");
+        }
+        check(!RecoveredSettingsSchema.userOption("saturation", "numberHud.brackets")
+                        && !RecoveredSettingsSchema.userOption("saturation", "numberHud.bracketColor")
+                        && RecoveredSettingsSchema.userOption("saturation", "numberHud.textColor"),
+                "Saturation's forced-off brackets do not publish dead style controls");
+        check(!RecoveredSettingsSchema.userOption("coordinates", "children.X.staticBackgroundWidth")
+                        && !RecoveredSettingsSchema.userOption("coordinates", "children.X.backgroundHeight")
+                        && RecoveredSettingsSchema.userOption("coordinates", "children.X.borderThickness"),
+                "Coordinates children omit static dimensions ignored by their painters while keeping active decoration");
+        for (String child : List.of("W", "A", "S", "D", "SPACE", "MOUSE1", "MOUSE2"))
+            for (String key : List.of("customKey", "customText"))
+                check(!RecoveredSettingsSchema.userOption("keystrokes", "children." + child + "." + key),
+                        "Built-in key " + child + " does not publish its unused " + key);
+        check(RecoveredSettingsSchema.userOption("keystrokes", "children.CUSTOM_1.customKey")
+                        && RecoveredSettingsSchema.userOption("keystrokes", "children.CUSTOM_1.customText"),
+                "Custom children retain their actual binding and label controls");
+        var nodes = RecoveredSettingsSchema.nodes("block-outline", List.of(
+                NativeModuleSettings.Option.color("blockOutlineColor%2Echroma", "Chroma"),
+                NativeModuleSettings.Option.number("blockOutlineWidth", "Width"),
+                NativeModuleSettings.Option.toggle("blockOutline", "Outline"),
+                NativeModuleSettings.Option.color("blockOutlineColor", "Color")), key -> key);
+        var section = (NativeModuleSettings.Group) nodes.getFirst();
+        check(section.children().stream().map(NativeModuleSettings.Node::id).toList().equals(List.of(
+                        "blockOutline", "blockOutlineWidth", "blockOutlineColor%2Echroma", "blockOutlineColor")),
+                "source category order wins over alphabetically serialized property order and keeps color-family order stable");
+        var hitbox = new StubPage(List.of(NativeModuleSettings.Option.toggle("hitboxPlayerShow", "Show")));
+        check(!RecoveredSettingsSchema.visible("hitbox", "hitboxPlayerLineColor%2Echroma", hitbox),
+                "flat color-family controls follow the source family visibility gate");
+        hitbox.values.put("hitboxPlayerShow", true);
+        check(RecoveredSettingsSchema.visible("hitbox", "hitboxPlayerLineWidth", hitbox),
+                "enabling a hitbox family reveals its actual width control");
     }
 
     private static void dynamicVisibility() {
@@ -140,6 +246,22 @@ public final class RecoveredSettingsSchemaTest {
         check(RecoveredSettingsSchema.visible("overlay-mod", "clearGlassTransparency", overlay)
                         && RecoveredSettingsSchema.visible("overlay-mod", "clearGlassOutlineThickness", overlay),
                 "enabled overlay parent options reveal their nested settings");
+
+        var keys = new StubPage(List.of(NativeModuleSettings.Option.choice(
+                "owner.keystrokesMode", "Mode", List.of("GROUPED", "INDIVIDUAL"))));
+        keys.values.put("owner.keystrokesMode", "GROUPED");
+        check(RecoveredSettingsSchema.visible("keystrokes", "owner.borderThickness", keys)
+                        && !RecoveredSettingsSchema.visible("keystrokes", "children.W.options.borderThickness", keys)
+                        && RecoveredSettingsSchema.visible("keystrokes", "children.W.options.showCps", keys),
+                "grouped Keystrokes uses parent decoration while retaining each active movement CPS option");
+        check(!RecoveredSettingsSchema.visible("keystrokes", "children.MOUSE1.options.showCps", keys)
+                        && !RecoveredSettingsSchema.visible("keystrokes", "children.CUSTOM_1.options.showCps", keys),
+                "grouped Keystrokes omits mouse CPS overridden by the parent and custom children it does not draw");
+        keys.values.put("owner.keystrokesMode", "INDIVIDUAL");
+        check(!RecoveredSettingsSchema.visible("keystrokes", "owner.borderThickness", keys)
+                        && RecoveredSettingsSchema.visible("keystrokes", "children.W.options.borderThickness", keys)
+                        && RecoveredSettingsSchema.visible("keystrokes", "owner.spacebarThickness", keys),
+                "individual Keystrokes uses child decoration and its shared active spacebar thickness");
 
         var particle = new StubPage(List.of(NativeModuleSettings.Option.toggle(
                 "PARTICLE_CHANGER_FIRE_CHILD%2EoverlayColor", "Overlay")));

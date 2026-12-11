@@ -1,0 +1,47 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/eye_wings/eye_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/eye_wings/eye_wings.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/eye_wings/eye_wings.anim.json",
+  "cosmetic_options": [
+    {
+      "type": "float",
+      "id": "Size",
+      "molang_query": "option.size",
+      "default": 3,
+      "min": 2,
+      "max": 5
+    }
+  ],
+  "animated_texture": true,
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "8",
+        "states": [
+          {
+            "anim": "walk",
+            "plays_when": "1",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "10"
+          }
+        ]
+      }
+    ]
+  },
+  "transformations": [
+    {
+      "transformType": "translate",
+      "values": {
+        "gui": {
+          "x": -0.275,
+          "y": -0.1,
+          "z": 0.0
+        }
+      }
+    }
+  ]
+}

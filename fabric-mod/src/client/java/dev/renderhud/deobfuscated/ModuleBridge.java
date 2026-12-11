@@ -14,6 +14,10 @@ public interface ModuleBridge {
     boolean enabled();
     void enabled(boolean value);
     default String limitations() { return "Original-client runtime/pixel equivalence has not been established."; }
+    /** Nonempty when a source preference is retained but the host cannot apply it. */
+    default String settingUnavailableReason(String path) { return ""; }
+    /** Runtime domains such as locally loaded game modes are supplied by their owner. */
+    default java.util.List<String> settingChoices(String path) { return java.util.List.of(); }
     default void tick(MinecraftClient client) {}
     default void render(MinecraftClient client, DrawContext context, RenderTickCounter counter) {}
     default void disconnected() {}

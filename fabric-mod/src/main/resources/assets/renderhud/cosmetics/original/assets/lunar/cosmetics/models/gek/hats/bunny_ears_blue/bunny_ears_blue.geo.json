@@ -1,0 +1,92 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.bunny_ears",
+				"texture_width": 33,
+				"texture_height": 42,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "bipedHead",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "armorHead",
+					"parent": "bipedHead",
+					"pivot": [0, 24, 0],
+					"cubes": [
+						{"origin": [-4, 24, -4], "size": [8, 8, 8], "inflate": 0.26, "uv": [0, 1]},
+						{"origin": [-4, 24, -4], "size": [8, 8, 8], "inflate": 0.5, "uv": [1, 18]},
+						{
+							"origin": [4, 32, 4],
+							"size": [-8, -8, -8],
+							"inflate": -0.26,
+							"uv": {
+								"east": {"uv": [16, 17], "uv_size": [8, -8]},
+								"north": {"uv": [24, 17], "uv_size": [8, -8]},
+								"west": {"uv": [0, 17], "uv_size": [8, -8]},
+								"south": {"uv": [8, 17], "uv_size": [8, -8]},
+								"up": {"uv": [24, 1], "uv_size": [-8, 8]},
+								"down": {"uv": [16, 1], "uv_size": [-8, 8]}
+							}
+						},
+						{
+							"origin": [4, 32, 4],
+							"size": [-8, -8, -8],
+							"inflate": -0.5,
+							"uv": {
+								"east": {"uv": [17, 34], "uv_size": [8, -8]},
+								"north": {"uv": [25, 34], "uv_size": [8, -8]},
+								"west": {"uv": [1, 34], "uv_size": [8, -8]},
+								"south": {"uv": [9, 34], "uv_size": [8, -8]},
+								"up": {"uv": [25, 18], "uv_size": [-8, 8]},
+								"down": {"uv": [17, 18], "uv_size": [-8, 8]}
+							}
+						}
+					]
+				},
+				{
+					"name": "bunnyRightEar",
+					"parent": "armorHead",
+					"pivot": [-3.25, 31.5, 0.5],
+					"rotation": [0, 0, -2.5],
+					"cubes": [
+						{"origin": [-5.25, 30, 0], "size": [4, 5, 1], "uv": [0, 35], "mirror": true}
+					]
+				},
+				{
+					"name": "bunnyRightSubEar",
+					"parent": "bunnyRightEar",
+					"pivot": [-3.25, 35, 1],
+					"rotation": [5, 0, 0],
+					"cubes": [
+						{"origin": [-5.25, 35, 0], "size": [4, 3, 1], "uv": [12, 35], "mirror": true}
+					]
+				},
+				{
+					"name": "bunnyLeftEar",
+					"parent": "armorHead",
+					"pivot": [3.25, 31.5, 0.5],
+					"rotation": [0, 0, 2.5],
+					"cubes": [
+						{"origin": [1.25, 30, 0], "size": [4, 5, 1], "uv": [0, 35]}
+					]
+				},
+				{
+					"name": "bunnyLeftSubEar",
+					"parent": "bunnyLeftEar",
+					"pivot": [3.25, 35, 1],
+					"rotation": [42.5, 0, 0],
+					"cubes": [
+						{"origin": [1.25, 35, 0], "size": [4, 3, 1], "uv": [12, 35]}
+					]
+				}
+			]
+		}
+	]
+}

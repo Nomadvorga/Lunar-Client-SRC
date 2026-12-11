@@ -79,7 +79,11 @@ public final class RecoveredModuleSettingsPages {
         public String id() { return moduleId() + (scope.isEmpty() ? "" : ":" + scope); }
         public String title() { return pageTitle; }
         public String description() {
-            return InventorySettingsLabels.translate("features." + bridge.sourceId() + ".details.description", "");
+            String description = InventorySettingsLabels.translate("features." + bridge.sourceId() + ".details.description", "");
+            String unavailable = bindings().stream().filter(this::inScope)
+                    .map(binding -> bridge.settingUnavailableReason(binding.path())).filter(reason -> !reason.isEmpty())
+                    .distinct().collect(java.util.stream.Collectors.joining(" "));
+            return unavailable.isEmpty() ? description : description.isEmpty() ? unavailable : unavailable + " " + description;
         }
 
         private List<Binding> bindings() {
@@ -90,8 +94,11 @@ public final class RecoveredModuleSettingsPages {
                 collectCodec(current, codecDefaults, "", result);
             } else {
                 for (var option : PortableSettings.options(bridge.settings())) {
+                    if (!RecoveredSettingsSchema.userOption(moduleId(), option.path())) continue;
                     var def = defaults.get(option.path());
-                    result.add(new Binding(option(moduleId(), option.path(), option.type(), option.value(), option.choices()),
+                    List<String> choices = bridge.settingChoices(option.path());
+                    result.add(new Binding(availability(option(moduleId(), option.path(), option.type(), option.value(),
+                                    choices.isEmpty() ? option.choices() : choices)),
                             option.value(), def == null ? null : def.value(), option.path(), false, option.type()));
                 }
                 // These private native options are deliberately published by the bridge codec.
@@ -105,12 +112,20 @@ public final class RecoveredModuleSettingsPages {
                     case "momentum" -> List.of("averagingPeriod");
                     case "zoom" -> List.of("zoomDivisor", "zoomScrollSpeed", "cameraSensitivity");
                     case "scrollable-tooltips" -> List.of("tooltipFreeScroll", "lineShiftMode");
+                    case "radio" -> List.of("hud", "colors");
+                    case "waila" -> List.of("options");
                     default -> List.of();
                 };
                 JsonObject current = ownerValues();
                 for (String key : supplemental) if (current.has(key)
-                        && result.stream().noneMatch(binding -> binding.path().equals(key)))
-                    collectCodecValue(current.get(key), codecDefaults.get(key), escape(key), result);
+                        && result.stream().noneMatch(binding -> binding.path().equals(key))) {
+                    List<Binding> published = new ArrayList<>();
+                    collectCodecValue(current.get(key), codecDefaults.get(key), escape(key), published);
+                    // Waila publishes functional colors alongside its already reflected options.
+                    // Keep the existing live bindings (including enum choices) in source order.
+                    for (Binding binding : published) if (result.stream().noneMatch(existing -> existing.path().equals(binding.path())))
+                        result.add(binding);
+                }
             }
             return cachedBindings = List.copyOf(result);
         }
@@ -142,6 +157,7 @@ public final class RecoveredModuleSettingsPages {
 
         private void collectCodecValue(JsonElement value, JsonElement def, String path, List<Binding> result) {
             if (value == null || value.isJsonNull()) return;
+            if (!RecoveredSettingsSchema.userOption(moduleId(), path)) return;
             if (def == null) def = RecoveredSettingsSchema.sourceDefault(moduleId(), path);
             if (def == null && moduleId().equals("item-customizer") && path.startsWith("CUSTOM_HELD_ITEMS.individualConfigs.")) {
                 String prefix = "CUSTOM_HELD_ITEMS.individualConfigs.";
@@ -172,8 +188,9 @@ public final class RecoveredModuleSettingsPages {
                 var range = RecoveredSettingsSchema.range(moduleId(), path);
                 if (range != null && decoded instanceof Number) type = range.integral() ? long.class : Number.class;
                 String colorPath = unescape(path).replaceFirst("\\.hex$", "");
+                List<String> choices = bridge.settingChoices(path);
                 var option = hex ? NativeModuleSettings.Option.color(path, label(colorPath.substring(colorPath.lastIndexOf('.') + 1)))
-                        : option(moduleId(), path, type, decoded, codecChoices(path, decoded));
+                        : option(moduleId(), path, type, decoded, choices.isEmpty() ? codecChoices(path, decoded) : choices);
                 if (moduleId().equals("item-customizer") && path.startsWith("CUSTOM_DROPPED_ITEMS.options.")
                         && path.endsWith("Scale")) {
                     ItemCustomizer owner = RecoveredItemSelectionPage.owner(bridge);
@@ -187,12 +204,17 @@ public final class RecoveredModuleSettingsPages {
                 }
                 if (defaultValue == null && range != null && decoded instanceof Number)
                     defaultValue = BigDecimal.valueOf(range.defaults());
-                result.add(new Binding(option, decoded, defaultValue, path, true, type));
+                result.add(new Binding(availability(option), decoded, defaultValue, path, true, type));
             }
         }
 
         private boolean inScope(Binding binding) {
             return scope.isEmpty() || pathInScope(moduleId(), binding.path(), scope);
+        }
+        private NativeModuleSettings.Option availability(NativeModuleSettings.Option option) {
+            if (bridge.settingUnavailableReason(option.id()).isEmpty()) return option;
+            return new NativeModuleSettings.Option(option.id(), option.label() + " (unavailable)",
+                    option.kind(), option.min(), option.max(), option.step(), option.choices());
         }
         public List<NativeModuleSettings.Option> options() {
             return bindings().stream().filter(this::inScope).map(Binding::option).toList();
@@ -312,13 +334,19 @@ public final class RecoveredModuleSettingsPages {
             return binding.value();
         }
         public Object defaultValue(String id) { return binding(id).defaults(); }
-        public boolean canReset(String id) { return binding(id).defaults() != null; }
+        public boolean canReset(String id) { return bridge.settingUnavailableReason(id).isEmpty() && binding(id).defaults() != null; }
         public boolean enabled(String id) {
-            return !id.equals("native:addRow") || !moduleId().equals("auto-text-hotkey")
-                    || !(bridge.settings() instanceof AutoTextHotkey hotkeys) || hotkeys.entries().size() < AutoTextHotkey.MAXIMUM;
+            return bridge.settingUnavailableReason(id).isEmpty()
+                    && (!id.equals("native:addRow") || !moduleId().equals("auto-text-hotkey")
+                    || !(bridge.settings() instanceof AutoTextHotkey hotkeys) || hotkeys.entries().size() < AutoTextHotkey.MAXIMUM);
         }
 
         public void update(String id, String encoded) {
+            String unavailable = bridge.settingUnavailableReason(id);
+            if (!unavailable.isEmpty()) throw new IllegalArgumentException(unavailable);
+            // Another page, a keybind, or a runtime callback may have changed the owner
+            // since this page's last tick. Component patches must begin with that live value.
+            cachedBindings = null;
             Binding binding = binding(id);
             String value = binding.option().kind() == NativeModuleSettings.Kind.COLOR
                     ? Integer.toString(SettingsColorCodec.decode(((Number) binding.value()).intValue(), encoded)) : encoded;
@@ -765,7 +793,8 @@ public final class RecoveredModuleSettingsPages {
             // stay exact through numeric entry rather than being silently quantized or crashing
             // page construction; discrete source ranges retain slider interaction.
             if (range.step() > 0) return NativeModuleSettings.Option.slider(path, label, range.min(), range.max(), range.step());
-            return NativeModuleSettings.Option.number(path, label);
+            return new NativeModuleSettings.Option(path, label, NativeModuleSettings.Kind.NUMBER,
+                    range.min(), range.max(), 1, List.of());
         }
         if (value instanceof Number || type.isPrimitive() && type != boolean.class)
             return NativeModuleSettings.Option.number(path, label);
@@ -773,6 +802,8 @@ public final class RecoveredModuleSettingsPages {
     }
     private static List<String> codecChoices(String path, Object value) {
         path = unescape(path);
+        if (path.endsWith(".anchor")) return Arrays.stream(dev.lunarmodules.core.Anchor.values()).map(Enum::name).toList();
+        if (path.endsWith(".textAlignment")) return Arrays.stream(dev.lunarmodules.core.TextAlignment.values()).map(Enum::name).toList();
         if (path.equals("renderingOptions")) return Arrays.stream(dev.lunarmodules.modules.twoditems.TwoDimensionalItems.RenderingOptions.values())
                 .map(dev.lunarmodules.modules.twoditems.TwoDimensionalItems.RenderingOptions::id).toList();
         if (path.equals("glint")) return List.of("all", "inventoryOnly", "none");

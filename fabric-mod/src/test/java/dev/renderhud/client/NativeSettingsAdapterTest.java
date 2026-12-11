@@ -17,6 +17,8 @@ public final class NativeSettingsAdapterTest {
     public static void main(String[] args) throws Exception {
         numbersAndColors();
         copiedUpdatesAndReset();
+        slidersAndPublishedChoices();
+        boundedAndUnboundedTypedNumbers();
         copyFailuresRemainVisible();
         crosshairSwitchesSurviveSettingsReset();
         crosshairBitmapIsCompleteAndIsolated();
@@ -33,6 +35,11 @@ public final class NativeSettingsAdapterTest {
         check(NativeSettingsValues.color(0, "#123456") == 0xFF123456, "RGB gains opaque alpha");
         check(NativeSettingsValues.color(0, "00123456") == 0x00123456, "ARGB retains zero alpha");
         check(NativeSettingsValues.color(0, "-2146290602") == 0x80123456, "signed packed ARGB survives");
+        check(NativeSettingsValues.color(0, "2148676694") == 0x80123456, "unsigned packed ARGB preserves the high bit");
+        check(NativeSettingsValues.color(0, "4294967295") == -1, "unsigned white retains every ARGB bit");
+        check(NativeSettingsValues.color(0, "0x00123456") == 0x00123456, "explicit hexadecimal retains zero alpha");
+        rejects(() -> NativeSettingsValues.color(0, "4294967296"), "packed colors reject unsigned overflow");
+        rejects(() -> NativeSettingsValues.color(0, "-2147483649"), "packed colors reject signed underflow");
         check(NativeSettingsValues.color(0x80123456, "{\"opacity\":0}") == 0x00123456, "opacity preserves RGB");
         check(NativeSettingsValues.color(0x80123456, "{\"hex\":\"#00FF00\"}") == 0xFF00FF00, "hex patch uses RGB convention");
         check(NativeSettingsValues.color(0x80123456, "{\"brightness\":0}") == 0x80000000, "brightness preserves alpha");
@@ -76,6 +83,43 @@ public final class NativeSettingsAdapterTest {
                 ignored -> saves.incrementAndGet(), List.of(NativeModuleSettings.Option.number("count", "Count")));
         rejects(() -> mutable.update("count", "8"), "mutable settings require explicit deep copy");
         check(saves.get() == 0, "unsupported mutable copy never commits");
+    }
+
+    private static void slidersAndPublishedChoices() throws Exception {
+        AtomicReference<Values> state = new AtomicReference<>(new Values());
+        AtomicInteger saves = new AtomicInteger();
+        var page = adapter(Values.class, state::get, Values::new, value -> {
+            state.set((Values) value); saves.incrementAndGet();
+        }, List.of(NativeModuleSettings.Option.slider("width", "Width", .25, 2.25, .1),
+                NativeModuleSettings.Option.choice("mode", "Mode", List.of("VISIBLE")),
+                NativeModuleSettings.Option.text("label", "Label", 4)));
+        page.update("width", "0.41");
+        check(state.get().width == .45f, "slider steps start at the published minimum");
+        page.update("width", "99");
+        check(state.get().width == 2.25f, "slider bounds apply before owner persistence");
+        rejects(() -> page.update("mode", "HIDDEN"), "enum constants excluded by the page are rejected");
+        rejects(() -> page.update("label", "oversized"), "text bounds apply before owner persistence");
+        check(state.get().mode == Mode.VISIBLE && state.get().label.equals("Text") && saves.get() == 2,
+                "invalid controls leave owner values and persistence unchanged");
+    }
+
+    private static void boundedAndUnboundedTypedNumbers() throws Exception {
+        AtomicReference<Values> state = new AtomicReference<>(new Values());
+        AtomicInteger saves = new AtomicInteger();
+        var page = adapter(Values.class, state::get, Values::new, value -> {
+            state.set((Values) value); saves.incrementAndGet();
+        }, List.of(new NativeModuleSettings.Option("width", "Width", NativeModuleSettings.Kind.NUMBER, .5, 3, 1, List.of()),
+                NativeModuleSettings.Option.number("count", "Count")));
+        page.update("width", "0");
+        check(state.get().width == .5f, "bounded typed numbers clamp before committing the owner");
+        page.update("width", "1.375");
+        check(state.get().width == 1.375f, "typed continuous numbers preserve fractional precision");
+        page.update("width", "99");
+        check(state.get().width == 3, "bounded typed numbers clamp at their upper source bound");
+        page.update("count", "-72");
+        check(state.get().count == -72, "zero-to-zero NUMBER metadata means no published bounds");
+        rejects(() -> page.update("width", "NaN"), "typed non-finite numbers cannot poison the owner");
+        check(saves.get() == 4 && state.get().width == 3, "rejected typed input leaves the valid owner and storage intact");
     }
 
     private static void crosshairSwitchesSurviveSettingsReset() throws Exception {
@@ -130,7 +174,11 @@ public final class NativeSettingsAdapterTest {
         public boolean enabled = true;
         public int count = 7;
         public int color = 0x80123456;
+        public float width = 1;
+        public Mode mode = Mode.VISIBLE;
+        public String label = "Text";
     }
+    public enum Mode { VISIBLE, HIDDEN }
     public static final class BrokenCopy {
         public int count;
         public BrokenCopy copy() { throw new IllegalStateException("copy failure"); }

@@ -644,6 +644,10 @@ public final class LunarModsScreen extends Screen {
 
     private void selectTab(Tab tab) {
         if (!commitValue()) return;
+        if (tab == Tab.WAYPOINTS) {
+            LunarWaypointScreenOpener.open(this, LunarWaypointPages.catalog());
+            return;
+        }
         if (tab == activeTab) {
             if (tab == Tab.MODS && settingsOpen) showBrowser();
             return;

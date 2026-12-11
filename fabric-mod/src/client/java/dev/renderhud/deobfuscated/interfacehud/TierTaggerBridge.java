@@ -82,6 +82,15 @@ public final class TierTaggerBridge extends HudBridge {
     }
     @Override public Object settings() { return options; }
     @Override public boolean enabled() { return options.enabled; }
+    @Override public List<String> settingChoices(String path) {
+        if (!path.equals("gameMode")) return List.of();
+        var modes = module.provider().modes().stream().map(TierData.Mode::apiName).toList();
+        return modes.isEmpty() ? List.of(TierData.Mode.NONE.apiName()) : modes;
+    }
+    @Override public String settingUnavailableReason(String path) {
+        return path.equals("gameMode") && module.provider().modes().isEmpty()
+                ? "Load local tier metadata to select a game mode." : "";
+    }
     @Override public void enabled(boolean value) { options.enabled = value; module.setEnabled(value); }
     @Override public String limitations() { return "Only user-provided local provider payloads are read. Metadata: offline/multiver/tier-tagger.json; profiles: config/renderhud-portable/tier-data/SOURCE/UUID.json. Missing metadata/API/data produces no fabricated tiers. Native label layout is Minecraft's."; }
     @Override public void changed() {
@@ -103,7 +112,9 @@ public final class TierTaggerBridge extends HudBridge {
     @Override public void load(JsonObject json) {
         Map<String, Object> values = GSON.fromJson(json, new TypeToken<Map<String, Object>>() {}.getType());
         module.phase(TierTagger.Phase.LOADING_CONFIG); module.load(values);
-        module.phase(TierTagger.Phase.LOADED_CONFIG); module.phase(TierTagger.Phase.COMPLETE);
+        // load() already resolves the persisted source and mode. Replaying the source
+        // selector here would add an unsaved remembered-mode entry and replace that mode.
+        module.phase(TierTagger.Phase.COMPLETE);
         options.enabled = json.has("enabled") && json.get("enabled").getAsBoolean(); module.setEnabled(options.enabled);
         syncOptions();
     }

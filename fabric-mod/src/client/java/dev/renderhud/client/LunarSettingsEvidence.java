@@ -844,6 +844,6 @@ public final class LunarSettingsEvidence {
         return a instanceof Number x && b instanceof Number y ? Double.compare(x.doubleValue(), y.doubleValue()) == 0 : java.util.Objects.equals(a, b);
     }
     private static String sha256(Path path) throws Exception {
-        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path)));
+        return dev.renderhud.deobfuscated.evidence.EvidenceFileHash.sha256(path);
     }
 }

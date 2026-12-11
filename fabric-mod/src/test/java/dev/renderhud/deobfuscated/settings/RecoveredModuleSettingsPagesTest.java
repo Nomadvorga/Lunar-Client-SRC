@@ -7,13 +7,23 @@ import dev.lunarmodules.modules.autotextactions.AutoTextActions;
 import dev.lunarmodules.modules.autotexthotkey.AutoTextHotkey;
 import dev.lunarmodules.modules.itemcustomizer.ItemCustomizer;
 import dev.lunarmodules.modules.itemcustomizer.ItemRegistry;
+import dev.lunarmodules.modules.blockoutline.BlockOutlineSettings;
+import dev.lunarmodules.modules.coordinates.Coordinates;
+import dev.lunarmodules.modules.fps.FpsModule;
+import dev.lunarmodules.modules.packdisplay.PackDisplayModule;
+import dev.lunarmodules.modules.waila.Waila;
 import dev.renderhud.deobfuscated.ModuleBridge;
 import dev.renderhud.deobfuscated.PortableSettings;
+import dev.renderhud.deobfuscated.visual.CodecSettings;
 import dev.renderhud.menu.NativeModuleSettings;
 import org.lwjgl.glfw.GLFW;
 
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Proxy;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Properties;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /** Adapter-level regression checks using fake owners; no Minecraft client or configuration files. */
@@ -28,7 +38,293 @@ public final class RecoveredModuleSettingsPagesTest {
         sparseActionRowsRetainTheirLiveIdentity();
         sparseHotkeyRowsRetainTheirBindingsAndResetSemantics();
         itemSelectionsAndHandEditsUseTheLiveOwner();
+        realOutlinePropertiesAndLiveColorPatches();
+        wailaControlsReachThePainter();
+        supplementalRadioColorsUseTheirPublishedCodec();
+        typedCoordinatesRangesKeepTheRendererValid();
+        commonHudThicknessUsesItsLivePainterOwner();
+        packDisplayPublishesOnlyItsActualPainterControls();
+        stopwatchAlignmentSurvivesItsDiskCodec();
+        dev.renderhud.deobfuscated.navigation.WailaBridgeSettingsTest.main(args);
+        dev.renderhud.deobfuscated.communication.RadioBridgeSettingsTest.main(args);
         System.out.println("RecoveredModuleSettingsPagesTest: " + assertions + " assertions passed");
+    }
+
+    private static void stopwatchAlignmentSurvivesItsDiskCodec() {
+        var module = new dev.lunarmodules.modules.stopwatch.StopwatchModule();
+        var timer = module.addTimer(1234L);
+        var stopwatch = module.addStopwatch(5678L);
+        for (var alignment : dev.lunarmodules.core.TextAlignment.values()) {
+            timer.settings().hud.textAlignment = alignment;
+            stopwatch.settings().hud.textAlignment = alignment;
+            var saved = dev.renderhud.deobfuscated.hud.StopwatchSettingsCodec.save(module);
+            var decoded = new dev.lunarmodules.modules.stopwatch.StopwatchModule();
+            dev.renderhud.deobfuscated.hud.StopwatchSettingsCodec.load(decoded,
+                    JsonParser.parseString(saved.toString()).getAsJsonObject());
+            check(decoded.timers().get(timer.id()).settings().hud.textAlignment == alignment
+                            && decoded.stopwatches().get(stopwatch.id()).settings().hud.textAlignment == alignment,
+                    "Timer and stopwatch alignment " + alignment + " survives the actual serialized codec");
+        }
+        var legacy = new dev.lunarmodules.modules.stopwatch.StopwatchModule();
+        legacy.load(module.save());
+        check(legacy.timers().get(timer.id()).settings().hud.textAlignment == dev.lunarmodules.core.TextAlignment.CENTER,
+                "Original stopwatch payloads retain their centered default");
+    }
+
+    private static void packDisplayPublishesOnlyItsActualPainterControls() throws Exception {
+        var settings = new PackDisplayModule.Settings();
+        ModuleBridge bridge = new ModuleBridge() {
+            public String id() { return "pack-display"; }
+            public String sourceId() { return PackDisplayModule.ID; }
+            public Object settings() { return settings; }
+            public boolean enabled() { return settings.hud.enabled; }
+            public void enabled(boolean value) { settings.hud.enabled = value; }
+        };
+        var page = page(bridge, bridge.save(), PortableSettings.options(settings), new AtomicInteger());
+        List<String> ids = page.options().stream().map(NativeModuleSettings.Option::id).toList();
+        for (String key : List.of("hud.textColor", "hud.textAlignment", "hud.staticBackgroundWidth",
+                "hud.staticBackgroundHeight", "hud.backgroundWidth", "reverseOrder", "hud.reverseOrder"))
+            check(!ids.contains(key), "Pack Display does not publish inactive or nonexistent control " + key);
+        check(ids.containsAll(List.of("hud.brackets", "hud.bracketColor", "hud.backgroundHeight", "hud.textShadow",
+                        "hud.background", "hud.backgroundColor", "hud.border", "hud.borderColor", "hud.borderThickness",
+                        "hud.x", "hud.y", "hud.anchor", "hud.scale", "packOrder", "textColor", "descriptionReplacementColor")),
+                "the real Pack Display settings page retains source brackets, minimum height, colors, decoration and placement");
+        var pack = new PackDisplayModule.Pack() {
+            public String name() { return "Test.zip"; }
+            public java.util.Optional<java.awt.image.BufferedImage> image() { return java.util.Optional.empty(); }
+            public List<String> wrappedDescription(int width) { return List.of("Description"); }
+        };
+        var module = new PackDisplayModule(settings, new PackDisplayModule.Services() {
+            public PackDisplayModule.Texture registerDynamicTexture(String name, java.awt.image.BufferedImage image) {
+                throw new AssertionError("No icon requested");
+            }
+            public String translation(String key) { return key; }
+            public void warning(String message) { }
+        }, pack);
+        module.refresh(pack, List.of(pack));
+        page.update("packIcon", "false");
+        page.update("packDescription", "true");
+        page.update("titleReplacement", "FULL");
+        page.update("descriptionReplacement", "FULL");
+        page.update("textColor", "FF123456");
+        page.update("descriptionReplacementColor", "FFABCDEF");
+        page.update("hud.background", "false");
+        page.update("hud.brackets", "true");
+        page.update("hud.bracketColor", "FF778899");
+        page.update("hud.backgroundHeight", "24");
+        page.update("hud.textShadow", "false");
+        List<String> text = new ArrayList<>();
+        List<Integer> colors = new ArrayList<>(), fills = new ArrayList<>();
+        List<Boolean> shadows = new ArrayList<>();
+        var canvas = (PackDisplayModule.Canvas) Proxy.newProxyInstance(PackDisplayModule.Canvas.class.getClassLoader(),
+                new Class<?>[]{PackDisplayModule.Canvas.class}, (proxy, method, args) -> {
+                    if (method.getName().equals("legacyText")) {
+                        text.add((String) args[0]); colors.add((Integer) args[3]); shadows.add((Boolean) args[4]);
+                        return (Float) args[1] + ((String) args[0]).length() * 6f;
+                    }
+                    if (method.getName().equals("fill")) fills.add((Integer) args[4]);
+                    if (method.getName().equals("textWidth")) return ((String) args[0]).length() * 6f;
+                    if (method.getReturnType() == float.class) return method.getName().equals("fontHeight") ? 9f : 0f;
+                    return null;
+                });
+        var layout = module.renderAt(canvas, 0, 0);
+        check(text.equals(List.of("[", "Test", "]", "Description"))
+                        && colors.equals(List.of(0xff778899, 0xff123456, 0xff778899, 0xffabcdef))
+                        && shadows.stream().noneMatch(Boolean::booleanValue),
+                "published bracket and replacement colors reach distinct real PackPainter text segments with shadow disabled");
+        check(layout.height() == 28, "published backgroundHeight sets minimum content height even without a background");
+        settings.hud.textColor = 0xff000001;
+        settings.hud.textAlignment = dev.lunarmodules.core.TextAlignment.RIGHT;
+        settings.hud.staticBackgroundWidth = !settings.hud.staticBackgroundWidth;
+        settings.hud.staticBackgroundHeight = !settings.hud.staticBackgroundHeight;
+        settings.hud.backgroundWidth = 999;
+        text.clear(); colors.clear();
+        check(module.renderAt(canvas, 0, 0).equals(layout) && colors.contains(0xff123456) && !colors.contains(0xff000001),
+                "contrasting edits of all filtered HUD fields leave real layout and title color unchanged");
+        page.update("hud.brackets", "false");
+        page.update("hud.backgroundHeight", "40");
+        text.clear();
+        check(module.renderAt(canvas, 0, 0).height() == 44 && text.equals(List.of("Test", "Description")),
+                "source bracket toggle and minimum-height edits both change the actual painter output");
+        page.update("hud.background", "true");
+        page.update("hud.border", "true");
+        page.update("hud.borderColor", "FF445566");
+        module.renderAt(canvas, 0, 0);
+        check(fills.equals(List.of(0xff445566, 0xff445566, 0xff445566, 0xff445566)),
+                "retained Pack Display border controls reach all four real border strips");
+    }
+
+    private static void typedCoordinatesRangesKeepTheRendererValid() throws Exception {
+        CoordinatesBridge bridge = new CoordinatesBridge();
+        AtomicInteger saves = new AtomicInteger();
+        var page = page(bridge, bridge.save(), PortableSettings.options(bridge.settings()), saves);
+        var thickness = page.options().stream().filter(option -> option.id().equals("borderThickness")).findFirst().orElseThrow();
+        check(thickness.kind() == NativeModuleSettings.Kind.NUMBER && thickness.min() == .5 && thickness.max() == 3,
+                "continuous typed thickness publishes its proven bounds without pretending to be an unbounded number");
+        page.update("border", "true");
+        page.update("borderThickness", "0");
+        page.update("children.X.border", "true");
+        page.update("children.X.borderThickness", "99");
+        page.update("placement.scale", "0");
+        page.update("children.X.placement.scale", "99");
+        page.update("placement.x", "-320.5");
+        var settings = bridge.owner.settings;
+        var child = settings.children.get(Coordinates.Child.X);
+        check(settings.borderThickness == .5f && child.borderThickness == 3
+                        && settings.placement.scale == .25f && child.placement.scale == 5,
+                "typed edits clamp root and child thickness and placement scale before touching the owner");
+        check(settings.placement.x == -320.5f && page.options().stream().anyMatch(option ->
+                        option.id().equals("placement.x") && option.min() == 0 && option.max() == 0),
+                "unbounded placement offsets keep their signed values instead of treating zero metadata as a range");
+        int saved = saves.get();
+        rejects(() -> page.update("borderThickness", "NaN"), "non-finite typed thickness is rejected before owner mutation");
+        rejects(() -> page.update("children.X.placement.scale", "1E9999"), "non-finite typed scale is rejected before owner mutation");
+        check(settings.borderThickness == .5f && child.placement.scale == 5 && saves.get() == saved,
+                "invalid typed values cannot persist or poison the next frame");
+        var game = new Coordinates.GameProvider() {
+            public Coordinates.Player player() { return new Coordinates.Player(10, 64, 64, 20, 0); }
+            public Coordinates.Biome biome() { return new Coordinates.Biome("Plains", -1); }
+            public String translateBiomeLabel() { return "Biome"; }
+        };
+        var canvas = (dev.lunarmodules.api.HudCanvas) Proxy.newProxyInstance(
+                dev.lunarmodules.api.HudCanvas.class.getClassLoader(), new Class<?>[]{dev.lunarmodules.api.HudCanvas.class},
+                (proxy, method, args) -> {
+                    if (method.getReturnType() == float.class) return method.getName().equals("fontHeight") ? 9f : 0f;
+                    return null;
+                });
+        check(bridge.owner.render(canvas, game, new Coordinates.Frame(800, 600, true, false)).size() == 1,
+                "the real combined Coordinates painter accepts thickness after entering zero");
+        page.update("moveChildrenIndividually", "true");
+        check(bridge.owner.render(canvas, game, new Coordinates.Frame(800, 600, true, false)).size() == 6,
+                "the real child Coordinates painters accept clamped thickness and placement scale");
+        CoordinatesBridge reloaded = new CoordinatesBridge();
+        reloaded.load(bridge.save());
+        check(reloaded.owner.settings.borderThickness == .5f
+                        && reloaded.owner.settings.children.get(Coordinates.Child.X).borderThickness == 3
+                        && reloaded.owner.settings.placement.scale == .25f,
+                "only renderer-valid thickness and placement values survive owner-codec reload");
+    }
+
+    private static void commonHudThicknessUsesItsLivePainterOwner() throws Exception {
+        FpsBridge bridge = new FpsBridge();
+        AtomicInteger saves = new AtomicInteger();
+        var page = page(bridge, bridge.save(), PortableSettings.options(bridge.settings()), saves);
+        var thickness = page.options().stream().filter(option -> option.id().equals("hud.borderThickness")).findFirst().orElseThrow();
+        check(thickness.kind() == NativeModuleSettings.Kind.NUMBER && thickness.min() == .5 && thickness.max() == 3,
+                "common HudSettings fields publish the same continuous bounds as specialized Coordinates fields");
+        page.update("hud.border", "true");
+        page.update("hud.borderThickness", "0");
+        var hud = bridge.owner.settings().hud;
+        check(hud.borderThickness == .5f, "zero thickness cannot reach a common HudSettings owner");
+        List<Float> paintedHeights = new ArrayList<>();
+        var canvas = (dev.lunarmodules.api.HudCanvas) Proxy.newProxyInstance(
+                dev.lunarmodules.api.HudCanvas.class.getClassLoader(), new Class<?>[]{dev.lunarmodules.api.HudCanvas.class},
+                (proxy, method, args) -> {
+                    if (method.getName().equals("fill")) paintedHeights.add((Float) args[3]);
+                    if (method.getReturnType() == float.class) return method.getName().equals("fontHeight") ? 9f : 0f;
+                    return null;
+                });
+        check(bridge.owner.render(canvas, new FpsModule.Inputs(60), 800, 600) != null
+                        && paintedHeights.size() == 4 && paintedHeights.getFirst() == 1f,
+                "the real FPS painter receives the clamped nested thickness and draws four valid border strips");
+        page.update("hud.borderThickness", "1.375");
+        FpsBridge reloaded = new FpsBridge();
+        reloaded.load(bridge.save());
+        check(reloaded.owner.settings().hud.borderThickness == 1.375f,
+                "common HUD thickness retains continuous precision through its owner codec");
+        int saved = saves.get();
+        rejects(() -> page.update("hud.borderThickness", "Infinity"), "non-finite common HUD thickness is rejected");
+        check(hud.borderThickness == 1.375f && saves.get() == saved,
+                "rejected nested input preserves the live owner and never reaches storage");
+    }
+
+    private static void realOutlinePropertiesAndLiveColorPatches() throws Exception {
+        OutlineBridge bridge = new OutlineBridge();
+        JsonObject defaults = bridge.save();
+        AtomicInteger saves = new AtomicInteger();
+        NativeModuleSettings.Page page = page(bridge, defaults, List.of(), saves);
+        page.options();
+        bridge.settings(); // Seed the same cached scalar editor used by VisualModules.
+        bridge.owner.blockOutlineColor.argb = 0xFF228833;
+        page.update("blockOutlineColor", "{\"opacity\":0.5}");
+        check(bridge.owner.blockOutlineColor.argb == 0x80228833,
+                "a color patch uses the live owner's RGB even before the next page tick");
+        check(saves.get() == 1 && bridge.editor == null,
+                "persistence cannot replay the stale scalar editor over a codec edit");
+        page.update("blockOutlineWidth", "3.375");
+        page.update("blockOutlineMode", "RAINBOW");
+        page.update("blockOutlineColor%2EchromaSpeed", "120");
+        page.update("blockOutlineColor%2EchromaType", "SHIFT");
+        check(bridge.owner.blockOutlineWidth() == 3.375f && bridge.owner.blockOutlineColor.chroma
+                        && bridge.owner.blockOutlineColor.chromaSpeed() == 100,
+                "width and flat chroma properties reach their source setters and mode callbacks");
+        page.update("blockOutlineMode", "STATIC");
+        check(bridge.owner.blockOutlineColor.chroma,
+                "leaving rainbow preserves chroma according to the source mode callback");
+        OutlineBridge reloaded = new OutlineBridge();
+        reloaded.load(bridge.save());
+        check(reloaded.owner.blockOutlineColor.argb == 0x80228833
+                        && reloaded.owner.blockOutlineWidth() == 3.375f
+                        && reloaded.owner.blockOutlineColor.chroma
+                        && reloaded.owner.blockOutlineColor.chromaType == dev.lunarmodules.core.ChromaColor.Type.SHIFT,
+                "the real Properties codec reloads packed alpha, fractional width, chroma and its type");
+        bridge.enabled(true);
+        page.resetAll();
+        check(bridge.owner.enabled && bridge.owner.blockOutlineWidth() == 2
+                        && bridge.owner.blockOutlineColor.argb == 0x66000000 && !bridge.owner.blockOutlineColor.chroma,
+                "owner reset restores the complete source color and width while keeping module enablement");
+    }
+
+    private static void wailaControlsReachThePainter() throws Exception {
+        WailaBridge bridge = new WailaBridge();
+        JsonObject defaults = bridge.save();
+        var page = page(bridge, defaults, PortableSettings.options(bridge.settings()), new AtomicInteger());
+        check(page.options().stream().noneMatch(option -> option.id().startsWith("hud.")
+                        && !List.of("hud.enabled", "hud.x", "hud.y", "hud.scale", "hud.anchor").contains(option.id())),
+                "Waila publishes only active mover controls beside its real style owner");
+        page.update("options.background", "false");
+        page.update("options.textShadow", "false");
+        page.update("options.border", "true");
+        page.update("options.borderThickness", "1.75");
+        List<Float> paintedHeights = new ArrayList<>();
+        List<Boolean> shadows = new ArrayList<>();
+        Waila.Canvas canvas = (Waila.Canvas) Proxy.newProxyInstance(Waila.Canvas.class.getClassLoader(),
+                new Class<?>[]{Waila.Canvas.class}, (proxy, method, args) -> {
+                    if (method.getName().equals("gradient")) paintedHeights.add((Float) args[3]);
+                    if (method.getName().equals("vanilla")) shadows.add((Boolean) args[4]);
+                    if (method.getReturnType() == float.class) return 0f;
+                    if (method.getReturnType() == boolean.class) return false;
+                    return null;
+                });
+        bridge.owner.publish(bridge.owner.new Layout(bridge.owner.new Row(bridge.owner.new Text("WAILA"))));
+        bridge.owner.paint(canvas, 0, 0, 28, null);
+        check(paintedHeights.size() == 4 && paintedHeights.getFirst() == 3.5f,
+                "the source Waila painter reads the exposed border toggle and fractional thickness");
+        check(shadows.equals(List.of(false)), "the source Waila painter reads the exposed text-shadow setting");
+        WailaBridge reloaded = new WailaBridge();
+        reloaded.load(bridge.save());
+        check(!reloaded.owner.settings.background && !reloaded.owner.settings.textShadow
+                        && reloaded.owner.settings.border && reloaded.owner.settings.borderThickness == 1.75f,
+                "active Waila style controls survive bridge save/load");
+    }
+
+    private static void supplementalRadioColorsUseTheirPublishedCodec() throws Exception {
+        FakeBridge bridge = new FakeBridge("radio", "RADIO", json("{\"settings\":{\"showCoverArt\":true},"
+                + "\"hud\":{\"borderThickness\":0.5,\"textShadow\":true},\"colors\":{\"songNameTextColor\":-1},"
+                + "\"stations\":[{\"name\":\"Saved station\",\"source\":\"user.wav\"}]}"));
+        var page = page(bridge, bridge.save(), new AtomicInteger());
+        check(page.options().stream().anyMatch(option -> option.id().equals("colors.songNameTextColor")
+                        && option.kind() == NativeModuleSettings.Kind.COLOR)
+                        && page.options().stream().noneMatch(option -> option.id().equals("hud.textShadow")
+                        || option.id().startsWith("stations.")),
+                "radio publishes its dedicated color codec without unrelated runtime or collection fields");
+        page.update("colors.songNameTextColor", "80123456");
+        page.update("hud.borderThickness", "1.75");
+        check(bridge.save().getAsJsonObject("colors").get("songNameTextColor").getAsInt() == 0x80123456
+                        && bridge.save().getAsJsonObject("hud").get("borderThickness").getAsFloat() == 1.75f
+                        && bridge.save().getAsJsonArray("stations").size() == 1
+                        && bridge.save().getAsJsonObject("settings").get("showCoverArt").getAsBoolean(),
+                "supplemental edits retain the existing radio settings and saved station collection");
     }
 
     private static void sparseActionRowsRetainTheirLiveIdentity() throws Exception {
@@ -333,7 +629,7 @@ public final class RecoveredModuleSettingsPagesTest {
                         java.util.function.Consumer.class, String.class, String.class);
         constructor.setAccessible(true);
         return (NativeModuleSettings.Page) constructor.newInstance(bridge, defaults, defaultsOptions,
-                (java.util.function.Consumer<ModuleBridge>) ignored -> saves.incrementAndGet(), "", "Test");
+                (java.util.function.Consumer<ModuleBridge>) owner -> { owner.changed(); saves.incrementAndGet(); }, "", "Test");
     }
 
     private static JsonObject json(String text) { return JsonParser.parseString(text).getAsJsonObject(); }
@@ -372,6 +668,63 @@ public final class RecoveredModuleSettingsPagesTest {
             if (owner instanceof AutoTextActions actions) actions.load(decoded);
             else ((AutoTextHotkey) owner).load(decoded);
         }
+    }
+
+    /** Uses the real flat Properties owner and the production bridge's scalar-editor invalidation contract. */
+    private static final class OutlineBridge implements ModuleBridge {
+        private final BlockOutlineSettings owner = new BlockOutlineSettings();
+        private CodecSettings editor;
+        public String id() { return "block-outline"; }
+        public String sourceId() { return "BLOCK_OUTLINE"; }
+        public Object settings() { if (editor == null) editor = new CodecSettings(save()); return editor.settings(); }
+        public boolean enabled() { return owner.enabled; }
+        public void enabled(boolean enabled) { owner.enabled = enabled; editor = null; }
+        public JsonObject save() {
+            JsonObject values = new JsonObject();
+            Properties properties = owner.save();
+            properties.stringPropertyNames().stream().sorted().forEach(key -> values.addProperty(key, properties.getProperty(key)));
+            return values;
+        }
+        public void load(JsonObject values) {
+            Properties properties = new Properties();
+            values.entrySet().forEach(entry -> properties.setProperty(entry.getKey(), entry.getValue().getAsString()));
+            owner.load(properties); editor = null;
+        }
+        public void changed() { if (editor != null) load(editor.values()); }
+    }
+
+    private static final class WailaBridge implements ModuleBridge {
+        private final Waila owner = new Waila(new Waila.Metrics() {
+            public float width(String text) { return text.length() * 6; }
+            public float width(Waila.Component text) { return width(text.plainText()); }
+            public int height() { return 9; }
+        }, new Waila.Translations() {
+            public String text(String group, String key, Object... args) { return key; }
+            public Waila.Component baby(Waila.Component name, String key, String fallback) { return name; }
+        });
+        public String id() { return "waila"; }
+        public String sourceId() { return Waila.ID; }
+        public Object settings() { return Map.of("options", owner.settings, "hud", owner.hud); }
+        public boolean enabled() { return owner.hud.enabled; }
+        public void enabled(boolean enabled) { owner.hud.enabled = enabled; }
+    }
+
+    private static final class CoordinatesBridge implements ModuleBridge {
+        private final Coordinates owner = new Coordinates();
+        public String id() { return "coordinates"; }
+        public String sourceId() { return Coordinates.ID; }
+        public Object settings() { return owner.settings; }
+        public boolean enabled() { return owner.settings.enabled; }
+        public void enabled(boolean enabled) { owner.settings.enabled = enabled; }
+    }
+
+    private static final class FpsBridge implements ModuleBridge {
+        private final FpsModule owner = new FpsModule((module, key, value) -> value + " FPS");
+        public String id() { return "fps"; }
+        public String sourceId() { return FpsModule.ID; }
+        public Object settings() { return owner.settings(); }
+        public boolean enabled() { return owner.settings().hud.enabled; }
+        public void enabled(boolean enabled) { owner.settings().hud.enabled = enabled; }
     }
 
     /** Mirrors VisualItems' complete live projection; the underlying source save is sparse. */
@@ -418,5 +771,10 @@ public final class RecoveredModuleSettingsPagesTest {
     private static void check(boolean condition, String message) {
         assertions++;
         if (!condition) throw new AssertionError(message);
+    }
+
+    private static void rejects(Runnable action, String message) {
+        try { action.run(); } catch (RuntimeException expected) { assertions++; return; }
+        throw new AssertionError(message);
     }
 }

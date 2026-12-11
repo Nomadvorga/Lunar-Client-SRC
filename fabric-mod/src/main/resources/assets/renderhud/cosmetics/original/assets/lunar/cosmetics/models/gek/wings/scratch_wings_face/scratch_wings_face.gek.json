@@ -1,0 +1,29 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/scratch_wings_face/scratch_wings_face.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/scratch_wings_face/scratch_wings_face.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/scratch_wings_face/scratch_wings_face.anim.json",
+  "animated_texture": true,
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "20",
+        "states": [
+          {
+            "anim": "moving",
+            "plays_when": "q.is_moving || q.is_flying",
+            "transition_easing": "easeInOutSine"
+          },
+          {
+            "anim": "idle",
+            "plays_when": "1",
+            "transition_easing": "easeInOutSine"
+          }
+        ]
+      }
+    ]
+  }
+}

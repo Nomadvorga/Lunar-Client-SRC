@@ -16,6 +16,7 @@ import net.minecraft.client.gui.screen.ingame.InventoryScreen;
 import net.minecraft.client.option.Perspective;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.render.entity.state.LivingEntityRenderState;
+import net.minecraft.client.util.ScreenshotRecorder;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.passive.CowEntity;
@@ -65,6 +66,7 @@ public final class VisualEvidence {
     static void install() {
         if (!ACTIVE || installed) return;
         ModuleEvidence.register(plan -> new Scenes(plan, MinecraftClient.getInstance()).contribute());
+        dev.renderhud.deobfuscated.postprocessing.world.WorldStyleEvidence.install();
         installed = true;
     }
     static void receipt(String id, Object value) {
@@ -131,7 +133,9 @@ public final class VisualEvidence {
         CompletableFuture<Void> damage;
         CompletableFuture<Boolean> serverWeatherClear;
         Perspective perspective;
-        ItemStack hotbar;
+        ItemStack hotbar, potionInventory;
+        int[] potionBaseline;
+        PotionPixelComparison.Change bottleFrontPixels;
         int slot, ticks;
         float yaw, pitch;
         boolean hudHidden;
@@ -254,12 +258,19 @@ public final class VisualEvidence {
                         plan.assertThat("visual-outline-native-geometry", draw.vertices >= 24 && draw.width == 5
                                 && draw.pos.equals(new net.minecraft.util.math.BlockPos(0, 64, 3)), "Recovered geometry reached native line/quad consumers and draw(): " + draw);
                     });
-            potion("square-front", ShinyPotsModule.GlintShape.SQUARE, false, false);
-            potion("bottle-behind", ShinyPotsModule.GlintShape.BOTTLE, true, false);
-            potion("entire-slot", ShinyPotsModule.GlintShape.SQUARE, false, true);
+            potionDisabled("hotbar-disabled", false);
+            potion("hotbar-square-front", ShinyPotsModule.GlintShape.SQUARE, false, false, false, false, "minecraft:potion");
+            potion("hotbar-colored-front", ShinyPotsModule.GlintShape.SQUARE, false, false, false, true, "minecraft:splash_potion");
+            potionDisabled("inventory-disabled", true);
+            potion("square-front", ShinyPotsModule.GlintShape.SQUARE, false, false, true, true, "minecraft:potion");
+            potion("bottle-front", ShinyPotsModule.GlintShape.BOTTLE, false, false, true, true, "minecraft:lingering_potion");
+            potion("square-behind", ShinyPotsModule.GlintShape.SQUARE, true, false, true, true, "minecraft:potion");
+            potion("bottle-behind", ShinyPotsModule.GlintShape.BOTTLE, true, false, true, true, "minecraft:lingering_potion");
+            potion("entire-slot", ShinyPotsModule.GlintShape.BOTTLE, false, true, true, true, "minecraft:potion");
             plan.scene("visual-fixture-cleanup", List.of(), "visual-local-fixture-cleanup",
                     "Remove tagged visual entities/target block, restore original module settings, camera and held stack", this::cleanup,
-                    () -> completed(commands) && ItemStack.areEqual(client.player.getInventory().getStack(0), hotbar), () -> {
+                    () -> completed(commands) && ItemStack.areEqual(client.player.getInventory().getStack(0), hotbar)
+                            && ItemStack.areEqual(client.player.getInventory().getStack(9), potionInventory), () -> {
                         plan.assertThat("visual-fixtures-restored", IDS.stream().allMatch(id -> bridge(id).save().equals(saved.get(id))),
                                 "All twelve visual source settings restored; fixture preferences were not saved");
                     });
@@ -276,24 +287,113 @@ public final class VisualEvidence {
                                 "Native item renderer invoked real " + mode + " geometry: " + draw);
                     });
         }
-        void potion(String name, ShinyPotsModule.GlintShape shape, boolean behind, boolean entireSlot) {
-            plan.scene("visual-potion-" + name, List.of("shiny-pots"), "server-potion-stack-native-inventory-painter",
-                    "Real server healing potion in vanilla InventoryScreen; native layer-tint request and " + name + " GPU composition", () -> {
+        void potionDisabled(String name, boolean inventory) {
+            plan.scene("visual-potion-" + name, List.of("shiny-pots"), "server-potion-stack-native-disabled-baseline",
+                    "Shiny Pots disabled: actual vanilla " + (inventory ? "handled inventory" : "in-game hotbar") + " healing potion baseline", () -> {
+                        begin("shiny-pots"); VisualModules.SHINY_POTS.settings.enabled = false;
+                        potionFixture("minecraft:potion");
+                    }, () -> potionReady(inventory, "minecraft:potion") && ++ticks >= 6, () -> {
+                        plan.assertThat("visual-potion-" + name + "-no-compositor", !seen("shiny-pots"),
+                                "A synchronized potion is visible while the disabled module leaves the native item path in control");
+                    });
+        }
+        void potion(String name, ShinyPotsModule.GlintShape shape, boolean behind, boolean entireSlot,
+                    boolean inventory, boolean colored, String item) {
+            plan.scene("visual-potion-" + name, List.of("shiny-pots"), "server-potion-stack-native-framebuffer-comparison",
+                    "Real server healing potion in " + (inventory ? "vanilla handled inventory" : "in-game hotbar")
+                            + "; disabled/enabled slot pixel comparison and " + name + " GPU composition", () -> {
                         begin("shiny-pots"); var settings = VisualModules.SHINY_POTS.settings;
-                        settings.coloredPotions = true; settings.glintShape = shape; settings.renderGlintBehindPotion = behind; settings.renderEntireSlot = entireSlot;
-                        fixture(List.of("item replace entity @a hotbar.0 with minecraft:potion[minecraft:potion_contents={potion:\"minecraft:healing\"}]"));
+                        settings.enabled = false; settings.coloredPotions = colored; settings.glintShape = shape;
+                        settings.renderGlintBehindPotion = behind; settings.renderEntireSlot = entireSlot;
+                        potionBaseline = null; bottleFrontPixels = null; potionFixture(item);
                     }, () -> {
-                        if (!completed(commands) || !client.player.getMainHandStack().isOf(Items.POTION)) return false;
-                        if (!(client.currentScreen instanceof InventoryScreen)) { client.setScreen(new InventoryScreen(client.player)); return false; }
-                        return seen("shiny-pots");
+                        if (!potionReady(inventory, item) || ++ticks < 6) return false;
+                        if (potionBaseline == null) {
+                            potionBaseline = potionPixels(inventory);
+                            VisualModules.SHINY_POTS.settings.enabled = true;
+                            // Measure the identical native bottle in front first so a covered
+                            // behind pass cannot pass without a proven visible counterpart.
+                            if (behind && shape == ShinyPotsModule.GlintShape.BOTTLE && !entireSlot)
+                                VisualModules.SHINY_POTS.settings.renderGlintBehindPotion = false;
+                            RECEIPTS.remove("shiny-pots"); COUNTS.remove("shiny-pots"); ticks = 0;
+                            return false;
+                        }
+                        if (behind && shape == ShinyPotsModule.GlintShape.BOTTLE && !entireSlot && bottleFrontPixels == null) {
+                            if (!seen("shiny-pots")) return false;
+                            bottleFrontPixels = PotionPixelComparison.compare(potionBaseline, potionPixels(inventory));
+                            VisualModules.SHINY_POTS.settings.renderGlintBehindPotion = true;
+                            RECEIPTS.remove("shiny-pots"); COUNTS.remove("shiny-pots"); ticks = 0;
+                            return false;
+                        }
+                        return seen("shiny-pots") && ((PotionDraw) RECEIPTS.get("shiny-pots")).mode.equals("GUI");
                     }, () -> {
                         var draw = (PotionDraw) RECEIPTS.get("shiny-pots");
                         plan.assertThat("visual-potion-" + name + "-native-layer-pass", draw.mode.equals("GUI") && draw.request.shape() == shape
                                 && draw.request.renderBehindPotion() == behind && draw.request.entireSlot() == entireSlot,
                                 "Native layer redirect completed ordered base/glint draw passes: " + draw.request);
-                        plan.assertThat("visual-potion-" + name + "-version28-tints", draw.request.color() == (draw.tints.length == 0 ? 0 : draw.tints[0]),
-                                "Recovered request(int[]) used actual LayerRenderState tints: " + java.util.Arrays.toString(draw.tints));
+                        plan.assertThat("visual-potion-" + name + "-version28-tints", draw.request.color() == (colored
+                                        ? (draw.tints.length == 0 ? 0 : draw.tints[0]) : ShinyPotsModule.DEFAULT_COLOR),
+                                 "Recovered request(int[]) used actual LayerRenderState tints: " + java.util.Arrays.toString(draw.tints));
+                        var pixels = PotionPixelComparison.compare(potionBaseline, potionPixels(inventory));
+                        if (behind && shape == ShinyPotsModule.GlintShape.BOTTLE && !entireSlot) {
+                            // An opaque bottle legitimately covers a silhouette drawn behind it. This
+                            // case proves occlusion relative to its visible front pass, not visibility.
+                            plan.assertThat("visual-potion-" + name + "-pixel-occlusion", bottleFrontPixels != null
+                                            && bottleFrontPixels.visible() && pixels.icon() < bottleFrontPixels.icon()
+                                            && pixels.corners() == 0 && pixels.border() == 0,
+                                    "Actual framebuffer: bottle front=" + bottleFrontPixels + "; behind=" + pixels);
+                        } else {
+                            plan.assertThat("visual-potion-" + name + "-visible-pixels", pixels.visible(),
+                                    "Actual disabled/enabled native slot framebuffer difference: " + pixels);
+                            plan.assertThat("visual-potion-" + name + "-visible-color", colored
+                                            ? pixels.redGain() > pixels.greenGain() && pixels.redGain() > pixels.blueGain()
+                                            : pixels.blueGain() > pixels.greenGain(),
+                                    "Actual channel gains must agree with the source healing/default color: " + pixels);
+                            if (entireSlot) plan.assertThat("visual-potion-" + name + "-18px-border", pixels.border() >= 8,
+                                    "Entire-slot mode changes actual pixels in the one-pixel slot border: " + pixels);
+                            else if (shape == ShinyPotsModule.GlintShape.BOTTLE) {
+                                plan.assertThat("visual-potion-" + name + "-bottle-mask", pixels.corners() == 0 && pixels.border() == 0,
+                                        "Bottle glint changes the native silhouette but leaves transparent corners and slot border unchanged: " + pixels);
+                                bottleFrontPixels = pixels;
+                            } else plan.assertThat("visual-potion-" + name + "-square-corners", pixels.corners() >= 4 && pixels.border() == 0,
+                                    "Square glint visibly fills transparent icon corners without extending into the slot border: " + pixels);
+                        }
                     });
+        }
+        void potionFixture(String item) {
+            fixture(List.of("item replace entity @a hotbar.0 with " + item + "[minecraft:potion_contents={potion:\"minecraft:healing\"}]",
+                    "item replace entity @a inventory.0 with " + item + "[minecraft:potion_contents={potion:\"minecraft:healing\"}]"));
+        }
+        boolean potionReady(boolean inventory, String item) {
+            if (!completed(commands)) return false;
+            var expected = net.minecraft.registry.Registries.ITEM.get(net.minecraft.util.Identifier.of(item));
+            if (!client.player.getInventory().getStack(0).isOf(expected) || !client.player.getInventory().getStack(9).isOf(expected)) return false;
+            if (inventory && !(client.currentScreen instanceof InventoryScreen)) {
+                client.setScreen(new InventoryScreen(client.player)); ticks = 0; return false;
+            }
+            return inventory || client.currentScreen == null;
+        }
+        int[] potionPixels(boolean inventory) {
+            int x, y;
+            if (inventory) {
+                var access = (dev.renderhud.inventorypack.inventory.mixin.HandledScreenAccessor) client.currentScreen;
+                var screen = (InventoryScreen) client.currentScreen;
+                var target = screen.getScreenHandler().slots.stream().filter(candidate -> candidate.inventory == client.player.getInventory()
+                        && candidate.getIndex() == 9).findFirst().orElseThrow();
+                x = access.inventorypack$getX() + target.x; y = access.inventorypack$getY() + target.y;
+            } else {
+                x = client.getWindow().getScaledWidth() / 2 - 88;
+                y = client.getWindow().getScaledHeight() - 19;
+            }
+            try (var image = ScreenshotRecorder.takeScreenshot(client.getFramebuffer())) {
+                double scaleX = (double) image.getWidth() / client.getWindow().getScaledWidth();
+                double scaleY = (double) image.getHeight() / client.getWindow().getScaledHeight();
+                int[] out = new int[PotionPixelComparison.SIZE * PotionPixelComparison.SIZE];
+                for (int row = 0; row < PotionPixelComparison.SIZE; row++) for (int column = 0; column < PotionPixelComparison.SIZE; column++)
+                    out[row * PotionPixelComparison.SIZE + column] = image.getColorArgb((int) ((x + column - .5) * scaleX),
+                            (int) ((y + row - .5) * scaleY));
+                return out;
+            }
         }
         void begin(String... modules) {
             if (client.player == null || client.world == null || !client.isInSingleplayer() || client.getServer() == null)
@@ -301,7 +401,8 @@ public final class VisualEvidence {
             if (saved.isEmpty()) {
                 IDS.forEach(id -> saved.put(id, bridge(id).save().deepCopy()));
                 PortableModuleRegistry.instance().entries().forEach(b -> enabled.put(b, b.enabled()));
-                hotbar = client.player.getInventory().getStack(0).copy(); slot = client.player.getInventory().selectedSlot;
+                hotbar = client.player.getInventory().getStack(0).copy(); potionInventory = client.player.getInventory().getStack(9).copy();
+                slot = client.player.getInventory().selectedSlot;
                 perspective = client.options.getPerspective(); yaw = client.player.getYaw(); pitch = client.player.getPitch(); hudHidden = client.options.hudHidden;
             }
             for (var bridge : PortableModuleRegistry.instance().entries()) bridge.enabled(List.of(modules).contains(bridge.id()));
@@ -351,7 +452,8 @@ public final class VisualEvidence {
             var id = client.player.getUuid(); commands = commands.thenCompose(unused -> client.getServer().submit(() -> {
                 var player = client.getServer().getPlayerManager().getPlayer(id);
                 if (player == null) throw new IllegalStateException("Visual fixture player disconnected");
-                player.getInventory().setStack(0, hotbar.copy()); player.currentScreenHandler.sendContentUpdates();
+                player.getInventory().setStack(0, hotbar.copy()); player.getInventory().setStack(9, potionInventory.copy());
+                player.currentScreenHandler.sendContentUpdates();
             }));
             IDS.forEach(key -> bridge(key).load(saved.get(key).deepCopy()));
             enabled.forEach(ModuleBridge::enabled);

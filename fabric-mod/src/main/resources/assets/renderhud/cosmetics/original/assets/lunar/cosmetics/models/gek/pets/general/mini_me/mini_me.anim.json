@@ -1,0 +1,457 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.idle": {
+			"loop": true,
+			"bones": {
+				"mini_me": {
+					"rotation": {
+						"vector": [
+							"t.m_xrot_default = v.is_not_og * (math.clamp(q.local_z_velocity * 3, -45, 45)); v.m_xrot_default = t.m_xrot_default; return t.m_xrot_default;",
+							"t.m_yrot_default = 2.5; v.m_yrot_default = t.m_yrot_default; return t.m_yrot_default;",
+							"t.m_zrot_default = v.is_not_og * (math.clamp(q.local_x_velocity * 0.4, -20, 20)); v.m_zrot_default = t.m_zrot_default; return t.m_zrot_default;"
+						]
+					},
+					"position": {
+						"vector": [
+							"t.m_xpos_default = -0.5+ (v.is_og * -0.175); v.m_xpos_default = t.m_xpos_default; return t.m_xpos_default;",
+							"t.m_ypos_default = (v.is_og * -2.75) + (v.is_not_og * ( 3 + math.cos( 90 - q.life_time * 45) * 0.8)) - math.clamp(q.y_velocity * 0.1, -3, 3); v.m_ypos_default = t.m_ypos_default; return t.m_ypos_default;",
+							"t.m_zpos_default = 0.4 - math.clamp(q.local_x_velocity * 0.5, -8, 8); v.m_zpos_default = t.m_zpos_default; return t.m_zpos_default;"
+						]
+					},
+					"scale": {
+						"vector": [1, 1, 1]
+					}
+				},
+				"m_rightleg": {
+					"rotation": {
+						"vector": [
+							"t.mrightleg_xrot_default = ( -35.5 - (v.is_c * 20)) * v.is_og + (v.is_not_og * ( 15 + math.cos( 40 - q.life_time * 45) * 5)); v.mrightleg_xrot_default = t.mrightleg_xrot_default; return t.mrightleg_xrot_default;",
+							"t.mrightleg_yrot_default = ( -0.575 - (v.is_c * 1)) * v.is_og; v.mrightleg_yrot_default = t.mrightleg_yrot_default; return t.mrightleg_yrot_default;",
+							"t.mrightleg_zrot_default = ( 7.5 - (v.is_c * 10)) * v.is_og; v.mrightleg_zrot_default = t.mrightleg_zrot_default; return t.mrightleg_zrot_default;"
+						]
+					},
+					"position": {
+						"vector": [
+							"t.mrightleg_xpos_default = ( -0.225 * v.is_og); v.mrightleg_xpos_default = t.mrightleg_xpos_default; return t.mrightleg_xpos_default;",
+							"t.mrightleg_ypos_default = ( 2.05 - (v.is_c * 0.5)) * v.is_og + (math.abs(v.is_og-1) * (math.cos(20 - q.life_time * 45) * 0.2)); v.mrightleg_ypos_default = t.mrightleg_ypos_default; return t.mrightleg_ypos_default;",
+							"t.mrightleg_zpos_default = ( -2 + (v.is_c * 1.7)) * v.is_og; v.mrightleg_zpos_default = t.mrightleg_zpos_default; return t.mrightleg_zpos_default;"
+						]
+					}
+				},
+				"m_leftleg": {
+					"rotation": {
+						"vector": [
+							"t.mleftleg_xrot_default = ( -87 + (v.is_c *30)) * v.is_og+(v.is_not_og * 15); v.mleftleg_xrot_default = t.mleftleg_xrot_default; return t.mleftleg_xrot_default;",
+							"t.mleftleg_yrot_default = ( -24 + (v.is_c *30)) * v.is_og; v.mleftleg_yrot_default = t.mleftleg_yrot_default; return t.mleftleg_yrot_default;",
+							"t.mleftleg_zrot_default = ( 3 - (v.is_c *10)) * v.is_og; v.mleftleg_zrot_default = t.mleftleg_zrot_default; return t.mleftleg_zrot_default;"
+						]
+					},
+					"position": {
+						"vector": [
+							"t.mleftleg_xpos_default = (v.is_c * 0.5) * v.is_og; v.mleftleg_xpos_default = t.mleftleg_xpos_default; return t.mleftleg_xpos_default;",
+							"t.mleftleg_ypos_default = (0.525 + v.is_c) * v.is_og; v.mleftleg_ypos_default = t.mleftleg_ypos_default; return t.mleftleg_ypos_default;",
+							"v.mleftleg_zpos_default = 0"
+						]
+					}
+				},
+				"m_body": {
+					"rotation": {
+						"vector": [
+							"t.mbody_xrot_default = (15 - (v.is_c * 50) + (math.cos(30 + q.life_time * 45) * 3) - (math.clamp(query.local_z_velocity * 2.5, -20, 20))) * v.is_og; v.mbody_xrot_default = t.mbody_xrot_default; return t.mbody_xrot_default;",
+							"v.mbody_yrot_default = 0",
+							"t.mbody_zrot_default = (math.clamp(-query.local_x_velocity * 2.5, -20, 20)) * v.is_og; v.mbody_zrot_default = t.mbody_zrot_default; return t.mbody_zrot_default;"
+						]
+					},
+					"position": {
+						"vector": [
+							"t.mbody_xpos_default = (-0.01 * v.is_og); v.mbody_xpos_default = t.mbody_xpos_default; return t.mbody_xpos_default;",
+							"t.mbody_ypos_default = ((-0.375 + (math.cos(40 - q.life_time * 45) * 0.15)) * v.is_og); v.mbody_ypos_default = t.mbody_ypos_default; return t.mbody_ypos_default;",
+							"t.mbody_zpos_default = (0.3 * v.is_og); v.mbody_zpos_default = t.mbody_zpos_default; return t.mbody_zpos_default;"
+						]
+					}
+				},
+				"m_rightarm": {
+					"rotation": {
+						"vector": [
+							"t.mrightarm_xrot_default = -11.3 + (v.is_c * 50) + (v.is_not_og * (math.cos(40 - q.life_time * 45) * 5)); v.mrightarm_xrot_default = t.mrightarm_xrot_default; return t.mrightarm_xrot_default;",
+							"t.mrightarm_yrot_default = 9.3; v.mrightarm_yrot_default = t.mrightarm_yrot_default; return t.mrightarm_yrot_default;",
+							"t.mrightarm_zrot_default = 14.9 + math.clamp(-q.y_velocity * 4, 0, 170); v.mrightarm_zrot_default = t.mrightarm_zrot_default; return t.mrightarm_zrot_default;"
+						]
+					},
+					"position": {
+						"vector": [
+							"v.mrightarm_xpos_default = 0",
+							"t.mrightarm_ypos_default = (-0.35 - (math.cos(20 - q.life_time * 45) * 0.1) + (v.is_c * 0.5) - (math.clamp(q.local_y_velocity * 0.03, -0.5, 0.5))); v.mrightarm_ypos_default = t.mrightarm_ypos_default; return t.mrightarm_ypos_default;",
+							"t.mrightarm_zpos_default = 0.1; v.mrightarm_zpos_default = t.mrightarm_zpos_default; return t.mrightarm_zpos_default;"
+						]
+					}
+				},
+				"m_leftarm": {
+					"rotation": {
+						"vector": [
+							"t.mleftarm_xrot_default = -29.025 + (v.is_c * 70); v.mleftarm_xrot_default = t.mleftarm_xrot_default; return t.mleftarm_xrot_default;",
+							"t.mleftarm_yrot_default = -9.5; v.mleftarm_yrot_default = t.mleftarm_yrot_default; return t.mleftarm_yrot_default;",
+							"t.mleftarm_zrot_default = -11.6 - math.clamp(-q.y_velocity * 4, 0,170); v.mleftarm_zrot_default = t.mleftarm_zrot_default; return t.mleftarm_zrot_default;"
+						]
+					},
+					"position": {
+						"vector": [
+							"v.mleftarm_xpos_default = 0",
+							"t.mleftarm_ypos_default = -0.15 - (math.cos(10 - q.life_time * 45) * 0.1) + (v.is_c * 0.5) - (math.clamp(q.local_y_velocity * 0.03, -0.5, 0.5)); v.mleftarm_ypos_default = t.mleftarm_ypos_default; return t.mleftarm_ypos_default;",
+							"t.mleftarm_zpos_default = 0.13; v.mleftarm_zpos_default = t.mleftarm_zpos_default; return t.mleftarm_zpos_default;"
+						]
+					}
+				},
+				"m_head": {
+					"rotation": {
+						"vector": [
+							"t.mhead_xrot_default = -12 + (q.head_x_rotation * 0.8) + (math.cos(30 + q.life_time * 45) * 4) +  (math.clamp(q.local_z_velocity, -10, 10)) - (math.clamp(-q.local_y_velocity, -20, 20))+(v.is_c * 20); v.mhead_xrot_default = t.mhead_xrot_default; return t.mhead_xrot_default;",
+							"t.mhead_yrot_default = -3.4 + (q.head_y_rotation * 0.8) - math.clamp(q.local_x_velocity * 5, -15, 15); v.mhead_yrot_default = t.mhead_yrot_default; return t.mhead_yrot_default;",
+							"t.mhead_zrot_default = 1; v.mhead_zrot_default = t.mhead_zrot_default; return t.mhead_zrot_default;"
+						]
+					}
+				},
+				"mini_me_pivot": {
+					"rotation": {
+						"vector": [0, "math.clamp(q.local_x_velocity * 5, -15, 15)", 0]
+					},
+					"scale": {
+						"vector": [1, 1, 1]
+					}
+				},
+				"controller": {
+					"position": {
+						"vector": [
+							"(v.og_target != q.is_on_ground) ? {  v.og_from = v.is_og;  v.og_target = q.is_on_ground;  v.og_start = q.life_time;} : 0;t.og_progress = math.clamp((q.life_time - v.og_start) / 0.5, 0, 1);v.is_og = math.lerp(v.og_from, v.og_target, 1 - math.pow(2, -10 * t.og_progress));(v.c_target != q.is_crouching) ? {  v.c_from = v.is_c;  v.c_target = q.is_crouching;  v.c_start = q.life_time;} : 0;t.c_progress = math.clamp((q.life_time - v.c_start) / 1, 0, 1);v.is_c = math.lerp(v.c_from, v.c_target, 1 - math.pow(2, -10 * t.c_progress));v.is_not_og = math.abs(v.is_og - 1); return 0;",
+							0,
+							0
+						]
+					},
+					"scale": {
+						"vector": ["v.is_slim_skin=1; return 0;", "v.is_slim_skin=1; return 0;", "v.is_slim_skin=1; return 0;"]
+					}
+				},
+				"cosmetic": {
+					"rotation": {
+						"vector": [0, "-q.body_y_rotation", 0]
+					},
+					"position": {
+						"vector": [0, "query.body_slot_equipped * 1.3", 0]
+					}
+				},
+				"steve_m_rightarm": {
+					"scale": {
+						"vector": ["!v.is_slim_skin", "!v.is_slim_skin", "!v.is_slim_skin"]
+					}
+				},
+				"alex_m_rightarm": {
+					"scale": {
+						"vector": ["v.is_slim_skin", "v.is_slim_skin", "v.is_slim_skin"]
+					}
+				},
+				"steve_m_leftarm": {
+					"scale": {
+						"vector": ["!v.is_slim_skin", "!v.is_slim_skin", "!v.is_slim_skin"]
+					}
+				},
+				"alex_m_leftarm": {
+					"scale": {
+						"vector": ["v.is_slim_skin", "v.is_slim_skin", "v.is_slim_skin"]
+					}
+				},
+				"elytra_wings": {
+					"scale": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"left_wing": {
+					"rotation": {
+						"vector": [0, "math.cos(q.life_time*180)*5", 0]
+					}
+				},
+				"right_wing": {
+					"rotation": {
+						"vector": [0, "-math.cos(q.life_time*180)*5", 0]
+					}
+				}
+			}
+		},
+		"animation.flight": {
+			"loop": true,
+			"bones": {
+				"mini_me_pivot": {
+					"rotation": [0, "math.clamp(q.local_x_velocity*3,-15,15)-q.body_y_rotation", 0]
+				},
+				"mini_me": {
+					"rotation": [
+						"t.m_xrot=math.clamp(q.local_z_velocity,-20,60); v.m_xrot = t.m_xrot; return t.m_xrot;",
+						0,
+						"math.clamp(q.local_x_velocity,-20,20)"
+					],
+					"position": [
+						"-3+math.clamp(-q.local_x_velocity*0.3,-3,3)",
+						"4+math.cos(q.life_time*180)*0.75+math.clamp(-q.local_y_velocity*0.3,-3,3)",
+						"math.clamp(q.local_z_velocity*0.6,-6,6)"
+					]
+				},
+				"m_rightleg": {
+					"rotation": [30, 0, "math.clamp(-q.local_x_velocity*0.2,-20,20)"],
+					"position": [0, "math.cos(60-q.life_time*180)*0.2", 0]
+				},
+				"m_leftleg": {
+					"rotation": [10, 0, "math.clamp(-q.local_x_velocity*0.2,-20,20)"],
+					"position": [0, "1.375+math.cos(70-q.life_time*180)*0.4", -1.3]
+				},
+				"m_body": {
+					"rotation": ["t.mbody_xrot_flying= -20; v.mbody_xrot_flying = t.mbody_xrot_flying; return t.mbody_xrot_flying;", 0, 0],
+					"position": [0, "math.cos(25-q.life_time*180)*0.3", 0]
+				},
+				"m_rightarm": {
+					"rotation": [
+						"42.5+math.clamp(q.local_z_velocity*1.2,-120,5)",
+						0,
+						"20+math.cos(120-q.life_time*180)*10"
+					]
+				},
+				"m_leftarm": {
+					"rotation": [
+						"47.5+math.clamp(q.local_z_velocity*1.5,-120,5)",
+						0,
+						"-30-math.cos(120-q.life_time*180)*10"
+					]
+				},
+				"m_head": {
+					"rotation": [
+						"5+q.head_x_rotation*0.8-v.m_xrot-v.mbody_xrot_flying+math.cos(50+q.life_time*180)*5",
+						"q.head_y_rotation*0.8",
+						0
+					]
+				},
+				"platform": {
+					"scale": 0
+				},
+				"steve_m_rightarm": {
+					"scale": "!v.is_slim_skin"
+				},
+				"alex_m_rightarm": {
+					"scale": "v.is_slim_skin"
+				},
+				"steve_m_leftarm": {
+					"scale": "!v.is_slim_skin"
+				},
+				"alex_m_leftarm": {
+					"scale": "v.is_slim_skin"
+				},
+				"elytra_wings": {
+					"scale": 0
+				},
+				"controller": {
+					"scale": "v.is_slim_skin=1; return 0;"
+				}
+			}
+		},
+		"animation.flight_hannahxxrose": {
+			"loop": true,
+			"bones": {
+				"mini_me_pivot": {
+					"rotation": [0, "math.clamp(q.local_x_velocity*3,-15,15)-q.body_y_rotation", 0]
+				},
+				"mini_me": {
+					"rotation": [
+						"t.m_xrot=math.clamp(q.local_z_velocity,-20,60); v.m_xrot = t.m_xrot; return t.m_xrot;",
+						0,
+						"math.clamp(q.local_x_velocity,-20,20)"
+					],
+					"position": [
+						"-3+math.clamp(-q.local_x_velocity*0.3,-3,3)",
+						"4+math.cos(q.life_time*180)*0.75+math.clamp(-q.local_y_velocity*0.3,-3,3)",
+						"math.clamp(q.local_z_velocity*0.6,-6,6)"
+					]
+				},
+				"m_rightleg": {
+					"rotation": [30, 0, "math.clamp(-q.local_x_velocity*0.2,-20,20)"],
+					"position": [0, "math.cos(60-q.life_time*180)*0.2", 0]
+				},
+				"m_leftleg": {
+					"rotation": [10, 0, "math.clamp(-q.local_x_velocity*0.2,-20,20)"],
+					"position": [0, "1.375+math.cos(70-q.life_time*180)*0.4", -1.3]
+				},
+				"m_body": {
+					"rotation": ["t.mbody_xrot_flying= -20; v.mbody_xrot_flying = t.mbody_xrot_flying; return t.mbody_xrot_flying;", 0, 0],
+					"position": [0, "math.cos(25-q.life_time*180)*0.3", 0]
+				},
+				"m_rightarm": {
+					"rotation": [
+						"42.5+math.clamp(q.local_z_velocity*1.2,-120,5)",
+						0,
+						"20+math.cos(120-q.life_time*180)*10"
+					]
+				},
+				"m_leftarm": {
+					"rotation": [
+						"47.5+math.clamp(q.local_z_velocity*1.5,-120,5)",
+						0,
+						"-30-math.cos(120-q.life_time*180)*10"
+					]
+				},
+				"m_head": {
+					"rotation": [
+						"5+q.head_x_rotation*0.8-v.m_xrot-v.mbody_xrot_flying+math.cos(50+q.life_time*180)*5",
+						"q.head_y_rotation*0.8",
+						0
+					]
+				},
+				"platform": {
+					"scale": 0
+				},
+				"steve_m_rightarm": {
+					"scale": "!v.is_slim_skin"
+				},
+				"alex_m_rightarm": {
+					"scale": "v.is_slim_skin"
+				},
+				"steve_m_leftarm": {
+					"scale": "!v.is_slim_skin"
+				},
+				"alex_m_leftarm": {
+					"scale": "v.is_slim_skin"
+				},
+				"elytra_wings": {
+					"scale": 0
+				},
+				"controller": {
+					"scale": "v.is_slim_skin=1; return 0;"
+				}
+			}
+		},
+		"animation.in_water": {
+			"loop": true,
+			"bones": {
+				"mini_me_pivot": {
+					"rotation": [0, "-q.body_y_rotation", 0]
+				},
+				"mini_me": {
+					"rotation": [
+						"(q.life_time != v.bxr_last) ? {  v.bxr_delta = q.life_time - v.bxr_last;  v.bxr_last = q.life_time;  v.body_x_smoothed = math.lerp(v.body_x_smoothed, q.body_x_rotation, math.clamp(v.bxr_delta / 1, 0, 1));} : 0;t.m_xrot=v.body_x_smoothed+!q.is_swimming*(math.cos(q.life_time*180)*2+10); v.m_xrot = t.m_xrot; return t.m_xrot;",
+						0,
+						0
+					],
+					"position": [
+						-5,
+						"2+!q.is_swimming*(math.cos(60-q.life_time*180)*0.7-(math.clamp(q.local_y_velocity*0.7,-4,2)))",
+						"6+q.is_swimming*(-math.clamp(q.local_y_velocity*0.7,-4,2))"
+					]
+				},
+				"m_rightleg": {
+					"rotation": [
+						"math.cos(180+q.life_time*(360*q.is_swimming+180*!q.is_swimming))*(50*q.is_swimming+30*!q.is_swimming)",
+						0,
+						0
+					]
+				},
+				"m_leftleg": {
+					"rotation": [
+						"math.cos(q.life_time*(360*q.is_swimming+180*!q.is_swimming))*(50*q.is_swimming+30*!q.is_swimming)",
+						0,
+						0
+					]
+				},
+				"m_body": {
+					"rotation": ["t.mbody_xrot=-15; v.mbody_xrot = t.mbody_xrot; return t.mbody_xrot;", 0, 0]
+				},
+				"m_rightarm": {
+					"rotation": [
+						"-math.sin(30-q.life_time*(180*!q.is_swimming+360*q.is_swimming))*35",
+						0,
+						"90-math.cos(30-q.life_time*(180*!q.is_swimming+360*q.is_swimming))*35"
+					]
+				},
+				"m_leftarm": {
+					"rotation": [
+						"-math.sin(30-q.life_time*(180*!q.is_swimming+360*q.is_swimming))*35",
+						0,
+						"-90+math.cos(30-q.life_time*(180*!q.is_swimming+360*q.is_swimming))*35"
+					]
+				},
+				"m_head": {
+					"rotation": [
+						"-v.mbody_xrot+!q.is_swimming*math.cos(90-q.life_time*180)*6+q.head_x_rotation*0.8",
+						"q.head_y_rotation*0.8",
+						0
+					]
+				},
+				"platform": {
+					"scale": 0
+				},
+				"steve_m_rightarm": {
+					"scale": "!v.is_slim_skin"
+				},
+				"alex_m_rightarm": {
+					"scale": "v.is_slim_skin"
+				},
+				"steve_m_leftarm": {
+					"scale": "!v.is_slim_skin"
+				},
+				"alex_m_leftarm": {
+					"scale": "v.is_slim_skin"
+				},
+				"elytra_wings": {
+					"scale": 0
+				},
+				"controller": {
+					"scale": "v.is_slim_skin=1; return 0;"
+				}
+			}
+		},
+		"animation.elytra_flying": {
+			"loop": true,
+			"bones": {
+				"cosmetic": {
+					"rotation": [0, "-q.body_y_rotation", 0]
+				},
+				"mini_me": {
+					"rotation": [0, "-math.clamp(q.local_x_velocity*3,-35,35)", 0],
+					"position": [-2, 0, 10],
+					"scale": 1
+				},
+				"m_head": {
+					"rotation": ["q.head_x_rotation", "q.head_y_rotation", 0]
+				},
+				"platform": {
+					"scale": 0
+				},
+				"right_elytra": {
+					"rotation": [
+						-10,
+						"20-math.clamp(q.local_x_velocity*3,-10,50)",
+						"-math.clamp(math.abs(q.local_y_velocity)*3,0,55)"
+					]
+				},
+				"left_elytra": {
+					"rotation": [
+						-10,
+						"-20-math.clamp(q.local_x_velocity*3,-10,50)",
+						"math.clamp(math.abs(q.local_y_velocity)*3,0,55)"
+					]
+				},
+				"controller": {
+					"scale": "v.is_slim_skin=1; return 0;"
+				},
+				"steve_m_rightarm": {
+					"scale": "!v.is_slim_skin"
+				},
+				"alex_m_rightarm": {
+					"scale": "v.is_slim_skin"
+				},
+				"steve_m_leftarm": {
+					"scale": "!v.is_slim_skin"
+				},
+				"alex_m_leftarm": {
+					"scale": "v.is_slim_skin"
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

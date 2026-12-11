@@ -1,0 +1,86 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"molang": {
+			"loop": true,
+			"bones": {
+				"molang": {
+					"rotation": {
+						"vector": ["c.distance_moved ?? 0;c.distance_moved = c.distance_moved + (math.abs(q.ground_speed) * c.delta);readout.test = c.distance_moved; return 0;", 0, 0]
+					}
+				}
+			}
+		},
+		"main": {
+			"loop": true,
+			"bones": {
+				"wing_right": {
+					"rotation": {
+						"vector": [0, "-45 - math.sin(q.life_time * 90) * 30", 0]
+					}
+				},
+				"bottom_right": {
+					"rotation": {
+						"vector": ["lunar.lopsided_wave(q.life_time * 180 + 90, 10) * -2.5", 0, 0]
+					}
+				},
+				"top_right": {
+					"rotation": {
+						"vector": [0, "math.cos(q.life_time * 90) * 12.25", "math.cos(q.life_time * 90) * 12.25"]
+					}
+				},
+				"wing_left": {
+					"rotation": {
+						"vector": [0, "45 + math.sin(q.life_time * 90) * 30", 0]
+					}
+				},
+				"bottom_left": {
+					"rotation": {
+						"vector": ["lunar.lopsided_wave(q.life_time * 180 + 90, 10) * -2.5", 0, 0]
+					}
+				},
+				"top_left": {
+					"rotation": {
+						"vector": [0, "-math.cos(q.life_time * 90) * 12.25", "-math.cos(q.life_time * 90) * 12.25"]
+					}
+				}
+			}
+		},
+		"moving": {
+			"loop": true,
+			"bones": {
+				"wing_left": {
+					"rotation": {
+						"vector": [0, "40 + math.sin(q.life_time * 360) * 40", 0]
+					}
+				},
+				"wing_right": {
+					"rotation": {
+						"vector": [0, "-40 - math.sin(q.life_time * 360) * 40", 0]
+					}
+				},
+				"bottom_right": {
+					"rotation": {
+						"vector": ["-10 + lunar.lopsided_wave(q.life_time * 360 + 90, 2.5) * 12.25", "lunar.lopsided_wave(q.life_time * 360 - 90, 10) * 22.5", 0]
+					}
+				},
+				"top_right": {
+					"rotation": {
+						"vector": [0, "math.cos(q.life_time * 360) * 12.25", "math.cos(q.life_time * 360) * 12.25"]
+					}
+				},
+				"bottom_left": {
+					"rotation": {
+						"vector": ["-10 + lunar.lopsided_wave(q.life_time * 360 + 90, 2.5) * 12.25", "-lunar.lopsided_wave(q.life_time * 360 - 90, 10) * 22.5", 0]
+					}
+				},
+				"top_left": {
+					"rotation": {
+						"vector": [0, "-math.cos(q.life_time * 360) * 12.25", "-math.cos(q.life_time * 360) * 12.25"]
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

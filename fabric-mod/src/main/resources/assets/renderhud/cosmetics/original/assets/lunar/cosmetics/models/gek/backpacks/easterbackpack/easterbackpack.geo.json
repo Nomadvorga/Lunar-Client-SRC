@@ -1,0 +1,95 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.easter_backpack",
+				"texture_width": 23,
+				"texture_height": 36,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "body",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "bipedBody",
+					"parent": "body",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "armorBody",
+					"parent": "bipedBody",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "backpack",
+					"parent": "armorBody",
+					"pivot": [0, 20, 5],
+					"cubes": [
+						{"origin": [-4, 14, 2], "size": [8, 6, 3], "uv": [0, 1]},
+						{"origin": [-3, 20, 2], "size": [6, 3, 2], "uv": [1, 22]},
+						{"origin": [-2, 22.75, 3], "size": [4, 1, 0], "pivot": [0, 22.75, 3], "rotation": [-7.5, 0, 0], "uv": [1, 34]},
+						{"origin": [2, 11, 3], "size": [2, 3, 0], "inflate": 0.001, "uv": [15, 17]},
+						{"origin": [-4, 11, 3], "size": [2, 3, 0], "inflate": 0.001, "uv": [15, 17]},
+						{"origin": [-2, 15, 5], "size": [4, 2, 1], "uv": [1, 29]},
+						{"origin": [-1, 14, 5.5], "size": [2, 2, 0], "inflate": 0.001, "uv": [2, 13]},
+						{"origin": [2.5, 21.25, -2.5], "size": [1, 3, 5], "uv": [1, 12]},
+						{"origin": [-3.5, 21.25, -2.5], "size": [1, 3, 5], "uv": [1, 12], "mirror": true}
+					]
+				},
+				{
+					"name": "ear1",
+					"parent": "backpack",
+					"pivot": [1, 20, 5],
+					"rotation": [0, 25, 0],
+					"cubes": [
+						{"origin": [1, 20, 5], "size": [3, 3, 0], "inflate": 0.001, "uv": [15, 12]},
+						{
+							"origin": [1, 23, 5],
+							"size": [3, 6, 0],
+							"inflate": 0.001,
+							"pivot": [2.5, 23, 5],
+							"rotation": [-62.5, 0, 0],
+							"uv": {
+								"north": {"uv": [13, 29], "uv_size": [3, 6]},
+								"east": {"uv": [13, 29], "uv_size": [0, 6]},
+								"south": {"uv": [18, 29], "uv_size": [3, 6]},
+								"west": {"uv": [16, 29], "uv_size": [0, 6]},
+								"up": {"uv": [13, 29], "uv_size": [3, 0]},
+								"down": {"uv": [18, 29], "uv_size": [3, 0]}
+							}
+						}
+					]
+				},
+				{
+					"name": "ear2",
+					"parent": "backpack",
+					"pivot": [-1, 20, 5],
+					"rotation": [0, -25, 0],
+					"cubes": [
+						{"origin": [-4, 20, 5], "size": [3, 3, 0], "inflate": 0.001, "uv": [15, 12], "mirror": true},
+						{
+							"origin": [-4, 23, 5],
+							"size": [3, 6, 0],
+							"inflate": 0.001,
+							"pivot": [-2.5, 23, 5],
+							"rotation": [-62.5, 0, 0],
+							"uv": {
+								"north": {"uv": [16, 29], "uv_size": [-3, 6]},
+								"east": {"uv": [16, 29], "uv_size": [0, 6]},
+								"south": {"uv": [21, 29], "uv_size": [-3, 6]},
+								"west": {"uv": [13, 29], "uv_size": [0, 6]},
+								"up": {"uv": [16, 29], "uv_size": [-3, 0]},
+								"down": {"uv": [21, 29], "uv_size": [-3, 0]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

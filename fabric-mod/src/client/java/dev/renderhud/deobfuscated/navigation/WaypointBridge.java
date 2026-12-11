@@ -174,6 +174,9 @@ final class WaypointBridge extends NavigationBridge implements WaypointCatalogMo
         requireWritable(); storage.beginSave(); manager.saveFile(); storage.checkSave();
         manager.publish(); projected = false;
     }
+    public void waypointRenamed(Waypoint original, String server, String world, String name) {
+        storage.waypointRenamed(original.server, original.world, original.name, server, world, name);
+    }
     public void settingsChanged() {
         NavigationModules.waypointKeysChanged();
         dev.renderhud.deobfuscated.PortableModuleRegistry.instance().save(this);

@@ -1,0 +1,656 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"molang": {
+			"loop": true,
+			"bones": {
+				"molang": {
+					"rotation": {
+						"vector": ["v.moving_smoothed = math.max(c.is_moving_smoothed, c.is_flying_smoothed); return 0;", 0, 0]
+					}
+				},
+				"scale_origin": {
+					"scale": {
+						"vector": ["math.clamp((option.size ?? 5) / 5, 0, 2)", "math.clamp((option.size ?? 5) / 5, 0, 2)", "math.clamp((option.size ?? 5) / 5, 0, 2)"]
+					}
+				}
+			}
+		},
+		"default_pose": {
+			"loop": true,
+			"bones": {
+				"left_wing": {
+					"rotation": {
+						"vector": [0, 22.5, 0]
+					}
+				},
+				"left_connector": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"left_bottom": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"left_connector2": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"left_middle": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"left_connector3": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"left_top": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"right_wing": {
+					"rotation": {
+						"vector": [0, -22.5, 0]
+					}
+				},
+				"right_connector": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"right_bottom": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"right_connector2": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"right_middle": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"right_connector3": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"right_top": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				}
+			}
+		},
+		"idle": {
+			"loop": true,
+			"bones": {
+				"left_wing": {
+					"rotation": {
+						"vector": ["math.cos(q.life_time * 360 * 2) * 1", "45 + math.sin(q.life_time * 90) * 22.5", 0]
+					}
+				},
+				"left_connector": {
+					"rotation": {
+						"vector": [12.25, 0, "math.cos(q.life_time * 90) * 12.25"]
+					}
+				},
+				"left_bottom": {
+					"rotation": {
+						"vector": ["12.25 - math.cos(q.life_time * 360) * 2", 0, 0]
+					}
+				},
+				"left_connector2": {
+					"rotation": {
+						"vector": ["12.25 + math.cos(q.life_time * 360) * 2", 0, 0]
+					}
+				},
+				"left_middle": {
+					"rotation": {
+						"vector": ["12.25 + math.cos(q.life_time * 360) * 2", 0, 0]
+					}
+				},
+				"left_connector3": {
+					"rotation": {
+						"vector": ["12.25 - math.cos(q.life_time * 360) * 2", 0, 0]
+					}
+				},
+				"left_top": {
+					"rotation": {
+						"vector": ["12.25 - math.cos(q.life_time * 360) * 4", 0, 0]
+					}
+				},
+				"right_wing": {
+					"rotation": {
+						"vector": ["math.cos(q.life_time * 360 * 2) * 1", "-45 - math.sin(q.life_time * 90) * 22.5", 0]
+					}
+				},
+				"right_connector": {
+					"rotation": {
+						"vector": [12.25, 0, "-math.cos(q.life_time * 90) * 12.25"]
+					}
+				},
+				"right_bottom": {
+					"rotation": {
+						"vector": ["12.25 - math.cos(q.life_time * 360) * 2", 0, 0]
+					}
+				},
+				"right_connector2": {
+					"rotation": {
+						"vector": ["12.25 + math.cos(q.life_time * 360) * 2", 0, 0]
+					}
+				},
+				"right_middle": {
+					"rotation": {
+						"vector": ["12.25 + math.cos(q.life_time * 360) * 2", 0, 0]
+					}
+				},
+				"right_connector3": {
+					"rotation": {
+						"vector": ["12.25 - math.cos(q.life_time * 360) * 2", 0, 0]
+					}
+				},
+				"right_top": {
+					"rotation": {
+						"vector": ["12.25 - math.cos(q.life_time * 360) * 4", 0, 0]
+					}
+				}
+			}
+		},
+		"moving": {
+			"loop": true,
+			"animation_length": 44.85,
+			"bones": {
+				"left_wing": {
+					"rotation": {
+						"vector": [10.0775, 40, 21.0954]
+					}
+				},
+				"left_connector": {
+					"rotation": {
+						"vector": [
+							12.25,
+							"-lunar.easeinoutback(lunar.linear_wave(q.life_time * 80)) * 22.5 + 12.25",
+							"lunar.easeinoutback(lunar.linear_wave(q.life_time * 120)) * 22.5 - 12.25"
+						]
+					}
+				},
+				"left_bottom": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"left_connector2": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"left_middle": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"left_connector3": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"left_top": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"left_scale2": {
+					"rotation": {
+						"vector": [
+							"-lunar.easeinoutback(lunar.linear_wave(q.life_time * 80)) * 12.25 + 6+ lunar.sigmoid(c.lvs_x, 12.25, 1.5)",
+							0,
+							"lunar.sigmoid(c.lvs_z, 45, 1.5)"
+						]
+					}
+				},
+				"left_scale1": {
+					"rotation": {
+						"vector": [
+							"lunar.easeinoutback(lunar.linear_wave(q.life_time * 120)) * 12.25 - 6+ lunar.sigmoid(c.lvs_x, 12.25, 1.5)",
+							0,
+							"lunar.sigmoid(c.lvs_z, 22.5, 1.5)"
+						]
+					}
+				},
+				"left_scale": {
+					"rotation": {
+						"vector": [
+							"-lunar.easeinoutback(lunar.linear_wave(q.life_time * 180)) * 12.25 + 6+ lunar.sigmoid(c.lvs_x, 12.25, 1.5)",
+							0,
+							"lunar.sigmoid(c.lvs_z, 22.5, 1.5)"
+						]
+					}
+				},
+				"right_wing": {
+					"rotation": {
+						"vector": [10.0775, -40, -21.0954]
+					}
+				},
+				"right_connector": {
+					"rotation": {
+						"vector": [
+							12.25,
+							"lunar.easeinoutback(lunar.linear_wave(q.life_time * 80 + 40)) * 22.5 - 12.25",
+							"lunar.easeinoutback(lunar.linear_wave(q.life_time * 120 + 80)) * 22.5 + 12.25"
+						]
+					}
+				},
+				"right_bottom": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"right_scale": {
+					"rotation": {
+						"vector": [
+							"-lunar.easeinoutback(lunar.linear_wave(q.life_time * 180)) * 12.25 + 6+ lunar.sigmoid(c.lvs_x, 12.25, 1.5)",
+							0,
+							"-lunar.sigmoid(c.lvs_z, 22.5, 1.5)"
+						]
+					}
+				},
+				"right_connector2": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"right_middle": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"right_scale1": {
+					"rotation": {
+						"vector": [
+							"lunar.easeinoutback(lunar.linear_wave(q.life_time * 120)) * 12.25 - 6+ lunar.sigmoid(c.lvs_x, 12.25, 1.5)",
+							0,
+							"-lunar.sigmoid(c.lvs_z, 22.5, 1.5)"
+						]
+					}
+				},
+				"right_connector3": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"right_top": {
+					"rotation": {
+						"vector": [12.25, 0, 0]
+					}
+				},
+				"right_scale2": {
+					"rotation": {
+						"vector": [
+							"-lunar.easeinoutback(lunar.linear_wave(q.life_time * 80)) * 12.25 + 6+ lunar.sigmoid(c.lvs_x, 12.25, 1.5)",
+							0,
+							"-lunar.sigmoid(c.lvs_z, 45, 1.5)"
+						]
+					}
+				}
+			}
+		},
+		"wubs": {
+			"loop": true,
+			"bones": {
+				"left_wub0": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = -math.sin(q.life_time * 360 * 2) * 0.2;t.moving = -math.sin(q.life_time * 360 * 4) * 0.2;return math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.cos(q.life_time * 360 * 2) * 0.2;t.moving = math.cos(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.cos(q.life_time * 360 * 2) * 0.2;t.moving = math.cos(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"left_wub1": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = math.sin(q.life_time * 360) * 1;t.moving = math.sin(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = -math.cos(q.life_time * 360) * 0.25;t.moving = -math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = -math.cos(q.life_time * 360) * 0.25;t.moving = -math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"left_wub3": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = math.cos(q.life_time * 360 * 2) * 0.2;t.moving = math.cos(q.life_time * 360 * 4) * 0.2;return math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.sin(q.life_time * 360 * 2) * 0.2;t.moving = math.sin(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.sin(q.life_time * 360 * 2) * 0.2;t.moving = math.sin(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"left_wub4": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = -math.cos(q.life_time * 360) * 1;t.moving = -math.cos(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = -math.sin(q.life_time * 360) * 0.25;t.moving = -math.sin(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = -math.sin(q.life_time * 360) * 0.25;t.moving = -math.sin(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"left_wub6": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = -math.sin(q.life_time * 360 * 2) * 0.2;t.moving = -math.sin(q.life_time * 360 * 4) * 0.2;return math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.cos(q.life_time * 360 * 2) * 0.2;t.moving = math.cos(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.cos(q.life_time * 360 * 2) * 0.2;t.moving = math.cos(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"left_wub8": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = -math.sin(q.life_time * 360) * 1;t.moving = -math.sin(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.cos(q.life_time * 360) * 0.25;t.moving = math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.cos(q.life_time * 360) * 0.25;t.moving = math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"orb_container": {
+					"scale": {
+						"vector": [
+							"1 - lunar.lopsided_wave(q.life_time * 360 * 2, 50) * 0.2",
+							"1 - lunar.lopsided_wave(q.life_time * 360 * 2, 50) * 0.2",
+							"1 - lunar.lopsided_wave(q.life_time * 360 * 2, 50) * 0.2"
+						]
+					}
+				},
+				"orbit": {
+					"rotation": {
+						"vector": ["-q.life_time * 180", 0, "q.life_time * 180"]
+					}
+				},
+				"orbit2": {
+					"rotation": {
+						"vector": ["q.life_time * 180", "q.life_time * 180", 0]
+					}
+				},
+				"left_wub7": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = math.sin(q.life_time * 360) * 1;t.moving = math.sin(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = -math.cos(q.life_time * 360) * 0.25;t.moving = -math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = -math.cos(q.life_time * 360) * 0.25;t.moving = -math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"left_wub2": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = -math.sin(q.life_time * 360) * 1;t.moving = -math.sin(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.cos(q.life_time * 360) * 0.25;t.moving = math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.cos(q.life_time * 360) * 0.25;t.moving = math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"left_wub5": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = math.cos(q.life_time * 360) * 1;t.moving = math.cos(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.sin(q.life_time * 360) * 0.25;t.moving = math.sin(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.sin(q.life_time * 360) * 0.25;t.moving = math.sin(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"left_scale2": {
+					"scale": {
+						"vector": ["1 - math.sin(q.life_time * 360 * 4) * 0.01", "1 + math.sin(q.life_time * 360 * 4) * 0.01", "1 - math.sin(q.life_time * 360 * 4) * 0.01"]
+					}
+				},
+				"left_scale1": {
+					"scale": {
+						"vector": ["1 - math.sin(q.life_time * 360 * 4) * 0.01", "1 + math.sin(q.life_time * 360 * 4) * 0.01", "1 - math.sin(q.life_time * 360 * 4) * 0.01"]
+					}
+				},
+				"left_scale": {
+					"scale": {
+						"vector": ["1 - math.sin(q.life_time * 360 * 4) * 0.01", "1 + math.sin(q.life_time * 360 * 4) * 0.01", "1 - math.sin(q.life_time * 360 * 4) * 0.01"]
+					}
+				},
+				"orb": {
+					"rotation": {
+						"vector": ["q.life_time * 180", "q.life_time * 180", "q.life_time * 90"]
+					}
+				},
+				"right_scale": {
+					"scale": {
+						"vector": ["1 - math.sin(q.life_time * 360 * 4) * 0.01", "1 + math.sin(q.life_time * 360 * 4) * 0.01", "1 - math.sin(q.life_time * 360 * 4) * 0.01"]
+					}
+				},
+				"right_wub0": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = -math.sin(q.life_time * 360 * 2) * 0.2;t.moving = -math.sin(q.life_time * 360 * 4) * 0.2;return math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.cos(q.life_time * 360 * 2) * 0.2;t.moving = math.cos(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.cos(q.life_time * 360 * 2) * 0.2;t.moving = math.cos(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"right_wub1": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = math.sin(q.life_time * 360) * 1;t.moving = math.sin(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = -math.cos(q.life_time * 360) * 0.25;t.moving = -math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = -math.cos(q.life_time * 360) * 0.25;t.moving = -math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"right_wub2": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = -math.sin(q.life_time * 360) * 1;t.moving = -math.sin(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.cos(q.life_time * 360) * 0.25;t.moving = math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.cos(q.life_time * 360) * 0.25;t.moving = math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"right_scale1": {
+					"scale": {
+						"vector": ["1 - math.sin(q.life_time * 360 * 4) * 0.01", "1 + math.sin(q.life_time * 360 * 4) * 0.01", "1 - math.sin(q.life_time * 360 * 4) * 0.01"]
+					}
+				},
+				"right_wub3": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = math.cos(q.life_time * 360 * 2) * 0.2;t.moving = math.cos(q.life_time * 360 * 4) * 0.2;return math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.sin(q.life_time * 360 * 2) * 0.2;t.moving = math.sin(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.sin(q.life_time * 360 * 2) * 0.2;t.moving = math.sin(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"right_wub4": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = -math.cos(q.life_time * 360) * 1;t.moving = -math.cos(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = -math.sin(q.life_time * 360) * 0.25;t.moving = -math.sin(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = -math.sin(q.life_time * 360) * 0.25;t.moving = -math.sin(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"right_wub5": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = math.cos(q.life_time * 360) * 1;t.moving = math.cos(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.sin(q.life_time * 360) * 0.25;t.moving = math.sin(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.sin(q.life_time * 360) * 0.25;t.moving = math.sin(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"right_scale2": {
+					"scale": {
+						"vector": ["1 - math.sin(q.life_time * 360 * 4) * 0.01", "1 + math.sin(q.life_time * 360 * 4) * 0.01", "1 - math.sin(q.life_time * 360 * 4) * 0.01"]
+					}
+				},
+				"right_wub6": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = -math.sin(q.life_time * 360 * 2) * 0.2;t.moving = -math.sin(q.life_time * 360 * 4) * 0.2;return math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.cos(q.life_time * 360 * 2) * 0.2;t.moving = math.cos(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.cos(q.life_time * 360 * 2) * 0.2;t.moving = math.cos(q.life_time * 360 * 4) * 0.2;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"right_wub7": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = math.sin(q.life_time * 360) * 1;t.moving = math.sin(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = -math.cos(q.life_time * 360) * 0.25;t.moving = -math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = -math.cos(q.life_time * 360) * 0.25;t.moving = -math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				},
+				"right_wub8": {
+					"position": {
+						"vector": [
+							0,
+							"t.idle = -math.sin(q.life_time * 360) * 1;t.moving = -math.sin(q.life_time * 360 * 2) * 1;return -0.5 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							0
+						]
+					},
+					"scale": {
+						"vector": [
+							"t.idle = math.cos(q.life_time * 360) * 0.25;t.moving = math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);",
+							1,
+							"t.idle = math.cos(q.life_time * 360) * 0.25;t.moving = math.cos(q.life_time * 360 * 2) * 0.25;return 1 + math.lerp(t.idle, t.moving, v.moving_smoothed);"
+						]
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

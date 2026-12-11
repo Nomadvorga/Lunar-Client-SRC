@@ -1,0 +1,533 @@
+public class com.eliotlash.molang.variables.ExecutionContext {
+  private static final java.util.Map<com.eliotlash.molang.functions.FunctionDefinition, com.eliotlash.molang.functions.Function> BUILTIN_FUNCTIONS;
+
+  private final com.eliotlash.molang.ast.Evaluator evaluator;
+
+  public final java.util.Stack<com.eliotlash.molang.ast.Expr$Access> contextStack;
+
+  public final java.util.Map<com.eliotlash.molang.variables.VariableFlavor, java.util.Map<com.eliotlash.molang.variables.RuntimeVariable, com.eliotlash.molang.ast.Expr$Access>> flavorCache;
+
+  public final it.unimi.dsi.fastutil.objects.Object2DoubleMap<com.eliotlash.molang.ast.Assignable> assignableMap;
+
+  public it.unimi.dsi.fastutil.objects.Object2DoubleMap<com.eliotlash.molang.ast.Assignable> functionScopedArguments;
+
+  private final java.util.Map<com.eliotlash.molang.functions.FunctionDefinition, com.eliotlash.molang.functions.Function> functionMap;
+
+  private final it.unimi.dsi.fastutil.objects.Object2DoubleMap<com.eliotlash.molang.variables.RuntimeVariable> variableMap;
+
+  private final java.util.Map<java.lang.String, com.eliotlash.molang.variables.RuntimeVariable> variableCache;
+
+  private final it.unimi.dsi.fastutil.objects.Object2DoubleMap<com.eliotlash.molang.ast.Expr$Struct> structMap;
+
+  public com.eliotlash.molang.variables.ExecutionContext(com.eliotlash.molang.ast.Evaluator);
+    Code:
+         0: aload_0
+         1: invokespecial #152                // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #91                 // class java/util/Stack
+         8: dup
+         9: invokespecial #155                // Method java/util/Stack."<init>":()V
+        12: putfield      #94                 // Field contextStack:Ljava/util/Stack;
+        15: aload_0
+        16: new           #89                 // class java/util/HashMap
+        19: dup
+        20: invokespecial #154                // Method java/util/HashMap."<init>":()V
+        23: putfield      #96                 // Field flavorCache:Ljava/util/Map;
+        26: aload_0
+        27: new           #83                 // class it/unimi/dsi/fastutil/objects/Object2DoubleOpenHashMap
+        30: dup
+        31: invokespecial #151                // Method it/unimi/dsi/fastutil/objects/Object2DoubleOpenHashMap."<init>":()V
+        34: putfield      #93                 // Field assignableMap:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+        37: aload_0
+        38: new           #83                 // class it/unimi/dsi/fastutil/objects/Object2DoubleOpenHashMap
+        41: dup
+        42: invokespecial #151                // Method it/unimi/dsi/fastutil/objects/Object2DoubleOpenHashMap."<init>":()V
+        45: putfield      #98                 // Field functionScopedArguments:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+        48: aload_0
+        49: new           #89                 // class java/util/HashMap
+        52: dup
+        53: invokespecial #154                // Method java/util/HashMap."<init>":()V
+        56: putfield      #97                 // Field functionMap:Ljava/util/Map;
+        59: aload_0
+        60: new           #83                 // class it/unimi/dsi/fastutil/objects/Object2DoubleOpenHashMap
+        63: dup
+        64: invokespecial #151                // Method it/unimi/dsi/fastutil/objects/Object2DoubleOpenHashMap."<init>":()V
+        67: putfield      #101                // Field variableMap:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+        70: aload_0
+        71: new           #89                 // class java/util/HashMap
+        74: dup
+        75: invokespecial #154                // Method java/util/HashMap."<init>":()V
+        78: putfield      #100                // Field variableCache:Ljava/util/Map;
+        81: aload_0
+        82: new           #83                 // class it/unimi/dsi/fastutil/objects/Object2DoubleOpenHashMap
+        85: dup
+        86: invokespecial #151                // Method it/unimi/dsi/fastutil/objects/Object2DoubleOpenHashMap."<init>":()V
+        89: putfield      #99                 // Field structMap:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+        92: aload_0
+        93: aload_1
+        94: putfield      #95                 // Field evaluator:Lcom/eliotlash/molang/ast/Evaluator;
+        97: aload_0
+        98: getstatic     #92                 // Field BUILTIN_FUNCTIONS:Ljava/util/Map;
+       101: invokevirtual #148                // Method registerFunctions:(Ljava/util/Map;)V
+       104: return
+
+  public com.eliotlash.molang.ast.Evaluator getEvaluator();
+    Code:
+         0: aload_0
+         1: getfield      #95                 // Field evaluator:Lcom/eliotlash/molang/ast/Evaluator;
+         4: areturn
+
+  public it.unimi.dsi.fastutil.objects.Object2DoubleMap<com.eliotlash.molang.variables.RuntimeVariable> getVariableMap();
+    Code:
+         0: aload_0
+         1: getfield      #101                // Field variableMap:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+         4: areturn
+
+  public it.unimi.dsi.fastutil.objects.Object2DoubleMap<com.eliotlash.molang.ast.Expr$Struct> getStructMap();
+    Code:
+         0: aload_0
+         1: getfield      #99                 // Field structMap:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+         4: areturn
+
+  public com.eliotlash.molang.variables.RuntimeVariable getCachedVariable(com.eliotlash.molang.variables.VariableFlavor, java.lang.String);
+    Code:
+         0: aload_0
+         1: getfield      #100                // Field variableCache:Ljava/util/Map;
+         4: aload_2
+         5: aload_0
+         6: aload_1
+         7: invokedynamic #164,  0            // InvokeDynamic #0:apply:(Lcom/eliotlash/molang/variables/ExecutionContext;Lcom/eliotlash/molang/variables/VariableFlavor;)Ljava/util/function/Function;
+        12: invokeinterface #157,  3          // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+        17: checkcast     #80                 // class com/eliotlash/molang/variables/RuntimeVariable
+        20: areturn
+
+  public com.eliotlash.molang.variables.RuntimeVariable parseRuntimeVariable(com.eliotlash.molang.variables.VariableFlavor, java.lang.String, com.eliotlash.molang.ast.Expr$Access);
+    Code:
+         0: aload_1
+         1: ifnull        22
+         4: aload_2
+         5: ifnull        22
+         8: new           #80                 // class com/eliotlash/molang/variables/RuntimeVariable
+        11: dup
+        12: aload_1
+        13: aload_2
+        14: invokespecial #150                // Method com/eliotlash/molang/variables/RuntimeVariable."<init>":(Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        17: astore        4
+        19: goto          54
+        22: aload_1
+        23: ifnull        43
+        26: new           #80                 // class com/eliotlash/molang/variables/RuntimeVariable
+        29: dup
+        30: aload_1
+        31: aload_3
+        32: invokevirtual #103                // Method com/eliotlash/molang/ast/Expr$Access.member:()Ljava/lang/String;
+        35: invokespecial #150                // Method com/eliotlash/molang/variables/RuntimeVariable."<init>":(Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        38: astore        4
+        40: goto          54
+        43: new           #80                 // class com/eliotlash/molang/variables/RuntimeVariable
+        46: dup
+        47: aconst_null
+        48: aload_2
+        49: invokespecial #150                // Method com/eliotlash/molang/variables/RuntimeVariable."<init>":(Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        52: astore        4
+        54: aload_3
+        55: ifnull        127
+        58: aload_0
+        59: getfield      #96                 // Field flavorCache:Ljava/util/Map;
+        62: aload_1
+        63: invokeinterface #158,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        68: ifne          89
+        71: aload_0
+        72: getfield      #96                 // Field flavorCache:Ljava/util/Map;
+        75: aload_1
+        76: new           #89                 // class java/util/HashMap
+        79: dup
+        80: invokespecial #154                // Method java/util/HashMap."<init>":()V
+        83: invokeinterface #162,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        88: pop
+        89: aload_0
+        90: getfield      #96                 // Field flavorCache:Ljava/util/Map;
+        93: aload_1
+        94: invokeinterface #161,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        99: checkcast     #90                 // class java/util/Map
+       102: astore        5
+       104: aload         5
+       106: aload         4
+       108: invokeinterface #158,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       113: ifne          127
+       116: aload         5
+       118: aload         4
+       120: aload_3
+       121: invokeinterface #162,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       126: pop
+       127: aload         4
+       129: areturn
+
+  public void setVariable(com.eliotlash.molang.variables.VariableFlavor, java.lang.String, double);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #144                // Method getCachedVariable:(Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)Lcom/eliotlash/molang/variables/RuntimeVariable;
+         6: astore        5
+         8: aload_0
+         9: getfield      #101                // Field variableMap:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+        12: aload         5
+        14: dload_3
+        15: invokeinterface #156,  4          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.put:(Ljava/lang/Object;D)D
+        20: pop2
+        21: return
+
+  public void setVariable(com.eliotlash.molang.variables.VariableFlavor, java.lang.String, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: invokestatic  #140                // Method com/eliotlash/molang/utils/MolangUtils.booleanToFloat:(Z)F
+         7: f2d
+         8: invokevirtual #149                // Method setVariable:(Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;D)V
+        11: return
+
+  public void registerFunction(java.lang.String, com.eliotlash.molang.functions.Function);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokestatic  #143                // Method asFunctionDefinition:(Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)Lcom/eliotlash/molang/functions/FunctionDefinition;
+         6: aload_2
+         7: invokevirtual #147                // Method registerFunction:(Lcom/eliotlash/molang/functions/FunctionDefinition;Lcom/eliotlash/molang/functions/Function;)V
+        10: return
+
+  public void registerFunction(com.eliotlash.molang.functions.FunctionDefinition, com.eliotlash.molang.functions.Function);
+    Code:
+         0: aload_0
+         1: getfield      #97                 // Field functionMap:Ljava/util/Map;
+         4: aload_1
+         5: aload_2
+         6: invokeinterface #163,  3          // InterfaceMethod java/util/Map.putIfAbsent:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        11: pop
+        12: aload_2
+        13: invokevirtual #105                // Method com/eliotlash/molang/functions/Function.isConstant:()Z
+        16: ifeq          23
+        19: aload_1
+        20: invokestatic  #102                // Method com/eliotlash/molang/ConstantFunctions.addConstantFunction:(Lcom/eliotlash/molang/functions/FunctionDefinition;)V
+        23: return
+
+  public void registerFunctions(java.util.Map<com.eliotlash.molang.functions.FunctionDefinition, com.eliotlash.molang.functions.Function>);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokedynamic #165,  0            // InvokeDynamic #1:accept:(Lcom/eliotlash/molang/variables/ExecutionContext;)Ljava/util/function/BiConsumer;
+         7: invokeinterface #160,  2          // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+        12: return
+
+  public com.eliotlash.molang.functions.Function getFunction(com.eliotlash.molang.functions.FunctionDefinition);
+    Code:
+         0: aload_0
+         1: getfield      #97                 // Field functionMap:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #161,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #42                 // class com/eliotlash/molang/functions/Function
+        13: areturn
+
+  private static com.eliotlash.molang.functions.FunctionDefinition asFunctionDefinition(java.lang.String, com.eliotlash.molang.functions.Function);
+    Code:
+         0: new           #43                 // class com/eliotlash/molang/functions/FunctionDefinition
+         3: dup
+         4: aload_0
+         5: invokestatic  #141                // Method com/eliotlash/molang/utils/ParserUtils.createVariableFromString:(Ljava/lang/String;)Lcom/eliotlash/molang/ast/Expr$Variable;
+         8: aload_1
+         9: invokevirtual #104                // Method com/eliotlash/molang/functions/Function.getName:()Ljava/lang/String;
+        12: invokespecial #106                // Method com/eliotlash/molang/functions/FunctionDefinition."<init>":(Lcom/eliotlash/molang/ast/Expr$Variable;Ljava/lang/String;)V
+        15: areturn
+
+  private static void addFunction(java.util.Map<com.eliotlash.molang.functions.FunctionDefinition, com.eliotlash.molang.functions.Function>, java.lang.String, com.eliotlash.molang.functions.Function);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokestatic  #143                // Method asFunctionDefinition:(Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)Lcom/eliotlash/molang/functions/FunctionDefinition;
+         6: aload_2
+         7: invokeinterface #162,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        12: pop
+        13: return
+
+  private com.eliotlash.molang.variables.RuntimeVariable lambda$getCachedVariable$0(com.eliotlash.molang.variables.VariableFlavor, java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aconst_null
+         4: invokevirtual #146                // Method parseRuntimeVariable:(Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;Lcom/eliotlash/molang/ast/Expr$Access;)Lcom/eliotlash/molang/variables/RuntimeVariable;
+         7: areturn
+
+  static {};
+    Code:
+         0: new           #89                 // class java/util/HashMap
+         3: dup
+         4: invokespecial #154                // Method java/util/HashMap."<init>":()V
+         7: astore_0
+         8: aload_0
+         9: ldc           #20                 // String math
+        11: new           #44                 // class com/eliotlash/molang/functions/classic/Abs
+        14: dup
+        15: ldc           #1                  // String abs
+        17: invokespecial #107                // Method com/eliotlash/molang/functions/classic/Abs."<init>":(Ljava/lang/String;)V
+        20: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+        23: aload_0
+        24: ldc           #20                 // String math
+        26: new           #50                 // class com/eliotlash/molang/functions/classic/CosDegrees
+        29: dup
+        30: ldc           #8                  // String cos
+        32: invokespecial #113                // Method com/eliotlash/molang/functions/classic/CosDegrees."<init>":(Ljava/lang/String;)V
+        35: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+        38: aload_0
+        39: ldc           #20                 // String math
+        41: new           #49                 // class com/eliotlash/molang/functions/classic/Cos
+        44: dup
+        45: ldc           #9                  // String cosradians
+        47: invokespecial #112                // Method com/eliotlash/molang/functions/classic/Cos."<init>":(Ljava/lang/String;)V
+        50: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+        53: aload_0
+        54: ldc           #20                 // String math
+        56: new           #57                 // class com/eliotlash/molang/functions/classic/SinDegrees
+        59: dup
+        60: ldc           #31                 // String sin
+        62: invokespecial #120                // Method com/eliotlash/molang/functions/classic/SinDegrees."<init>":(Ljava/lang/String;)V
+        65: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+        68: aload_0
+        69: ldc           #20                 // String math
+        71: new           #56                 // class com/eliotlash/molang/functions/classic/Sin
+        74: dup
+        75: ldc           #32                 // String sinradians
+        77: invokespecial #119                // Method com/eliotlash/molang/functions/classic/Sin."<init>":(Ljava/lang/String;)V
+        80: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+        83: aload_0
+        84: ldc           #20                 // String math
+        86: new           #55                 // class com/eliotlash/molang/functions/classic/Sign
+        89: dup
+        90: ldc           #30                 // String sign
+        92: invokespecial #118                // Method com/eliotlash/molang/functions/classic/Sign."<init>":(Ljava/lang/String;)V
+        95: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+        98: aload_0
+        99: ldc           #20                 // String math
+       101: new           #46                 // class com/eliotlash/molang/functions/classic/Asin
+       104: dup
+       105: ldc           #3                  // String asin
+       107: invokespecial #109                // Method com/eliotlash/molang/functions/classic/Asin."<init>":(Ljava/lang/String;)V
+       110: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       113: aload_0
+       114: ldc           #20                 // String math
+       116: new           #45                 // class com/eliotlash/molang/functions/classic/Acos
+       119: dup
+       120: ldc           #2                  // String acos
+       122: invokespecial #108                // Method com/eliotlash/molang/functions/classic/Acos."<init>":(Ljava/lang/String;)V
+       125: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       128: aload_0
+       129: ldc           #20                 // String math
+       131: new           #47                 // class com/eliotlash/molang/functions/classic/Atan
+       134: dup
+       135: ldc           #4                  // String atan
+       137: invokespecial #110                // Method com/eliotlash/molang/functions/classic/Atan."<init>":(Ljava/lang/String;)V
+       140: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       143: aload_0
+       144: ldc           #20                 // String math
+       146: new           #48                 // class com/eliotlash/molang/functions/classic/Atan2
+       149: dup
+       150: ldc           #5                  // String atan2
+       152: invokespecial #111                // Method com/eliotlash/molang/functions/classic/Atan2."<init>":(Ljava/lang/String;)V
+       155: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       158: aload_0
+       159: ldc           #20                 // String math
+       161: new           #51                 // class com/eliotlash/molang/functions/classic/Exp
+       164: dup
+       165: ldc           #14                 // String exp
+       167: invokespecial #114                // Method com/eliotlash/molang/functions/classic/Exp."<init>":(Ljava/lang/String;)V
+       170: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       173: aload_0
+       174: ldc           #20                 // String math
+       176: new           #52                 // class com/eliotlash/molang/functions/classic/Ln
+       179: dup
+       180: ldc           #19                 // String ln
+       182: invokespecial #115                // Method com/eliotlash/molang/functions/classic/Ln."<init>":(Ljava/lang/String;)V
+       185: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       188: aload_0
+       189: ldc           #20                 // String math
+       191: new           #53                 // class com/eliotlash/molang/functions/classic/Mod
+       194: dup
+       195: ldc           #24                 // String mod
+       197: invokespecial #116                // Method com/eliotlash/molang/functions/classic/Mod."<init>":(Ljava/lang/String;)V
+       200: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       203: aload_0
+       204: ldc           #20                 // String math
+       206: new           #54                 // class com/eliotlash/molang/functions/classic/Pow
+       209: dup
+       210: ldc           #25                 // String pow
+       212: invokespecial #117                // Method com/eliotlash/molang/functions/classic/Pow."<init>":(Ljava/lang/String;)V
+       215: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       218: aload_0
+       219: ldc           #20                 // String math
+       221: new           #58                 // class com/eliotlash/molang/functions/classic/Sqrt
+       224: dup
+       225: ldc           #33                 // String sqrt
+       227: invokespecial #121                // Method com/eliotlash/molang/functions/classic/Sqrt."<init>":(Ljava/lang/String;)V
+       230: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       233: aload_0
+       234: ldc           #20                 // String math
+       236: new           #59                 // class com/eliotlash/molang/functions/limit/Clamp
+       239: dup
+       240: ldc           #7                  // String clamp
+       242: invokespecial #122                // Method com/eliotlash/molang/functions/limit/Clamp."<init>":(Ljava/lang/String;)V
+       245: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       248: aload_0
+       249: ldc           #20                 // String math
+       251: new           #60                 // class com/eliotlash/molang/functions/limit/Max
+       254: dup
+       255: ldc           #21                 // String max
+       257: invokespecial #123                // Method com/eliotlash/molang/functions/limit/Max."<init>":(Ljava/lang/String;)V
+       260: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       263: aload_0
+       264: ldc           #20                 // String math
+       266: new           #61                 // class com/eliotlash/molang/functions/limit/Min
+       269: dup
+       270: ldc           #22                 // String min
+       272: invokespecial #124                // Method com/eliotlash/molang/functions/limit/Min."<init>":(Ljava/lang/String;)V
+       275: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       278: aload_0
+       279: ldc           #20                 // String math
+       281: new           #62                 // class com/eliotlash/molang/functions/rounding/Ceil
+       284: dup
+       285: ldc           #6                  // String ceil
+       287: invokespecial #125                // Method com/eliotlash/molang/functions/rounding/Ceil."<init>":(Ljava/lang/String;)V
+       290: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       293: aload_0
+       294: ldc           #20                 // String math
+       296: new           #63                 // class com/eliotlash/molang/functions/rounding/Floor
+       299: dup
+       300: ldc           #15                 // String floor
+       302: invokespecial #126                // Method com/eliotlash/molang/functions/rounding/Floor."<init>":(Ljava/lang/String;)V
+       305: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       308: aload_0
+       309: ldc           #20                 // String math
+       311: new           #64                 // class com/eliotlash/molang/functions/rounding/Round
+       314: dup
+       315: ldc           #29                 // String round
+       317: invokespecial #127                // Method com/eliotlash/molang/functions/rounding/Round."<init>":(Ljava/lang/String;)V
+       320: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       323: aload_0
+       324: ldc           #20                 // String math
+       326: new           #65                 // class com/eliotlash/molang/functions/rounding/Trunc
+       329: dup
+       330: ldc           #36                 // String trunc
+       332: invokespecial #128                // Method com/eliotlash/molang/functions/rounding/Trunc."<init>":(Ljava/lang/String;)V
+       335: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       338: aload_0
+       339: ldc           #20                 // String math
+       341: new           #72                 // class com/eliotlash/molang/functions/utility/Lerp
+       344: dup
+       345: ldc           #17                 // String lerp
+       347: invokespecial #135                // Method com/eliotlash/molang/functions/utility/Lerp."<init>":(Ljava/lang/String;)V
+       350: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       353: aload_0
+       354: ldc           #20                 // String math
+       356: new           #73                 // class com/eliotlash/molang/functions/utility/LerpRotate
+       359: dup
+       360: ldc           #18                 // String lerprotate
+       362: invokespecial #136                // Method com/eliotlash/molang/functions/utility/LerpRotate."<init>":(Ljava/lang/String;)V
+       365: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       368: aload_0
+       369: ldc           #20                 // String math
+       371: new           #74                 // class com/eliotlash/molang/functions/utility/MinAngle
+       374: dup
+       375: ldc           #23                 // String min_angle
+       377: invokespecial #137                // Method com/eliotlash/molang/functions/utility/MinAngle."<init>":(Ljava/lang/String;)V
+       380: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       383: aload_0
+       384: ldc           #20                 // String math
+       386: new           #75                 // class com/eliotlash/molang/functions/utility/Random
+       389: dup
+       390: ldc           #27                 // String random
+       392: invokespecial #138                // Method com/eliotlash/molang/functions/utility/Random."<init>":(Ljava/lang/String;)V
+       395: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       398: aload_0
+       399: ldc           #20                 // String math
+       401: new           #76                 // class com/eliotlash/molang/functions/utility/RandomInteger
+       404: dup
+       405: ldc           #28                 // String random_integer
+       407: invokespecial #139                // Method com/eliotlash/molang/functions/utility/RandomInteger."<init>":(Ljava/lang/String;)V
+       410: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       413: aload_0
+       414: ldc           #20                 // String math
+       416: new           #70                 // class com/eliotlash/molang/functions/utility/DiceRoll
+       419: dup
+       420: ldc           #10                 // String dice_roll
+       422: invokespecial #133                // Method com/eliotlash/molang/functions/utility/DiceRoll."<init>":(Ljava/lang/String;)V
+       425: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       428: aload_0
+       429: ldc           #20                 // String math
+       431: new           #71                 // class com/eliotlash/molang/functions/utility/DiceRollInteger
+       434: dup
+       435: ldc           #11                 // String dice_roll_integer
+       437: invokespecial #134                // Method com/eliotlash/molang/functions/utility/DiceRollInteger."<init>":(Ljava/lang/String;)V
+       440: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       443: aload_0
+       444: ldc           #35                 // String system
+       446: new           #67                 // class com/eliotlash/molang/functions/strings/Print
+       449: dup
+       450: ldc           #26                 // String print
+       452: invokespecial #130                // Method com/eliotlash/molang/functions/strings/Print."<init>":(Ljava/lang/String;)V
+       455: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       458: aload_0
+       459: ldc           #34                 // String string
+       461: new           #68                 // class com/eliotlash/molang/functions/strings/StrEquals
+       464: dup
+       465: ldc           #12                 // String equals
+       467: invokespecial #131                // Method com/eliotlash/molang/functions/strings/StrEquals."<init>":(Ljava/lang/String;)V
+       470: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       473: aload_0
+       474: ldc           #34                 // String string
+       476: new           #69                 // class com/eliotlash/molang/functions/strings/StrEqualsIgnoreCase
+       479: dup
+       480: ldc           #13                 // String equalsIgnoreCase
+       482: invokespecial #132                // Method com/eliotlash/molang/functions/strings/StrEqualsIgnoreCase."<init>":(Ljava/lang/String;)V
+       485: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       488: aload_0
+       489: ldc           #34                 // String string
+       491: new           #66                 // class com/eliotlash/molang/functions/strings/Length
+       494: dup
+       495: ldc           #16                 // String length
+       497: invokespecial #129                // Method com/eliotlash/molang/functions/strings/Length."<init>":(Ljava/lang/String;)V
+       500: invokestatic  #142                // Method addFunction:(Ljava/util/Map;Ljava/lang/String;Lcom/eliotlash/molang/functions/Function;)V
+       503: aload_0
+       504: invokestatic  #159                // InterfaceMethod java/util/Map.copyOf:(Ljava/util/Map;)Ljava/util/Map;
+       507: putstatic     #92                 // Field BUILTIN_FUNCTIONS:Ljava/util/Map;
+       510: return
+}
+public class com.eliotlash.molang.functions.classic.SinDegrees extends com.eliotlash.molang.functions.Function {
+  public com.eliotlash.molang.functions.classic.SinDegrees(java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #8                  // Method com/eliotlash/molang/functions/Function."<init>":(Ljava/lang/String;)V
+         5: return
+
+  public int getRequiredArguments();
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public double _evaluate(com.eliotlash.molang.ast.Expr[], com.eliotlash.molang.variables.ExecutionContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iconst_0
+         4: invokevirtual #9                  // Method evaluateArgument:([Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/variables/ExecutionContext;I)D
+         7: ldc2_w        #6                  // double 180.0d
+        10: ddiv
+        11: ldc2_w        #4                  // double 3.141592653589793d
+        14: dmul
+        15: invokestatic  #10                 // Method java/lang/Math.sin:(D)D
+        18: dreturn
+}

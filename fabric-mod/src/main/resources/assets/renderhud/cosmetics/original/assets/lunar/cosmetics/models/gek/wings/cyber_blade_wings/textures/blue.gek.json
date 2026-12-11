@@ -1,0 +1,48 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/cyber_blade_wings/cyber_blade_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/cyber_blade_wings/textures/blue.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/cyber_blade_wings/cyber_blade_wings.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "molang_controller",
+        "default_transition_ticks": "0",
+        "states": [
+          {
+            "anim": "molang",
+            "plays_when": "1"
+          }
+        ]
+      },
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "5",
+        "states": [
+          {
+            "anim": "fold",
+            "plays_when": "v.moving_timer <= 0 && v.moving_timer >= -2.75",
+            "transition_easing": "easeInOutBack"
+          },
+          {
+            "anim": "unfold",
+            "plays_when": "v.moving_timer > 0 && v.moving_timer < 2.5",
+            "transition_easing": "easeInOutBack"
+          },
+          {
+            "anim": "moving",
+            "plays_when": "v.moving_timer > 0",
+            "transition_easing": "easeInOutBack"
+          },
+          {
+            "anim": "main",
+            "plays_when": "1",
+            "transition_easing": "easeInOutBack"
+          }
+        ]
+      }
+    ]
+  }
+}

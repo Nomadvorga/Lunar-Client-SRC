@@ -1,0 +1,37 @@
+{
+  "type": "shields",
+  "attached_bone": "NONE",
+  "show_during_emote": false,
+  "model": "lunar:cosmetics/models/gek/shields/easter_shield_2_2026/easter_shield_2_2026.geo.json",
+  "texture": "lunar:cosmetics/models/gek/shields/easter_shield_2_2026/easter_shield_2_2026.webp",
+  "animation": "lunar:cosmetics/models/gek/shields/easter_shield_2_2026/easter_shield_2_2026.anim.json",
+  "item_transformation": {
+    "lunar:cosmetics/models/gek/shields/easter_shield_2_2026/easter_shield_2_2026_block.display.json": "query.is_blocking",
+    "lunar:cosmetics/models/gek/shields/easter_shield_2_2026/easter_shield_2_2026_held.display.json": "!query.is_blocking"
+  },
+  "render_first_person": "SINGLE_ARM",
+  "item_render_type": "SHIELD",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "strap",
+        "states": [
+          {
+            "anim": "strap",
+            "plays_when": "q.is_first_person"
+          }
+        ]
+      },
+      {
+        "name": "main",
+        "states": [
+          {
+            "anim": "main",
+            "plays_when": "1"
+          }
+        ]
+      }
+    ]
+  }
+}

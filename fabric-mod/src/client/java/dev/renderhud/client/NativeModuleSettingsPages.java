@@ -930,8 +930,10 @@ final class NativeModuleSettingsPages {
         }
 
         @Override public void update(String id, String encoded) {
+            NativeModuleSettings.Option option = option(id);
+            String normalized = NativeSettingsValues.normalize(option, encoded);
             Object next = copy(current.get());
-            set(next, id, encoded, option(id).kind() == NativeModuleSettings.Kind.COLOR);
+            set(next, id, normalized, option.kind() == NativeModuleSettings.Kind.COLOR);
             commit(next);
         }
 

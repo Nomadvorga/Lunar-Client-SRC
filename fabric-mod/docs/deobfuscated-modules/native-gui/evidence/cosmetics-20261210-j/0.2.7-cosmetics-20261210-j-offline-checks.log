@@ -1,0 +1,2294 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.9.2
+Failed to find mixin mappings mixin-map-net.fabricmc.yarn.1_21_4.1.21.4+build.8-v2.main.tiny in task outputs: task 'compileJava' output files
+Failed to find mixin mappings mixin-map-net.fabricmc.yarn.1_21_4.1.21.4+build.8-v2.test.tiny in task outputs: task 'compileTestJava' output files
+Failed to find mixin mappings mixin-map-net.fabricmc.yarn.1_21_4.1.21.4+build.8-v2.main.tiny in task outputs: task 'compileJava' output files
+Failed to find mixin mappings mixin-map-net.fabricmc.yarn.1_21_4.1.21.4+build.8-v2.test.tiny in task outputs: task 'compileTestJava' output files
+
+> Task :compileJava UP-TO-DATE
+> Task :bundleWebRuntime
+> Task :processResources
+> Task :classes
+> Task :compileClientJava UP-TO-DATE
+> Task :processClientResources NO-SOURCE
+> Task :clientClasses UP-TO-DATE
+> Task :compileTestJava UP-TO-DATE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :deliveryCheckBrowserDelta
+Mod browser preference delta: 5 checks passed.
+
+> Task :deliveryCheckCosmeticResources
+CosmeticResourceCheck: 4184 assertions passed on actual screenshot assets
+
+> Task :deliveryCheckGlobalSettings
+Lunar global settings: 231 checks passed; 103 recovered controls.
+
+> Task :deliveryCheckNativeCosmeticGeometry
+NativeCosmeticGeometryCheck: 5966 assertions passed; no game or GL startup
+
+> Task :deliveryCheckNativeSettingsAdapter
+NativeSettingsAdapterTest: 57 assertions passed
+
+> Task :deliveryCheckRecoveredModuleSettingsPages
+WailaBridgeSettingsTest: 107 assertions passed
+RadioBridgeSettingsTest: 14 assertions passed
+RecoveredModuleSettingsPagesTest: 98 assertions passed
+
+> Task :deliveryCheckRecoveredSettingsSchema
+RecoveredSettingsSchemaTest: 195 assertions passed
+
+> Task :deliveryCheckWebModelElements
+WebModelElementCheck: 24 contract assertions passed
+
+> Task :deliveryAdapterChecks
+
+> Task :deliveryCheckCosmeticCatalog
+CosmeticCatalogCheck passed: 58576 checks; 5860 records, 5856 complete sets, 13773 original assets, 6493 decoded textures.
+
+> Task :deliveryCompileCosmeticAtlas UP-TO-DATE
+
+> Task :deliveryCheckCosmeticAtlas
+{
+  "checksPassed": true,
+  "assertions": 105983,
+  "textures": 6493,
+  "metadataFiles": 2394,
+  "validLayouts": 6492,
+  "atlasesOver4096": 493,
+  "framesOver4096": 0,
+  "maxFrameWidth": 2048,
+  "maxFrameHeight": 3264,
+  "unsupportedOriginalMetadata": [
+    {
+      "resource": "lunar:cosmetics/models/gek/wings/scratch_wings_face/scratch_wings_face.webp",
+      "width": 80,
+      "height": 160,
+      "reason": "java.lang.IllegalArgumentException: Atlas dimensions are not multiples of frame dimensions",
+      "metadata": {
+        "animation": {
+          "frametime": 5,
+          "width": 64,
+          "height": 64
+        }
+      },
+      "cosmeticIds": [
+        5381
+      ]
+    }
+  ],
+  "scope": "Production frame decoder, hash-verified original mcmeta, recorded PNG dimensions; no GPU or rendering acceptance"
+}
+
+
+> Task :jar UP-TO-DATE
+
+> Task :test
+
+CooldownsLayoutTest > viewportLayoutReportsActualAnchorOriginAndPaintedBounds() PASSED
+
+PackDisplayPreviewTest > recoveredOrderSelectsOppositeEndsOfTheNativePriorityList() PASSED
+
+PackDisplayPreviewTest > nativeBuiltinFallbackRemainsVisibleWhenNeitherPackHasPackPng() PASSED
+
+PackDisplayPreviewTest > realSelectedResourcePackPngReachesBothHudAndEditorAndIconToggle(Path) PASSED
+
+PackDisplayPreviewTest > firstFrameAndSizeChangesKeepRightAnchorAndEditorBoundsOnThePaintedHud() PASSED
+
+PackDisplayPreviewTest > realSettingsControlIconDescriptionColorsBackgroundBorderAndPlacement() PASSED
+
+PackDisplayPreviewTest > reloadUsesTheCurrentPackImageAndFallsBackAgainWhenItLosesItsIcon() PASSED
+
+MenuFrameProfileTest > longCapturesDisclosePercentileLimitAndRetainAggregateStats() PASSED
+
+MenuFrameProfileTest > intervalPercentilesAndBudgetCountsDescribeHitches() PASSED
+
+MenuFrameProfileTest > snapshotKeepsTheWholeCaptureAndResetExcludesWarmupIntervals() PASSED
+
+MinecraftHudCanvasTest > alignedMeasuredBoundsMatchTheScaleFirstMinecraftMatrixWithoutChangingSettings(int) > [1] 1 PASSED
+
+MinecraftHudCanvasTest > alignedMeasuredBoundsMatchTheScaleFirstMinecraftMatrixWithoutChangingSettings(int) > [2] 2 PASSED
+
+MinecraftHudCanvasTest > alignedMeasuredBoundsMatchTheScaleFirstMinecraftMatrixWithoutChangingSettings(int) > [3] 3 PASSED
+
+MinecraftHudCanvasTest > alignedMeasuredBoundsMatchTheScaleFirstMinecraftMatrixWithoutChangingSettings(int) > [4] 4 PASSED
+
+MinecraftHudCanvasTest > alignedMeasuredBoundsMatchTheScaleFirstMinecraftMatrixWithoutChangingSettings(int) > [5] 5 PASSED
+
+MinecraftHudCanvasTest > alignedMeasuredBoundsMatchTheScaleFirstMinecraftMatrixWithoutChangingSettings(int) > [6] 6 PASSED
+
+MinecraftHudCanvasTest > constructorUsesActualMinecraftGuiGridForPreScaleAlignment(int, float, float, float, float) > [1] 1, -1.25, 1.25, -1, 1 PASSED
+
+MinecraftHudCanvasTest > constructorUsesActualMinecraftGuiGridForPreScaleAlignment(int, float, float, float, float) > [2] 2, -1.25, 1.25, -1, 1.5 PASSED
+
+MinecraftHudCanvasTest > constructorUsesActualMinecraftGuiGridForPreScaleAlignment(int, float, float, float, float) > [3] 3, -1.25, 1.25, -1.3333334, 1.3333334 PASSED
+
+MinecraftHudCanvasTest > constructorUsesActualMinecraftGuiGridForPreScaleAlignment(int, float, float, float, float) > [4] 4, -1.25, 1.25, -1.25, 1.25 PASSED
+
+MinecraftHudCanvasTest > constructorUsesActualMinecraftGuiGridForPreScaleAlignment(int, float, float, float, float) > [5] 5, -1.25, 1.25, -1.2, 1.2 PASSED
+
+MinecraftHudCanvasTest > constructorUsesActualMinecraftGuiGridForPreScaleAlignment(int, float, float, float, float) > [6] 6, -1.25, 1.25, -1.1666666, 1.3333334 PASSED
+
+MinecraftHudCanvasTest > constructorUsesActualMinecraftGuiGridForPreScaleAlignment(int, float, float, float, float) > [7] 3, 0.8333333, -0.16666667, 0.6666667, -0.33333334 PASSED
+
+MinecraftHudCanvasTest > constructorRejectsInvalidMinecraftGuiFactorsWithoutRoundingOrTruncation(double) > [1] -Infinity PASSED
+
+MinecraftHudCanvasTest > constructorRejectsInvalidMinecraftGuiFactorsWithoutRoundingOrTruncation(double) > [2] -1.0 PASSED
+
+MinecraftHudCanvasTest > constructorRejectsInvalidMinecraftGuiFactorsWithoutRoundingOrTruncation(double) > [3] 0.0 PASSED
+
+MinecraftHudCanvasTest > constructorRejectsInvalidMinecraftGuiFactorsWithoutRoundingOrTruncation(double) > [4] 0.5 PASSED
+
+MinecraftHudCanvasTest > constructorRejectsInvalidMinecraftGuiFactorsWithoutRoundingOrTruncation(double) > [5] 1.5 PASSED
+
+MinecraftHudCanvasTest > constructorRejectsInvalidMinecraftGuiFactorsWithoutRoundingOrTruncation(double) > [6] 2.5 PASSED
+
+MinecraftHudCanvasTest > constructorRejectsInvalidMinecraftGuiFactorsWithoutRoundingOrTruncation(double) > [7] 2.9999999999999996 PASSED
+
+MinecraftHudCanvasTest > constructorRejectsInvalidMinecraftGuiFactorsWithoutRoundingOrTruncation(double) > [8] 3.0000000000000004 PASSED
+
+MinecraftHudCanvasTest > constructorRejectsInvalidMinecraftGuiFactorsWithoutRoundingOrTruncation(double) > [9] NaN PASSED
+
+MinecraftHudCanvasTest > constructorRejectsInvalidMinecraftGuiFactorsWithoutRoundingOrTruncation(double) > [10] Infinity PASSED
+
+MinecraftHudCanvasTest > constructorRejectsInvalidMinecraftGuiFactorsWithoutRoundingOrTruncation(double) > [11] 2.147483648E9 PASSED
+
+MinecraftHudCanvasTest > actualMinecraftMatrixScalesTheAnchorBeforeLocalDrawingAndRestoresParent(float) > [1] 0.25 PASSED
+
+MinecraftHudCanvasTest > actualMinecraftMatrixScalesTheAnchorBeforeLocalDrawingAndRestoresParent(float) > [2] 0.75 PASSED
+
+MinecraftHudCanvasTest > actualMinecraftMatrixScalesTheAnchorBeforeLocalDrawingAndRestoresParent(float) > [3] 1.0 PASSED
+
+MinecraftHudCanvasTest > actualMinecraftMatrixScalesTheAnchorBeforeLocalDrawingAndRestoresParent(float) > [4] 1.3 PASSED
+
+MinecraftHudCanvasTest > actualMinecraftMatrixScalesTheAnchorBeforeLocalDrawingAndRestoresParent(float) > [5] 2.5 PASSED
+
+MinecraftHudCanvasTest > actualMinecraftMatrixScalesTheAnchorBeforeLocalDrawingAndRestoresParent(float) > [6] 5.0 PASSED
+
+ZoomRuntimeTest > openingAScreenEndsTheZoom() PASSED
+
+ZoomRuntimeTest > variableZoomScrollsOnlyWhileAppliedAndIsClamped() PASSED
+
+ZoomRuntimeTest > toggleKeepsZoomAfterATapAndReleasesOnTheNextPress() PASSED
+
+ZoomRuntimeTest > smoothZoomEasesByThreeQuartersPerTick() PASSED
+
+ZoomRuntimeTest > holdZoomDividesFovAndRestoresTheVanillaSmoothCamera() PASSED
+
+LocalUiImageSourceTest > virtualImageUrlsAcceptOriginalIdsAndExcludePathsAndRemoteHosts() PASSED
+
+LocalUiImageSourceTest > originalHeaderStaysDirectImmutableAndEachRequestHasIndependentPosition() PASSED
+
+ArmorStatusVerticalSliceTest > boundsAndVersionedConfigRoundTripAndMigrate() PASSED
+
+ArmorStatusVerticalSliceTest > defaultsContainRecoveredAggregateAndIndividualOffsets() PASSED
+
+ArmorStatusVerticalSliceTest > unbreakableAndTypingPoliciesDoNotFabricateDamageOrVisibility() PASSED
+
+ArmorStatusVerticalSliceTest > missingItemsAreOmittedAndDamageIsOptionalPerItem() PASSED
+
+ArmorStatusVerticalSliceTest > aggregateOrderAndIndividualModeAreDeterministic() PASSED
+
+ArmorStatusVerticalSliceTest > damageColorLogicSupportsStaticBucketsAndInterpolatedColors() PASSED
+
+CombatHudModulesTest > reachIsRecordedOnTimelyDamageAndCappedByInteractionRange() PASSED
+
+CombatHudModulesTest > comboCountsTimelyHitsOncePerAttackAndResetsWhenIdle() PASSED
+
+CombatHudModulesTest > newModulesRoundTripTheirOptions() PASSED
+
+CombatHudModulesTest > serverAddressReservesAHeightSizedIconAndAlwaysPads() PASSED
+
+CombatHudModulesTest > reachFormatsTwoDecimalsAndHidesZero() PASSED
+
+CombatHudModulesTest > cpsDividerUsesTheSourceOffsets() PASSED
+
+CombatHudModulesTest > cpsCountsTheLastSecondPerButton() PASSED
+
+CombatHudModulesTest > recoveredDefaultsAndWidthRanges() PASSED
+
+CombatHudModulesTest > cpsTextOrderFollowsReverseAndRightClickOptions() PASSED
+
+CoordinatesAnchorTest > aggregateAnchorRoundTripsAndDefaultIsOmitted() PASSED
+
+CoordinatesAnchorTest > painterPlacesTheAggregateAgainstItsAnchor() PASSED
+
+CoordinatesConfigStoreTest > missingConfigCreatesDefaultsAndRoundTripsOptions() PASSED
+
+CoordinatesConfigStoreTest > invalidConfigIsBackedUpBeforeDefaultsReturn() PASSED
+
+CoordinatesFormatterTest > directionUsesTheEightSourceSectorsAtTheirBoundaries(double, String) > [1] -180, N PASSED
+
+CoordinatesFormatterTest > directionUsesTheEightSourceSectorsAtTheirBoundaries(double, String) > [2] -157.5, NE PASSED
+
+CoordinatesFormatterTest > directionUsesTheEightSourceSectorsAtTheirBoundaries(double, String) > [3] -112.5, E PASSED
+
+CoordinatesFormatterTest > directionUsesTheEightSourceSectorsAtTheirBoundaries(double, String) > [4] -67.5, SE PASSED
+
+CoordinatesFormatterTest > directionUsesTheEightSourceSectorsAtTheirBoundaries(double, String) > [5] -22.5, S PASSED
+
+CoordinatesFormatterTest > directionUsesTheEightSourceSectorsAtTheirBoundaries(double, String) > [6] 22.5, SW PASSED
+
+CoordinatesFormatterTest > directionUsesTheEightSourceSectorsAtTheirBoundaries(double, String) > [7] 67.5, W PASSED
+
+CoordinatesFormatterTest > directionUsesTheEightSourceSectorsAtTheirBoundaries(double, String) > [8] 112.5, NW PASSED
+
+CoordinatesFormatterTest > directionUsesTheEightSourceSectorsAtTheirBoundaries(double, String) > [9] 157.5, N PASSED
+
+CoordinatesFormatterTest > directionUsesTheEightSourceSectorsAtTheirBoundaries(double, String) > [10] 517.5, N PASSED
+
+CoordinatesFormatterTest > coordinateFormattingMatchesTruncationAndSharedFloor(double, boolean, String) > [1] 12.349, true, 12.34 PASSED
+
+CoordinatesFormatterTest > coordinateFormattingMatchesTruncationAndSharedFloor(double, boolean, String) > [2] -12.349, true, -12.34 PASSED
+
+CoordinatesFormatterTest > coordinateFormattingMatchesTruncationAndSharedFloor(double, boolean, String) > [3] 12.999, true, 12.99 PASSED
+
+CoordinatesFormatterTest > coordinateFormattingMatchesTruncationAndSharedFloor(double, boolean, String) > [4] -0.009, true, 0.0 PASSED
+
+CoordinatesFormatterTest > coordinateFormattingMatchesTruncationAndSharedFloor(double, boolean, String) > [5] 12.9, false, 12 PASSED
+
+CoordinatesFormatterTest > coordinateFormattingMatchesTruncationAndSharedFloor(double, boolean, String) > [6] -12.1, false, -13 PASSED
+
+CoordinatesFormatterTest > coordinateFormattingMatchesTruncationAndSharedFloor(double, boolean, String) > [7] -0.2, false, -1 PASSED
+
+CoordinatesFormatterTest > renderCountsKeepSourceUnculledThenMaximumOrdering() PASSED
+
+CoordinatesHudLayoutTest > directionAloneUsesItsOwnWidthAtThreeUnits() PASSED
+
+CoordinatesHudLayoutTest > layoutDoesNotNormalizeOrMutateSettingsSnapshotOrRowSelection() PASSED
+
+CoordinatesHudLayoutTest > horizontalWithoutBackgroundWrapsCoordinatesInParentheses() PASSED
+
+CoordinatesHudLayoutTest > directionBetweenXAndZWithoutYShiftsLeftOfTheMarkers() PASSED
+
+CoordinatesHudLayoutTest > horizontalPackingUsesSeparatorsAndOmitsTheVerticalOnlyBiomeRow() PASSED
+
+CoordinatesHudLayoutTest > unavailableRowsAreNotInventedAndAnEmptySelectionHasZeroBounds() PASSED
+
+CoordinatesHudLayoutTest > verticalPackingKeepsSourceOrderAndTwoUnitRowSpacing() PASSED
+
+CoordinatesHudLayoutTest > noBackgroundUsesTheProvenEightUnitEndSpacing() PASSED
+
+CoordinatesHudPainterTest > coordinatesApplyExplicitGridBeforeTheCanvasScale(int) > [1] 1 PASSED
+
+CoordinatesHudPainterTest > coordinatesApplyExplicitGridBeforeTheCanvasScale(int) > [2] 2 PASSED
+
+CoordinatesHudPainterTest > coordinatesApplyExplicitGridBeforeTheCanvasScale(int) > [3] 3 PASSED
+
+CoordinatesHudPainterTest > coordinatesApplyExplicitGridBeforeTheCanvasScale(int) > [4] 4 PASSED
+
+CoordinatesHudPainterTest > coordinatesApplyExplicitGridBeforeTheCanvasScale(int) > [5] 6 PASSED
+
+CoordinatesHudPainterTest > individualChildrenKeepPackedRowPositionsBeforeApplyingTheirDeltas() PASSED
+
+CoordinatesHudPainterTest > coordinatesRestoresTransformIfTextDrawingFails() PASSED
+
+CoordinatesHudPainterTest > painterUsesSharedPreScalePlacement(float) > [1] 0.25 PASSED
+
+CoordinatesHudPainterTest > painterUsesSharedPreScalePlacement(float) > [2] 1.0 PASSED
+
+CoordinatesHudPainterTest > painterUsesSharedPreScalePlacement(float) > [3] 1.3 PASSED
+
+CoordinatesHudPainterTest > painterUsesSharedPreScalePlacement(float) > [4] 2.5 PASSED
+
+CoordinatesHudPainterTest > painterUsesSharedPreScalePlacement(float) > [5] 5.0 PASSED
+
+CoordinatesHudPainterTest > painterUsesSourceAnchorAndDrawOrderWithoutMutatingSettings() PASSED
+
+CoordinatesRuntimeSliceTest > aggregateAndIndividualPlacementArePureAndUseZeroChildDefaults() PASSED
+
+CoordinatesRuntimeSliceTest > optionalBranchesUseOnlyProviderTextAndHaveStableSourceOrder() PASSED
+
+CoordinatesRuntimeSliceTest > stateModelResetsMigratesAndRoundTripsWithoutTouchingCoordinatesConfigStore() PASSED
+
+CoordinatesRuntimeSliceTest > missingProvidersAreOmittedInsteadOfBecomingFabricatedRows() PASSED
+
+CoordinatesSettingsTest > defaultsMatchReadableModCoordinates() PASSED
+
+CoordinatesSettingsTest > scaleUsesTheReadableSourceRange(double, double) > [1] -1, 0.25 PASSED
+
+CoordinatesSettingsTest > scaleUsesTheReadableSourceRange(double, double) > [2] 0.25, 0.25 PASSED
+
+CoordinatesSettingsTest > scaleUsesTheReadableSourceRange(double, double) > [3] 1.75, 1.75 PASSED
+
+CoordinatesSettingsTest > scaleUsesTheReadableSourceRange(double, double) > [4] 5, 5 PASSED
+
+CoordinatesSettingsTest > scaleUsesTheReadableSourceRange(double, double) > [5] 6, 5 PASSED
+
+CoordinatesSettingsTest > nonfiniteScaleReturnsToItsSourceDefault(double) > [1] NaN PASSED
+
+CoordinatesSettingsTest > nonfiniteScaleReturnsToItsSourceDefault(double) > [2] Infinity PASSED
+
+CoordinatesSettingsTest > nonfiniteScaleReturnsToItsSourceDefault(double) > [3] -Infinity PASSED
+
+CoordinatesSettingsTest > borderThicknessUsesTheReadableRangeAndDoesNotChangeOtherOptions() PASSED
+
+CoordinatesSettingsTest > nonfiniteBorderThicknessReturnsToItsSourceDefault() PASSED
+
+CoordinatesStateConfigStoreTest > storeCreatesDefaultsAndRoundTripsAggregateAndChildMovers() PASSED
+
+DirectionHudVerticalSliceTest > directionTextureAssetsArePackaged() PASSED
+
+DirectionHudVerticalSliceTest > boundsAndMigrationRoundTrip() PASSED
+
+DirectionHudVerticalSliceTest > defaultsUseRecoveredPlacementAndOptions() PASSED
+
+DirectionHudVerticalSliceTest > normalMarkersUseExplicitProviderDataAndLegacyKeepsItsSourceOnlyBranch() PASSED
+
+DirectionHudVerticalSliceTest > compassRequiresExplicitViewAndTargetAndDoesNotInventMarkers() PASSED
+
+DirectionHudVerticalSliceTest > everyStylePublishesRecoveredDimensions(Style) > [1] NORMAL PASSED
+
+DirectionHudVerticalSliceTest > everyStylePublishesRecoveredDimensions(Style) > [2] LEGACY PASSED
+
+DirectionHudVerticalSliceTest > everyStylePublishesRecoveredDimensions(Style) > [3] SIMPLE PASSED
+
+DirectionHudVerticalSliceTest > everyStylePublishesRecoveredDimensions(Style) > [4] COMPASS PASSED
+
+DirectionHudVerticalSliceTest > normalPlanUsesRecoveredAtlasSlicesAndHeadingValue() PASSED
+
+DirectionHudVerticalSliceTest > eachStyleProducesItsSourceSpecificDrawCommands() PASSED
+
+DirectionHudVerticalSliceTest > missingYawMakesRenderPlanInvisibleButKeepsStyleBounds() PASSED
+
+F3DisplayTextTest > childElementsIterateInDeclarationOrderNotFactoryOrder() PASSED
+
+F3DisplayTextTest > decimalTruncatesAndKeepsTrailingZeros(double, int, String) > [1] 12.0, 3, 12.000 PASSED
+
+F3DisplayTextTest > decimalTruncatesAndKeepsTrailingZeros(double, int, String) > [2] 12.005, 3, 12.005 PASSED
+
+F3DisplayTextTest > decimalTruncatesAndKeepsTrailingZeros(double, int, String) > [3] 12.3456, 3, 12.345 PASSED
+
+F3DisplayTextTest > decimalTruncatesAndKeepsTrailingZeros(double, int, String) > [4] -0.0004, 3, 0.000 PASSED
+
+F3DisplayTextTest > decimalTruncatesAndKeepsTrailingZeros(double, int, String) > [5] -1.5, 1, -1.5 PASSED
+
+F3DisplayTextTest > decimalTruncatesAndKeepsTrailingZeros(double, int, String) > [6] 64.0, 5, 64.00000 PASSED
+
+F3DisplayTextTest > decimalTruncatesAndKeepsTrailingZeros(double, int, String) > [7] 7.9, 0, 7 PASSED
+
+F3DisplayTextTest > labelledLinesMeasureAllSegmentsAndEmptyChildrenKeepMinimumBounds() PASSED
+
+F3DisplayTextTest > reducedDebugInfoKeepsOnlyAllowedElements() PASSED
+
+F3DisplayTextTest > lightChunkRegionAndGpuStrings() PASSED
+
+F3DisplayTextTest > positionUsesThreeFiveThreePlacesAndDoubleSpaces() PASSED
+
+F3DisplayTextTest > facingUsesEightSectorsWithAxisHints(float, float, String) > [1] 0, 0, South +Z (0.0 / 0.0) PASSED
+
+F3DisplayTextTest > facingUsesEightSectorsWithAxisHints(float, float, String) > [2] 90, 10, West -X (90.0 / 10.0) PASSED
+
+F3DisplayTextTest > facingUsesEightSectorsWithAxisHints(float, float, String) > [3] 180, 0, North -Z (-180.0 / 0.0) PASSED
+
+F3DisplayTextTest > facingUsesEightSectorsWithAxisHints(float, float, String) > [4] -90, -45.5, East +X (-90.0 / -45.5) PASSED
+
+F3DisplayTextTest > facingUsesEightSectorsWithAxisHints(float, float, String) > [5] 45, 0, Southwest -X +Z (45.0 / 0.0) PASSED
+
+F3DisplayTextTest > childStyleMatchesFactoryColours() PASSED
+
+F3DisplayVerticalSliceTest > onlyMoversGateIsExplicitAndChartBoundsUseRecoveredReservations() PASSED
+
+F3DisplayVerticalSliceTest > defaultsContainRecoveredChildrenAnchorsOffsetsAndAnimations() PASSED
+
+F3DisplayVerticalSliceTest > invalidF3StateIsRejected(String) > [1] {"settings":{"enterAnimationDuration":"bad"}} PASSED
+
+F3DisplayVerticalSliceTest > invalidF3StateIsRejected(String) > [2] [] PASSED
+
+F3DisplayVerticalSliceTest > invalidF3StateIsRejected(String) > [3]  PASSED
+
+F3DisplayVerticalSliceTest > settingsBoundsAndVersionedConfigRoundTripAndMigrate() PASSED
+
+F3DisplayVerticalSliceTest > missingProviderDataIsOmittedAndAvailableChildrenKeepSourceOrder() PASSED
+
+FpsHudLayoutTest > noBackgroundMeansNoPaddingOrStaticDimensions() PASSED
+
+FpsHudLayoutTest > longTextDoesNotSilentlyExpandAStaticBackground() PASSED
+
+FpsHudLayoutTest > invalidLiveValuesAreHandledWithoutMutatingSettings() PASSED
+
+FpsHudLayoutTest > defaultLayoutUsesTheOriginalAnchorAndNonSymmetricVerticalFormula() PASSED
+
+FpsHudLayoutTest > staticDimensionsAreIndependentAndDynamicDimensionsHaveEightTotalPixelsOfPadding(boolean, boolean, float, float, float, float) > [1] true, true, 62, 22, 16, 7.702128 PASSED
+
+FpsHudLayoutTest > staticDimensionsAreIndependentAndDynamicDimensionsHaveEightTotalPixelsOfPadding(boolean, boolean, float, float, float, float) > [2] true, false, 62, 17, 16, 5.042553 PASSED
+
+FpsHudLayoutTest > staticDimensionsAreIndependentAndDynamicDimensionsHaveEightTotalPixelsOfPadding(boolean, boolean, float, float, float, float) > [3] false, true, 38, 22, 4, 7.702128 PASSED
+
+FpsHudLayoutTest > staticDimensionsAreIndependentAndDynamicDimensionsHaveEightTotalPixelsOfPadding(boolean, boolean, float, float, float, float) > [4] false, false, 38, 17, 4, 5.042553 PASSED
+
+FpsHudLayoutTest > extremeViewportDoesNotChangeTheSourceAnchor() PASSED
+
+FpsHudLayoutTest > extremeDynamicMeasurementsStayFiniteAndDoNotOverflowPaddingOrViewportMath() PASSED
+
+FpsHudLayoutTest > sourceAnchorDividesConfiguredPositionByScaleWithoutViewportClamping() PASSED
+
+FpsHudLayoutTest > fpsValueIsInsertedVerbatimLikeTheOriginalTemplate() PASSED
+
+FpsHudLayoutTest > bracketsAreActuallySuppressedByBackgroundInBothOrders(boolean, boolean, boolean, String) > [1] true, true, false, 123 FPS PASSED
+
+FpsHudLayoutTest > bracketsAreActuallySuppressedByBackgroundInBothOrders(boolean, boolean, boolean, String) > [2] true, false, false, 123 FPS PASSED
+
+FpsHudLayoutTest > bracketsAreActuallySuppressedByBackgroundInBothOrders(boolean, boolean, boolean, String) > [3] false, true, false, [123 FPS] PASSED
+
+FpsHudLayoutTest > bracketsAreActuallySuppressedByBackgroundInBothOrders(boolean, boolean, boolean, String) > [4] false, false, false, 123 FPS PASSED
+
+FpsHudLayoutTest > bracketsAreActuallySuppressedByBackgroundInBothOrders(boolean, boolean, boolean, String) > [5] true, true, true, FPS: 123 PASSED
+
+FpsHudLayoutTest > bracketsAreActuallySuppressedByBackgroundInBothOrders(boolean, boolean, boolean, String) > [6] true, false, true, FPS: 123 PASSED
+
+FpsHudLayoutTest > bracketsAreActuallySuppressedByBackgroundInBothOrders(boolean, boolean, boolean, String) > [7] false, true, true, [FPS: 123] PASSED
+
+FpsHudLayoutTest > bracketsAreActuallySuppressedByBackgroundInBothOrders(boolean, boolean, boolean, String) > [8] false, false, true, FPS: 123 PASSED
+
+FpsHudLayoutTest > fractionalScaleKeepsFractionalViewportLimits() PASSED
+
+FpsHudPainterTest > originalDefaultBackgroundIsDrawnBeforePlainShadowedText() PASSED
+
+FpsHudPainterTest > paintAndReturnedEditorBoundsUseTheSameExplicitGrid(int) > [1] 1 PASSED
+
+FpsHudPainterTest > paintAndReturnedEditorBoundsUseTheSameExplicitGrid(int) > [2] 2 PASSED
+
+FpsHudPainterTest > paintAndReturnedEditorBoundsUseTheSameExplicitGrid(int) > [3] 3 PASSED
+
+FpsHudPainterTest > paintAndReturnedEditorBoundsUseTheSameExplicitGrid(int) > [4] 4 PASSED
+
+FpsHudPainterTest > paintAndReturnedEditorBoundsUseTheSameExplicitGrid(int) > [5] 6 PASSED
+
+FpsHudPainterTest > matrixStackIsRestoredIfADrawFails() PASSED
+
+FpsHudPainterTest > borderUsesFourStripsWithoutDoubleBlendedCorners() PASSED
+
+FpsHudPainterTest > disabledHudDoesNotIssueDrawCommandsButPreviewStillWorks() PASSED
+
+FpsHudPainterTest > bracketsHaveIndependentColorAndContiguousPlacementWhenBackgroundIsOff() PASSED
+
+HudConfigStoreTest > failedReplacementPreservesTheTargetAndRemovesItsTemporarySibling() PASSED
+
+HudConfigStoreTest > readErrorsPropagateWithoutRecoveringOrReplacingTheTarget() PASSED
+
+HudConfigStoreTest > parentCreationErrorsPropagateWithoutOverwritingTheObstructingFile() PASSED
+
+HudConfigStoreTest > saveReplacesExistingConfigAndRoundTripsEveryFieldAsPrettyJson() PASSED
+
+HudConfigStoreTest > repeatedCorruptionProducesDistinctBackupsWithoutReplacingEarlierEvidence() PASSED
+
+HudConfigStoreTest > corruptEmptyOrNullConfigIsPreservedBeforeDefaultsReplaceIt(String) > [1] { PASSED
+
+HudConfigStoreTest > corruptEmptyOrNullConfigIsPreservedBeforeDefaultsReplaceIt(String) > [2] {"x": PASSED
+
+HudConfigStoreTest > corruptEmptyOrNullConfigIsPreservedBeforeDefaultsReplaceIt(String) > [3] {"x":"not-an-integer"} PASSED
+
+HudConfigStoreTest > corruptEmptyOrNullConfigIsPreservedBeforeDefaultsReplaceIt(String) > [4]  PASSED
+
+HudConfigStoreTest > corruptEmptyOrNullConfigIsPreservedBeforeDefaultsReplaceIt(String) > [5]  
+	  PASSED
+
+HudConfigStoreTest > corruptEmptyOrNullConfigIsPreservedBeforeDefaultsReplaceIt(String) > [6] null PASSED
+
+HudConfigStoreTest > corruptEmptyOrNullConfigIsPreservedBeforeDefaultsReplaceIt(String) > [7] [] PASSED
+
+HudConfigStoreTest > corruptEmptyOrNullConfigIsPreservedBeforeDefaultsReplaceIt(String) > [8] {"enabled":true} trailing PASSED
+
+HudConfigStoreTest > corruptEmptyOrNullConfigIsPreservedBeforeDefaultsReplaceIt(String) > [9] {enabled:true} PASSED
+
+HudConfigStoreTest > corruptEmptyOrNullConfigIsPreservedBeforeDefaultsReplaceIt(String) > [10] // comment
+{} PASSED
+
+HudConfigStoreTest > missingConfigCreatesParentsAndPersistedDefaults() PASSED
+
+HudConfigStoreTest > saveNormalizesInvalidLiveSettingsBeforeSerializing() PASSED
+
+HudConfigStoreTest > validPartialConfigGetsDefaultsAndNormalizationWithoutRewritingTheFile() PASSED
+
+HudEditorModelTest > changingAnchorPreservesScreenOriginAndCenterSnapUsesThreshold() PASSED
+
+HudEditorModelTest > groupDragMovesSelectedWidgetsAndReleaseIsTheSaveBoundary() PASSED
+
+HudEditorModelTest > releaseReanchorsByScreenCenterAndQuickRightReleaseResetsOffsets() PASSED
+
+HudEditorModelTest > centerSnapUsesStrictFivePixelThreshold() PASSED
+
+HudEditorModelTest > pressKeepsAnExistingSelectionAndCtrlAddsToIt() PASSED
+
+HudEditorModelTest > sourceDragUsesAsymmetricEdgeCorrectionsAndRightButtonSkipsThem() PASSED
+
+HudEditorModelTest > peerSnapUsesSourcePriorityAndInclusiveTwoPixelTolerance() PASSED
+
+HudEditorModelTest > edgeCorrectionsReportTheSourceGuideLines() PASSED
+
+HudEditorModelTest > followersMoveWithThePrimaryOnceItHasMoved() PASSED
+
+HudPlacementTest > dragTranslationRejectsNonfiniteInputInsteadOfCorruptingConfig() PASSED
+
+HudPlacementTest > hitTestingUsesScreenBoundsAndExcludesRightAndBottomEdges() PASSED
+
+HudPlacementTest > runtimeDoesNotClampNegativeOffsetsOrOversizedHud() PASSED
+
+HudPlacementTest > topLeftScreenOriginIncludesScaledInsetNotDividedConfiguredOffset(float) > [1] 0.25 PASSED
+
+HudPlacementTest > topLeftScreenOriginIncludesScaledInsetNotDividedConfiguredOffset(float) > [2] 0.75 PASSED
+
+HudPlacementTest > topLeftScreenOriginIncludesScaledInsetNotDividedConfiguredOffset(float) > [3] 1.0 PASSED
+
+HudPlacementTest > topLeftScreenOriginIncludesScaledInsetNotDividedConfiguredOffset(float) > [4] 1.3 PASSED
+
+HudPlacementTest > topLeftScreenOriginIncludesScaledInsetNotDividedConfiguredOffset(float) > [5] 2.5 PASSED
+
+HudPlacementTest > topLeftScreenOriginIncludesScaledInsetNotDividedConfiguredOffset(float) > [6] 5.0 PASSED
+
+HudPlacementTest > topLeftDraggingDoesNotAddInsetAgainAndCanReachScreenEdge() PASSED
+
+HudPlacementTest > dragInverseWorksForEveryAnchorAndScaleWithoutViewportClamping(HudAnchor) > [1] topLeft PASSED
+
+HudPlacementTest > dragInverseWorksForEveryAnchorAndScaleWithoutViewportClamping(HudAnchor) > [2] topCenter PASSED
+
+HudPlacementTest > dragInverseWorksForEveryAnchorAndScaleWithoutViewportClamping(HudAnchor) > [3] topRight PASSED
+
+HudPlacementTest > dragInverseWorksForEveryAnchorAndScaleWithoutViewportClamping(HudAnchor) > [4] middleLeft PASSED
+
+HudPlacementTest > dragInverseWorksForEveryAnchorAndScaleWithoutViewportClamping(HudAnchor) > [5] middleCenter PASSED
+
+HudPlacementTest > dragInverseWorksForEveryAnchorAndScaleWithoutViewportClamping(HudAnchor) > [6] middleRight PASSED
+
+HudPlacementTest > dragInverseWorksForEveryAnchorAndScaleWithoutViewportClamping(HudAnchor) > [7] bottomLeft PASSED
+
+HudPlacementTest > dragInverseWorksForEveryAnchorAndScaleWithoutViewportClamping(HudAnchor) > [8] bottomCenterLeft PASSED
+
+HudPlacementTest > dragInverseWorksForEveryAnchorAndScaleWithoutViewportClamping(HudAnchor) > [9] bottomCenterRight PASSED
+
+HudPlacementTest > dragInverseWorksForEveryAnchorAndScaleWithoutViewportClamping(HudAnchor) > [10] bottomRight PASSED
+
+HudPlacementTest > invalidGeometryIsRejectedRatherThanGuessedOrClamped() PASSED
+
+HudPlacementTest > allTenSourceAnchorsKeepTheirIdentifiersAndDistinctGeometry(HudAnchor, String, float, float) > [1] TOP_LEFT, topLeft, 7, -1 PASSED
+
+HudPlacementTest > allTenSourceAnchorsKeepTheirIdentifiersAndDistinctGeometry(HudAnchor, String, float, float) > [2] TOP_CENTER, topCenter, 155, -1 PASSED
+
+HudPlacementTest > allTenSourceAnchorsKeepTheirIdentifiersAndDistinctGeometry(HudAnchor, String, float, float) > [3] TOP_RIGHT, topRight, 303, -1 PASSED
+
+HudPlacementTest > allTenSourceAnchorsKeepTheirIdentifiersAndDistinctGeometry(HudAnchor, String, float, float) > [4] MIDDLE_LEFT, middleLeft, 7, 137 PASSED
+
+HudPlacementTest > allTenSourceAnchorsKeepTheirIdentifiersAndDistinctGeometry(HudAnchor, String, float, float) > [5] MIDDLE_CENTER, middleCenter, 155, 137 PASSED
+
+HudPlacementTest > allTenSourceAnchorsKeepTheirIdentifiersAndDistinctGeometry(HudAnchor, String, float, float) > [6] MIDDLE_RIGHT, middleRight, 303, 137 PASSED
+
+HudPlacementTest > allTenSourceAnchorsKeepTheirIdentifiersAndDistinctGeometry(HudAnchor, String, float, float) > [7] BOTTOM_LEFT, bottomLeft, 7, 275 PASSED
+
+HudPlacementTest > allTenSourceAnchorsKeepTheirIdentifiersAndDistinctGeometry(HudAnchor, String, float, float) > [8] BOTTOM_CENTER_L, bottomCenterLeft, 135, 275 PASSED
+
+HudPlacementTest > allTenSourceAnchorsKeepTheirIdentifiersAndDistinctGeometry(HudAnchor, String, float, float) > [9] BOTTOM_CENTER_R, bottomCenterRight, 175, 275 PASSED
+
+HudPlacementTest > allTenSourceAnchorsKeepTheirIdentifiersAndDistinctGeometry(HudAnchor, String, float, float) > [10] BOTTOM_RIGHT, bottomRight, 303, 275 PASSED
+
+HudPlacementTest > explicitGridUsesDoubleMathRoundIncludingNegativeHalfTies() PASSED
+
+HudPlacementTest > draggingTranslatesStoredOffsetsWithoutQuantizedOriginDrift(float) > [1] 0.25 PASSED
+
+HudPlacementTest > draggingTranslatesStoredOffsetsWithoutQuantizedOriginDrift(float) > [2] 1.0 PASSED
+
+HudPlacementTest > draggingTranslatesStoredOffsetsWithoutQuantizedOriginDrift(float) > [3] 1.3 PASSED
+
+HudPlacementTest > draggingTranslatesStoredOffsetsWithoutQuantizedOriginDrift(float) > [4] 2.5 PASSED
+
+HudPlacementTest > draggingTranslatesStoredOffsetsWithoutQuantizedOriginDrift(float) > [5] 5.0 PASSED
+
+HudPlacementTest > quantizedScreenOriginMustNotReplaceTheGrabTimeStoredOffsets() PASSED
+
+HudPlacementTest > rightAndBottomAnchorsFollowViewportButKeepOffsetSign() PASSED
+
+HudPlacementTest > sourceLookupDoesNotInventAliasesOrFallbackAnchors() PASSED
+
+HudReanchorTest > sameAnchorReturnsStoredOffsetsWithoutAReanchorRoundTrip() PASSED
+
+HudReanchorTest > invalidInputsAreRejectedAndRegionSelectionDoesNotGuess() PASSED
+
+HudReanchorTest > reanchorUsesOldOffsetMinusNewCalculatedPlusOldCalculatedAndFloatCasts() PASSED
+
+HudReanchorTest > regionBoundariesKeepOriginalStrictOrderAndBottomCenterSplit() PASSED
+
+HudReanchorTest > selectsTheTenSourceRegions(double, double, HudAnchor) > [1] 10, 10, TOP_LEFT PASSED
+
+HudReanchorTest > selectsTheTenSourceRegions(double, double, HudAnchor) > [2] 40, 10, TOP_CENTER PASSED
+
+HudReanchorTest > selectsTheTenSourceRegions(double, double, HudAnchor) > [3] 90, 10, TOP_RIGHT PASSED
+
+HudReanchorTest > selectsTheTenSourceRegions(double, double, HudAnchor) > [4] 10, 40, MIDDLE_LEFT PASSED
+
+HudReanchorTest > selectsTheTenSourceRegions(double, double, HudAnchor) > [5] 40, 40, MIDDLE_CENTER PASSED
+
+HudReanchorTest > selectsTheTenSourceRegions(double, double, HudAnchor) > [6] 90, 40, MIDDLE_RIGHT PASSED
+
+HudReanchorTest > selectsTheTenSourceRegions(double, double, HudAnchor) > [7] 10, 80, BOTTOM_LEFT PASSED
+
+HudReanchorTest > selectsTheTenSourceRegions(double, double, HudAnchor) > [8] 55, 80, BOTTOM_CENTER_L PASSED
+
+HudReanchorTest > selectsTheTenSourceRegions(double, double, HudAnchor) > [9] 65, 80, BOTTOM_CENTER_R PASSED
+
+HudReanchorTest > selectsTheTenSourceRegions(double, double, HudAnchor) > [10] 90, 80, BOTTOM_RIGHT PASSED
+
+HudScaleConfigStoreTest > missingConfigUsesOriginalRawDefaultsAndRoundTrips() PASSED
+
+HudScaleConfigStoreTest > legacyMissingVersionIsMigratedWithoutDroppingKnownFields() PASSED
+
+HudScalePolicyTest > autoResolvesToOffButTheRawAutoFlagIsNotLost() PASSED
+
+HudScalePolicyTest > invalidSourceDenominatorRemainsVisibleInsteadOfSilentlyRepairingIt() PASSED
+
+HudScalePolicyTest > highDpiGatePreservesSuppressionVersionAndAvailability(boolean, int, boolean, boolean, boolean, boolean) > [1] false, 6, true, true, true, true PASSED
+
+HudScalePolicyTest > highDpiGatePreservesSuppressionVersionAndAvailability(boolean, int, boolean, boolean, boolean, boolean) > [2] true, 6, true, true, true, false PASSED
+
+HudScalePolicyTest > highDpiGatePreservesSuppressionVersionAndAvailability(boolean, int, boolean, boolean, boolean, boolean) > [3] false, 5, true, true, true, false PASSED
+
+HudScalePolicyTest > highDpiGatePreservesSuppressionVersionAndAvailability(boolean, int, boolean, boolean, boolean, boolean) > [4] false, 7, false, true, true, false PASSED
+
+HudScalePolicyTest > highDpiGatePreservesSuppressionVersionAndAvailability(boolean, int, boolean, boolean, boolean, boolean) > [5] false, 7, true, false, true, false PASSED
+
+HudScalePolicyTest > highDpiGatePreservesSuppressionVersionAndAvailability(boolean, int, boolean, boolean, boolean, boolean) > [6] false, 7, true, true, false, false PASSED
+
+HudScalePolicyTest > deviceRatioUsesIntegerDivisionAndExplicitGuards(boolean, int, int, double) > [1] true, 1440, 900, 1 PASSED
+
+HudScalePolicyTest > deviceRatioUsesIntegerDivisionAndExplicitGuards(boolean, int, int, double) > [2] true, 1800, 900, 2 PASSED
+
+HudScalePolicyTest > deviceRatioUsesIntegerDivisionAndExplicitGuards(boolean, int, int, double) > [3] true, 2700, 900, 3 PASSED
+
+HudScalePolicyTest > deviceRatioUsesIntegerDivisionAndExplicitGuards(boolean, int, int, double) > [4] true, 600, 900, 1 PASSED
+
+HudScalePolicyTest > deviceRatioUsesIntegerDivisionAndExplicitGuards(boolean, int, int, double) > [5] false, 1800, 900, 1 PASSED
+
+HudScalePolicyTest > deviceRatioUsesIntegerDivisionAndExplicitGuards(boolean, int, int, double) > [6] true, 0, 900, 1 PASSED
+
+HudScalePolicyTest > deviceRatioUsesIntegerDivisionAndExplicitGuards(boolean, int, int, double) > [7] true, 1800, 0, 1 PASSED
+
+HudScalePolicyTest > deviceRatioUsesIntegerDivisionAndExplicitGuards(boolean, int, int, double) > [8] true, -1, -1, 1 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [1] AUTO, true, 4, OTHER, 7, false, 1, 0.5, 2 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [2] AUTO, true, 5, OTHER, 7, false, 1, 0.8, 4 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [3] AUTO, false, 5, OTHER, 7, false, 1, 0.4, 2 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [4] OFF, true, 5, OTHER, 7, false, 1, 0.4, 2 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [5] ALL, true, 5, OTHER, 7, false, 1, 1, 5 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [6] MODS, true, 5, NONE, 7, false, 1, 1, 5 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [7] MODS, true, 5, HUD_EDITOR, 6, false, 1, 1, 5 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [8] MODS, true, 5, SPECIAL_BRIDGE_SCREEN, 6, false, 1, 0.4, 2 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [9] MODS, true, 5, SPECIAL_BRIDGE_SCREEN, 7, false, 1, 1, 5 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [10] MODS, true, 5, OTHER, 7, false, 1, 0.4, 2 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [11] OFF, true, 5, OTHER, 7, true, 2, 1, 5 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [12] AUTO, true, 5, OTHER, 7, true, 2, 2, 10 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [13] OFF, true, 3, OTHER, 7, true, 2, 2, 6 PASSED
+
+HudScalePolicyTest > sourceBranchesKeepRawAutoResolvedModeTruncationAndScreenGates(Mode, boolean, int, ScreenContext, int, boolean, double, float, int) > [14] ALL, true, 5, OTHER, 7, true, 2, 1, 5 PASSED
+
+HudScalePolicyTest > unavailableSettingsDoNotInferMinecraftModeOrAdaptiveFour() PASSED
+
+HudScalePolicyTest > malformedInputsHaveExplicitFailures() PASSED
+
+HudScalePolicyTest > missingResolutionHasOriginalOneScaleTwoGridFallback(Mode) > [1] AUTO PASSED
+
+HudScalePolicyTest > missingResolutionHasOriginalOneScaleTwoGridFallback(Mode) > [2] OFF PASSED
+
+HudScalePolicyTest > missingResolutionHasOriginalOneScaleTwoGridFallback(Mode) > [3] MODS PASSED
+
+HudScalePolicyTest > missingResolutionHasOriginalOneScaleTwoGridFallback(Mode) > [4] ALL PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [1] 1 PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [2] 2 PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [3] 3 PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [4] 4 PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [5] 5 PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [6] 6 PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [7] 16777215 PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [8] 16777216 PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [9] 16777217 PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [10] 16777219 PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [11] 2147483583 PASSED
+
+HudScalePolicyTest > portMinecraftUnitsMatchTheExplicitSourceAllBranch(int) > [12] 2147483647 PASSED
+
+HudScalePolicyTest > unsupportedMinecraftFactorIsNotTruncatedOrGuessed(double) > [1] 0.0 PASSED
+
+HudScalePolicyTest > unsupportedMinecraftFactorIsNotTruncatedOrGuessed(double) > [2] -1.0 PASSED
+
+HudScalePolicyTest > unsupportedMinecraftFactorIsNotTruncatedOrGuessed(double) > [3] 1.5 PASSED
+
+HudScalePolicyTest > unsupportedMinecraftFactorIsNotTruncatedOrGuessed(double) > [4] NaN PASSED
+
+HudScalePolicyTest > unsupportedMinecraftFactorIsNotTruncatedOrGuessed(double) > [5] Infinity PASSED
+
+HudScalePolicyTest > unsupportedMinecraftFactorIsNotTruncatedOrGuessed(double) > [6] 2.147483648E9 PASSED
+
+HudScalePolicyTest > rendererCompensationHookChangesEffectiveScaleAndForcesUnitGrid() PASSED
+
+HudSettingsTest > nonfiniteBorderThicknessReturnsToDefault(float) > [1] NaN PASSED
+
+HudSettingsTest > nonfiniteBorderThicknessReturnsToDefault(float) > [2] Infinity PASSED
+
+HudSettingsTest > nonfiniteBorderThicknessReturnsToDefault(float) > [3] -Infinity PASSED
+
+HudSettingsTest > validIntermediateValuesSurviveRepeatedNormalization() PASSED
+
+HudSettingsTest > dimensionsAndBorderHaveUpperBoundsWithoutLimitingSavedPosition() PASSED
+
+HudSettingsTest > nonfiniteScaleReturnsToDefault(double) > [1] NaN PASSED
+
+HudSettingsTest > nonfiniteScaleReturnsToDefault(double) > [2] Infinity PASSED
+
+HudSettingsTest > nonfiniteScaleReturnsToDefault(double) > [3] -Infinity PASSED
+
+HudSettingsTest > defaultsMatchTheOriginalVisualSettingsWithHudEnabled() PASSED
+
+HudSettingsTest > dimensionsAndBorderHaveLowerBoundsButSourcePositionIsPreserved() PASSED
+
+HudSettingsTest > scaleIsClampedToItsOriginalRange(double, double) > [1] -100, 0.25 PASSED
+
+HudSettingsTest > scaleIsClampedToItsOriginalRange(double, double) > [2] 0, 0.25 PASSED
+
+HudSettingsTest > scaleIsClampedToItsOriginalRange(double, double) > [3] 0.25, 0.25 PASSED
+
+HudSettingsTest > scaleIsClampedToItsOriginalRange(double, double) > [4] 1.75, 1.75 PASSED
+
+HudSettingsTest > scaleIsClampedToItsOriginalRange(double, double) > [5] 5, 5 PASSED
+
+HudSettingsTest > scaleIsClampedToItsOriginalRange(double, double) > [6] 100, 5 PASSED
+
+HudVerticalSliceLifecycleTest > reducerModelsEnableDisableResetLoadMigrationAndSave() PASSED
+
+HudVerticalSliceLifecycleTest > eachModuleStateActionsChangeOnlyCoreState() PASSED
+
+LocalHudPainterTest > localPainterUsesSharedCanvasTransformAndIndependentBracketColor() PASSED
+
+LocalHudVerticalSliceTest > everyModuleRoundTripsVersionedSettingsAndPlacement() PASSED
+
+LocalHudVerticalSliceTest > dayCounterSelectsWorldOrGameTimeWithoutInventingMissingWorldState() PASSED
+
+LocalHudVerticalSliceTest > onlyDefaultStyleWidgetsHonourStaticBackgroundWidth() PASSED
+
+LocalHudVerticalSliceTest > memoryUsesRuntimeSnapshotModesAndUsageColorThresholds() PASSED
+
+LocalHudVerticalSliceTest > versionZeroMigratesAndUnknownFutureVersionsAreRejected() PASSED
+
+LocalHudVerticalSliceTest > defaultsKeepRecoveredLocalAnchorsAndModuleSpecificWidths() PASSED
+
+LocalHudVerticalSliceTest > storesCreateDefaultsRoundTripAndPreserveInvalidInput() PASSED
+
+LocalHudVerticalSliceTest > disabledLocalHudStillProducesEditorGeometryButNoVisibleRenderData() PASSED
+
+LocalHudVerticalSliceTest > clockUsesOnlyTheSuppliedLocalInstantAndItsSettings() PASSED
+
+LocalHudVerticalSliceTest > playtimeDefaultAndAlternateFormatsAreDeterministic() PASSED
+
+LunarTranslationsTest > argumentsAreAppendedAfterTheirSegmentAndExtrasIgnored() PASSED
+
+LunarTranslationsTest > segmentsFollowTheOriginalCachedReplacementBuilder() PASSED
+
+LunarTranslationsTest > bundledOriginalFeatureStringsAreUsed() PASSED
+
+LunarTranslationsTest > languageSelectionFallsBackToEnglishAndMissingKeysReturnTheKey() PASSED
+
+OriginalScaledResolutionCacheTest > changedSnapshotRebuildsAndInvalidationEndsTheCurrentLifecycle() PASSED
+
+OriginalScaledResolutionCacheTest > refreshReusesEqualSnapshotAndPublishesPairedImmutableSnapshot() PASSED
+
+OriginalScaledResolutionTest > retainsRawDisplayDimensionsAndOriginalFactor() PASSED
+
+OriginalScaledResolutionTest > rawDimensionsMustBePositive(int) > [1] 0 PASSED
+
+OriginalScaledResolutionTest > rawDimensionsMustBePositive(int) > [2] -1 PASSED
+
+OriginalScaledResolutionTest > unicodeOddFactorUsesTheVersionSpecificAdjustment(int, int, int, int) > [1] 5, 2, 960, 540 PASSED
+
+OriginalScaledResolutionTest > unicodeOddFactorUsesTheVersionSpecificAdjustment(int, int, int, int) > [2] 6, 4, 480, 270 PASSED
+
+OriginalScaledResolutionTest > highDpiPreDivideChangesAdaptiveChoiceBeforeFactorIsReapplied() PASSED
+
+OriginalScaledResolutionTest > zeroGuiScaleUsesAdaptiveLoopWith320By240Minimum() PASSED
+
+OriginalScaledResolutionTest > positiveLogicalDimensionsAreCeiledInsteadOfRounded() PASSED
+
+PingHudTest > textLayoutWithBackgroundAndPrefix() PASSED
+
+PingHudTest > pingsOnTheFirstSecondThenEveryInterval() PASSED
+
+PingHudTest > averagesEveryConfiguredNumberOfSamples() PASSED
+
+PingHudTest > pingRoundTripsIncludingThePrefixText() PASSED
+
+PingHudTest > spikesAreRelativeAndExpireAfterFiveSeconds() PASSED
+
+PingHudTest > iconModeDrawsFiveShadowedBarsAboveTheText() PASSED
+
+PingHudTest > bracketsWrapPrefixAndValueWithoutBackground() PASSED
+
+HotkeySettingsCodecTest > laterRowsKeepTheirPositionAcrossSparseReloadAndContrastingLoads() PASSED
+
+WaypointFileExtensionsTest > editsRenameAndRemovalPreserveOnlySurvivingEntriesUnknownFields() PASSED
+
+WaypointProjectionTest > worldCoordinatesAreMadeRelativeToTheCameraExactlyOnce() PASSED
+
+WaypointProjectionTest > cameraTurnMovesFixedWaypointOppositeTheTurn() PASSED
+
+BundledShaderResourcesTest > originalShaderPathsReadExactRelocatedBytes() PASSED
+
+InventoryProfileColorsTest > wholeProfileLoadsReplaceSparseColorAndChromaState() PASSED
+
+BundledWebRuntimeTest > embeddedRuntimeIsContentAddressedReusableAndIntegrityChecked() PASSED
+
+BundledWebRuntimeTest > unsafeAndIncompletePackagesAreRejectedAndStagingIsRemoved() PASSED
+
+BundledWebRuntimeTest > uiStatePersistsLocalWindowDataAndDoesNotOverwriteMalformedInput() PASSED
+
+BundledWebRuntimeTest > emptyCachedIntegrityRecordCannotHideMissingFiles() PASSED
+
+HomeThemeCatalogTest > balloonHighscoreAcceptsJniIntegerStringsAndSurvivesPersistence() PASSED
+
+HomeThemeCatalogTest > originalSelectorPathsAndAllBackgroundFacesExistInFrozenRuntime() PASSED
+
+HomeThemeCatalogTest > everyCatalogEntryCanBeSelectedAndPayloadsAreDetached() PASSED
+
+HomeThemeCatalogTest > highscoreRejectsMalformedFractionalNegativeAndOverflowValues() PASSED
+
+HomeThemeCatalogTest > wrappedYearFollowsOriginalJanuaryAndFebruaryRollover() PASSED
+
+HomeThemeCatalogTest > invalidSelectionNeverProducesAnArbitraryAssetPathOrChangesCallerState() PASSED
+
+HomeThemeCatalogTest > soundsAndRemoteServicesRemainUnhandledForTheBridgeHost() PASSED
+
+HomeThemeCatalogTest > manualOverridePersistsWithinSeasonAndClearsWhenOriginalAutomaticThemeChanges() PASSED
+
+HomeThemeCatalogTest > normalizedAutomaticTransitionsPersistAndCannotReviveAnOldManualOverride() PASSED
+
+HomeThemeCatalogTest > originalCurtainSelectionPersistsAndResetUsesTheEmptyId() PASSED
+
+HomeThemeCatalogTest > internalThemeIdsAndCompatibilityAdditionsEnableTheFrozenSeasonalEffects() PASSED
+
+HomeThemeCatalogTest > damagedOrObsoleteSavedStateFallsBackWithoutChangingTheStoredDocument() PASSED
+
+HomeThemeCatalogTest > seasonalBoundariesAndAutomaticPriorityFollowTheRecoveredFixedWindows() PASSED
+
+HomeThemeCatalogTest > visibleCatalogUsesSourceOrderAndOnlyCurrentSeasonWithClearlyLocalExtras() PASSED
+
+LocalModuleRegistryTest > timeChangerCardIsMechanicAndRequiresItsRenderLocalFlow() PASSED
+
+LocalModuleRegistryTest > sourceDerivedF3AndDirectionCardsRequireExplicitLocalInstallation() PASSED
+
+LocalModuleRegistryTest > coordinatesCardIsAvailableOnlyWhenItsNativeFlowIsExplicitlyInstalled() PASSED
+
+LocalModuleRegistryTest > browserProjectionDoesNotInventUnimplementedCards() PASSED
+
+LocalModuleRegistryTest > localHudBatchUsesLiveEnabledValuesAndKeepsAllSessionLocalCards() PASSED
+
+LocalModuleRegistryTest > exposesOnlyModulesWithRealLocalRuntimeAndKeepsLiveFpsState() PASSED
+
+LocalModuleRegistryTest > recoveredBatchCardsAppearOnlyWhenTheRuntimeSetIsExplicitlyInstalled() PASSED
+
+LunarShapeGeometryTest > squaredAndZeroRadiusFillsAreSolidRectanglesWithoutSeamsOrDoubleCoverage() PASSED
+
+LunarShapeGeometryTest > sourceFillArgumentIsADiameterButOutlineAndCircleArgumentsAreRadii(double, double) > [1] 0, 0 PASSED
+
+LunarShapeGeometryTest > sourceFillArgumentIsADiameterButOutlineAndCircleArgumentsAreRadii(double, double) > [2] 0.5, 0.25 PASSED
+
+LunarShapeGeometryTest > sourceFillArgumentIsADiameterButOutlineAndCircleArgumentsAreRadii(double, double) > [3] 2, 1 PASSED
+
+LunarShapeGeometryTest > sourceFillArgumentIsADiameterButOutlineAndCircleArgumentsAreRadii(double, double) > [4] 4, 2 PASSED
+
+LunarShapeGeometryTest > sourceFillArgumentIsADiameterButOutlineAndCircleArgumentsAreRadii(double, double) > [5] 5, 2.5 PASSED
+
+LunarShapeGeometryTest > sourceFillArgumentIsADiameterButOutlineAndCircleArgumentsAreRadii(double, double) > [6] 6, 3 PASSED
+
+LunarShapeGeometryTest > sourceFillArgumentIsADiameterButOutlineAndCircleArgumentsAreRadii(double, double) > [7] 8, 4 PASSED
+
+LunarShapeGeometryTest > sourceFillArgumentIsADiameterButOutlineAndCircleArgumentsAreRadii(double, double) > [8] 9, 4.5 PASSED
+
+LunarShapeGeometryTest > scanlinesFollowTenSourceChordsRatherThanAnIdealCircle() PASSED
+
+LunarShapeGeometryTest > meshDoesNotSnapSourceTrigResiduesOrDiscardSourceDegenerateFanTriangles() PASSED
+
+LunarShapeGeometryTest > booleanWidgetCioOutlineMatchesItsActualNominalBoundsAndThePrecedingFillExterior(double, double, double) > [1] 28, 30, 0 PASSED
+
+LunarShapeGeometryTest > booleanWidgetCioOutlineMatchesItsActualNominalBoundsAndThePrecedingFillExterior(double, double, double) > [2] 18, 20, 0 PASSED
+
+LunarShapeGeometryTest > booleanWidgetCioOutlineMatchesItsActualNominalBoundsAndThePrecedingFillExterior(double, double, double) > [3] 18, 20, 10 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [1] 0 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [2] 1 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [3] 2 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [4] 3 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [5] 4 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [6] 5 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [7] 6 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [8] 7 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [9] 8 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [10] 9 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [11] 10 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [12] 11 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [13] 12 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [14] 13 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [15] 14 PASSED
+
+LunarShapeGeometryTest > meshOutlineSafetyExtensionAvoidsReversedEndpointOverlapsAndRetainsTinyHoles(int) > [16] 15 PASSED
+
+LunarShapeGeometryTest > originalEndpointAdjustmentsMakeAllFourStraightBordersExactlyOneUnitOutside() PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [1] 0 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [2] 1 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [3] 2 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [4] 3 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [5] 4 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [6] 5 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [7] 6 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [8] 7 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [9] 8 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [10] 9 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [11] 10 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [12] 11 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [13] 12 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [14] 13 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [15] 14 PASSED
+
+LunarShapeGeometryTest > outlinePreservesEveryCornerMaskAndUsesConcentricOutwardGeometry(int) > [16] 15 PASSED
+
+LunarShapeGeometryTest > tinyBoundsAndArgumentsStayFiniteAndDoNotTurnAnOutwardBorderIntoASolidBox() PASSED
+
+LunarShapeGeometryTest > invalidRadiusConversionsAreFiniteAndZero(double) > [1] -1.0 PASSED
+
+LunarShapeGeometryTest > invalidRadiusConversionsAreFiniteAndZero(double) > [2] -100.0 PASSED
+
+LunarShapeGeometryTest > invalidRadiusConversionsAreFiniteAndZero(double) > [3] NaN PASSED
+
+LunarShapeGeometryTest > invalidRadiusConversionsAreFiniteAndZero(double) > [4] -Infinity PASSED
+
+LunarShapeGeometryTest > invalidRadiusConversionsAreFiniteAndZero(double) > [5] Infinity PASSED
+
+LunarShapeGeometryTest > fillClampHappensBeforeHalvingAndDoesNotClampToAFullGuiRadius() PASSED
+
+LunarShapeGeometryTest > curvedBorderUsesRadiusRMinusOneAtTheSameCenterNotHalfTheLiteral() PASSED
+
+LunarShapeGeometryTest > booleanOutlineMeshUsesLiteralArcRadiiLutWindingAndStraightEndpointTriangles() PASSED
+
+LunarShapeGeometryTest > meshesRejectInvalidFloatCollapsedOrOverflowingInputsAndAreImmutable() PASSED
+
+LunarShapeGeometryTest > resultsAreImmutableAndStableUnderTranslation() PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [1] 0 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [2] 1 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [3] 2 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [4] 3 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [5] 4 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [6] 5 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [7] 6 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [8] 7 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [9] 8 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [10] 9 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [11] 10 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [12] 11 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [13] 12 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [14] 13 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [15] 14 PASSED
+
+LunarShapeGeometryTest > fillPreservesEveryCornerMaskBoundsAreaAndSingleAlphaCoverage(int) > [16] 15 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [1] 0 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [2] 1 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [3] 2 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [4] 3 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [5] 4 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [6] 5 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [7] 6 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [8] 7 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [9] 8 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [10] 9 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [11] 10 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [12] 11 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [13] 12 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [14] 13 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [15] 14 PASSED
+
+LunarShapeGeometryTest > sourceMeshesRetainEveryCornerFlagPartitionAreaWindingAndSingleAlphaCoverage(int) > [16] 15 PASSED
+
+LunarShapeGeometryTest > meshFillClampZeroRadiusAndSquaredPathsRetainSourceRectangularPartitions() PASSED
+
+LunarShapeGeometryTest > circleMeshUsesSourceThirtySegmentFanPhaseDoubleCenterAndLutRadius() PASSED
+
+LunarShapeGeometryTest > meshFillPreservesRawFloatRectangleArithmeticAndOriginalSubmissionOrder() PASSED
+
+LunarShapeGeometryTest > squaredAndZeroRadiusOutlinesRetainTheirHoleAndRectangularCornerJoins() PASSED
+
+LunarShapeGeometryTest > cornerBitsFollowSourceBooleanOrderRatherThanClockwiseBitOrder() PASSED
+
+LunarShapeGeometryTest > nullEmptyReversedNonfiniteAndOverflowingBoundsHaveNoGeometry() PASSED
+
+MenuBridgeTest > pollingEnvelopeAndDetachedPayloadsRespectOriginalWireTypes() PASSED
+
+MenuBridgeTest > hostPayloadsOverrideFpsFallbackAndAreDetachedForAnyArgument() PASSED
+
+MenuBridgeTest > localHostActionsRunBeforeUnavailableFallbacksAndRefreshTheirProviders() PASSED
+
+MenuBridgeTest > originalNavigationOpensActualHudAndOriginalSettingsOverlay() PASSED
+
+MenuBridgeTest > originalColorFavoritesStayLocalPersistChromaAndBoundThePalette() PASSED
+
+MenuBridgeTest > homeButtonPayloadsMatchLunarButtonProviderDefaults() PASSED
+
+MenuBridgeTest > originalSettingsUpdatePersistsAndNotifiesBothScopesAndHudProviders() PASSED
+
+MenuBridgeTest > localLockerBootstrapIncludesAllOriginalWardrobeSubscriptionsExactlyOnce() PASSED
+
+MenuBridgeTest > originalHomeButtonsReachGameHost() PASSED
+
+MenuBridgeTest > localThemeSelectionUsesOriginalCurtainOperationsAndPersistsAcrossReopen() PASSED
+
+MenuBridgeTest > localLockerUsesOriginalHomeButtonAndRouteWithoutAccountServices() PASSED
+
+MenuBridgeTest > originalOverlayShellsAndRouteAcknowledgementsDoNotClaimAvailableServices() PASSED
+
+MenuBridgeTest > originalJniTransportRestoresOnlySchemaDefinedScalarSlots() PASSED
+
+MenuBridgeTest > handledHostSettingsActionsRefreshLivePayloadsAndEmitTheOriginalOwnerOption() PASSED
+
+MenuBridgeTest > failedThemePersistenceKeepsSelectionAndPublishedStateUnchanged() PASSED
+
+MenuBridgeTest > originalWebModNavigationAndEscapePreserveTheHomeLayer() PASSED
+
+MenuBridgeTest > homePollingDefersHiddenModulesAndSettingsEntryPublishesNativeEdits() PASSED
+
+MenuBridgeTest > cosmeticJniRestoresIdAndBooleanSlotsWhileKeepingMetadataStrings() PASSED
+
+MenuBridgeTest > failedPersistenceDoesNotPublishSuccessOrChangeHostSettings() PASSED
+
+MenuBridgeTest > originalModelCallbacksReachHostWithoutProviderArgumentRemoval() PASSED
+
+MenuBridgeTest > originalHomeSoundsPreserveTheirOperationAndDefaultToTheClickFallback() PASSED
+
+MenuBridgeTest > colorPatchesUseOriginalHsvOpacityAndArgbHexWithoutAwt() PASSED
+
+MenuBridgeTest > nativeModelReadinessUsesTheOriginalEventAndRejectsInvalidSourceNames() PASSED
+
+MenuBridgeTest > homeMenuButtonOpensNativeModsAndKeepsWebHomeForReturn() PASSED
+
+MenuBridgeTest > webLinksOpenAndClipboardShowsLunarNotification() PASSED
+
+MenuBridgeTest > refreshPersistsSeasonNormalizationAndDropsExpiredManualOverrides() PASSED
+
+MenuBridgeTest > providerRefreshTracksRealFpsAndExternalHudChangesAndUnregisterStopsUpdates() PASSED
+
+MenuBridgeTest > unsupportedServicesAndUnsafeOperationsNeverBecomeHostCommands() PASSED
+
+MenuBridgeTest > quickNavigationIsUnsetSoDefaultPinnedApplies() PASSED
+
+MenuBridgeTest > languageUsesInstalledHostValuesAndPersistsActualSelection() PASSED
+
+MenuBridgeTest > settingsNormalizeAndResetUsingExistingHudLimits() PASSED
+
+MenuBridgeTest > originalUiStateArgumentOrderAndNullablePartialUpdatesSurviveReopen() PASSED
+
+MenuBridgeTest > installedFpsIsTheOnlyModAndBothOriginalSettingsScopesAreComplete() PASSED
+
+ModBrowserLayoutTest > sortsUseNamesAndRealTimestampsAndPreserveTies() PASSED
+
+ModBrowserLayoutTest > halfOpenEdgesDoNotToggleAndOpenSettingsTogether() PASSED
+
+ModBrowserLayoutTest > moduleCardsUseTheirOwnGeometryAndCarryTheirModuleId() PASSED
+
+ModBrowserLayoutTest > recoveredWindowContentCardAndSidebarAreNotASettingsOverlay() PASSED
+
+ModBrowserLayoutTest > filtersIntersectAndHiddenCardsCannotBeActivated() PASSED
+
+ModBrowserLayoutTest > categoryWidthsMeasureLocalizedTitleCaseEvenThoughTheCaptionIsUppercase() PASSED
+
+ModBrowserLayoutTest > sortedRenderingListAndHitTestingKeepTheSameModuleIds() PASSED
+
+ModBrowserLayoutTest > tabAndSearchGeometryUsesOriginalTextWidthPlusPaddingRules() PASSED
+
+ModBrowserLayoutTest > compactViewRetainsThreeColumnsAndSeparatesCogFromToggle() PASSED
+
+ModBrowserLayoutTest > originalIconRectanglesUseHalfTheSourceResourceDimensions() PASSED
+
+ModBrowserLayoutTest > defaultNativeScaleIsTwoPhysicalPixelsPerLogicalUnitAtGuiScaleThree() PASSED
+
+ModBrowserLayoutTest > proportionalScrollbarKeepsThumbAndDragWithinTrack() PASSED
+
+ModBrowserLayoutTest > scrollbarHitsDoNotTriggerCardsAndScrollUsesClampedOffset() PASSED
+
+ModBrowserLayoutTest > invalidViewportStillProducesFinitePositiveTransform() PASSED
+
+ModBrowserLayoutTest > searchNormalizationDoesNotDependOnTheMachinesLocale() PASSED
+
+ModBrowserLayoutTest > searchFiltersInstalledNamesAndKeywords(String, boolean) > [1] FPS, true PASSED
+
+ModBrowserLayoutTest > searchFiltersInstalledNamesAndKeywords(String, boolean) > [2] fPs, true PASSED
+
+ModBrowserLayoutTest > searchFiltersInstalledNamesAndKeywords(String, boolean) > [3] fps counter, true PASSED
+
+ModBrowserLayoutTest > searchFiltersInstalledNamesAndKeywords(String, boolean) > [4] frames per second, true PASSED
+
+ModBrowserLayoutTest > searchFiltersInstalledNamesAndKeywords(String, boolean) > [5] framerate, true PASSED
+
+ModBrowserLayoutTest > searchFiltersInstalledNamesAndKeywords(String, boolean) > [6] F-P-S, true PASSED
+
+ModBrowserLayoutTest > searchFiltersInstalledNamesAndKeywords(String, boolean) > [7] Fс╣ФS, true PASSED
+
+ModBrowserLayoutTest > searchFiltersInstalledNamesAndKeywords(String, boolean) > [8] coordinates, false PASSED
+
+ModBrowserLayoutTest > searchFiltersInstalledNamesAndKeywords(String, boolean) > [9] waypoints, false PASSED
+
+ModBrowserLayoutTest > searchFiltersInstalledNamesAndKeywords(String, boolean) > [10] fps.not-installed, false PASSED
+
+ModBrowserLayoutTest > everyPublicBrowserActionUsesTheSameTransformedHitboxes() PASSED
+
+ModBrowserLayoutTest > scrollExtentUsesActualViewAndOnlyOccupiedRows() PASSED
+
+ModBrowserLayoutTest > sortModesFollowSourceEnumOrderAndWrapInBothDirections() PASSED
+
+ModBrowserLayoutTest > customPositionsApplyOnlyWithNoCategoryOrSearchFilter() PASSED
+
+ModBrowserLayoutTest > viewportFitKeepsAspectRatioBorderAndInverseHitCoordinates(double, double, double) > [1] 1920, 1080, 2 PASSED
+
+ModBrowserLayoutTest > viewportFitKeepsAspectRatioBorderAndInverseHitCoordinates(double, double, double) > [2] 320, 180, 1 PASSED
+
+ModBrowserLayoutTest > viewportFitKeepsAspectRatioBorderAndInverseHitCoordinates(double, double, double) > [3] 100, 700, 1 PASSED
+
+ModBrowserLayoutTest > viewportFitKeepsAspectRatioBorderAndInverseHitCoordinates(double, double, double) > [4] 1000, 120, 1 PASSED
+
+ModBrowserLayoutTest > viewportFitKeepsAspectRatioBorderAndInverseHitCoordinates(double, double, double) > [5] 1, 1, 1 PASSED
+
+ModBrowserLayoutTest > cardsOutsideTheViewportAreNotClickableUntilScrolledIntoIt() PASSED
+
+ModBrowserLayoutTest > scalarHudCardsParticipateInSearchAndLiveCardHits() PASSED
+
+ModBrowserLayoutTest > onlyInstalledFpsIsAdvertisedAndItsEnabledStateIsLive() PASSED
+
+ModBrowserMetadataTest > dimensionsReportActualPngSizeAndHalfScaleDrawSize() PASSED
+
+ModBrowserMetadataTest > sourceCategoriesReplaceConvenienceLabelsAndCanBeEmpty() PASSED
+
+ModBrowserMetadataTest > filteringEnrichesOnlySuppliedInstalledCardsAndKeepsLiveState() PASSED
+
+ModBrowserMetadataTest > absentOriginalResourcesHaveNoSubstituteIcon() PASSED
+
+ModBrowserMetadataTest > eachInstalledSourceModuleGetsItsOwnResourceAndArmorKeepsItsSourceSpelling() PASSED
+
+ModBrowserPreferencesTest > mergeIsDetachedAndRoundTripsOnlyExplicitModificationTimes() PASSED
+
+ModBrowserPreferencesTest > malformedFieldsFallBackIndividuallyWithoutInventingTimesOrModuleIds() PASSED
+
+ModBrowserPreferencesTest > corruptDocumentOrNamespaceIsNeverOverwritten() PASSED
+
+ModBrowserPreferencesTest > saveReloadsLatestFileAndPreservesAllUnrelatedSectionsAndUnknownNamespaceKeys() PASSED
+
+ModBrowserPreferencesTest > viewSortAndCategoryChangesResetScrollAndRetainOrderingAndTimestamps() PASSED
+
+ModBrowserPreferencesTest > missingStateUsesRecoveredLargeCardsAndCustomSortDefaults() PASSED
+
+NativeCoordinatesSettingsTest > staticChromaMetadataIsAcceptedAndAnimatedSettingsAreExplicitlyUnavailable() PASSED
+
+NativeCoordinatesSettingsTest > invalidHexCannotBecomeAPatch() PASSED
+
+NativeCoordinatesSettingsTest > allTransactionsRoundTripThroughTheExistingConfigStoreWithoutSchemaAdditions(Path) PASSED
+
+NativeCoordinatesSettingsTest > numberMetadataContainsProvenSourceLimitsWithoutASliderStep(String, double, double) > [1] scale, 0.25, 5 PASSED
+
+NativeCoordinatesSettingsTest > numberMetadataContainsProvenSourceLimitsWithoutASliderStep(String, double, double) > [2] borderThickness, 0.5, 3 PASSED
+
+NativeCoordinatesSettingsTest > typedAccessRejectsEveryWrongKind() PASSED
+
+NativeCoordinatesSettingsTest > copyRepairsNonfiniteStoredNumbersWithoutChangingTheSource(double) > [1] NaN PASSED
+
+NativeCoordinatesSettingsTest > copyRepairsNonfiniteStoredNumbersWithoutChangingTheSource(double) > [2] Infinity PASSED
+
+NativeCoordinatesSettingsTest > copyRepairsNonfiniteStoredNumbersWithoutChangingTheSource(double) > [3] -Infinity PASSED
+
+NativeCoordinatesSettingsTest > typedDefaultValuesMatchTheReadableDeclarationsAndCurrentSchema() PASSED
+
+NativeCoordinatesSettingsTest > allElevenConfigIdsAppearOnceInDeclarationOrderRatherThanGuiOrder() PASSED
+
+NativeCoordinatesSettingsTest > unknownIdsAreRejectedByAllAccessorsAndTransactions(String) > [1] null PASSED
+
+NativeCoordinatesSettingsTest > unknownIdsAreRejectedByAllAccessorsAndTransactions(String) > [2]  PASSED
+
+NativeCoordinatesSettingsTest > unknownIdsAreRejectedByAllAccessorsAndTransactions(String) > [3] unknown PASSED
+
+NativeCoordinatesSettingsTest > unknownIdsAreRejectedByAllAccessorsAndTransactions(String) > [4] Scale PASSED
+
+NativeCoordinatesSettingsTest > unknownIdsAreRejectedByAllAccessorsAndTransactions(String) > [5] text-shadow PASSED
+
+NativeCoordinatesSettingsTest > unknownIdsAreRejectedByAllAccessorsAndTransactions(String) > [6] textshadow PASSED
+
+NativeCoordinatesSettingsTest > unknownIdsAreRejectedByAllAccessorsAndTransactions(String) > [7] x PASSED
+
+NativeCoordinatesSettingsTest > unknownIdsAreRejectedByAllAccessorsAndTransactions(String) > [8] y PASSED
+
+NativeCoordinatesSettingsTest > unknownIdsAreRejectedByAllAccessorsAndTransactions(String) > [9] mode PASSED
+
+NativeCoordinatesSettingsTest > unknownIdsAreRejectedByAllAccessorsAndTransactions(String) > [10] copyCoords PASSED
+
+NativeCoordinatesSettingsTest > unknownIdsAreRejectedByAllAccessorsAndTransactions(String) > [11] biome PASSED
+
+NativeCoordinatesSettingsTest > booleanTransactionsReadLiveValuesAndPreserveEveryOtherField(String) > [1] enabled PASSED
+
+NativeCoordinatesSettingsTest > booleanTransactionsReadLiveValuesAndPreserveEveryOtherField(String) > [2] textShadow PASSED
+
+NativeCoordinatesSettingsTest > booleanTransactionsReadLiveValuesAndPreserveEveryOtherField(String) > [3] showWhileTyping PASSED
+
+NativeCoordinatesSettingsTest > booleanTransactionsReadLiveValuesAndPreserveEveryOtherField(String) > [4] background PASSED
+
+NativeCoordinatesSettingsTest > booleanTransactionsReadLiveValuesAndPreserveEveryOtherField(String) > [5] border PASSED
+
+NativeCoordinatesSettingsTest > booleanTransactionsReadLiveValuesAndPreserveEveryOtherField(String) > [6] decimalCoordinates PASSED
+
+NativeCoordinatesSettingsTest > booleanTransactionsReadLiveValuesAndPreserveEveryOtherField(String) > [7] moveChildrenIndividually PASSED
+
+NativeCoordinatesSettingsTest > partialColorPatchesRetainUnspecifiedComponentsAndRoundOpacityLikeFps() PASSED
+
+NativeCoordinatesSettingsTest > directNumbersPreserveOffStepValuesWithExistingDoubleOrFloatStorage(String, String) > [1] scale, 1.23456789 PASSED
+
+NativeCoordinatesSettingsTest > directNumbersPreserveOffStepValuesWithExistingDoubleOrFloatStorage(String, String) > [2] scale, 4.999999 PASSED
+
+NativeCoordinatesSettingsTest > directNumbersPreserveOffStepValuesWithExistingDoubleOrFloatStorage(String, String) > [3] borderThickness, 1.23456789 PASSED
+
+NativeCoordinatesSettingsTest > directNumbersPreserveOffStepValuesWithExistingDoubleOrFloatStorage(String, String) > [4] borderThickness, 2.999999 PASSED
+
+NativeCoordinatesSettingsTest > hexPatchesKeepPackedArgbOrderingAndMatchThePublicFpsApi(String) > [1] backgroundColor PASSED
+
+NativeCoordinatesSettingsTest > hexPatchesKeepPackedArgbOrderingAndMatchThePublicFpsApi(String) > [2] borderColor PASSED
+
+NativeCoordinatesSettingsTest > copyingAndSuccessfulTransactionsNormalizeOnlyTheDetachedCandidate() PASSED
+
+NativeCoordinatesSettingsTest > finiteNumericPatchesClampBeforeStorageWithoutFloatOverflow(String, String, double) > [1] scale, -100, 0.25 PASSED
+
+NativeCoordinatesSettingsTest > finiteNumericPatchesClampBeforeStorageWithoutFloatOverflow(String, String, double) > [2] scale, 0.25, 0.25 PASSED
+
+NativeCoordinatesSettingsTest > finiteNumericPatchesClampBeforeStorageWithoutFloatOverflow(String, String, double) > [3] scale, 5, 5 PASSED
+
+NativeCoordinatesSettingsTest > finiteNumericPatchesClampBeforeStorageWithoutFloatOverflow(String, String, double) > [4] scale, 100, 5 PASSED
+
+NativeCoordinatesSettingsTest > finiteNumericPatchesClampBeforeStorageWithoutFloatOverflow(String, String, double) > [5] scale, 1.7976931348623157e308, 5 PASSED
+
+NativeCoordinatesSettingsTest > finiteNumericPatchesClampBeforeStorageWithoutFloatOverflow(String, String, double) > [6] borderThickness, -100, 0.5 PASSED
+
+NativeCoordinatesSettingsTest > finiteNumericPatchesClampBeforeStorageWithoutFloatOverflow(String, String, double) > [7] borderThickness, 0.5, 0.5 PASSED
+
+NativeCoordinatesSettingsTest > finiteNumericPatchesClampBeforeStorageWithoutFloatOverflow(String, String, double) > [8] borderThickness, 3, 3 PASSED
+
+NativeCoordinatesSettingsTest > finiteNumericPatchesClampBeforeStorageWithoutFloatOverflow(String, String, double) > [9] borderThickness, 100, 3 PASSED
+
+NativeCoordinatesSettingsTest > finiteNumericPatchesClampBeforeStorageWithoutFloatOverflow(String, String, double) > [10] borderThickness, 1.7976931348623157e308, 3 PASSED
+
+NativeCoordinatesSettingsTest > finiteNumericPatchesClampBeforeStorageWithoutFloatOverflow(String, String, double) > [11] borderThickness, -1.7976931348623157e308, 0.5 PASSED
+
+NativeCoordinatesSettingsTest > resettingEveryIdUsesItsCurrentSchemaDefaultAndPreservesOtherFields() PASSED
+
+NativeCoordinatesSettingsTest > hsvConversionCoversAllSixSectorsAndTheHueWrap(double, String) > [1] 0, FFFF0000 PASSED
+
+NativeCoordinatesSettingsTest > hsvConversionCoversAllSixSectorsAndTheHueWrap(double, String) > [2] 0.16666666666666666, FFFFFF00 PASSED
+
+NativeCoordinatesSettingsTest > hsvConversionCoversAllSixSectorsAndTheHueWrap(double, String) > [3] 0.3333333333333333, FF00FF00 PASSED
+
+NativeCoordinatesSettingsTest > hsvConversionCoversAllSixSectorsAndTheHueWrap(double, String) > [4] 0.5, FF00FFFF PASSED
+
+NativeCoordinatesSettingsTest > hsvConversionCoversAllSixSectorsAndTheHueWrap(double, String) > [5] 0.6666666666666666, FF0000FF PASSED
+
+NativeCoordinatesSettingsTest > hsvConversionCoversAllSixSectorsAndTheHueWrap(double, String) > [6] 0.8333333333333334, FFFF00FF PASSED
+
+NativeCoordinatesSettingsTest > hsvConversionCoversAllSixSectorsAndTheHueWrap(double, String) > [7] 1, FFFF0000 PASSED
+
+NativeCoordinatesSettingsTest > invalidBooleanNumericAndColorPatchesAreRejectedTransactionally() PASSED
+
+NativeCoordinatesSettingsTest > queryFilteringUsesNativeNormalizationAndKeepsDeclarationOrder() PASSED
+
+NativeCoordinatesSettingsTest > rejectedTransactionsDoNotNormalizeInvalidCallerStateEither() PASSED
+
+NativeCoordinatesSettingsTest > copyIsDetachedAndPreservesAllElevenFields() PASSED
+
+NativeFpsSettingsLayoutTest > filteredAndCollapsedDescendantsCannotReceiveOldRowOrPickerHits() PASSED
+
+NativeFpsSettingsLayoutTest > anOverwideFontMetricStillLeavesSafePositiveSliderTravel() PASSED
+
+NativeFpsSettingsLayoutTest > plainBooleanUsesItsWholeHalfWidthAndGroupToggleAndExpansionAreSeparateActions() PASSED
+
+NativeFpsSettingsLayoutTest > fixedHeaderDescriptionAndViewportKeepConfirmedGeometry() PASSED
+
+NativeFpsSettingsLayoutTest > fpsAnyFlagsPreserveTheSourcesAsymmetricStaticConditions(boolean, boolean, boolean) > [1] true, true, true PASSED
+
+NativeFpsSettingsLayoutTest > fpsAnyFlagsPreserveTheSourcesAsymmetricStaticConditions(boolean, boolean, boolean) > [2] true, true, false PASSED
+
+NativeFpsSettingsLayoutTest > fpsAnyFlagsPreserveTheSourcesAsymmetricStaticConditions(boolean, boolean, boolean) > [3] true, false, true PASSED
+
+NativeFpsSettingsLayoutTest > fpsAnyFlagsPreserveTheSourcesAsymmetricStaticConditions(boolean, boolean, boolean) > [4] true, false, false PASSED
+
+NativeFpsSettingsLayoutTest > fpsAnyFlagsPreserveTheSourcesAsymmetricStaticConditions(boolean, boolean, boolean) > [5] false, true, true PASSED
+
+NativeFpsSettingsLayoutTest > fpsAnyFlagsPreserveTheSourcesAsymmetricStaticConditions(boolean, boolean, boolean) > [6] false, true, false PASSED
+
+NativeFpsSettingsLayoutTest > fpsAnyFlagsPreserveTheSourcesAsymmetricStaticConditions(boolean, boolean, boolean) > [7] false, false, true PASSED
+
+NativeFpsSettingsLayoutTest > fpsAnyFlagsPreserveTheSourcesAsymmetricStaticConditions(boolean, boolean, boolean) > [8] false, false, false PASSED
+
+NativeFpsSettingsLayoutTest > collapsingFilteringAndChangingVisibilityReclampOldScrollAndThumb() PASSED
+
+NativeFpsSettingsLayoutTest > defaultPageHasSourceOrderCategoriesAndCollapsedBackgroundInsteadOfLocalEditorFields() PASSED
+
+NativeFpsSettingsLayoutTest > layoutIsASnapshotOfMutableSettingsAndExpansionInput() PASSED
+
+NativeFpsSettingsLayoutTest > scrollingMovesRowsGroupsSectionsAndPickerPartsTogetherButLeavesHeaderAndClipFixed() PASSED
+
+NativeFpsSettingsLayoutTest > nativeColorHeadersAndEightyUnitPickersUseOriginalOffsetsAndTwelvePresetHits(String) > [1] textColor PASSED
+
+NativeFpsSettingsLayoutTest > nativeColorHeadersAndEightyUnitPickersUseOriginalOffsetsAndTwelvePresetHits(String) > [2] bracketColor PASSED
+
+NativeFpsSettingsLayoutTest > nativeColorHeadersAndEightyUnitPickersUseOriginalOffsetsAndTwelvePresetHits(String) > [3] backgroundColor PASSED
+
+NativeFpsSettingsLayoutTest > nativeColorHeadersAndEightyUnitPickersUseOriginalOffsetsAndTwelvePresetHits(String) > [4] borderColor PASSED
+
+NativeFpsSettingsLayoutTest > fixedHeaderWinsAndTopClipRejectsHiddenGroupHeadersAndPartialBooleanControls() PASSED
+
+NativeFpsSettingsLayoutTest > expandedGroupsFlushOddTogglesAndUseLiteralNestedOffsetsAndComputedHeights() PASSED
+
+NativeFpsSettingsLayoutTest > transformedAndTinyViewportsUseTheBrowserInverseForGroupsSlidersColorsAndPresets(double, double, double) > [1] 1920, 1080, 2 PASSED
+
+NativeFpsSettingsLayoutTest > transformedAndTinyViewportsUseTheBrowserInverseForGroupsSlidersColorsAndPresets(double, double, double) > [2] 320, 180, 1 PASSED
+
+NativeFpsSettingsLayoutTest > transformedAndTinyViewportsUseTheBrowserInverseForGroupsSlidersColorsAndPresets(double, double, double) > [3] 100, 700, 1 PASSED
+
+NativeFpsSettingsLayoutTest > transformedAndTinyViewportsUseTheBrowserInverseForGroupsSlidersColorsAndPresets(double, double, double) > [4] 1000, 120, 1 PASSED
+
+NativeFpsSettingsLayoutTest > transformedAndTinyViewportsUseTheBrowserInverseForGroupsSlidersColorsAndPresets(double, double, double) > [5] 1, 1, 1 PASSED
+
+NativeFpsSettingsLayoutTest > transformedAndTinyViewportsUseTheBrowserInverseForGroupsSlidersColorsAndPresets(double, double, double) > [6] 0.01, 0.01, 1 PASSED
+
+NativeFpsSettingsLayoutTest > transformedAndTinyViewportsUseTheBrowserInverseForGroupsSlidersColorsAndPresets(double, double, double) > [7] 480, 300, 0.666666666666667 PASSED
+
+NativeFpsSettingsLayoutTest > searchKeepsAncestorsExpandsRelevantGroupsAndOnlyKeepsNonemptySections() PASSED
+
+NativeFpsSettingsLayoutTest > measuredLabelsPositionSliderCenterTravelWhileNumericParentKeepsItsExtraEightUnits(double, double, double) > [1] 40, 250.666666666667, 190.666666666667 PASSED
+
+NativeFpsSettingsLayoutTest > measuredLabelsPositionSliderCenterTravelWhileNumericParentKeepsItsExtraEightUnits(double, double, double) > [2] 150, 296.666666666667, 134.666666666667 PASSED
+
+NativeFpsSettingsLayoutTest > colorExpansionAddsOnlySixtySixAndClosedOrUnavailablePickersHaveNoHitRegions() PASSED
+
+NativeFpsSettingsLayoutTest > bottomClipAppliesToAllPickerPartsPresetsAndOffscreenRows() PASSED
+
+NativeFpsSettingsLayoutTest > numericValueHitWidthMeasuresTheCurrentValueAndClampsToSourceLimits(double, double) > [1] 0, 16 PASSED
+
+NativeFpsSettingsLayoutTest > numericValueHitWidthMeasuresTheCurrentValueAndClampsToSourceLimits(double, double) > [2] 9, 21 PASSED
+
+NativeFpsSettingsLayoutTest > numericValueHitWidthMeasuresTheCurrentValueAndClampsToSourceLimits(double, double) > [3] 100, 60 PASSED
+
+NativeFpsSettingsLayoutTest > scrollClampsAgainstSourcePackedContentHeight(double, double) > [1] -100, 0 PASSED
+
+NativeFpsSettingsLayoutTest > scrollClampsAgainstSourcePackedContentHeight(double, double) > [2] 0, 0 PASSED
+
+NativeFpsSettingsLayoutTest > scrollClampsAgainstSourcePackedContentHeight(double, double) > [3] 17.25, 17.25 PASSED
+
+NativeFpsSettingsLayoutTest > scrollClampsAgainstSourcePackedContentHeight(double, double) > [4] 59, 59 PASSED
+
+NativeFpsSettingsLayoutTest > scrollClampsAgainstSourcePackedContentHeight(double, double) > [5] 60, 59 PASSED
+
+NativeFpsSettingsLayoutTest > scrollClampsAgainstSourcePackedContentHeight(double, double) > [6] 1.7976931348623157E308, 59 PASSED
+
+NativeFpsSettingsLayoutTest > scrollbarThumbIsProportionalAndReachesBothTrackEnds() PASSED
+
+NativeFpsSettingsLayoutTest > backgroundBracketsAndBorderControlVisibilityBeforeSearch(boolean, boolean, boolean) > [1] true, true, true PASSED
+
+NativeFpsSettingsLayoutTest > backgroundBracketsAndBorderControlVisibilityBeforeSearch(boolean, boolean, boolean) > [2] true, true, false PASSED
+
+NativeFpsSettingsLayoutTest > backgroundBracketsAndBorderControlVisibilityBeforeSearch(boolean, boolean, boolean) > [3] true, false, true PASSED
+
+NativeFpsSettingsLayoutTest > backgroundBracketsAndBorderControlVisibilityBeforeSearch(boolean, boolean, boolean) > [4] true, false, false PASSED
+
+NativeFpsSettingsLayoutTest > backgroundBracketsAndBorderControlVisibilityBeforeSearch(boolean, boolean, boolean) > [5] false, true, true PASSED
+
+NativeFpsSettingsLayoutTest > backgroundBracketsAndBorderControlVisibilityBeforeSearch(boolean, boolean, boolean) > [6] false, true, false PASSED
+
+NativeFpsSettingsLayoutTest > backgroundBracketsAndBorderControlVisibilityBeforeSearch(boolean, boolean, boolean) > [7] false, false, true PASSED
+
+NativeFpsSettingsLayoutTest > backgroundBracketsAndBorderControlVisibilityBeforeSearch(boolean, boolean, boolean) > [8] false, false, false PASSED
+
+NativeFpsSettingsLayoutTest > nonfiniteScrollAndPointerCoordinatesCannotCreateInvalidGeometryOrActions(double) > [1] NaN PASSED
+
+NativeFpsSettingsLayoutTest > nonfiniteScrollAndPointerCoordinatesCannotCreateInvalidGeometryOrActions(double) > [2] Infinity PASSED
+
+NativeFpsSettingsLayoutTest > nonfiniteScrollAndPointerCoordinatesCannotCreateInvalidGeometryOrActions(double) > [3] -Infinity PASSED
+
+NativeFpsSettingsTest > invalidHexCannotBecomeAColorPatch() PASSED
+
+NativeFpsSettingsTest > allEighteenExistingSettingsAppearOnceInNativeOrder() PASSED
+
+NativeFpsSettingsTest > updatesRetainExistingNormalization(String, String, double) > [1] scale, -100, 0.25 PASSED
+
+NativeFpsSettingsTest > updatesRetainExistingNormalization(String, String, double) > [2] scale, 100, 5 PASSED
+
+NativeFpsSettingsTest > updatesRetainExistingNormalization(String, String, double) > [3] backgroundWidth, 4, 50 PASSED
+
+NativeFpsSettingsTest > updatesRetainExistingNormalization(String, String, double) > [4] backgroundWidth, 100, 62 PASSED
+
+NativeFpsSettingsTest > updatesRetainExistingNormalization(String, String, double) > [5] backgroundHeight, 0, 10 PASSED
+
+NativeFpsSettingsTest > updatesRetainExistingNormalization(String, String, double) > [6] backgroundHeight, 100, 22 PASSED
+
+NativeFpsSettingsTest > updatesRetainExistingNormalization(String, String, double) > [7] borderThickness, -1, 0.5 PASSED
+
+NativeFpsSettingsTest > updatesRetainExistingNormalization(String, String, double) > [8] borderThickness, 10, 3 PASSED
+
+NativeFpsSettingsTest > updatesRetainExistingNormalization(String, String, double) > [9] x, -1, -1 PASSED
+
+NativeFpsSettingsTest > updatesRetainExistingNormalization(String, String, double) > [10] y, -100, -100 PASSED
+
+NativeFpsSettingsTest > resetRestoresEachExistingDefaultAndIgnoresEncodedInputWithoutMutation() PASSED
+
+NativeFpsSettingsTest > unknownIdsAreRejectedByLookupsTypedAccessAndUpdates(String) > [1]  PASSED
+
+NativeFpsSettingsTest > unknownIdsAreRejectedByLookupsTypedAccessAndUpdates(String) > [2] zoom PASSED
+
+NativeFpsSettingsTest > unknownIdsAreRejectedByLookupsTypedAccessAndUpdates(String) > [3] unknown PASSED
+
+NativeFpsSettingsTest > unknownIdsAreRejectedByLookupsTypedAccessAndUpdates(String) > [4] Scale PASSED
+
+NativeFpsSettingsTest > unknownIdsAreRejectedByLookupsTypedAccessAndUpdates(String) > [5] textcolor PASSED
+
+NativeFpsSettingsTest > sliderMetadataMatchesTheExistingModelExactly(String, double, double, double) > [1] scale, 0.25, 5, 0.05 PASSED
+
+NativeFpsSettingsTest > sliderMetadataMatchesTheExistingModelExactly(String, double, double, double) > [2] backgroundWidth, 50, 62, 1 PASSED
+
+NativeFpsSettingsTest > sliderMetadataMatchesTheExistingModelExactly(String, double, double, double) > [3] backgroundHeight, 10, 22, 1 PASSED
+
+NativeFpsSettingsTest > sliderMetadataMatchesTheExistingModelExactly(String, double, double, double) > [4] borderThickness, 0.5, 3, 0.5 PASSED
+
+NativeFpsSettingsTest > sliderMetadataMatchesTheExistingModelExactly(String, double, double, double) > [5] x, 0, 4096, 1 PASSED
+
+NativeFpsSettingsTest > sliderMetadataMatchesTheExistingModelExactly(String, double, double, double) > [6] y, 0, 4096, 1 PASSED
+
+NativeFpsSettingsTest > colorUpdatesKeepExistingHsvOpacityAndStaticChromaSemantics() PASSED
+
+NativeFpsSettingsTest > copyIsDetachedAndUsesExistingNormalizationWithoutMutatingItsSource() PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [1] scale, -100, 0.25 PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [2] scale, 0, 0.25 PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [3] scale, 0.1, 0.75 PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [4] scale, 0.5, 2.65 PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [5] scale, 1, 5 PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [6] scale, 100, 5 PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [7] borderThickness, 0.1, 1 PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [8] borderThickness, 0.5, 2 PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [9] backgroundWidth, 0.125, 52 PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [10] backgroundHeight, 0.125, 12 PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [11] x, 0.0001220703125, 1 PASSED
+
+NativeFpsSettingsTest > sliderEncodingClampsAndRoundsMinRelativeHalfSteps(String, double, String) > [12] y, 0.5001220703125, 2049 PASSED
+
+NativeFpsSettingsTest > typedAccessRejectsEveryWrongKindAndNullLookup() PASSED
+
+NativeFpsSettingsTest > invalidBooleanNumericAndColorUpdatesLeaveCurrentUntouched() PASSED
+
+NativeFpsSettingsTest > booleansUseLiveValuesAndUpdatesLeaveCurrentUntouched(String) > [1] background PASSED
+
+NativeFpsSettingsTest > booleansUseLiveValuesAndUpdatesLeaveCurrentUntouched(String) > [2] textShadow PASSED
+
+NativeFpsSettingsTest > booleansUseLiveValuesAndUpdatesLeaveCurrentUntouched(String) > [3] brackets PASSED
+
+NativeFpsSettingsTest > booleansUseLiveValuesAndUpdatesLeaveCurrentUntouched(String) > [4] reverseOrder PASSED
+
+NativeFpsSettingsTest > booleansUseLiveValuesAndUpdatesLeaveCurrentUntouched(String) > [5] staticBackgroundWidth PASSED
+
+NativeFpsSettingsTest > booleansUseLiveValuesAndUpdatesLeaveCurrentUntouched(String) > [6] staticBackgroundHeight PASSED
+
+NativeFpsSettingsTest > booleansUseLiveValuesAndUpdatesLeaveCurrentUntouched(String) > [7] border PASSED
+
+NativeFpsSettingsTest > booleansUseLiveValuesAndUpdatesLeaveCurrentUntouched(String) > [8] enabled PASSED
+
+NativeFpsSettingsTest > hexPatchesRoundTripAllFourPackedArgbColorsWithoutMutation() PASSED
+
+NativeFpsSettingsTest > searchNormalizesLabelsAndIdsWithoutReorderingMatches() PASSED
+
+NativeFpsSettingsTest > everySliderRoundTripsWithinBoundsAndOnItsStepGrid() PASSED
+
+NativeFpsSettingsTest > directNumericUpdatesPreserveExistingOffStepValuesAndUnboundedPositions(String, String) > [1] scale, 1.234 PASSED
+
+NativeFpsSettingsTest > directNumericUpdatesPreserveExistingOffStepValuesAndUnboundedPositions(String, String) > [2] backgroundWidth, 60 PASSED
+
+NativeFpsSettingsTest > directNumericUpdatesPreserveExistingOffStepValuesAndUnboundedPositions(String, String) > [3] backgroundHeight, 20 PASSED
+
+NativeFpsSettingsTest > directNumericUpdatesPreserveExistingOffStepValuesAndUnboundedPositions(String, String) > [4] borderThickness, 1.25 PASSED
+
+NativeFpsSettingsTest > directNumericUpdatesPreserveExistingOffStepValuesAndUnboundedPositions(String, String) > [5] x, 5000 PASSED
+
+NativeFpsSettingsTest > directNumericUpdatesPreserveExistingOffStepValuesAndUnboundedPositions(String, String) > [6] y, 2147483647 PASSED
+
+NativeFpsSettingsTest > nonfiniteSliderFractionsAreRejected(double) > [1] NaN PASSED
+
+NativeFpsSettingsTest > nonfiniteSliderFractionsAreRejected(double) > [2] Infinity PASSED
+
+NativeFpsSettingsTest > nonfiniteSliderFractionsAreRejected(double) > [3] -Infinity PASSED
+
+NativeModuleSettingsLayoutTest > sliderTrackTravelIncludesKnobRadiusAndRemainsFiniteForExtremeFontMetrics() PASSED
+
+NativeModuleSettingsLayoutTest > keyCaptureAndResetHaveSeparateSourceBoundsAndFollowTheOwnerState() PASSED
+
+NativeModuleSettingsLayoutTest > typedNumbersAndChoicesHaveSeparateInputSemantics() PASSED
+
+NativeModuleSettingsLayoutTest > deeplyNestedPickerControlsStayInsideTheirOwnerAndUseTheVisibleHitGeometry() PASSED
+
+NativeModuleSettingsLayoutTest > everyModulePageUsesTheSameLunarRowsSectionsAndControls() PASSED
+
+NativeModuleSettingsLayoutTest > controlsRemainClickableAcrossViewportAndLogicalCoordinateInputs() PASSED
+
+NativeModuleSettingsLayoutTest > nestedGroupsKeepTheirOwnOriginsAndDoNotOverlapFollowingControls() PASSED
+
+NativeModuleSettingsLayoutTest > structuredGroupsExposeHeadersNestedRowsAndActions() PASSED
+
+NativeModuleSettingsLayoutTest > resetAndDisabledHitsFollowLiveOwnerDefaults() PASSED
+
+NativeModuleSettingsLayoutTest > choiceArrowsHaveSeparateDirectionsAcrossScreenTransforms() PASSED
+
+NativeModuleSettingsLayoutTest > searchOpensNestedMatchesAndDefaultExpandedGroupsCanCollapse() PASSED
+
+NativeModuleSettingsLayoutTest > searchingAGroupOpensEveryDescendantWithoutChangingCollapsedState() PASSED
+
+NativeModuleSettingsLayoutTest > partiallyScrolledPickerClipsHiddenControlsAndPreservesPresetIndices() PASSED
+
+NativeModuleSettingsLayoutTest > searchAndScrollRemainClippedToTheFixedLunarViewport() PASSED
+
+NativeModuleSettingsLayoutTest > nestedTogglePairsSkipHiddenItemsAndFlushBeforeFullWidthControls() PASSED
+
+NativeModuleSettingsLayoutTest > searchedGroupBoundsContainExactlyTheFilteredChildren() PASSED
+
+NativeModuleSettingsLayoutTest > hiddenAncestorsAreNeverTraversedAndEmptyCategoriesLeaveNoHeadingOrScroll() PASSED
+
+NativeModuleSettingsLayoutTest > visibilityPredicatesAlsoApplyToTheFlatFallback() PASSED
+
+ProductionRefmapTest > clientMixinConfigurationReferencesGeneratedProductionMapping() PASSED
+
+SettingsColorCodecTest > hsvAndOpacityEditsRetainOtherComponents() PASSED
+
+SettingsColorCodecTest > hexKeepsExplicitAlphaAndRgbBecomesOpaque() PASSED
+
+SettingsColorCodecTest > invalidInputCannotTurnIntoAnUnintendedColor() PASSED
+
+SourceDerivedModuleCatalogTest > lightingKeepsExactApolloDefaultsAndBounds() PASSED
+
+SourceDerivedModuleCatalogTest > firstBatchContainsOnlyTheFiveSelectedNonServerModules() PASSED
+
+SourceDerivedModuleCatalogTest > hitboxPreservesTheSourceEntityFamiliesAndLineRanges() PASSED
+
+SourceDerivedModuleCatalogTest > chunkBordersAndCooldownColorsKeepPackedArgbDefaults() PASSED
+
+SourceDerivedModuleCatalogTest > everyBatchModuleUsesTheExactApolloNodeIds() PASSED
+
+SourceDerivedModuleCatalogTest > deprecatedCrosshairOptionsRemainMarkedInsteadOfBeingDropped() PASSED
+
+UiStateStoreTest > staleWebSnapshotsPreserveSuccessiveNativeUpdates() PASSED
+
+UiStateStoreTest > invalidExistingFileIsLeftByteExact() PASSED
+
+UiStateStoreTest > explicitRemovalsDoNotRemoveFieldsAddedByAnotherOwner() PASSED
+
+WebFrameColorsTest > roundedAntialiasedChannelsNeverOverflow() PASSED
+
+WebFrameColorsTest > transparentAndOpaquePixelsRemainCorrect() PASSED
+
+WebFrameColorsTest > originalNativeHalfAlphaBlueDoesNotBecomeDarkFringedOrRed() PASSED
+
+WebWaypointsTest > originalPayloadHasRealEntriesGroupsPlayerAndNestedPickerOptions() PASSED
+
+WebWaypointsTest > externalImportSearchPublishesRecoveredDecoderResultsWithoutAddingUntilSelectionSave() PASSED
+
+WebWaypointsTest > saveUsesCatalogDraftAndRetainsOriginalIdentityAndUnsupportedMetadata() PASSED
+
+WebWaypointsTest > routeBootstrapAndEscapePreserveStandaloneParentEvenAtTitleScreen() PASSED
+
+WebWaypointsTest > originalJniProviderReturnsColorAndPublishesRealSavedData() PASSED
+
+WebWaypointsTest > importPreviewIsDetachedAndSelectionRetainsGroupsDimensionsAndConnectionIdentity() PASSED
+
+WebWaypointsTest > canceledCatalogDraftNeverChangesManagerAndCreatingUsesRealHostAdd() PASSED
+
+WebWaypointsTest > groupsKeepIdentityAndCanBeRemovedWithoutRemovingMembers() PASSED
+
+WebWaypointsTest > invalidAndServerControlledSavesLeaveLiveObjectsUnchanged() PASSED
+
+WebWaypointsTest > failedStandaloneSaveDoesNotRunItsImmediateCloseCallback() PASSED
+
+Batch02ConfigStoresTest > freelookRoundTripKeepsRecoveredDefaults() PASSED
+
+Batch02ConfigStoresTest > weatherchangerClampsRecoveredRanges() PASSED
+
+Batch02ConfigStoresTest > nickhiderRecoversWithDefaultsAfterCorruptFile() PASSED
+
+Batch02ConfigStoresTest > togglesneakNormalizesFlyBoostAmountIntoOwnerRange() PASSED
+
+SimpleModulesTest > storeCreatesDefaultsRoundTripsAndQuarantinesInvalidJson(Path) PASSED
+
+SimpleModulesTest > hurtCamMultiplierFollowsTheModuleOptions() PASSED
+
+SimpleModulesTest > damageTintInvertsTheScaledColourBelowTheThreshold() PASSED
+
+SimpleModulesTest > heartbeatRepeatsByHealthAndOnlySoundsAtLowHealth() PASSED
+
+ChunkBordersGeometryTest > outerCornersArePostsOfTheEightNeighbourChunks() PASSED
+
+ChunkBordersGeometryTest > innerCornersAreTheCurrentChunkPostsWithoutASplitOutsideTheBuildRange() PASSED
+
+ChunkBordersGeometryTest > gridHasEdgeVerticalsAtHalfGridSizeAndRingsColouredAtChunkHeights() PASSED
+
+CooldownRenderPlanTest > circleAndTextPositionsMatchEachTextPosition() PASSED
+
+CooldownRenderPlanTest > entriesDrawInHashMapOrder() PASSED
+
+CooldownRenderPlanTest > slotsFollowTheOwnerSizesAndGaps() PASSED
+
+CooldownStoreTest > fallbackMapContainsCombatTagAndEnderPearlOnlyWhenSelected() PASSED
+
+CooldownStoreTest > messageEntriesReplaceRemoveResetAndExpire() PASSED
+
+CrosshairBitmapGeneratorTest > customUsesNative37BitmapAndOutlineIs975Pixels() PASSED
+
+CrosshairBitmapGeneratorTest > simpleUsesNative111BitmapAndExactDefaultPixels() PASSED
+
+CrosshairLegacyMigrationAdapterTest > migratesLegacySizeThicknessColorAndCustomBitmap() PASSED
+
+CrosshairLegacyMigrationAdapterTest > dynamicColorSplitsFriendlyAndEnemyChildrenAndDropsTheirColorsFromNormal() PASSED
+
+CrosshairPresetsTest > childSelectionFollowsLunarTargetRules() PASSED
+
+CrosshairPresetsTest > everyPresetDecodesAndSurvivesARoundTrip() PASSED
+
+CrosshairPresetsTest > bannedDesignsMatchWithinThreeCells() PASSED
+
+CrosshairPresetsTest > malformedStringsDecodeToNull() PASSED
+
+CrosshairPresetsTest > encodeUsesTheSmallestCenteredOddOrEvenSquare() PASSED
+
+FreelookCameraTest > normalizeYawWrapsIntoHalfOpenCircle() PASSED
+
+FreelookCameraTest > mouseIgnoredWhenInactive() PASSED
+
+FreelookCameraTest > mouseAppliesOwnerDivisionAndDefaultSigns() PASSED
+
+FreelookCameraTest > parseFallsBackToOwnerDefaultMode() PASSED
+
+FreelookCameraTest > mouseClampsPitchAndNormalizesYaw() PASSED
+
+FreelookCameraTest > mouseInvertFlagsFlipDeltaSigns() PASSED
+
+FreelookCameraTest > startStoresRotationSwitchesPerspectiveAndStopRestores() PASSED
+
+FreelookCameraTest > startRefusesWhileCameraIsFixedToPlayer() PASSED
+
+HitboxDistanceTest > usesInclusiveIntegerBlockCoordinateSquaredDistance() PASSED
+
+HitboxEntityFamilyTest > preservesOwnerFamilyOrderAndNullHandling() PASSED
+
+HitboxLinePatternTest > preservesRecoveredFactorsAndMasks() PASSED
+
+HitboxLinePatternTest > appliesFactorBeforeMaskBitSelection() PASSED
+
+LightingConfigStoreTest > invalidConfigIsQuarantinedAndRestoredToSourceDefaults() PASSED
+
+LightingConfigStoreTest > defaultsRoundTripWithoutGameOptionsGamma() PASSED
+
+LightingGammaTest > disabledHasNoEffectiveGamma() PASSED
+
+LightingGammaTest > boostUsesGammaUnitsWithoutPercentageDivision() PASSED
+
+LightingGammaTest > fullBrightUsesTheExactOwnerOverride() PASSED
+
+LightingSettingsTest > sourceDefaultsAndInclusiveBoundsArePreserved() PASSED
+
+LightingShaderFlowTest > acceptedConfirmationAppliesAndDismissalDisables() PASSED
+
+LightingShaderFlowTest > activeShadersRequireConfirmation() PASSED
+
+TimeChangerCalculatorTest > dayCycleClampsInputAndWrapsAtNativeMaximum() PASSED
+
+TimeChangerCalculatorTest > realTimePreservesNativeLocalClockFormula() PASSED
+
+TimeChangerCalculatorTest > realTimeBranchWinsOverTimePassage() PASSED
+
+TimeChangerCalculatorTest > fixedValueUsesNativeOffsetWithDayBoundaries() PASSED
+
+TimeChangerClientAdapterTest > realTimeIsCachedForThreeAndAHalfSeconds() PASSED
+
+TimeChangerClientAdapterTest > keysStepByOneHundredWithinBoundsAndPassageWraps() PASSED
+
+TimeChangerClientAdapterTest > appliesTheOffsetTimeHorizonAndFogOnlyWithAWorld() PASSED
+
+TimeChangerConfigStoreTest > missingConfigUsesOnlyRecoveredDefaultsAndReadsBackAtomically() PASSED
+
+TimeChangerConfigStoreTest > invalidConfigIsBackedUpBeforeRecoveredDefaults() PASSED
+
+TimeChangerConfigStoreTest > omittedFieldsReadAsTheirSourceDefaults() PASSED
+
+TimeChangerLifecycleTest > clientWorldOnlyAppliesThroughAnAvailableRenderHook() PASSED
+
+TimeChangerLifecycleTest > disablingActiveModuleRestoresOnlyOnNativeResetVersions() PASSED
+
+TimeChangerLifecycleTest > nativeVersionGatesRenderRegistrationAndReset() PASSED
+
+LocalProfilesTest > renameNeverReplacesAnExistingProfile() PASSED
+
+LocalProfilesTest > corruptEnvelopeIsQuarantinedWithoutReturningPayload() PASSED
+
+LocalProfilesTest > refusesProfileDirectorySymlinksWhenSupportedByTheFilesystem() SKIPPED
+
+LocalProfilesTest > rejectsUnstableNamesWithoutCreatingPathsOutsideTheRoot() PASSED
+
+LocalProfilesTest > savesAndLoadsExactOpaqueBytesAndSupportsRenameAndDelete() PASSED
+
+> Task :webModuleSettingsChecks
+WebModuleSettingsContractTest: 44 assertions passed
+
+> Task :processIncludeJars UP-TO-DATE
+Failed to find mixin mappings mixin-map-net.fabricmc.yarn.1_21_4.1.21.4+build.8-v2.main.tiny in task outputs: task 'compileJava' output files
+Failed to find mixin mappings mixin-map-net.fabricmc.yarn.1_21_4.1.21.4+build.8-v2.test.tiny in task outputs: task 'compileTestJava' output files
+
+> Task :remapJar
+Failed to find mixin mappings mixin-map-net.fabricmc.yarn.1_21_4.1.21.4+build.8-v2.main.tiny in task outputs: task 'compileJava' output files
+Failed to find mixin mappings mixin-map-net.fabricmc.yarn.1_21_4.1.21.4+build.8-v2.test.tiny in task outputs: task 'compileTestJava' output files
+
+> Task :bytecodeIndexChecks
+SELF-TEST PASS {"passed": true, "fixture_classes": 7, "fixture_references": 59, "fixture_instructions": 3472, "switch_alignment_cases": 8, "invalid_cases": 17, "cp_tags_exercised": 17, "javap_oracle": true}
+
+> Task :classAnnotationChecks
+self-test passed: checks=552 rejected_malformed=478 unavailable_link_checks=2; javac=21 javap=verified
+fixtures=build/deobfuscation/annotation-self-test/run-* (synthetic sources/classes/JARs only)
+
+> Task :deobfuscationAuditChecks
+DeobfuscationAudit self-test: PASS (16 assertions)
+
+> Task :deobfuscationLinkChecks
+PASS linked 2 module rows; registry-linked=1; verified aliases=3; scanned references=6; core reference rows=1
+PASS linked 2 module rows; registry-linked=1; verified aliases=3; scanned references=6; core reference rows=1
+PASS LinkEvidence offline fixtures: CSV boundaries, exact descriptors, registry operands, unmatched rows, determinism, input preservation, reviewed catalog schema
+
+> Task :deobfuscationReviewChecks
+ReviewResultVerifier self-test: PASS (2 assertions)
+
+> Task :eventRegistrationFlowChecks
+EventRegistrationFlow {"api:FixtureBatch": 1, "api:FixtureBus": 25, "boundary:EXCEPTION_FLOW_UNANALYSED": 1, "classes_attempted": 10, "classes_failed": 0, "exact_callback_arguments": 20, "exact_class_arguments": 19, "exact_priority_arguments": 22, "index_only_unconfirmed_sites": 0, "instructions_decoded": 400, "instructions_with_final_frames": 387, "lambda_metadata_sites": 29, "method:FIXPOINT_COMPLETE": 50, "method:NO_CODE": 1, "method:UNRESOLVED_METHOD": 1, "methods_attempted": 52, "operation:DEFERRED_ADD": 1, "operation:REGISTER": 23, "operation:REGISTER_RUNNABLE": 1, "operation:UNREGISTER": 1, "original_only_sites": 0, "proven_api:FixtureBatch": 1, "proven_api:FixtureBus": 16, "recognized_api_sites": 26, "reference_rows_streamed": 55, "registration_rows": 26, "site:PROVEN_STATIC_ARGUMENT_BINDING": 17, "site:UNRESOLVED_ARGUMENTS": 7, "site:UNRESOLVED_METHOD": 2, "site_reason:CALLBACK:INTERPROCEDURAL_RETURN_UNSUPPORTED": 1, "site_reason:CALLBACK:MERGE_CONFLICT_OR_UNKNOWN": 1, "site_reason:CLASS:EXTERNAL_CLASS_LITERAL": 1, "site_reason:CLASS:FIELD_VALUE_NOT_TRACKED;CALLBACK:FIELD_VALUE_NOT_TRACKED": 1, "site_reason:CLASS:MERGE_CONFLICT_OR_UNKNOWN": 2, "site_reason:CLASS:PARAMETER_VALUE_UNKNOWN;CALLBACK:PARAMETER_VALUE_UNKNOWN": 1, "site_reason:EXCEPTION_FLOW_UNANALYSED": 2, "unresolved_api_candidates": 0}
+EventRegistrationFlow {"api:FixtureBatch": 1, "api:FixtureBus": 25, "boundary:EXCEPTION_FLOW_UNANALYSED": 1, "classes_attempted": 10, "classes_failed": 0, "exact_callback_arguments": 20, "exact_class_arguments": 19, "exact_priority_arguments": 22, "index_only_unconfirmed_sites": 0, "instructions_decoded": 400, "instructions_with_final_frames": 387, "lambda_metadata_sites": 29, "method:FIXPOINT_COMPLETE": 50, "method:NO_CODE": 1, "method:UNRESOLVED_METHOD": 1, "methods_attempted": 52, "operation:DEFERRED_ADD": 1, "operation:REGISTER": 23, "operation:REGISTER_RUNNABLE": 1, "operation:UNREGISTER": 1, "original_only_sites": 0, "proven_api:FixtureBatch": 1, "proven_api:FixtureBus": 16, "recognized_api_sites": 26, "reference_rows_streamed": 55, "registration_rows": 26, "site:PROVEN_STATIC_ARGUMENT_BINDING": 17, "site:UNRESOLVED_ARGUMENTS": 7, "site:UNRESOLVED_METHOD": 2, "site_reason:CALLBACK:INTERPROCEDURAL_RETURN_UNSUPPORTED": 1, "site_reason:CALLBACK:MERGE_CONFLICT_OR_UNKNOWN": 1, "site_reason:CLASS:EXTERNAL_CLASS_LITERAL": 1, "site_reason:CLASS:FIELD_VALUE_NOT_TRACKED;CALLBACK:FIELD_VALUE_NOT_TRACKED": 1, "site_reason:CLASS:MERGE_CONFLICT_OR_UNKNOWN": 2, "site_reason:CLASS:PARAMETER_VALUE_UNKNOWN;CALLBACK:PARAMETER_VALUE_UNKNOWN": 1, "site_reason:EXCEPTION_FLOW_UNANALYSED": 2, "unresolved_api_candidates": 0}
+EventRegistrationFlow {"api:FixtureBatch": 1, "api:FixtureBus": 25, "classes_attempted": 10, "classes_failed": 1, "exact_callback_arguments": 1, "exact_class_arguments": 1, "exact_priority_arguments": 1, "index_only_unconfirmed_sites": 25, "instructions_decoded": 39, "instructions_with_final_frames": 39, "lambda_metadata_sites": 29, "method:CLASS_FAILED": 33, "method:FIXPOINT_COMPLETE": 18, "method:NO_CODE": 1, "methods_attempted": 52, "operation:DEFERRED_ADD": 1, "operation:REGISTER": 23, "operation:REGISTER_RUNNABLE": 1, "operation:UNREGISTER": 1, "original_only_sites": 0, "proven_api:FixtureBus": 1, "recognized_api_sites": 26, "reference_rows_streamed": 55, "registration_rows": 26, "site:CLASS_FAILED": 25, "site:PROVEN_STATIC_ARGUMENT_BINDING": 1, "site_reason:TRUNCATED_CLASS": 25, "unresolved_api_candidates": 0}
+SELF-TEST PASS assertions=341 fixture_sites=26 symlink=UNAVAILABLE
+
+> Task :eventResourceLinkChecks
+PASS EventResourceLinks {annotation_coverage_parsed=9, distinct_event_owners=6, distinct_explicit_resource_owners=1, dynamic_rows_scanned=2, event_kind_ABSTRACT_CLASS=1, event_kind_CONCRETE_CLASS=5, event_owner_reference_sites=2, event_rows=6, event_status_ANNOTATED_EVENT_MARKER_NOT_PROVEN=1, event_status_EXPLICIT_RUNTIME_ANNOTATION_AND_INDEXED_HIERARCHY=1, event_status_INVALID_RESOURCE_CLASS_VALUE=1, event_status_INVISIBLE_NOT_RUNTIME_TRIGGER=1, event_status_MISSING_EXPLICIT_TRIGGER_ANNOTATION=1, event_status_UNANNOTATED_ABSTRACT_MARKER_BASE=1, method_rows_scanned=5, physical_classes_fingerprint_verified=9, reference_rows_scanned=3, resource_method_reference_sites=1, resource_method_status_EXACT_DECLARATION=2, resource_method_status_INDEXED_SUPERCLASS_DECLARATION=2, selected_resource_callback_handles=1}
+PASS EventResourceLinks {annotation_coverage_parsed=9, distinct_event_owners=6, distinct_explicit_resource_owners=1, dynamic_rows_scanned=2, event_kind_ABSTRACT_CLASS=1, event_kind_CONCRETE_CLASS=5, event_owner_reference_sites=2, event_rows=6, event_status_ANNOTATED_EVENT_MARKER_NOT_PROVEN=1, event_status_EXPLICIT_RUNTIME_ANNOTATION_AND_INDEXED_HIERARCHY=1, event_status_INVALID_RESOURCE_CLASS_VALUE=1, event_status_INVISIBLE_NOT_RUNTIME_TRIGGER=1, event_status_MISSING_EXPLICIT_TRIGGER_ANNOTATION=1, event_status_UNANNOTATED_ABSTRACT_MARKER_BASE=1, method_rows_scanned=5, physical_classes_fingerprint_verified=9, reference_rows_scanned=3, resource_method_reference_sites=1, resource_method_status_EXACT_DECLARATION=2, resource_method_status_INDEXED_SUPERCLASS_DECLARATION=2, selected_resource_callback_handles=1}
+PASS EventResourceLinks offline fixtures: 41 checks; annotation visibility, fingerprints, hierarchy, exact members, callbacks, determinism, input preservation, CSV boundaries
+
+> Task :hudOffsetIndexChecks
+SELF_TEST_OK assertions=63 sources=11 modules=8
+
+> Task :lambdaLinkChecks
+NOTE: symlink fixture unavailable on this filesystem/account; hard-link and traversal guards exercised.
+PASS LambdaLinks offline self-test: 606 assertions; sites=39
+
+> Task :memberAnnotationChecks
+self-test passed: checks=251 rejected_malformed=216 unavailable_link_checks=0; javac=21 javap=verified
+fixtures=build/deobfuscation/member-annotation-self-test/run-* (synthetic sources/classes/JARs only)
+
+> Task :moduleBehaviorChecks
+modules=1 methods=1 references=1 source_facts=3 runtime_proof=false
+ModuleBehaviorIndex self-test: PASS (2 assertions)
+
+> Task :moduleInventoryChecks
+PASS 70 offline fixture contracts (AST extraction, expressions, lines, escaping, sorting, registry, malformed/unsupported/duplicate/missing input)
+
+> Task :nativeModuleTraceChecks
+PASS NativeModuleTrace offline self-test: 46 assertions
+
+> Task :productionSmokeChecks
+Production smoke helper self-tests passed (timeout defaults/overrides/bounds, JSON, OS rules, offline checksums/cache preservation, JDK argfile, result evidence, local auth services)
+
+> Task :recoveredClassChecks
+PASS debug attributes ignored
+PASS fixture really changes string CP indices
+PASS resolved CP order and method order
+PASS fixture crosses ldc u1/u2 CP boundary
+PASS ldc widening branch targets switch alignment and stack maps
+PASS changed integer constant rejected
+PASS changed long constant rejected
+PASS floating signed zero bits rejected
+PASS changed string constant rejected
+PASS changed branch rejected
+PASS changed catch rejected
+PASS changed descriptor rejected
+PASS changed access rejected
+PASS changed switch key rejected
+PASS invokedynamic bootstrap and lambda debug pass
+PASS fixture contains bootstrap linkage
+PASS changed bootstrap argument rejected
+PASS annotations and method parameters debug pass
+PASS changed annotation rejected
+PASS dynamic constant resolves with shifted CP
+PASS changed dynamic constant bootstrap argument rejected
+PASS cyclic dynamic constant refused
+PASS unknown attribute refused
+PASS truncated class refused
+PASS preview version refused
+PASS reserved opcode refused
+PASS branch into operand refused
+PASS legacy subroutine refused
+PASS handler into operand refused
+PASS invalid stack map frame refused
+PASS exception handler precedence preserved
+PASS record attribute refused
+PASS directory CLI engine match
+PASS CLI engine mismatch is failure
+PASS missing original retained and fails
+PASS empty selection fails and original-only retained
+PASS unsupported CLI engine result fails
+PASS identical unsupported bytes never bypass parsing
+PASS JAR engine exact scoped match with unparsed original-only
+PASS report survives strict JSON-oriented escaping
+self-test: PASS (40 checks; target classes never loaded or executed)
+
+> Task :sourceRecoveryChecks
+SourceRecovery self-test: PASS (23 assertions)
+
+> Task :validateAccessWidener NO-SOURCE
+
+> Task :webBackendChecks
+PASS: software pixel contract, snapshots, invalid input, GLFW/VK mapping
+ALL REQUESTED CHECKS PASSED
+PASS: native dirty rectangles, stride/readback, snapshots, resize and unchanged frames
+PASS: local documents, URL-escaped fonts, native resources and retained direct buffers
+PASS: original numeric/enum cursor callback and key location/repeat mapping
+PASS: requested WebOSR backend regression checks
+
+> Task :check
+
+> Task :nativeMenuSmoke
+web INFO Constructing renderer
+web INFO Initializing Ultralight v1.4.0 (WebKit 615.1.18.100.1) with the following configuration
+    cache_path: 
+    resource_path_prefix: __webosr_resources/
+    face_winding: CounterClockwise
+    font_hinting: Normal
+    font_gamma: 1.8
+    force_repaint: disabled
+    animation_timer_delay: 16.7 ms
+    scroll_timer_delay: 16.7 ms
+    recycle_delay: 4.0 s
+    memory_cache_size: 64.00 MB
+    page_cache_size: 0 pages
+    override_ram_size: disabled
+    min_large_heap_size: 32.00 MB
+    min_small_heap_size: 1.00 MB
+    num_renderer_threads: 0
+    max_update_time: 5.0 ms
+    bitmap_alignment: 16
+    effect_quality: Medium
+
+web INFO Creating Session with the following configuration:
+    id: 2
+    is_persistent: 1
+    name: default
+    is_default: 1
+    disk_path: default (you can adjust this location in Config::cache_path)
+web INFO Restored signal handlers
+web INFO Creating View with the following configuration:
+    width: 1440
+    height: 900
+    device scale: 1
+    session id: 2
+    is_accelerated: 0
+web INFO Initializing Thread Pool with the following configuration:
+    physical processors (detected): 6
+    num threads: 5
+web DEBUG Attempting to bind to Lunar (attempt #1)
+web DEBUG Lunar found!
+web DEBUG Received feature settings for 1 features
+PASS ORIGINAL HOME, frames=60
+PASS ORIGINAL SETTINGS, frames=514
+
+> Task :deliveryCheckLocalLocker
+PASS LOCKER original-home-locker-button
+WARNING: trying to load platform resource 'missingImage'
+PASS LOCKER original-locker-route
+PASS LOCKER real-cosmetic-9433
+PASS LOCKER real-cosmetic-7249
+PASS LOCKER real-cosmetic-5650
+PASS LOCKER real-cosmetic-5596
+PASS LOCKER real-cosmetic-5594
+PASS LOCKER native-pointer-equip-5594
+PASS LOCKER equipped-persists-after-reopen-5594
+PASS LOCKER native-pointer-unequip-5594
+PASS LOCKER unequip-persists-after-reopen-5594
+PASS LOCKER native-pointer-equip-5596
+PASS LOCKER equipped-persists-after-reopen-5596
+PASS LOCKER native-pointer-unequip-5596
+PASS LOCKER unequip-persists-after-reopen-5596
+PASS LOCKER native-pointer-equip-5650
+PASS LOCKER equipped-persists-after-reopen-5650
+PASS LOCKER native-pointer-unequip-5650
+PASS LOCKER unequip-persists-after-reopen-5650
+PASS LOCKER native-pointer-equip-7249
+PASS LOCKER equipped-persists-after-reopen-7249
+PASS LOCKER native-pointer-unequip-7249
+PASS LOCKER unequip-persists-after-reopen-7249
+PASS LOCKER native-pointer-equip-9433
+PASS LOCKER equipped-persists-after-reopen-9433
+PASS LOCKER native-pointer-unequip-9433
+PASS LOCKER unequip-persists-after-reopen-9433
+PASS LOCKER return-to-original-home
+
+> Task :deliveryCheckNativeImageSource
+PASS ORIGINAL IMAGE SOURCE 11 assertions
+
+> Task :deliveryCheckMarkerWheelDrain
+OFFSCREEN_WHEEL_TRANSPORT polling
+OFFSCREEN_WHEEL_CALLBACK {"session":0,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=0 atBarrier=1 after=1
+PASS OFFSCREEN WHEEL session=0 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":1,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=1 atBarrier=2 after=2
+PASS OFFSCREEN WHEEL session=1 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":2,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=2 atBarrier=3 after=3
+PASS OFFSCREEN WHEEL session=2 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":3,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=3 atBarrier=4 after=4
+PASS OFFSCREEN WHEEL session=3 cancelled=false flag=INTEREST
+OFFSCREEN_WHEEL_CALLBACK {"session":4,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=4 atBarrier=5 after=5
+PASS OFFSCREEN WHEEL session=4 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":5,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=5 atBarrier=6 after=6
+PASS OFFSCREEN WHEEL session=5 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":6,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=6 atBarrier=7 after=7
+PASS OFFSCREEN WHEEL session=6 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":7,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=7 atBarrier=8 after=8
+PASS OFFSCREEN WHEEL session=7 cancelled=false flag=INTEREST
+OFFSCREEN_WHEEL_CALLBACK {"session":8,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=8 atBarrier=9 after=9
+PASS OFFSCREEN WHEEL session=8 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":9,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=9 atBarrier=10 after=10
+PASS OFFSCREEN WHEEL session=9 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":10,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=10 atBarrier=11 after=11
+PASS OFFSCREEN WHEEL session=10 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":11,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=11 atBarrier=12 after=12
+PASS OFFSCREEN WHEEL session=11 cancelled=false flag=INTEREST
+OFFSCREEN_WHEEL_CALLBACK {"session":12,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=12 atBarrier=13 after=13
+PASS OFFSCREEN WHEEL session=12 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":13,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=13 atBarrier=14 after=14
+PASS OFFSCREEN WHEEL session=13 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":14,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=14 atBarrier=15 after=15
+PASS OFFSCREEN WHEEL session=14 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":15,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=15 atBarrier=16 after=16
+PASS OFFSCREEN WHEEL session=15 cancelled=false flag=INTEREST
+OFFSCREEN_WHEEL_CALLBACK {"session":16,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=16 atBarrier=17 after=17
+PASS OFFSCREEN WHEEL session=16 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":17,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=17 atBarrier=18 after=18
+PASS OFFSCREEN WHEEL session=17 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":18,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=18 atBarrier=19 after=19
+PASS OFFSCREEN WHEEL session=18 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":19,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=19 atBarrier=20 after=20
+PASS OFFSCREEN WHEEL session=19 cancelled=false flag=INTEREST
+OFFSCREEN_WHEEL_CALLBACK {"session":20,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=20 atBarrier=21 after=21
+PASS OFFSCREEN WHEEL session=20 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":21,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=21 atBarrier=22 after=22
+PASS OFFSCREEN WHEEL session=21 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":22,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=22 atBarrier=23 after=23
+PASS OFFSCREEN WHEEL session=22 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":23,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=23 atBarrier=24 after=24
+PASS OFFSCREEN WHEEL session=23 cancelled=false flag=INTEREST
+OFFSCREEN_WHEEL_CALLBACK {"session":24,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=24 atBarrier=25 after=25
+PASS OFFSCREEN WHEEL session=24 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":25,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=25 atBarrier=26 after=26
+PASS OFFSCREEN WHEEL session=25 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":26,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=26 atBarrier=27 after=27
+PASS OFFSCREEN WHEEL session=26 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":27,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=27 atBarrier=28 after=28
+PASS OFFSCREEN WHEEL session=27 cancelled=false flag=INTEREST
+OFFSCREEN_WHEEL_CALLBACK {"session":28,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=28 atBarrier=29 after=29
+PASS OFFSCREEN WHEEL session=28 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":29,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=29 atBarrier=30 after=30
+PASS OFFSCREEN WHEEL session=29 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":30,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=30 atBarrier=31 after=31
+PASS OFFSCREEN WHEEL session=30 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":31,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=31 atBarrier=32 after=32
+PASS OFFSCREEN WHEEL session=31 cancelled=false flag=INTEREST
+OFFSCREEN_WHEEL_CALLBACK {"session":32,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=32 atBarrier=33 after=33
+PASS OFFSCREEN WHEEL session=32 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":33,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=33 atBarrier=34 after=34
+PASS OFFSCREEN WHEEL session=33 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":34,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=34 atBarrier=35 after=35
+PASS OFFSCREEN WHEEL session=34 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":35,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=35 atBarrier=36 after=36
+PASS OFFSCREEN WHEEL session=35 cancelled=false flag=INTEREST
+OFFSCREEN_WHEEL_CALLBACK {"session":36,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=36 atBarrier=37 after=37
+PASS OFFSCREEN WHEEL session=36 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":37,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=37 atBarrier=38 after=38
+PASS OFFSCREEN WHEEL session=37 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":38,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=38 atBarrier=39 after=39
+PASS OFFSCREEN WHEEL session=38 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":39,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=39 atBarrier=40 after=40
+PASS OFFSCREEN WHEEL session=39 cancelled=false flag=INTEREST
+OFFSCREEN_WHEEL_CALLBACK {"session":40,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=40 atBarrier=41 after=41
+PASS OFFSCREEN WHEEL session=40 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":41,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=41 atBarrier=42 after=42
+PASS OFFSCREEN WHEEL session=41 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":42,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=42 atBarrier=43 after=43
+PASS OFFSCREEN WHEEL session=42 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":43,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=43 atBarrier=44 after=44
+PASS OFFSCREEN WHEEL session=43 cancelled=false flag=INTEREST
+OFFSCREEN_WHEEL_CALLBACK {"session":44,"active":false,"arguments":["NORMAL",false]}
+OFFSCREEN_WHEEL_DRAIN before=44 atBarrier=45 after=45
+PASS OFFSCREEN WHEEL session=44 cancelled=true flag=NORMAL
+OFFSCREEN_WHEEL_CALLBACK {"session":45,"active":true,"arguments":["DANGER",false]}
+OFFSCREEN_WHEEL_DRAIN before=45 atBarrier=46 after=46
+PASS OFFSCREEN WHEEL session=45 cancelled=false flag=DANGER
+OFFSCREEN_WHEEL_CALLBACK {"session":46,"active":false,"arguments":["INFO",false]}
+OFFSCREEN_WHEEL_DRAIN before=46 atBarrier=47 after=47
+PASS OFFSCREEN WHEEL session=46 cancelled=true flag=INFO
+OFFSCREEN_WHEEL_CALLBACK {"session":47,"active":true,"arguments":["INTEREST",false]}
+OFFSCREEN_WHEEL_DRAIN before=47 atBarrier=48 after=48
+PASS OFFSCREEN WHEEL session=47 cancelled=false flag=INTEREST
+
+> Task :verifyDistribution
+PASS 41 byte-exact recovered shader assets outside native discovery, 3 native shader resources, 3 Minecraft resources retained
+PASS 220 byte-exact original feature and sort icons exposed to the native browser
+PASS byte-exact cosmetic catalog/inventory, 13773 original files + 6493 decoded textures (1737528051 uncompressed bytes), no unrecorded assets
+PASS 15 production mixin configs + refmaps, 162 registered mixin classes
+PASS 48 original panorama faces across eight local texture sets and exact curtain audio
+PASS production entrypoint, client mixin + refmap, fonts, panorama, curtain and byte-exact embedded runtime (954 files)
+SHA-256 ab744f71770e36aa7a908fc755458a652ced116fbaa3b808be17f7790f953afc
+Artifact D:\projects\Lunar-client-crack\fabric-mod\build\libs\render-hud-0.2.7.jar (1698147938 bytes)
+
+[Incubating] Problems report is available at: file:///D:/projects/Lunar-client-crack/fabric-mod/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 15m 24s
+43 actionable tasks: 37 executed, 6 up-to-date
+TAP version 13
+# Subtest: Locker bootstrap preserves original category and control IDs on the first request
+ok 1 - Locker bootstrap preserves original category and control IDs on the first request
+  ---
+  duration_ms: 5.8213
+  type: 'test'
+  ...
+# Subtest: route changes reproject the original Locker settings and restore module composition
+ok 2 - route changes reproject the original Locker settings and restore module composition
+  ---
+  duration_ms: 4.5504
+  type: 'test'
+  ...
+# Subtest: Locker settings mutations retain the original GENERAL transport schema
+ok 3 - Locker settings mutations retain the original GENERAL transport schema
+  ---
+  duration_ms: 2.2082
+  type: 'test'
+  ...
+# Subtest: Locker provider updates stay canonical while the original settings modal is mounted
+ok 4 - Locker provider updates stay canonical while the original settings modal is mounted
+  ---
+  duration_ms: 1.3419
+  type: 'test'
+  ...
+# Subtest: resource references reject traversal and find conditional model keys
+ok 5 - resource references reject traversal and find conditional model keys
+  ---
+  duration_ms: 1.849
+  type: 'test'
+  ...
+# Subtest: selected sources are public asset paths and distinguish icons
+ok 6 - selected sources are public asset paths and distinguish icons
+  ---
+  duration_ms: 0.602
+  type: 'test'
+  ...
+# Subtest: public downloader selects only concrete safe source-indexed asset paths
+ok 7 - public downloader selects only concrete safe source-indexed asset paths
+  ---
+  duration_ms: 0.7603
+  type: 'test'
+  ...
+# Subtest: fixture import resolves actual dependencies, variants and optional frame metadata
+ok 8 - fixture import resolves actual dependencies, variants and optional frame metadata
+  ---
+  duration_ms: 234.9227
+  type: 'test'
+  ...
+# Subtest: public receipt overlay imports verified bytes and rejects tampering
+ok 9 - public receipt overlay imports verified bytes and rejects tampering
+  ---
+  duration_ms: 33.9407
+  type: 'test'
+  ...
+# Subtest: exact palette preserves alpha and hidden RGB, with deterministic pixel hashes
+ok 10 - exact palette preserves alpha and hidden RGB, with deterministic pixel hashes
+  ---
+  duration_ms: 20.7041
+  type: 'test'
+  ...
+# Subtest: more than 256 exact colors never quantizes pixels
+ok 11 - more than 256 exact colors never quantizes pixels
+  ---
+  duration_ms: 5.7415
+  type: 'test'
+  ...
+# Subtest: PNG corruption fails before optimization
+ok 12 - PNG corruption fails before optimization
+  ---
+  duration_ms: 0.9749
+  type: 'test'
+  ...
+# Subtest: WebP container audit detects actual encoded animation
+ok 13 - WebP container audit detects actual encoded animation
+  ---
+  duration_ms: 0.5481
+  type: 'test'
+  ...
+# PASS tooling-only: 120 JS scene expressions parsed, PNG decoded/CRC checked, incomplete evidence and changed identity rejected. No game launched.
+# Subtest: numeric evidence edits accept the original text-widget numeric string schema
+ok 14 - numeric evidence edits accept the original text-widget numeric string schema
+  ---
+  duration_ms: 1.2463
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 653.5626
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.587s
+
+OK

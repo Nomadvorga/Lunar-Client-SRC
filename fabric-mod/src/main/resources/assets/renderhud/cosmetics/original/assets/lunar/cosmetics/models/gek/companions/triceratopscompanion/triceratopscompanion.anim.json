@@ -1,0 +1,220 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"walk": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"position": {
+						"vector": [0, "math.abs(math.cos(q.life_time*300))*0.8 - 0.4", 0]
+					},
+					"rotation": {
+						"vector": [
+							"-1.5+math.cos(q.life_time*300)*1.5",
+							"math.cos(180+q.life_time*300)*1.2",
+							"math.cos(q.life_time*300)*1.2"
+						]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [
+							"math.cos(q.life_time*300)*3",
+							"math.cos(q.life_time*300)*2",
+							0
+						]
+					}
+				},
+				"tail": {
+					"rotation": {
+						"vector": [
+							"math.cos(90+q.life_time*300)*3",
+							"math.cos(90+q.life_time*300)*12",
+							0
+						]
+					}
+				},
+				"front_right_leg": {
+					"rotation": {
+						"vector": [
+							"math.cos(q.life_time*300)*30",
+							0,
+							"math.cos(90+q.life_time*300)*4"
+						]
+					}
+				},
+				"front_left_leg": {
+					"rotation": {
+						"vector": [
+							"math.cos(180+q.life_time*300)*30",
+							0,
+							"-math.cos(90+q.life_time*300)*4"
+						]
+					}
+				},
+				"back_right_leg": {
+					"rotation": {
+						"vector": [
+							"math.cos(180+q.life_time*300)*24",
+							0,
+							"math.cos(270+q.life_time*300)*3"
+						]
+					}
+				},
+				"back_left_leg": {
+					"rotation": {
+						"vector": [
+							"math.cos(q.life_time*300)*24",
+							0,
+							"-math.cos(270+q.life_time*300)*3"
+						]
+					}
+				}
+			}
+		},
+		"idle": {
+			"loop": true,
+			"animation_length": 10,
+			"bones": {
+				"body": {
+					"position": {
+						"vector": [0, "math.cos(q.life_time*180)*0.4", 0]
+					},
+					"scale": {
+						"vector": [
+							"1+math.cos(q.life_time*180)*0.018",
+							"1+math.cos(q.life_time*180)*0.018",
+							"1+math.cos(q.life_time*180)*0.018"
+						]
+					}
+				},
+				"head": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"1.5": {
+							"vector": [0, 0, 0],
+							"easing": "easeInOutQuad"
+						},
+						"2.25": {
+							"vector": [-8, -22, 0],
+							"easing": "easeInOutQuad"
+						},
+						"3.0": {
+							"vector": [4, -22, 0],
+							"easing": "easeInOutQuad"
+						},
+						"4.0": {
+							"vector": [-4, -22, 0],
+							"easing": "easeInOutQuad"
+						},
+						"4.75": {
+							"vector": [0, 22, 0],
+							"easing": "easeInOutQuad"
+						},
+						"5.5": {
+							"vector": [4, 22, 0],
+							"easing": "easeInOutQuad"
+						},
+						"6.5": {
+							"vector": [-4, 22, 0],
+							"easing": "easeInOutQuad"
+						},
+						"7.25": {
+							"vector": [0, 0, 0],
+							"easing": "easeInOutQuad"
+						},
+						"10.0": {
+							"vector": [0, 0, 0]
+						}
+					}
+				},
+				"tail": {
+					"rotation": {
+						"vector": [
+							"math.cos(q.life_time*200)*3",
+							"math.cos(q.life_time*160)*10",
+							0
+						]
+					}
+				}
+			}
+		},
+		"swimming": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"position": {
+						"vector": [
+							"-math.cos(q.life_time*300)*2",
+							"math.cos(90+q.life_time*300)*1",
+							0
+						]
+					},
+					"rotation": {
+						"vector": [
+							"math.cos(90+q.life_time*300)*8",
+							"math.cos(q.life_time*300)*12",
+							"math.cos(q.life_time*300)*4"
+						]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": ["math.cos(q.life_time*300)*8", 0, 0]
+					}
+				},
+				"tail": {
+					"rotation": {
+						"vector": [0, "math.cos(q.life_time*300)*38", 0]
+					}
+				},
+				"front_right_leg": {
+					"rotation": {
+						"vector": [0, 0, "math.cos(q.life_time*300)*38"]
+					}
+				},
+				"front_left_leg": {
+					"rotation": {
+						"vector": [0, 0, "-math.cos(q.life_time*300)*38"]
+					}
+				},
+				"back_right_leg": {
+					"rotation": {
+						"vector": [0, 0, "math.cos(180+q.life_time*300)*32"]
+					}
+				},
+				"back_left_leg": {
+					"rotation": {
+						"vector": [0, 0, "-math.cos(180+q.life_time*300)*32"]
+					}
+				}
+			}
+		},
+		"afk": {
+			"loop": true,
+			"bones": {
+				"triceratops": {
+					"rotation": {
+						"vector": [0, "-q.life_time*40", 0]
+					}
+				},
+				"body": {
+					"position": {
+						"vector": [0, "math.cos(q.life_time*180)*0.5", 0]
+					}
+				},
+				"tail": {
+					"rotation": {
+						"vector": [
+							"math.cos(q.life_time*200)*3",
+							"math.cos(q.life_time*160)*12",
+							0
+						]
+					}
+				}
+			}
+		}
+	}
+}

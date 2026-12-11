@@ -28,6 +28,7 @@ public final class NavigationModules {
     static CuiBridge cui;
     private static KeyBinding open, add, toggle, ping, clear;
     private static boolean pingHeld, middleHeld;
+    private static String lastWheelTrace;
 
     private NavigationModules() {}
 
@@ -87,9 +88,16 @@ public final class NavigationModules {
     // Called exactly once per root tick, by the always-dispatched waypoint bridge.
     static void input(MinecraftClient client) {
         if (!installed) return;
+        if (Boolean.getBoolean("renderhud.evidence.wheelTrace")) {
+            String state = "held=" + markerKeyDown() + " previous=" + pingHeld + " hold=" + markers.owner.heldSince()
+                    + " screen=" + (client.currentScreen == null ? "null" : client.currentScreen.getClass().getSimpleName());
+            if (!state.equals(lastWheelTrace)) { System.out.println("WHEEL_INPUT " + state); lastWheelTrace = state; }
+        }
         if (client.player == null || client.currentScreen != null) {
             if (pingHeld) markers.cancelHold();
-            pingHeld = false;
+            // A held wheel key is consumed until its physical release, including
+            // when Escape/click returns from a screen before that release.
+            pingHeld = client.player != null && markerKeyDown();
             middleHeld = false;
             drain(open); drain(add); drain(toggle); drain(clear); drain(ping);
             return;
@@ -98,7 +106,7 @@ public final class NavigationModules {
         while (add.wasPressed()) if (waypoints.enabled()) openWaypoint(null);
         while (toggle.wasPressed()) if (waypoints.enabled()) waypoints.owner.toggle();
         while (clear.wasPressed()) markers.owner.clearKeyPressed();
-        boolean held = ping.isPressed();
+        boolean held = markerKeyDown();
         if (markers.enabled()) {
             if (held && !pingHeld) markers.owner.markerKeyPressed();
             if (!held && pingHeld) markers.release();
@@ -111,6 +119,15 @@ public final class NavigationModules {
     }
 
     private static void drain(KeyBinding key) { while (key.wasPressed()) { /* consume queued edge */ } }
+
+    /** The wheel must continue observing release while Minecraft has a screen open. */
+    public static boolean markerKeyDown() {
+        if (ping == null || ping.isUnbound()) return false;
+        var key = InputUtil.fromTranslationKey(ping.getBoundKeyTranslationKey());
+        var handle = MinecraftClient.getInstance().getWindow().getHandle();
+        return key.getCategory() == InputUtil.Type.MOUSE ? GLFW.glfwGetMouseButton(handle, key.getCode()) == GLFW.GLFW_PRESS
+                : key.getCategory() == InputUtil.Type.KEYSYM && InputUtil.isKeyPressed(handle, key.getCode());
+    }
 
     static void waypointKeysChanged() {
         if (waypoints == null || add == null || toggle == null) return;
@@ -166,6 +183,11 @@ public final class NavigationModules {
         var client = MinecraftClient.getInstance();
         if (client.player != null) client.setScreen(new NavigationWaypointScreen(parent, null,
                 client.player.getX(), client.player.getY(), client.player.getZ()));
+    }
+    /** Shared live storage boundary for the original Navigator web providers. */
+    public static WaypointCatalogModel.Host waypointHost() {
+        if (waypoints == null) install();
+        return waypoints;
     }
 
     private static void localSelection(int index) {

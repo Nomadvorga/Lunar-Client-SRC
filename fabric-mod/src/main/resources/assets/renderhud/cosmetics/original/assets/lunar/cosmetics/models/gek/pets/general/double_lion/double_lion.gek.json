@@ -1,0 +1,28 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/pets/general/double_lion/double_lion.geo.json",
+  "texture": "lunar:cosmetics/models/gek/pets/general/double_lion/double_lion.webp",
+  "animation": "lunar:cosmetics/models/gek/pets/general/double_lion/double_lion.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "5",
+        "states": [
+          {
+            "anim": "main",
+            "plays_when": "!(q.is_in_water && q.distance_from_surface > 1)",
+            "transition_easing": "easeInOutSine"
+          },
+          {
+            "anim": "swim",
+            "plays_when": "(q.is_in_water && q.distance_from_surface > 1)",
+            "transition_easing": "easeInOutSine"
+          }
+        ]
+      }
+    ]
+  }
+}

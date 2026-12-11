@@ -156,6 +156,14 @@ final class ExistingModuleScenes {
                     }
                 });
         dev.renderhud.client.NativeHudEvidence.contribute(plan);
+        dev.renderhud.client.HudStyleRuntimeEvidence.contribute(plan);
+        dev.renderhud.client.WaypointWebRuntimeEvidence.contribute(plan);
+        dev.renderhud.client.ModuleSettingsRuntimeEvidence.contribute(plan, client);
+        dev.renderhud.client.PackPreviewRuntimeEvidence.contribute(plan, client);
+        dev.renderhud.client.CosmeticWorldEvidence.contribute(plan, client);
+        dev.renderhud.inventorypack.pack.PackContentRuntimeEvidence.contribute(plan, client);
+        dev.renderhud.deobfuscated.navigation.CompassRuntimeEvidence.contribute(plan, client);
+        dev.renderhud.deobfuscated.navigation.MarkerWheelRuntimeEvidence.contribute(plan, client);
     }
 
     private static LunarModsScreen browser(MinecraftClient client) {

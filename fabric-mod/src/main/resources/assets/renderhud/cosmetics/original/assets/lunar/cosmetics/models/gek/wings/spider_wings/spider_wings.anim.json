@@ -1,0 +1,125 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"gui": {
+			"loop": true,
+			"bones": {
+				"wings": {
+					"rotation": {
+						"vector": [0, -22.5, 0]
+					},
+					"position": {
+						"vector": [8, 7, 0]
+					},
+					"scale": {
+						"vector": [0.45, 0.45, 0.45]
+					}
+				}
+			}
+		},
+		"idle": {
+			"loop": true,
+			"bones": {
+				"wings": {
+					"position": {
+						"vector": [0, 0, "math.cos(q.life_time *150) *0.25"]
+					}
+				},
+				"Segment_3": {
+					"rotation": {
+						"vector": [0, "-math.cos(q.life_time *150) *15+15", 0]
+					}
+				},
+				"Segment_7": {
+					"rotation": {
+						"vector": [0, "math.cos(q.life_time *150) *15-15", 0]
+					}
+				},
+				"SpiderWingRight": {
+					"rotation": {
+						"vector": ["-math.sin(q.life_time *150) *3", "-math.sin(q.life_time *150) *3-1.5", 0]
+					}
+				},
+				"SpiderWingLeft": {
+					"rotation": {
+						"vector": ["-math.sin(q.life_time *150) *3", "math.sin(q.life_time *150) *3-1.5", 0]
+					}
+				}
+			}
+		},
+		"moving": {
+			"loop": true,
+			"bones": {
+				"wings": {
+					"position": {
+						"vector": [0, "math.cos(q.life_time *150) *0.25", 0]
+					}
+				},
+				"Segment_3": {
+					"rotation": {
+						"vector": [0, "math.sin(q.life_time * 250) * 45+15", 0]
+					}
+				},
+				"Segment_7": {
+					"rotation": {
+						"vector": [0, "-math.sin(q.life_time * 250) * 45-15", 0]
+					}
+				},
+				"SpiderWingRight": {
+					"rotation": {
+						"vector": ["-math.sin(q.life_time *150) *3", "math.cos(q.life_time * 250) * 30-10", 0]
+					}
+				},
+				"SpiderWingLeft": {
+					"rotation": {
+						"vector": ["-math.sin(q.life_time *150) *3", "-math.cos(q.life_time * 250)* 30+10", 0]
+					}
+				}
+			}
+		},
+		"elytra": {
+			"loop": true,
+			"bones": {
+				"SpiderWingLeft": {
+					"rotation": {
+						"vector": [0, "math.cos(q.life_time*1500)*1-2.5", 0]
+					}
+				},
+				"Segment_3": {
+					"rotation": {
+						"vector": [0, "math.sin(q.life_time*1500)*2+30", 0]
+					}
+				},
+				"SpiderWingRight": {
+					"rotation": {
+						"vector": [0, "-math.cos(q.life_time*1500)*1+2.5", 0]
+					}
+				},
+				"Segment_7": {
+					"rotation": {
+						"vector": [0, "-math.sin(q.life_time*1500)*2-30", 0]
+					}
+				},
+				"wings": {
+					"rotation": {
+						"vector": [-22.5, 0, 0]
+					},
+					"position": {
+						"vector": [0, "math.cos(q.life_time *150) *0.25", 0]
+					}
+				},
+				"Segment_8": {
+					"rotation": {
+						"vector": [0, "-math.cos(q.life_time*1500)*2", 0]
+					}
+				},
+				"Segment_4": {
+					"rotation": {
+						"vector": [0, "math.cos(q.life_time*1500)*2", 0]
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

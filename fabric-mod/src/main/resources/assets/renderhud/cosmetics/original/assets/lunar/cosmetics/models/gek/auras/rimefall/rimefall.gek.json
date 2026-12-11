@@ -1,0 +1,42 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/auras/rimefall/rimefall.geo.json",
+  "texture": "lunar:cosmetics/models/gek/auras/rimefall/rimefall.webp",
+  "animation": "lunar:cosmetics/models/gek/auras/rimefall/rimefall.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "8",
+        "states": [
+          {
+            "anim": "main",
+            "plays_when": "1"
+          }
+        ]
+      },
+      {
+        "name": "gui_controller",
+        "default_transition_ticks": "8",
+        "states": [
+          {
+            "anim": "gui",
+            "plays_when": "q.is_in_gui"
+          }
+        ]
+      },
+      {
+        "name": "spin_controller",
+        "default_transition_ticks": "8",
+        "states": [
+          {
+            "anim": "spin",
+            "plays_when": "1"
+          }
+        ]
+      }
+    ]
+  }
+}

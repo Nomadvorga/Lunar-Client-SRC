@@ -99,7 +99,11 @@ final class MarkerBridge extends NavigationBridge implements Markers.LabelEffect
     }
     public boolean websocketPresent() { return false; }
     public void broadcast(Markers.Broadcast request) { throw new UnsupportedOperationException("Marker transport unavailable"); }
-    public void openMarkerMenu() { MinecraftClient.getInstance().setScreen(new NavigationMarkerScreen(MinecraftClient.getInstance().currentScreen)); }
+    public void openMarkerMenu() {
+        var client = MinecraftClient.getInstance();
+        if (!dev.renderhud.client.LunarMarkerScreenOpener.open(client.currentScreen))
+            client.setScreen(new NavigationMarkerScreen(client.currentScreen));
+    }
     public String itemDisplayName(MarkerMappings.Item item) { return ((NativeMarkerPorts.Item) item).nativeStack().getName().getString(); }
     public Markers.Text entityTranslation(String type) {
         Identifier id = Identifier.tryParse(type.contains(":") ? type : "minecraft:" + type);

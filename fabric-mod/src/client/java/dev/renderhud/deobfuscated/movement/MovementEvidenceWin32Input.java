@@ -20,7 +20,7 @@ import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
 /** Explicitly synthetic evidence input. Only Windows' real queue/WndProc can deliver receipts. */
-final class MovementEvidenceWin32Input {
+public final class MovementEvidenceWin32Input {
     // JNA-platform 5.15 maps PostMessage as void, losing its BOOL result. Keep the native result.
     public interface Messages extends StdCallLibrary {
         boolean PostMessageW(HWND window, int message, WPARAM wParam, LPARAM lParam);
@@ -35,7 +35,7 @@ final class MovementEvidenceWin32Input {
     private final int thread;
     private long enqueued;
 
-    MovementEvidenceWin32Input(long window) {
+    public MovementEvidenceWin32Input(long window) {
         if (!ModuleEvidence.enabled() || !Platform.isWindows())
             throw new IllegalStateException("Win32 window-message input requires opt-in Windows evidence");
         this.window = window;
@@ -49,7 +49,7 @@ final class MovementEvidenceWin32Input {
         checkThread();
     }
 
-    String key(int virtualKey, boolean down, boolean previouslyDown) {
+    public String key(int virtualKey, boolean down, boolean previouslyDown) {
         checkThread();
         int sidedVirtualKey = switch (virtualKey) {
             case KeyEvent.VK_SHIFT -> WinUser.VK_LSHIFT;
@@ -63,6 +63,7 @@ final class MovementEvidenceWin32Input {
             case KeyEvent.VK_SHIFT -> GLFW.GLFW_KEY_LEFT_SHIFT;
             case KeyEvent.VK_CONTROL -> GLFW.GLFW_KEY_LEFT_CONTROL;
             case KeyEvent.VK_W -> GLFW.GLFW_KEY_W;
+            case KeyEvent.VK_G -> GLFW.GLFW_KEY_G;
             default -> throw new IllegalArgumentException("Unsupported evidence virtual key " + virtualKey);
         };
         int mapped = User32.INSTANCE.MapVirtualKeyEx(sidedVirtualKey, WinUser.MAPVK_VK_TO_VSC_EX,

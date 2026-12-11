@@ -1,5 +1,6 @@
 package dev.renderhud.deobfuscated.communication;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.lunarmodules.core.HudColor;
 import dev.lunarmodules.modules.radio.Radio;
@@ -24,6 +25,7 @@ import java.util.function.Supplier;
 
 /** Recovered Radio orchestration, explicit local playback, and optional original typed services. */
 final class RadioBridge implements ModuleBridge {
+    static final String MARQUEE_UNAVAILABLE = "Host marquee unavailable; titles use ellipsis.";
     public static final class Colors {
         public int songNameTextColor = -1, artistNameTextColor = -1, radioProgressBarColor = 0xff4f94fc;
     }
@@ -38,26 +40,34 @@ final class RadioBridge implements ModuleBridge {
     private int selected;
     private boolean nextPending;
     Radio.Render lastRender;
-    final Radio model = new Radio(this::connection, new Radio.Hooks() {
-        public void submit(Runnable task) { CommunicationModules.CLIENT.execute(task); }
-        public UUID localPlayerId() { var player = CommunicationModules.CLIENT.player; return player == null ? null : player.getUuid(); }
-        public Map<UUID, Radio.PlayerState> playerStates() { return playerStates; }
-        public void notification(boolean error, String key, Object... arguments) { CommunicationModules.message(key + (arguments.length == 0 ? "" : " " + Arrays.toString(arguments))); }
-    }, new Radio.Images() {
-        public void createCacheDirectory(String path) throws java.io.IOException { images.createCacheDirectory(path); }
-        public void reportDirectoryFailure(java.io.IOException error, String context) { images.reportDirectoryFailure(error, context); }
-        public Radio.DownloadTexture createDownloadedTexture(Radio.ImageRequest request) throws Exception { return images.createDownloadedTexture(request); }
-        public void setMimeType(Radio.DownloadTexture texture, String mime) { images.setMimeType(texture, mime); }
-        public void loadTexture(String resource, Radio.DownloadTexture texture) { images.loadTexture(resource, texture); }
-        public void delete(String resource) { images.delete(resource); }
-    }, UUID::randomUUID, System::nanoTime);
+    final Radio model;
 
-    RadioBridge() { attach(); }
+    RadioBridge() { this(null); attach(); }
+    // A supplied portable owner also allows codec/host-painter checks without a client or audio device.
+    RadioBridge(Radio owner) {
+        model = owner != null ? owner : new Radio(this::connection, new Radio.Hooks() {
+            public void submit(Runnable task) { CommunicationModules.CLIENT.execute(task); }
+            public UUID localPlayerId() { var player = CommunicationModules.CLIENT.player; return player == null ? null : player.getUuid(); }
+            public Map<UUID, Radio.PlayerState> playerStates() { return playerStates; }
+            public void notification(boolean error, String key, Object... arguments) { CommunicationModules.message(key + (arguments.length == 0 ? "" : " " + Arrays.toString(arguments))); }
+        }, new Radio.Images() {
+            public void createCacheDirectory(String path) throws java.io.IOException { images.createCacheDirectory(path); }
+            public void reportDirectoryFailure(java.io.IOException error, String context) { images.reportDirectoryFailure(error, context); }
+            public Radio.DownloadTexture createDownloadedTexture(Radio.ImageRequest request) throws Exception { return images.createDownloadedTexture(request); }
+            public void setMimeType(Radio.DownloadTexture texture, String mime) { images.setMimeType(texture, mime); }
+            public void loadTexture(String resource, Radio.DownloadTexture texture) { images.loadTexture(resource, texture); }
+            public void delete(String resource) { images.delete(resource); }
+        }, UUID::randomUUID, System::nanoTime);
+    }
+
     public String id() { return "radio"; }
     public String sourceId() { return Radio.ID; }
     public Object settings() { return model.settings; }
     public boolean enabled() { return model.hud.enabled; }
     public void enabled(boolean value) { model.hud.enabled = value; if (!value) { nextPending = false; local.stop(); } }
+    public String settingUnavailableReason(String path) {
+        return path.equals("songScrollAnimation") || path.equals("settings.songScrollAnimation") ? MARQUEE_UNAVAILABLE : "";
+    }
     public String limitations() { return "MISMATCH retained. Recovered Radio controls/polling/painter with explicit local JDK audio stations. STYNGR catalog/RPC/auth, player-state publication, remote covers, Roboto font metrics and original offscreen marquee pipeline remain external. PCM/WAV supported by installed JDK codecs; MP3/AAC/OGG/HLS are not guaranteed. Never auto-connects."; }
     private Optional<Radio.Connection> connection() {
         return CommunicationModules.networkSuppressed() ? Optional.of(local) : provider.get().or(() -> Optional.of(local));
@@ -96,14 +106,21 @@ final class RadioBridge implements ModuleBridge {
     }
     public JsonObject save() {
         var data = new JsonObject(); data.add("settings", PortableSettings.save(model.settings));
-        data.add("hud", PortableSettings.save(model.hud)); data.add("stations", CommunicationModules.GSON.toJsonTree(stations));
+        data.add("hud", PortableSettings.save(model.hud));
+        JsonArray savedStations = new JsonArray();
+        for (var station : stations) {
+            JsonObject saved = new JsonObject();
+            saved.addProperty("name", station.name()); saved.addProperty("source", station.source());
+            savedStations.add(saved);
+        }
+        data.add("stations", savedStations);
         data.add("colors", PortableSettings.save(colors));
         return data;
     }
     public void load(JsonObject data) {
         if (data.has("settings")) {
-            var values = data.getAsJsonObject("settings").deepCopy(); values.remove("volume"); values.remove("muteRadio");
-            PortableSettings.load(model.settings, values); model.loadAudioSettings(CommunicationModules.map(data.getAsJsonObject("settings")));
+            PortableSettings.load(model.settings, data.getAsJsonObject("settings"));
+            model.settings.volume = Math.clamp(model.settings.volume, 0, 100);
         }
         if (data.has("hud")) PortableSettings.load(model.hud, data.getAsJsonObject("hud"));
         if (data.has("colors")) PortableSettings.load(colors, data.getAsJsonObject("colors"));
@@ -114,7 +131,8 @@ final class RadioBridge implements ModuleBridge {
             if (station.has("name") && station.has("source")) stations.add(new LocalRadioConnection.Station(station.get("name").getAsString(), station.get("source").getAsString()));
         }
         model.backgroundSizeChanged(model.hud.backgroundWidth, model.hud.backgroundHeight);
-        // Source volume/mute options ignore persisted load; loading station configuration never starts playback.
+        // The standalone host restores its local preferences without dispatching playback commands.
+        // The imported service owner's empty loadAudioSettings implementation remains unchanged.
         if (!enabled()) { nextPending = false; local.stop(); }
     }
     public void tick(MinecraftClient client) {
@@ -146,15 +164,21 @@ final class RadioBridge implements ModuleBridge {
     public void render(MinecraftClient client, DrawContext draw, RenderTickCounter counter) {
         lastRender = null;
         if (!enabled() || client.world == null || client.options.hudHidden) return;
-        // Source paint is retained. The native font/stencil boundary is explicit: use native metrics and source truncation.
+        try (var canvas = new Painter(draw)) {
+            lastRender = paintHost(canvas, new Radio.Frame(draw.getScaledWindowWidth(), draw.getScaledWindowHeight(), client.textRenderer.fontHeight,
+                    Util.getMeasuringTimeMs(), System.currentTimeMillis(), (float)client.getWindow().getScaleFactor(), 1,
+                    (float)client.mouse.getX(), (float)client.mouse.getY()));
+        }
+    }
+    Radio.Render paintHost(Radio.Canvas canvas, Radio.Frame frame) {
+        // The imported owner retains its full marquee/stencil capability and preference.
+        // This host has no compositor, so both settings surfaces disable the option with
+        // MARQUEE_UNAVAILABLE. Use source truncation without overwriting the saved preference.
         boolean scrolling = model.settings.songScrollAnimation, progress = model.settings.showProgress;
         model.settings.songScrollAnimation = false;
         if (model.progress() != null && model.progress().duration() <= 0) model.settings.showProgress = false;
-        try (var canvas = new Painter(draw)) {
-            lastRender = model.render(canvas, new Radio.Frame(draw.getScaledWindowWidth(), draw.getScaledWindowHeight(), client.textRenderer.fontHeight,
-                    Util.getMeasuringTimeMs(), System.currentTimeMillis(), (float)client.getWindow().getScaleFactor(), 1,
-                    (float)client.mouse.getX(), (float)client.mouse.getY()));
-        } finally { model.settings.songScrollAnimation = scrolling; model.settings.showProgress = progress; }
+        try { return model.render(canvas, frame); }
+        finally { model.settings.songScrollAnimation = scrolling; model.settings.showProgress = progress; }
     }
     public List<ModuleBridge.Action> actions() { return List.of(new ModuleBridge.Action("Radio stations / playback", () -> CommunicationModules.CLIENT.setScreen(screen(CommunicationModules.CLIENT.currentScreen)))); }
     Screen screen(Screen parent) {

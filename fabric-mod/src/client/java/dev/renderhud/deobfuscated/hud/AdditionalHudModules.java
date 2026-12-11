@@ -52,7 +52,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /** Typed live-state adapters: each painter and its policies remain in the imported readable module. */
 public final class AdditionalHudModules {
@@ -65,6 +64,9 @@ public final class AdditionalHudModules {
     private static final StopwatchModule STOPWATCH = new StopwatchModule();
     private static ItemCounter counter;
     private static PackDisplayModule packDisplay;
+    private static boolean packResourcesDirty = true;
+    private static List<ResourcePackProfile> previousPackProfiles = List.of();
+    private static PackDisplayModule.Order previousPackOrder;
     private static boolean installed;
     private static final List<String> EFFECT_NAMES = List.of("", "speed", "slowness", "haste", "mining_fatigue",
             "strength", "instant_health", "instant_damage", "jump_boost", "nausea", "regeneration", "resistance",
@@ -106,6 +108,11 @@ public final class AdditionalHudModules {
             registry.register(new PackBridge());
             refreshPacks(client);
         });
+        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.resource.ResourceType.CLIENT_RESOURCES)
+                .registerReloadListener(new net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener() {
+                    public Identifier getFabricId() { return Identifier.of("renderhud", "pack_display"); }
+                    public void reload(net.minecraft.resource.ResourceManager manager) { packResourcesDirty = true; }
+                });
         net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents.GAME.register((message, overlay) -> TOTEMS.onChat(message.getString()));
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STOPPING.register(client -> DesktopNotifications.close());
     }
@@ -332,8 +339,8 @@ public final class AdditionalHudModules {
         })); }
         public boolean enabled() { return STOPWATCH.settings().enabled; }
         public void enabled(boolean value) { STOPWATCH.setEnabled(value); }
-        public JsonObject save() { return GSON.toJsonTree(STOPWATCH.save()).getAsJsonObject(); }
-        public void load(JsonObject value) { STOPWATCH.load(GSON.fromJson(value, new TypeToken<Map<String, Object>>() {}.getType())); }
+        public JsonObject save() { return StopwatchSettingsCodec.save(STOPWATCH); }
+        public void load(JsonObject value) { StopwatchSettingsCodec.load(STOPWATCH, value); }
         public void changed() {
             if (!enabled()) STOPWATCH.setEnabled(false);
             STOPWATCH.timers().values().forEach(timer -> { if (!timer.settings().hud.enabled) timer.setEnabled(false); });
@@ -449,7 +456,23 @@ public final class AdditionalHudModules {
     private static void refreshPacks(MinecraftClient client) {
         if (packDisplay == null) return;
         var profiles = selectedPacks(client);
-        if (!profiles.isEmpty()) packDisplay.refresh(new NativePack(client, profiles.getLast()), profiles.stream().map(p -> new NativePack(client, p)).toList());
+        if (!packResourcesDirty && profiles.equals(previousPackProfiles) && previousPackOrder == packDisplay.settings().packOrder) return;
+        // Native profiles are ordered from lowest to highest priority. Required mod resources
+        // are implementation packs, not the player's selected texture pack.
+        var visible = profiles.stream().filter(p -> !p.getId().equals("vanilla")
+                && (!p.isRequired() || p.getSource() == net.minecraft.resource.ResourcePackSource.SERVER)).toList();
+        if (visible.isEmpty()) visible = profiles.stream().filter(p -> p.getId().equals("vanilla")).toList();
+        if (visible.isEmpty()) return;
+        var packs = visible.stream().map(p -> new NativePack(client, p)).toList();
+        packDisplay.refresh(packs.getFirst(), packs);
+        previousPackProfiles = profiles;
+        previousPackOrder = packDisplay.settings().packOrder;
+        packResourcesDirty = false;
+    }
+    /** Both gameplay and editor consume the same selected pack and reload lifecycle. */
+    public static PackDisplayModule preparePackDisplay(MinecraftClient client) {
+        refreshPacks(client);
+        return packDisplay;
     }
     private static final class NativePack implements PackDisplayModule.Pack {
         private final MinecraftClient client;
@@ -475,10 +498,9 @@ public final class AdditionalHudModules {
     }
     private static final class PackServices implements PackDisplayModule.Services {
         private final MinecraftClient client;
-        private final AtomicInteger sequence = new AtomicInteger();
         PackServices(MinecraftClient client) { this.client = client; }
         public PackDisplayModule.Texture registerDynamicTexture(String name, BufferedImage image) {
-            Identifier id = Identifier.of("renderhud", "portable/pack-display/" + name + "-" + sequence.incrementAndGet());
+            Identifier id = Identifier.of("renderhud", "portable/pack-display/" + name);
             var nativeImage = new net.minecraft.client.texture.NativeImage(image.getWidth(), image.getHeight(), false);
             for (int y = 0; y < image.getHeight(); y++) for (int x = 0; x < image.getWidth(); x++) nativeImage.setColorArgb(x, y, image.getRGB(x, y));
             var texture = new net.minecraft.client.texture.NativeImageBackedTexture(nativeImage);
@@ -486,25 +508,27 @@ public final class AdditionalHudModules {
             texture.upload();
             return new PackDisplayModule.Texture(id.toString());
         }
+        public PackDisplayModule.Texture fallbackTexture() {
+            return new PackDisplayModule.Texture("minecraft:textures/misc/unknown_pack.png");
+        }
         public String translation(String key) { return AdditionalHudModules.translation("PACK_DISPLAY", key, key.equals("default") ? "Default" : "Minecraft default resources"); }
         public void warning(String message) { LoggerFactory.getLogger("renderhud-pack-display").warn(message); }
     }
     private static final class PackBridge implements ModuleBridge {
-        private List<String> previousProfiles = List.of();
         public String id() { return "pack-display"; }
         public String sourceId() { return PackDisplayModule.ID; }
         public Object settings() { return packDisplay.settings(); }
         public boolean enabled() { return packDisplay.settings().hud.enabled; }
         public void enabled(boolean value) {
-            var client = MinecraftClient.getInstance(); var profiles = selectedPacks(client);
-            if (!profiles.isEmpty()) packDisplay.setEnabled(value, new NativePack(client, profiles.getLast()), profiles.stream().map(p -> new NativePack(client, p)).toList());
+            packDisplay.settings().hud.enabled = value;
+            if (value) refreshPacks(MinecraftClient.getInstance());
         }
         public void changed() { refreshPacks(MinecraftClient.getInstance()); }
         public void tick(MinecraftClient client) {
-            var profiles = selectedPacks(client).stream().map(ResourcePackProfile::getId).toList();
-            if (!profiles.equals(previousProfiles)) { previousProfiles = profiles; refreshPacks(client); }
+            refreshPacks(client);
         }
         public void render(MinecraftClient client, DrawContext context, RenderTickCounter counter) {
+            refreshPacks(client);
             try (var canvas = new HudModuleCanvas(context)) {
                 var result = packDisplay.render(canvas, context.getScaledWindowWidth(), context.getScaledWindowHeight());
                 HudEvidenceScenes.rendered(id(), result);

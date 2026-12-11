@@ -10,7 +10,7 @@
   const textControls = new Map();
   let details = [], uiState = {}, prefix = "@renderhud:";
   let reprojectScheduled = false, pendingFeature = null, pendingTab = false, observer = null, suppressDraft = false;
-  let settingsOpen = false;
+  let settingsOpen = false, lockerRoute = !!(global.renderhudBridgeBootstrap && global.renderhudBridgeBootstrap.route === "/locker");
   let textObserver = null, textSyncScheduled = false;
 
   function walk(nodes, visit) {
@@ -62,6 +62,17 @@
   function projectSettings(value) {
     if (!value || !value.features || typeof value.features !== "object") return value;
     aliases.clear(); options.clear(); modules.clear();
+    if (lockerRoute) {
+      // i31 is also the original Locker settings modal. Its four source categories must
+      // retain their identity here; the module browser composition is contextual.
+      const projected = copy(value);
+      for (const scope of ["general", "controls", "performance", "rewind"]) {
+        walk(value[scope], source => options.set(optionKey(scope.toUpperCase(), "", source.id), source));
+      }
+      projected.renderhudComposition = "original-locker-settings";
+      syncInputs(); scheduleTextControls();
+      return projected;
+    }
     const allIds = new Set();
     for (const scope of ["general", "controls", "performance", "rewind"]) walk(value[scope], node => allIds.add(node.id));
     for (const nodes of Object.values(value.features)) walk(nodes, node => allIds.add(node.id));
@@ -428,6 +439,10 @@
     },
     invoke: routeAction,
     event(name, detail) {
+      if (name === "route") {
+        const active = !!(detail && detail.route === "/locker");
+        if (lockerRoute !== active) { finishAllDrafts(); lockerRoute = active; reproject(); }
+      }
       if (name === "overlay") {
         if (!detail || detail.overlay === "lockerSettings" || detail.state) {
           settingsOpen = !!(detail && detail.state && detail.overlay === "lockerSettings");

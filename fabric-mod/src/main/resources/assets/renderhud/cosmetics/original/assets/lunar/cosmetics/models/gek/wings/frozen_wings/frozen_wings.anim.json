@@ -1,0 +1,72 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"main": {
+			"loop": true,
+			"bones": {
+				"left": {
+					"rotation": {
+						"vector": [
+							"math.cos(q.life_time * 90) * 6+ math.cos(q.life_time * 360 * 8) * math.sin(q.life_time * 45)",
+							"math.sin(q.life_time * 90) * 22.5+ math.sin(q.life_time * 360 * 8) * math.sin(q.life_time * 45)",
+							"-math.cos(q.life_time * 90) * 12.25"
+						]
+					}
+				},
+				"left_pivot": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"right": {
+					"rotation": {
+						"vector": [
+							"math.cos(q.life_time * 90) * 6+ math.cos(q.life_time * 360 * 8) * math.sin(q.life_time * 45)",
+							"-math.sin(q.life_time * 90) * 22.5+ math.sin(q.life_time * 360 * 8) * math.sin(q.life_time * 45)",
+							"math.cos(q.life_time * 90) * 12.25"
+						]
+					}
+				},
+				"right_pivot": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"moving": {
+			"loop": true,
+			"bones": {
+				"left": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"left_pivot": {
+					"rotation": {
+						"vector": [
+							"math.cos(  q.life_time * 180  + c.distance_moved * 45) * 22.5",
+							"-18 + math.sin(  q.life_time * 180  + c.distance_moved * 45) * 45+ math.sin(q.life_time * 360 * 8) * math.sin(q.life_time * 45)",
+							"-math.cos(  q.life_time * 180  + c.distance_moved * 45) * 12.25"
+						]
+					}
+				},
+				"right": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"right_pivot": {
+					"rotation": {
+						"vector": [
+							"math.cos(  q.life_time * 180  + c.distance_moved * 45) * 22.5",
+							"18 - math.sin(  q.life_time * 180  + c.distance_moved * 45) * 45+ math.sin(q.life_time * 360 * 8) * math.sin(q.life_time * 45)",
+							"math.cos(  q.life_time * 180  + c.distance_moved * 45) * 12.25"
+						]
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

@@ -1,0 +1,48 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/clover_glider/clover_glider.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/clover_glider/clover_glider.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/clover_glider/clover_glider.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "15",
+        "states": [
+          {
+            "anim": "flying",
+            "plays_when": "q.is_flying",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "0"
+          },
+          {
+            "anim": "swimming",
+            "plays_when": "q.is_swimming",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "0"
+          },
+          {
+            "anim": "water",
+            "plays_when": "q.is_in_water && !q.is_swimming",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "0"
+          },
+          {
+            "anim": "elytra",
+            "plays_when": "q.is_elytra_flying",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "0"
+          },
+          {
+            "anim": "main",
+            "plays_when": "1",
+            "transition_easing": "easeOutSine",
+            "transition_ticks": "0"
+          }
+        ]
+      }
+    ]
+  }
+}

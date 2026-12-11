@@ -35,6 +35,24 @@ public final class LegacyHudEditorAdapters {
                     (client, canvas, w, h) -> LegacyHudModules.clock().render(canvas, w, h));
             case "memory" -> text(bridge, LegacyHudModules.memory().settings().hud,
                     (client, canvas, w, h) -> LegacyHudModules.memory().render(canvas, MemoryModule.Inputs.currentRuntime(), w, h));
+            case "day-counter" -> text(bridge, LegacyHudModules.day().settings().hud,
+                    (client, canvas, w, h) -> LegacyHudModules.day().render(canvas,
+                            new dev.lunarmodules.modules.daycounter.DayCounterModule.Input(true, true,
+                                    client.world.getTimeOfDay(), client.world.getTime(), true),
+                            (key, days) -> LegacyHudModules.label("day_counter", key, days), w, h));
+            case "playtime" -> text(bridge, LegacyHudModules.playtime().settings().hud,
+                    (client, canvas, w, h) -> LegacyHudModules.playtime().render(canvas,
+                            new dev.lunarmodules.modules.playtime.PlaytimeModule.Input(System.currentTimeMillis(), 0,
+                                    java.util.Locale.getDefault(), true), dev.lunarmodules.modules.playtime.PlaytimeModule.LIVE, w, h));
+            case "cps" -> text(bridge, LegacyHudModules.cps().settings.hud,
+                    (client, canvas, w, h) -> LegacyHudModules.cps().render(canvas, w, h));
+            case "server-address" -> text(bridge, LegacyHudModules.serverAddress().settings.hud,
+                    (client, canvas, w, h) -> {
+                        var layout = LegacyHudModules.serverAddress().render(canvas,
+                                LegacyHudModules.server(client), () -> LegacyHudModules.label("shared_info", "players_world"),
+                                dev.lunarmodules.modules.serveraddress.ServerAddressModule.ReplayValues.live(), true, w, h);
+                        return layout == null ? null : new TextHudRenderer.Layout(layout.placement(), layout.text(), layout.textX(), layout.textY());
+                    });
             case "combo" -> text(bridge, LegacyHudModules.combo().settings.hud,
                     (client, canvas, w, h) -> LegacyHudModules.combo().render(canvas, w, h));
             case "reach-display" -> text(bridge, LegacyHudModules.reach().settings.hud,

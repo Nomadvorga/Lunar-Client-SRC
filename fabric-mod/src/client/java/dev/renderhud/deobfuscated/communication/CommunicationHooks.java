@@ -39,6 +39,8 @@ public final class CommunicationHooks {
     public static boolean chatUnlimited() { return CommunicationModules.ready() && CommunicationModules.chat.enabled() && CommunicationModules.chat.model.settings.unlimitedChat; }
     public static boolean chatHidden() { return CommunicationModules.ready() && CommunicationModules.chat.model.hidden(); }
     public static void chatHover(double x, double y) { if (CommunicationModules.ready()) CommunicationModules.chat.hover(x,y); }
+    public static void chatPreview(DrawContext draw, int x, int y) { if (CommunicationModules.ready()) CommunicationModules.chat.renderPreview(draw, x, y); }
+    public static void chatClosed() { if (CommunicationModules.ready()) CommunicationModules.chat.resetPreview(); }
     public static boolean chatRightClick(int button) { return CommunicationModules.ready() && CommunicationModules.chat.rightClick(button); }
     public static Text name(Text text) { return CommunicationModules.ready() && text != null ? CommunicationModules.nick.text(text) : text; }
     public static SkinTextures skin(UUID id, SkinTextures original) { return CommunicationModules.ready() ? CommunicationModules.nick.skin(id, original) : original; }

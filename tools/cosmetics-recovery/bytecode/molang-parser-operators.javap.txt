@@ -1,0 +1,2390 @@
+public class com.eliotlash.molang.Molang {
+  public com.eliotlash.molang.Molang();
+    Code:
+         0: aload_0
+         1: invokespecial #10                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static java.util.List<com.eliotlash.molang.ast.Stmt> parse(java.lang.String);
+    Code:
+         0: new           #2                  // class com/eliotlash/molang/Parser
+         3: dup
+         4: aload_0
+         5: invokestatic  #9                  // Method com/eliotlash/molang/lexer/Lexer.tokenize:(Ljava/lang/String;)Ljava/util/List;
+         8: invokespecial #5                  // Method com/eliotlash/molang/Parser."<init>":(Ljava/util/List;)V
+        11: invokevirtual #6                  // Method com/eliotlash/molang/Parser.parse:()Ljava/util/List;
+        14: areturn
+
+  public static com.eliotlash.molang.ast.Stmt parseSingle(java.lang.String);
+    Code:
+         0: new           #2                  // class com/eliotlash/molang/Parser
+         3: dup
+         4: aload_0
+         5: invokestatic  #9                  // Method com/eliotlash/molang/lexer/Lexer.tokenize:(Ljava/lang/String;)Ljava/util/List;
+         8: invokespecial #5                  // Method com/eliotlash/molang/Parser."<init>":(Ljava/util/List;)V
+        11: invokevirtual #8                  // Method com/eliotlash/molang/Parser.parseStatement:()Lcom/eliotlash/molang/ast/Stmt;
+        14: areturn
+
+  public static com.eliotlash.molang.ast.Expr parseExpression(java.lang.String);
+    Code:
+         0: new           #2                  // class com/eliotlash/molang/Parser
+         3: dup
+         4: aload_0
+         5: invokestatic  #9                  // Method com/eliotlash/molang/lexer/Lexer.tokenize:(Ljava/lang/String;)Ljava/util/List;
+         8: invokespecial #5                  // Method com/eliotlash/molang/Parser."<init>":(Ljava/util/List;)V
+        11: invokevirtual #7                  // Method com/eliotlash/molang/Parser.parseExpression:()Lcom/eliotlash/molang/ast/Expr;
+        14: areturn
+}
+public class com.eliotlash.molang.Parser {
+  private final java.util.List<com.eliotlash.molang.lexer.Token> input;
+
+  private int current;
+
+  private final com.eliotlash.molang.CompileConstants constants;
+
+  public com.eliotlash.molang.Parser(java.util.List<com.eliotlash.molang.lexer.Token>);
+    Code:
+         0: aload_0
+         1: invokespecial #180                // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iconst_0
+         6: putfield      #68                 // Field current:I
+         9: aload_0
+        10: new           #29                 // class com/eliotlash/molang/CompileConstants
+        13: dup
+        14: invokespecial #110                // Method com/eliotlash/molang/CompileConstants."<init>":()V
+        17: putfield      #67                 // Field constants:Lcom/eliotlash/molang/CompileConstants;
+        20: aload_0
+        21: aload_1
+        22: putfield      #69                 // Field input:Ljava/util/List;
+        25: return
+
+  public void reset();
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: putfield      #68                 // Field current:I
+         5: return
+
+  public com.eliotlash.molang.ast.Expr parseExpression();
+    Code:
+         0: aload_0
+         1: invokevirtual #131                // Method expression:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: getstatic     #89                 // Field com/eliotlash/molang/lexer/TokenType.EOF:Lcom/eliotlash/molang/lexer/TokenType;
+         9: ldc           #19                 // String Expect end of expression
+        11: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+        14: pop
+        15: aload_1
+        16: areturn
+
+  public com.eliotlash.molang.ast.Stmt parseStatement();
+    Code:
+         0: aload_0
+         1: invokevirtual #146                // Method statement:()Lcom/eliotlash/molang/ast/Stmt;
+         4: astore_1
+         5: aload_0
+         6: getstatic     #89                 // Field com/eliotlash/molang/lexer/TokenType.EOF:Lcom/eliotlash/molang/lexer/TokenType;
+         9: ldc           #21                 // String Expect end of statement
+        11: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+        14: pop
+        15: aload_1
+        16: areturn
+
+  public java.util.List<com.eliotlash.molang.ast.Stmt> parse();
+    Code:
+         0: new           #65                 // class java/util/ArrayList
+         3: dup
+         4: invokespecial #183                // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: invokevirtual #137                // Method isAtEnd:()Z
+        12: ifne          27
+        15: aload_1
+        16: aload_0
+        17: invokevirtual #146                // Method statement:()Lcom/eliotlash/molang/ast/Stmt;
+        20: invokevirtual #184                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+        23: pop
+        24: goto          8
+        27: aload_1
+        28: astore_2
+        29: aload_0
+        30: getstatic     #89                 // Field com/eliotlash/molang/lexer/TokenType.EOF:Lcom/eliotlash/molang/lexer/TokenType;
+        33: ldc           #20                 // String Expect end of expression.
+        35: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+        38: pop
+        39: aload_2
+        40: areturn
+
+  private com.eliotlash.molang.ast.Stmt statement();
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: anewarray     #58                 // class com/eliotlash/molang/lexer/Keyword
+         5: dup
+         6: iconst_0
+         7: getstatic     #78                 // Field com/eliotlash/molang/lexer/Keyword.RETURN:Lcom/eliotlash/molang/lexer/Keyword;
+        10: aastore
+        11: invokevirtual #140                // Method matchKeyword:([Lcom/eliotlash/molang/lexer/Keyword;)Z
+        14: ifeq          22
+        17: aload_0
+        18: invokevirtual #145                // Method returnStatement:()Lcom/eliotlash/molang/ast/Stmt;
+        21: areturn
+        22: aload_0
+        23: iconst_1
+        24: anewarray     #58                 // class com/eliotlash/molang/lexer/Keyword
+        27: dup
+        28: iconst_0
+        29: getstatic     #72                 // Field com/eliotlash/molang/lexer/Keyword.BREAK:Lcom/eliotlash/molang/lexer/Keyword;
+        32: aastore
+        33: invokevirtual #140                // Method matchKeyword:([Lcom/eliotlash/molang/lexer/Keyword;)Z
+        36: ifeq          44
+        39: aload_0
+        40: invokevirtual #118                // Method breakStatement:()Lcom/eliotlash/molang/ast/Stmt;
+        43: areturn
+        44: aload_0
+        45: iconst_1
+        46: anewarray     #58                 // class com/eliotlash/molang/lexer/Keyword
+        49: dup
+        50: iconst_0
+        51: getstatic     #73                 // Field com/eliotlash/molang/lexer/Keyword.CONTINUE:Lcom/eliotlash/molang/lexer/Keyword;
+        54: aastore
+        55: invokevirtual #140                // Method matchKeyword:([Lcom/eliotlash/molang/lexer/Keyword;)Z
+        58: ifeq          66
+        61: aload_0
+        62: invokevirtual #124                // Method continueStatement:()Lcom/eliotlash/molang/ast/Stmt;
+        65: areturn
+        66: aload_0
+        67: iconst_1
+        68: anewarray     #58                 // class com/eliotlash/molang/lexer/Keyword
+        71: dup
+        72: iconst_0
+        73: getstatic     #77                 // Field com/eliotlash/molang/lexer/Keyword.LOOP:Lcom/eliotlash/molang/lexer/Keyword;
+        76: aastore
+        77: invokevirtual #140                // Method matchKeyword:([Lcom/eliotlash/molang/lexer/Keyword;)Z
+        80: ifeq          88
+        83: aload_0
+        84: invokevirtual #138                // Method loopStatement:()Lcom/eliotlash/molang/ast/Stmt;
+        87: areturn
+        88: aload_0
+        89: iconst_1
+        90: anewarray     #58                 // class com/eliotlash/molang/lexer/Keyword
+        93: dup
+        94: iconst_0
+        95: getstatic     #76                 // Field com/eliotlash/molang/lexer/Keyword.IF:Lcom/eliotlash/molang/lexer/Keyword;
+        98: aastore
+        99: invokevirtual #140                // Method matchKeyword:([Lcom/eliotlash/molang/lexer/Keyword;)Z
+       102: ifeq          110
+       105: aload_0
+       106: invokevirtual #136                // Method ifStatement:()Lcom/eliotlash/molang/ast/Stmt;
+       109: areturn
+       110: aload_0
+       111: invokevirtual #132                // Method expressionStatement:()Lcom/eliotlash/molang/ast/Stmt$Expression;
+       114: areturn
+
+  private com.eliotlash.molang.ast.Stmt$Expression expressionStatement();
+    Code:
+         0: aload_0
+         1: invokevirtual #131                // Method expression:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: getstatic     #106                // Field com/eliotlash/molang/lexer/TokenType.SEMICOLON:Lcom/eliotlash/molang/lexer/TokenType;
+         9: ldc           #9                  // String Expect \';\' after expression
+        11: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+        14: pop
+        15: new           #54                 // class com/eliotlash/molang/ast/Stmt$Expression
+        18: dup
+        19: aload_1
+        20: invokespecial #171                // Method com/eliotlash/molang/ast/Stmt$Expression."<init>":(Lcom/eliotlash/molang/ast/Expr;)V
+        23: areturn
+
+  private com.eliotlash.molang.ast.Stmt breakStatement();
+    Code:
+         0: aload_0
+         1: getstatic     #106                // Field com/eliotlash/molang/lexer/TokenType.SEMICOLON:Lcom/eliotlash/molang/lexer/TokenType;
+         4: ldc           #7                  // String Expect \';\' after break statement
+         6: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+         9: pop
+        10: new           #52                 // class com/eliotlash/molang/ast/Stmt$Break
+        13: dup
+        14: invokespecial #169                // Method com/eliotlash/molang/ast/Stmt$Break."<init>":()V
+        17: areturn
+
+  private com.eliotlash.molang.ast.Stmt continueStatement();
+    Code:
+         0: aload_0
+         1: getstatic     #106                // Field com/eliotlash/molang/lexer/TokenType.SEMICOLON:Lcom/eliotlash/molang/lexer/TokenType;
+         4: ldc           #8                  // String Expect \';\' after continue statement
+         6: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+         9: pop
+        10: new           #53                 // class com/eliotlash/molang/ast/Stmt$Continue
+        13: dup
+        14: invokespecial #170                // Method com/eliotlash/molang/ast/Stmt$Continue."<init>":()V
+        17: areturn
+
+  private com.eliotlash.molang.ast.Stmt loopStatement();
+    Code:
+         0: aload_0
+         1: getstatic     #101                // Field com/eliotlash/molang/lexer/TokenType.OPEN_PAREN:Lcom/eliotlash/molang/lexer/TokenType;
+         4: ldc           #4                  // String Expect \'(\' for loop args
+         6: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+         9: pop
+        10: aload_0
+        11: invokevirtual #115                // Method arguments:()Ljava/util/List;
+        14: astore_1
+        15: aload_1
+        16: invokeinterface #188,  1          // InterfaceMethod java/util/List.size:()I
+        21: iconst_2
+        22: if_icmpeq     36
+        25: aload_0
+        26: aload_0
+        27: invokevirtual #141                // Method peek:()Lcom/eliotlash/molang/lexer/Token;
+        30: ldc           #13                 // String Expect 2 arguments for loop
+        32: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+        35: athrow
+        36: aload_0
+        37: getstatic     #106                // Field com/eliotlash/molang/lexer/TokenType.SEMICOLON:Lcom/eliotlash/molang/lexer/TokenType;
+        40: ldc           #10                 // String Expect \';\' after loop statement
+        42: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+        45: pop
+        46: aload_1
+        47: iconst_0
+        48: invokeinterface #187,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        53: checkcast     #33                 // class com/eliotlash/molang/ast/Expr
+        56: astore_2
+        57: aload_1
+        58: iconst_1
+        59: invokeinterface #187,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        64: checkcast     #33                 // class com/eliotlash/molang/ast/Expr
+        67: astore_3
+        68: new           #56                 // class com/eliotlash/molang/ast/Stmt$Loop
+        71: dup
+        72: aload_2
+        73: aload_3
+        74: invokespecial #173                // Method com/eliotlash/molang/ast/Stmt$Loop."<init>":(Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;)V
+        77: areturn
+
+  private com.eliotlash.molang.ast.Stmt ifStatement();
+    Code:
+         0: aload_0
+         1: getstatic     #101                // Field com/eliotlash/molang/lexer/TokenType.OPEN_PAREN:Lcom/eliotlash/molang/lexer/TokenType;
+         4: ldc           #3                  // String Expect \'(\' after \'if\'
+         6: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+         9: pop
+        10: aload_0
+        11: invokevirtual #115                // Method arguments:()Ljava/util/List;
+        14: astore_1
+        15: aload_1
+        16: invokeinterface #188,  1          // InterfaceMethod java/util/List.size:()I
+        21: iconst_1
+        22: if_icmpeq     36
+        25: aload_0
+        26: aload_0
+        27: invokevirtual #141                // Method peek:()Lcom/eliotlash/molang/lexer/Token;
+        30: ldc           #18                 // String Expect condition for if statement
+        32: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+        35: athrow
+        36: aload_0
+        37: invokevirtual #131                // Method expression:()Lcom/eliotlash/molang/ast/Expr;
+        40: astore_2
+        41: aload_2
+        42: astore        4
+        44: aload         4
+        46: instanceof    #37                 // class com/eliotlash/molang/ast/Expr$Block
+        49: ifeq          139
+        52: aload         4
+        54: checkcast     #37                 // class com/eliotlash/molang/ast/Expr$Block
+        57: astore_3
+        58: new           #65                 // class java/util/ArrayList
+        61: dup
+        62: invokespecial #183                // Method java/util/ArrayList."<init>":()V
+        65: astore        4
+        67: aconst_null
+        68: astore        5
+        70: aload_0
+        71: iconst_1
+        72: anewarray     #58                 // class com/eliotlash/molang/lexer/Keyword
+        75: dup
+        76: iconst_0
+        77: getstatic     #75                 // Field com/eliotlash/molang/lexer/Keyword.ELSE_IF:Lcom/eliotlash/molang/lexer/Keyword;
+        80: aastore
+        81: invokevirtual #140                // Method matchKeyword:([Lcom/eliotlash/molang/lexer/Keyword;)Z
+        84: ifeq          93
+        87: aload_0
+        88: invokevirtual #126                // Method elifStatements:()Ljava/util/List;
+        91: astore        4
+        93: aload_0
+        94: iconst_1
+        95: anewarray     #58                 // class com/eliotlash/molang/lexer/Keyword
+        98: dup
+        99: iconst_0
+       100: getstatic     #74                 // Field com/eliotlash/molang/lexer/Keyword.ELSE:Lcom/eliotlash/molang/lexer/Keyword;
+       103: aastore
+       104: invokevirtual #140                // Method matchKeyword:([Lcom/eliotlash/molang/lexer/Keyword;)Z
+       107: ifeq          116
+       110: aload_0
+       111: invokevirtual #127                // Method elseStatement:()Lcom/eliotlash/molang/ast/Expr$Block;
+       114: astore        5
+       116: new           #55                 // class com/eliotlash/molang/ast/Stmt$If
+       119: dup
+       120: aload_1
+       121: iconst_0
+       122: invokeinterface #187,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       127: checkcast     #33                 // class com/eliotlash/molang/ast/Expr
+       130: aload_3
+       131: aload         4
+       133: aload         5
+       135: invokespecial #172                // Method com/eliotlash/molang/ast/Stmt$If."<init>":(Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr$Block;Ljava/util/List;Lcom/eliotlash/molang/ast/Expr$Block;)V
+       138: areturn
+       139: aload_0
+       140: aload_0
+       141: invokevirtual #141                // Method peek:()Lcom/eliotlash/molang/lexer/Token;
+       144: ldc           #16                 // String Expect block after if statement
+       146: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+       149: athrow
+
+  private java.util.List<com.eliotlash.molang.ast.Stmt$If> elifStatements();
+    Code:
+         0: aload_0
+         1: getstatic     #101                // Field com/eliotlash/molang/lexer/TokenType.OPEN_PAREN:Lcom/eliotlash/molang/lexer/TokenType;
+         4: ldc           #2                  // String Expect \'(\' after \'elif\'
+         6: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+         9: pop
+        10: aload_0
+        11: invokevirtual #115                // Method arguments:()Ljava/util/List;
+        14: astore_1
+        15: aload_1
+        16: invokeinterface #188,  1          // InterfaceMethod java/util/List.size:()I
+        21: iconst_1
+        22: if_icmpeq     36
+        25: aload_0
+        26: aload_0
+        27: invokevirtual #141                // Method peek:()Lcom/eliotlash/molang/lexer/Token;
+        30: ldc           #17                 // String Expect condition for elif statement
+        32: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+        35: athrow
+        36: aload_0
+        37: invokevirtual #131                // Method expression:()Lcom/eliotlash/molang/ast/Expr;
+        40: astore_2
+        41: new           #65                 // class java/util/ArrayList
+        44: dup
+        45: invokespecial #183                // Method java/util/ArrayList."<init>":()V
+        48: astore_3
+        49: aload_2
+        50: astore        5
+        52: aload         5
+        54: instanceof    #37                 // class com/eliotlash/molang/ast/Expr$Block
+        57: ifeq          125
+        60: aload         5
+        62: checkcast     #37                 // class com/eliotlash/molang/ast/Expr$Block
+        65: astore        4
+        67: aload_0
+        68: iconst_1
+        69: anewarray     #58                 // class com/eliotlash/molang/lexer/Keyword
+        72: dup
+        73: iconst_0
+        74: getstatic     #75                 // Field com/eliotlash/molang/lexer/Keyword.ELSE_IF:Lcom/eliotlash/molang/lexer/Keyword;
+        77: aastore
+        78: invokevirtual #140                // Method matchKeyword:([Lcom/eliotlash/molang/lexer/Keyword;)Z
+        81: ifeq          89
+        84: aload_0
+        85: invokevirtual #126                // Method elifStatements:()Ljava/util/List;
+        88: astore_3
+        89: aload_3
+        90: iconst_0
+        91: new           #55                 // class com/eliotlash/molang/ast/Stmt$If
+        94: dup
+        95: aload_1
+        96: iconst_0
+        97: invokeinterface #187,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       102: checkcast     #33                 // class com/eliotlash/molang/ast/Expr
+       105: aload         4
+       107: new           #65                 // class java/util/ArrayList
+       110: dup
+       111: invokespecial #183                // Method java/util/ArrayList."<init>":()V
+       114: aconst_null
+       115: invokespecial #172                // Method com/eliotlash/molang/ast/Stmt$If."<init>":(Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr$Block;Ljava/util/List;Lcom/eliotlash/molang/ast/Expr$Block;)V
+       118: invokeinterface #185,  3          // InterfaceMethod java/util/List.add:(ILjava/lang/Object;)V
+       123: aload_3
+       124: areturn
+       125: aload_0
+       126: aload_0
+       127: invokevirtual #141                // Method peek:()Lcom/eliotlash/molang/lexer/Token;
+       130: ldc           #14                 // String Expect block after elif statement
+       132: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+       135: athrow
+
+  private com.eliotlash.molang.ast.Expr$Block elseStatement();
+    Code:
+         0: aload_0
+         1: invokevirtual #131                // Method expression:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_1
+         6: astore_3
+         7: aload_3
+         8: instanceof    #37                 // class com/eliotlash/molang/ast/Expr$Block
+        11: ifeq          21
+        14: aload_3
+        15: checkcast     #37                 // class com/eliotlash/molang/ast/Expr$Block
+        18: astore_2
+        19: aload_2
+        20: areturn
+        21: aload_0
+        22: aload_0
+        23: invokevirtual #141                // Method peek:()Lcom/eliotlash/molang/lexer/Token;
+        26: ldc           #15                 // String Expect block after else statement
+        28: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+        31: athrow
+
+  private com.eliotlash.molang.ast.Stmt returnStatement();
+    Code:
+         0: aload_0
+         1: invokevirtual #131                // Method expression:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: getstatic     #106                // Field com/eliotlash/molang/lexer/TokenType.SEMICOLON:Lcom/eliotlash/molang/lexer/TokenType;
+         9: ldc           #11                 // String Expect \';\' after return statement
+        11: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+        14: pop
+        15: new           #57                 // class com/eliotlash/molang/ast/Stmt$Return
+        18: dup
+        19: aload_1
+        20: invokespecial #174                // Method com/eliotlash/molang/ast/Stmt$Return."<init>":(Lcom/eliotlash/molang/ast/Expr;)V
+        23: areturn
+
+  private com.eliotlash.molang.ast.Expr expression();
+    Code:
+         0: aload_0
+         1: invokevirtual #116                // Method assignment:()Lcom/eliotlash/molang/ast/Expr;
+         4: areturn
+
+  private com.eliotlash.molang.ast.Expr assignment();
+    Code:
+         0: aload_0
+         1: invokevirtual #120                // Method coalesce:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: iconst_1
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #90                 // Field com/eliotlash/molang/lexer/TokenType.EQUALS:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        19: ifeq          69
+        22: aload_0
+        23: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+        26: astore_2
+        27: aload_0
+        28: invokevirtual #116                // Method assignment:()Lcom/eliotlash/molang/ast/Expr;
+        31: astore_3
+        32: aload_1
+        33: astore        5
+        35: aload         5
+        37: instanceof    #32                 // class com/eliotlash/molang/ast/Assignable
+        40: ifeq          61
+        43: aload         5
+        45: checkcast     #32                 // class com/eliotlash/molang/ast/Assignable
+        48: astore        4
+        50: new           #35                 // class com/eliotlash/molang/ast/Expr$Assignment
+        53: dup
+        54: aload         4
+        56: aload_3
+        57: invokespecial #151                // Method com/eliotlash/molang/ast/Expr$Assignment."<init>":(Lcom/eliotlash/molang/ast/Assignable;Lcom/eliotlash/molang/ast/Expr;)V
+        60: areturn
+        61: aload_0
+        62: aload_2
+        63: ldc           #25                 // String Invalid assignment target
+        65: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+        68: athrow
+        69: aload_1
+        70: areturn
+
+  private com.eliotlash.molang.ast.Expr disjunction();
+    Code:
+         0: aload_0
+         1: invokevirtual #122                // Method conjunction:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: iconst_1
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #102                // Field com/eliotlash/molang/lexer/TokenType.OR:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        19: ifeq          43
+        22: aload_0
+        23: invokevirtual #122                // Method conjunction:()Lcom/eliotlash/molang/ast/Expr;
+        26: astore_2
+        27: new           #36                 // class com/eliotlash/molang/ast/Expr$BinOp
+        30: dup
+        31: getstatic     #71                 // Field com/eliotlash/molang/ast/Operator.OR:Lcom/eliotlash/molang/ast/Operator;
+        34: aload_1
+        35: aload_2
+        36: invokespecial #152                // Method com/eliotlash/molang/ast/Expr$BinOp."<init>":(Lcom/eliotlash/molang/ast/Operator;Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;)V
+        39: astore_1
+        40: goto          5
+        43: aload_1
+        44: areturn
+
+  private com.eliotlash.molang.ast.Expr conjunction();
+    Code:
+         0: aload_0
+         1: invokevirtual #128                // Method equality:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: iconst_1
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #79                 // Field com/eliotlash/molang/lexer/TokenType.AND:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        19: ifeq          43
+        22: aload_0
+        23: invokevirtual #128                // Method equality:()Lcom/eliotlash/molang/ast/Expr;
+        26: astore_2
+        27: new           #36                 // class com/eliotlash/molang/ast/Expr$BinOp
+        30: dup
+        31: getstatic     #70                 // Field com/eliotlash/molang/ast/Operator.AND:Lcom/eliotlash/molang/ast/Operator;
+        34: aload_1
+        35: aload_2
+        36: invokespecial #152                // Method com/eliotlash/molang/ast/Expr$BinOp."<init>":(Lcom/eliotlash/molang/ast/Operator;Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;)V
+        39: astore_1
+        40: goto          5
+        43: aload_1
+        44: areturn
+
+  private com.eliotlash.molang.ast.Expr equality();
+    Code:
+         0: aload_0
+         1: invokevirtual #121                // Method comparison:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: iconst_2
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #81                 // Field com/eliotlash/molang/lexer/TokenType.BANG_EQUAL:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: dup
+        17: iconst_1
+        18: getstatic     #91                 // Field com/eliotlash/molang/lexer/TokenType.EQUAL_EQUAL:Lcom/eliotlash/molang/lexer/TokenType;
+        21: aastore
+        22: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        25: ifeq          55
+        28: aload_0
+        29: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+        32: astore_2
+        33: aload_0
+        34: invokevirtual #121                // Method comparison:()Lcom/eliotlash/molang/ast/Expr;
+        37: astore_3
+        38: new           #36                 // class com/eliotlash/molang/ast/Expr$BinOp
+        41: dup
+        42: aload_2
+        43: invokestatic  #168                // Method com/eliotlash/molang/ast/Operator.from:(Lcom/eliotlash/molang/lexer/Token;)Lcom/eliotlash/molang/ast/Operator;
+        46: aload_1
+        47: aload_3
+        48: invokespecial #152                // Method com/eliotlash/molang/ast/Expr$BinOp."<init>":(Lcom/eliotlash/molang/ast/Operator;Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;)V
+        51: astore_1
+        52: goto          5
+        55: aload_1
+        56: areturn
+
+  private com.eliotlash.molang.ast.Expr comparison();
+    Code:
+         0: aload_0
+         1: invokevirtual #147                // Method term:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: iconst_4
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #93                 // Field com/eliotlash/molang/lexer/TokenType.GREATER_THAN:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: dup
+        17: iconst_1
+        18: getstatic     #92                 // Field com/eliotlash/molang/lexer/TokenType.GREATER_EQUAL:Lcom/eliotlash/molang/lexer/TokenType;
+        21: aastore
+        22: dup
+        23: iconst_2
+        24: getstatic     #96                 // Field com/eliotlash/molang/lexer/TokenType.LESS_THAN:Lcom/eliotlash/molang/lexer/TokenType;
+        27: aastore
+        28: dup
+        29: iconst_3
+        30: getstatic     #95                 // Field com/eliotlash/molang/lexer/TokenType.LESS_EQUAL:Lcom/eliotlash/molang/lexer/TokenType;
+        33: aastore
+        34: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        37: ifeq          67
+        40: aload_0
+        41: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+        44: astore_2
+        45: aload_0
+        46: invokevirtual #147                // Method term:()Lcom/eliotlash/molang/ast/Expr;
+        49: astore_3
+        50: new           #36                 // class com/eliotlash/molang/ast/Expr$BinOp
+        53: dup
+        54: aload_2
+        55: invokestatic  #168                // Method com/eliotlash/molang/ast/Operator.from:(Lcom/eliotlash/molang/lexer/Token;)Lcom/eliotlash/molang/ast/Operator;
+        58: aload_1
+        59: aload_3
+        60: invokespecial #152                // Method com/eliotlash/molang/ast/Expr$BinOp."<init>":(Lcom/eliotlash/molang/ast/Operator;Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;)V
+        63: astore_1
+        64: goto          5
+        67: aload_1
+        68: areturn
+
+  private com.eliotlash.molang.ast.Expr coalesce();
+    Code:
+         0: aload_0
+         1: invokevirtual #148                // Method ternary:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: iconst_1
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #85                 // Field com/eliotlash/molang/lexer/TokenType.COALESCE:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        19: ifeq          40
+        22: aload_0
+        23: invokevirtual #148                // Method ternary:()Lcom/eliotlash/molang/ast/Expr;
+        26: astore_2
+        27: new           #39                 // class com/eliotlash/molang/ast/Expr$Coalesce
+        30: dup
+        31: aload_1
+        32: aload_2
+        33: invokespecial #155                // Method com/eliotlash/molang/ast/Expr$Coalesce."<init>":(Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;)V
+        36: astore_1
+        37: goto          5
+        40: aload_1
+        41: areturn
+
+  private com.eliotlash.molang.ast.Expr term();
+    Code:
+         0: aload_0
+         1: invokevirtual #133                // Method factor:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: iconst_2
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #97                 // Field com/eliotlash/molang/lexer/TokenType.MINUS:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: dup
+        17: iconst_1
+        18: getstatic     #104                // Field com/eliotlash/molang/lexer/TokenType.PLUS:Lcom/eliotlash/molang/lexer/TokenType;
+        21: aastore
+        22: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        25: ifeq          55
+        28: aload_0
+        29: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+        32: astore_2
+        33: aload_0
+        34: invokevirtual #133                // Method factor:()Lcom/eliotlash/molang/ast/Expr;
+        37: astore_3
+        38: new           #36                 // class com/eliotlash/molang/ast/Expr$BinOp
+        41: dup
+        42: aload_2
+        43: invokestatic  #168                // Method com/eliotlash/molang/ast/Operator.from:(Lcom/eliotlash/molang/lexer/Token;)Lcom/eliotlash/molang/ast/Operator;
+        46: aload_1
+        47: aload_3
+        48: invokespecial #152                // Method com/eliotlash/molang/ast/Expr$BinOp."<init>":(Lcom/eliotlash/molang/ast/Operator;Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;)V
+        51: astore_1
+        52: goto          5
+        55: aload_1
+        56: areturn
+
+  private com.eliotlash.molang.ast.Expr factor();
+    Code:
+         0: aload_0
+         1: invokevirtual #130                // Method exponentiation:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: iconst_3
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #108                // Field com/eliotlash/molang/lexer/TokenType.STAR:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: dup
+        17: iconst_1
+        18: getstatic     #107                // Field com/eliotlash/molang/lexer/TokenType.SLASH:Lcom/eliotlash/molang/lexer/TokenType;
+        21: aastore
+        22: dup
+        23: iconst_2
+        24: getstatic     #103                // Field com/eliotlash/molang/lexer/TokenType.PERCENT:Lcom/eliotlash/molang/lexer/TokenType;
+        27: aastore
+        28: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        31: ifeq          61
+        34: aload_0
+        35: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+        38: astore_2
+        39: aload_0
+        40: invokevirtual #130                // Method exponentiation:()Lcom/eliotlash/molang/ast/Expr;
+        43: astore_3
+        44: new           #36                 // class com/eliotlash/molang/ast/Expr$BinOp
+        47: dup
+        48: aload_2
+        49: invokestatic  #168                // Method com/eliotlash/molang/ast/Operator.from:(Lcom/eliotlash/molang/lexer/Token;)Lcom/eliotlash/molang/ast/Operator;
+        52: aload_1
+        53: aload_3
+        54: invokespecial #152                // Method com/eliotlash/molang/ast/Expr$BinOp."<init>":(Lcom/eliotlash/molang/ast/Operator;Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;)V
+        57: astore_1
+        58: goto          5
+        61: aload_1
+        62: areturn
+
+  private com.eliotlash.molang.ast.Expr exponentiation();
+    Code:
+         0: aload_0
+         1: invokevirtual #149                // Method unary:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: iconst_1
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #82                 // Field com/eliotlash/molang/lexer/TokenType.CARET:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        19: ifeq          49
+        22: aload_0
+        23: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+        26: astore_2
+        27: aload_0
+        28: invokevirtual #149                // Method unary:()Lcom/eliotlash/molang/ast/Expr;
+        31: astore_3
+        32: new           #36                 // class com/eliotlash/molang/ast/Expr$BinOp
+        35: dup
+        36: aload_2
+        37: invokestatic  #168                // Method com/eliotlash/molang/ast/Operator.from:(Lcom/eliotlash/molang/lexer/Token;)Lcom/eliotlash/molang/ast/Operator;
+        40: aload_1
+        41: aload_3
+        42: invokespecial #152                // Method com/eliotlash/molang/ast/Expr$BinOp."<init>":(Lcom/eliotlash/molang/ast/Operator;Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;)V
+        45: astore_1
+        46: goto          5
+        49: aload_1
+        50: areturn
+
+  private com.eliotlash.molang.ast.Expr ternary();
+    Code:
+         0: aload_0
+         1: invokevirtual #125                // Method disjunction:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: iconst_1
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #105                // Field com/eliotlash/molang/lexer/TokenType.QUESTION:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        19: ifeq          70
+        22: aload_0
+        23: invokevirtual #131                // Method expression:()Lcom/eliotlash/molang/ast/Expr;
+        26: astore_2
+        27: aload_0
+        28: iconst_1
+        29: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        32: dup
+        33: iconst_0
+        34: getstatic     #86                 // Field com/eliotlash/molang/lexer/TokenType.COLON:Lcom/eliotlash/molang/lexer/TokenType;
+        37: aastore
+        38: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        41: ifeq          60
+        44: aload_0
+        45: invokevirtual #131                // Method expression:()Lcom/eliotlash/molang/ast/Expr;
+        48: astore_3
+        49: new           #48                 // class com/eliotlash/molang/ast/Expr$Ternary
+        52: dup
+        53: aload_1
+        54: aload_2
+        55: aload_3
+        56: invokespecial #166                // Method com/eliotlash/molang/ast/Expr$Ternary."<init>":(Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;)V
+        59: areturn
+        60: new           #40                 // class com/eliotlash/molang/ast/Expr$Conditional
+        63: dup
+        64: aload_1
+        65: aload_2
+        66: invokespecial #156                // Method com/eliotlash/molang/ast/Expr$Conditional."<init>":(Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/ast/Expr;)V
+        69: areturn
+        70: aload_1
+        71: areturn
+
+  private com.eliotlash.molang.ast.Expr unary();
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+         5: dup
+         6: iconst_0
+         7: getstatic     #98                 // Field com/eliotlash/molang/lexer/TokenType.NOT:Lcom/eliotlash/molang/lexer/TokenType;
+        10: aastore
+        11: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        14: ifeq          29
+        17: new           #44                 // class com/eliotlash/molang/ast/Expr$Not
+        20: dup
+        21: aload_0
+        22: invokevirtual #149                // Method unary:()Lcom/eliotlash/molang/ast/Expr;
+        25: invokespecial #160                // Method com/eliotlash/molang/ast/Expr$Not."<init>":(Lcom/eliotlash/molang/ast/Expr;)V
+        28: areturn
+        29: aload_0
+        30: iconst_1
+        31: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        34: dup
+        35: iconst_0
+        36: getstatic     #97                 // Field com/eliotlash/molang/lexer/TokenType.MINUS:Lcom/eliotlash/molang/lexer/TokenType;
+        39: aastore
+        40: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        43: ifeq          58
+        46: new           #43                 // class com/eliotlash/molang/ast/Expr$Negate
+        49: dup
+        50: aload_0
+        51: invokevirtual #149                // Method unary:()Lcom/eliotlash/molang/ast/Expr;
+        54: invokespecial #159                // Method com/eliotlash/molang/ast/Expr$Negate."<init>":(Lcom/eliotlash/molang/ast/Expr;)V
+        57: areturn
+        58: aload_0
+        59: invokevirtual #113                // Method access:()Lcom/eliotlash/molang/ast/Expr;
+        62: astore_1
+        63: aload_0
+        64: iconst_1
+        65: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        68: dup
+        69: iconst_0
+        70: getstatic     #80                 // Field com/eliotlash/molang/lexer/TokenType.ARROW:Lcom/eliotlash/molang/lexer/TokenType;
+        73: aastore
+        74: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        77: ifeq          123
+        80: aload_0
+        81: invokevirtual #131                // Method expression:()Lcom/eliotlash/molang/ast/Expr;
+        84: astore_2
+        85: aload_1
+        86: astore        4
+        88: aload         4
+        90: instanceof    #34                 // class com/eliotlash/molang/ast/Expr$Access
+        93: ifeq          112
+        96: aload         4
+        98: checkcast     #34                 // class com/eliotlash/molang/ast/Expr$Access
+       101: astore_3
+       102: new           #47                 // class com/eliotlash/molang/ast/Expr$SwitchContext
+       105: dup
+       106: aload_3
+       107: aload_2
+       108: invokespecial #165                // Method com/eliotlash/molang/ast/Expr$SwitchContext."<init>":(Lcom/eliotlash/molang/ast/Expr$Access;Lcom/eliotlash/molang/ast/Expr;)V
+       111: areturn
+       112: aload_0
+       113: aload_0
+       114: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+       117: ldc           #1                  // String Arrow operator must be used on an ACCESS target
+       119: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+       122: athrow
+       123: aload_1
+       124: areturn
+
+  private com.eliotlash.molang.ast.Expr access();
+    Code:
+         0: aload_0
+         1: invokevirtual #144                // Method primary:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore_1
+         5: aload_0
+         6: iconst_1
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #88                 // Field com/eliotlash/molang/lexer/TokenType.DOT:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        19: ifeq          86
+        22: aload_0
+        23: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+        26: astore_2
+        27: aload_1
+        28: astore        4
+        30: aload         4
+        32: instanceof    #49                 // class com/eliotlash/molang/ast/Expr$Variable
+        35: ifeq          47
+        38: aload         4
+        40: checkcast     #49                 // class com/eliotlash/molang/ast/Expr$Variable
+        43: astore_3
+        44: goto          55
+        47: aload_0
+        48: aload_2
+        49: ldc           #24                 // String Invalid access target
+        51: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+        54: athrow
+        55: aload_0
+        56: iconst_1
+        57: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        60: dup
+        61: iconst_0
+        62: getstatic     #94                 // Field com/eliotlash/molang/lexer/TokenType.IDENTIFIER:Lcom/eliotlash/molang/lexer/TokenType;
+        65: aastore
+        66: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        69: ifeq          78
+        72: aload_0
+        73: aload_3
+        74: invokevirtual #134                // Method finishAccess:(Lcom/eliotlash/molang/ast/Expr$Variable;)Lcom/eliotlash/molang/ast/Expr;
+        77: areturn
+        78: aload_0
+        79: aload_2
+        80: ldc           #23                 // String Expect identifier after \'.\'
+        82: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+        85: athrow
+        86: aload_1
+        87: areturn
+
+  private com.eliotlash.molang.ast.Expr finishAccess(com.eliotlash.molang.ast.Expr$Variable);
+    Code:
+         0: aload_0
+         1: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+         4: astore_2
+         5: aload_0
+         6: iconst_1
+         7: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        10: dup
+        11: iconst_0
+        12: getstatic     #101                // Field com/eliotlash/molang/lexer/TokenType.OPEN_PAREN:Lcom/eliotlash/molang/lexer/TokenType;
+        15: aastore
+        16: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        19: ifeq          41
+        22: aload_0
+        23: invokevirtual #115                // Method arguments:()Ljava/util/List;
+        26: astore_3
+        27: new           #38                 // class com/eliotlash/molang/ast/Expr$Call
+        30: dup
+        31: aload_1
+        32: aload_2
+        33: invokevirtual #176                // Method com/eliotlash/molang/lexer/Token.lexeme:()Ljava/lang/String;
+        36: aload_3
+        37: invokespecial #154                // Method com/eliotlash/molang/ast/Expr$Call."<init>":(Lcom/eliotlash/molang/ast/Expr$Variable;Ljava/lang/String;Ljava/util/List;)V
+        40: areturn
+        41: aload_0
+        42: iconst_1
+        43: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        46: dup
+        47: iconst_0
+        48: getstatic     #88                 // Field com/eliotlash/molang/lexer/TokenType.DOT:Lcom/eliotlash/molang/lexer/TokenType;
+        51: aastore
+        52: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        55: ifeq          100
+        58: new           #46                 // class com/eliotlash/molang/ast/Expr$Struct
+        61: dup
+        62: aload_1
+        63: aconst_null
+        64: new           #65                 // class java/util/ArrayList
+        67: dup
+        68: invokespecial #183                // Method java/util/ArrayList."<init>":()V
+        71: invokespecial #162                // Method com/eliotlash/molang/ast/Expr$Struct."<init>":(Lcom/eliotlash/molang/ast/Expr$Variable;Lcom/eliotlash/molang/ast/Expr$Struct;Ljava/util/List;)V
+        74: astore_3
+        75: aload_0
+        76: aload_3
+        77: invokevirtual #135                // Method finishStruct:(Lcom/eliotlash/molang/ast/Expr$Struct;)Lcom/eliotlash/molang/ast/Expr$Struct;
+        80: astore        4
+        82: new           #34                 // class com/eliotlash/molang/ast/Expr$Access
+        85: dup
+        86: aload         4
+        88: aload         4
+        90: invokevirtual #164                // Method com/eliotlash/molang/ast/Expr$Struct.target:()Lcom/eliotlash/molang/ast/Expr$Variable;
+        93: invokevirtual #167                // Method com/eliotlash/molang/ast/Expr$Variable.name:()Ljava/lang/String;
+        96: invokespecial #150                // Method com/eliotlash/molang/ast/Expr$Access."<init>":(Lcom/eliotlash/molang/ast/Accessible;Ljava/lang/String;)V
+        99: areturn
+       100: new           #34                 // class com/eliotlash/molang/ast/Expr$Access
+       103: dup
+       104: aload_1
+       105: aload_2
+       106: invokevirtual #176                // Method com/eliotlash/molang/lexer/Token.lexeme:()Ljava/lang/String;
+       109: invokespecial #150                // Method com/eliotlash/molang/ast/Expr$Access."<init>":(Lcom/eliotlash/molang/ast/Accessible;Ljava/lang/String;)V
+       112: areturn
+
+  private com.eliotlash.molang.ast.Expr$Struct finishStruct(com.eliotlash.molang.ast.Expr$Struct);
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+         5: dup
+         6: iconst_0
+         7: getstatic     #94                 // Field com/eliotlash/molang/lexer/TokenType.IDENTIFIER:Lcom/eliotlash/molang/lexer/TokenType;
+        10: aastore
+        11: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        14: ifeq          79
+        17: new           #46                 // class com/eliotlash/molang/ast/Expr$Struct
+        20: dup
+        21: aload_0
+        22: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+        25: invokevirtual #176                // Method com/eliotlash/molang/lexer/Token.lexeme:()Ljava/lang/String;
+        28: invokestatic  #178                // Method com/eliotlash/molang/utils/ParserUtils.createVariableFromString:(Ljava/lang/String;)Lcom/eliotlash/molang/ast/Expr$Variable;
+        31: aload_1
+        32: new           #65                 // class java/util/ArrayList
+        35: dup
+        36: invokespecial #183                // Method java/util/ArrayList."<init>":()V
+        39: invokespecial #162                // Method com/eliotlash/molang/ast/Expr$Struct."<init>":(Lcom/eliotlash/molang/ast/Expr$Variable;Lcom/eliotlash/molang/ast/Expr$Struct;Ljava/util/List;)V
+        42: astore_2
+        43: aload_1
+        44: invokevirtual #163                // Method com/eliotlash/molang/ast/Expr$Struct.children:()Ljava/util/List;
+        47: aload_2
+        48: invokeinterface #186,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        53: pop
+        54: aload_0
+        55: iconst_1
+        56: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        59: dup
+        60: iconst_0
+        61: getstatic     #88                 // Field com/eliotlash/molang/lexer/TokenType.DOT:Lcom/eliotlash/molang/lexer/TokenType;
+        64: aastore
+        65: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        68: ifne          73
+        71: aload_2
+        72: areturn
+        73: aload_0
+        74: aload_2
+        75: invokevirtual #135                // Method finishStruct:(Lcom/eliotlash/molang/ast/Expr$Struct;)Lcom/eliotlash/molang/ast/Expr$Struct;
+        78: astore_1
+        79: aload_1
+        80: areturn
+
+  private java.util.List<com.eliotlash.molang.ast.Expr> arguments();
+    Code:
+         0: new           #65                 // class java/util/ArrayList
+         3: dup
+         4: invokespecial #183                // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: getstatic     #84                 // Field com/eliotlash/molang/lexer/TokenType.CLOSE_PAREN:Lcom/eliotlash/molang/lexer/TokenType;
+        12: invokevirtual #119                // Method check:(Lcom/eliotlash/molang/lexer/TokenType;)Z
+        15: ifne          46
+        18: aload_1
+        19: aload_0
+        20: invokevirtual #131                // Method expression:()Lcom/eliotlash/molang/ast/Expr;
+        23: invokeinterface #186,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        28: pop
+        29: aload_0
+        30: iconst_1
+        31: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        34: dup
+        35: iconst_0
+        36: getstatic     #87                 // Field com/eliotlash/molang/lexer/TokenType.COMMA:Lcom/eliotlash/molang/lexer/TokenType;
+        39: aastore
+        40: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        43: ifne          18
+        46: aload_0
+        47: getstatic     #84                 // Field com/eliotlash/molang/lexer/TokenType.CLOSE_PAREN:Lcom/eliotlash/molang/lexer/TokenType;
+        50: ldc           #5                  // String Expect \')\' after arguments
+        52: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+        55: pop
+        56: aload_1
+        57: areturn
+
+  private com.eliotlash.molang.ast.Expr primary();
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+         5: dup
+         6: iconst_0
+         7: getstatic     #100                // Field com/eliotlash/molang/lexer/TokenType.OPEN_BRACE:Lcom/eliotlash/molang/lexer/TokenType;
+        10: aastore
+        11: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        14: ifeq          22
+        17: aload_0
+        18: invokevirtual #117                // Method block:()Lcom/eliotlash/molang/ast/Expr$Block;
+        21: areturn
+        22: aload_0
+        23: iconst_1
+        24: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        27: dup
+        28: iconst_0
+        29: getstatic     #94                 // Field com/eliotlash/molang/lexer/TokenType.IDENTIFIER:Lcom/eliotlash/molang/lexer/TokenType;
+        32: aastore
+        33: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+        36: ifeq          91
+        39: aload_0
+        40: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+        43: invokevirtual #176                // Method com/eliotlash/molang/lexer/Token.lexeme:()Ljava/lang/String;
+        46: astore_1
+        47: aload_1
+        48: invokevirtual #182                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+        51: aload_1
+        52: invokevirtual #181                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        55: ifne          69
+        58: aload_0
+        59: aload_0
+        60: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+        63: ldc           #26                 // String Variable names must be lowercase
+        65: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+        68: athrow
+        69: aload_0
+        70: getfield      #67                 // Field constants:Lcom/eliotlash/molang/CompileConstants;
+        73: aload_1
+        74: invokevirtual #111                // Method com/eliotlash/molang/CompileConstants.get:(Ljava/lang/String;)Lcom/eliotlash/molang/ast/Expr;
+        77: astore_2
+        78: aload_2
+        79: ifnonnull     89
+        82: aload_1
+        83: invokestatic  #178                // Method com/eliotlash/molang/utils/ParserUtils.createVariableFromString:(Ljava/lang/String;)Lcom/eliotlash/molang/ast/Expr$Variable;
+        86: goto          90
+        89: aload_2
+        90: areturn
+        91: aload_0
+        92: iconst_1
+        93: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+        96: dup
+        97: iconst_0
+        98: getstatic     #99                 // Field com/eliotlash/molang/lexer/TokenType.NUMERAL:Lcom/eliotlash/molang/lexer/TokenType;
+       101: aastore
+       102: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+       105: ifeq          126
+       108: new           #41                 // class com/eliotlash/molang/ast/Expr$Constant
+       111: dup
+       112: aload_0
+       113: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+       116: invokevirtual #176                // Method com/eliotlash/molang/lexer/Token.lexeme:()Ljava/lang/String;
+       119: invokestatic  #179                // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+       122: invokespecial #157                // Method com/eliotlash/molang/ast/Expr$Constant."<init>":(D)V
+       125: areturn
+       126: aload_0
+       127: iconst_1
+       128: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+       131: dup
+       132: iconst_0
+       133: getstatic     #109                // Field com/eliotlash/molang/lexer/TokenType.STRING:Lcom/eliotlash/molang/lexer/TokenType;
+       136: aastore
+       137: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+       140: ifeq          158
+       143: new           #45                 // class com/eliotlash/molang/ast/Expr$Str
+       146: dup
+       147: aload_0
+       148: invokevirtual #143                // Method previous:()Lcom/eliotlash/molang/lexer/Token;
+       151: invokevirtual #176                // Method com/eliotlash/molang/lexer/Token.lexeme:()Ljava/lang/String;
+       154: invokespecial #161                // Method com/eliotlash/molang/ast/Expr$Str."<init>":(Ljava/lang/String;)V
+       157: areturn
+       158: aload_0
+       159: iconst_1
+       160: anewarray     #60                 // class com/eliotlash/molang/lexer/TokenType
+       163: dup
+       164: iconst_0
+       165: getstatic     #101                // Field com/eliotlash/molang/lexer/TokenType.OPEN_PAREN:Lcom/eliotlash/molang/lexer/TokenType;
+       168: aastore
+       169: invokevirtual #139                // Method match:([Lcom/eliotlash/molang/lexer/TokenType;)Z
+       172: ifeq          199
+       175: aload_0
+       176: invokevirtual #131                // Method expression:()Lcom/eliotlash/molang/ast/Expr;
+       179: astore_1
+       180: aload_0
+       181: getstatic     #84                 // Field com/eliotlash/molang/lexer/TokenType.CLOSE_PAREN:Lcom/eliotlash/molang/lexer/TokenType;
+       184: ldc           #6                  // String Expect \')\' after expression
+       186: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+       189: pop
+       190: new           #42                 // class com/eliotlash/molang/ast/Expr$Group
+       193: dup
+       194: aload_1
+       195: invokespecial #158                // Method com/eliotlash/molang/ast/Expr$Group."<init>":(Lcom/eliotlash/molang/ast/Expr;)V
+       198: areturn
+       199: aload_0
+       200: aload_0
+       201: invokevirtual #141                // Method peek:()Lcom/eliotlash/molang/lexer/Token;
+       204: ldc           #22                 // String Expect expression
+       206: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+       209: athrow
+
+  private com.eliotlash.molang.ast.Expr$Block block();
+    Code:
+         0: new           #65                 // class java/util/ArrayList
+         3: dup
+         4: invokespecial #183                // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: invokevirtual #137                // Method isAtEnd:()Z
+        12: ifne          37
+        15: aload_0
+        16: getstatic     #83                 // Field com/eliotlash/molang/lexer/TokenType.CLOSE_BRACE:Lcom/eliotlash/molang/lexer/TokenType;
+        19: invokevirtual #119                // Method check:(Lcom/eliotlash/molang/lexer/TokenType;)Z
+        22: ifne          37
+        25: aload_1
+        26: aload_0
+        27: invokevirtual #146                // Method statement:()Lcom/eliotlash/molang/ast/Stmt;
+        30: invokevirtual #184                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+        33: pop
+        34: goto          8
+        37: aload_0
+        38: getstatic     #83                 // Field com/eliotlash/molang/lexer/TokenType.CLOSE_BRACE:Lcom/eliotlash/molang/lexer/TokenType;
+        41: ldc           #12                 // String Expect \'}\' after block
+        43: invokevirtual #123                // Method consume:(Lcom/eliotlash/molang/lexer/TokenType;Ljava/lang/String;)Lcom/eliotlash/molang/lexer/Token;
+        46: pop
+        47: new           #37                 // class com/eliotlash/molang/ast/Expr$Block
+        50: dup
+        51: aload_1
+        52: invokespecial #153                // Method com/eliotlash/molang/ast/Expr$Block."<init>":(Ljava/util/List;)V
+        55: areturn
+
+  private com.eliotlash.molang.lexer.Token consume(com.eliotlash.molang.lexer.TokenType, java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #119                // Method check:(Lcom/eliotlash/molang/lexer/TokenType;)Z
+         5: ifeq          13
+         8: aload_0
+         9: invokevirtual #114                // Method advance:()Lcom/eliotlash/molang/lexer/Token;
+        12: areturn
+        13: aload_0
+        14: aload_0
+        15: invokevirtual #141                // Method peek:()Lcom/eliotlash/molang/lexer/Token;
+        18: aload_2
+        19: invokevirtual #129                // Method error:(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)Lcom/eliotlash/molang/ParseException;
+        22: athrow
+
+  private boolean matchKeyword(com.eliotlash.molang.lexer.Keyword...);
+    Code:
+         0: aload_1
+         1: astore_2
+         2: aload_2
+         3: arraylength
+         4: istore_3
+         5: iconst_0
+         6: istore        4
+         8: iload         4
+        10: iload_3
+        11: if_icmpge     58
+        14: aload_2
+        15: iload         4
+        17: aaload
+        18: astore        5
+        20: aload_0
+        21: getstatic     #94                 // Field com/eliotlash/molang/lexer/TokenType.IDENTIFIER:Lcom/eliotlash/molang/lexer/TokenType;
+        24: invokevirtual #119                // Method check:(Lcom/eliotlash/molang/lexer/TokenType;)Z
+        27: ifeq          52
+        30: aload         5
+        32: aload_0
+        33: invokevirtual #141                // Method peek:()Lcom/eliotlash/molang/lexer/Token;
+        36: invokevirtual #176                // Method com/eliotlash/molang/lexer/Token.lexeme:()Ljava/lang/String;
+        39: invokevirtual #175                // Method com/eliotlash/molang/lexer/Keyword.matches:(Ljava/lang/String;)Z
+        42: ifeq          52
+        45: aload_0
+        46: invokevirtual #114                // Method advance:()Lcom/eliotlash/molang/lexer/Token;
+        49: pop
+        50: iconst_1
+        51: ireturn
+        52: iinc          4, 1
+        55: goto          8
+        58: iconst_0
+        59: ireturn
+
+  private boolean match(com.eliotlash.molang.lexer.TokenType...);
+    Code:
+         0: aload_1
+         1: astore_2
+         2: aload_2
+         3: arraylength
+         4: istore_3
+         5: iconst_0
+         6: istore        4
+         8: iload         4
+        10: iload_3
+        11: if_icmpge     42
+        14: aload_2
+        15: iload         4
+        17: aaload
+        18: astore        5
+        20: aload_0
+        21: aload         5
+        23: invokevirtual #119                // Method check:(Lcom/eliotlash/molang/lexer/TokenType;)Z
+        26: ifeq          36
+        29: aload_0
+        30: invokevirtual #114                // Method advance:()Lcom/eliotlash/molang/lexer/Token;
+        33: pop
+        34: iconst_1
+        35: ireturn
+        36: iinc          4, 1
+        39: goto          8
+        42: iconst_0
+        43: ireturn
+
+  private com.eliotlash.molang.ParseException error(com.eliotlash.molang.lexer.Token, java.lang.String);
+    Code:
+         0: new           #30                 // class com/eliotlash/molang/ParseException
+         3: dup
+         4: aload_1
+         5: aload_2
+         6: invokespecial #112                // Method com/eliotlash/molang/ParseException."<init>":(Lcom/eliotlash/molang/lexer/Token;Ljava/lang/String;)V
+         9: areturn
+
+  private boolean isAtEnd();
+    Code:
+         0: aload_0
+         1: invokevirtual #141                // Method peek:()Lcom/eliotlash/molang/lexer/Token;
+         4: invokevirtual #177                // Method com/eliotlash/molang/lexer/Token.tokenType:()Lcom/eliotlash/molang/lexer/TokenType;
+         7: getstatic     #89                 // Field com/eliotlash/molang/lexer/TokenType.EOF:Lcom/eliotlash/molang/lexer/TokenType;
+        10: if_acmpne     17
+        13: iconst_1
+        14: goto          18
+        17: iconst_0
+        18: ireturn
+
+  private boolean check(com.eliotlash.molang.lexer.TokenType);
+    Code:
+         0: aload_0
+         1: invokevirtual #141                // Method peek:()Lcom/eliotlash/molang/lexer/Token;
+         4: invokevirtual #177                // Method com/eliotlash/molang/lexer/Token.tokenType:()Lcom/eliotlash/molang/lexer/TokenType;
+         7: aload_1
+         8: if_acmpne     15
+        11: iconst_1
+        12: goto          16
+        15: iconst_0
+        16: ireturn
+
+  private boolean checkNext(com.eliotlash.molang.lexer.TokenType);
+    Code:
+         0: aload_0
+         1: invokevirtual #142                // Method peekNext:()Lcom/eliotlash/molang/lexer/Token;
+         4: invokevirtual #177                // Method com/eliotlash/molang/lexer/Token.tokenType:()Lcom/eliotlash/molang/lexer/TokenType;
+         7: aload_1
+         8: if_acmpne     15
+        11: iconst_1
+        12: goto          16
+        15: iconst_0
+        16: ireturn
+
+  private com.eliotlash.molang.lexer.Token advance();
+    Code:
+         0: aload_0
+         1: getfield      #69                 // Field input:Ljava/util/List;
+         4: aload_0
+         5: dup
+         6: getfield      #68                 // Field current:I
+         9: dup_x1
+        10: iconst_1
+        11: iadd
+        12: putfield      #68                 // Field current:I
+        15: invokeinterface #187,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        20: checkcast     #59                 // class com/eliotlash/molang/lexer/Token
+        23: areturn
+
+  private com.eliotlash.molang.lexer.Token peek();
+    Code:
+         0: aload_0
+         1: getfield      #68                 // Field current:I
+         4: aload_0
+         5: getfield      #69                 // Field input:Ljava/util/List;
+         8: invokeinterface #188,  1          // InterfaceMethod java/util/List.size:()I
+        13: if_icmplt     40
+        16: aload_0
+        17: getfield      #69                 // Field input:Ljava/util/List;
+        20: aload_0
+        21: getfield      #69                 // Field input:Ljava/util/List;
+        24: invokeinterface #188,  1          // InterfaceMethod java/util/List.size:()I
+        29: iconst_1
+        30: isub
+        31: invokeinterface #187,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        36: checkcast     #59                 // class com/eliotlash/molang/lexer/Token
+        39: areturn
+        40: aload_0
+        41: getfield      #69                 // Field input:Ljava/util/List;
+        44: aload_0
+        45: getfield      #68                 // Field current:I
+        48: invokeinterface #187,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        53: checkcast     #59                 // class com/eliotlash/molang/lexer/Token
+        56: areturn
+
+  private com.eliotlash.molang.lexer.Token peekNext();
+    Code:
+         0: aload_0
+         1: getfield      #68                 // Field current:I
+         4: iconst_1
+         5: iadd
+         6: aload_0
+         7: getfield      #69                 // Field input:Ljava/util/List;
+        10: invokeinterface #188,  1          // InterfaceMethod java/util/List.size:()I
+        15: if_icmplt     42
+        18: aload_0
+        19: getfield      #69                 // Field input:Ljava/util/List;
+        22: aload_0
+        23: getfield      #69                 // Field input:Ljava/util/List;
+        26: invokeinterface #188,  1          // InterfaceMethod java/util/List.size:()I
+        31: iconst_1
+        32: isub
+        33: invokeinterface #187,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        38: checkcast     #59                 // class com/eliotlash/molang/lexer/Token
+        41: areturn
+        42: aload_0
+        43: getfield      #69                 // Field input:Ljava/util/List;
+        46: aload_0
+        47: getfield      #68                 // Field current:I
+        50: iconst_1
+        51: iadd
+        52: invokeinterface #187,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        57: checkcast     #59                 // class com/eliotlash/molang/lexer/Token
+        60: areturn
+
+  private com.eliotlash.molang.lexer.Token previous();
+    Code:
+         0: aload_0
+         1: getfield      #69                 // Field input:Ljava/util/List;
+         4: aload_0
+         5: getfield      #68                 // Field current:I
+         8: iconst_1
+         9: isub
+        10: invokeinterface #187,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        15: checkcast     #59                 // class com/eliotlash/molang/lexer/Token
+        18: areturn
+}
+public final class com.eliotlash.molang.ast.Operator extends java.lang.Enum<com.eliotlash.molang.ast.Operator> {
+  public static final com.eliotlash.molang.ast.Operator ADD;
+
+  public static final com.eliotlash.molang.ast.Operator SUB;
+
+  public static final com.eliotlash.molang.ast.Operator MUL;
+
+  public static final com.eliotlash.molang.ast.Operator DIV;
+
+  public static final com.eliotlash.molang.ast.Operator MOD;
+
+  public static final com.eliotlash.molang.ast.Operator POW;
+
+  public static final com.eliotlash.molang.ast.Operator AND;
+
+  public static final com.eliotlash.molang.ast.Operator OR;
+
+  public static final com.eliotlash.molang.ast.Operator LT;
+
+  public static final com.eliotlash.molang.ast.Operator LEQ;
+
+  public static final com.eliotlash.molang.ast.Operator GEQ;
+
+  public static final com.eliotlash.molang.ast.Operator GT;
+
+  public static final com.eliotlash.molang.ast.Operator EQ;
+
+  public static final com.eliotlash.molang.ast.Operator NEQ;
+
+  public final java.lang.String sign;
+
+  private static final com.eliotlash.molang.ast.Operator[] $VALUES;
+
+  public static com.eliotlash.molang.ast.Operator[] values();
+    Code:
+         0: getstatic     #44                 // Field $VALUES:[Lcom/eliotlash/molang/ast/Operator;
+         3: invokevirtual #62                 // Method "[Lcom/eliotlash/molang/ast/Operator;".clone:()Ljava/lang/Object;
+         6: checkcast     #30                 // class "[Lcom/eliotlash/molang/ast/Operator;"
+         9: areturn
+
+  public static com.eliotlash.molang.ast.Operator valueOf(java.lang.String);
+    Code:
+         0: ldc           #31                 // class com/eliotlash/molang/ast/Operator
+         2: aload_0
+         3: invokestatic  #71                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+         6: checkcast     #31                 // class com/eliotlash/molang/ast/Operator
+         9: areturn
+
+  private com.eliotlash.molang.ast.Operator(java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokespecial #70                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+         6: aload_0
+         7: aload_3
+         8: putfield      #59                 // Field sign:Ljava/lang/String;
+        11: return
+
+  public static com.eliotlash.molang.ast.Operator from(com.eliotlash.molang.lexer.Token);
+    Code:
+         0: getstatic     #61                 // Field com/eliotlash/molang/ast/Operator$1.$SwitchMap$com$eliotlash$molang$lexer$TokenType:[I
+         3: aload_0
+         4: invokevirtual #67                 // Method com/eliotlash/molang/lexer/Token.tokenType:()Lcom/eliotlash/molang/lexer/TokenType;
+         7: invokevirtual #68                 // Method com/eliotlash/molang/lexer/TokenType.ordinal:()I
+        10: iaload
+        11: tableswitch   { // 1 to 14
+
+                       1: 80
+
+                       2: 86
+
+                       3: 92
+
+                       4: 98
+
+                       5: 104
+
+                       6: 110
+
+                       7: 116
+
+                       8: 122
+
+                       9: 128
+
+                      10: 134
+
+                      11: 140
+
+                      12: 146
+
+                      13: 152
+
+                      14: 158
+                 default: 164
+            }
+        80: getstatic     #45                 // Field ADD:Lcom/eliotlash/molang/ast/Operator;
+        83: goto          165
+        86: getstatic     #58                 // Field SUB:Lcom/eliotlash/molang/ast/Operator;
+        89: goto          165
+        92: getstatic     #54                 // Field MUL:Lcom/eliotlash/molang/ast/Operator;
+        95: goto          165
+        98: getstatic     #47                 // Field DIV:Lcom/eliotlash/molang/ast/Operator;
+       101: goto          165
+       104: getstatic     #53                 // Field MOD:Lcom/eliotlash/molang/ast/Operator;
+       107: goto          165
+       110: getstatic     #57                 // Field POW:Lcom/eliotlash/molang/ast/Operator;
+       113: goto          165
+       116: getstatic     #46                 // Field AND:Lcom/eliotlash/molang/ast/Operator;
+       119: goto          165
+       122: getstatic     #56                 // Field OR:Lcom/eliotlash/molang/ast/Operator;
+       125: goto          165
+       128: getstatic     #52                 // Field LT:Lcom/eliotlash/molang/ast/Operator;
+       131: goto          165
+       134: getstatic     #51                 // Field LEQ:Lcom/eliotlash/molang/ast/Operator;
+       137: goto          165
+       140: getstatic     #50                 // Field GT:Lcom/eliotlash/molang/ast/Operator;
+       143: goto          165
+       146: getstatic     #49                 // Field GEQ:Lcom/eliotlash/molang/ast/Operator;
+       149: goto          165
+       152: getstatic     #48                 // Field EQ:Lcom/eliotlash/molang/ast/Operator;
+       155: goto          165
+       158: getstatic     #55                 // Field NEQ:Lcom/eliotlash/molang/ast/Operator;
+       161: goto          165
+       164: aconst_null
+       165: areturn
+
+  public double apply(java.util.function.DoubleSupplier, java.util.function.DoubleSupplier);
+    Code:
+         0: getstatic     #60                 // Field com/eliotlash/molang/ast/Operator$1.$SwitchMap$com$eliotlash$molang$ast$Operator:[I
+         3: aload_0
+         4: invokevirtual #66                 // Method ordinal:()I
+         7: iaload
+         8: tableswitch   { // 1 to 14
+
+                       1: 80
+
+                       2: 96
+
+                       3: 112
+
+                       4: 128
+
+                       5: 159
+
+                       6: 175
+
+                       7: 193
+
+                       8: 220
+
+                       9: 247
+
+                      10: 274
+
+                      11: 301
+
+                      12: 322
+
+                      13: 351
+
+                      14: 384
+                 default: 417
+            }
+        80: aload_1
+        81: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+        86: aload_2
+        87: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+        92: dadd
+        93: goto          425
+        96: aload_1
+        97: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       102: aload_2
+       103: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       108: dsub
+       109: goto          425
+       112: aload_1
+       113: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       118: aload_2
+       119: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       124: dmul
+       125: goto          425
+       128: aload_1
+       129: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       134: aload_2
+       135: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       140: dconst_0
+       141: dcmpl
+       142: ifne          149
+       145: dconst_1
+       146: goto          155
+       149: aload_2
+       150: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       155: ddiv
+       156: goto          425
+       159: aload_1
+       160: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       165: aload_2
+       166: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       171: drem
+       172: goto          425
+       175: aload_1
+       176: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       181: aload_2
+       182: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       187: invokestatic  #73                 // Method java/lang/Math.pow:(DD)D
+       190: goto          425
+       193: aload_1
+       194: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       199: aload_2
+       200: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       205: dcmpg
+       206: ifge          213
+       209: iconst_1
+       210: goto          214
+       213: iconst_0
+       214: invokestatic  #65                 // Method bool:(Z)D
+       217: goto          425
+       220: aload_1
+       221: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       226: aload_2
+       227: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       232: dcmpg
+       233: ifgt          240
+       236: iconst_1
+       237: goto          241
+       240: iconst_0
+       241: invokestatic  #65                 // Method bool:(Z)D
+       244: goto          425
+       247: aload_1
+       248: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       253: aload_2
+       254: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       259: dcmpl
+       260: iflt          267
+       263: iconst_1
+       264: goto          268
+       267: iconst_0
+       268: invokestatic  #65                 // Method bool:(Z)D
+       271: goto          425
+       274: aload_1
+       275: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       280: aload_2
+       281: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       286: dcmpl
+       287: ifle          294
+       290: iconst_1
+       291: goto          295
+       294: iconst_0
+       295: invokestatic  #65                 // Method bool:(Z)D
+       298: goto          425
+       301: aload_1
+       302: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       307: aload_2
+       308: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       313: invokestatic  #69                 // Method com/eliotlash/molang/utils/MathUtils.epsilonEquals:(DD)Z
+       316: invokestatic  #65                 // Method bool:(Z)D
+       319: goto          425
+       322: aload_1
+       323: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       328: aload_2
+       329: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       334: invokestatic  #69                 // Method com/eliotlash/molang/utils/MathUtils.epsilonEquals:(DD)Z
+       337: ifne          344
+       340: iconst_1
+       341: goto          345
+       344: iconst_0
+       345: invokestatic  #65                 // Method bool:(Z)D
+       348: goto          425
+       351: aload_1
+       352: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       357: dconst_0
+       358: dcmpl
+       359: ifeq          377
+       362: aload_2
+       363: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       368: dconst_0
+       369: dcmpl
+       370: ifeq          377
+       373: iconst_1
+       374: goto          378
+       377: iconst_0
+       378: invokestatic  #65                 // Method bool:(Z)D
+       381: goto          425
+       384: aload_1
+       385: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       390: dconst_0
+       391: dcmpl
+       392: ifne          406
+       395: aload_2
+       396: invokeinterface #76,  1           // InterfaceMethod java/util/function/DoubleSupplier.getAsDouble:()D
+       401: dconst_0
+       402: dcmpl
+       403: ifeq          410
+       406: iconst_1
+       407: goto          411
+       410: iconst_0
+       411: invokestatic  #65                 // Method bool:(Z)D
+       414: goto          425
+       417: new           #37                 // class java/lang/IncompatibleClassChangeError
+       420: dup
+       421: invokespecial #72                 // Method java/lang/IncompatibleClassChangeError."<init>":()V
+       424: athrow
+       425: dreturn
+
+  public double applyString(java.lang.String, java.lang.String);
+    Code:
+         0: getstatic     #60                 // Field com/eliotlash/molang/ast/Operator$1.$SwitchMap$com$eliotlash$molang$ast$Operator:[I
+         3: aload_0
+         4: invokevirtual #66                 // Method ordinal:()I
+         7: iaload
+         8: lookupswitch  { // 2
+
+                      11: 36
+
+                      12: 45
+                 default: 62
+            }
+        36: aload_1
+        37: aload_2
+        38: invokevirtual #74                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        41: invokestatic  #65                 // Method bool:(Z)D
+        44: dreturn
+        45: aload_1
+        46: aload_2
+        47: invokevirtual #74                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        50: ifne          57
+        53: iconst_1
+        54: goto          58
+        57: iconst_0
+        58: invokestatic  #65                 // Method bool:(Z)D
+        61: dreturn
+        62: dconst_0
+        63: dreturn
+
+  private static double bool(boolean);
+    Code:
+         0: iload_0
+         1: ifeq          8
+         4: dconst_1
+         5: goto          9
+         8: dconst_0
+         9: dreturn
+
+  public java.lang.String format(java.lang.String, java.lang.String);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #59                 // Field sign:Ljava/lang/String;
+         5: aload_2
+         6: invokedynamic #77,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        11: areturn
+
+  public java.lang.String toString();
+    Code:
+         0: aload_0
+         1: getfield      #59                 // Field sign:Ljava/lang/String;
+         4: areturn
+
+  private static com.eliotlash.molang.ast.Operator[] $values();
+    Code:
+         0: bipush        14
+         2: anewarray     #31                 // class com/eliotlash/molang/ast/Operator
+         5: dup
+         6: iconst_0
+         7: getstatic     #45                 // Field ADD:Lcom/eliotlash/molang/ast/Operator;
+        10: aastore
+        11: dup
+        12: iconst_1
+        13: getstatic     #58                 // Field SUB:Lcom/eliotlash/molang/ast/Operator;
+        16: aastore
+        17: dup
+        18: iconst_2
+        19: getstatic     #54                 // Field MUL:Lcom/eliotlash/molang/ast/Operator;
+        22: aastore
+        23: dup
+        24: iconst_3
+        25: getstatic     #47                 // Field DIV:Lcom/eliotlash/molang/ast/Operator;
+        28: aastore
+        29: dup
+        30: iconst_4
+        31: getstatic     #53                 // Field MOD:Lcom/eliotlash/molang/ast/Operator;
+        34: aastore
+        35: dup
+        36: iconst_5
+        37: getstatic     #57                 // Field POW:Lcom/eliotlash/molang/ast/Operator;
+        40: aastore
+        41: dup
+        42: bipush        6
+        44: getstatic     #46                 // Field AND:Lcom/eliotlash/molang/ast/Operator;
+        47: aastore
+        48: dup
+        49: bipush        7
+        51: getstatic     #56                 // Field OR:Lcom/eliotlash/molang/ast/Operator;
+        54: aastore
+        55: dup
+        56: bipush        8
+        58: getstatic     #52                 // Field LT:Lcom/eliotlash/molang/ast/Operator;
+        61: aastore
+        62: dup
+        63: bipush        9
+        65: getstatic     #51                 // Field LEQ:Lcom/eliotlash/molang/ast/Operator;
+        68: aastore
+        69: dup
+        70: bipush        10
+        72: getstatic     #49                 // Field GEQ:Lcom/eliotlash/molang/ast/Operator;
+        75: aastore
+        76: dup
+        77: bipush        11
+        79: getstatic     #50                 // Field GT:Lcom/eliotlash/molang/ast/Operator;
+        82: aastore
+        83: dup
+        84: bipush        12
+        86: getstatic     #48                 // Field EQ:Lcom/eliotlash/molang/ast/Operator;
+        89: aastore
+        90: dup
+        91: bipush        13
+        93: getstatic     #55                 // Field NEQ:Lcom/eliotlash/molang/ast/Operator;
+        96: aastore
+        97: areturn
+
+  static {};
+    Code:
+         0: new           #31                 // class com/eliotlash/molang/ast/Operator
+         3: dup
+         4: ldc           #14                 // String ADD
+         6: iconst_0
+         7: ldc           #6                  // String +
+         9: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+        12: putstatic     #45                 // Field ADD:Lcom/eliotlash/molang/ast/Operator;
+        15: new           #31                 // class com/eliotlash/molang/ast/Operator
+        18: dup
+        19: ldc           #27                 // String SUB
+        21: iconst_1
+        22: ldc           #7                  // String -
+        24: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+        27: putstatic     #58                 // Field SUB:Lcom/eliotlash/molang/ast/Operator;
+        30: new           #31                 // class com/eliotlash/molang/ast/Operator
+        33: dup
+        34: ldc           #23                 // String MUL
+        36: iconst_2
+        37: ldc           #5                  // String *
+        39: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+        42: putstatic     #54                 // Field MUL:Lcom/eliotlash/molang/ast/Operator;
+        45: new           #31                 // class com/eliotlash/molang/ast/Operator
+        48: dup
+        49: ldc           #16                 // String DIV
+        51: iconst_3
+        52: ldc           #8                  // String /
+        54: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+        57: putstatic     #47                 // Field DIV:Lcom/eliotlash/molang/ast/Operator;
+        60: new           #31                 // class com/eliotlash/molang/ast/Operator
+        63: dup
+        64: ldc           #22                 // String MOD
+        66: iconst_4
+        67: ldc           #3                  // String %
+        69: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+        72: putstatic     #53                 // Field MOD:Lcom/eliotlash/molang/ast/Operator;
+        75: new           #31                 // class com/eliotlash/molang/ast/Operator
+        78: dup
+        79: ldc           #26                 // String POW
+        81: iconst_5
+        82: ldc           #28                 // String ^
+        84: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+        87: putstatic     #57                 // Field POW:Lcom/eliotlash/molang/ast/Operator;
+        90: new           #31                 // class com/eliotlash/molang/ast/Operator
+        93: dup
+        94: ldc           #15                 // String AND
+        96: bipush        6
+        98: ldc           #4                  // String &&
+       100: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+       103: putstatic     #46                 // Field AND:Lcom/eliotlash/molang/ast/Operator;
+       106: new           #31                 // class com/eliotlash/molang/ast/Operator
+       109: dup
+       110: ldc           #25                 // String OR
+       112: bipush        7
+       114: ldc           #29                 // String ||
+       116: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+       119: putstatic     #56                 // Field OR:Lcom/eliotlash/molang/ast/Operator;
+       122: new           #31                 // class com/eliotlash/molang/ast/Operator
+       125: dup
+       126: ldc           #21                 // String LT
+       128: bipush        8
+       130: ldc           #9                  // String <
+       132: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+       135: putstatic     #52                 // Field LT:Lcom/eliotlash/molang/ast/Operator;
+       138: new           #31                 // class com/eliotlash/molang/ast/Operator
+       141: dup
+       142: ldc           #20                 // String LEQ
+       144: bipush        9
+       146: ldc           #10                 // String <=
+       148: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+       151: putstatic     #51                 // Field LEQ:Lcom/eliotlash/molang/ast/Operator;
+       154: new           #31                 // class com/eliotlash/molang/ast/Operator
+       157: dup
+       158: ldc           #18                 // String GEQ
+       160: bipush        10
+       162: ldc           #13                 // String >=
+       164: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+       167: putstatic     #49                 // Field GEQ:Lcom/eliotlash/molang/ast/Operator;
+       170: new           #31                 // class com/eliotlash/molang/ast/Operator
+       173: dup
+       174: ldc           #19                 // String GT
+       176: bipush        11
+       178: ldc           #12                 // String >
+       180: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+       183: putstatic     #50                 // Field GT:Lcom/eliotlash/molang/ast/Operator;
+       186: new           #31                 // class com/eliotlash/molang/ast/Operator
+       189: dup
+       190: ldc           #17                 // String EQ
+       192: bipush        12
+       194: ldc           #11                 // String ==
+       196: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+       199: putstatic     #48                 // Field EQ:Lcom/eliotlash/molang/ast/Operator;
+       202: new           #31                 // class com/eliotlash/molang/ast/Operator
+       205: dup
+       206: ldc           #24                 // String NEQ
+       208: bipush        13
+       210: ldc           #2                  // String !=
+       212: invokespecial #64                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;)V
+       215: putstatic     #55                 // Field NEQ:Lcom/eliotlash/molang/ast/Operator;
+       218: invokestatic  #63                 // Method $values:()[Lcom/eliotlash/molang/ast/Operator;
+       221: putstatic     #44                 // Field $VALUES:[Lcom/eliotlash/molang/ast/Operator;
+       224: return
+}
+public class com.eliotlash.molang.ConstantFunctions {
+  private static final java.util.List<com.eliotlash.molang.functions.FunctionDefinition> CONSTANT_FUNCTIONS;
+
+  public com.eliotlash.molang.ConstantFunctions();
+    Code:
+         0: aload_0
+         1: invokespecial #18                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static boolean isConstant(com.eliotlash.molang.ast.Expr$Call);
+    Code:
+         0: new           #6                  // class com/eliotlash/molang/functions/FunctionDefinition
+         3: dup
+         4: aload_0
+         5: invokevirtual #16                 // Method com/eliotlash/molang/ast/Expr$Call.target:()Lcom/eliotlash/molang/ast/Expr$Variable;
+         8: aload_0
+         9: invokevirtual #15                 // Method com/eliotlash/molang/ast/Expr$Call.member:()Ljava/lang/String;
+        12: invokespecial #17                 // Method com/eliotlash/molang/functions/FunctionDefinition."<init>":(Lcom/eliotlash/molang/ast/Expr$Variable;Ljava/lang/String;)V
+        15: astore_1
+        16: aload_1
+        17: invokestatic  #13                 // Method isFunctionDefinitionConstant:(Lcom/eliotlash/molang/functions/FunctionDefinition;)Z
+        20: ifeq          37
+        23: aload_0
+        24: invokevirtual #14                 // Method com/eliotlash/molang/ast/Expr$Call.arguments:()Ljava/util/List;
+        27: invokestatic  #12                 // Method areArgumentsConstant:(Ljava/util/List;)Z
+        30: ifeq          37
+        33: iconst_1
+        34: goto          38
+        37: iconst_0
+        38: ireturn
+
+  public static boolean isFunctionDefinitionConstant(com.eliotlash.molang.functions.FunctionDefinition);
+    Code:
+         0: getstatic     #11                 // Field CONSTANT_FUNCTIONS:Ljava/util/List;
+         3: aload_0
+         4: invokeinterface #23,  2           // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+         9: ireturn
+
+  public static boolean areArgumentsConstant(java.util.List<com.eliotlash.molang.ast.Expr>);
+    Code:
+         0: aload_0
+         1: invokeinterface #24,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         6: astore_1
+         7: aload_1
+         8: invokeinterface #20,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        13: ifeq          38
+        16: aload_1
+        17: invokeinterface #21,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        22: checkcast     #2                  // class com/eliotlash/molang/ast/Expr
+        25: astore_2
+        26: aload_2
+        27: instanceof    #4                  // class com/eliotlash/molang/ast/Expr$Constant
+        30: ifne          35
+        33: iconst_0
+        34: ireturn
+        35: goto          7
+        38: iconst_1
+        39: ireturn
+
+  public static void addConstantFunction(com.eliotlash.molang.functions.FunctionDefinition);
+    Code:
+         0: getstatic     #11                 // Field CONSTANT_FUNCTIONS:Ljava/util/List;
+         3: aload_0
+         4: invokeinterface #23,  2           // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+         9: ifne          22
+        12: getstatic     #11                 // Field CONSTANT_FUNCTIONS:Ljava/util/List;
+        15: aload_0
+        16: invokeinterface #22,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        21: pop
+        22: return
+
+  static {};
+    Code:
+         0: new           #8                  // class java/util/ArrayList
+         3: dup
+         4: invokespecial #19                 // Method java/util/ArrayList."<init>":()V
+         7: putstatic     #11                 // Field CONSTANT_FUNCTIONS:Ljava/util/List;
+        10: return
+}
+public final class com.eliotlash.molang.variables.VariableFlavor extends java.lang.Enum<com.eliotlash.molang.variables.VariableFlavor> {
+  public static final com.eliotlash.molang.variables.VariableFlavor CONTEXT;
+
+  public static final com.eliotlash.molang.variables.VariableFlavor QUERY;
+
+  public static final com.eliotlash.molang.variables.VariableFlavor TEMP;
+
+  public static final com.eliotlash.molang.variables.VariableFlavor VARIABLE;
+
+  public static final com.eliotlash.molang.variables.VariableFlavor READOUT;
+
+  public static final com.eliotlash.molang.variables.VariableFlavor LUNAR;
+
+  public static final com.eliotlash.molang.variables.VariableFlavor OPTION;
+
+  public final java.lang.String name;
+
+  public final java.lang.String alias;
+
+  private static final com.eliotlash.molang.variables.VariableFlavor[] $VALUES;
+
+  public static com.eliotlash.molang.variables.VariableFlavor[] values();
+    Code:
+         0: getstatic     #26                 // Field $VALUES:[Lcom/eliotlash/molang/variables/VariableFlavor;
+         3: invokevirtual #36                 // Method "[Lcom/eliotlash/molang/variables/VariableFlavor;".clone:()Ljava/lang/Object;
+         6: checkcast     #22                 // class "[Lcom/eliotlash/molang/variables/VariableFlavor;"
+         9: areturn
+
+  public static com.eliotlash.molang.variables.VariableFlavor valueOf(java.lang.String);
+    Code:
+         0: ldc           #23                 // class com/eliotlash/molang/variables/VariableFlavor
+         2: aload_0
+         3: invokestatic  #41                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+         6: checkcast     #23                 // class com/eliotlash/molang/variables/VariableFlavor
+         9: areturn
+
+  private com.eliotlash.molang.variables.VariableFlavor(java.lang.String, java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokespecial #40                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+         6: aload_0
+         7: aload_3
+         8: putfield      #35                 // Field name:Ljava/lang/String;
+        11: aload_0
+        12: aload         4
+        14: putfield      #34                 // Field alias:Ljava/lang/String;
+        17: return
+
+  public static com.eliotlash.molang.variables.VariableFlavor parse(java.lang.String);
+    Code:
+         0: invokestatic  #39                 // Method values:()[Lcom/eliotlash/molang/variables/VariableFlavor;
+         3: astore_1
+         4: aload_1
+         5: arraylength
+         6: istore_2
+         7: iconst_0
+         8: istore_3
+         9: iload_3
+        10: iload_2
+        11: if_icmpge     52
+        14: aload_1
+        15: iload_3
+        16: aaload
+        17: astore        4
+        19: aload         4
+        21: getfield      #35                 // Field name:Ljava/lang/String;
+        24: aload_0
+        25: invokevirtual #42                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        28: ifne          43
+        31: aload         4
+        33: getfield      #34                 // Field alias:Ljava/lang/String;
+        36: aload_0
+        37: invokevirtual #42                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        40: ifeq          46
+        43: aload         4
+        45: areturn
+        46: iinc          3, 1
+        49: goto          9
+        52: aconst_null
+        53: areturn
+
+  private static com.eliotlash.molang.variables.VariableFlavor[] $values();
+    Code:
+         0: bipush        7
+         2: anewarray     #23                 // class com/eliotlash/molang/variables/VariableFlavor
+         5: dup
+         6: iconst_0
+         7: getstatic     #27                 // Field CONTEXT:Lcom/eliotlash/molang/variables/VariableFlavor;
+        10: aastore
+        11: dup
+        12: iconst_1
+        13: getstatic     #30                 // Field QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        16: aastore
+        17: dup
+        18: iconst_2
+        19: getstatic     #32                 // Field TEMP:Lcom/eliotlash/molang/variables/VariableFlavor;
+        22: aastore
+        23: dup
+        24: iconst_3
+        25: getstatic     #33                 // Field VARIABLE:Lcom/eliotlash/molang/variables/VariableFlavor;
+        28: aastore
+        29: dup
+        30: iconst_4
+        31: getstatic     #31                 // Field READOUT:Lcom/eliotlash/molang/variables/VariableFlavor;
+        34: aastore
+        35: dup
+        36: iconst_5
+        37: getstatic     #28                 // Field LUNAR:Lcom/eliotlash/molang/variables/VariableFlavor;
+        40: aastore
+        41: dup
+        42: bipush        6
+        44: getstatic     #29                 // Field OPTION:Lcom/eliotlash/molang/variables/VariableFlavor;
+        47: aastore
+        48: areturn
+
+  static {};
+    Code:
+         0: new           #23                 // class com/eliotlash/molang/variables/VariableFlavor
+         3: dup
+         4: ldc           #1                  // String CONTEXT
+         6: iconst_0
+         7: ldc           #9                  // String context
+         9: ldc           #8                  // String c
+        11: invokespecial #38                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
+        14: putstatic     #27                 // Field CONTEXT:Lcom/eliotlash/molang/variables/VariableFlavor;
+        17: new           #23                 // class com/eliotlash/molang/variables/VariableFlavor
+        20: dup
+        21: ldc           #4                  // String QUERY
+        23: iconst_1
+        24: ldc           #15                 // String query
+        26: ldc           #14                 // String q
+        28: invokespecial #38                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
+        31: putstatic     #30                 // Field QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        34: new           #23                 // class com/eliotlash/molang/variables/VariableFlavor
+        37: dup
+        38: ldc           #6                  // String TEMP
+        40: iconst_2
+        41: ldc           #19                 // String temp
+        43: ldc           #18                 // String t
+        45: invokespecial #38                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
+        48: putstatic     #32                 // Field TEMP:Lcom/eliotlash/molang/variables/VariableFlavor;
+        51: new           #23                 // class com/eliotlash/molang/variables/VariableFlavor
+        54: dup
+        55: ldc           #7                  // String VARIABLE
+        57: iconst_3
+        58: ldc           #21                 // String variable
+        60: ldc           #20                 // String v
+        62: invokespecial #38                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
+        65: putstatic     #33                 // Field VARIABLE:Lcom/eliotlash/molang/variables/VariableFlavor;
+        68: new           #23                 // class com/eliotlash/molang/variables/VariableFlavor
+        71: dup
+        72: ldc           #5                  // String READOUT
+        74: iconst_4
+        75: ldc           #17                 // String readout
+        77: ldc           #16                 // String r
+        79: invokespecial #38                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
+        82: putstatic     #31                 // Field READOUT:Lcom/eliotlash/molang/variables/VariableFlavor;
+        85: new           #23                 // class com/eliotlash/molang/variables/VariableFlavor
+        88: dup
+        89: ldc           #2                  // String LUNAR
+        91: iconst_5
+        92: ldc           #11                 // String lunar
+        94: ldc           #10                 // String l
+        96: invokespecial #38                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
+        99: putstatic     #28                 // Field LUNAR:Lcom/eliotlash/molang/variables/VariableFlavor;
+       102: new           #23                 // class com/eliotlash/molang/variables/VariableFlavor
+       105: dup
+       106: ldc           #3                  // String OPTION
+       108: bipush        6
+       110: ldc           #13                 // String option
+       112: ldc           #12                 // String o
+       114: invokespecial #38                 // Method "<init>":(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
+       117: putstatic     #29                 // Field OPTION:Lcom/eliotlash/molang/variables/VariableFlavor;
+       120: invokestatic  #37                 // Method $values:()[Lcom/eliotlash/molang/variables/VariableFlavor;
+       123: putstatic     #26                 // Field $VALUES:[Lcom/eliotlash/molang/variables/VariableFlavor;
+       126: return
+}
+public class com.eliotlash.molang.utils.MathUtils {
+  public com.eliotlash.molang.utils.MathUtils();
+    Code:
+         0: aload_0
+         1: invokespecial #23                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static int clamp(int, int, int);
+    Code:
+         0: iload_0
+         1: iload_1
+         2: invokestatic  #19                 // Method java/lang/Math.max:(II)I
+         5: iload_2
+         6: invokestatic  #22                 // Method java/lang/Math.min:(II)I
+         9: ireturn
+
+  public static float clamp(float, float, float);
+    Code:
+         0: fload_0
+         1: fload_1
+         2: invokestatic  #18                 // Method java/lang/Math.max:(FF)F
+         5: fload_2
+         6: invokestatic  #21                 // Method java/lang/Math.min:(FF)F
+         9: freturn
+
+  public static double clamp(double, double, double);
+    Code:
+         0: dload_0
+         1: dload_2
+         2: invokestatic  #17                 // Method java/lang/Math.max:(DD)D
+         5: dload         4
+         7: invokestatic  #20                 // Method java/lang/Math.min:(DD)D
+        10: dreturn
+
+  public static int cycler(int, int, int);
+    Code:
+         0: iload_0
+         1: iload_1
+         2: if_icmpge     9
+         5: iload_2
+         6: goto          19
+         9: iload_0
+        10: iload_2
+        11: if_icmple     18
+        14: iload_1
+        15: goto          19
+        18: iload_0
+        19: ireturn
+
+  public static float cycler(float, float, float);
+    Code:
+         0: fload_0
+         1: fload_1
+         2: fcmpg
+         3: ifge          10
+         6: fload_2
+         7: goto          21
+        10: fload_0
+        11: fload_2
+        12: fcmpl
+        13: ifle          20
+        16: fload_1
+        17: goto          21
+        20: fload_0
+        21: freturn
+
+  public static double cycler(double, double, double);
+    Code:
+         0: dload_0
+         1: dload_2
+         2: dcmpg
+         3: ifge          11
+         6: dload         4
+         8: goto          23
+        11: dload_0
+        12: dload         4
+        14: dcmpl
+        15: ifle          22
+        18: dload_2
+        19: goto          23
+        22: dload_0
+        23: dreturn
+
+  public static float wrapDegrees(float);
+    Code:
+         0: fload_0
+         1: ldc           #3                  // float 360.0f
+         3: frem
+         4: fstore_0
+         5: fload_0
+         6: ldc           #2                  // float 180.0f
+         8: fcmpl
+         9: iflt          17
+        12: fload_0
+        13: ldc           #3                  // float 360.0f
+        15: fsub
+        16: fstore_0
+        17: fload_0
+        18: ldc           #1                  // float -180.0f
+        20: fcmpg
+        21: ifge          29
+        24: fload_0
+        25: ldc           #3                  // float 360.0f
+        27: fadd
+        28: fstore_0
+        29: fload_0
+        30: freturn
+
+  public static double wrapDegrees(double);
+    Code:
+         0: dload_0
+         1: ldc2_w        #13                 // double 360.0d
+         4: drem
+         5: dstore_0
+         6: dload_0
+         7: ldc2_w        #11                 // double 180.0d
+        10: dcmpl
+        11: iflt          20
+        14: dload_0
+        15: ldc2_w        #13                 // double 360.0d
+        18: dsub
+        19: dstore_0
+        20: dload_0
+        21: ldc2_w        #7                  // double -180.0d
+        24: dcmpg
+        25: ifge          34
+        28: dload_0
+        29: ldc2_w        #13                 // double 360.0d
+        32: dadd
+        33: dstore_0
+        34: dload_0
+        35: dreturn
+
+  public static int wrapDegrees(int);
+    Code:
+         0: iload_0
+         1: sipush        360
+         4: irem
+         5: istore_0
+         6: iload_0
+         7: sipush        180
+        10: if_icmplt     19
+        13: iinc_w        0, -360
+        19: iload_0
+        20: sipush        -180
+        23: if_icmpge     32
+        26: iinc_w        0, 360
+        32: iload_0
+        33: ireturn
+
+  public static boolean epsilonEquals(double, double);
+    Code:
+         0: dload_0
+         1: dload_2
+         2: ldc2_w        #9                  // double 1.0E-5d
+         5: invokestatic  #15                 // Method epsilonEquals:(DDD)Z
+         8: ireturn
+
+  public static boolean epsilonEquals(double, double, double);
+    Code:
+         0: dload_0
+         1: dload_2
+         2: dsub
+         3: invokestatic  #16                 // Method java/lang/Math.abs:(D)D
+         6: dload         4
+         8: dcmpg
+         9: ifge          16
+        12: iconst_1
+        13: goto          17
+        16: iconst_0
+        17: ireturn
+}

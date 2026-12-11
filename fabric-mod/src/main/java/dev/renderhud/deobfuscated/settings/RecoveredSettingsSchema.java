@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Comparator;
 import java.util.function.Function;
 
 /**
@@ -29,9 +30,12 @@ public final class RecoveredSettingsSchema {
             // The source converts to the owner's number type before applying its bounds.
             if (integral) number = Math.round(number);
             number = Math.max(min, Math.min(max, number));
-            if (!integral && step > 0) number = Math.round(number / step) * step;
-            return integral ? Long.toString((long) number)
-                    : BigDecimal.valueOf(number).stripTrailingZeros().toPlainString();
+            if (!integral && step > 0) {
+                // Keep decimal source steps exact at the text/codec boundary.
+                BigDecimal rounded = BigDecimal.valueOf(step).multiply(BigDecimal.valueOf(Math.round(number / step)));
+                return rounded.max(BigDecimal.valueOf(min)).min(BigDecimal.valueOf(max)).stripTrailingZeros().toPlainString();
+            }
+            return integral ? Long.toString((long) number) : BigDecimal.valueOf(number).stripTrailingZeros().toPlainString();
         }
     }
 
@@ -201,14 +205,21 @@ public final class RecoveredSettingsSchema {
         if (key.equals("chromaSpeed")) return new Range(40, 1, 100, 1, true);
         if (module.equals("mob-size") && (key.equals("playerSize") || key.equals("otherPlayerSize") || key.endsWith(" Size")))
             return new Range(1, .5, 1, 0, false);
+        if (module.equals("hitbox") && key.startsWith("hitbox") && key.endsWith("LineWidth"))
+            return new Range(1, 1, 5, 0, false);
         if (module.equals("item-customizer") && full.startsWith("CUSTOM_DROPPED_ITEMS.options.") && key.endsWith("Scale"))
             return new Range(2, 1, 5, .5, false);
         Range explicit = RANGES.getOrDefault(module, Map.of()).get(key);
         if (explicit != null) return explicit;
-        // C_04305 HUD scale and C_04317 border thickness, inherited by these owners.
-        if (HUD_OWNERS.contains(module)) {
+        // Every remaining borderThickness owner uses C_04338's continuous .5..3 range.
+        // Keep this independent of module registration: Coordinates and Direction HUD
+        // have specialized settings classes but enforce the same bounds while painting.
+        if (key.equals("borderThickness")) return new Range(.5, .5, 3, 0, false);
+        if (key.equals("scale") && List.of("minimap", "item-tracker").contains(module))
+            return new Range(1, .25, 4, 0, false);
+        // C_04305 HUD scale, inherited by these owners.
+        if (HUD_OWNERS.contains(module) || module.startsWith("pvp-info-") || module.startsWith("hypixel-bedwars-")) {
             if (key.equals("scale")) return new Range(1, .25, 5, 0, false);
-            if (key.equals("borderThickness")) return new Range(.5, .5, 3, 0, false);
         }
         return null;
     }
@@ -394,7 +405,8 @@ public final class RecoveredSettingsSchema {
         return result;
     }
 
-    private static final List<String> HUD_OWNERS = List.of("armor-status", "audio-subtitles", "clock", "cps", "momentum",
+    private static final List<String> HUD_OWNERS = List.of("coordinates", "direction-hud", "fps", "memory", "day-counter",
+            "playtime", "combo", "reach-display", "scoreboard", "armor-status", "audio-subtitles", "clock", "cps", "momentum",
             "ping", "server-address", "potion-effects", "saturation", "totem-counter", "horse-stats", "stopwatch",
             "item-counter", "pack-display", "minimap", "waila", "item-tracker", "toggle-sneak", "pvp-info", "hypixel-tps",
             "radio", "quickplay", "hypixel-bedwars");
@@ -402,6 +414,60 @@ public final class RecoveredSettingsSchema {
     public static boolean symbolicKey(Class<?> type, Object value, List<String> choices) {
         return !choices.isEmpty() && choices.contains("KEY_NONE")
                 || type == String.class && value instanceof String key && (key.startsWith("KEY_") || key.startsWith("key."));
+    }
+
+    /** These nullable HUD policy overrides are runtime inputs, not user preferences. */
+    public static boolean userOption(String path) {
+        String key = leaf(path);
+        if (key.equals("version") || key.equals("schemaVersion")) return false;
+        if (List.of("backgroundOverride", "bracketsOverride", "staticBackgroundHeightOverride", "positionGridFactor").contains(key))
+            return false;
+        return !(path.startsWith("placement.") || path.contains(".placement.")) || !List.of("width", "height").contains(key);
+    }
+
+    /** Composite painters own their style separately from the generic mover's transport fields. */
+    public static boolean userOption(String module, String path) {
+        if (!userOption(path)) return false;
+        path = decoded(path);
+        String key = leaf(path);
+        if (List.of("waila", "minimap", "item-tracker").contains(module) && path.startsWith("hud."))
+            return List.of("x", "y", "anchor", "scale").contains(key)
+                    || module.equals("waila") && key.equals("enabled");
+        if (module.startsWith("pvp-info-")) {
+            if (path.startsWith("position.")) return List.of("enabled", "x", "y", "anchor", "scale").contains(key);
+            if (path.startsWith("display.")) {
+                if (List.of("hitAccuracy", "hitsTaken", "longestCombo", "wTapAccuracy").contains(key))
+                    return module.equals("pvp-info-melee");
+                if (List.of("lostHealth", "recoveredHealth", "gapplesUsed", "potionsUsed").contains(key))
+                    return module.equals("pvp-info-health");
+                if (List.of("bowAccuracy", "eggsAndSnowballsUsed", "pearlsUsed", "dividerColor").contains(key))
+                    return module.equals("pvp-info-projectile");
+                if (key.equals("rodAccuracy")) return false; // Installed version's source rod predicate is false.
+            }
+        }
+        if (module.startsWith("hypixel-bedwars-") && path.startsWith("position."))
+            return List.of("x", "y", "anchor", "scale").contains(key);
+        if (module.equals("pack-display") && path.startsWith("hud."))
+            return !List.of("textColor", "textAlignment", "staticBackgroundWidth", "staticBackgroundHeight", "backgroundWidth").contains(key);
+        if (module.equals("radio") && path.startsWith("hud."))
+            return List.of("enabled", "x", "y", "anchor", "scale", "background", "backgroundHeight",
+                    "backgroundColor", "border", "borderColor", "borderThickness").contains(key);
+        if (List.of("day-counter", "playtime", "memory", "server-address").contains(module) && path.startsWith("hud.")
+                && List.of("staticBackgroundWidth", "backgroundWidth").contains(key)) return false;
+        if (module.equals("saturation") && path.startsWith("numberHud.")
+                && List.of("brackets", "bracketColor").contains(key)) return false;
+        if (module.equals("coordinates") && path.startsWith("children.")
+                && List.of("staticBackgroundWidth", "staticBackgroundHeight", "backgroundWidth", "backgroundHeight").contains(key))
+            return false;
+        if (module.equals("hitbox") && (key.startsWith("hitboxMob") || key.equals("hitboxLinePattern")))
+            return false; // Legacy config/pattern have no installed-version renderer or source UI.
+        if (module.equals("keystrokes")) {
+            if (path.equals("owner.showCps")) return false;
+            // Built-in labels/bindings come from Minecraft; only custom children read these fields.
+            if (path.startsWith("children.") && !path.startsWith("children.CUSTOM_")
+                    && List.of("customKey", "customText").contains(key)) return false;
+        }
+        return true;
     }
 
     public static List<NativeModuleSettings.Node> nodes(String module, List<NativeModuleSettings.Option> options,
@@ -426,6 +492,12 @@ public final class RecoveredSettingsSchema {
         }
         List<NativeModuleSettings.Node> nodes = new ArrayList<>();
         groups.forEach((key, children) -> {
+            List<String> order = categories.getOrDefault(key, List.of());
+            if (!order.isEmpty()) children.sort(Comparator.comparingInt(node -> {
+                String path = decoded(node.id());
+                for (int index = 0; index < order.size(); index++) if (matches(path, order.get(index))) return index;
+                return order.size();
+            }));
             if (!children.isEmpty()) nodes.add(new NativeModuleSettings.Group("section:" + key, label.apply(key), children, true));
         });
         return List.copyOf(nodes);
@@ -485,6 +557,7 @@ public final class RecoveredSettingsSchema {
         // Item registry IDs can contain literal dots; keep their encoded segment intact.
         if (!module.equals("item-customizer")) path = decoded(path);
         if (key.equals("version") || key.equals("schemaVersion")) return false;
+        if (!userOption(module, path)) return false;
         if (module.equals("fog")) {
             if (path.startsWith("atmospheric") || path.startsWith("dimension")) return false;
             if (path.startsWith("renderDistanceFogColor.")) return on(page, "renderDistanceFogColorToggle");
@@ -561,6 +634,19 @@ public final class RecoveredSettingsSchema {
         if (module.equals("hitbox")) {
             if (key.equals("hitboxLinePattern")) return false; // source <=5 gate
             if (key.equals("maxDistance")) return on(page, "maxDistanceToggle");
+            String family = key.replaceFirst("(?:LineWidth|LineColor|LookVector)$", "");
+            if (!family.equals(key)) return on(page, family + "Show");
+            if (path.contains("LineColor.")) {
+                family = path.substring(0, path.indexOf("LineColor."));
+                return on(page, family + "Show");
+            }
+        }
+        if (module.equals("keystrokes")) {
+            boolean grouped = is(page, "owner.keystrokesMode", "GROUPED");
+            if (path.startsWith("children."))
+                return !grouped || path.matches("children\\.(?:W|A|S|D|SPACE)\\.options\\.showCps");
+            if (path.startsWith("owner.") && !List.of("enabled", "keystrokesMode", "useArrows", "spacebarThickness").contains(key) && !grouped)
+                return false;
         }
         if (module.equals("particle-changer") && path.contains(".")) {
             String child = path.substring(0, path.indexOf('.'));

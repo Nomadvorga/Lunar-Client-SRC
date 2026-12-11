@@ -1,0 +1,37 @@
+{
+  "type": "shields",
+  "attached_bone": "NONE",
+  "show_during_emote": false,
+  "model": "lunar:cosmetics/models/gek/shields/turkey_shield/turkey_shield.geo.json",
+  "texture": "lunar:cosmetics/models/gek/shields/turkey_shield/turkey_collection.webp",
+  "animation": "lunar:cosmetics/models/gek/shields/turkey_shield/turkey_shield.anim.json",
+  "item_transformation": {
+    "lunar:cosmetics/models/gek/shields/turkey_shield/block_transformation.display.json": "query.is_blocking",
+    "lunar:cosmetics/models/gek/shields/turkey_shield/held_transformation.display.json": "!query.is_blocking"
+  },
+  "render_first_person": "SINGLE_ARM",
+  "item_render_type": "SHIELD",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "gui_controller",
+        "states": [
+          {
+            "anim": "gui",
+            "plays_when": "q.is_in_gui"
+          }
+        ]
+      },
+      {
+        "name": "main_controller",
+        "states": [
+          {
+            "anim": "main",
+            "plays_when": "1 && !q.is_in_gui"
+          }
+        ]
+      }
+    ]
+  }
+}

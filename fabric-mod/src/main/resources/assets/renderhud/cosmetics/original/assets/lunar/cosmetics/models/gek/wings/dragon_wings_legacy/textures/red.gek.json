@@ -1,0 +1,32 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/dragon_wings_legacy/dragon_wings_legacy.geo.json",
+  "texture": "lunar:cosmetics/wings/red.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/dragon_wings_legacy/dragon_wings_legacy.anim.json",
+  "cosmetic_options": [
+    {
+      "type": "float",
+      "id": "Size",
+      "molang_query": "option.size",
+      "default": 3,
+      "min": 2,
+      "max": 5
+    }
+  ],
+  "state_machine": {
+    "name": "single",
+    "anim": "animation.dragon_wings.flap",
+    "transition_tick_length": 0
+  },
+  "transformations": [
+    {
+      "transformType": "translate",
+      "values": {
+        "x": 0,
+        "y": 0.01,
+        "z": 0
+      }
+    }
+  ]
+}

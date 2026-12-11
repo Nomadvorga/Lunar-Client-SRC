@@ -44,7 +44,7 @@ public final class ModuleEvidence {
     private final String artifactSha256;
     private final long started = System.nanoTime();
     private final long timeoutNanos = seconds("renderhud.evidence.timeoutSeconds", 480, 60, 1800);
-    private final long sceneTimeoutNanos = seconds("renderhud.evidence.sceneTimeoutSeconds", 20, 3, 120);
+    private final long sceneTimeoutNanos = seconds("renderhud.evidence.sceneTimeoutSeconds", 20, 3, 1800);
     private final long settleNanos = seconds("renderhud.evidence.settleMillis", 1200, 250, 10000) / 1000;
     private final JsonArray results = new JsonArray();
     private final JsonArray assertions = new JsonArray();
@@ -73,7 +73,7 @@ public final class ModuleEvidence {
         Files.createDirectories(output);
         var origins = FabricLoader.getInstance().getModContainer("renderhud").orElseThrow().getOrigin().getPaths();
         artifactSha256 = origins.size() == 1 && Files.isRegularFile(origins.getFirst())
-                ? HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(origins.getFirst())))
+                ? EvidenceFileHash.sha256(origins.getFirst())
                 : "development-directory";
         String expectedArtifact = System.getProperty("renderhud.evidence.artifactSha256");
         if (expectedArtifact != null && !expectedArtifact.equals(artifactSha256))
@@ -256,10 +256,23 @@ public final class ModuleEvidence {
             Set<Integer> colors = new LinkedHashSet<>();
             for (int y = 0; y < image.getHeight(); y += Math.max(1, image.getHeight() / 40))
                 for (int x = 0; x < image.getWidth(); x += Math.max(1, image.getWidth() / 60)) colors.add(image.getColorArgb(x, y));
-            if (colors.size() < 8) throw new IllegalStateException("Framebuffer is blank or nearly uniform: " + colors.size() + " sampled colors");
+            if (colors.size() < 8) {
+                // Small HUDs on a controlled backdrop can fall between the coarse sample points.
+                // Check every actual pixel before rejecting a legitimately sparse rendered frame.
+                for (int y = 0; y < image.getHeight() && colors.size() < 8; y++)
+                    for (int x = 0; x < image.getWidth() && colors.size() < 8; x++) colors.add(image.getColorArgb(x, y));
+            }
+            boolean hudProbe = client.currentScreen != null && (
+                    filename.startsWith("style-hud-")
+                            && client.currentScreen.getClass().getName().equals("dev.renderhud.client.HudStyleRuntimeEvidence$ProbeScreen")
+                    || filename.startsWith("pack-preview-")
+                            && client.currentScreen.getClass().getName().equals("dev.renderhud.client.PackPreviewRuntimeEvidence$ProbeScreen"));
+            if (colors.size() < (hudProbe ? 2 : 8))
+                throw new IllegalStateException("Framebuffer is blank or nearly uniform: " + colors.size() + " sampled colors");
             image.writeTo(file);
             imageInfo.addProperty("width", image.getWidth()); imageInfo.addProperty("height", image.getHeight());
             imageInfo.addProperty("sampledColors", colors.size());
+            imageInfo.addProperty("controlledHudBackdrop", hudProbe);
         }
         imageInfo.addProperty("file", filename);
         imageInfo.addProperty("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));

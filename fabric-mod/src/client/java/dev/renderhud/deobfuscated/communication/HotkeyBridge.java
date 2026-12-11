@@ -24,8 +24,8 @@ final class HotkeyBridge implements ModuleBridge {
     public boolean enabled() { return model.enabled; }
     public void enabled(boolean value) { model.enabled = value; }
     public String limitations() { return "Native keyboard/mouse bindings and chat/command dispatch. Apollo restrictions require the serverContext provider. Commands are suppressed during smoke."; }
-    public JsonObject save() { return CommunicationModules.json(model.save()); }
-    public void load(JsonObject data) { var map = CommunicationModules.map(data); map.put("version", 26); model.load(map); }
+    public JsonObject save() { return HotkeySettingsCodec.save(model); }
+    public void load(JsonObject data) { HotkeySettingsCodec.load(model, data); }
     private AutoTextHotkey.Game game() {
         var c = CommunicationModules.CLIENT; var p = c.player;
         return new AutoTextHotkey.Game(p != null, p != null && p.isUsingItem(), p != null && p.isBlocking(), c.currentScreen != null || c.getOverlay() != null);

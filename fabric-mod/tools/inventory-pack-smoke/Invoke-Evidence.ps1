@@ -9,7 +9,8 @@ param(
     [ValidateRange(60, 1800)][int] $TimeoutSeconds = 480,
     [switch] $PrepareOnly,
     [switch] $AllowIncompleteCoverage,
-    [string] $ScenePrefixes
+    [string] $ScenePrefixes,
+    [string[]] $JvmArguments = @()
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -78,7 +79,11 @@ $evidence = Join-Path $run 'evidence'
 $natives = Join-Path $run 'natives'
 [void][IO.Directory]::CreateDirectory((Join-Path $game 'mods'))
 [void][IO.Directory]::CreateDirectory($natives)
-[IO.File]::WriteAllLines((Join-Path $game 'options.txt'), [string[]]@('onboardAccessibility:false', 'pauseOnLostFocus:false'))
+# Keep vanilla onboarding and advancement notifications from contaminating pixel probes.
+# This is a new synthetic profile; no player options are read or modified.
+[IO.File]::WriteAllLines((Join-Path $game 'options.txt'), [string[]]@(
+    'onboardAccessibility:false', 'pauseOnLostFocus:false', 'tutorialStep:none', 'notificationDisplayTime:0.5'
+))
 $installed = Join-Path $game 'mods/renderhud.jar'
 Copy-Item -LiteralPath $artifactPath -Destination $installed
 Copy-Item -LiteralPath $fabricApi -Destination (Join-Path $game 'mods/fabric-api.jar')
@@ -109,6 +114,10 @@ $jvm.Add("-Dio.netty.native.workdir=$natives")
 # Integrated-world evidence needs no remote authentication. Closed loopback endpoints fail fast.
 $jvm.Add('-Dminecraft.api.session.host=http://127.0.0.1:9')
 $jvm.Add('-Dminecraft.api.services.host=http://127.0.0.1:9')
+foreach ($argument in $JvmArguments) {
+    if (-not $argument.StartsWith('-Drenderhud.')) { throw 'JvmArguments accepts only renderhud system properties.' }
+    $jvm.Add($argument)
+}
 $jvm.Add('net.fabricmc.loader.impl.launch.knot.KnotClient')
 for ($i = $main + 1; $i -lt $base.Count; $i++) {
     $argument = $base[$i]
@@ -125,6 +134,11 @@ $quoted = $jvm | ForEach-Object { '"' + $_.Replace('\', '\\').Replace('"', '\"')
     timeoutSeconds = $TimeoutSeconds; java = $javaPath } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $run 'launch.json') -Encoding utf8
 Write-Host "Evidence launch prepared: $launch"
 if ($PrepareOnly) { return }
+
+$activeMinecraft = @(Get-CimInstance Win32_Process | Where-Object {
+    $_.Name -match '^javaw?\.exe$' -and $_.CommandLine -match 'KnotClient|net\.minecraft|org\.prismlauncher\.EntryPoint'
+})
+if ($activeMinecraft.Count) { throw 'Minecraft is already running. Close it before starting sequential world evidence.' }
 
 $start = [Diagnostics.ProcessStartInfo]::new()
 $start.FileName = $javaPath

@@ -1,0 +1,89 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"idle": {
+			"loop": true,
+			"bones": {
+				"wings": {
+					"position": {
+						"vector": [0, 0, "math.cos(q.life_time *150) *0.25"]
+					}
+				},
+				"rightWing": {
+					"rotation": {
+						"vector": ["-math.sin(q.life_time *150) *3", "-math.sin(q.life_time *150) *3-1.5", 0]
+					}
+				},
+				"rightWingMid": {
+					"rotation": {
+						"vector": [0, "math.cos(q.life_time *150) *15-15", 0]
+					}
+				},
+				"rightWingEnd": {
+					"rotation": {
+						"vector": [0, "math.sin(q.life_time *150) *15-15", 0]
+					}
+				},
+				"leftWing": {
+					"rotation": {
+						"vector": ["-math.sin(q.life_time *150) *3", "math.sin(q.life_time *150) *3-1.5", 0]
+					}
+				},
+				"leftWingMid": {
+					"rotation": {
+						"vector": [0, "-math.cos(q.life_time *150) *15+15", 0]
+					}
+				},
+				"leftWingEnd": {
+					"rotation": {
+						"vector": [0, "-math.sin(q.life_time *150) *15+15", 0]
+					}
+				}
+			}
+		},
+		"moving": {
+			"loop": true,
+			"bones": {
+				"wings": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					},
+					"position": {
+						"vector": [0, "-math.cos(q.life_time *250) *1", 0]
+					}
+				},
+				"rightWing": {
+					"rotation": {
+						"vector": ["-math.sin(q.life_time *150) *3", "-math.cos(q.life_time * 250)* 30+10", 0]
+					}
+				},
+				"rightWingMid": {
+					"rotation": {
+						"vector": [0, "-math.sin(q.life_time * 250) * 30", 0]
+					}
+				},
+				"rightWingEnd": {
+					"rotation": {
+						"vector": [0, "-math.sin(q.life_time * 250) * 45-15", 0]
+					}
+				},
+				"leftWing": {
+					"rotation": {
+						"vector": ["-math.sin(q.life_time *150) *3", "math.cos(q.life_time * 250) * 30-10", 0]
+					}
+				},
+				"leftWingMid": {
+					"rotation": {
+						"vector": [0, "math.sin(q.life_time * 250) * 30", 0]
+					}
+				},
+				"leftWingEnd": {
+					"rotation": {
+						"vector": [0, "math.sin(q.life_time * 250) * 45+15", 0]
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

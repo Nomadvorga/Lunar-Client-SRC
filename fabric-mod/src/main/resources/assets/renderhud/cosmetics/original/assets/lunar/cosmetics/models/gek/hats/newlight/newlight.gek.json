@@ -1,0 +1,39 @@
+{
+  "type": "hat",
+  "attached_bone": "HEAD",
+  "model": "lunar:cosmetics/models/gek/hats/newlight/newlight.geo.json",
+  "texture": "lunar:cosmetics/models/gek/hats/newlight/newlight.webp",
+  "animation": "lunar:cosmetics/models/gek/hats/newlight/newlight.anim.json",
+  "cosmetic_options": [
+    {
+      "type": "float",
+      "id": "height",
+      "molang_query": "option.height",
+      "default": 5,
+      "min": 0,
+      "max": 10
+    }
+  ],
+  "state_machine": {
+    "name": "single",
+    "transition_tick_length": 8,
+    "anim": "height_option"
+  },
+  "transformations": [
+    {
+      "transformType": "translate",
+      "values": {
+        "player": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "helmet": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.05
+        }
+      }
+    }
+  ]
+}

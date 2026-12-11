@@ -1,0 +1,95 @@
+public class software.bernie.geckolib3.core.builder.AnimationBuilder {
+  private java.util.List<software.bernie.geckolib3.core.builder.RawAnimation> animationList;
+
+  static final boolean $assertionsDisabled;
+
+  public software.bernie.geckolib3.core.builder.AnimationBuilder();
+    Code:
+         0: aload_0
+         1: invokespecial #15                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #6                  // class java/util/ArrayList
+         8: dup
+         9: invokespecial #16                 // Method java/util/ArrayList."<init>":()V
+        12: putfield      #11                 // Field animationList:Ljava/util/List;
+        15: return
+
+  public software.bernie.geckolib3.core.builder.AnimationBuilder addAnimation(java.lang.String, java.lang.Boolean);
+    Code:
+         0: aload_0
+         1: getfield      #11                 // Field animationList:Ljava/util/List;
+         4: new           #9                  // class software/bernie/geckolib3/core/builder/RawAnimation
+         7: dup
+         8: aload_1
+         9: aload_2
+        10: invokespecial #18                 // Method software/bernie/geckolib3/core/builder/RawAnimation."<init>":(Ljava/lang/String;Ljava/lang/Boolean;)V
+        13: invokeinterface #19,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        18: pop
+        19: aload_0
+        20: areturn
+
+  public software.bernie.geckolib3.core.builder.AnimationBuilder addAnimation(java.lang.String);
+    Code:
+         0: aload_0
+         1: getfield      #11                 // Field animationList:Ljava/util/List;
+         4: new           #9                  // class software/bernie/geckolib3/core/builder/RawAnimation
+         7: dup
+         8: aload_1
+         9: aconst_null
+        10: invokespecial #18                 // Method software/bernie/geckolib3/core/builder/RawAnimation."<init>":(Ljava/lang/String;Ljava/lang/Boolean;)V
+        13: invokeinterface #19,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        18: pop
+        19: aload_0
+        20: areturn
+
+  public software.bernie.geckolib3.core.builder.AnimationBuilder addRepeatingAnimation(java.lang.String, int);
+    Code:
+         0: getstatic     #10                 // Field $assertionsDisabled:Z
+         3: ifne          18
+         6: iload_2
+         7: ifgt          18
+        10: new           #1                  // class java/lang/AssertionError
+        13: dup
+        14: invokespecial #12                 // Method java/lang/AssertionError."<init>":()V
+        17: athrow
+        18: iconst_0
+        19: istore_3
+        20: iload_3
+        21: iload_2
+        22: if_icmpge     41
+        25: aload_0
+        26: aload_1
+        27: iconst_0
+        28: invokestatic  #13                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        31: invokevirtual #17                 // Method addAnimation:(Ljava/lang/String;Ljava/lang/Boolean;)Lsoftware/bernie/geckolib3/core/builder/AnimationBuilder;
+        34: pop
+        35: iinc          3, 1
+        38: goto          20
+        41: aload_0
+        42: areturn
+
+  public software.bernie.geckolib3.core.builder.AnimationBuilder clearAnimations();
+    Code:
+         0: aload_0
+         1: getfield      #11                 // Field animationList:Ljava/util/List;
+         4: invokeinterface #20,  1           // InterfaceMethod java/util/List.clear:()V
+         9: aload_0
+        10: areturn
+
+  public java.util.List<software.bernie.geckolib3.core.builder.RawAnimation> getRawAnimationList();
+    Code:
+         0: aload_0
+         1: getfield      #11                 // Field animationList:Ljava/util/List;
+         4: areturn
+
+  static {};
+    Code:
+         0: ldc           #8                  // class software/bernie/geckolib3/core/builder/AnimationBuilder
+         2: invokevirtual #14                 // Method java/lang/Class.desiredAssertionStatus:()Z
+         5: ifne          12
+         8: iconst_1
+         9: goto          13
+        12: iconst_0
+        13: putstatic     #10                 // Field $assertionsDisabled:Z
+        16: return
+}

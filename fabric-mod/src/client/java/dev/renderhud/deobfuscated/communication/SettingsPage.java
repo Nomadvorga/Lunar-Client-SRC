@@ -15,6 +15,12 @@ final class SettingsPage extends CommunicationScreen {
     @Override protected void init() {
         begin();
         for (var option : PortableSettings.options(bean)) {
+            String unavailable = owner.settingUnavailableReason(option.path());
+            if (!unavailable.isEmpty()) {
+                label(option.path() + ": unavailable");
+                label(unavailable);
+                continue;
+            }
             if (option.type() == boolean.class) button(option.path() + ": " + option.value(), () -> {
                 PortableSettings.change(bean, option.path(), Boolean.toString(!Boolean.TRUE.equals(option.value()))); save(); clearAndInit();
             });

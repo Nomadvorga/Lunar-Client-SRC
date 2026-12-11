@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import dev.renderhud.client.web.WebOsrBackend;
+import dev.renderhud.cosmetics.render.CosmeticRenderRuntime;
 import dev.renderhud.menu.BundledWebRuntime;
 import dev.renderhud.menu.MenuBridge;
 import dev.renderhud.menu.WebFrameColors;
@@ -38,6 +39,18 @@ public final class MenuController implements AutoCloseable {
     private final ConcurrentLinkedQueue<Action> actions = new ConcurrentLinkedQueue<>();
     private final Map<Integer, Long> cursors = new HashMap<>();
     private final MenuBridge bridge;
+    private final MinecraftMenuHost host;
+    private final CosmeticRenderRuntime cosmetics;
+    private final CosmeticRenderRuntime.TextureSink cosmeticTextures = new CosmeticRenderRuntime.TextureSink() {
+        public void update(String id, int width, int height, java.nio.ByteBuffer bottomUpBgra) {
+            web.updateImageSource(id, width, height, bottomUpBgra);
+        }
+        public void remove(String id) { if (web != null) web.removeImageSource(id); }
+        public void event(String name, JsonObject value) {
+            if (!name.equals("gameTexture")) throw new IllegalArgumentException("Unknown cosmetic texture event: " + name);
+            bridge.gameTexture(value.get("id").getAsString(), value.get("ready").getAsBoolean());
+        }
+    };
     private final RenderHudClient hud;
     private WebOsrBackend web;
     private NativeImageBackedTexture texture;
@@ -46,8 +59,13 @@ public final class MenuController implements AutoCloseable {
     private long lastSequence = -1;
     private long lastRefresh;
     private long generation;
+    private dev.renderhud.menu.NativeModuleSettings.Page pendingWaypointPage;
+    private long waypointResetAcknowledgements;
     private int browserWidth, browserHeight;
     private boolean focused;
+    private boolean markerWheelActive, markerWheelUnmounting, pendingMarkerWheelOpen;
+    private long markerWheelReleaseTime;
+    private CompletableFuture<String> markerWheelUnmounted;
     private String cursor = "POINTER";
     private String themeId = "";
     private Identifier panorama = Identifier.of("renderhud", "textures/menu/panorama");
@@ -57,7 +75,10 @@ public final class MenuController implements AutoCloseable {
 
     MenuController(RenderHudClient hud) {
         this.hud = hud;
-        bridge = new MenuBridge(new MinecraftMenuHost(this, hud));
+        host = new MinecraftMenuHost(this, hud);
+        bridge = new MenuBridge(host);
+        cosmetics = CosmeticRenderRuntime.create(host.wardrobe());
+        LunarGlobalSettingsPage.bindCosmeticRuntime(cosmetics);
         if (Boolean.getBoolean("renderhud.gameSmoke")) {
             smoke = new MenuSmoke(this);
         }
@@ -120,12 +141,138 @@ public final class MenuController implements AutoCloseable {
         }
     }
 
+    void openWaypoints(Screen parent, dev.renderhud.menu.NativeModuleSettings.Page page) {
+        generation++;
+        escaping = null;
+        host.waypointEntry(page instanceof dev.renderhud.deobfuscated.navigation.WaypointCatalogModel.EditorPage editor
+                ? editor.snapshot() : null);
+        client.setScreen(LunarMenuScreen.waypoints(this, parent, page));
+    }
+    void leaveWaypoints() { host.leaveWaypoints(); }
+
+    void openMarkerWheel(Screen parent) {
+        wheelTrace("open");
+        if (markerWheelActive) return;
+        generation++;
+        escaping = null;
+        markerWheelActive = true;
+        markerWheelUnmounting = false;
+        host.markerWheel.cancelled();
+        client.setScreen(LunarMenuScreen.markerWheel(this, parent));
+    }
+    boolean markerWheelActive() { return markerWheelActive; }
+    void markerWheelTick() {
+        if (!markerWheelActive || pendingMarkerWheelOpen) return;
+        if (!markerWheelUnmounting && !dev.renderhud.deobfuscated.navigation.NavigationModules.markerKeyDown())
+            host.markerWheel.released(this::unmountMarkerWheel);
+        // React has no mark callback over the empty center. Let its cleanup and the native
+        // command queue drain after the router acknowledges the empty route before closing.
+        if (markerWheelUnmounting && markerWheelUnmounted != null && markerWheelUnmounted.isDone()
+                && "true".equals(markerWheelUnmounted.join())) finishMarkerWheel();
+        if (markerWheelUnmounting && System.nanoTime() - markerWheelReleaseTime > 5_000_000_000L) finishMarkerWheel();
+    }
+    void unmountMarkerWheel() {
+        if (!markerWheelActive || markerWheelUnmounting) return;
+        markerWheelUnmounting = true;
+        markerWheelReleaseTime = System.nanoTime();
+        drainMarkerWheel();
+    }
+    private void drainMarkerWheel() {
+        wheelTrace("drain");
+        bridge.unmountStandaloneRoute();
+        // A route acknowledgement can precede passive React cleanup, and navigating to
+        // an already empty route produces no new acknowledgement. Observe the actual
+        // component removal, then let its effects and native callbacks drain while
+        // the previous session still owns them (or is inactive on re-entry).
+        // The frozen React 18 scheduler defers passive cleanup. DOM removal alone
+        // does not drain polling commands; wait for their native replies as well.
+        markerWheelUnmounted = web == null ? CompletableFuture.completedFuture("true") : web.evaluate(
+                "new Promise(resolve=>{function check(){if(document.querySelector('.segment-hover')){"
+                        + "requestAnimationFrame(check);return;}requestAnimationFrame(()=>requestAnimationFrame("
+                        + "()=>setTimeout(()=>setTimeout(()=>{if(document.querySelector('.segment-hover')"
+                        + "||renderhudBridge.pendingCount){requestAnimationFrame(check);return;}resolve(true);},0),0)));}"
+                        + "requestAnimationFrame(check);})");
+    }
+    void finishMarkerWheel() {
+        wheelTrace("finish");
+        if (!markerWheelActive) return;
+        enqueue(() -> { if (client.currentScreen instanceof LunarMenuScreen screen) screen.close(); });
+    }
+    void cancelMarkerWheel() {
+        wheelTrace("cancel");
+        markerWheelActive = false;
+        markerWheelUnmounting = false;
+        pendingMarkerWheelOpen = false;
+        markerWheelUnmounted = null;
+        host.markerWheel.cancelled();
+        bridge.unmountStandaloneRoute();
+    }
+
+    private void wheelTrace(String action) {
+        if (Boolean.getBoolean("renderhud.evidence.wheelTrace")) System.out.println("WHEEL_MENU " + action
+                + " active=" + markerWheelActive + " unmounting=" + markerWheelUnmounting + " pending=" + pendingMarkerWheelOpen
+                + " generation=" + generation + " route=" + bridge.route() + " ack=" + bridge.acknowledgedRoute());
+    }
+
+    private void waypointRoute(dev.renderhud.menu.NativeModuleSettings.Page page) {
+        if (page instanceof dev.renderhud.deobfuscated.navigation.WaypointCatalogModel.EditorPage editor) {
+            var draft = editor.snapshot();
+            JsonObject reference = null;
+            if (editor.original() != null) {
+                var original = editor.original(); reference = new JsonObject();
+                reference.addProperty("server", original.server); reference.addProperty("world", original.world);
+                reference.addProperty("name", original.name);
+            }
+            JsonObject location = new JsonObject();
+            location.addProperty("x", draft.location.x()); location.addProperty("y", draft.location.y()); location.addProperty("z", draft.location.z());
+            JsonObject world = new JsonObject(); world.addProperty("name", draft.world); location.add("world", world);
+            bridge.showWaypoint(reference, location);
+        } else bridge.showNavigator(dev.renderhud.deobfuscated.navigation.NavigationModules.waypointHost().settings().enabled);
+    }
+
+    void confirmWaypointDelete(JsonObject reference) {
+        Screen source = client.currentScreen;
+        enqueue(() -> {
+            var args = new JsonArray();
+            args.add(reference.get("server")); args.add(reference.get("world")); args.add(reference.get("name"));
+            Runnable remove = () -> {
+                host.webResult("waypoints", "deleteWaypoint", args);
+                if (source instanceof LunarMenuScreen screen) screen.close();
+            };
+            if (!dev.renderhud.deobfuscated.navigation.NavigationModules.waypointHost().settings().confirmDelete) { remove.run(); return; }
+            client.setScreen(new net.minecraft.client.gui.screen.ConfirmScreen(accepted -> {
+                client.setScreen(source);
+                if (accepted) {
+                    try { remove.run(); }
+                    catch (RuntimeException failure) { LOG.warn("Waypoint deletion failed", failure); }
+                }
+            }, net.minecraft.text.Text.literal("Delete Waypoint"), net.minecraft.text.Text.literal("Delete " + reference.get("name").getAsString() + "?")));
+        });
+    }
+
     void enter(boolean mainMenu, boolean language) {
+        enter(mainMenu, language, null);
+    }
+    void enter(boolean mainMenu, boolean language, dev.renderhud.menu.NativeModuleSettings.Page waypointPage) {
         try {
             if (error != null) return;
             hud.setWebKeybindsAllowed(true);
             // Set the initial route before serializing bootstrap; subsequent re-entry only resumes.
-            if (language) bridge.showLanguage(); else if (mainMenu) bridge.showHome(); else bridge.showMods();
+            if (markerWheelActive) {
+                // A previous wheel can still have a React cleanup callback in the shared
+                // document. Drain its unmount while the native callback owner is inactive.
+                if (web != null) {
+                    pendingMarkerWheelOpen = true;
+                    web.mouseMove(-100000, -100000, 0);
+                    drainMarkerWheel();
+                } else { host.markerWheel.opened(); bridge.showMarkerWheel(); }
+            }
+            else if (waypointPage != null && web != null && bridge.route().equals("/configure_waypoint")) {
+                pendingWaypointPage = waypointPage;
+                waypointResetAcknowledgements = bridge.routeAcknowledgements();
+                bridge.resetWaypointRoute();
+            } else if (waypointPage != null) waypointRoute(waypointPage);
+            else if (language) bridge.showLanguage(); else if (mainMenu) bridge.showHome(); else bridge.showMods();
             updateTheme();
             if (web == null) {
                 if (!supported()) throw new UnsupportedOperationException("WebOSR requires Windows x64");
@@ -133,6 +280,7 @@ public final class MenuController implements AutoCloseable {
                 try (var in = getClass().getResourceAsStream("/assets/renderhud/web/runtime.zip")) {
                     runtime = BundledWebRuntime.install(in, FabricLoader.getInstance().getGameDir().resolve("renderhud-cache"));
                 }
+                cosmetics.uiRoot(runtime.resolve("ui"));
                 size();
                 String bootstrap = "window.renderhudBridgeBootstrap=" + bridge.bootstrap() + ";\n" + adapters();
                 web = WebOsrBackend.initialize(runtime, runtime.resolve("ui"), bootstrap, browserWidth, browserHeight,
@@ -143,6 +291,9 @@ public final class MenuController implements AutoCloseable {
                                 if (level.equals("ERROR") || level.equals("Error")) LOG.warn("Web renderer: {}", message);
                             }
                             public void onCursor(String next) { cursor = next; if (focused) applyCursor(); }
+                            public void onLoad(boolean ready, String url, String error) {
+                                if (!ready) { cosmetics.clearModels(); polling = null; }
+                            }
                             public String readClipboard() { return client.keyboard.getClipboard(); }
                             public void writeClipboard(String text) { client.keyboard.setClipboard(text); }
                         });
@@ -155,7 +306,7 @@ public final class MenuController implements AutoCloseable {
     /** Compatibility additions are separate resources; the frozen original bundle stays untouched. */
     private String adapters() throws IOException {
         StringBuilder javascript = new StringBuilder(resource("bridge.js", true));
-        for (String name : new String[]{"settings-compat.js", "presentation.js"}) {
+        for (String name : new String[]{"settings-compat.js", "waypoints-compat.js", "presentation.js"}) {
             String script = resource(name, false);
             if (script != null) javascript.append("\n;\n").append(script);
         }
@@ -209,9 +360,11 @@ public final class MenuController implements AutoCloseable {
     void leave() {
         if (web != null && error == null) web.setFocus(false);
         focused = false;
+        cosmetics.mouseButton(0, false, 0, 0);
         generation++;
         polling = null;
         escaping = null;
+        pendingWaypointPage = null;
         hud.setWebKeybindsAllowed(true);
         resetCursor();
     }
@@ -255,6 +408,10 @@ public final class MenuController implements AutoCloseable {
         try {
             if (profile != null) profile.begin(started);
             syncFocus();
+            if (cosmetics.modelCount() > 0) {
+                context.draw();
+                cosmetics.renderPreviews(cosmeticTextures);
+            }
             if (profile == null) web.update();
             else {
                 WebOsrBackend.UpdateTiming timing = web.updateProfiled();
@@ -266,6 +423,20 @@ public final class MenuController implements AutoCloseable {
             long bridgeStarted = profile == null ? 0 : System.nanoTime();
             if (web.isReady()) {
                 pollCommands();
+                if (pendingMarkerWheelOpen && markerWheelUnmounted != null && markerWheelUnmounted.isDone()
+                        && "true".equals(markerWheelUnmounted.join())) {
+                    wheelTrace("activate");
+                    pendingMarkerWheelOpen = false;
+                    markerWheelUnmounted = null;
+                    host.markerWheel.opened();
+                    bridge.showMarkerWheel();
+                }
+                if (pendingWaypointPage != null && bridge.routeAcknowledgements() > waypointResetAcknowledgements
+                        && "/".equals(bridge.acknowledgedRoute())) {
+                    var destination = pendingWaypointPage;
+                    pendingWaypointPage = null;
+                    waypointRoute(destination);
+                }
                 long now = System.nanoTime();
                 if (now - lastRefresh > 100_000_000) {
                     bridge.refreshActive();
@@ -454,13 +625,31 @@ public final class MenuController implements AutoCloseable {
         }
     }
 
-    WebOsrBackend web() { return error == null ? web : null; }
+    public WebOsrBackend web() { return error == null ? web : null; }
     String themeId() { return themeId; }
     Identifier panorama() { return panorama; }
     int x(double mouseX, int screenWidth) { return (int) Math.floor(mouseX * browserWidth / Math.max(1, screenWidth)); }
     int y(double mouseY, int screenHeight) { return (int) Math.floor(mouseY * browserHeight / Math.max(1, screenHeight)); }
     public String error() { return error; }
-    MenuBridge bridge() { return bridge; }
+    public MenuBridge bridge() { return bridge; }
+    JsonElement cosmeticCommand(String method, JsonArray arguments) { return cosmetics.modelAction(method, arguments); }
+    void previewMouseMove(double x, double y) { cosmetics.mouseMove(x, y); }
+    void previewMouseButton(int button, boolean pressed, double x, double y) { cosmetics.mouseButton(button, pressed, x, y); }
+    void previewScroll(double vertical) { cosmetics.scroll(vertical); }
+    dev.renderhud.cosmetics.wardrobe.LocalWardrobe wardrobe() { return host.wardrobe(); }
+    JsonObject cosmeticSnapshot() {
+        var result = new JsonObject();
+        result.addProperty("modelCount", cosmetics.modelCount());
+        result.add("models", cosmetics.modelPayloads());
+        result.add("equipped", host.wardrobe().equipped());
+        var sources = new JsonArray();
+        if (web != null) web.imageSourceIds().forEach(sources::add);
+        result.add("imageSources", sources);
+        var boundaries = new JsonObject();
+        cosmetics.supportBoundaries().forEach((id, reason) -> boundaries.addProperty(Integer.toString(id), reason));
+        result.add("supportBoundaries", boundaries);
+        return result;
+    }
 
     private void updateTheme() {
         JsonObject selected = bridge.homeTheme();
@@ -520,6 +709,7 @@ public final class MenuController implements AutoCloseable {
         // shutdown. Its engine is process-lifetime; stop using it and let process exit reclaim JNI.
         // Never destroy/recreate it between screens.
         leave();
+        cosmetics.close();
         if (texture != null) client.getTextureManager().destroyTexture(TEXTURE);
         texture = null;
         for (long handle : cursors.values()) if (handle != 0) GLFW.glfwDestroyCursor(handle);

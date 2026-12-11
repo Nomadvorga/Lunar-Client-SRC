@@ -13,7 +13,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-/** PackDisplay, including its original refresh and texture ownership behavior. */
+/** PackDisplay, with source painting policies and current-frame HUD placement. */
 public final class PackDisplayModule {
     public static final String ID = "PACK_DISPLAY";
     public static final HudSize SIZE = new HudSize(12, 24, 64, 60, 100, 300);
@@ -52,8 +52,10 @@ public final class PackDisplayModule {
         List<String> wrappedDescription(int pixelWidth) throws IOException;
     }
     public interface Services {
-        /** The texture manager owns registrations; refresh does NOT delete earlier textures. */
+        /** The native texture manager owns registrations and replacement of matching names. */
         Texture registerDynamicTexture(String name, BufferedImage image);
+        /** A real built-in pack icon supplied by the host when a pack has no readable image. */
+        default Texture fallbackTexture() { return null; }
         String translation(String key);
         void warning(String message);
     }
@@ -71,7 +73,6 @@ public final class PackDisplayModule {
     private Texture thumbnail;
     private List<String> description;
     private Pack selected;
-    private float previousWidth, previousHeight;
 
     public PackDisplayModule(Settings settings, Services services, Pack defaultPack) {
         this.settings = Objects.requireNonNull(settings);
@@ -82,8 +83,9 @@ public final class PackDisplayModule {
                     "default-pack-display-thumbnail", image.get()));
         } else {
             services.warning("Failed to load vanilla pack thumbnail");
-            fallback = null;
+            fallback = services.fallbackTexture();
         }
+        thumbnail = fallback;
     }
     public Settings settings() { return settings; }
     public Texture thumbnail() { return thumbnail; }
@@ -166,8 +168,6 @@ public final class PackDisplayModule {
     /** Paints in the original mover's unscaled coordinates. Lifecycle gating is the caller's job. */
     public Layout renderAt(Canvas canvas, float x, float y) {
         Layout layout = measure(canvas, x, y);
-        previousWidth = layout.width();
-        previousHeight = layout.height();
         HudSettings hud = settings.hud;
         if (hud.background) PackPainter.background(canvas, x, y, layout.width(), layout.height(), hud);
         if (layout.iconVisible()) canvas.texture(thumbnail, x, y, layout.height(), layout.height(), -1);
@@ -201,7 +201,7 @@ public final class PackDisplayModule {
         Layout layout = measure(canvas, 0, 0);
         HudSettings hud = settings.hud;
         HudPlacement placement = HudPlacement.calculate(hud.anchor, viewportWidth, viewportHeight,
-                previousWidth, previousHeight, hud.x, hud.y, hud.scale);
+                layout.width(), layout.height(), hud.x, hud.y, hud.scale);
         if (hud.positionGridFactor > 0) placement = placement.pixelAligned(hud.positionGridFactor);
         canvas.push(0, 0, hud.scale);
         try { renderAt(canvas, placement.x(), placement.y()); }

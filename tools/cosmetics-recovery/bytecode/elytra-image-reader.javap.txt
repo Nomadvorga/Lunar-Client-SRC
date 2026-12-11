@@ -1,0 +1,542 @@
+public final class com.moonsworth.lunar.client.util.RCIHRICOHHRRCHICIICHOHCCIROROH {
+  public static java.awt.image.BufferedImage CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(java.io.InputStream, java.io.File);
+    Code:
+         0: aconst_null
+         1: astore_2
+         2: aload_1
+         3: ifnull        140
+         6: aload_0
+         7: ifnull        15
+        10: aload_0
+        11: aload_1
+        12: invokestatic  #79                 // Method org/apache/commons/io/FileUtils.copyInputStreamToFile:(Ljava/io/InputStream;Ljava/io/File;)V
+        15: ldc           #3                  // String webp
+        17: aload_1
+        18: invokevirtual #64                 // Method java/io/File.getName:()Ljava/lang/String;
+        21: invokestatic  #39                 // Method com/google/common/io/Files.getFileExtension:(Ljava/lang/String;)Ljava/lang/String;
+        24: invokevirtual #68                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        27: ifeq          132
+        30: aconst_null
+        31: astore_3
+        32: aload_1
+        33: invokestatic  #72                 // Method javax/imageio/ImageIO.createImageInputStream:(Ljava/lang/Object;)Ljavax/imageio/stream/ImageInputStream;
+        36: astore        4
+        38: getstatic     #37                 // Field com/luciad/imageio/webp/WebP.IMAGE_READER:Lcom/luciad/imageio/webp/WebPImageReaderSpi;
+        41: ldc           #3                  // String webp
+        43: invokevirtual #41                 // Method com/luciad/imageio/webp/WebPImageReaderSpi.createReaderInstance:(Ljava/lang/Object;)Ljavax/imageio/ImageReader;
+        46: astore_3
+        47: aload_3
+        48: aload         4
+        50: iconst_1
+        51: iconst_1
+        52: invokevirtual #78                 // Method javax/imageio/ImageReader.setInput:(Ljava/lang/Object;ZZ)V
+        55: aload_3
+        56: iconst_0
+        57: invokevirtual #77                 // Method javax/imageio/ImageReader.read:(I)Ljava/awt/image/BufferedImage;
+        60: astore_2
+        61: aload         4
+        63: ifnull        105
+        66: aload         4
+        68: invokeinterface #83,  1           // InterfaceMethod javax/imageio/stream/ImageInputStream.close:()V
+        73: goto          105
+        76: astore        5
+        78: aload         4
+        80: ifnull        102
+        83: aload         4
+        85: invokeinterface #83,  1           // InterfaceMethod javax/imageio/stream/ImageInputStream.close:()V
+        90: goto          102
+        93: astore        6
+        95: aload         5
+        97: aload         6
+        99: invokevirtual #69                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       102: aload         5
+       104: athrow
+       105: aload_3
+       106: ifnull        129
+       109: aload_3
+       110: invokevirtual #76                 // Method javax/imageio/ImageReader.dispose:()V
+       113: goto          129
+       116: astore        7
+       118: aload_3
+       119: ifnull        126
+       122: aload_3
+       123: invokevirtual #76                 // Method javax/imageio/ImageReader.dispose:()V
+       126: aload         7
+       128: athrow
+       129: goto          304
+       132: aload_1
+       133: invokestatic  #73                 // Method javax/imageio/ImageIO.read:(Ljava/io/File;)Ljava/awt/image/BufferedImage;
+       136: astore_2
+       137: goto          304
+       140: getstatic     #38                 // Field com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION:I
+       143: bipush        15
+       145: if_icmpge     169
+       148: aload_0
+       149: instanceof    #20                 // class java/io/BufferedInputStream
+       152: ifne          169
+       155: aload_0
+       156: instanceof    #35                 // class javax/imageio/stream/ImageInputStream
+       159: ifne          169
+       162: aload_0
+       163: instanceof    #22                 // class java/io/FileInputStream
+       166: ifeq          295
+       169: aload_0
+       170: invokestatic  #72                 // Method javax/imageio/ImageIO.createImageInputStream:(Ljava/lang/Object;)Ljavax/imageio/stream/ImageInputStream;
+       173: astore_3
+       174: getstatic     #37                 // Field com/luciad/imageio/webp/WebP.IMAGE_READER:Lcom/luciad/imageio/webp/WebPImageReaderSpi;
+       177: aload_3
+       178: invokevirtual #40                 // Method com/luciad/imageio/webp/WebPImageReaderSpi.canDecodeInput:(Ljava/lang/Object;)Z
+       181: ifeq          290
+       184: aconst_null
+       185: astore        4
+       187: aload_3
+       188: astore        5
+       190: getstatic     #37                 // Field com/luciad/imageio/webp/WebP.IMAGE_READER:Lcom/luciad/imageio/webp/WebPImageReaderSpi;
+       193: ldc           #3                  // String webp
+       195: invokevirtual #41                 // Method com/luciad/imageio/webp/WebPImageReaderSpi.createReaderInstance:(Ljava/lang/Object;)Ljavax/imageio/ImageReader;
+       198: astore        4
+       200: aload         4
+       202: aload_3
+       203: iconst_1
+       204: iconst_1
+       205: invokevirtual #78                 // Method javax/imageio/ImageReader.setInput:(Ljava/lang/Object;ZZ)V
+       208: aload         4
+       210: iconst_0
+       211: invokevirtual #77                 // Method javax/imageio/ImageReader.read:(I)Ljava/awt/image/BufferedImage;
+       214: astore_2
+       215: aload         5
+       217: ifnull        259
+       220: aload         5
+       222: invokeinterface #83,  1           // InterfaceMethod javax/imageio/stream/ImageInputStream.close:()V
+       227: goto          259
+       230: astore        6
+       232: aload         5
+       234: ifnull        256
+       237: aload         5
+       239: invokeinterface #83,  1           // InterfaceMethod javax/imageio/stream/ImageInputStream.close:()V
+       244: goto          256
+       247: astore        7
+       249: aload         6
+       251: aload         7
+       253: invokevirtual #69                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       256: aload         6
+       258: athrow
+       259: aload         4
+       261: ifnull        287
+       264: aload         4
+       266: invokevirtual #76                 // Method javax/imageio/ImageReader.dispose:()V
+       269: goto          287
+       272: astore        8
+       274: aload         4
+       276: ifnull        284
+       279: aload         4
+       281: invokevirtual #76                 // Method javax/imageio/ImageReader.dispose:()V
+       284: aload         8
+       286: athrow
+       287: goto          295
+       290: aload_3
+       291: invokestatic  #75                 // Method javax/imageio/ImageIO.read:(Ljavax/imageio/stream/ImageInputStream;)Ljava/awt/image/BufferedImage;
+       294: astore_2
+       295: aload_2
+       296: ifnonnull     304
+       299: aload_0
+       300: invokestatic  #74                 // Method javax/imageio/ImageIO.read:(Ljava/io/InputStream;)Ljava/awt/image/BufferedImage;
+       303: astore_2
+       304: aload_2
+       305: areturn
+      Exception table:
+         from    to  target type
+            38    61    76   Class java/lang/Throwable
+            83    90    93   Class java/lang/Throwable
+            32   105   116   any
+           116   118   116   any
+           190   215   230   Class java/lang/Throwable
+           237   244   247   Class java/lang/Throwable
+           187   259   272   any
+           272   274   272   any
+
+  public static int[] CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(java.awt.image.BufferedImage, int, int, int, int, int[], int, int);
+    Code:
+         0: iload         6
+         2: istore        8
+         4: aload_0
+         5: invokevirtual #48                 // Method java/awt/image/BufferedImage.getRaster:()Ljava/awt/image/WritableRaster;
+         8: invokevirtual #62                 // Method java/awt/image/WritableRaster.getNumBands:()I
+        11: istore        11
+        13: aload_0
+        14: invokevirtual #48                 // Method java/awt/image/BufferedImage.getRaster:()Ljava/awt/image/WritableRaster;
+        17: invokevirtual #60                 // Method java/awt/image/WritableRaster.getDataBuffer:()Ljava/awt/image/DataBuffer;
+        20: invokevirtual #59                 // Method java/awt/image/DataBuffer.getDataType:()I
+        23: istore        12
+        25: iload         12
+        27: tableswitch   { // 0 to 5
+
+                       0: 64
+
+                       1: 73
+
+                       2: 109
+
+                       3: 82
+
+                       4: 91
+
+                       5: 100
+                 default: 109
+            }
+        64: iload         11
+        66: newarray       byte
+        68: astore        10
+        70: goto          124
+        73: iload         11
+        75: newarray       short
+        77: astore        10
+        79: goto          124
+        82: iload         11
+        84: newarray       int
+        86: astore        10
+        88: goto          124
+        91: iload         11
+        93: newarray       float
+        95: astore        10
+        97: goto          124
+       100: iload         11
+       102: newarray       double
+       104: astore        10
+       106: goto          124
+       109: new           #25                 // class java/lang/IllegalArgumentException
+       112: dup
+       113: iload         12
+       115: invokedynamic #84,  0             // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+       120: invokespecial #66                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+       123: athrow
+       124: aload         5
+       126: ifnonnull     141
+       129: iload         6
+       131: iload         4
+       133: iload         7
+       135: imul
+       136: iadd
+       137: newarray       int
+       139: astore        5
+       141: iload_2
+       142: istore        13
+       144: iload         13
+       146: iload_2
+       147: iload         4
+       149: iadd
+       150: if_icmpge     264
+       153: iload         8
+       155: istore        9
+       157: iload_1
+       158: istore        14
+       160: iload         14
+       162: iload_1
+       163: iload_3
+       164: iadd
+       165: if_icmpge     251
+       168: aload_0
+       169: invokevirtual #48                 // Method java/awt/image/BufferedImage.getRaster:()Ljava/awt/image/WritableRaster;
+       172: iload         14
+       174: iload         13
+       176: aload         10
+       178: invokevirtual #61                 // Method java/awt/image/WritableRaster.getDataElements:(IILjava/lang/Object;)Ljava/lang/Object;
+       181: astore        15
+       183: aload_0
+       184: invokevirtual #46                 // Method java/awt/image/BufferedImage.getColorModel:()Ljava/awt/image/ColorModel;
+       187: aload         15
+       189: invokevirtual #51                 // Method java/awt/image/ColorModel.getAlpha:(Ljava/lang/Object;)I
+       192: bipush        24
+       194: ishl
+       195: aload_0
+       196: invokevirtual #46                 // Method java/awt/image/BufferedImage.getColorModel:()Ljava/awt/image/ColorModel;
+       199: aload         15
+       201: invokevirtual #52                 // Method java/awt/image/ColorModel.getBlue:(Ljava/lang/Object;)I
+       204: bipush        16
+       206: ishl
+       207: ior
+       208: aload_0
+       209: invokevirtual #46                 // Method java/awt/image/BufferedImage.getColorModel:()Ljava/awt/image/ColorModel;
+       212: aload         15
+       214: invokevirtual #54                 // Method java/awt/image/ColorModel.getGreen:(Ljava/lang/Object;)I
+       217: bipush        8
+       219: ishl
+       220: ior
+       221: aload_0
+       222: invokevirtual #46                 // Method java/awt/image/BufferedImage.getColorModel:()Ljava/awt/image/ColorModel;
+       225: aload         15
+       227: invokevirtual #56                 // Method java/awt/image/ColorModel.getRed:(Ljava/lang/Object;)I
+       230: iconst_0
+       231: ishl
+       232: ior
+       233: istore        16
+       235: aload         5
+       237: iload         9
+       239: iinc          9, 1
+       242: iload         16
+       244: iastore
+       245: iinc          14, 1
+       248: goto          160
+       251: iinc          13, 1
+       254: iload         8
+       256: iload         7
+       258: iadd
+       259: istore        8
+       261: goto          144
+       264: aload         5
+       266: areturn
+
+  public static java.awt.image.BufferedImage HCOOHOOCIIIHOICIOCHCOCCOIIIIIH(java.awt.image.BufferedImage);
+    Code:
+         0: aload_0
+         1: invokevirtual #49                 // Method java/awt/image/BufferedImage.getWidth:()I
+         4: istore_1
+         5: aload_0
+         6: invokevirtual #47                 // Method java/awt/image/BufferedImage.getHeight:()I
+         9: istore_2
+        10: aload_0
+        11: invokevirtual #46                 // Method java/awt/image/BufferedImage.getColorModel:()Ljava/awt/image/ColorModel;
+        14: astore_3
+        15: iload_1
+        16: iload_2
+        17: imul
+        18: newarray       int
+        20: astore        4
+        22: aload_3
+        23: invokevirtual #55                 // Method java/awt/image/ColorModel.getNumColorComponents:()I
+        26: iconst_1
+        27: if_icmpne     153
+        30: aload_3
+        31: invokevirtual #53                 // Method java/awt/image/ColorModel.getColorSpace:()Ljava/awt/color/ColorSpace;
+        34: ifnull        153
+        37: aload_3
+        38: invokevirtual #53                 // Method java/awt/image/ColorModel.getColorSpace:()Ljava/awt/color/ColorSpace;
+        41: invokevirtual #43                 // Method java/awt/color/ColorSpace.getType:()I
+        44: bipush        6
+        46: if_icmpne     153
+        49: iconst_0
+        50: istore        5
+        52: iload         5
+        54: iload_2
+        55: if_icmpge     150
+        58: iconst_0
+        59: istore        6
+        61: iload         6
+        63: iload_1
+        64: if_icmpge     144
+        67: aload_0
+        68: invokevirtual #48                 // Method java/awt/image/BufferedImage.getRaster:()Ljava/awt/image/WritableRaster;
+        71: iload         6
+        73: iload         5
+        75: iconst_0
+        76: invokevirtual #63                 // Method java/awt/image/WritableRaster.getSample:(III)I
+        79: istore        7
+        81: aload_3
+        82: invokevirtual #57                 // Method java/awt/image/ColorModel.hasAlpha:()Z
+        85: ifeq          103
+        88: aload_0
+        89: invokevirtual #48                 // Method java/awt/image/BufferedImage.getRaster:()Ljava/awt/image/WritableRaster;
+        92: iload         6
+        94: iload         5
+        96: iconst_1
+        97: invokevirtual #63                 // Method java/awt/image/WritableRaster.getSample:(III)I
+       100: goto          106
+       103: sipush        255
+       106: istore        8
+       108: aload         4
+       110: iload         6
+       112: iload         5
+       114: iload_1
+       115: imul
+       116: iadd
+       117: iload         8
+       119: bipush        24
+       121: ishl
+       122: iload         7
+       124: bipush        16
+       126: ishl
+       127: ior
+       128: iload         7
+       130: bipush        8
+       132: ishl
+       133: ior
+       134: iload         7
+       136: ior
+       137: iastore
+       138: iinc          6, 1
+       141: goto          61
+       144: iinc          5, 1
+       147: goto          52
+       150: goto          343
+       153: aload_3
+       154: invokevirtual #57                 // Method java/awt/image/ColorModel.hasAlpha:()Z
+       157: ifeq          194
+       160: aload_3
+       161: invokevirtual #58                 // Method java/awt/image/ColorModel.isAlphaPremultiplied:()Z
+       164: ifeq          194
+       167: aload_3
+       168: instanceof    #17                 // class java/awt/image/ComponentColorModel
+       171: ifeq          194
+       174: new           #15                 // class java/awt/image/BufferedImage
+       177: dup
+       178: aload_3
+       179: aload_0
+       180: invokevirtual #48                 // Method java/awt/image/BufferedImage.getRaster:()Ljava/awt/image/WritableRaster;
+       183: iconst_0
+       184: aconst_null
+       185: invokespecial #45                 // Method java/awt/image/BufferedImage."<init>":(Ljava/awt/image/ColorModel;Ljava/awt/image/WritableRaster;ZLjava/util/Hashtable;)V
+       188: astore_0
+       189: aload_0
+       190: invokevirtual #46                 // Method java/awt/image/BufferedImage.getColorModel:()Ljava/awt/image/ColorModel;
+       193: astore_3
+       194: aconst_null
+       195: astore        5
+       197: iconst_0
+       198: istore        6
+       200: iconst_0
+       201: istore        7
+       203: iload         7
+       205: iload_2
+       206: if_icmpge     343
+       209: iconst_0
+       210: istore        8
+       212: iload         8
+       214: iload_1
+       215: if_icmpge     337
+       218: aload_0
+       219: invokevirtual #48                 // Method java/awt/image/BufferedImage.getRaster:()Ljava/awt/image/WritableRaster;
+       222: iload         8
+       224: iload         7
+       226: aload         5
+       228: invokevirtual #61                 // Method java/awt/image/WritableRaster.getDataElements:(IILjava/lang/Object;)Ljava/lang/Object;
+       231: astore        5
+       233: getstatic     #38                 // Field com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.MC_VERSION:I
+       236: iconst_5
+       237: if_icmple     287
+       240: aload         4
+       242: iload         6
+       244: iinc          6, 1
+       247: aload_3
+       248: aload         5
+       250: invokevirtual #51                 // Method java/awt/image/ColorModel.getAlpha:(Ljava/lang/Object;)I
+       253: bipush        24
+       255: ishl
+       256: aload_3
+       257: aload         5
+       259: invokevirtual #52                 // Method java/awt/image/ColorModel.getBlue:(Ljava/lang/Object;)I
+       262: bipush        16
+       264: ishl
+       265: ior
+       266: aload_3
+       267: aload         5
+       269: invokevirtual #54                 // Method java/awt/image/ColorModel.getGreen:(Ljava/lang/Object;)I
+       272: bipush        8
+       274: ishl
+       275: ior
+       276: aload_3
+       277: aload         5
+       279: invokevirtual #56                 // Method java/awt/image/ColorModel.getRed:(Ljava/lang/Object;)I
+       282: ior
+       283: iastore
+       284: goto          331
+       287: aload         4
+       289: iload         6
+       291: iinc          6, 1
+       294: aload_3
+       295: aload         5
+       297: invokevirtual #51                 // Method java/awt/image/ColorModel.getAlpha:(Ljava/lang/Object;)I
+       300: bipush        24
+       302: ishl
+       303: aload_3
+       304: aload         5
+       306: invokevirtual #56                 // Method java/awt/image/ColorModel.getRed:(Ljava/lang/Object;)I
+       309: bipush        16
+       311: ishl
+       312: ior
+       313: aload_3
+       314: aload         5
+       316: invokevirtual #54                 // Method java/awt/image/ColorModel.getGreen:(Ljava/lang/Object;)I
+       319: bipush        8
+       321: ishl
+       322: ior
+       323: aload_3
+       324: aload         5
+       326: invokevirtual #52                 // Method java/awt/image/ColorModel.getBlue:(Ljava/lang/Object;)I
+       329: ior
+       330: iastore
+       331: iinc          8, 1
+       334: goto          212
+       337: iinc          7, 1
+       340: goto          203
+       343: new           #15                 // class java/awt/image/BufferedImage
+       346: dup
+       347: iload_1
+       348: iload_2
+       349: iconst_2
+       350: invokespecial #44                 // Method java/awt/image/BufferedImage."<init>":(III)V
+       353: astore_0
+       354: aload_0
+       355: iconst_0
+       356: iconst_0
+       357: iload_1
+       358: iload_2
+       359: aload         4
+       361: iconst_0
+       362: iload_1
+       363: invokevirtual #50                 // Method java/awt/image/BufferedImage.setRGB:(IIII[III)V
+       366: aload_0
+       367: areturn
+
+  public static java.awt.image.BufferedImage RRRHHRIRCHOHIRORRCRCHIROOHCHRO(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR);
+    Code:
+         0: invokestatic  #42                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+         3: invokeinterface #80,  1           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$getResourceManager:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;
+         8: aload_0
+         9: invokeinterface #81,  2           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/HRIIORRRCCIIHRRIOHOHHIHROCIOHI.bridge$getResource:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+        14: astore_1
+        15: aload_1
+        16: ifnull        64
+        19: aload_1
+        20: invokeinterface #82,  1           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/RRHICHRIRRRCORIIIOICHIOIROCCRO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$getInputStream:()Ljava/io/InputStream;
+        25: astore_2
+        26: aload_2
+        27: invokestatic  #74                 // Method javax/imageio/ImageIO.read:(Ljava/io/InputStream;)Ljava/awt/image/BufferedImage;
+        30: astore_3
+        31: aload_2
+        32: ifnull        39
+        35: aload_2
+        36: invokevirtual #65                 // Method java/io/InputStream.close:()V
+        39: aload_3
+        40: areturn
+        41: astore_3
+        42: aload_2
+        43: ifnull        61
+        46: aload_2
+        47: invokevirtual #65                 // Method java/io/InputStream.close:()V
+        50: goto          61
+        53: astore        4
+        55: aload_3
+        56: aload         4
+        58: invokevirtual #69                 // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+        61: aload_3
+        62: athrow
+        63: astore_2
+        64: aconst_null
+        65: areturn
+      Exception table:
+         from    to  target type
+            26    31    41   Class java/lang/Throwable
+            46    50    53   Class java/lang/Throwable
+            19    39    63   Class java/io/IOException
+            41    63    63   Class java/io/IOException
+
+  private com.moonsworth.lunar.client.util.RCIHRICOHHRRCHICIICHOHCCIROROH();
+    Code:
+         0: aload_0
+         1: invokespecial #67                 // Method java/lang/Object."<init>":()V
+         4: new           #29                 // class java/lang/UnsupportedOperationException
+         7: dup
+         8: ldc           #1                  // String This is a utility class and cannot be instantiated
+        10: invokespecial #70                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+        13: athrow
+}

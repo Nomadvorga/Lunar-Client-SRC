@@ -50,6 +50,9 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // The standalone particle oracle exposes vecmath types that JUnit also inspects
+    // during discovery. Keep this local dependency confined to test classpaths.
+    testImplementation files('../decompiled/roundtrip-candidates/render-math-v7/dependencies/vecmath-exact.jar')
 }
 
 java {

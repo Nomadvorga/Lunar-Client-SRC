@@ -115,6 +115,10 @@ $launch = Join-Path $run 'launch.args'
     Set-Content -LiteralPath (Join-Path $run 'launch.json') -Encoding utf8NoBOM
 Write-Host "WEB RESTORATION prepared: $run; original files=$($originals.Count); JAR SHA-256=$hash"
 if ($PrepareOnly) { Write-Host "PrepareOnly: no Minecraft process launched. JVM argfile: $launch"; return }
+$otherMinecraft = @(Get-CimInstance Win32_Process | Where-Object {
+    $_.Name -match '^javaw?\.exe$' -and $_.CommandLine -match 'KnotClient|net\.minecraft|org\.prismlauncher\.EntryPoint'
+})
+if ($otherMinecraft.Count) { throw 'Minecraft is already running. Close it before starting sequential UI evidence.' }
 $start = [Diagnostics.ProcessStartInfo]::new()
 $start.FileName = (Resolve-Path -LiteralPath $Java).Path
 $start.ArgumentList.Add("@$launch")

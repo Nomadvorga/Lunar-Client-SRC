@@ -26,6 +26,7 @@ public final class Waypoint {
         public String icon(){return icon;}
         public void icon(String name){if(Arrays.asList(IconNames.NAMES).indexOf(name)<0)throw new IllegalArgumentException("Unknown C_02146 icon "+name);icon=name;}
         public int iconOrdinal(){return Arrays.asList(IconNames.NAMES).indexOf(icon);}
+        public void icon(int ordinal){if(ordinal<0||ordinal>=IconNames.NAMES.length)throw new IllegalArgumentException("Unknown waypoint icon");icon=IconNames.NAMES[ordinal];}
         public void copy(RenderConfig other){showBeam=other.showBeam;highlightBlock=other.highlightBlock;showText=other.showText;showDistance=other.showDistance;icon=other.icon;color.copy(other.color);}
         public Map<String,Object> save(){var out=Json.map("showBeam",showBeam,"showText",showText,"showDistance",showDistance,"highlightBlock",highlightBlock,"icon",icon);var c=color.save();if(!c.isEmpty())out.put("color",c);return out;}
         public void load(Map<String,Object> input){if(input.containsKey("color"))color.load(input.get("color"));if(input.containsKey("showBeam"))showBeam=Json.bool(input.get("showBeam"));if(input.containsKey("highlightBlock"))highlightBlock=Json.bool(input.get("highlightBlock"));if(input.containsKey("showText"))showText=Json.bool(input.get("showText"));if(input.containsKey("showDistance"))showDistance=Json.bool(input.get("showDistance"));if(input.containsKey("icon"))icon(Json.text(input.get("icon")));}

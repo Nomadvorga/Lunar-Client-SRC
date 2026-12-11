@@ -313,7 +313,7 @@ public final class NativeGuiEvidence {
             require("global-general-live-owner", retainedGeneral.value("rawMouseInput").equals(client.options.getRawMouseInput().getValue()), "Retained page reads live owner");
         }, null);
         scene("waypoint-catalog", () -> tab(2), () -> {
-            require("waypoint-factory", page().id().equals(LunarWaypointPages.catalog().id()), "WAYPOINTS uses live catalog factory");
+            require("waypoint-factory", page().id().equals(LunarWaypointPages.catalog().id()), "Native fallback uses live catalog factory; original web tab has separate waypoint-web evidence");
             require("waypoint-add-child", page().childPage("add") != null, "Real player supplies add draft through Page.childPage");
             retainedCatalog = page();
         }, "09-waypoints.png");
@@ -443,7 +443,14 @@ public final class NativeGuiEvidence {
 
     private ModBrowserLayout shell() throws Exception { return (ModBrowserLayout) observe(browser, "layout"); }
     private void shellClick(Rect rect) throws Exception { clickViewport(shell().transform().toViewport(rect), .5, .5); }
-    private void tab(int index) throws Exception { shellClick(shell().headerTabs().get(index)); input("shell-tab", "Synthetic tab click index=" + index); }
+    private void tab(int index) throws Exception {
+        if (index == 2) {
+            browser.openModuleSettings(LunarWaypointPages.catalog());
+            input("waypoint-native-fallback", "Explicit native fallback catalog; original WAYPOINTS tab is exercised by waypoint-web scenes");
+        } else {
+            shellClick(shell().headerTabs().get(index)); input("shell-tab", "Synthetic tab click index=" + index);
+        }
+    }
     private Page page() throws Exception { return (Page) observe(browser, "moduleSettingsPage"); }
     private NativeModuleSettingsLayout layout() { return browser.moduleSettingsLayout(); }
     private NativeModuleSettingsLayout.Row row(String id) { return layout().row(id).orElseThrow(() -> new IllegalStateException("No visible row " + id)); }
@@ -698,7 +705,7 @@ public final class NativeGuiEvidence {
         Files.createDirectories(path.getParent()); Path staging = path.resolveSibling(path.getFileName() + ".tmp");
         Files.writeString(staging, GSON.toJson(data) + "\n", StandardCharsets.UTF_8); Files.move(staging, path, StandardCopyOption.REPLACE_EXISTING);
     }
-    private static String sha256(Path path) throws Exception { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))); }
+    private static String sha256(Path path) throws Exception { return dev.renderhud.deobfuscated.evidence.EvidenceFileHash.sha256(path); }
     @FunctionalInterface private interface Work { void run() throws Exception; }
     private record Scene(String id, Work enter, Work verify, String png) { }
 }

@@ -1,0 +1,50 @@
+{
+  "is_translucent": true,
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/scanline_wings/scanline_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/scanline_wings/scanline_wings.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/simple_2d_wings.anim.json",
+  "animated_texture": true,
+  "cosmetic_options": [
+    {
+      "type": "float",
+      "id": "Size",
+      "molang_query": "option.size",
+      "default": 5,
+      "min": 3,
+      "max": 7.0
+    }
+  ],
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "molang_controller",
+        "default_transition_ticks": "0",
+        "states": []
+      },
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "10",
+        "states": [
+          {
+            "anim": "main",
+            "plays_when": "q.is_in_gui",
+            "transition_easing": "easeInOutSine"
+          },
+          {
+            "anim": "flying",
+            "plays_when": "q.is_flying",
+            "transition_easing": "easeInOutSine"
+          },
+          {
+            "anim": "main",
+            "plays_when": "1",
+            "transition_easing": "easeInOutSine"
+          }
+        ]
+      }
+    ]
+  }
+}

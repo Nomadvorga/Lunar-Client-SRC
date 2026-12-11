@@ -56,6 +56,8 @@ public final class WebRestorationEvidence {
     private final JsonArray screenshots = new JsonArray(), originals = new JsonArray(), restoration = new JsonArray();
     private final List<ModuleState> modules = new ArrayList<>();
     private final Map<Path, byte[]> files = new LinkedHashMap<>();
+    private final Map<String, Object> cosmeticSettingsBefore = new LinkedHashMap<>();
+    private JsonObject wardrobeBefore;
     private JsonObject plan, current;
     private JsonArray steps;
     private HudSettings hudBefore;
@@ -114,20 +116,30 @@ public final class WebRestorationEvidence {
                 if (type.equals("wait") && !truth(lastProbe)) { notBefore = System.nanoTime() + 100_000_000L; return; }
                 if (type.equals("assert") || type.equals("wait"))
                     require(id(), truth(lastProbe), GSON.toJson(lastProbe));
-                if (type.equals("click")) {
+                if (type.equals("click") || type.equals("text")) {
                     JsonObject point = lastProbe.getAsJsonObject();
                     int x = point.get("x").getAsInt(), y = point.get("y").getAsInt();
                     require(id() + ":pointer-target", x >= 0 && y >= 0, "Synthetic WebOSR mouse at DOM target " + x + "," + y);
                     var web = menus.web(); web.mouseMove(x, y, 0);
                     web.mouseButton(WebOsrBackend.MouseButton.LEFT, true, x, y, 0);
                     web.mouseButton(WebOsrBackend.MouseButton.LEFT, false, x, y, 0);
+                    if (type.equals("text")) {
+                        web.key(GLFW.GLFW_KEY_A, 0, GLFW.GLFW_PRESS, GLFW.GLFW_MOD_CONTROL);
+                        web.key(GLFW.GLFW_KEY_A, 0, GLFW.GLFW_RELEASE, GLFW.GLFW_MOD_CONTROL);
+                        string(current, "value", "").codePoints().forEach(value -> web.character(value, 0));
+                    }
                     completeScene(null);
                 } else if (type.equals("capture")) capture();
                 else completeScene(null);
                 return;
             }
             switch (string(current, "type", "assert")) {
-                case "assert", "wait", "eval", "click" -> evaluate(string(current, "js", "false"));
+                case "assert", "wait", "eval", "click", "text" -> evaluate(string(current, "js", "false"));
+                case "cosmeticPixels" -> {
+                    lastProbe = CosmeticPixelEvidence.capture(menus, output, id(), string(current, "source", ""));
+                    require(id(), truth(lastProbe), GSON.toJson(lastProbe));
+                    completeScene(null);
+                }
                 case "capture" -> {
                     if (current.has("js")) evaluate(current.get("js").getAsString());
                     else capture();
@@ -240,6 +252,10 @@ public final class WebRestorationEvidence {
         int[] w = {0}, h = {0}; GLFW.glfwGetWindowSize(client.getWindow().getHandle(), w, h);
         windowWidthBefore = w[0]; windowHeightBefore = h[0];
         hudBefore = NativeFpsSettings.copy(RenderHudClient.instance().settings());
+        wardrobeBefore = menus.wardrobe().state();
+        var globals = LunarGlobalSettingsPage.create();
+        for (String id : List.of("renderClothCloaks", "showCloakOnElytra", "renderCosmeticParticles", "cosmeticRenderMode"))
+            cosmeticSettingsBefore.put(id, globals.value(id));
         JsonObject theme = payload("homeTheme");
         themeBefore = theme.get("themeId").getAsString();
         themeSelectionBefore = theme.has("selection") ? theme.get("selection").getAsString() : themeBefore;
@@ -329,7 +345,13 @@ public final class WebRestorationEvidence {
         evaluation = web.evaluate("(async()=>JSON.stringify(await (" + expression + ")))()");
     }
 
-    private void capture() {
+    private void capture() throws Exception {
+        if (current.has("cosmeticSource")) {
+            JsonObject probe = lastProbe != null && lastProbe.isJsonObject() ? lastProbe.getAsJsonObject().deepCopy() : new JsonObject();
+            var nativePixels = CosmeticPixelEvidence.capture(menus, output, id(), current.get("cosmeticSource").getAsString());
+            require(id() + ":native-frame", truth(nativePixels), GSON.toJson(nativePixels));
+            probe.add("nativePixels", nativePixels); lastProbe = probe;
+        }
         screenshotName = id() + ".png";
         if (!screenshotName.matches("[A-Za-z0-9_.-]+\\.png")) throw new IllegalArgumentException("Unsafe screenshot name");
         screenshot = new CompletableFuture<>();
@@ -421,6 +443,9 @@ public final class WebRestorationEvidence {
             if (changedLanguage) client.reloadResources();
         });
         restoring("exact-config-and-options-bytes", () -> {
+            var globals = LunarGlobalSettingsPage.create();
+            for (var setting : cosmeticSettingsBefore.entrySet()) if (!java.util.Objects.equals(setting.getValue(), globals.value(setting.getKey())))
+                globals.update(setting.getKey(), dev.renderhud.menu.LunarGlobalSettingsCatalog.setting(setting.getKey()).encode(setting.getValue()));
             Path config = FabricLoader.getInstance().getConfigDir();
             if (Files.isDirectory(config)) try (var stream = Files.walk(config)) {
                 for (Path file : stream.filter(Files::isRegularFile).toList()) if (!files.containsKey(file)) Files.delete(file);
@@ -432,6 +457,8 @@ public final class WebRestorationEvidence {
             for (var entry : files.entrySet()) if (entry.getValue() == null ? Files.exists(entry.getKey())
                     : !Files.isRegularFile(entry.getKey()) || !Arrays.equals(entry.getValue(), Files.readAllBytes(entry.getKey())))
                 throw new IllegalStateException("File restoration differs: " + entry.getKey().getFileName());
+            menus.wardrobe().reload();
+            if (!wardrobeBefore.equals(menus.wardrobe().state())) throw new IllegalStateException("Local wardrobe restoration differs");
         });
     }
 

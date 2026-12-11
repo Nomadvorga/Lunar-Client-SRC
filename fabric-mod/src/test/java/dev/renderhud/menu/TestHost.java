@@ -15,11 +15,14 @@ final class TestHost implements MenuBridge.Host {
     final List<String> actions = new ArrayList<>();
     String language = "en_us", clipboard = "";
     int fps = 83, hudWrites, clicks;
-    boolean unicode, mainMenu = true, failWrites, modMenu, nativeMods;
+    boolean unicode, mainMenu = true, failWrites, modMenu, nativeMods, localLocker;
     java.util.function.BiFunction<String, String, JsonElement> payloads = (name, argument) -> null;
     WebAction webAction = (provider, operation, args) -> false;
+    WebResult webResult = (provider, operation, args) -> null;
+    java.util.function.BiFunction<String, JsonArray, JsonElement> webCommand = (method, args) -> null;
     java.util.function.Consumer<String> homeSounds;
     interface WebAction { boolean handle(String provider, String operation, JsonArray args); }
+    interface WebResult { JsonElement handle(String provider, String operation, JsonArray args); }
     public String username() { return "CurrentPlayer"; }
     public String language() { return language; }
     public String defaultLanguage() { return "en_us"; }
@@ -53,6 +56,7 @@ final class TestHost implements MenuBridge.Host {
     public void copyToClipboard(String value) { clipboard = value; actions.add("clipboard"); }
     public String clipboard() { return clipboard; }
     public boolean isMainMenu() { return mainMenu; }
+    public boolean localLockerAvailable() { return localLocker; }
     public void playClickSound() { clicks++; }
     public void playHomeSound(String operation) {
         if (homeSounds == null) MenuBridge.Host.super.playHomeSound(operation);
@@ -64,4 +68,6 @@ final class TestHost implements MenuBridge.Host {
     public void openUri(String uri) { actions.add("uri:" + uri); }
     public JsonElement webPayload(String name, String argument) { return payloads.apply(name, argument); }
     public boolean webAction(String provider, String operation, JsonArray args) { return webAction.handle(provider, operation, args); }
+    public JsonElement webResult(String provider, String operation, JsonArray args) { return webResult.handle(provider, operation, args); }
+    public JsonElement webCommand(String method, JsonArray args) { return webCommand.apply(method, args); }
 }

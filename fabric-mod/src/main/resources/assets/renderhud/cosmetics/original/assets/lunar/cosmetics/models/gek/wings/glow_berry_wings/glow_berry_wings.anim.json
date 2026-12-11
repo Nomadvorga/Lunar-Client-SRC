@@ -1,0 +1,52 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"main": {
+			"loop": true,
+			"bones": {
+				"left": {
+					"rotation": {
+						"vector": [
+							"t.val = c.y_velocity_smoothed;t.coef = 2;t.range = 22.5;return ((t.range * 2) / (1 + math.pow(t.coef, t.val)) - t.range)+ 12.25 - 12.25 * c.normalized_ground_speed;",
+							"t.x = (math.sin(q.life_time * 128) * 22.5 - 22.5);return (t.x - t.x * c.normalized_ground_speed)+ (lunar.movewave_sin(128, 22.5, 0) - (22.5 * c.normalized_ground_speed));",
+							0
+						]
+					}
+				},
+				"right": {
+					"rotation": {
+						"vector": [
+							"t.val = c.y_velocity_smoothed;t.coef = 2;t.range = 22.5;return ((t.range * 2) / (1 + math.pow(t.coef, t.val)) - t.range)+ 12.25 - 12.25 * c.normalized_ground_speed;",
+							"t.x = (-math.sin(q.life_time * 128) * 22.5 + 22.5);return (t.x - t.x * c.normalized_ground_speed)+ (-lunar.movewave_sin(128, 22.5, 0) + (22.5 * c.normalized_ground_speed));",
+							0
+						]
+					}
+				}
+			}
+		},
+		"flying": {
+			"loop": true,
+			"bones": {
+				"left": {
+					"rotation": {
+						"vector": [
+							"t.val = c.y_velocity_smoothed;t.coef = 2;t.range = 12.25;return ((t.range * 2) / (1 + math.pow(t.coef, -t.val)) - t.range);",
+							"t.x = (math.sin(q.life_time * 512) * 22.5 - 22.5);return (t.x - t.x * c.normalized_ground_speed)+ (lunar.movewave_sin(128, 22.5, 0) - (22.5 * c.normalized_ground_speed));",
+							0
+						]
+					}
+				},
+				"right": {
+					"rotation": {
+						"vector": [
+							"t.val = c.y_velocity_smoothed;t.coef = 2;t.range = 12.25;return ((t.range * 2) / (1 + math.pow(t.coef, -t.val)) - t.range);",
+							"t.x = (-math.sin(q.life_time * 512) * 22.5 + 22.5);return (t.x - t.x * c.normalized_ground_speed)+ (-lunar.movewave_sin(128, 22.5, 0) + (22.5 * c.normalized_ground_speed));",
+							0
+						]
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

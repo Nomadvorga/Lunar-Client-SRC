@@ -64,6 +64,7 @@ final class KillSoundsBridge implements ModuleBridge {
         public boolean intersects(KillEvents.Box a, KillEvents.Box b) { return nativeBox(a).intersects(nativeBox(b)); }
         public double jomlDistanceSquared(KillEvents.Vec a, KillEvents.Vec b) { return new org.joml.Vector3d(a.x(),a.y(),a.z()).distanceSquared(b.x(),b.y(),b.z()); }
     });
+    KillSoundsBridge() { model.refresh(); }
     public String id() { return "kill-sounds"; }
     public String sourceId() { return KillSounds.ID; }
     public Object settings() { return model; }

@@ -1,0 +1,252 @@
+package dev.renderhud.cosmetics.bobj;
+
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import mchorse.emoticons.skin_n_bones.api.bobj.*;
+
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.jar.JarFile;
+
+import static dev.renderhud.cosmetics.bobj.BobjModel.*;
+
+/** Standalone reference harness; .source avoids adding original-client classes to the mod's test compile classpath. */
+public final class BobjCorpusCheck {
+    private static long checks, sampleChecks, meshChecks, matrixChecks, originalCallableSamples, recoveredClampSamples;
+    private static float maxMatrixError;
+    private static final Map<String, Long> records = new TreeMap<>();
+    private static void check(boolean condition, String message) {
+        checks++; if (!condition) throw new AssertionError(message);
+    }
+    private static void same(float actual, float expected, String context) {
+        check(Float.floatToIntBits(actual) == Float.floatToIntBits(expected), context + ": " + actual + " != " + expected);
+    }
+    private static void floats(float[] actual, float[] expected, String context) {
+        check(Arrays.equals(actual, expected), context + " arrays differ"); meshChecks += actual.length;
+    }
+    private static void vec(Vec3 actual, javax.vecmath.Vector3f expected, String context) {
+        same(actual.x(), expected.x, context + " x"); same(actual.y(), expected.y, context + " y"); same(actual.z(), expected.z, context + " z");
+    }
+    private static void matrix(BobjMatrix actual, javax.vecmath.Matrix4f expected, boolean exact, String context) {
+        for (int row = 0; row < 4; row++) for (int column = 0; column < 4; column++) {
+            float a = actual.get(row, column), b = expected.getElement(row, column);
+            if (exact) same(a, b, context);
+            else {
+                float error = Math.abs(a - b); maxMatrixError = Math.max(maxMatrixError, error);
+                check(error <= 2.0E-5F * Math.max(1, Math.abs(b)), context + ": " + a + " != " + b);
+            }
+            matrixChecks++;
+        }
+    }
+    private static String hash(byte[] bytes) throws Exception {
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+    }
+    private static float referenceSample(BOBJChannel channel, float frame) {
+        // Unmodified JAR's clamp intrinsic is a throwing placeholder, annotated
+        // as vanilla MathHelper.clamp_float / clamp(FFF)F. Use original channel
+        // directly whenever possible. For interior Bezier only, supply that
+        // mapped scalar clamp to the recovered expression and call the actual
+        // original Interpolations.bezierX/bezier implementations unchanged.
+        var keys = channel.keyframes;
+        for (int i = 1; i < keys.size(); i++) {
+            BOBJKeyframe right = keys.get(i), left = keys.get(i - 1);
+            if (right.frame > frame && left.frame <= frame) {
+                float t = (frame - left.frame) / (right.frame - left.frame);
+                if (left.interpolation == BOBJKeyframe.Interpolation.BEZIER && t > 0 && t < 1) {
+                    recoveredClampSamples++;
+                    float frames = right.frame - left.frame, values = right.value - left.value;
+                    if (values == 0) values = 1.0E-5F;
+                    float x1 = (left.rightX - left.frame) / frames, x2 = (right.leftX - left.frame) / frames;
+                    x1 = x1 < 0 ? 0 : x1 > 1 ? 1 : x1; x2 = x2 < 0 ? 0 : x2 > 1 ? 1 : x2;
+                    float y1 = (left.rightY - left.value) / values, y2 = (right.leftY - left.value) / values;
+                    float epsilon = Math.max(Math.min(5.0E-4F, 1.0F / values * 5.0E-4F), 1.0E-5F);
+                    return mchorse.mclib.utils.Interpolations.bezier(0, y1, y2, 1,
+                            mchorse.mclib.utils.Interpolations.bezierX(x1, x2, t, epsilon)) * values + left.value;
+                }
+                break;
+            }
+        }
+        originalCallableSamples++;
+        return channel.calculate(frame);
+    }
+    private static void compareData(BobjModel model, BOBJLoader.BOBJData original) {
+        check(model.vertices().size() == original.vertices.size(), "vertex count");
+        check(model.textures().size() == original.textures.size(), "texture count");
+        check(model.normals().size() == original.normals.size(), "normal count");
+        check(model.meshes().size() == original.meshes.size(), "mesh count");
+        check(model.armatures().keySet().equals(original.armatures.keySet()), "armature names");
+        check(model.actions().keySet().equals(original.actions.keySet()), "action names");
+        for (int i = 0; i < model.vertices().size(); i++) {
+            Vertex a = model.vertices().get(i); var b = original.vertices.get(i);
+            same(a.position().x(), b.x, "vertex x"); same(a.position().y(), b.y, "vertex y"); same(a.position().z(), b.z, "vertex z");
+            check(a.weights().size() == b.weights.size(), "pruned weight count at vertex " + i);
+            for (int w = 0; w < a.weights().size(); w++) {
+                check(a.weights().get(w).bone().equals(b.weights.get(w).name), "weight bone");
+                same(a.weights().get(w).factor(), b.weights.get(w).factor, "weight factor at vertex " + i);
+            }
+        }
+        for (int i = 0; i < model.textures().size(); i++) {
+            same(model.textures().get(i).x(), original.textures.get(i).x, "raw u");
+            same(model.textures().get(i).y(), original.textures.get(i).y, "raw v");
+        }
+        for (int i = 0; i < model.normals().size(); i++) vec(model.normals().get(i), original.normals.get(i), "normal");
+        for (int i = 0; i < model.meshes().size(); i++) {
+            Mesh a = model.meshes().get(i); var b = original.meshes.get(i);
+            check(a.name().equals(b.name) && a.armature().equals(b.armatureName), "mesh binding");
+            check(a.triangles().size() == b.faces.size(), "triangle count");
+            for (int f = 0; f < a.triangles().size(); f++) for (int c = 0; c < 3; c++) {
+                Corner corner = a.triangles().get(f).corners().get(c); var expected = b.faces.get(f).idxGroups[c];
+                check(corner.position() == expected.idxPos && corner.texture() == expected.idxTextCoord && corner.normal() == expected.idxVecNormal, "face indices");
+            }
+        }
+        for (Armature armature : model.armatures().values()) {
+            var expected = original.armatures.get(armature.name());
+            check(armature.action().equals(expected.action), "armature action");
+            check(armature.bones().size() == expected.orderedBones.size(), "bone count");
+            for (Bone bone : armature.bones()) {
+                var b = expected.orderedBones.get(bone.index());
+                check(bone.name().equals(b.name) && bone.parent().equals(b.parent) && bone.index() == b.index, "bone identity/order");
+                vec(bone.tail(), b.tail, "tail"); vec(bone.head(), b.head, "head"); matrix(bone.bind(), b.boneMat, true, "bind");
+            }
+        }
+        for (Action action : model.actions().values()) {
+            BOBJAction expected = original.actions.get(action.name());
+            check(action.duration() == expected.getDuration(), "action duration");
+            check(action.groups().keySet().equals(expected.groups.keySet()), "group names");
+            for (Group group : action.groups().values()) {
+                BOBJGroup b = expected.groups.get(group.name());
+                check(group.channels().size() == b.channels.size(), "channel count");
+                for (int i = 0; i < group.channels().size(); i++) {
+                    Channel channel = group.channels().get(i); BOBJChannel bc = b.channels.get(i);
+                    check(channel.path().equals(bc.path) && channel.axis() == bc.index, "channel target");
+                    check(channel.keyframes().size() == bc.keyframes.size(), "keyframe count");
+                    for (int k = 0; k < channel.keyframes().size(); k++) {
+                        Keyframe key = channel.keyframes().get(k); var bk = bc.keyframes.get(k);
+                        same(key.frame(), bk.frame, "key frame"); same(key.value(), bk.value, "key value");
+                        same(key.leftX(), bk.leftX, "leftX"); same(key.leftY(), bk.leftY, "leftY");
+                        same(key.rightX(), bk.rightX, "rightX"); same(key.rightY(), bk.rightY, "rightY");
+                        check(key.interpolation().name().equals(bk.interpolation.name()), "effective interpolation");
+                        if (k != 0) {
+                            float frame = channel.keyframes().get(k - 1).frame() + (key.frame() - channel.keyframes().get(k - 1).frame()) * 0.37F;
+                            same(channel.sample(frame), referenceSample(bc, frame), "sample " + channel.path() + " " + frame); sampleChecks++;
+                        }
+                    }
+                    for (float frame : new float[]{-1, 0, action.duration(), action.duration() + 5}) {
+                        same(channel.sample(frame), referenceSample(bc, frame), "endpoint sample"); sampleChecks++;
+                    }
+                }
+            }
+        }
+    }
+    private static int compareMeshes(BobjModel model, BOBJLoader.BOBJData original,
+                                     Map<String, Armature> armatures, Map<String, BOBJArmature> originalArmatures) {
+        for (var mesh : original.meshes) mesh.armature = originalArmatures.get(mesh.armatureName);
+        var expected = BOBJLoader.loadMeshes(original);
+        var actual = BobjMeshes.compile(model, armatures);
+        for (var mesh : actual) {
+            var b = expected.get(mesh.name()); check(b != null, "compiled mesh name");
+            floats(mesh.positions(), b.posData, "compiled positions"); floats(mesh.textures(), b.texData, "compiled UV");
+            floats(mesh.normals(), b.normData, "compiled normals"); floats(mesh.weights(), b.weightData, "compiled weights");
+            check(Arrays.equals(mesh.boneIndices(), b.boneIndexData), "bone index buffer"); check(Arrays.equals(mesh.indices(), b.indexData), "index buffer");
+        }
+        return actual.stream().mapToInt(value -> value.missingBones().size()).sum();
+    }
+    private static void comparePose(Armature armature, BOBJArmature original, Action action, BOBJAction originalAction, float frame) {
+        original.initArmature();
+        for (var bone : original.orderedBones) bone.reset();
+        if (originalAction != null) originalAction.groups.forEach((name, group) -> {
+            BOBJBone bone = original.bones.get(name);
+            if (bone != null) for (BOBJChannel channel : group.channels) {
+                float value = referenceSample(channel, frame);
+                switch (channel.path) {
+                    case "location" -> { if (channel.index == 0) bone.x = value; else if (channel.index == 1) bone.y = value; else if (channel.index == 2) bone.z = value; }
+                    case "rotation" -> { if (channel.index == 0) bone.rotateX = value; else if (channel.index == 1) bone.rotateY = value; else if (channel.index == 2) bone.rotateZ = value; }
+                    case "scale" -> { if (channel.index == 0) bone.scaleX = value; else if (channel.index == 1) bone.scaleY = value; else if (channel.index == 2) bone.scaleZ = value; }
+                    default -> throw new AssertionError("Unexpected corpus channel");
+                }
+            }
+        });
+        original.setupMatrices();
+        var actual = BobjAnimation.pose(armature, action, frame);
+        for (Bone bone : armature.bones()) {
+            var expected = original.bones.get(bone.name());
+            matrix(actual.bones().get(bone.name()).global(), expected.mat, false, "pose global " + bone.name());
+            matrix(actual.bones().get(bone.name()).skin(), original.matrices[bone.index()], false, "pose skin " + bone.name());
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        if (args.length != 3) throw new IllegalArgumentException("Arguments: resources-root original-jar report-file");
+        Path root = Path.of(args[0]), jar = Path.of(args[1]), output = Path.of(args[2]);
+        Path assetRoot = root.resolve("assets/renderhud/cosmetics");
+        Map<String, String> sums = new LinkedHashMap<>();
+        for (String line : Files.readAllLines(assetRoot.resolve("SHA256SUMS"))) if (!line.isBlank()) sums.put(line.substring(66), line.substring(0, 64));
+        byte[] defaultBytes = Files.readAllBytes(assetRoot.resolve("original/assets/lunar/emotes/models/entity/default.bobj"));
+        BobjModel player = BobjDecoder.decode("default.bobj", defaultBytes);
+        var originalPlayer = BOBJLoader.readData(new ByteArrayInputStream(defaultBytes));
+        JsonObject report = new JsonObject(); JsonArray files = new JsonArray();
+        int geometryFiles = 0, skeletonFiles = 0, compiledMeshes = 0, unresolvedBones = 0, actionCount = 0;
+        long bytesCount = 0;
+        List<Path> corpus;
+        try (var stream = Files.walk(assetRoot.resolve("original"))) { corpus = stream.filter(path -> path.toString().endsWith(".bobj")).sorted().toList(); }
+        check(corpus.size() == 271, "actual imported BOBJ count");
+        for (Path file : corpus) {
+            String relative = assetRoot.relativize(file).toString().replace('\\', '/');
+            String id = relative.substring("original/assets/".length()).replaceFirst("/", ":");
+            byte[] bytes = Files.readAllBytes(file); check(hash(bytes).equals(sums.get(relative)), "imported bytes match SHA256SUMS: " + id);
+            BobjModel model = BobjDecoder.decode(id, bytes); var original = BOBJLoader.readData(new ByteArrayInputStream(bytes));
+            compareData(model, original); bytesCount += bytes.length;
+            model.recordCounts().forEach((key, value) -> records.merge(key, value.longValue(), Long::sum));
+            if (!model.meshes().isEmpty()) geometryFiles++;
+            if (!model.armatures().isEmpty()) skeletonFiles++;
+            Map<String, Armature> armatures = new LinkedHashMap<>(player.armatures()); armatures.putAll(model.armatures());
+            Map<String, BOBJArmature> originalArms = new LinkedHashMap<>(originalPlayer.armatures); originalArms.putAll(original.armatures);
+            unresolvedBones += compareMeshes(model, original, armatures, originalArms); compiledMeshes += model.meshes().size();
+            for (Armature armature : model.armatures().values()) comparePose(armature, original.armatures.get(armature.name()), null, null, 0);
+            for (Action action : model.actions().values()) {
+                actionCount++;
+                for (float frame : new float[]{0, action.duration() * 0.37F, action.duration()}) {
+                    comparePose(player.armatures().get("Armature"), originalPlayer.armatures.get("Armature"), action, original.actions.get(action.name()), frame);
+                    for (Armature armature : model.armatures().values()) comparePose(armature, original.armatures.get(armature.name()), action, original.actions.get(action.name()), frame);
+                }
+            }
+            JsonObject row = new JsonObject(); row.addProperty("id", id); row.addProperty("sha256", model.source().sha256()); row.addProperty("bytes", bytes.length);
+            row.addProperty("vertices", model.vertices().size()); row.addProperty("meshes", model.meshes().size()); row.addProperty("armatures", model.armatures().size()); row.addProperty("actions", model.actions().size()); row.addProperty("originalParity", true);
+            files.add(row);
+            if (files.size() % 50 == 0) System.out.println("Original BOBJ parity " + files.size() + "/" + corpus.size());
+        }
+        JsonArray provenance = new JsonArray();
+        try (JarFile source = new JarFile(jar.toFile())) {
+            for (var entry : source.stream().filter(entry -> entry.getName().startsWith("mchorse/emoticons/skin_n_bones/api/bobj/") && entry.getName().endsWith(".class")
+                    || entry.getName().equals("mchorse/mclib/utils/Interpolations.class")
+                    || entry.getName().equals("com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/RCORHCHCCORHIOICHIHCOOHHHOOHHH.class")).sorted(java.util.Comparator.comparing(java.util.jar.JarEntry::getName)).toList()) {
+                JsonObject row = new JsonObject(); row.addProperty("class", entry.getName());
+                try (var stream = source.getInputStream(entry)) { row.addProperty("sha256", hash(stream.readAllBytes())); }
+                provenance.add(row);
+            }
+        }
+        JsonObject summary = new JsonObject(); summary.addProperty("files", files.size()); summary.addProperty("bytes", bytesCount);
+        summary.addProperty("geometryFiles", geometryFiles); summary.addProperty("actionOnlyFiles", files.size() - geometryFiles);
+        summary.addProperty("skeletonFiles", skeletonFiles); summary.addProperty("meshes", compiledMeshes); summary.addProperty("actions", actionCount);
+        summary.addProperty("checks", checks); summary.addProperty("channelSampleComparisons", sampleChecks);
+        summary.addProperty("unmodifiedOriginalChannelCalls", originalCallableSamples); summary.addProperty("bezierSamplesUsingMappedVanillaClamp", recoveredClampSamples);
+        summary.addProperty("compiledFloatValuesCompared", meshChecks); summary.addProperty("matrixElementsCompared", matrixChecks);
+        summary.addProperty("maxAbsoluteMatrixError", maxMatrixError); summary.addProperty("unresolvedCompiledBoneNames", unresolvedBones);
+        summary.addProperty("failures", 0); summary.addProperty("unknownDirectives", 0);
+        report.addProperty("schemaVersion", 1); report.addProperty("method", "Read/hash all actual BOBJ; compare parser structures, pruned weights, keyframe fields and compiled arrays with original JAR classes. Channel checks use unmodified original calculate where callable; interior Bezier uses original Interpolations.bezierX/bezier with the annotation-mapped vanilla clamp supplied explicitly because the JAR intrinsic body throws. Compare original non-IK bind and animated bone matrices with relative tolerance 2e-5.");
+        report.add("summary", summary); report.add("recordCounts", new GsonBuilder().create().toJsonTree(records)); report.add("originalClasses", provenance); report.add("assets", files);
+        Files.createDirectories(output.toAbsolutePath().getParent()); Files.writeString(output, new GsonBuilder().setPrettyPrinting().create().toJson(report) + "\n", StandardCharsets.UTF_8);
+        System.out.println(new GsonBuilder().setPrettyPrinting().create().toJson(summary));
+    }
+}

@@ -103,7 +103,7 @@ public final class AdditionalHudEditorAdapters {
 
     private static PortableHudEditor pack() {
         return (client, context, counter) -> {
-            var module = AdditionalHudModules.packDisplay();
+            var module = AdditionalHudModules.preparePackDisplay(client);
             if (module == null) return List.of();
             try (var canvas = new HudModuleCanvas(context)) {
                 return PortableHudEditor.painted("hud", module.render(canvas, context.getScaledWindowWidth(), context.getScaledWindowHeight()),

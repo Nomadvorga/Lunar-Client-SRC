@@ -9,6 +9,16 @@ public final class LunarWaypointScreenOpener {
     private LunarWaypointScreenOpener() { }
 
     public static void open(Screen parent, NativeModuleSettings.Page page) {
+        if (MenuController.supported() && (page.id().equals("waypoints.catalog")
+                || page instanceof dev.renderhud.deobfuscated.navigation.WaypointCatalogModel.EditorPage)) {
+            // newMainMenu obtains the client's existing controller without entering another screen.
+            var shell = (LunarMenuScreen) RenderHudClient.instance().newMainMenu();
+            shell.controller().openWaypoints(parent, page);
+            return;
+        }
+        openNative(parent, page);
+    }
+    static void openNative(Screen parent, NativeModuleSettings.Page page) {
         var client = MinecraftClient.getInstance();
         var hud = RenderHudClient.instance();
         LunarModsScreen[] browser = new LunarModsScreen[1];

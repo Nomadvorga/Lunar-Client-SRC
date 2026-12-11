@@ -1,0 +1,111 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"molang_controller": {
+			"loop": true,
+			"bones": {
+				"scale_origin": {
+					"scale": {
+						"vector": ["math.clamp((option.size ?? 5) / 5, 0, 2)", "math.clamp((option.size ?? 5) / 5, 0, 2)", "math.clamp((option.size ?? 5) / 5, 0, 2)"]
+					}
+				}
+			}
+		},
+		"moving": {
+			"loop": true,
+			"bones": {
+				"right_wing": {
+					"rotation": {
+						"vector": ["-math.cos(q.life_time * 180 - 45) * 22.5", "-40+ math.cos(q.life_time * 180) * 30", "math.sin(q.life_time * 180) * 22.5"]
+					}
+				},
+				"right_bone1": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"right_bone2": {
+					"rotation": {
+						"vector": [0, 0, "math.sin(q.life_time * 180) * 22.5"]
+					}
+				},
+				"right_bone3": {
+					"rotation": {
+						"vector": [0, 0, "-math.sin(q.life_time * 180 + 45) * 22.5"]
+					}
+				},
+				"left_wing": {
+					"rotation": {
+						"vector": ["-math.cos(q.life_time * 180 - 45) * 22.5", "40- math.cos(q.life_time * 180) * 30", "-math.sin(q.life_time * 180) * 22.5"]
+					}
+				},
+				"left_bone2": {
+					"rotation": {
+						"vector": [0, 0, "-math.sin(q.life_time * 180) * 22.5"]
+					}
+				},
+				"left_bone3": {
+					"rotation": {
+						"vector": [0, 0, "math.sin(q.life_time * 180 + 45) * 22.5"]
+					}
+				}
+			}
+		},
+		"idle": {
+			"loop": true,
+			"bones": {
+				"left_wing": {
+					"rotation": {
+						"vector": [0, "22.5- math.cos(q.life_time * 90) * 12.25", "-math.sin(q.life_time * 90) * 12.25"]
+					}
+				},
+				"left_bone2": {
+					"rotation": {
+						"vector": [0, 0, "math.cos(q.life_time * 90) * 12.25"]
+					}
+				},
+				"left_bone3": {
+					"rotation": {
+						"vector": [0, 0, "math.cos(q.life_time * 90) * 12.25"]
+					}
+				},
+				"right_wing": {
+					"rotation": {
+						"vector": [0, "-22.5+ math.cos(q.life_time * 90) * 12.25", "math.sin(q.life_time * 90) * 12.25"]
+					}
+				},
+				"right_bone1": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"right_bone2": {
+					"rotation": {
+						"vector": [0, 0, "-math.cos(q.life_time * 90) * 12.25"]
+					}
+				},
+				"right_bone3": {
+					"rotation": {
+						"vector": [0, 0, "-math.cos(q.life_time * 90) * 12.25"]
+					}
+				}
+			}
+		},
+		"elytra": {
+			"loop": true,
+			"bones": {
+				"right_wing": {
+					"rotation": {
+						"vector": [0, 0, "45 + lunar.sigmoid(c.lvs_y, 22.5, 0.8)"]
+					}
+				},
+				"left_wing": {
+					"rotation": {
+						"vector": [0, 0, "-45 - lunar.sigmoid(c.lvs_y, 22.5, 0.8)"]
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

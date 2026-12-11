@@ -99,6 +99,15 @@ public final class WebOsrBackend implements AutoCloseable {
     private record Evaluation(long document, CompletableFuture<String> future) { }
     private final Map<String, Evaluation> evaluations = new LinkedHashMap<>();
     private final Map<Integer, Integer> pressedKeys = new LinkedHashMap<>();
+    private static final class ImageSource {
+        final Object nativeSource;
+        ByteBuffer pixels;
+        int width, height;
+        boolean bound;
+        ImageSource(Object nativeSource) { this.nativeSource = nativeSource; }
+        void close() { if (bound) call(nativeSource, "unbind"); call(nativeSource, "close"); }
+    }
+    private final Map<String, ImageSource> imageSources = new LinkedHashMap<>();
     private long nextEvaluation;
     private long document;
     private final List<Object> nativeCallbacks = new ArrayList<>();
@@ -361,6 +370,49 @@ public final class WebOsrBackend implements AutoCloseable {
     public boolean isReady() { return ready && !closed; }
     public Optional<String> loadError() { return Optional.ofNullable(loadError); }
 
+    /** Publish a native rendered model using the recovered TexturedImageSource API. */
+    public void updateImageSource(String id, int width, int height, ByteBuffer bottomUpBgra) {
+        checkOpen(); checkSize(width, height);
+        if (!LocalUiFileSystem.validImageSourceId(id)) throw new IllegalArgumentException("Invalid image source identifier");
+        int bytes = Math.multiplyExact(Math.multiplyExact(width, height), 4);
+        if (bottomUpBgra == null || bottomUpBgra.remaining() != bytes) throw new IllegalArgumentException("Invalid image source bitmap size");
+        if (!imageSources.containsKey(id) && imageSources.size() >= 256) throw new IllegalStateException("Too many native image sources");
+        ImageSource source = imageSources.computeIfAbsent(id, name -> new ImageSource(call(engine, "createImageSourceTextured", name)));
+        if (source.width != width || source.height != height) {
+            call(source.nativeSource, "size", width, height);
+            source.width = width; source.height = height;
+            source.pixels = ByteBuffer.allocateDirect(bytes);
+        }
+        source.pixels.clear(); source.pixels.put(bottomUpBgra.duplicate()).flip();
+        call(source.nativeSource, "update", source.pixels);
+        if (!source.bound) { call(source.nativeSource, "bind"); source.bound = true; }
+    }
+
+    public void removeImageSource(String id) {
+        checkOpen();
+        ImageSource source = imageSources.remove(id);
+        if (source != null) source.close();
+    }
+
+    public int imageSourceCount() { checkOpen(); return imageSources.size(); }
+
+    /** Independent snapshot of the native model target; rows retain the original bottom-up order. */
+    public record ImageSourceFrame(int width, int height, ByteBuffer bottomUpBgra) {
+        public ImageSourceFrame { bottomUpBgra = bottomUpBgra.asReadOnlyBuffer(); }
+        @Override public ByteBuffer bottomUpBgra() { return bottomUpBgra.asReadOnlyBuffer(); }
+    }
+
+    public Optional<ImageSourceFrame> copyImageSource(String id) {
+        checkOpen();
+        ImageSource source = imageSources.get(id);
+        if (source == null || source.pixels == null) return Optional.empty();
+        ByteBuffer snapshot = ByteBuffer.allocate(source.pixels.remaining());
+        snapshot.put(source.pixels.duplicate()).flip();
+        return Optional.of(new ImageSourceFrame(source.width, source.height, snapshot));
+    }
+
+    public List<String> imageSourceIds() { checkOpen(); return List.copyOf(imageSources.keySet()); }
+
     /** Physical surface dimensions. CSS viewport dimensions are divided by the device scale. */
     public void resize(int width, int height) {
         checkOpen();
@@ -540,6 +592,8 @@ public final class WebOsrBackend implements AutoCloseable {
                 evaluation.future().completeExceptionally(new IllegalStateException("WebOSR closed"));
             evaluations.clear();
             pressedKeys.clear();
+            for (ImageSource source : imageSources.values()) source.close();
+            imageSources.clear();
             if (browser != null) {
                 try { call(browser, "close"); } catch (RuntimeException e) { failure = e; }
             }

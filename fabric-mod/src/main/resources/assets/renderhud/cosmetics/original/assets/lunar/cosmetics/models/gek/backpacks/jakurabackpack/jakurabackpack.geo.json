@@ -1,0 +1,73 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.jansontheweens_heart_backpack",
+				"texture_width": 31,
+				"texture_height": 28,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "Body",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "bipedBody",
+					"parent": "Body",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "armorBody",
+					"parent": "bipedBody",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "bone",
+					"parent": "armorBody",
+					"pivot": [0, 12.88672, -7]
+				},
+				{
+					"name": "heartbackpack",
+					"parent": "bone",
+					"pivot": [0, 12.88672, 0],
+					"rotation": [0, 180, 0]
+				},
+				{
+					"name": "text",
+					"parent": "heartbackpack",
+					"pivot": [0, 20.88672, -7]
+				},
+				{
+					"name": "jakura",
+					"parent": "text",
+					"pivot": [0, 16.88672, -1],
+					"cubes": [
+						{
+							"origin": [-12, 12.88672, -7],
+							"size": [25, 15, 0],
+							"uv": {
+								"north": {"uv": [0, 0.5], "uv_size": [25, 15]},
+								"south": {"uv": [25, 0.5], "uv_size": [-25, 15]}
+							}
+						}
+					]
+				},
+				{
+					"name": "heart",
+					"parent": "heartbackpack",
+					"pivot": [-1, 19.13672, -3],
+					"rotation": [0, 0, 45],
+					"cubes": [
+						{"origin": [-1.5, 15.88672, -5], "size": [5, 8, 3], "uv": [0, 16.5]},
+						{"origin": [-4.5, 15.88672, -5], "size": [3, 5, 3], "uv": [17, 16.5]},
+						{"origin": [-5, 14.38672, -4], "size": [1, 2, 1], "pivot": [-4.5, 15.88672, -3.5], "rotation": [0, 0, -45], "uv": [26, 0.5]}
+					]
+				}
+			]
+		}
+	]
+}

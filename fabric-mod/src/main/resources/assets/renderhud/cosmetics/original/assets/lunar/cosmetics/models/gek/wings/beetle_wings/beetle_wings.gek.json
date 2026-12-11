@@ -1,0 +1,39 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/beetle_wings/beetle_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/beetle_wings/beetle_wings.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/beetle_wings/beetle_wings.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "molang_controller",
+        "default_transition_ticks": "0",
+        "states": [
+          {
+            "anim": "molang_controller",
+            "plays_when": "1",
+            "transition_easing": "easeInOutSine"
+          }
+        ]
+      },
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "3",
+        "states": [
+          {
+            "anim": "active",
+            "plays_when": "c.afk_timer < 5",
+            "transition_easing": "easeInOutSine"
+          },
+          {
+            "anim": "idle",
+            "plays_when": "1",
+            "transition_easing": "easeInOutSine"
+          }
+        ]
+      }
+    ]
+  }
+}

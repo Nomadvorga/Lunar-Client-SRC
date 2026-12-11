@@ -182,6 +182,7 @@ final class HypixelBridge implements ModuleBridge {
             public Object settings() { return module.tps.hud; }
             public boolean enabled() { return module.tps.enabled; }
             public void enabled(boolean value) { module.tps.enabled = value; module.tps.hud.enabled = value; }
+            public void changed() { module.tps.enabled = module.tps.hud.enabled; }
             public String limitations() { return HypixelBridge.this.limitations(); }
             public void render(MinecraftClient client, DrawContext context, RenderTickCounter counter) {
                 if (!HypixelBridge.this.enabled() || !brand) return;

@@ -1,0 +1,40 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/yeti_wings/yeti_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/yeti_wings/yeti_wings.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/yeti_wings/yeti_wings.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "wings_controller",
+        "states": [
+          {
+            "anim": "open",
+            "plays_when": "q.is_elytra_flying || q.is_swimming"
+          },
+          {
+            "anim": "closed",
+            "plays_when": "1"
+          }
+        ]
+      },
+      {
+        "name": "effect_controller",
+        "states": [
+          {
+            "anim": "jetpack_effect",
+            "plays_when": "!q.is_on_ground || q.is_in_gui || q.is_in_preview_model"
+          },
+          {
+            "anim": "jetpack_off",
+            "plays_when": "1",
+            "transition_easing": "easeOutQuad",
+            "transition_ticks": "4"
+          }
+        ]
+      }
+    ]
+  }
+}

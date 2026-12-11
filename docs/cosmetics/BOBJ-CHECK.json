@@ -1,0 +1,2837 @@
+{
+  "schemaVersion": 1,
+  "method": "Read/hash all actual BOBJ; compare parser structures, pruned weights, keyframe fields and compiled arrays with original JAR classes. Channel checks use unmodified original calculate where callable; interior Bezier uses original Interpolations.bezierX/bezier with the annotation-mapped vanilla clamp supplied explicitly because the JAR intrinsic body throws. Compare original non-IK bind and animated bone matrices with relative tolerance 2e-5.",
+  "summary": {
+    "files": 271,
+    "bytes": 57331524,
+    "geometryFiles": 73,
+    "actionOnlyFiles": 198,
+    "skeletonFiles": 12,
+    "meshes": 123,
+    "actions": 383,
+    "checks": 7465926,
+    "channelSampleComparisons": 825740,
+    "unmodifiedOriginalChannelCalls": 120812,
+    "bezierSamplesUsingMappedVanillaClamp": 764886,
+    "compiledFloatValuesCompared": 1826136,
+    "matrixElementsCompared": 818784,
+    "maxAbsoluteMatrixError": 2.3841858E-7,
+    "unresolvedCompiledBoneNames": 0,
+    "failures": 0,
+    "unknownDirectives": 0
+  },
+  "recordCounts": {
+    "ag": 20793,
+    "an": 385,
+    "ao": 4305,
+    "arm_action": 9,
+    "arm_bone": 206,
+    "arm_name": 15,
+    "f": 46824,
+    "kf": 768823,
+    "o": 123,
+    "o_arm": 123,
+    "v": 27330,
+    "vn": 2376,
+    "vt": 51878,
+    "vw": 38393
+  },
+  "originalClasses": [
+    {
+      "class": "com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/RCORHCHCCORHIOICHIHCOOHHHOOHHH.class",
+      "sha256": "1c3f5220b0f3ff6f5a41118024d8786cdffbef433505afbcf66a815a120d398d"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJAction.class",
+      "sha256": "2414abef210a2925c229acd7356b2d32ce0b4383977c172ec734875619616cc5"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJArmature.class",
+      "sha256": "3372c066e652eed56cf2bd8477549369407dc13d77d95257075c8c7bdebd7348"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJBone.class",
+      "sha256": "0972a9642b1e9a36a062351ba35fd5dbaea563eec3279b2c60fd7d11b626d699"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJBoneModifier.class",
+      "sha256": "9bbf4e348c001ce5bbb29924d680af575ce839a365d673f843d1566a8228b468"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJChannel.class",
+      "sha256": "92252b41f3d9f1611d0af0ba9a9f9cf52b8a2ecd74f89dabfaad23a54bfc9d7a"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJGroup.class",
+      "sha256": "0cbc6fd9738b02eab062ab7b0e0bffd522eedc5db5b634ac522ff886c3b8acd4"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJKeyframe$Interpolation$1.class",
+      "sha256": "03861ad25eccf67ed1cfbb80edde57ef948a1fed6ff2e4f970295c49baaa9391"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJKeyframe$Interpolation$2.class",
+      "sha256": "c27f00f4e21cc6114536923c9ed1aefaff986e6d0243d2d125fdd0eb859a3c50"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJKeyframe$Interpolation$3.class",
+      "sha256": "40d141a535e8ef30f236c8a294f897d22dbb0a3f0073191ac41ed0602e086703"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJKeyframe$Interpolation.class",
+      "sha256": "886aab76dda570997840efdcadcce174c595f237e1dbf81841d6151a550a34a2"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJKeyframe.class",
+      "sha256": "0ce72da9b49cf90cb2ffa57f5ceeb2e79bf956735866282c188b0c32a9f52679"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJData.class",
+      "sha256": "4c26eef1ac69b36ad5a19ffa6f31390bf1e4d85ecb958ee92db9421308d1bfba"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$BOBJMesh.class",
+      "sha256": "896281624321c1aabc92a8ab54bc7d964e0f105dc4b4a39ebe19fe387e8dbf12"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$CompiledData.class",
+      "sha256": "756fa8ba85bdc8c87b1d7aa5e06c35801793c9b93b2bfc15c117776a3577caa8"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Face.class",
+      "sha256": "89ea91b2ab9aa12b8e3364a10bac82d5325d9ecb173cd778933f27e3dbb635d1"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$IndexGroup.class",
+      "sha256": "8ec1d46973c85f2c58ca2f3134fac4bdf954ca19d7dda78b51c41acd6bb0755c"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Vertex.class",
+      "sha256": "2e5ef413fb0bdee7257f954844edcc160faa1e899e37b4febe71cb1151c6ad94"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader$Weight.class",
+      "sha256": "9cc9b8b82de6f113a062baab8e2cd37e39c0e3b6b77a259d5a859258e2e38512"
+    },
+    {
+      "class": "mchorse/emoticons/skin_n_bones/api/bobj/BOBJLoader.class",
+      "sha256": "5aaf9c261fb1a31ad73af0c889dce829a24da5d8e622797f92ebb60b1d498e47"
+    },
+    {
+      "class": "mchorse/mclib/utils/Interpolations.class",
+      "sha256": "46aa246c1ef7896059fc7ef78f0852d17ebd901bc97aa5286c7783e3520246b4"
+    }
+  ],
+  "assets": [
+    {
+      "id": "lunar:emotes/models/actions-1.bobj",
+      "sha256": "29f7a0036f62357047581c11aaa6895958c4629765ad3534d8b1ff997425874c",
+      "bytes": 226464,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 3,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions-2.bobj",
+      "sha256": "508ecded22004252cd23c7340579d4c446464ae9b84b92f159a7960ea35a306a",
+      "bytes": 1481643,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 13,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions-3.bobj",
+      "sha256": "40f5672b59a8d75f8e0c4f2ef766a4efb711dc5b4c538949eade9e98274e34f3",
+      "bytes": 919393,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 9,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions-4.bobj",
+      "sha256": "83b1e400428ac4838d891f44ffcb262a5dd340af08188b496908b7d6fe4519fe",
+      "bytes": 2895617,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 14,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions-5.bobj",
+      "sha256": "83e8245761c3f33f153bbdd1102e286c3b3d7f2b7e931804f6326f7762eceb9f",
+      "bytes": 1404611,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 7,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions-6.bobj",
+      "sha256": "dd83e680e982a08fe87f8ea9639995c90907c8ae493ac3c6daf58afb1f627607",
+      "bytes": 1338074,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 3,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions-7.bobj",
+      "sha256": "61cd2c67a96c6d39437420be48caa01235afc5f4d550be2666137f41faabfa98",
+      "bytes": 1232909,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 7,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions-8.bobj",
+      "sha256": "f355af797ec413698f4349cc229a674cbb4e6a289ccea53184cd399343033799",
+      "bytes": 739746,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 5,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions.bobj",
+      "sha256": "d61cc38f6fed260e1bfe5d6193053f8b456fd9201437f075536b92a9ab0bb33a",
+      "bytes": 16326006,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 130,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/67.bobj",
+      "sha256": "9d2739608dcd6459f10db89b46795ab015329c0e99906e73cec81952ffd04269",
+      "bytes": 48478,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/ambitious.bobj",
+      "sha256": "1d15eb8830eb6f503622c097f3f70503de814b36cea4cab861adf75db210b022",
+      "bytes": 253167,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/around.bobj",
+      "sha256": "6532d6a086f71b914ae500f2bade043b7ae3225950ea51b38e633af309dfef8e",
+      "bytes": 79617,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/aura_farmer.bobj",
+      "sha256": "53b0a6df3a2902d96d5270db73ea1b37c5fc6acad7d7b9eabfe5958fb3bc784c",
+      "bytes": 414332,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/avatar_air.bobj",
+      "sha256": "a56bc2ca6a20a2b7540145ab13031eb5a13b758b79e7593ad390c9d035421442",
+      "bytes": 88934,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/avatar_earth.bobj",
+      "sha256": "df7a7f18c388c64096e54800ef295635fa92bff5ee8e755807d1b2edff0ef396",
+      "bytes": 79794,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/avatar_fire.bobj",
+      "sha256": "622e80a9d093731a21947aad89b70c0c0a127e5fc1ba42b4f2d64d68460b9e1d",
+      "bytes": 105695,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/avatar_water.bobj",
+      "sha256": "f84374405cb34e063af39f790d26cb1e3f8cf9b42cf24eb70b314f8e8a2c511e",
+      "bytes": 79641,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/back_flip.bobj",
+      "sha256": "4500bccdcaac7e9d8a272267534cc42b84ada41df35970d91033c4b87f7f080e",
+      "bytes": 68057,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/back_on_74.bobj",
+      "sha256": "a1adfb1f682ab92694fec705c31a242b92114b4d6b4e72abc6bd2d51d8b2c786",
+      "bytes": 194071,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/base.bobj",
+      "sha256": "cb69706b2e4443752f24d136cb5d9a214f35e4dd5444dd6c91efacf49d511414",
+      "bytes": 32878,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 4,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/bench_press.bobj",
+      "sha256": "eb86f13b9c8aef18c4e8cbbebe70ea48fa808db2a0e4aa3f40a9d98bf1472513",
+      "bytes": 243789,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/best_mates.bobj",
+      "sha256": "9d10f9059b87418c4f66c89967d309fce67bb9385aabe05f09bd2da1372d29a0",
+      "bytes": 10112,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/bicep_curls.bobj",
+      "sha256": "fb920abe1306edc66c748c0965acd23cf0caf6db3416cda232fdd5d246da292a",
+      "bytes": 48446,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/billy_bounce.bobj",
+      "sha256": "e07346c658a920323709f1bebab199f9f7b93723921212313fc95de75a1db18c",
+      "bytes": 312958,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/bitchslap.bobj",
+      "sha256": "36966cd2690603d911842642e10c03b0a56fb27e2e514659c4db7b1db5db08a8",
+      "bytes": 12282,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/blinding.bobj",
+      "sha256": "7890b6771bc716f631d0db4b5d6d5bf4c7b441173dc44333c88e99adbcfc3931",
+      "bytes": 353435,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/blow_kiss.bobj",
+      "sha256": "2689d8b46a19c90e76cd16627ae36b440c8e6829ad80f1f0d48f19585f70cb01",
+      "bytes": 16837,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/boneless.bobj",
+      "sha256": "21335027b60826183021d177afd2572d3ef74ffcc1ba6235570ad91ea319b881",
+      "bytes": 32430,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/bongo_cat.bobj",
+      "sha256": "fb3fd07d5c7f0781227bc769b63cad0e7c1bbf7a26ab00ed8612dec9ffaffdfa",
+      "bytes": 61787,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/bop.bobj",
+      "sha256": "c4aea9b2bc0187a7078b586c788e707f99805a72fb2d5c372130d2fbfabc4b43",
+      "bytes": 141414,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/bow.bobj",
+      "sha256": "6356d757b303375f7f36ae3cb497b06f785d129afa358de10fb7afa112b3cb44",
+      "bytes": 3631,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/boy.bobj",
+      "sha256": "dbaf537425ff224a118b377038ab9aaaed3e8eb487e020a7763170bacb66bcda",
+      "bytes": 15426,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/breakdance.bobj",
+      "sha256": "9a9a04050cb86b5a2b78cf51a02d09936e4ab0feecf5dd8e95225a35751a8dd0",
+      "bytes": 210846,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/breathing.bobj",
+      "sha256": "685653b1b13eb213804494bbdd104aa40e9a2ef5757d9fdc6a0fc5d164127e37",
+      "bytes": 11018,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/breathtaking.bobj",
+      "sha256": "322c384438c57576bfc0178c6e4c01a0a68c4bf770c95129edbd42027824174b",
+      "bytes": 38931,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/brewing.bobj",
+      "sha256": "4a4dfddf75802c1201d811f4836b5df73e05681fba466225c71099412333c11f",
+      "bytes": 58650,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/bubbles.bobj",
+      "sha256": "901750e578d76f9569a5caf3324448e43984bc66e194da371213109391506172",
+      "bytes": 40561,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/build_up.bobj",
+      "sha256": "94469063f3906abebccbdb7939e9ea0bdacb5241e0da2c194accbe3264f30592",
+      "bytes": 459437,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/calculated.bobj",
+      "sha256": "dfaadf3ce426ccb8a571e75206949205b2a667535ae56c5eb254a5ad24076c8c",
+      "bytes": 8855,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/candies.bobj",
+      "sha256": "939e864cfbf49522f8cb0efd489c406907ee5faa56c0526c2ea2041e0cc66694",
+      "bytes": 32845,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/candy_puke.bobj",
+      "sha256": "60ad3e960922d23053bf1c08cf86b339c2eaf6e7e74414606f4a7fdc817b16ef",
+      "bytes": 34122,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/charge_up.bobj",
+      "sha256": "a02f7db183816183f0f726ae759e4b587a55b45712f2767ea665bd40943ad200",
+      "bytes": 169517,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/chicken.bobj",
+      "sha256": "d8fee5f19143e87639e03aca7ae38609a30c2eb0fa32f6be7a2fe4282a770803",
+      "bytes": 21270,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/chicken_wing.bobj",
+      "sha256": "e91e5b9e7befeb6b5708464a6abb4155e76fd8c975d73d6691ab38c5b980cbb7",
+      "bytes": 287331,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/christmas_box.bobj",
+      "sha256": "a9024369745bbb1725d8736b8e34fd67f85e9708394b5097ca2b86c75af67887",
+      "bytes": 164631,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/clapping.bobj",
+      "sha256": "9706144c9967eb7ff86bd026153085c5690290bc7f77d3e982444e166c4fe217",
+      "bytes": 10795,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/club.bobj",
+      "sha256": "affd59b5cc2c8c141df04775247a39c73399b69de06d9522ca7618b9ceb78209",
+      "bytes": 13325,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/cobra_kick.bobj",
+      "sha256": "33123ba4faca747e0035d2647671fab126e4db72416f57ca17ae90e472f991e5",
+      "bytes": 83015,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/coin_flip.bobj",
+      "sha256": "c95e448fc0f4fdd0db076f62cf3020d735e26441e8d05365f08eef6423474483",
+      "bytes": 93778,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/cold.bobj",
+      "sha256": "ee2a4edf64e28ca5385484d7a11b759632771f916282b48de7dea1794e347477",
+      "bytes": 115118,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/confused.bobj",
+      "sha256": "c796ae3af42c389e21effc9a7420a6df1223ecc7cefb2d759b4f24416c19c5ce",
+      "bytes": 39312,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/crying.bobj",
+      "sha256": "ee1a0b524b253c4931e1c62b344d66a29e1a0078bc206bc3f28e9253c37e5677",
+      "bytes": 13832,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/cupids_arrow.bobj",
+      "sha256": "d621f61a4aba292ac08635ab68b1c5e5b68e88777235fecdc1d4bf85ad27bb6c",
+      "bytes": 343829,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/cup_of_joe.bobj",
+      "sha256": "a86b080eae4aa7d659ffc6e9bfaf2c90c8cb068801f1d4718760c76a0ec2324e",
+      "bytes": 25744,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/dab.bobj",
+      "sha256": "ca415fe6cf649c015130d044d30c61c205a82b50d358114ae8458bcaaebbee2a",
+      "bytes": 12709,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/dancin_domino.bobj",
+      "sha256": "e842bdca4836a7357124ce1ad8a1e7b15e36d07df4de2666fab6fef48781d36a",
+      "bytes": 246533,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/default.bobj",
+      "sha256": "1888e3e3e98c14aa0251e3f014207e29928e076bdc29167d48ee15e22c240fda",
+      "bytes": 116591,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/disco_fever.bobj",
+      "sha256": "013db04bbbcd59d54add7ec7b62f2054fea0ea4ef256fff94e1a85d4632b9f66",
+      "bytes": 148072,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/disgusted.bobj",
+      "sha256": "81f386d647255a20f4f7001b37976ef2f299d4d7ec64e36ac015ee0260e54271",
+      "bytes": 16265,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/dont_start_now.bobj",
+      "sha256": "91ca543c89843b2843e09f1cb077baa6dda0c41e1791e2f729ab4d4dfd3cf708",
+      "bytes": 514784,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/drop_it.bobj",
+      "sha256": "521dfe9f64f323c545e95c7f1ab578df04a4ecdcd1da4c7b4e4963077ba5edf1",
+      "bytes": 193229,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/electro_shuffle.bobj",
+      "sha256": "6211b51ce7c826b28d572283f09ef7aad1ae50b31e517167206f812a17915c42",
+      "bytes": 166505,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/evil_plan.bobj",
+      "sha256": "39f931b75d4257e61b37a6b6f560d3e43a5cf346e2c4ed7b7053da08cdd10c6f",
+      "bytes": 194902,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/exhausted.bobj",
+      "sha256": "f862ce95b929461e70bffb2b34a1789dd8e560921fe06169f1d317574d3f6468",
+      "bytes": 18048,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/facepalm.bobj",
+      "sha256": "1b0a77c0a80b758d0515950b38ed109786256874cd9c4dd95c3b67fc215c3e4c",
+      "bytes": 23869,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/fancy_footwork.bobj",
+      "sha256": "7dab4ef267f73e37e20a0c13cfda60cadc719228acd687bf5a25bbd12afb78cf",
+      "bytes": 132017,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/feelin_alive_1.bobj",
+      "sha256": "c6723a44ba86a09662a3526d561bfd4cf2d23893ca31cc44f733436eaf69834f",
+      "bytes": 512126,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/feelin_alive_2.bobj",
+      "sha256": "9c72bf600a6c7c97ca9fc4ab24a6d09bcef43bfc5d02e1adba3e07d42e289b98",
+      "bytes": 321342,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/fireworks.bobj",
+      "sha256": "ffc7ba32d21081e1e8a954cc5138eb0358765c4a713edae5ffdab0bd89217c7e",
+      "bytes": 168344,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/fist.bobj",
+      "sha256": "d2ca789d117e34ffb67ab0271274fdca73c53f69e534556d9b502b73797d7ca3",
+      "bytes": 9590,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/flippin_sexy.bobj",
+      "sha256": "23d52d724be7089417e1656ec0148265fa3bfc6432d5d583dbe0ca11e4b94c57",
+      "bytes": 138180,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/floss.bobj",
+      "sha256": "d0deb3c4d896b3b9d030516c332dce0b3643822c4be13522ff47102df7766daa",
+      "bytes": 19470,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/free_flow.bobj",
+      "sha256": "25f62e2829915e673fe9dc3572686cf7f9d11ac5d1ef67368700e1b722ea08fa",
+      "bytes": 199244,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/fresh.bobj",
+      "sha256": "59864c37e2c1aecb095125005b34745f26e1fd25b3ab267d686cbcf702fe7486",
+      "bytes": 99812,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/fright_funk.bobj",
+      "sha256": "e93955eab166d3fba3b5c103e51e6e15ef4f0af3c98aacda26d4f6c1984ecdd3",
+      "bytes": 337779,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/front_flip.bobj",
+      "sha256": "b2ca403fae983549dc76b1c6f577c5f889fbd5152899ca41cb066a86fce8df4d",
+      "bytes": 80307,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/gangnam_style.bobj",
+      "sha256": "76c442cbff576bd7aa74c1551348b5719a4c4ada225be772802f60ec48a4ec19",
+      "bytes": 18555,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/get_funky.bobj",
+      "sha256": "6d0da6af9f7bea7381238a247b5ce5f28aa9f38fdfbc4ca2ff8854707f0feea0",
+      "bytes": 243001,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/get_funky_ik.bobj",
+      "sha256": "c2bd6522f5a28c8a08129064cc4e6d6c843201256807ee1561fde63713bbb551",
+      "bytes": 149979,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/get_griddy.bobj",
+      "sha256": "a2f2fbd2de477a033d65029c79718cdab25e3d2a63f4e683ef23d2253786a148",
+      "bytes": 155035,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/ghostbusters.bobj",
+      "sha256": "a79ad4a5db518cb4a8b94bef8ba46da2c0826cebb683362b1d6a98d145bb6c93",
+      "bytes": 237786,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/ghosts_in_the_keys.bobj",
+      "sha256": "15bf8652ee73f62691b4dc81b2721093a9aa6ed3d6cbb55e398f7d84d2d59c5a",
+      "bytes": 606921,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/goofy_dance.bobj",
+      "sha256": "e6fdbc34c171daf1192c9a84c6148f8ae7df3b8212def6c275561457e3495274",
+      "bytes": 103216,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/gun_lean.bobj",
+      "sha256": "f0bcd91a579796ac96c71417630104f8d94d67195a2eb9210bec26916918dd8b",
+      "bytes": 63894,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/hands_up.bobj",
+      "sha256": "600741ae56f6b8b8a2ff6117b5536d31e1d856fe77ffc013b33f44c209014358",
+      "bytes": 67373,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/head_spin.bobj",
+      "sha256": "5312e7f5074443f02e709e972081966276610b95f5b69d120448dd369a37d5c4",
+      "bytes": 83747,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/high_cortisol.bobj",
+      "sha256": "2fb0ad4106aebd656051c35c398ac2c45b94fe669c186c91427cba1fec25402e",
+      "bytes": 222403,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/high_five.bobj",
+      "sha256": "96876bbfbe34c2a01535fcf4b22f5224cabc09896ba312709844d3912500c5a8",
+      "bytes": 66743,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/hug.bobj",
+      "sha256": "c78ef85cb9514947836e4111559d23bc5be525671ae74a9e0138ac0a22a7d205",
+      "bytes": 22648,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/hype.bobj",
+      "sha256": "38a8555ca73a551ef9dd1606e85f48581230576ee735f974d4114c953beed20d",
+      "bytes": 40782,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/iceberg.bobj",
+      "sha256": "17d95417ead7e679f539d883f89ab5b7d5d549826e892ea670e30f6909316fa3",
+      "bytes": 50830,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/ice_skating.bobj",
+      "sha256": "13785d64999c81cf9794c70b62cbd6b61b11fff152f69050208ad2a4da701219",
+      "bytes": 61581,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/infinite_dab.bobj",
+      "sha256": "311661da8d071df7569ac6cd5dd13d785e8d4d7b224bd6d1d62c91dc2250064a",
+      "bytes": 19945,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/instruments_drums.bobj",
+      "sha256": "ce317aacd57f1d6bb4e164fb3394a6de6b249d738dff2c87767499a04a87a03b",
+      "bytes": 146169,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/instruments_guitar.bobj",
+      "sha256": "e006f4e87da5ba547d961a178ae1c7b170b543ed6b50cb9c74e77d64f72d144e",
+      "bytes": 212891,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/instruments_keys.bobj",
+      "sha256": "c05600219b056fbbacc1134524937e045858e45f76ec8a4a70186bba9e8f697c",
+      "bytes": 217596,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/instruments_sax.bobj",
+      "sha256": "6aa79ca368dc5c8f535f6feec92518f5d8a7ecb6caeefa9e2cbf86147f742c59",
+      "bytes": 281354,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/instruments_trombone.bobj",
+      "sha256": "98c2290ae21e15486409cd38030a92f3ccc8ab362b84eca8c63b9aaf0fce8ded",
+      "bytes": 258875,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/i_will_survive.bobj",
+      "sha256": "3df034dce1e2cf459a90bc8f10707fdbcfe534895ccb91eebc6fb00036f9441c",
+      "bytes": 781733,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/jakura.bobj",
+      "sha256": "7d9d4bd6f8f63c6b088a9204c6cad2d430108d84ed85fb30850271d9f2f03879",
+      "bytes": 85791,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/jiggle.bobj",
+      "sha256": "94c8ba4d264a67e932ed902a7e8ff8b0eab4a381184271e7fd60cec4ff2c9cbc",
+      "bytes": 390759,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/jingle_bell.bobj",
+      "sha256": "b0c46dc37e00f8a4b95325464ce8efa4203208d07c1d8d35ba24d66f8d46685f",
+      "bytes": 30258,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/jumping_jacks.bobj",
+      "sha256": "66c6365206291e89bae72333937c2f6e1f9251262254a72e81f49ca8ca903fbd",
+      "bytes": 21803,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/karate_chop.bobj",
+      "sha256": "4b2f42e35b8cd3dfaf3e4ce6c371fc8d38baac64643ee2481445f421b7efd935",
+      "bytes": 85354,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/kicks_up.bobj",
+      "sha256": "77f7cbf2fcf09f3344f68580d7f39efcb725219997a88d2f7eccd40d68fa8877",
+      "bytes": 273628,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/last_forever.bobj",
+      "sha256": "6c12748073ba67bba2be3158f580c37762f6f8778cdd6c3505ccef5e838a665e",
+      "bytes": 326445,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/laughing.bobj",
+      "sha256": "a593cf66cf9ad546754869e11b1b87d89caa79c31cf8d47a75ddb3d985fa6e10",
+      "bytes": 9715,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/lava_chicken.bobj",
+      "sha256": "d84e521ee1bb25bc7391758b301cf189e9e0d0de0c2ba48fb54c23c9f967fcf8",
+      "bytes": 504670,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/low_cortisol.bobj",
+      "sha256": "becf0e95be3119874b7e36aba3d015e50fcca9bd8f3e959e3427cf8b229c2424",
+      "bytes": 185543,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/lucky_day.bobj",
+      "sha256": "968ba37f10c513587a074bef106e132078282ea4ac4edb43ab5aa5611c1d2f91",
+      "bytes": 149706,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/l_dance.bobj",
+      "sha256": "4170495ab579ed565763c21295d124d660c79d6f9f7c048d0ae7bce6638d8cd0",
+      "bytes": 15355,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/macarena.bobj",
+      "sha256": "0904128df279add5dcb6e3698fe6fc4930c4ae4d06e87746e9cc662092c9be23",
+      "bytes": 253740,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/make_it_rain.bobj",
+      "sha256": "f69911899142c5ae97d39cd6bac2af50bf324d7a2cadb0f282f89bd2ddaf22d2",
+      "bytes": 107648,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/make_waves.bobj",
+      "sha256": "33719fd0caa3b83b20f4987234d89aa8d4a32dbc0a3ca99297e0a4a3170fc115",
+      "bytes": 428401,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/mall_dance.bobj",
+      "sha256": "8832cc68278641ae67ee37dfd9a0b9c031292189d33de872a923e2d50dc78b54",
+      "bytes": 193685,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/monster_mash.bobj",
+      "sha256": "a02655c40c8ec29ebc76a8de3b2933e53289fe7535c01219dd0471c90a56f87d",
+      "bytes": 916680,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/moonwalk.bobj",
+      "sha256": "567ad09682d9b041923174e09d723d574b3ac9e8456bfd5d2741b12dda3e8365",
+      "bytes": 24906,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/naruto_run.bobj",
+      "sha256": "6c16b4a85f0f7fcc76ac431ed535023b25cd240474728b8d6b52bdee1e56c340",
+      "bytes": 21805,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/nice_haircut.bobj",
+      "sha256": "b0e69ee2a45dbfce4510182d9ee1b257e54dc62bb251224187cdbe9b8c19ea93",
+      "bytes": 144817,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/no.bobj",
+      "sha256": "0ca93179493bdb7d5dda9be6725d4d288d06fda78bbbe2f6387b81bc15b040ef",
+      "bytes": 7890,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/old_school.bobj",
+      "sha256": "6c5ecdab186f32508fdbb8989f62186b350341ef71022a828dc0029f3289a2d4",
+      "bytes": 141028,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/orange_justice.bobj",
+      "sha256": "d9b8e354b3fa57b67233962c8708e98161d1e859ba4ad14138ea8f4bf29cd761",
+      "bytes": 155780,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/outwest.bobj",
+      "sha256": "22b08dc895be82d71a07322f37a0be168a24db2804fe1538be775ad38ea52c07",
+      "bytes": 243303,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/pandoras_box.bobj",
+      "sha256": "987ccb7f2c0d0aeb8240fd72991a74d65e64740729f03102f6e69a1922d7cf48",
+      "bytes": 275959,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/party_animal.bobj",
+      "sha256": "1cbfc6c3fb67420fd477adb5bf8d3ff018f9f3e6aedf876c760db58f4205e014",
+      "bytes": 200207,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/pointing.bobj",
+      "sha256": "2d096aaffabf9f1ce9a63c0183291194e3ae154d39556aaee11bfb8bc4ba0752",
+      "bytes": 4337,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/pollo.bobj",
+      "sha256": "129334661a7a5e1f1e8d156027c971c26105c61c34a4e61d5cec50eee41133e3",
+      "bytes": 118015,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/pon.bobj",
+      "sha256": "b1b79549032c505c152cdf16d7ccd741bd66b6a2a28100863b1a13d06d2265f0",
+      "bytes": 210335,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/popcorn.bobj",
+      "sha256": "e8dace382544e69f4333f02af979dbc12953f5a67936de342be204c93d74c52c",
+      "bytes": 18033,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/possessed.bobj",
+      "sha256": "3b72c141d38e7d364f9f5709ae1ed3666c5c20c48e396ee2bfdac6951ecf7fc5",
+      "bytes": 166365,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/present.bobj",
+      "sha256": "3c8b815b3081c491fb0daf181bfa75065e438c95118b1fb057b9dd45abe71006",
+      "bytes": 65808,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/proposal.bobj",
+      "sha256": "3bb5ea5c68ba81bef417c1c7536bc65e5dbf05e386f7ca64de90899440539ac5",
+      "bytes": 139996,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/pull_ups.bobj",
+      "sha256": "4fad71f62792de39a18bb47bf779c50dd5c453620030d3ad19e7f3e266875db2",
+      "bytes": 162903,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/pumpernickel.bobj",
+      "sha256": "c7aab889449a106586f7f81cc120bb2a4200483d61519304f2bdc53f938685ae",
+      "bytes": 111934,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/pumpkin_head.bobj",
+      "sha256": "7d7154df0223bd6c53b341ad5960819b4f8fb78e7ff939c67bc35de005e0992c",
+      "bytes": 104422,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/punch.bobj",
+      "sha256": "85f1083a5c435cc81ffb10e640cb10e57ed904b0ff55922b2dd91426e920a5fa",
+      "bytes": 16577,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/pure_salt.bobj",
+      "sha256": "17dc0b4f814b5fb5cc4da3e82b7d88fe16e0a2994dd80ac168cb8234ed786df7",
+      "bytes": 23291,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/push_ups.bobj",
+      "sha256": "d072152aedeb4154c30df0c8c852832a1dcefd1954b4ee438ec304eaae5c932a",
+      "bytes": 154352,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/pwr.bobj",
+      "sha256": "2897b52c9d144eb6916997e40fb7ed5910a355833e89ab72e8a6336d8ea395fb",
+      "bytes": 55417,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/rainbow.bobj",
+      "sha256": "8879aa4c500440e839d96bf8a8973f361b16cd61659519964140ba834f89f181",
+      "bytes": 7653,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/rebellious.bobj",
+      "sha256": "fa8054013fc1821fa4cbaff44a84f690c2d6e231f9fd15cd13cd44abca8342a7",
+      "bytes": 270835,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/reindeer.bobj",
+      "sha256": "7ada035fe63b41f2dab5c2629cbf2c125e5e86a147f83a90b10993e81dccdd5d",
+      "bytes": 198806,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/renegade.bobj",
+      "sha256": "c9dcbae586bae7586f184803e4478d3d6f392957fe1e073aa864cb2e864be6f1",
+      "bytes": 602491,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/rick.bobj",
+      "sha256": "b654afc6c1c554a803845ed5237ecaa7a20cd27109e6d94b6abccce57ecb7559",
+      "bytes": 278062,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/rockstar.bobj",
+      "sha256": "1a5f5a05dc5cfd7c359719476c018b5a21e485271531f77bd3aa1b79d70d6663",
+      "bytes": 322484,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/rock_paper_scissors.bobj",
+      "sha256": "9c4a1d96d486bec25db34130154450110537d039a84cf375cbb3bbfd0ca65bb1",
+      "bytes": 16206,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/rollie.bobj",
+      "sha256": "21a53a9985b112d3f2a5c32a05b0ffa7e95c189b0a8d8944f8fdd16a981fa457",
+      "bytes": 369295,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/salute.bobj",
+      "sha256": "45560c298a54c15da220ea62f2535193a08a39ad5d455110342904afcb779d8e",
+      "bytes": 7159,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/savage.bobj",
+      "sha256": "3fa31eab429eb716ab6c86ee8e7402a9d957eaaf7f4e8a7bcc82da2e679f193f",
+      "bytes": 347085,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/say_so.bobj",
+      "sha256": "02d61758c305fe1bac0fe06239e4c3fb0345da8ac8b65eb979cd107a29f5a707",
+      "bytes": 223577,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/scuba.bobj",
+      "sha256": "463cd04981714a7934fb5ddb859c1f16cc0db47144705881d3511ecbad8ddf2d",
+      "bytes": 69337,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/shimmer.bobj",
+      "sha256": "eeaa62bb5caab46bc21eb8016dce5b4e71971455ebf97c77c654ee4ad127c090",
+      "bytes": 184494,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/shimmer_ik.bobj",
+      "sha256": "6c176a9595932110c8186a6aaf377a6b67a8050a7a509dc2ed8bd0b0b84bf7d0",
+      "bytes": 102566,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/shimmy_wiggle.bobj",
+      "sha256": "38eb847beefed73a8702bc47a3efdb62f8dee9c7ba11a2fa8e528550100831e5",
+      "bytes": 50239,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/shrug.bobj",
+      "sha256": "bef2caa7f5edd98b606ede788d43bf2cffa1b62adc1e65d51c2ae35a34374a97",
+      "bytes": 8101,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/side_shuffle.bobj",
+      "sha256": "04d6e439bf0329db31198d18340695f9080da5c0ef5d9d6fe68c7ce8b045feb5",
+      "bytes": 29472,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/siuuu.bobj",
+      "sha256": "5157c95d4f93fd88d1f7c2d33fbd3c04ca48182748e12ba472e322216e4f4d79",
+      "bytes": 39964,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/skeleton_shake.bobj",
+      "sha256": "63b890e38cbb5abb049e11420a6090cf6c3ddab318b485e06d8dd57264cb2d9f",
+      "bytes": 26720,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/skibidi.bobj",
+      "sha256": "4dddcd9339a1fcbb1a6dcac2612b27c4571cb5edb92e840b5a4c05d3fc0b9e56",
+      "bytes": 14432,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/sled.bobj",
+      "sha256": "1117c07af769380f82e430076c26e46f3a56d876202ea4e991223658871f65b2",
+      "bytes": 169968,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/sneeze.bobj",
+      "sha256": "b5e1229f11542616ae440af731babf04e08d09ab2d6726b157a9d95032e8702e",
+      "bytes": 19935,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/snowball_fight.bobj",
+      "sha256": "d755d3de7e29868fc2e5105cceead47f45f0df9bc53f95f34a9e980b31f8d832",
+      "bytes": 113338,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/snow_buddy.bobj",
+      "sha256": "d009a2a024fdb95a2d73964c05da27d4c50f7daad2e18850db50820f53bd5299",
+      "bytes": 242232,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/sparkles.bobj",
+      "sha256": "a1371bf7151219068bded80957a160a816b1b1e27ed78a5f115da1d9ab9317d9",
+      "bytes": 34038,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/spinning_boat.bobj",
+      "sha256": "5c50153a75d95692cecc33af35f314029d3c69913ee634efa73cab78f1a0af96",
+      "bytes": 131029,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/spit.bobj",
+      "sha256": "972c6eb529bf03aae4c6b716493f39e9a17703a57d4ca71ac79eb37726f4408f",
+      "bytes": 9688,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/spooky_scary_skeletons.bobj",
+      "sha256": "4f2eff63d32110a95111c67b902aca8d72d200beafe13e4c8359db036ea757e9",
+      "bytes": 50200,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/squabble.bobj",
+      "sha256": "f3e8de222ed7f82a83783b9bd9615197dbc54d3d40cfa650444ae556d83498e7",
+      "bytes": 61422,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/squat_kick.bobj",
+      "sha256": "60e5662036356d39d28505a59bdb248b30c68c15f5563b2a9a6bddfe3dde84ee",
+      "bytes": 156042,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/star_power.bobj",
+      "sha256": "b7b5818e4da58fec202a8b8bda7ab7b99d5bd237120f8d6e907920422897d5d7",
+      "bytes": 157807,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/sturdy.bobj",
+      "sha256": "8be06fe371b2016220f0272f6305fe79f17f06d5f492c12527034a1f0f01b2ae",
+      "bytes": 194221,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/superhero_landing.bobj",
+      "sha256": "78ba4c73fd492ffde83af938eb3701022d73f042f23082cc323f30e4ab2a346d",
+      "bytes": 137398,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/surfin_bird.bobj",
+      "sha256": "26e9f2aa5a371eef3742318a49b34378eff3084252c619c94a04a0bf8ef74a28",
+      "bytes": 271698,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/the_robot.bobj",
+      "sha256": "968ce3144b725b93ec869adbc5f69775b7925cf842054b2de56940e94df2024e",
+      "bytes": 211112,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/thinking.bobj",
+      "sha256": "d1331b7d63a047de4a2036c6486998f71500e1ece268f204dea8317184021c3b",
+      "bytes": 5804,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/threatening.bobj",
+      "sha256": "c9aa75f4c18885848129295adb90f155069a98750c872d819803bbf2618b0f51",
+      "bytes": 13887,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/tidy.bobj",
+      "sha256": "b8c87d67b255d6c700905a0a272eb7e05790836300df5fa869657e02ee0683ad",
+      "bytes": 66423,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/tip_hat.bobj",
+      "sha256": "eb2fd4d274ed7715028e6840d02cf7846e57a83b6f774b061b5ed8bdc14c8cb5",
+      "bytes": 63648,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/toosie_slide.bobj",
+      "sha256": "5473956c001acdbbd0db398dcb1668a7ecf79a6fceb503401dbf363e12ac495c",
+      "bytes": 148534,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/trick_or_treat.bobj",
+      "sha256": "b9c21a8ae01ba0437e6fdc5fdd5eeb1e978552db7ec9fe73ca2c422844d7285a",
+      "bytes": 23592,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/trinity_kick.bobj",
+      "sha256": "1c28f9c751ad93247ab8b56fca67e8ec6e7458677e587e3d74ba13a8554d554c",
+      "bytes": 88081,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/twerk.bobj",
+      "sha256": "af7aea30537cc6528f2b48276d634d0f31ad8d59648e553f4705d0fff5dd7823",
+      "bytes": 13361,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/t_pose.bobj",
+      "sha256": "6615f0530a669f16ae6fb826327236d8ec89829d5dc3e05e802520a43cf1e17d",
+      "bytes": 4436,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/vampire.bobj",
+      "sha256": "9d6d35f33da8e12acce61257d12d19f80cd930dc37a9301b62cfd597deba60e1",
+      "bytes": 169198,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/vibing.bobj",
+      "sha256": "270eb26375bfce1abdd348d0d4e0aa181af8b97ed6f9744f8cfb34435836c8b8",
+      "bytes": 207259,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/walkin_pretty.bobj",
+      "sha256": "ee2e76572fe212902aacbf6bd92e53e865b2dcc8a1b8f7b88499fc703eb49cd8",
+      "bytes": 107164,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/wand.bobj",
+      "sha256": "eda46d16cb97948ecc7395d991302841f6515b628ca5c6a0d3fa0efd5d8183a6",
+      "bytes": 79687,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/wave.bobj",
+      "sha256": "3ed55a42c3cdf3fc15b9260956ef723ae63cc771f10206f074ba86bfa4f1081f",
+      "bytes": 8805,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/wednesday.bobj",
+      "sha256": "a6b55fc8e7beb3b2822cc8e0a8416af5c95faae02c972ae4ecbd1892dd07fc9f",
+      "bytes": 213942,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/where_she_at.bobj",
+      "sha256": "1f8fd759caad3cbd0db81da88fc8c0efd14e3b759f7a3f8e7245ef650c7b6196",
+      "bytes": 85867,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/whip_and_nae_nae.bobj",
+      "sha256": "904b605addd66cd7c90f51ba7e8641664535b33e7b929dd5fd976337250f2fb2",
+      "bytes": 177523,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/witch_flight.bobj",
+      "sha256": "834d4953b325b9ed6e95008f7c23cf61bb6d15f4b5a152a0c6993d9255dcb9e4",
+      "bytes": 169105,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/woah.bobj",
+      "sha256": "12ef8092d6d49af6ebe100e0da8c9238bfb25b21b99e021fd0fd36a2e7922d9d",
+      "bytes": 13038,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/yes.bobj",
+      "sha256": "8cc76bb63dceded28d7835f582df4c067343db989e88c17d9856f978cdb31ffc",
+      "bytes": 3136,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/zen.bobj",
+      "sha256": "8235074b89981d45098ad08236226c1b3c7d5bc973cc77391fabb1ab3e134e9c",
+      "bytes": 37041,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/zombie_walk.bobj",
+      "sha256": "7f5b03445f027930c29dbc5a4ac33492fef48342d1b937d14f8ddf63830b9810",
+      "bytes": 25754,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/actions/zombie_walk_v2.bobj",
+      "sha256": "08b54c689b1d4b26e4ccb24a58500c490573965a522b7befe27a5b55c4c87412",
+      "bytes": 65048,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/entity/actions-9.bobj",
+      "sha256": "ea9d419415cde7b5147968a771c19ebe017fd40494e17a54232ec6c74aae46fd",
+      "bytes": 103248,
+      "vertices": 0,
+      "meshes": 0,
+      "armatures": 0,
+      "actions": 1,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/entity/default.bobj",
+      "sha256": "4e4a7c11a854f8d7e2e0728c294a6bba9808a7a25e54ac580ae18f810f27b5c5",
+      "bytes": 440807,
+      "vertices": 2532,
+      "meshes": 1,
+      "armatures": 1,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/entity/default_1_7.bobj",
+      "sha256": "9f59a054ddd37458ddc7d31ef80f0099c1cc7e279340e9b7939cc73a448db281",
+      "bytes": 211398,
+      "vertices": 1274,
+      "meshes": 1,
+      "armatures": 1,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/entity/default_simple.bobj",
+      "sha256": "33b9b393aa20d40551ed046623b16aaa3cf02ec01d6c031ae496368fb712852d",
+      "bytes": 27094,
+      "vertices": 156,
+      "meshes": 1,
+      "armatures": 1,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/entity/slim.bobj",
+      "sha256": "5f971c1365c85fd37074491237aca8c47c6c188937f13b9cbd116ac6fa06c331",
+      "bytes": 419127,
+      "vertices": 2404,
+      "meshes": 1,
+      "armatures": 1,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/entity/slim_simple.bobj",
+      "sha256": "f21b6d5e1dfe33e85af19113e32eb4f6301f5a2c1c435120ca24dea6ba7f78f4",
+      "bytes": 27090,
+      "vertices": 156,
+      "meshes": 1,
+      "armatures": 1,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-10.bobj",
+      "sha256": "9c16c8039785c175bec55855485fecd97c57ecfa027fcf80c3d02e568112d1a1",
+      "bytes": 238359,
+      "vertices": 1248,
+      "meshes": 7,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-11.bobj",
+      "sha256": "39ea1340500c33ea06431c7a1fc8aebd230862e745ec47d9a4e0e026073287b4",
+      "bytes": 880,
+      "vertices": 8,
+      "meshes": 2,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-12.bobj",
+      "sha256": "68075e515a555c4a72c0510490ddca683f00b54525ec69c9458de5fed383ad6f",
+      "bytes": 137387,
+      "vertices": 1421,
+      "meshes": 3,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-13.bobj",
+      "sha256": "10799892887d9763f090d813b3ae181bf06034992fa31f2f8ebf9c11ec969b4b",
+      "bytes": 15836,
+      "vertices": 80,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-2.bobj",
+      "sha256": "8bd07dfec9f5e04c3d7fcad50cce54b566b16d8f9459dba29dd047841ee543f7",
+      "bytes": 10197,
+      "vertices": 69,
+      "meshes": 4,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-3.bobj",
+      "sha256": "127e181817d79106fbb80bd97c9f4d79160b5e292a4c34ecba4854b01a483394",
+      "bytes": 115520,
+      "vertices": 708,
+      "meshes": 8,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-4.bobj",
+      "sha256": "662c27b5e9bf78f1e78df538d5d98ef9e118c6ad056d350b7a0916340b31fdea",
+      "bytes": 335268,
+      "vertices": 1882,
+      "meshes": 12,
+      "armatures": 3,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-5.bobj",
+      "sha256": "f0c61e96ceb73d5c8476729b8781df4e4fb12d0f732e4191422fdb111a8ebdb1",
+      "bytes": 45674,
+      "vertices": 296,
+      "meshes": 4,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-6.bobj",
+      "sha256": "35c9f33a4ec4b80ce185eddda140aac0b1af527461391cf07eee1c58399844a6",
+      "bytes": 2738,
+      "vertices": 16,
+      "meshes": 2,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-7.bobj",
+      "sha256": "c0a6a9bae3abec8dfe564a3313b54b39e89983f4e53cc7cba9449e7efbf4b545",
+      "bytes": 28260,
+      "vertices": 232,
+      "meshes": 3,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-8.bobj",
+      "sha256": "859dc7995cd6b30fc77febfca1d5a26f078f3657a14401f12caa05446d6ae5ed",
+      "bytes": 10450,
+      "vertices": 80,
+      "meshes": 3,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props-9.bobj",
+      "sha256": "197fc3e3e3827bfe6efa57a9b9c181816b97caaea22140a065e7bf191d17d0ba",
+      "bytes": 94881,
+      "vertices": 620,
+      "meshes": 5,
+      "armatures": 2,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props.bobj",
+      "sha256": "768f527f914d40ff57c09e3e63e8fca33bf822bd706fef90088b939bcb1d6da0",
+      "bytes": 832151,
+      "vertices": 4720,
+      "meshes": 5,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/bench_press.bobj",
+      "sha256": "518f507f074f9e26e73e448024e13ed7d97ff375b112d584e0b9bae2882a3df3",
+      "bytes": 19204,
+      "vertices": 128,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/broom.bobj",
+      "sha256": "5b1646efc18379467564ca42e001431173e29533c940354b3d51cdbdd16d7955",
+      "bytes": 8709,
+      "vertices": 56,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/bubble_bottle.bobj",
+      "sha256": "14dd38485bc7c1c7e41472a0ed75a33e0cf9b551a0ef46da7cfee39500377891",
+      "bytes": 2305,
+      "vertices": 16,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/bubble_cap.bobj",
+      "sha256": "50a49e86d0fc57d6599c35d8127e1c554e1cbb3d2f3889a08d0b06eadb86edbc",
+      "bytes": 2267,
+      "vertices": 16,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/candy_box.bobj",
+      "sha256": "a226333d944c547cfea4a4941492dea4f6c0ae5c2a51c2f93490debc016e6ad3",
+      "bytes": 9506,
+      "vertices": 64,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/cauldron.bobj",
+      "sha256": "6ee778ac36adfef54cd5af599376c8e12acf1b2117bcf86c317027b0e07acb25",
+      "bytes": 21901,
+      "vertices": 148,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/cauldron_stirrer.bobj",
+      "sha256": "5a9f545cad78020c75480c08a188b9f59cb37ebc94425c1de83f3982bc99ac54",
+      "bytes": 3814,
+      "vertices": 24,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_bell.bobj",
+      "sha256": "034aaac96c971e17a4b6cef1fa1b8032f8a06fea33cef6682c994f71b480528c",
+      "bytes": 16026,
+      "vertices": 96,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_cup.bobj",
+      "sha256": "a212c9471dcc922f5eba28a1998d40209f0413a5c612211c010efe462c327bbb",
+      "bytes": 9177,
+      "vertices": 68,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_dog.bobj",
+      "sha256": "383acfd88b807fcc62ea30ce04e4e56beb97cc70e6ea839c635bdd7e0b811200",
+      "bytes": 13418,
+      "vertices": 88,
+      "meshes": 1,
+      "armatures": 1,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_ice.bobj",
+      "sha256": "32e22b910475d46c6239f9261d7e19bb08fe076c30b2288c280c86f9f2fa056f",
+      "bytes": 30325,
+      "vertices": 160,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_ice_skates.bobj",
+      "sha256": "986c6e68edc80761fe6177ec03b4d62dffb7e7f814ceda7a3a8bd89d989b8e4d",
+      "bytes": 17037,
+      "vertices": 112,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_present.bobj",
+      "sha256": "cc2f5740c4821701fd8e9da23be28a427bd297fe3e89a83aff5ee913bcc86751",
+      "bytes": 8456,
+      "vertices": 64,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_reindeer.bobj",
+      "sha256": "07fb25cd1fed30d86b90ffa6dec07448cd8d9154b81539ee1ba385fc256cf268",
+      "bytes": 55381,
+      "vertices": 296,
+      "meshes": 1,
+      "armatures": 1,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_sled.bobj",
+      "sha256": "3055fe92ab85a9f90645d74c31b4dab26910a09ebb1d206491b2865687d3c885",
+      "bytes": 30794,
+      "vertices": 200,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_snow.bobj",
+      "sha256": "d7a135e1d9f5abfed0ed7cf9e12bed117dfa7d4c774913555914d2e97dbd2079",
+      "bytes": 3546,
+      "vertices": 24,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_snowballs.bobj",
+      "sha256": "d3e3bbddfa993324ad0d45433ace3095766c30114cbe725724a7ac78f2735a57",
+      "bytes": 16259,
+      "vertices": 104,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_snowman.bobj",
+      "sha256": "45b1502cc693ce5b5c20f3d337b27b21571095be28efbf193f85a0ced53e22f9",
+      "bytes": 20516,
+      "vertices": 130,
+      "meshes": 1,
+      "armatures": 1,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/christmas_tree.bobj",
+      "sha256": "e5e8b27016b39f17288c8fecfed991d825bb45ee9396e02e4f5ef853610bc77b",
+      "bytes": 85692,
+      "vertices": 540,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/coffin.bobj",
+      "sha256": "35335a1a3db0aa573e28bb8323be980c6af144d6644e759e7427decc4e299536",
+      "bytes": 26175,
+      "vertices": 168,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/coffin_lid.bobj",
+      "sha256": "7e104975e2db743d2b73a449f807201db31107c62ab14714cf7983f9d93dc65f",
+      "bytes": 14896,
+      "vertices": 96,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/coin_heads.bobj",
+      "sha256": "e90dffe5e49dea8f9c2c206dabdbcb5a60c7c67f09cfbdf4905e20e6ff55ccf0",
+      "bytes": 424,
+      "vertices": 4,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/coin_tails.bobj",
+      "sha256": "c72fca991f8bda0fdccb0623f5a5ac1ced6560462749bb26d68e3fb09b24681b",
+      "bytes": 424,
+      "vertices": 4,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/dumbbells.bobj",
+      "sha256": "3ec4ec41d6d5a8d7830c893d47d358ba531064b58cf8c2612c8b82ac03c243b1",
+      "bytes": 11227,
+      "vertices": 72,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/instruments_drums.bobj",
+      "sha256": "54089e5057a36cc65863e35f5efee2cb76dbdd6b2899aa05367a1f2a46b3a714",
+      "bytes": 19398,
+      "vertices": 148,
+      "meshes": 1,
+      "armatures": 1,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/instruments_guitar.bobj",
+      "sha256": "b1217b4c0d3d3f5ebfac29de6aea1a1fa39688180c1fd416609991ec492507b1",
+      "bytes": 7227,
+      "vertices": 48,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/instruments_keys.bobj",
+      "sha256": "e933a80d2ae2e5888b477098d84ea0540a2b2e2fac0037e48760f8316ddbec16",
+      "bytes": 38808,
+      "vertices": 256,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/instruments_saxophone.bobj",
+      "sha256": "35db82a419f03dbbe7831bad71278693e6aa08000aa8ca458941a56254cb4420",
+      "bytes": 8698,
+      "vertices": 64,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/instruments_trombone.bobj",
+      "sha256": "346559638a15f1092d0a4f2d737566a8f7a555815b5f755822d035962d32f344",
+      "bytes": 15720,
+      "vertices": 104,
+      "meshes": 1,
+      "armatures": 1,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/mm_diamond_sword.bobj",
+      "sha256": "b0331a43c71d3de7ecdeb8e77c42c4adf70180d067bc0d312d17107fddee2cc6",
+      "bytes": 102112,
+      "vertices": 444,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/mm_dragon.bobj",
+      "sha256": "17c164b39ba915a91a982941527318bb5afaf182448b047bea91884c276ffa0e",
+      "bytes": 55659,
+      "vertices": 360,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/mm_end_portal.bobj",
+      "sha256": "9b0831e8a4e5d8722efe2b5a6ef9682d360b0d616056df821241b076428f8c93",
+      "bytes": 30379,
+      "vertices": 200,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/mm_fire_breath.bobj",
+      "sha256": "a7ca0a6e13d27b3e0584923b80740416b99faa35c7b764cfe9325f359e2204da",
+      "bytes": 429,
+      "vertices": 4,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/mm_guitar.bobj",
+      "sha256": "f71c58ad3c9a5b158f3fd6957dfea97eb67eb4458f4d7ae6c73eac0afbf06c06",
+      "bytes": 9693,
+      "vertices": 64,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/mm_island.bobj",
+      "sha256": "2cfd01ef0cbcb634af051f6b227b735bcb7ba9f9b070f35c6a3c71633ef14303",
+      "bytes": 24253,
+      "vertices": 160,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/mm_mic.bobj",
+      "sha256": "87ec721aff430637ebc7b6e5ed48c7a1605e4f1efe5c404fe183274e4f0f4087",
+      "bytes": 2574,
+      "vertices": 16,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/money_pile.bobj",
+      "sha256": "5b49eed54c1100a4b5a7f0df170655da1dc58157340a69134db9c925e68aaf48",
+      "bytes": 12543,
+      "vertices": 136,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/oak_boat.bobj",
+      "sha256": "c1203fbd2f8ae9f69ddb02da2449b0b99018667adba3b38066175086f1740792",
+      "bytes": 9849,
+      "vertices": 72,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/pandora_box.bobj",
+      "sha256": "b6a848fc39997f93fe71ad1728d9856530e7e696fb8b9e3a2fdee0260cffbf4f",
+      "bytes": 10799,
+      "vertices": 72,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/pandora_box_lid.bobj",
+      "sha256": "ea06c16a2c35af147879a8a6101d37fd0aeeffab6ece0f7460ef1f0172e57c8f",
+      "bytes": 12171,
+      "vertices": 80,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/prop_67_6.bobj",
+      "sha256": "24c0d41a58a024fd1d62c54ae07cf2e8361227b21df6b055f23cf8a7fa6c542f",
+      "bytes": 422,
+      "vertices": 4,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/prop_67_7.bobj",
+      "sha256": "fada18dd12db294a30bac7be5802d4fe936dd1d695e932e925667c9dd891083a",
+      "bytes": 424,
+      "vertices": 4,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/pull_up_bar.bobj",
+      "sha256": "c4d322e0000f6f69174be0cd0604187e359d7ceac8a6d3770217d82ff2a9b117",
+      "bytes": 3191,
+      "vertices": 24,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/pumpkin_head.bobj",
+      "sha256": "e26d1fc6179da7dacf2258e29c1d050d8f86a8b498a1727275c644af4ded127e",
+      "bytes": 1265,
+      "vertices": 8,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/rocket.bobj",
+      "sha256": "30e7063872fe4f94efd340aad65116708b9659e63c04df776d7b8311fb47f486",
+      "bytes": 2965,
+      "vertices": 21,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/rocket_support.bobj",
+      "sha256": "87d93ef5332007e6e0dddbe05269d9b24b464dc79860087aec618cb056d5b59f",
+      "bytes": 2219,
+      "vertices": 16,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/rps_paper.bobj",
+      "sha256": "0b833b59d101c0d4ba9e3a0f74ed52030cb47739c7b72bf6ff119702219a76d9",
+      "bytes": 61597,
+      "vertices": 657,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/rps_rock.bobj",
+      "sha256": "1ccbdce4ff0a78b5be3d3cfbdcfe29c2bb98315905a74c4494c866b5d8ae95f7",
+      "bytes": 1304,
+      "vertices": 8,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/rps_scissors.bobj",
+      "sha256": "f34cd7b3d3a31764b5a14e7f33318f8e95e903dcb383bb1b649d55f7c2bdd66d",
+      "bytes": 70942,
+      "vertices": 756,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/soccer_ball.bobj",
+      "sha256": "a20f660647d7b16554d378408d81237accb938f46b3e48bc59fc1f81e6fa05dc",
+      "bytes": 15774,
+      "vertices": 80,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/tipping_hat.bobj",
+      "sha256": "8943d69ca965e63b7c0bd2f4d60887fb3432c9a3ce9a67b8052064f89f438917",
+      "bytes": 10676,
+      "vertices": 72,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/tone_coin.bobj",
+      "sha256": "796820b43f81de026192c9d91a862a169819ab1340e5b73ac277c51a9342aa0f",
+      "bytes": 9512,
+      "vertices": 72,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/vacuum_tube.bobj",
+      "sha256": "269ce1219939a18bfa649d9d9a91d5ecdff5995954bba6f0453dfcd796ff96a1",
+      "bytes": 3790,
+      "vertices": 24,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props/wand.bobj",
+      "sha256": "24a63569ecb9d37dade07ed09e8dd4b7984d50683863f4e6cffb4cf019f96db4",
+      "bytes": 1359,
+      "vertices": 8,
+      "meshes": 1,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    },
+    {
+      "id": "lunar:emotes/models/props_simple.bobj",
+      "sha256": "c905933ec631c07364563be608ff4770aec56b2a881c3b197755782a0c47d473",
+      "bytes": 474617,
+      "vertices": 2768,
+      "meshes": 5,
+      "armatures": 0,
+      "actions": 0,
+      "originalParity": true
+    }
+  ]
+}

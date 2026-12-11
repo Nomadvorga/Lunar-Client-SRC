@@ -1,0 +1,900 @@
+public class com.eliotlash.molang.functions.classic.CosDegrees extends com.eliotlash.molang.functions.Function {
+  public com.eliotlash.molang.functions.classic.CosDegrees(java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #8                  // Method com/eliotlash/molang/functions/Function."<init>":(Ljava/lang/String;)V
+         5: return
+
+  public int getRequiredArguments();
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public double _evaluate(com.eliotlash.molang.ast.Expr[], com.eliotlash.molang.variables.ExecutionContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iconst_0
+         4: invokevirtual #9                  // Method evaluateArgument:([Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/variables/ExecutionContext;I)D
+         7: ldc2_w        #6                  // double 180.0d
+        10: ddiv
+        11: ldc2_w        #4                  // double 3.141592653589793d
+        14: dmul
+        15: invokestatic  #10                 // Method java/lang/Math.cos:(D)D
+        18: dreturn
+}
+public class com.eliotlash.molang.functions.limit.Clamp extends com.eliotlash.molang.functions.Function {
+  public com.eliotlash.molang.functions.limit.Clamp(java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #4                  // Method com/eliotlash/molang/functions/Function."<init>":(Ljava/lang/String;)V
+         5: return
+
+  public int getRequiredArguments();
+    Code:
+         0: iconst_3
+         1: ireturn
+
+  public double _evaluate(com.eliotlash.molang.ast.Expr[], com.eliotlash.molang.variables.ExecutionContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iconst_0
+         4: invokevirtual #5                  // Method evaluateArgument:([Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/variables/ExecutionContext;I)D
+         7: aload_0
+         8: aload_1
+         9: aload_2
+        10: iconst_1
+        11: invokevirtual #5                  // Method evaluateArgument:([Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/variables/ExecutionContext;I)D
+        14: aload_0
+        15: aload_1
+        16: aload_2
+        17: iconst_2
+        18: invokevirtual #5                  // Method evaluateArgument:([Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/variables/ExecutionContext;I)D
+        21: invokestatic  #6                  // Method com/eliotlash/molang/utils/MathUtils.clamp:(DDD)D
+        24: dreturn
+}
+public class com.eliotlash.molang.ast.Evaluator implements com.eliotlash.molang.ast.Expr$Visitor<java.lang.Double>, com.eliotlash.molang.ast.Stmt$Visitor<java.lang.Void> {
+  private static com.eliotlash.molang.variables.ExecutionContext globalContext;
+
+  private static com.eliotlash.molang.ast.Evaluator globalEvaluator;
+
+  private com.eliotlash.molang.variables.ExecutionContext context;
+
+  public com.eliotlash.molang.ast.Evaluator();
+    Code:
+         0: aload_0
+         1: invokespecial #135                // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static com.eliotlash.molang.ast.Evaluator getGlobalEvaluator();
+    Code:
+         0: getstatic     #49                 // Field globalEvaluator:Lcom/eliotlash/molang/ast/Evaluator;
+         3: areturn
+
+  public static com.eliotlash.molang.variables.ExecutionContext getGlobalContext();
+    Code:
+         0: getstatic     #48                 // Field globalContext:Lcom/eliotlash/molang/variables/ExecutionContext;
+         3: areturn
+
+  public void setExecutionContext(com.eliotlash.molang.variables.ExecutionContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+         5: return
+
+  public java.lang.Void visitExpression(com.eliotlash.molang.ast.Stmt$Expression, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aload_2
+         1: aload_0
+         2: aload_1
+         3: invokevirtual #114                // Method com/eliotlash/molang/ast/Stmt$Expression.expr:()Lcom/eliotlash/molang/ast/Expr;
+         6: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         9: putfield      #50                 // Field com/eliotlash/molang/ast/StmtContext.lastExprValue:Ljava/lang/Double;
+        12: aconst_null
+        13: areturn
+
+  public java.lang.Void visitReturn(com.eliotlash.molang.ast.Stmt$Return, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aload_2
+         1: aload_0
+         2: aload_1
+         3: invokevirtual #121                // Method com/eliotlash/molang/ast/Stmt$Return.value:()Lcom/eliotlash/molang/ast/Expr;
+         6: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         9: putfield      #51                 // Field com/eliotlash/molang/ast/StmtContext.returnValue:Ljava/lang/Double;
+        12: aconst_null
+        13: areturn
+
+  public java.lang.Void visitBreak(com.eliotlash.molang.ast.Stmt$Break, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public java.lang.Void visitContinue(com.eliotlash.molang.ast.Stmt$Continue, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public java.lang.Void visitLoop(com.eliotlash.molang.ast.Stmt$Loop, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #119                // Method com/eliotlash/molang/ast/Stmt$Loop.count:()Lcom/eliotlash/molang/ast/Expr;
+         5: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         8: astore_3
+         9: iconst_0
+        10: istore        4
+        12: iload         4
+        14: i2d
+        15: aload_3
+        16: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        19: dcmpg
+        20: ifge          38
+        23: aload_0
+        24: aload_1
+        25: invokevirtual #120                // Method com/eliotlash/molang/ast/Stmt$Loop.expr:()Lcom/eliotlash/molang/ast/Expr;
+        28: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+        31: pop
+        32: iinc          4, 1
+        35: goto          12
+        38: aconst_null
+        39: areturn
+
+  public java.lang.Void visitIf(com.eliotlash.molang.ast.Stmt$If, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: iconst_0
+         1: istore_3
+         2: aload_0
+         3: aload_1
+         4: invokevirtual #116                // Method com/eliotlash/molang/ast/Stmt$If.condition:()Lcom/eliotlash/molang/ast/Expr;
+         7: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+        10: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        13: invokestatic  #125                // Method com/eliotlash/molang/utils/MolangUtils.doubleToBoolean:(D)Z
+        16: ifeq          34
+        19: aload_0
+        20: aload_1
+        21: invokevirtual #115                // Method com/eliotlash/molang/ast/Stmt$If.body:()Lcom/eliotlash/molang/ast/Expr$Block;
+        24: invokevirtual #92                 // Method com/eliotlash/molang/ast/Expr$Block.statements:()Ljava/util/List;
+        27: aload_2
+        28: invokevirtual #59                 // Method evaluate:(Ljava/util/List;Lcom/eliotlash/molang/ast/StmtContext;)D
+        31: pop2
+        32: iconst_1
+        33: istore_3
+        34: aload_1
+        35: invokevirtual #117                // Method com/eliotlash/molang/ast/Stmt$If.elifs:()Ljava/util/List;
+        38: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        43: astore        4
+        45: aload         4
+        47: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        52: ifeq          108
+        55: aload         4
+        57: invokeinterface #147,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        62: checkcast     #27                 // class com/eliotlash/molang/ast/Stmt$If
+        65: astore        5
+        67: iload_3
+        68: ifne          105
+        71: aload_0
+        72: aload         5
+        74: invokevirtual #116                // Method com/eliotlash/molang/ast/Stmt$If.condition:()Lcom/eliotlash/molang/ast/Expr;
+        77: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+        80: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        83: invokestatic  #125                // Method com/eliotlash/molang/utils/MolangUtils.doubleToBoolean:(D)Z
+        86: ifeq          105
+        89: aload_0
+        90: aload         5
+        92: invokevirtual #115                // Method com/eliotlash/molang/ast/Stmt$If.body:()Lcom/eliotlash/molang/ast/Expr$Block;
+        95: invokevirtual #92                 // Method com/eliotlash/molang/ast/Expr$Block.statements:()Ljava/util/List;
+        98: aload_2
+        99: invokevirtual #59                 // Method evaluate:(Ljava/util/List;Lcom/eliotlash/molang/ast/StmtContext;)D
+       102: pop2
+       103: iconst_1
+       104: istore_3
+       105: goto          45
+       108: iload_3
+       109: ifne          132
+       112: aload_1
+       113: invokevirtual #118                // Method com/eliotlash/molang/ast/Stmt$If.elseBlock:()Lcom/eliotlash/molang/ast/Expr$Block;
+       116: ifnull        132
+       119: aload_0
+       120: aload_1
+       121: invokevirtual #118                // Method com/eliotlash/molang/ast/Stmt$If.elseBlock:()Lcom/eliotlash/molang/ast/Expr$Block;
+       124: invokevirtual #92                 // Method com/eliotlash/molang/ast/Expr$Block.statements:()Ljava/util/List;
+       127: aload_2
+       128: invokevirtual #59                 // Method evaluate:(Ljava/util/List;Lcom/eliotlash/molang/ast/StmtContext;)D
+       131: pop2
+       132: aconst_null
+       133: areturn
+
+  public java.lang.Double visitAccess(com.eliotlash.molang.ast.Expr$Access);
+    Code:
+         0: aload_0
+         1: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+         4: getfield      #52                 // Field com/eliotlash/molang/variables/ExecutionContext.assignableMap:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+         7: aload_1
+         8: invokeinterface #142,  2          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.containsKey:(Ljava/lang/Object;)Z
+        13: ifeq          33
+        16: aload_0
+        17: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+        20: getfield      #52                 // Field com/eliotlash/molang/variables/ExecutionContext.assignableMap:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+        23: aload_1
+        24: invokeinterface #143,  2          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.getDouble:(Ljava/lang/Object;)D
+        29: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        32: areturn
+        33: aload_0
+        34: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+        37: getfield      #54                 // Field com/eliotlash/molang/variables/ExecutionContext.functionScopedArguments:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+        40: aload_1
+        41: invokeinterface #142,  2          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.containsKey:(Ljava/lang/Object;)Z
+        46: ifeq          66
+        49: aload_0
+        50: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+        53: getfield      #54                 // Field com/eliotlash/molang/variables/ExecutionContext.functionScopedArguments:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+        56: aload_1
+        57: invokeinterface #143,  2          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.getDouble:(Ljava/lang/Object;)D
+        62: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        65: areturn
+        66: aload_1
+        67: invokevirtual #86                 // Method com/eliotlash/molang/ast/Expr$Access.target:()Lcom/eliotlash/molang/ast/Accessible;
+        70: astore_3
+        71: aload_3
+        72: instanceof    #20                 // class com/eliotlash/molang/ast/Expr$Variable
+        75: ifeq          132
+        78: aload_3
+        79: checkcast     #20                 // class com/eliotlash/molang/ast/Expr$Variable
+        82: astore_2
+        83: aload_0
+        84: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+        87: aload_2
+        88: invokevirtual #110                // Method com/eliotlash/molang/ast/Expr$Variable.flavor:()Lcom/eliotlash/molang/variables/VariableFlavor;
+        91: aload_1
+        92: invokevirtual #85                 // Method com/eliotlash/molang/ast/Expr$Access.member:()Ljava/lang/String;
+        95: invokevirtual #127                // Method com/eliotlash/molang/variables/ExecutionContext.getCachedVariable:(Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)Lcom/eliotlash/molang/variables/RuntimeVariable;
+        98: astore_3
+        99: aload_0
+       100: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+       103: invokevirtual #130                // Method com/eliotlash/molang/variables/ExecutionContext.getVariableMap:()Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+       106: aload_3
+       107: invokeinterface #142,  2          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.containsKey:(Ljava/lang/Object;)Z
+       112: ifeq          132
+       115: aload_0
+       116: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+       119: invokevirtual #130                // Method com/eliotlash/molang/variables/ExecutionContext.getVariableMap:()Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+       122: aload_3
+       123: invokeinterface #143,  2          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.getDouble:(Ljava/lang/Object;)D
+       128: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       131: areturn
+       132: aload_1
+       133: invokevirtual #86                 // Method com/eliotlash/molang/ast/Expr$Access.target:()Lcom/eliotlash/molang/ast/Accessible;
+       136: astore_3
+       137: aload_3
+       138: instanceof    #17                 // class com/eliotlash/molang/ast/Expr$Struct
+       141: ifeq          182
+       144: aload_3
+       145: checkcast     #17                 // class com/eliotlash/molang/ast/Expr$Struct
+       148: astore_2
+       149: aload_0
+       150: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+       153: invokevirtual #129                // Method com/eliotlash/molang/variables/ExecutionContext.getStructMap:()Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+       156: aload_2
+       157: invokeinterface #142,  2          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.containsKey:(Ljava/lang/Object;)Z
+       162: ifeq          182
+       165: aload_0
+       166: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+       169: invokevirtual #129                // Method com/eliotlash/molang/variables/ExecutionContext.getStructMap:()Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+       172: aload_2
+       173: invokeinterface #143,  2          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.getDouble:(Ljava/lang/Object;)D
+       178: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       181: areturn
+       182: aconst_null
+       183: areturn
+
+  public java.lang.Double visitAssignment(com.eliotlash.molang.ast.Expr$Assignment);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #87                 // Method com/eliotlash/molang/ast/Expr$Assignment.expression:()Lcom/eliotlash/molang/ast/Expr;
+         5: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         8: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        11: dstore_2
+        12: aload_1
+        13: invokevirtual #88                 // Method com/eliotlash/molang/ast/Expr$Assignment.variable:()Lcom/eliotlash/molang/ast/Assignable;
+        16: astore        5
+        18: aload         5
+        20: instanceof    #5                  // class com/eliotlash/molang/ast/Expr$Access
+        23: ifeq          150
+        26: aload         5
+        28: checkcast     #5                  // class com/eliotlash/molang/ast/Expr$Access
+        31: astore        4
+        33: aload         4
+        35: invokevirtual #86                 // Method com/eliotlash/molang/ast/Expr$Access.target:()Lcom/eliotlash/molang/ast/Accessible;
+        38: astore        7
+        40: aload         7
+        42: instanceof    #20                 // class com/eliotlash/molang/ast/Expr$Variable
+        45: ifeq          94
+        48: aload         7
+        50: checkcast     #20                 // class com/eliotlash/molang/ast/Expr$Variable
+        53: astore        6
+        55: aload_0
+        56: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+        59: getfield      #52                 // Field com/eliotlash/molang/variables/ExecutionContext.assignableMap:Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+        62: aload         4
+        64: dload_2
+        65: invokeinterface #145,  4          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.put:(Ljava/lang/Object;D)D
+        70: pop2
+        71: aload_0
+        72: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+        75: aload         6
+        77: invokevirtual #110                // Method com/eliotlash/molang/ast/Expr$Variable.flavor:()Lcom/eliotlash/molang/variables/VariableFlavor;
+        80: aload         6
+        82: invokevirtual #111                // Method com/eliotlash/molang/ast/Expr$Variable.name:()Ljava/lang/String;
+        85: aload         4
+        87: invokevirtual #131                // Method com/eliotlash/molang/variables/ExecutionContext.parseRuntimeVariable:(Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;Lcom/eliotlash/molang/ast/Expr$Access;)Lcom/eliotlash/molang/variables/RuntimeVariable;
+        90: pop
+        91: goto          145
+        94: aload         4
+        96: invokevirtual #86                 // Method com/eliotlash/molang/ast/Expr$Access.target:()Lcom/eliotlash/molang/ast/Accessible;
+        99: astore        7
+       101: aload         7
+       103: instanceof    #17                 // class com/eliotlash/molang/ast/Expr$Struct
+       106: ifeq          135
+       109: aload         7
+       111: checkcast     #17                 // class com/eliotlash/molang/ast/Expr$Struct
+       114: astore        5
+       116: aload_0
+       117: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+       120: invokevirtual #129                // Method com/eliotlash/molang/variables/ExecutionContext.getStructMap:()Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+       123: aload         5
+       125: dload_2
+       126: invokeinterface #145,  4          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.put:(Ljava/lang/Object;D)D
+       131: pop2
+       132: goto          145
+       135: new           #40                 // class java/lang/RuntimeException
+       138: dup
+       139: ldc           #1                  // String Unexpected assignment to non variable/struct.
+       141: invokespecial #136                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+       144: athrow
+       145: dload_2
+       146: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       149: areturn
+       150: dconst_0
+       151: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       154: areturn
+
+  public java.lang.Double visitBinOp(com.eliotlash.molang.ast.Expr$BinOp);
+    Code:
+         0: aload_1
+         1: invokevirtual #89                 // Method com/eliotlash/molang/ast/Expr$BinOp.left:()Lcom/eliotlash/molang/ast/Expr;
+         4: astore        4
+         6: aload         4
+         8: instanceof    #16                 // class com/eliotlash/molang/ast/Expr$Str
+        11: ifeq          59
+        14: aload         4
+        16: checkcast     #16                 // class com/eliotlash/molang/ast/Expr$Str
+        19: astore_2
+        20: aload_1
+        21: invokevirtual #91                 // Method com/eliotlash/molang/ast/Expr$BinOp.right:()Lcom/eliotlash/molang/ast/Expr;
+        24: astore        4
+        26: aload         4
+        28: instanceof    #16                 // class com/eliotlash/molang/ast/Expr$Str
+        31: ifeq          59
+        34: aload         4
+        36: checkcast     #16                 // class com/eliotlash/molang/ast/Expr$Str
+        39: astore_3
+        40: aload_1
+        41: invokevirtual #90                 // Method com/eliotlash/molang/ast/Expr$BinOp.operator:()Lcom/eliotlash/molang/ast/Operator;
+        44: aload_2
+        45: invokevirtual #104                // Method com/eliotlash/molang/ast/Expr$Str.val:()Ljava/lang/String;
+        48: aload_3
+        49: invokevirtual #104                // Method com/eliotlash/molang/ast/Expr$Str.val:()Ljava/lang/String;
+        52: invokevirtual #113                // Method com/eliotlash/molang/ast/Operator.applyString:(Ljava/lang/String;Ljava/lang/String;)D
+        55: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        58: areturn
+        59: aload_1
+        60: invokevirtual #90                 // Method com/eliotlash/molang/ast/Expr$BinOp.operator:()Lcom/eliotlash/molang/ast/Operator;
+        63: aload_0
+        64: aload_1
+        65: invokedynamic #150,  0            // InvokeDynamic #0:getAsDouble:(Lcom/eliotlash/molang/ast/Evaluator;Lcom/eliotlash/molang/ast/Expr$BinOp;)Ljava/util/function/DoubleSupplier;
+        70: aload_0
+        71: aload_1
+        72: invokedynamic #151,  0            // InvokeDynamic #1:getAsDouble:(Lcom/eliotlash/molang/ast/Evaluator;Lcom/eliotlash/molang/ast/Expr$BinOp;)Ljava/util/function/DoubleSupplier;
+        77: invokevirtual #112                // Method com/eliotlash/molang/ast/Operator.apply:(Ljava/util/function/DoubleSupplier;Ljava/util/function/DoubleSupplier;)D
+        80: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        83: areturn
+
+  public java.lang.Double visitBlock(com.eliotlash.molang.ast.Expr$Block);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #92                 // Method com/eliotlash/molang/ast/Expr$Block.statements:()Ljava/util/List;
+         5: invokevirtual #58                 // Method evaluate:(Ljava/util/List;)D
+         8: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        11: areturn
+
+  public java.lang.Double visitCall(com.eliotlash.molang.ast.Expr$Call);
+    Code:
+         0: new           #33                 // class com/eliotlash/molang/functions/FunctionDefinition
+         3: dup
+         4: aload_1
+         5: invokevirtual #95                 // Method com/eliotlash/molang/ast/Expr$Call.target:()Lcom/eliotlash/molang/ast/Expr$Variable;
+         8: aload_1
+         9: invokevirtual #94                 // Method com/eliotlash/molang/ast/Expr$Call.member:()Ljava/lang/String;
+        12: invokespecial #124                // Method com/eliotlash/molang/functions/FunctionDefinition."<init>":(Lcom/eliotlash/molang/ast/Expr$Variable;Ljava/lang/String;)V
+        15: astore_2
+        16: aload_0
+        17: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+        20: aload_2
+        21: invokevirtual #128                // Method com/eliotlash/molang/variables/ExecutionContext.getFunction:(Lcom/eliotlash/molang/functions/FunctionDefinition;)Lcom/eliotlash/molang/functions/Function;
+        24: astore_3
+        25: aload_3
+        26: ifnonnull     34
+        29: dconst_0
+        30: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        33: areturn
+        34: aload_3
+        35: aload_1
+        36: invokevirtual #93                 // Method com/eliotlash/molang/ast/Expr$Call.arguments:()Ljava/util/List;
+        39: invokedynamic #152,  0            // InvokeDynamic #2:apply:()Ljava/util/function/IntFunction;
+        44: invokeinterface #149,  2          // InterfaceMethod java/util/List.toArray:(Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+        49: checkcast     #2                  // class "[Lcom/eliotlash/molang/ast/Expr;"
+        52: aload_0
+        53: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+        56: invokevirtual #123                // Method com/eliotlash/molang/functions/Function.evaluate:([Lcom/eliotlash/molang/ast/Expr;Lcom/eliotlash/molang/variables/ExecutionContext;)D
+        59: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        62: areturn
+        63: astore        4
+        65: dconst_0
+        66: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        69: areturn
+      Exception table:
+         from    to  target type
+            34    62    63   Class java/lang/Exception
+
+  public java.lang.Double visitCoalesce(com.eliotlash.molang.ast.Expr$Coalesce);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #97                 // Method com/eliotlash/molang/ast/Expr$Coalesce.value:()Lcom/eliotlash/molang/ast/Expr;
+         5: invokevirtual #60                 // Method evaluateNullable:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         8: astore_2
+         9: aload_2
+        10: ifnonnull     24
+        13: aload_0
+        14: aload_1
+        15: invokevirtual #96                 // Method com/eliotlash/molang/ast/Expr$Coalesce.fallback:()Lcom/eliotlash/molang/ast/Expr;
+        18: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+        21: goto          25
+        24: aload_2
+        25: areturn
+
+  public java.lang.Double visitConstant(com.eliotlash.molang.ast.Expr$Constant);
+    Code:
+         0: aload_1
+         1: invokevirtual #100                // Method com/eliotlash/molang/ast/Expr$Constant.value:()D
+         4: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+         7: areturn
+
+  public java.lang.Double visitGroup(com.eliotlash.molang.ast.Expr$Group);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #101                // Method com/eliotlash/molang/ast/Expr$Group.value:()Lcom/eliotlash/molang/ast/Expr;
+         5: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         8: areturn
+
+  public java.lang.Double visitNegate(com.eliotlash.molang.ast.Expr$Negate);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #102                // Method com/eliotlash/molang/ast/Expr$Negate.value:()Lcom/eliotlash/molang/ast/Expr;
+         5: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         8: astore_2
+         9: aload_2
+        10: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        13: dneg
+        14: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        17: areturn
+
+  public java.lang.Double visitNot(com.eliotlash.molang.ast.Expr$Not);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #103                // Method com/eliotlash/molang/ast/Expr$Not.value:()Lcom/eliotlash/molang/ast/Expr;
+         5: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         8: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        11: dconst_0
+        12: dcmpl
+        13: ifne          20
+        16: dconst_1
+        17: goto          21
+        20: dconst_0
+        21: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        24: areturn
+
+  public java.lang.Double visitConditional(com.eliotlash.molang.ast.Expr$Conditional);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #98                 // Method com/eliotlash/molang/ast/Expr$Conditional.condition:()Lcom/eliotlash/molang/ast/Expr;
+         5: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         8: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        11: dstore_2
+        12: dload_2
+        13: dconst_0
+        14: dcmpl
+        15: ifne          23
+        18: dconst_0
+        19: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        22: areturn
+        23: aload_0
+        24: aload_1
+        25: invokevirtual #99                 // Method com/eliotlash/molang/ast/Expr$Conditional.ifTrue:()Lcom/eliotlash/molang/ast/Expr;
+        28: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+        31: areturn
+
+  public java.lang.Double visitTernary(com.eliotlash.molang.ast.Expr$Ternary);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #107                // Method com/eliotlash/molang/ast/Expr$Ternary.condition:()Lcom/eliotlash/molang/ast/Expr;
+         5: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         8: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        11: dconst_0
+        12: dcmpl
+        13: ifne          23
+        16: aload_1
+        17: invokevirtual #108                // Method com/eliotlash/molang/ast/Expr$Ternary.ifFalse:()Lcom/eliotlash/molang/ast/Expr;
+        20: goto          27
+        23: aload_1
+        24: invokevirtual #109                // Method com/eliotlash/molang/ast/Expr$Ternary.ifTrue:()Lcom/eliotlash/molang/ast/Expr;
+        27: astore_2
+        28: aload_0
+        29: aload_2
+        30: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+        33: areturn
+
+  public java.lang.Double visitSwitchContext(com.eliotlash.molang.ast.Expr$SwitchContext);
+    Code:
+         0: aload_0
+         1: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+         4: getfield      #53                 // Field com/eliotlash/molang/variables/ExecutionContext.contextStack:Ljava/util/Stack;
+         7: aload_1
+         8: invokevirtual #105                // Method com/eliotlash/molang/ast/Expr$SwitchContext.left:()Lcom/eliotlash/molang/ast/Expr$Access;
+        11: invokevirtual #139                // Method java/util/Stack.push:(Ljava/lang/Object;)Ljava/lang/Object;
+        14: pop
+        15: aload_0
+        16: aload_1
+        17: invokevirtual #106                // Method com/eliotlash/molang/ast/Expr$SwitchContext.right:()Lcom/eliotlash/molang/ast/Expr;
+        20: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+        23: astore_2
+        24: aload_0
+        25: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+        28: getfield      #53                 // Field com/eliotlash/molang/variables/ExecutionContext.contextStack:Ljava/util/Stack;
+        31: invokevirtual #138                // Method java/util/Stack.pop:()Ljava/lang/Object;
+        34: pop
+        35: aload_2
+        36: areturn
+
+  public java.lang.Double visitVariable(com.eliotlash.molang.ast.Expr$Variable);
+    Code:
+         0: aload_0
+         1: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+         4: aload_1
+         5: invokevirtual #110                // Method com/eliotlash/molang/ast/Expr$Variable.flavor:()Lcom/eliotlash/molang/variables/VariableFlavor;
+         8: aload_1
+         9: invokevirtual #111                // Method com/eliotlash/molang/ast/Expr$Variable.name:()Ljava/lang/String;
+        12: invokevirtual #127                // Method com/eliotlash/molang/variables/ExecutionContext.getCachedVariable:(Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)Lcom/eliotlash/molang/variables/RuntimeVariable;
+        15: astore_2
+        16: aload_0
+        17: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+        20: invokevirtual #130                // Method com/eliotlash/molang/variables/ExecutionContext.getVariableMap:()Lit/unimi/dsi/fastutil/objects/Object2DoubleMap;
+        23: aload_2
+        24: dconst_0
+        25: invokeinterface #144,  4          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2DoubleMap.getOrDefault:(Ljava/lang/Object;D)D
+        30: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        33: areturn
+
+  public java.lang.String visitString(com.eliotlash.molang.ast.Expr$Str);
+    Code:
+         0: aload_1
+         1: invokevirtual #104                // Method com/eliotlash/molang/ast/Expr$Str.val:()Ljava/lang/String;
+         4: areturn
+
+  public java.lang.Double evaluate(com.eliotlash.molang.ast.Expr);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #140,  2          // InterfaceMethod com/eliotlash/molang/ast/Expr.accept:(Lcom/eliotlash/molang/ast/Expr$Visitor;)Ljava/lang/Object;
+         7: checkcast     #37                 // class java/lang/Double
+        10: astore_2
+        11: aload_2
+        12: ifnonnull     19
+        15: dconst_0
+        16: goto          23
+        19: aload_2
+        20: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        23: invokestatic  #134                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        26: areturn
+
+  public java.lang.String evaluateString(com.eliotlash.molang.ast.Expr);
+    Code:
+         0: aload_1
+         1: instanceof    #16                 // class com/eliotlash/molang/ast/Expr$Str
+         4: ifeq          15
+         7: aload_1
+         8: checkcast     #16                 // class com/eliotlash/molang/ast/Expr$Str
+        11: invokevirtual #104                // Method com/eliotlash/molang/ast/Expr$Str.val:()Ljava/lang/String;
+        14: areturn
+        15: aload_1
+        16: aload_0
+        17: invokeinterface #140,  2          // InterfaceMethod com/eliotlash/molang/ast/Expr.accept:(Lcom/eliotlash/molang/ast/Expr$Visitor;)Ljava/lang/Object;
+        22: checkcast     #37                 // class java/lang/Double
+        25: invokevirtual #133                // Method java/lang/Double.toString:()Ljava/lang/String;
+        28: areturn
+
+  public java.lang.Double evaluateNullable(com.eliotlash.molang.ast.Expr);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #140,  2          // InterfaceMethod com/eliotlash/molang/ast/Expr.accept:(Lcom/eliotlash/molang/ast/Expr$Visitor;)Ljava/lang/Object;
+         7: checkcast     #37                 // class java/lang/Double
+        10: areturn
+
+  public double evaluate(java.util.List<com.eliotlash.molang.ast.Stmt>);
+    Code:
+         0: new           #31                 // class com/eliotlash/molang/ast/StmtContext
+         3: dup
+         4: invokespecial #122                // Method com/eliotlash/molang/ast/StmtContext."<init>":()V
+         7: astore_2
+         8: aload_0
+         9: aload_1
+        10: aload_2
+        11: invokevirtual #59                 // Method evaluate:(Ljava/util/List;Lcom/eliotlash/molang/ast/StmtContext;)D
+        14: dreturn
+
+  public double evaluate(java.util.List<com.eliotlash.molang.ast.Stmt>, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aload_1
+         1: invokeinterface #148,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         6: astore_3
+         7: aload_3
+         8: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        13: ifeq          52
+        16: aload_3
+        17: invokeinterface #147,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        22: checkcast     #23                 // class com/eliotlash/molang/ast/Stmt
+        25: astore        4
+        27: aload_2
+        28: getfield      #51                 // Field com/eliotlash/molang/ast/StmtContext.returnValue:Ljava/lang/Double;
+        31: ifnull        42
+        34: aload_2
+        35: getfield      #51                 // Field com/eliotlash/molang/ast/StmtContext.returnValue:Ljava/lang/Double;
+        38: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        41: dreturn
+        42: aload_0
+        43: aload         4
+        45: aload_2
+        46: invokevirtual #57                 // Method evaluate:(Lcom/eliotlash/molang/ast/Stmt;Lcom/eliotlash/molang/ast/StmtContext;)V
+        49: goto          7
+        52: aload_2
+        53: getfield      #51                 // Field com/eliotlash/molang/ast/StmtContext.returnValue:Ljava/lang/Double;
+        56: ifnull        67
+        59: aload_2
+        60: getfield      #51                 // Field com/eliotlash/molang/ast/StmtContext.returnValue:Ljava/lang/Double;
+        63: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        66: dreturn
+        67: aload_2
+        68: getfield      #50                 // Field com/eliotlash/molang/ast/StmtContext.lastExprValue:Ljava/lang/Double;
+        71: ifnull        82
+        74: aload_2
+        75: getfield      #50                 // Field com/eliotlash/molang/ast/StmtContext.lastExprValue:Ljava/lang/Double;
+        78: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        81: dreturn
+        82: dconst_0
+        83: dreturn
+
+  private void evaluate(com.eliotlash.molang.ast.Stmt, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: aload_2
+         3: invokeinterface #141,  3          // InterfaceMethod com/eliotlash/molang/ast/Stmt.accept:(Lcom/eliotlash/molang/ast/Stmt$Visitor;Lcom/eliotlash/molang/ast/StmtContext;)Ljava/lang/Object;
+         8: pop
+         9: return
+
+  public com.eliotlash.molang.variables.ExecutionContext getContext();
+    Code:
+         0: aload_0
+         1: getfield      #47                 // Field context:Lcom/eliotlash/molang/variables/ExecutionContext;
+         4: areturn
+
+  public java.lang.Object visitVariable(com.eliotlash.molang.ast.Expr$Variable);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #84                 // Method visitVariable:(Lcom/eliotlash/molang/ast/Expr$Variable;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitSwitchContext(com.eliotlash.molang.ast.Expr$SwitchContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #82                 // Method visitSwitchContext:(Lcom/eliotlash/molang/ast/Expr$SwitchContext;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitTernary(com.eliotlash.molang.ast.Expr$Ternary);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #83                 // Method visitTernary:(Lcom/eliotlash/molang/ast/Expr$Ternary;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitConditional(com.eliotlash.molang.ast.Expr$Conditional);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #72                 // Method visitConditional:(Lcom/eliotlash/molang/ast/Expr$Conditional;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitNot(com.eliotlash.molang.ast.Expr$Not);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #80                 // Method visitNot:(Lcom/eliotlash/molang/ast/Expr$Not;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitNegate(com.eliotlash.molang.ast.Expr$Negate);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #79                 // Method visitNegate:(Lcom/eliotlash/molang/ast/Expr$Negate;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitGroup(com.eliotlash.molang.ast.Expr$Group);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #76                 // Method visitGroup:(Lcom/eliotlash/molang/ast/Expr$Group;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitConstant(com.eliotlash.molang.ast.Expr$Constant);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #73                 // Method visitConstant:(Lcom/eliotlash/molang/ast/Expr$Constant;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitCoalesce(com.eliotlash.molang.ast.Expr$Coalesce);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #71                 // Method visitCoalesce:(Lcom/eliotlash/molang/ast/Expr$Coalesce;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitCall(com.eliotlash.molang.ast.Expr$Call);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #70                 // Method visitCall:(Lcom/eliotlash/molang/ast/Expr$Call;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitBlock(com.eliotlash.molang.ast.Expr$Block);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #68                 // Method visitBlock:(Lcom/eliotlash/molang/ast/Expr$Block;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitBinOp(com.eliotlash.molang.ast.Expr$BinOp);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #67                 // Method visitBinOp:(Lcom/eliotlash/molang/ast/Expr$BinOp;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitAssignment(com.eliotlash.molang.ast.Expr$Assignment);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #66                 // Method visitAssignment:(Lcom/eliotlash/molang/ast/Expr$Assignment;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitAccess(com.eliotlash.molang.ast.Expr$Access);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #65                 // Method visitAccess:(Lcom/eliotlash/molang/ast/Expr$Access;)Ljava/lang/Double;
+         5: areturn
+
+  public java.lang.Object visitIf(com.eliotlash.molang.ast.Stmt$If, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #77                 // Method visitIf:(Lcom/eliotlash/molang/ast/Stmt$If;Lcom/eliotlash/molang/ast/StmtContext;)Ljava/lang/Void;
+         6: areturn
+
+  public java.lang.Object visitLoop(com.eliotlash.molang.ast.Stmt$Loop, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #78                 // Method visitLoop:(Lcom/eliotlash/molang/ast/Stmt$Loop;Lcom/eliotlash/molang/ast/StmtContext;)Ljava/lang/Void;
+         6: areturn
+
+  public java.lang.Object visitContinue(com.eliotlash.molang.ast.Stmt$Continue, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #74                 // Method visitContinue:(Lcom/eliotlash/molang/ast/Stmt$Continue;Lcom/eliotlash/molang/ast/StmtContext;)Ljava/lang/Void;
+         6: areturn
+
+  public java.lang.Object visitBreak(com.eliotlash.molang.ast.Stmt$Break, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #69                 // Method visitBreak:(Lcom/eliotlash/molang/ast/Stmt$Break;Lcom/eliotlash/molang/ast/StmtContext;)Ljava/lang/Void;
+         6: areturn
+
+  public java.lang.Object visitReturn(com.eliotlash.molang.ast.Stmt$Return, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #81                 // Method visitReturn:(Lcom/eliotlash/molang/ast/Stmt$Return;Lcom/eliotlash/molang/ast/StmtContext;)Ljava/lang/Void;
+         6: areturn
+
+  public java.lang.Object visitExpression(com.eliotlash.molang.ast.Stmt$Expression, com.eliotlash.molang.ast.StmtContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #75                 // Method visitExpression:(Lcom/eliotlash/molang/ast/Stmt$Expression;Lcom/eliotlash/molang/ast/StmtContext;)Ljava/lang/Void;
+         6: areturn
+
+  private static com.eliotlash.molang.ast.Expr[] lambda$visitCall$2(int);
+    Code:
+         0: iload_0
+         1: anewarray     #4                  // class com/eliotlash/molang/ast/Expr
+         4: areturn
+
+  private double lambda$visitBinOp$1(com.eliotlash.molang.ast.Expr$BinOp);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #91                 // Method com/eliotlash/molang/ast/Expr$BinOp.right:()Lcom/eliotlash/molang/ast/Expr;
+         5: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         8: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        11: dreturn
+
+  private double lambda$visitBinOp$0(com.eliotlash.molang.ast.Expr$BinOp);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #89                 // Method com/eliotlash/molang/ast/Expr$BinOp.left:()Lcom/eliotlash/molang/ast/Expr;
+         5: invokevirtual #56                 // Method evaluate:(Lcom/eliotlash/molang/ast/Expr;)Ljava/lang/Double;
+         8: invokevirtual #132                // Method java/lang/Double.doubleValue:()D
+        11: dreturn
+
+  static {};
+    Code:
+         0: new           #35                 // class com/eliotlash/molang/variables/ExecutionContext
+         3: dup
+         4: getstatic     #49                 // Field globalEvaluator:Lcom/eliotlash/molang/ast/Evaluator;
+         7: invokespecial #126                // Method com/eliotlash/molang/variables/ExecutionContext."<init>":(Lcom/eliotlash/molang/ast/Evaluator;)V
+        10: putstatic     #48                 // Field globalContext:Lcom/eliotlash/molang/variables/ExecutionContext;
+        13: new           #3                  // class com/eliotlash/molang/ast/Evaluator
+        16: dup
+        17: invokespecial #55                 // Method "<init>":()V
+        20: putstatic     #49                 // Field globalEvaluator:Lcom/eliotlash/molang/ast/Evaluator;
+        23: getstatic     #49                 // Field globalEvaluator:Lcom/eliotlash/molang/ast/Evaluator;
+        26: getstatic     #48                 // Field globalContext:Lcom/eliotlash/molang/variables/ExecutionContext;
+        29: invokevirtual #64                 // Method setExecutionContext:(Lcom/eliotlash/molang/variables/ExecutionContext;)V
+        32: return
+}

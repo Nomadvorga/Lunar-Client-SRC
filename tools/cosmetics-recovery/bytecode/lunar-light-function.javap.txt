@@ -1,0 +1,852 @@
+public abstract class com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T extends software.bernie.geckolib3.core.IAnimatable> extends com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC<T> implements com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO<T>, software.bernie.geckolib3.core.IAnimatableModel<T> {
+  private final software.bernie.geckolib3.core.processor.AnimationProcessor<?> IOOROIROOIOIIICHHRCCRORIIRRCRO;
+
+  private com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC IIOOORORHOOORCHOIIRHRORCOIHCRH;
+
+  private com.moonsworth.lunar.client.CCIHRCIHIIRIRCCRORROORHRRRICCC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO CROOROOOOHCICOHRCROIIRIIORCHRI;
+
+  private final java.util.HashMap<java.util.UUID, com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO> HIRRCRCOCOHROCCRIIOOIORRICORCO;
+
+  private final java.util.Map<java.lang.Integer, com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC> HIOCOICCOOICRHCORRRORCHOOORRHC;
+
+  private final double tickOffset;
+
+  private com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO RRRHHRIRCHOHIRORRCRCHIROOHCHRO(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.RRHICHRIRRRCORIIIOICHIOIROCCRO.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC);
+    Code:
+         0: aload_0
+         1: getfield      #94                 // Field HIRRCRCOCOHROCCRIIOOIORRICORCO:Ljava/util/HashMap;
+         4: aload_1
+         5: invokeinterface #206,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.bridge$getUniqueID:()Ljava/util/UUID;
+        10: invokevirtual #184                // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        13: checkcast     #57                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+        16: astore_2
+        17: aload_2
+        18: ifnull        23
+        21: aload_2
+        22: areturn
+        23: new           #48                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC
+        26: dup
+        27: invokespecial #155                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC."<init>":()V
+        30: astore_3
+        31: new           #57                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+        34: dup
+        35: new           #29                 // class com/eliotlash/molang/variables/ExecutionContext
+        38: dup
+        39: aload_3
+        40: invokespecial #116                // Method com/eliotlash/molang/variables/ExecutionContext."<init>":(Lcom/eliotlash/molang/ast/Evaluator;)V
+        43: aload_3
+        44: invokespecial #164                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO."<init>":(Lcom/eliotlash/molang/variables/ExecutionContext;Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V
+        47: astore_2
+        48: aload_0
+        49: getfield      #94                 // Field HIRRCRCOCOHROCCRIIOOIORRICORCO:Ljava/util/HashMap;
+        52: aload_1
+        53: invokeinterface #206,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.bridge$getUniqueID:()Ljava/util/UUID;
+        58: aload_2
+        59: invokevirtual #185                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        62: pop
+        63: aload_2
+        64: areturn
+
+  protected com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC();
+    Code:
+         0: aload_0
+         1: invokespecial #153                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC."<init>":()V
+         4: aload_0
+         5: new           #73                 // class java/util/HashMap
+         8: dup
+         9: invokespecial #183                // Method java/util/HashMap."<init>":()V
+        12: putfield      #94                 // Field HIRRCRCOCOHROCCRIIOOIORRICORCO:Ljava/util/HashMap;
+        15: aload_0
+        16: new           #73                 // class java/util/HashMap
+        19: dup
+        20: invokespecial #183                // Method java/util/HashMap."<init>":()V
+        23: putfield      #93                 // Field HIOCOICCOOICRHCORRRORCHOOORRHC:Ljava/util/Map;
+        26: aload_0
+        27: invokestatic  #177                // Method java/lang/Math.random:()D
+        30: putfield      #99                 // Field tickOffset:D
+        33: aload_0
+        34: new           #86                 // class software/bernie/geckolib3/core/processor/AnimationProcessor
+        37: dup
+        38: aload_0
+        39: invokespecial #197                // Method software/bernie/geckolib3/core/processor/AnimationProcessor."<init>":(Lsoftware/bernie/geckolib3/core/IAnimatableModel;)V
+        42: putfield      #97                 // Field IOOROIROOIOIIICHHRCCRORIIRRCRO:Lsoftware/bernie/geckolib3/core/processor/AnimationProcessor;
+        45: return
+
+  public void OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #149                // Method registerModelRenderer:(Lsoftware/bernie/geckolib3/core/processor/IBone;)V
+         5: aload_1
+         6: getfield      #104                // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHCCHOROHCHCHIROIIIICRRCRIHIO:Ljava/util/List;
+         9: invokeinterface #210,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        14: astore_2
+        15: aload_2
+        16: invokeinterface #207,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        21: ifeq          42
+        24: aload_2
+        25: invokeinterface #208,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        30: checkcast     #49                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+        33: astore_3
+        34: aload_0
+        35: aload_3
+        36: invokevirtual #145                // Method OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V
+        39: goto          15
+        42: return
+
+  public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(T, java.lang.Integer, software.bernie.geckolib3.core.event.predicate.AnimationEvent);
+    Code:
+         0: aload_1
+         1: checkcast     #36                 // class com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI
+         4: invokevirtual #120                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI.ICHORRROHRRROIRCOCHCCORCHCOIHH:()Ljava/util/Optional;
+         7: invokedynamic #216,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        12: invokevirtual #191                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+        15: invokevirtual #189                // Method java/util/Optional.isEmpty:()Z
+        18: ifeq          22
+        21: return
+        22: aload_1
+        23: invokeinterface #215,  1          // InterfaceMethod software/bernie/geckolib3/core/IAnimatable.getFactory:()Lsoftware/bernie/geckolib3/core/manager/AnimationFactory;
+        28: aload_2
+        29: invokevirtual #196                // Method software/bernie/geckolib3/core/manager/AnimationFactory.getOrCreateAnimationData:(Ljava/lang/Integer;)Lsoftware/bernie/geckolib3/core/manager/AnimationData;
+        32: astore        4
+        34: aload         4
+        36: getfield      #110                // Field software/bernie/geckolib3/core/manager/AnimationData.startTick:Ljava/lang/Double;
+        39: ifnonnull     54
+        42: aload         4
+        44: aload_0
+        45: invokevirtual #148                // Method getCurrentTick:()D
+        48: invokestatic  #176                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        51: putfield      #110                // Field software/bernie/geckolib3/core/manager/AnimationData.startTick:Ljava/lang/Double;
+        54: aload         4
+        56: getfield      #112                // Field software/bernie/geckolib3/core/manager/AnimationData.ticker:Ljava/lang/Object;
+        59: ifnonnull     88
+        62: aload         4
+        64: new           #41                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+        67: dup
+        68: invokespecial #132                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO."<init>":()V
+        71: putfield      #112                // Field software/bernie/geckolib3/core/manager/AnimationData.ticker:Ljava/lang/Object;
+        74: aload         4
+        76: getfield      #112                // Field software/bernie/geckolib3/core/manager/AnimationData.ticker:Ljava/lang/Object;
+        79: checkcast     #41                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+        82: getstatic     #106                // Field com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HHHORHRCORIIOHOHIHHRCHHHRCOHCC:I
+        85: putfield      #91                 // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RRIHOOHRIHIHRHOOROCRRHHCCROCHH:I
+        88: aload         4
+        90: getfield      #112                // Field software/bernie/geckolib3/core/manager/AnimationData.ticker:Ljava/lang/Object;
+        93: astore        6
+        95: aload         6
+        97: instanceof    #41                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+       100: ifeq          149
+       103: aload         6
+       105: checkcast     #41                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+       108: astore        5
+       110: getstatic     #106                // Field com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HHHORHRCORIIOHOHIHHRCHHHRCOHCC:I
+       113: aload         5
+       115: getfield      #91                 // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RRIHOOHRIHIHRHOOROCRRHHCCROCHH:I
+       118: if_icmpeq     149
+       121: aload         4
+       123: dup
+       124: getfield      #111                // Field software/bernie/geckolib3/core/manager/AnimationData.tick:D
+       127: getstatic     #106                // Field com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HHHORHRCORIIOHOHIHHRCHHHRCOHCC:I
+       130: aload         5
+       132: getfield      #91                 // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RRIHOOHRIHIHRHOOROCRRHHCCROCHH:I
+       135: isub
+       136: i2d
+       137: dadd
+       138: putfield      #111                // Field software/bernie/geckolib3/core/manager/AnimationData.tick:D
+       141: aload         5
+       143: getstatic     #106                // Field com/moonsworth/lunar/client/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CCIHRCIHIIRIRCCRORROORHRRRICCC.HHHORHRCORIIOHOHIHHRCHHHRCOHCC:I
+       146: putfield      #91                 // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RRIHOOHRIHIHRHOOROCRRHHCCROCHH:I
+       149: invokestatic  #175                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+       152: invokeinterface #204,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$isGamePaused:()Z
+       157: ifeq          168
+       160: aload         4
+       162: getfield      #109                // Field software/bernie/geckolib3/core/manager/AnimationData.shouldPlayWhilePaused:Z
+       165: ifeq          192
+       168: aload_0
+       169: aload         4
+       171: getfield      #111                // Field software/bernie/geckolib3/core/manager/AnimationData.tick:D
+       174: invokestatic  #175                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.RRIRCRRRHHHIICOCHRICIICRRRIHII:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+       177: invokeinterface #203,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$getTimer:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/IHIHROICRRHCROCIIIOOHIIHICORIH;
+       182: invokeinterface #205,  1          // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/IHIHROICRRHCROCIIIOOHIIHICORIH.RRRHOOHHCCRHIIROCCHOOHOIHRCHCI:()F
+       187: f2d
+       188: dadd
+       189: putfield      #95                 // Field HOIRRCIOOOCCOHIHHIOCCCCHCIIRHH:D
+       192: aload_0
+       193: aload_0
+       194: getfield      #95                 // Field HOIRRCIOOOCCOHIHHIOCCCCHCIIRHH:D
+       197: aload_0
+       198: getfield      #99                 // Field tickOffset:D
+       201: dadd
+       202: aload_2
+       203: aload_0
+       204: getfield      #97                 // Field IOOROIROOIOIIICHHRCCRORIIRRCRO:Lsoftware/bernie/geckolib3/core/processor/AnimationProcessor;
+       207: invokevirtual #199                // Method software/bernie/geckolib3/core/processor/AnimationProcessor.getModelRendererList:()Ljava/util/List;
+       210: aload         4
+       212: aload_0
+       213: aload_1
+       214: aload_2
+       215: invokedynamic #217,  0            // InvokeDynamic #1:accept:(Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;Lsoftware/bernie/geckolib3/core/IAnimatable;Ljava/lang/Integer;)Ljava/util/function/Consumer;
+       220: invokevirtual #135                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(DLjava/lang/Integer;Ljava/util/List;Lsoftware/bernie/geckolib3/core/manager/AnimationData;Ljava/util/function/Consumer;)V
+       223: aload         4
+       225: getfield      #112                // Field software/bernie/geckolib3/core/manager/AnimationData.ticker:Ljava/lang/Object;
+       228: checkcast     #41                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+       231: invokestatic  #173                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.CHICIHRHOIIHOOCCRRIIOCRHRICHCO:()J
+       234: l2d
+       235: putfield      #90                 // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RCHRHHCHOIOCORCOHCHHICOIHROOHO:D
+       238: return
+
+  private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(double, java.lang.Integer, java.util.List<software.bernie.geckolib3.core.processor.IBone>, software.bernie.geckolib3.core.manager.AnimationData, java.util.function.Consumer<com.eliotlash.molang.variables.ExecutionContext>);
+    Code:
+         0: aload_0
+         1: getfield      #93                 // Field HIOCOICCOOICRHCORRRORCHOOORRHC:Ljava/util/Map;
+         4: aload_3
+         5: invokedynamic #218,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+        10: invokeinterface #212,  3          // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+        15: checkcast     #45                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+        18: astore        7
+        20: aload         7
+        22: getfield      #102                // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ROROIHHHIOHORROIHICICRRRORIOOH:Ljava/util/List;
+        25: ifnull        70
+        28: aload         7
+        30: getfield      #102                // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ROROIHHHIOHORROIHICICRRRORIOOH:Ljava/util/List;
+        33: invokeinterface #211,  1          // InterfaceMethod java/util/List.size:()I
+        38: aload         4
+        40: invokeinterface #211,  1          // InterfaceMethod java/util/List.size:()I
+        45: if_icmpeq     70
+        48: new           #45                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+        51: dup
+        52: invokespecial #150                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC."<init>":()V
+        55: astore        7
+        57: aload_0
+        58: getfield      #93                 // Field HIOCOICCOOICRHCORRRORCHOOORRHC:Ljava/util/Map;
+        61: aload_3
+        62: aload         7
+        64: invokeinterface #213,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        69: pop
+        70: dload_1
+        71: d2i
+        72: istore        8
+        74: aload         7
+        76: getfield      #101                // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OCOCHHCROORHHROCOIHRRRCROHRHIO:Ljava/util/List;
+        79: ifnonnull     86
+        82: iconst_1
+        83: goto          87
+        86: iconst_0
+        87: istore        9
+        89: iload         9
+        91: ifne          104
+        94: aload         7
+        96: getfield      #100                // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IIOROHHHCORICCOOHROHCROCIHIOCI:I
+        99: iload         8
+       101: if_icmpeq     192
+       104: aload_0
+       105: aload         5
+       107: getfield      #112                // Field software/bernie/geckolib3/core/manager/AnimationData.ticker:Ljava/lang/Object;
+       110: checkcast     #41                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+       113: aload_0
+       114: getfield      #92                 // Field CROOROOOOHCICOHRCROIIRIIORCHRI:Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+       117: aload_0
+       118: getfield      #97                 // Field IOOROIROOIOIIICHHRCCRORIIRRCRO:Lsoftware/bernie/geckolib3/core/processor/AnimationProcessor;
+       121: invokevirtual #199                // Method software/bernie/geckolib3/core/processor/AnimationProcessor.getModelRendererList:()Ljava/util/List;
+       124: invokevirtual #136                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Ljava/util/List;)Lcom/eliotlash/molang/variables/ExecutionContext;
+       127: astore        10
+       129: aload         7
+       131: aload         10
+       133: invokevirtual #117                // Method com/eliotlash/molang/variables/ExecutionContext.getEvaluator:()Lcom/eliotlash/molang/ast/Evaluator;
+       136: putfield      #103                // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.evaluator:Lcom/eliotlash/molang/ast/Evaluator;
+       139: aload_0
+       140: getfield      #92                 // Field CROOROOOOHCICOHRCROIIRIIORCHRI:Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+       143: aload         10
+       145: invokevirtual #117                // Method com/eliotlash/molang/variables/ExecutionContext.getEvaluator:()Lcom/eliotlash/molang/ast/Evaluator;
+       148: invokevirtual #123                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/eliotlash/molang/ast/Evaluator;)V
+       151: aload         6
+       153: aload         10
+       155: invokeinterface #214,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+       160: aload         7
+       162: aload         4
+       164: invokevirtual #152                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHICRHICCCHHHHCHIRORCOHIOIOOOH:(Ljava/util/List;)V
+       167: aload         7
+       169: iload         8
+       171: putfield      #100                // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IIOROHHHCORICCOOHROHCROCIHIOCI:I
+       174: iload         9
+       176: ifeq          189
+       179: aload         7
+       181: aload         7
+       183: getfield      #102                // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ROROIHHHIOHORROIHICICRRRORIOOH:Ljava/util/List;
+       186: putfield      #101                // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OCOCHHCROORHHROCOIHRRRCROHRHIO:Ljava/util/List;
+       189: goto          204
+       192: aload_0
+       193: getfield      #92                 // Field CROOROOOOHCICOHRCROIIRIIORCHRI:Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+       196: aload         7
+       198: getfield      #103                // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.evaluator:Lcom/eliotlash/molang/ast/Evaluator;
+       201: invokevirtual #123                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/eliotlash/molang/ast/Evaluator;)V
+       204: aload         7
+       206: aload         4
+       208: dload_1
+       209: dconst_1
+       210: drem
+       211: invokevirtual #151                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/util/List;D)V
+       214: return
+
+  public software.bernie.geckolib3.core.processor.AnimationProcessor getAnimationProcessor();
+    Code:
+         0: aload_0
+         1: getfield      #97                 // Field IOOROIROOIOIIICHHRCCRORIIRRCRO:Lsoftware/bernie/geckolib3/core/processor/AnimationProcessor;
+         4: areturn
+
+  public void registerModelRenderer(software.bernie.geckolib3.core.processor.IBone);
+    Code:
+         0: aload_0
+         1: getfield      #97                 // Field IOOROIROOIOIIICHHRCCRORIIRRCRO:Lsoftware/bernie/geckolib3/core/processor/AnimationProcessor;
+         4: aload_1
+         5: invokevirtual #201                // Method software/bernie/geckolib3/core/processor/AnimationProcessor.registerModelRenderer:(Lsoftware/bernie/geckolib3/core/processor/IBone;)V
+         8: return
+
+  public software.bernie.geckolib3.core.builder.Animation getAnimation(java.lang.String, software.bernie.geckolib3.core.IAnimatable);
+    Code:
+         0: aload_0
+         1: getfield      #92                 // Field CROOROOOOHCICOHRCROIIRIIORCHRI:Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+         4: ifnonnull     9
+         7: aconst_null
+         8: areturn
+         9: invokestatic  #126                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.COHOICHHCCOCRHIIRHOHOHOOHOCIIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        12: invokevirtual #128                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RHOIRIROIIHCRCHCCRHRCIORCCHORO:()Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        15: aload_0
+        16: aload_2
+        17: aload_0
+        18: getfield      #92                 // Field CROOROOOOHCICOHRCROIIRIIORCHRI:Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+        21: invokevirtual #125                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.getEvaluator:()Lcom/eliotlash/molang/ast/Evaluator;
+        24: invokevirtual #140                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/lang/Object;Lcom/eliotlash/molang/ast/Evaluator;)Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;
+        27: invokevirtual #131                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IRIRRICCOHORHCCCIIOHOOCOIIROHI:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;)Ljava/util/Optional;
+        30: aload_1
+        31: invokedynamic #219,  0            // InvokeDynamic #3:apply:(Ljava/lang/String;)Ljava/util/function/Function;
+        36: invokevirtual #191                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+        39: aconst_null
+        40: invokevirtual #192                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        43: checkcast     #81                 // class software/bernie/geckolib3/core/builder/Animation
+        46: areturn
+
+  public java.util.Optional<com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC> RROCCHHCCCHHOOHOIIHHHRRICIROHO(com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #154                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.RROCCHHCCCHHOOHOIIHHHRRICIROHO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/HHHIHHHCCHIORIOORIHOICHOORCOOR;)Ljava/util/Optional;
+         5: astore_2
+         6: aload_2
+         7: aload_0
+         8: invokedynamic #220,  0            // InvokeDynamic #4:test:(Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)Ljava/util/function/Predicate;
+        13: invokevirtual #186                // Method java/util/Optional.filter:(Ljava/util/function/Predicate;)Ljava/util/Optional;
+        16: aload_0
+        17: invokedynamic #221,  0            // InvokeDynamic #5:accept:(Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)Ljava/util/function/Consumer;
+        22: invokevirtual #188                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        25: aload_2
+        26: areturn
+
+  public com.eliotlash.molang.variables.ExecutionContext CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO, com.moonsworth.lunar.client.CCIHRCIHIIRIRCCRORROORHRRRICCC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO, java.util.List<software.bernie.geckolib3.core.processor.IBone>);
+    Code:
+         0: aload_2
+         1: invokevirtual #122                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OIHRROIOIOCHRRCRIOOIORIHCHICHR:()Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+         4: ifnull        41
+         7: aload_2
+         8: invokevirtual #122                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OIHRROIOIOCHRRCRIOOIORIHCHICHR:()Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+        11: invokevirtual #134                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CCOOOOCOICRCRRIRRHHIRCIRRCHIHO:()Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+        14: astore        5
+        16: aload         5
+        18: invokevirtual #167                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getContext:()Lcom/eliotlash/molang/variables/ExecutionContext;
+        21: astore        4
+        23: aload         5
+        25: invokevirtual #165                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.IRHOOIOHCOCICCHHCOOROHIRHICCRI:()Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        28: astore        6
+        30: aload         5
+        32: aload_1
+        33: aload_2
+        34: aload_3
+        35: invokevirtual #166                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Ljava/util/List;)V
+        38: goto          116
+        41: aload_2
+        42: invokevirtual #124                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOOICRRCHCCHCICOCICHHOCRORCRCC:()Ljava/util/Optional;
+        45: invokevirtual #190                // Method java/util/Optional.isPresent:()Z
+        48: ifeq          96
+        51: aload_2
+        52: invokevirtual #124                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOOICRRCHCCHCICOCICHHOCRORCRCC:()Ljava/util/Optional;
+        55: invokevirtual #187                // Method java/util/Optional.get:()Ljava/lang/Object;
+        58: checkcast     #33                 // class com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+        61: astore        7
+        63: aload_0
+        64: aload         7
+        66: invokevirtual #147                // Method RRRHHRIRCHOHIRORRCRCHIROOHCHRO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;)Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+        69: astore        5
+        71: aload         5
+        73: invokevirtual #167                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.getContext:()Lcom/eliotlash/molang/variables/ExecutionContext;
+        76: astore        4
+        78: aload         5
+        80: invokevirtual #165                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.IRHOOIOHCOCICCHHCOOROHIRHICCRI:()Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        83: astore        6
+        85: aload         5
+        87: aload_1
+        88: aload_2
+        89: aload_3
+        90: invokevirtual #166                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Ljava/util/List;)V
+        93: goto          116
+        96: aconst_null
+        97: astore        5
+        99: invokestatic  #114                // Method com/eliotlash/molang/ast/Evaluator.getGlobalEvaluator:()Lcom/eliotlash/molang/ast/Evaluator;
+       102: invokevirtual #113                // Method com/eliotlash/molang/ast/Evaluator.getContext:()Lcom/eliotlash/molang/variables/ExecutionContext;
+       105: astore        4
+       107: new           #48                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC
+       110: dup
+       111: invokespecial #155                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC."<init>":()V
+       114: astore        6
+       116: aload         6
+       118: aload         4
+       120: invokevirtual #157                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.setExecutionContext:(Lcom/eliotlash/molang/variables/ExecutionContext;)V
+       123: aload         6
+       125: aload         5
+       127: invokevirtual #156                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V
+       130: aload         5
+       132: ifnull        140
+       135: aload         5
+       137: invokevirtual #168                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.update:()V
+       140: aload         4
+       142: areturn
+
+  public double getCurrentTick();
+    Code:
+         0: invokestatic  #173                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.CHICIHRHOIIHOOCCRRIIOCRHRICHCO:()J
+         3: l2f
+         4: ldc           #2                  // float 1000.0f
+         6: fdiv
+         7: ldc           #1                  // float 20.0f
+         9: fmul
+        10: f2d
+        11: dreturn
+
+  public void setMolangQueries(software.bernie.geckolib3.core.IAnimatable, double);
+    Code:
+         0: return
+
+  private static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.HHIICHROIRHHCIRCIIOCOOHICCRIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO, com.eliotlash.molang.variables.VariableFlavor, java.lang.String);
+    Code:
+         0: aload_2
+         1: invokedynamic #222,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+         6: astore_3
+         7: invokestatic  #194                // Method software/bernie/geckolib3/core/easing/EasingType.values:()[Lsoftware/bernie/geckolib3/core/easing/EasingType;
+        10: astore        4
+        12: aload         4
+        14: arraylength
+        15: istore        5
+        17: iconst_0
+        18: istore        6
+        20: iload         6
+        22: iload         5
+        24: if_icmpge     94
+        27: aload         4
+        29: iload         6
+        31: aaload
+        32: astore        7
+        34: aload_3
+        35: astore        8
+        37: aload         7
+        39: getstatic     #107                // Field software/bernie/geckolib3/core/easing/EasingType.NONE:Lsoftware/bernie/geckolib3/core/easing/EasingType;
+        42: if_acmpeq     61
+        45: aload_3
+        46: aload         7
+        48: invokevirtual #193                // Method software/bernie/geckolib3/core/easing/EasingType.name:()Ljava/lang/String;
+        51: invokevirtual #179                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+        54: invokedynamic #223,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        59: astore        8
+        61: aload_0
+        62: aload_1
+        63: aload         8
+        65: new           #56                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO
+        68: dup
+        69: aload_1
+        70: getfield      #89                 // Field com/eliotlash/molang/variables/VariableFlavor.name:Ljava/lang/String;
+        73: aload_2
+        74: invokedynamic #224,  0            // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        79: aload         7
+        81: aload_0
+        82: invokespecial #163                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO."<init>":(Ljava/lang/String;Lsoftware/bernie/geckolib3/core/easing/EasingType;Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;)V
+        85: invokestatic  #139                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V
+        88: iinc          6, 1
+        91: goto          20
+        94: return
+
+  private static void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.HHIICHROIRHHCIRCIIOCOOHICCRIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO, com.eliotlash.molang.variables.VariableFlavor, java.lang.String, com.moonsworth.lunar.client.HHIICHROIRHHCIRCIIOCOOHICCRIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getfield      #89                 // Field com/eliotlash/molang/variables/VariableFlavor.name:Ljava/lang/String;
+         5: aload_2
+         6: invokedynamic #224,  0            // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        11: aload_3
+        12: invokevirtual #169                // Method com/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/lang/String;Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/OCOCOCCRHCHOHCCHOROCHRHOIIIIRR;)V
+        15: return
+
+  public static void CRRRHIIOROHIIOHRHHHRHOHIHCROHC(com.moonsworth.lunar.client.HHIICHROIRHHCIRCIIOCOOHICCRIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO);
+    Code:
+         0: aload_0
+         1: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+         4: ldc           #15                 // String is_flying
+         6: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+         9: aload_0
+        10: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        13: ldc           #14                 // String is_elytra_flying
+        15: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        18: aload_0
+        19: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        22: ldc           #17                 // String is_moving
+        24: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        27: aload_0
+        28: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        31: ldc           #23                 // String is_sprinting
+        33: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        36: aload_0
+        37: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        40: ldc           #22                 // String is_running
+        42: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        45: aload_0
+        46: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        49: ldc           #13                 // String is_crouching
+        51: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        54: aload_0
+        55: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        58: ldc           #18                 // String is_on_fire
+        60: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        63: aload_0
+        64: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        67: ldc           #21                 // String is_riding_boat
+        69: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        72: aload_0
+        73: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        76: ldc           #12                 // String head_slot_equipped
+        78: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        81: aload_0
+        82: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        85: ldc           #6                  // String body_slot_equipped
+        87: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        90: aload_0
+        91: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+        94: ldc           #25                 // String legs_slot_equipped
+        96: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+        99: aload_0
+       100: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+       103: ldc           #10                 // String feet_slot_equipped
+       105: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+       108: aload_0
+       109: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+       112: ldc           #19                 // String is_on_ground
+       114: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+       117: aload_0
+       118: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+       121: ldc           #24                 // String is_swimming
+       123: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+       126: aload_0
+       127: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+       130: ldc           #16                 // String is_in_water
+       132: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+       135: aload_0
+       136: getstatic     #88                 // Field com/eliotlash/molang/variables/VariableFlavor.QUERY:Lcom/eliotlash/molang/variables/VariableFlavor;
+       139: ldc           #20                 // String is_raining
+       141: invokestatic  #138                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;)V
+       144: aload_0
+       145: getstatic     #87                 // Field com/eliotlash/molang/variables/VariableFlavor.LUNAR:Lcom/eliotlash/molang/variables/VariableFlavor;
+       148: ldc           #8                  // String check_for_biome
+       150: new           #55                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+       153: dup
+       154: invokespecial #162                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO."<init>":()V
+       157: invokestatic  #139                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V
+       160: invokestatic  #119                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/COCICIOHOOIIHHHIRCHORHIIHOHRIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.values:()[Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/COCICIOHOOIIHHHIRCHORHIIHOHRIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+       163: astore_1
+       164: aload_1
+       165: arraylength
+       166: istore_2
+       167: iconst_0
+       168: istore_3
+       169: iload_3
+       170: iload_2
+       171: if_icmpge     218
+       174: aload_1
+       175: iload_3
+       176: aaload
+       177: astore        4
+       179: aload         4
+       181: invokevirtual #118                // Method com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/COCICIOHOOIIHHHIRCHORHIIHOHRIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.getName:()Ljava/lang/String;
+       184: invokevirtual #179                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+       187: invokedynamic #225,  0            // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       192: astore        5
+       194: aload_0
+       195: getstatic     #87                 // Field com/eliotlash/molang/variables/VariableFlavor.LUNAR:Lcom/eliotlash/molang/variables/VariableFlavor;
+       198: aload         5
+       200: new           #53                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+       203: dup
+       204: aload         4
+       206: invokespecial #160                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC."<init>":(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/COCICIOHOOIIHHHIRCHORHIIHOHRIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;)V
+       209: invokestatic  #139                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V
+       212: iinc          3, 1
+       215: goto          169
+       218: aload_0
+       219: getstatic     #87                 // Field com/eliotlash/molang/variables/VariableFlavor.LUNAR:Lcom/eliotlash/molang/variables/VariableFlavor;
+       222: ldc           #9                  // String check_for_snowy_biome
+       224: new           #54                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC
+       227: dup
+       228: invokespecial #161                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC."<init>":()V
+       231: invokestatic  #139                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V
+       234: aload_0
+       235: getstatic     #87                 // Field com/eliotlash/molang/variables/VariableFlavor.LUNAR:Lcom/eliotlash/molang/variables/VariableFlavor;
+       238: ldc           #11                 // String get_light_level
+       240: new           #52                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+       243: dup
+       244: invokespecial #159                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC."<init>":()V
+       247: invokestatic  #139                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;Lcom/eliotlash/molang/variables/VariableFlavor;Ljava/lang/String;Lcom/moonsworth/lunar/client/HHIICHROIRHHCIRCIIOCOOHICCRIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;)V
+       250: return
+
+  public com.moonsworth.lunar.client.CCIHRCIHIIRIRCCRORROORHRRRICCC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO OCHCOIRRCRCOHICICORHHRICOCICIH();
+    Code:
+         0: aload_0
+         1: getfield      #92                 // Field CROOROOOOHCICOHRCROIIRIIORCHRI:Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+         4: areturn
+
+  public void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.CCIHRCIHIIRIRCCRORROORHRRRICCC.OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #92                 // Field CROOROOOOHCICOHRCROIIRIIORCHRI:Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+         5: return
+
+  public void setLivingAnimations(java.lang.Object, java.lang.Integer, software.bernie.geckolib3.core.event.predicate.AnimationEvent);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #79                 // class software/bernie/geckolib3/core/IAnimatable
+         5: aload_2
+         6: aload_3
+         7: invokevirtual #143                // Method CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Lsoftware/bernie/geckolib3/core/IAnimatable;Ljava/lang/Integer;Lsoftware/bernie/geckolib3/core/event/predicate/AnimationEvent;)V
+        10: return
+
+  private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+    Code:
+         0: aload_0
+         1: getfield      #97                 // Field IOOROIROOIOIIICHHRCCRORIIRRCRO:Lsoftware/bernie/geckolib3/core/processor/AnimationProcessor;
+         4: invokevirtual #198                // Method software/bernie/geckolib3/core/processor/AnimationProcessor.clearModelRendererList:()V
+         7: aload_1
+         8: getfield      #105                // Field com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CHIRROROOHRRCIRROIHCROCOOOOOIO:Ljava/util/List;
+        11: invokeinterface #210,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        16: astore_2
+        17: aload_2
+        18: invokeinterface #207,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        23: ifeq          44
+        26: aload_2
+        27: invokeinterface #208,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        32: checkcast     #49                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+        35: astore_3
+        36: aload_0
+        37: aload_3
+        38: invokevirtual #145                // Method OOCOIOIHCHOOHHROIHHRIRHIOCCOHO:(Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V
+        41: goto          17
+        44: aload_0
+        45: aload_1
+        46: putfield      #96                 // Field IIOOORORHOOORCHOIIRHRORCOIHCRH:Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        49: return
+
+  private boolean OOCOIOIHCHOOHHROIHHRIRHIOCCOHO(com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.ICOIIRIRRICCHHCCHRIHCHIROCOOHO.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #96                 // Field IIOOORORHOOORCHOIIRHRORCOIHCRH:Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+         5: invokevirtual #178                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+         8: ifne          15
+        11: iconst_1
+        12: goto          16
+        15: iconst_0
+        16: ireturn
+
+  private static software.bernie.geckolib3.core.builder.Animation CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(java.lang.String, com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokevirtual #129                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IICIHCHIOCHROIIIHROIIRRCHRRORC:(Ljava/lang/String;)Lsoftware/bernie/geckolib3/core/builder/Animation;
+         5: areturn
+
+  private static com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC OIHIOOCCCHCCROOIHIRCOIIRRRHRCC(java.lang.Integer);
+    Code:
+         0: new           #45                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+         3: dup
+         4: invokespecial #150                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC$CIOOHHCHIIHOOIIRRIIHHRCOICOIOC."<init>":()V
+         7: areturn
+
+  private void CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(software.bernie.geckolib3.core.IAnimatable, java.lang.Integer, com.eliotlash.molang.variables.ExecutionContext);
+    Code:
+         0: aload_0
+         1: getfield      #97                 // Field IOOROIROOIOIIICHHRCCRORIIRRCRO:Lsoftware/bernie/geckolib3/core/processor/AnimationProcessor;
+         4: invokevirtual #199                // Method software/bernie/geckolib3/core/processor/AnimationProcessor.getModelRendererList:()Ljava/util/List;
+         7: invokeinterface #209,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        12: ifne          180
+        15: new           #42                 // class com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO
+        18: dup
+        19: aload_1
+        20: checkcast     #36                 // class com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI
+        23: fconst_0
+        24: fconst_0
+        25: fconst_0
+        26: iconst_0
+        27: invokestatic  #182                // Method java/util/Collections.emptyList:()Ljava/util/List;
+        30: aload_0
+        31: getfield      #92                 // Field CROOROOOOHCICOHRCROIIRIIORCHRI:Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+        34: invokespecial #133                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CRIHCRIRROOHHOHCCHOCIICHHIRRHR/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO."<init>":(Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI;FFFZLjava/util/List;Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;)V
+        37: astore        4
+        39: aload_0
+        40: getfield      #92                 // Field CROOROOOOHCICOHRCROIIRIIORCHRI:Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+        43: invokevirtual #124                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOOICRRCHCCHCICOCICHHOCRORCRCC:()Ljava/util/Optional;
+        46: aconst_null
+        47: invokevirtual #192                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        50: checkcast     #33                 // class com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+        53: invokestatic  #130                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CRRRHIIOROHIIOHRHHHRHOHIHCROHC:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;)V
+        56: aload         4
+        58: aload_0
+        59: getfield      #95                 // Field HOIRRCIOOOCCOHIHHIOCCCCHCIIRHH:D
+        62: putfield      #108                // Field software/bernie/geckolib3/core/event/predicate/AnimationEvent.animationTick:D
+        65: aload_0
+        66: getfield      #97                 // Field IOOROIROOIOIIICHHRCCRORIIRRCRO:Lsoftware/bernie/geckolib3/core/processor/AnimationProcessor;
+        69: aload         4
+        71: invokevirtual #195                // Method software/bernie/geckolib3/core/event/predicate/AnimationEvent.getAnimatable:()Lsoftware/bernie/geckolib3/core/IAnimatable;
+        74: aload_0
+        75: getfield      #95                 // Field HOIRRCIOOOCCOHIHHIOCCCCHCIIRHH:D
+        78: invokevirtual #200                // Method software/bernie/geckolib3/core/processor/AnimationProcessor.preAnimationSetup:(Lsoftware/bernie/geckolib3/core/IAnimatable;D)V
+        81: invokestatic  #174                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        84: invokevirtual #127                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;
+        87: invokevirtual #170                // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.RHRHCIRIICHOHRCOCCCIHRORCCCHHR:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RHRIIIOICIOOICOHOIHHIIRORHORIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+        90: invokevirtual #172                // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RHRIIIOICIOOICOHOIHHIIRORHORIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.COHCROOROHIIHOIHIRCCOCIICIRORR:()Z
+        93: ifeq          156
+        96: aload_0
+        97: getfield      #92                 // Field CROOROOOOHCICOHRCROIIRIIORCHRI:Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+       100: invokevirtual #124                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOOICRRCHCCHCICOCICHHOCRORCRCC:()Ljava/util/Optional;
+       103: invokevirtual #190                // Method java/util/Optional.isPresent:()Z
+       106: ifeq          156
+       109: aload_1
+       110: instanceof    #36                 // class com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI
+       113: ifeq          156
+       116: aload_1
+       117: checkcast     #36                 // class com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI
+       120: astore        5
+       122: invokestatic  #174                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+       125: invokevirtual #127                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;
+       128: invokevirtual #170                // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.RHRHCIRIICHOHRCOCCCIHRORCCCHHR:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RHRIIIOICIOOICOHOIHHIIRORHORIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+       131: aload         5
+       133: invokevirtual #121                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/HRIIORRRCCIIHRRIOHOHHIHROCIOHI.getName:()Ljava/lang/String;
+       136: aload_0
+       137: aload_0
+       138: getfield      #92                 // Field CROOROOOOHCICOHRCROIIRIIORCHRI:Lcom/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+       141: invokevirtual #124                // Method com/moonsworth/lunar/client/CCIHRCIHIIRIRCCRORROORHRRRICCC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.OOOICRRCHCCHCICOCICHHOCRORCRCC:()Ljava/util/Optional;
+       144: invokevirtual #187                // Method java/util/Optional.get:()Ljava/lang/Object;
+       147: checkcast     #35                 // class com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC
+       150: invokevirtual #147                // Method RRRHHRIRCHOHIRORRCRCHIROOHCHRO:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/RRHICHRIRRRCORIIIOICHIOIROCCRO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC;)Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+       153: invokevirtual #171                // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RHRIIIOICIOOICOHOIHHIIRORHORIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC:(Ljava/lang/String;Lcom/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOOIOHCCCRHHIIRHHIORRIOIRORICO/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;)V
+       156: aload_0
+       157: getfield      #97                 // Field IOOROIROOIOIIICHHRCCRORIIRRCRO:Lsoftware/bernie/geckolib3/core/processor/AnimationProcessor;
+       160: aload_1
+       161: aload_2
+       162: aload_0
+       163: getfield      #95                 // Field HOIRRCIOOOCCOHIHHIOCCCCHCIIRHH:D
+       166: aload         4
+       168: aload_3
+       169: invokevirtual #117                // Method com/eliotlash/molang/variables/ExecutionContext.getEvaluator:()Lcom/eliotlash/molang/ast/Evaluator;
+       172: aload_3
+       173: aload_0
+       174: getfield      #98                 // Field RIIIORHCOHIRIOOIOROCHHRCOICHCO:Z
+       177: invokevirtual #202                // Method software/bernie/geckolib3/core/processor/AnimationProcessor.tickAnimation:(Lsoftware/bernie/geckolib3/core/IAnimatable;Ljava/lang/Integer;DLsoftware/bernie/geckolib3/core/event/predicate/AnimationEvent;Lcom/eliotlash/molang/ast/Evaluator;Lcom/eliotlash/molang/variables/ExecutionContext;Z)V
+       180: return
+
+  static {};
+    Code:
+         0: invokestatic  #114                // Method com/eliotlash/molang/ast/Evaluator.getGlobalEvaluator:()Lcom/eliotlash/molang/ast/Evaluator;
+         3: new           #29                 // class com/eliotlash/molang/variables/ExecutionContext
+         6: dup
+         7: invokestatic  #114                // Method com/eliotlash/molang/ast/Evaluator.getGlobalEvaluator:()Lcom/eliotlash/molang/ast/Evaluator;
+        10: invokespecial #116                // Method com/eliotlash/molang/variables/ExecutionContext."<init>":(Lcom/eliotlash/molang/ast/Evaluator;)V
+        13: invokevirtual #115                // Method com/eliotlash/molang/ast/Evaluator.setExecutionContext:(Lcom/eliotlash/molang/variables/ExecutionContext;)V
+        16: return
+}
+public class com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC implements com.moonsworth.lunar.client.HHIICHROIRHHCIRCIIOCOOHICCRIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HRIIORRRCCIIHRRIOHOHHIHROCIOHI {
+  public com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OOOIOHCCCRHHIIRHHIORRIOIRORICO.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC();
+    Code:
+         0: aload_0
+         1: invokespecial #15                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public boolean HRIIHIRIRHRHCRRHOIIRRRRCIRHRHH(int);
+    Code:
+         0: iload_1
+         1: iconst_2
+         2: if_icmpne     9
+         5: iconst_1
+         6: goto          10
+         9: iconst_0
+        10: ireturn
+
+  public boolean RHCICIHCRHOOHCHOIHIIHRCOOHIIIO(int);
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public static double call(double, double);
+    Code:
+         0: invokestatic  #13                 // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHIRIHOCRHCHCHCICHHHOOCOHOHCCO:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+         3: ifnull        55
+         6: invokestatic  #14                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.HIRRCRCOOCOCCIIHOOIOCCIICIRROO:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+         9: ifnull        55
+        12: dload_0
+        13: invokestatic  #12                 // Method com/eliotlash/molang/utils/MolangUtils.doubleToBoolean:(D)Z
+        16: istore        4
+        18: dload_2
+        19: invokestatic  #12                 // Method com/eliotlash/molang/utils/MolangUtils.doubleToBoolean:(D)Z
+        22: istore        5
+        24: invokestatic  #13                 // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HHIRIHOCRHCHCHCICHHHOOCOHOHCCO:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+        27: astore        6
+        29: invokestatic  #14                 // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.HIRRCRCOOCOCCIIHOOIOCCIICIRROO:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO;
+        32: aload         6
+        34: invokeinterface #17,  1           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.bridge$getBlockPos:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        39: invokeinterface #18,  1           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC.bridge$above:()Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;
+        44: iload         4
+        46: iload         5
+        48: invokeinterface #16,  4           // InterfaceMethod com/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/ICOIIRIRRICCHHCCHRIHCHIROCOOHO.bridge$getLightLevel:(Lcom/moonsworth/lunar/CRRRHIIOROHIIOHRHHHRHOHIHCROHC/ORRHOCCIOCCOHRHRRCRHRCROROCIOI/CRRRHIIOROHIIOHRHHHRHOHIHCROHC;ZZ)I
+        53: i2d
+        54: dreturn
+        55: ldc2_w        #10                 // double 15.0d
+        58: dreturn
+}
+public class com.eliotlash.molang.utils.MolangUtils {
+  public com.eliotlash.molang.utils.MolangUtils();
+    Code:
+         0: aload_0
+         1: invokespecial #4                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static float normalizeTime(long);
+    Code:
+         0: lload_0
+         1: l2f
+         2: ldc           #1                  // float 24000.0f
+         4: fdiv
+         5: freturn
+
+  public static float booleanToFloat(boolean);
+    Code:
+         0: iload_0
+         1: ifeq          8
+         4: fconst_1
+         5: goto          9
+         8: fconst_0
+         9: freturn
+
+  public static boolean doubleToBoolean(double);
+    Code:
+         0: dload_0
+         1: dconst_0
+         2: dcmpl
+         3: ifeq          10
+         6: iconst_1
+         7: goto          11
+        10: iconst_0
+        11: ireturn
+}

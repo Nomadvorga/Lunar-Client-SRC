@@ -1,0 +1,72 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/parrot_wings/parrot_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/parrot_wings/parrot_wings.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/parrot_wings/parrot_wings.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "15",
+        "states": [
+          {
+            "anim": "swim",
+            "plays_when": "q.is_swimming",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "16"
+          },
+          {
+            "anim": "ascend",
+            "plays_when": "q.is_flying",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "9"
+          },
+          {
+            "anim": "dive",
+            "plays_when": "q.local_y_velocity < -15 && q.is_elytra_flying",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "4"
+          },
+          {
+            "anim": "flight",
+            "plays_when": "q.is_elytra_flying",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "8"
+          },
+          {
+            "anim": "fall",
+            "plays_when": "q.local_y_velocity < -5",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "10"
+          },
+          {
+            "anim": "highspeed",
+            "plays_when": "(c.ground_speed_smoothed > 12)",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "9"
+          },
+          {
+            "anim": "crouch",
+            "plays_when": "q.is_crouching",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "16"
+          },
+          {
+            "anim": "afk",
+            "plays_when": "(c.afk_timer >= 10) || q.is_crouching",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "16"
+          },
+          {
+            "anim": "main",
+            "plays_when": "1",
+            "transition_easing": "easeOutSine",
+            "transition_ticks": "10"
+          }
+        ]
+      }
+    ]
+  }
+}

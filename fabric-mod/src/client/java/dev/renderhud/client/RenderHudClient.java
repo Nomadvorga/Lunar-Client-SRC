@@ -118,6 +118,7 @@ public final class RenderHudClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         instance = this;
+        dev.renderhud.cosmetics.render.CosmeticRenderRuntime.install();
         DeobfuscatedSettingsCatalog.install();
         HitboxClient.initialize();
         ChunkBordersRuntime.install(next -> {
@@ -340,6 +341,7 @@ public final class RenderHudClient implements ClientModInitializer {
         if (menus == null) menus = new MenuController(this);
         return menus;
     }
+    MenuController menuController() { return menus(); }
     public Screen newMainMenu() { return new LunarMenuScreen(menus(), true); }
     /** The menu key first opens Lunar's movement editor; MODS opens the tabbed browser from there. */
     public void openHudEditor() {

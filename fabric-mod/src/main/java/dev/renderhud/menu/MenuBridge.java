@@ -54,11 +54,18 @@ public final class MenuBridge {
         default void playHomeSound(String operation) { playClickSound(); }
         default void setAllowKeybinds(boolean allowed) {}
         default boolean openModBrowser() { return false; }
+        /** Local catalog/wardrobe support; independent from Lunar account authentication. */
+        default boolean localLockerAvailable() { return false; }
         default void closeHudSettings() {}
         /** Return null only when the local host does not implement this original provider. */
         default JsonElement webPayload(String name, String argument) { return null; }
         /** Arguments exclude provider/operation. Return false only when the operation is unhandled. */
         default boolean webAction(String provider, String operation, JsonArray args) { return false; }
+        /** Result-bearing original providers. Null means unhandled; JsonNull is a handled void call. */
+        default JsonElement webResult(String provider, String operation, JsonArray args) { return null; }
+        /** Original top-level callbacks, including native model previews; arguments retain their wire shape. */
+        default JsonElement webCommand(String method, JsonArray args) { return null; }
+        default void confirmWaypointDelete(JsonObject reference) { throw new UnsupportedOperationException("Waypoint deletion unavailable"); }
         default boolean modLoaded(String id) { return false; }
         default void openRealms() { throw new UnsupportedOperationException("Realms is unavailable"); }
         default void openModMenu() { throw new UnsupportedOperationException("Mod Menu is not installed"); }
@@ -90,8 +97,12 @@ public final class MenuBridge {
     private JsonArray events = new JsonArray();
     private JsonObject uiState;
     private String route = "/home";
+    private String acknowledgedRoute;
+    private long routeAcknowledgements;
     private String overlay = "";
     private JsonObject overlayParams = object();
+    private JsonObject waypointState = object();
+    private boolean waypointFailure;
 
     public MenuBridge(Host host) {
         this.host = Objects.requireNonNull(host);
@@ -122,12 +133,15 @@ public final class MenuBridge {
         JsonArray args = new JsonArray();
         values.forEach(args::add);
         if ((method.equals("requestPayload") || method.equals("unregisterPayload")) && args.size() == 1) args.add("");
-        if (Set.of("setAllowKeybinds", "setPickingColor").contains(method) && args.size() == 1)
+        if (Set.of("setAllowKeybinds", "setPickingColor", "setHighlightingEnabled", "setToggleButtonHoveredState",
+                "forceHighlightCosmetic", "selectCosmetic").contains(method) && args.size() == 1)
             nativeScalar(args, 0);
+        if (method.equals("setHoveredModel") && !args.isEmpty() && "null".equals(args.get(0).getAsString()))
+            args.set(0, JsonNull.INSTANCE);
         String provider = method;
         int offset = 0;
         if (method.equals("invoke") && args.size() >= 2) { provider = values.getFirst(); offset = 1; }
-        if (args.size() > offset) {
+        if (args.size() > offset && !args.get(offset).isJsonNull()) {
             String operation = args.get(offset).getAsString();
             if (provider.equals("uiState") && operation.equals("setWindowState"))
                 for (int i = offset + 2; i < args.size(); i++) nativeScalar(args, i);
@@ -135,6 +149,12 @@ public final class MenuBridge {
                     || provider.equals("settings") && operation.equals("setAdvancedMode")
                     || provider.equals("homeTheme") && operation.equals("setBalloonHighscore"))
                 if (args.size() > offset + 1) nativeScalar(args, offset + 1);
+            if (provider.equals("cosmetics")) {
+                if (Set.of("toggleCosmetic", "requestData", "setCosmeticFavorite", "updateCosmeticOption").contains(operation)
+                        && args.size() > offset + 1) nativeScalar(args, offset + 1);
+                if (Set.of("setCosmeticFavorite", "previewCosmetics").contains(operation)
+                        && args.size() > offset + 2) nativeScalar(args, offset + 2);
+            }
         }
         JsonElement result = dispatch(method, args);
         return result.isJsonNull() ? null : result.isJsonPrimitive() && result.getAsJsonPrimitive().isString()
@@ -165,7 +185,9 @@ public final class MenuBridge {
     /** Inject as window.renderhudBridgeBootstrap before loading bridge.js and the original bundle. */
     public JsonObject bootstrap() {
         JsonArray payloads = new JsonArray();
-        for (String name : MenuPayloads.PROVIDERS) payloads.add(object("name", name, "argument", "", "payload", payload(name, "")));
+        var providers = new java.util.LinkedHashSet<>(MenuPayloads.PROVIDERS);
+        if (host.localLockerAvailable()) providers.addAll(WebCosmetics.PROVIDERS);
+        for (String name : providers) payloads.add(object("name", name, "argument", "", "payload", payload(name, "")));
         for (String name : List.of("hudModProperty", "hudModMetadata")) payloads.add(object("name", name, "argument", "fps", "payload", payload(name, "fps")));
         return object("protocol", 1, "route", route, "state", routeState(), "overlay",
                 overlay.isEmpty() ? null : object("overlay", overlay, "state", true, "params", overlayParams.deepCopy()),
@@ -205,11 +227,36 @@ public final class MenuBridge {
         return drained;
     }
 
+    /** The original model widget waits for this event before loading its native .imgsrc. */
+    public void gameTexture(String id, boolean ready) {
+        if (id == null || !id.matches("[A-Za-z0-9_-]{1,256}")) throw new IllegalArgumentException("Invalid native image source identifier");
+        emit("gameTexture", object("id", id, "ready", ready));
+    }
+
     /** Parent-initiated navigation, e.g. opening this screen from a game keybind. */
     public void showHome() { navigate("/home"); }
 
     /** DriverRoute /language replaces the vanilla language options screen. */
     public void showLanguage() { navigate("/language"); }
+    public void showLocker() { navigate("/locker"); }
+    public void showMarkerWheel() { navigate("/marker_wheel"); }
+    public void unmountStandaloneRoute() { navigate("/"); }
+    public void showNavigator(boolean enabled) {
+        waypointFailure = false;
+        waypointState = object("enabled", enabled, "locked", true);
+        navigate("/navigator");
+    }
+    public void showWaypoint(JsonObject reference, JsonObject location) {
+        waypointFailure = false;
+        waypointState = object();
+        if (reference != null) waypointState.add("waypoint", reference.deepCopy());
+        if (location != null) waypointState.add("location", location.deepCopy());
+        navigate("/configure_waypoint");
+    }
+    /** The original standalone form retains useState until its route actually unmounts. */
+    public void resetWaypointRoute() { navigate("/"); }
+    public String acknowledgedRoute() { return acknowledgedRoute; }
+    public long routeAcknowledgements() { return routeAcknowledgements; }
 
     /** Original reusable ca/Fn settings GUI; the adapter supplies the imported module categories. */
     public void showModBrowser() {
@@ -262,6 +309,7 @@ public final class MenuBridge {
             if (settings) finishSettings();
             return true;
         }
+        if (route.equals("/navigator") || route.equals("/configure_waypoint")) return false;
         if (host.isMainMenu()) {
             if (!route.equals("/home")) showHome();
             return true;
@@ -300,6 +348,8 @@ public final class MenuBridge {
                 if (!ROUTES.contains(next)) throw unavailable("This route is unavailable");
                 // Router acknowledgement, not another route event (prevents navigation feedback loops).
                 route = next;
+                acknowledgedRoute = next;
+                routeAcknowledgements++;
             }
             case "setActiveOverlay" -> {
                 arity(args, 1);
@@ -330,7 +380,10 @@ public final class MenuBridge {
                 if (args.isEmpty() || args.size() > 2) throw invalid("Expected URI and optional initiator");
                 openUri(string(args, 0));
             }
-            default -> { return provider(method, args); }
+            default -> {
+                JsonElement command = host.webCommand(method, args.deepCopy());
+                return command != null ? command : provider(method, args);
+            }
         }
         return JsonNull.INSTANCE;
     }
@@ -340,6 +393,23 @@ public final class MenuBridge {
         String operation = string(args, 0);
         JsonArray values = args.deepCopy();
         values.remove(0);
+        if (provider.equals("waypoints") && operation.equals("confirmDelete")) {
+            arity(values, 1); host.confirmWaypointDelete(parse(string(values, 0)).getAsJsonObject());
+            return JsonNull.INSTANCE;
+        }
+        JsonElement supplied;
+        try { supplied = host.webResult(provider, operation, values.deepCopy()); }
+        catch (RuntimeException failure) {
+            if (provider.equals("waypoints") && operation.equals("addWaypoint")) waypointFailure = true;
+            throw failure;
+        }
+        if (supplied != null) {
+            waypointFailure = false;
+            refresh();
+            if (provider.equals("waypointModImport") && operation.equals("searchForWaypoints"))
+                for (JsonElement result : supplied.getAsJsonArray()) emit("waypoints:searchResult", result);
+            return supplied.deepCopy();
+        }
         if (host.webAction(provider, operation, values.deepCopy())) {
             refresh();
             if (provider.equals("settings")) publishOptionUpdate(operation, values);
@@ -546,6 +616,10 @@ public final class MenuBridge {
             case "gui.components.btnOptions" -> screen("SETTINGS");
             case "gui.components.btnRealms" -> screen("REALMS");
             case "gui.components.btnLanguage" -> { host.playClickSound(); navigate("/language"); }
+            case "gui.components.btnLocker" -> {
+                if (!host.localLockerAvailable()) throw unavailable("Local cosmetics are unavailable");
+                host.playClickSound(); showLocker();
+            }
             case "gui.components.btnMenu" -> {
                 host.playClickSound();
                 if (!host.openModBrowser()) showModBrowser();
@@ -563,6 +637,12 @@ public final class MenuBridge {
     /** setScreen: NULL on the title screen re-shows home; others play the click sound, then open the vanilla screen. */
     private void screen(String name) {
         if (name.equals("NULL")) {
+            if (route.equals("/navigator") || route.equals("/configure_waypoint")) {
+                // Original standalone editor sends NULL immediately after its save request.
+                // Keep the draft mounted if native validation rejected that save.
+                if (waypointFailure) { waypointFailure = false; return; }
+                host.closeGui(); return;
+            }
             if (host.isMainMenu()) navigate("/home"); else host.closeGui();
             return;
         }
@@ -584,7 +664,12 @@ public final class MenuBridge {
         emit("route", object("route", route, "state", routeState()));
     }
 
-    private JsonObject routeState() { return object("isMainMenu", host.isMainMenu(), "streaming", false, "creative", false); }
+    private JsonObject routeState() {
+        JsonObject state = object("isMainMenu", host.isMainMenu(), "streaming", false, "creative", false);
+        if (route.equals("/navigator") || route.equals("/configure_waypoint"))
+            waypointState.entrySet().forEach(entry -> state.add(entry.getKey(), entry.getValue().deepCopy()));
+        return state;
+    }
 
     private void showOverlay(String id, JsonObject params) {
         if (!overlay.isEmpty() && !overlay.equals(id)) hideOverlay();

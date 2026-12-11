@@ -1,0 +1,28 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/bear_wings/bear_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/bear_wings/bear_wings.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/bear_wings/bear_wings.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "wings_controller",
+        "states": [
+          {
+            "anim": "moving",
+            "plays_when": "q.is_moving && !q.is_in_water || q.is_flying",
+            "transition_easing": "easeInOutSine"
+          },
+          {
+            "anim": "idle",
+            "plays_when": "1",
+            "transition_easing": "easeInOutSine",
+            "default_transition_ticks": 8
+          }
+        ]
+      }
+    ]
+  }
+}

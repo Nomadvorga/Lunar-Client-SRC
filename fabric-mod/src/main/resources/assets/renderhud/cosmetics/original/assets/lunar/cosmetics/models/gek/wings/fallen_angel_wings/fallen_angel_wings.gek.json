@@ -1,0 +1,48 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/fallen_angel_wings/fallen_angel_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/fallen_angel_wings/fallen_angel_wings.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/fallen_angel_wings/fallen_angel_wings.anim.json",
+  "cosmetic_options": [
+    {
+      "type": "float",
+      "id": "Size",
+      "molang_query": "option.size",
+      "default": 3,
+      "min": 2,
+      "max": 5
+    }
+  ],
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "15",
+        "states": [
+          {
+            "anim": "glide",
+            "plays_when": "q.is_elytra_flying || q.is_swimming",
+            "transition_easing": "easeOutSine"
+          },
+          {
+            "anim": "flying",
+            "plays_when": "q.is_flying",
+            "transition_easing": "easeOutExpo"
+          },
+          {
+            "anim": "moving",
+            "plays_when": "q.absolute_speed > 2",
+            "transition_easing": "easeOutExpo"
+          },
+          {
+            "anim": "idle",
+            "plays_when": "1",
+            "transition_easing": "easeOutSine"
+          }
+        ]
+      }
+    ]
+  }
+}

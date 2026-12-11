@@ -1,0 +1,37 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/cherub_wings/cherub_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/cherub_wings/textures/white.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/cherub_wings/cherub_wings.anim.json",
+  "animated_texture": false,
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "8",
+        "states": [
+          {
+            "anim": "elytra",
+            "plays_when": "q.is_elytra_flying",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "5"
+          },
+          {
+            "anim": "flight",
+            "plays_when": "q.is_flying",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "10"
+          },
+          {
+            "anim": "main2",
+            "plays_when": "1",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "10"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -113,6 +113,7 @@ public final class InventoryPackRuntime {
         try { config.load(); }
         catch (IOException failure) { LOGGER.error("Cannot read {}; using memory defaults and preserving the file", config.path(), failure); }
         inventory.initialize(inventoryHost);
+        dev.renderhud.inventorypack.settings.InventoryProfileColors.install(inventory);
         packs.initialize();
         try { inventory.lifecycle().loadConfiguration(config.profile(InventoryMod.ID)); }
         catch (RuntimeException failure) { protectProfile(InventoryMod.ID, failure); }

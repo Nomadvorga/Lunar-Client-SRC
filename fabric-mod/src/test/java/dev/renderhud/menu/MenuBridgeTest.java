@@ -19,6 +19,24 @@ class MenuBridgeTest {
 
     @BeforeEach void setUp() { host = new TestHost(); bridge = new MenuBridge(host); }
 
+    @Test void localLockerBootstrapIncludesAllOriginalWardrobeSubscriptionsExactlyOnce() {
+        host.localLocker = true;
+        var names = bridge.bootstrap().getAsJsonArray("payloads").asList().stream()
+                .map(value -> value.getAsJsonObject().get("name").getAsString()).toList();
+        for (String provider : WebCosmetics.PROVIDERS)
+            assertEquals(1, names.stream().filter(provider::equals).count(), provider);
+    }
+
+    @Test void nativeModelReadinessUsesTheOriginalEventAndRejectsInvalidSourceNames() {
+        bridge.gameTexture("COSMETIC_MANNEQUIN_5650", true);
+        assertEquals(object("id", "COSMETIC_MANNEQUIN_5650", "ready", true), event(bridge.drainEvents(), "gameTexture"));
+        bridge.gameTexture("COSMETIC_MANNEQUIN_5650", false);
+        assertFalse(event(bridge.drainEvents(), "gameTexture").getAsJsonObject().get("ready").getAsBoolean());
+        for (String id : List.of("../outside", "a\nb", "", "a".repeat(257)))
+            assertThrows(IllegalArgumentException.class, () -> bridge.gameTexture(id, true));
+        assertTrue(bridge.drainEvents().isEmpty());
+    }
+
     @Test void originalHomeButtonsReachGameHost() {
         JsonArray buttons = payload("homeButtons", "").getAsJsonObject().getAsJsonArray("buttons");
         assertEquals(3, buttons.size());
@@ -67,6 +85,65 @@ class MenuBridgeTest {
         assertEquals("topRight", notification.get("anchor").getAsString());
         assertEquals(2500, notification.get("durationMs").getAsInt());
         assertFalse(notification.has("type"));
+    }
+
+    @Test void localLockerUsesOriginalHomeButtonAndRouteWithoutAccountServices() {
+        assertError(call("onClick", "gui.components.btnLocker"), "unavailable");
+        bridge.drainEvents();
+        host.localLocker = true;
+        var buttons = payload("homeNavigation", "").getAsJsonArray();
+        var locker = buttons.get(1).getAsJsonObject();
+        assertEquals("gui.components.btnLocker", locker.get("id").getAsString());
+        assertEquals("icons/mainmenu/cosmetics.svg", locker.get("icon").getAsString());
+        call("onClick", "gui.components.btnLocker");
+        assertEquals("/locker", bridge.route());
+        assertEquals("/locker", event(bridge.drainEvents(), "route").getAsJsonObject().get("route").getAsString());
+        assertTrue(host.actions.isEmpty());
+        assertFalse(payload("accounts", "").getAsJsonObject().get("available").getAsBoolean());
+        call("setScreen", "NULL");
+        assertEquals("/home", bridge.route());
+    }
+
+    @Test void cosmeticJniRestoresIdAndBooleanSlotsWhileKeepingMetadataStrings() {
+        var received = new java.util.ArrayList<JsonArray>();
+        host.webResult = (provider, operation, args) -> {
+            assertEquals("cosmetics", provider);
+            received.add(args.deepCopy());
+            return com.google.gson.JsonNull.INSTANCE;
+        };
+        bridge.dispatchNative("cosmetics", List.of("toggleCosmetic", "5650"));
+        bridge.dispatchNative("invoke", List.of("cosmetics", "setCosmeticFavorite", "5650", "true"));
+        bridge.dispatchNative("cosmetics", List.of("previewCosmetics", "{\"active\":[],\"preview\":{\"id\":5650}}", "false"));
+        bridge.dispatchNative("invoke", List.of("cosmetics", "updateCosmeticOption", "5650", "label", "123"));
+        assertTrue(received.get(0).get(0).getAsJsonPrimitive().isNumber());
+        assertEquals(5650, received.get(0).get(0).getAsInt());
+        assertTrue(received.get(1).get(0).getAsJsonPrimitive().isNumber());
+        assertTrue(received.get(1).get(1).getAsJsonPrimitive().isBoolean());
+        assertTrue(received.get(2).get(0).getAsJsonPrimitive().isString());
+        assertTrue(received.get(2).get(1).getAsJsonPrimitive().isBoolean());
+        assertFalse(received.get(2).get(1).getAsBoolean());
+        assertTrue(received.get(3).get(0).getAsJsonPrimitive().isNumber());
+        assertTrue(received.get(3).get(2).getAsJsonPrimitive().isString());
+        assertEquals("123", received.get(3).get(2).getAsString());
+    }
+
+    @Test void originalModelCallbacksReachHostWithoutProviderArgumentRemoval() {
+        var calls = new java.util.LinkedHashMap<String, JsonArray>();
+        host.webCommand = (method, args) -> {
+            calls.put(method, args.deepCopy());
+            return com.google.gson.JsonNull.INSTANCE;
+        };
+        bridge.dispatchNative("addModel", List.of("[{\"id\":\"5650\",\"type\":\"PLAYER\"}]"));
+        bridge.dispatchNative("setHighlightingEnabled", List.of("true"));
+        bridge.dispatchNative("forceHighlightCosmetic", List.of("5650"));
+        bridge.dispatchNative("setHoveredModel", List.of("5650", "{\"x\":1,\"y\":2}"));
+        assertEquals("[{\"id\":\"5650\",\"type\":\"PLAYER\"}]", calls.get("addModel").get(0).getAsString());
+        assertTrue(calls.get("setHighlightingEnabled").get(0).getAsJsonPrimitive().isBoolean());
+        assertTrue(calls.get("forceHighlightCosmetic").get(0).getAsJsonPrimitive().isNumber());
+        assertTrue(calls.get("setHoveredModel").get(0).getAsJsonPrimitive().isString());
+        assertEquals("5650", calls.get("setHoveredModel").get(0).getAsString());
+        bridge.dispatchNative("setHoveredModel", List.of("null", "null"));
+        assertTrue(calls.get("setHoveredModel").get(0).isJsonNull());
     }
 
     @Test void quickNavigationIsUnsetSoDefaultPinnedApplies() {

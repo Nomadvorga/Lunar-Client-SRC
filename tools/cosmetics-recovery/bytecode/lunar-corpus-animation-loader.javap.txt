@@ -1,0 +1,813 @@
+public class com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC {
+  public com.moonsworth.lunar.client.CRHICOOOCRHRIIHHOHHCRHICHIHROC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.OHICCRROROHOORIOHHOIHIHHIRCOHC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOOHHCHIIHOOIIRRIIHHRCOICOIOC();
+    Code:
+         0: aload_0
+         1: invokespecial #130                // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static java.util.Set<java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement>> COCICIOHOOIIHHHIRCHORHIIHOHRIR(com.google.gson.JsonObject);
+    Code:
+         0: aload_0
+         1: ldc           #8                  // String animations
+         3: invokevirtual #99                 // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+         6: invokestatic  #106                // Method COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+         9: areturn
+
+  public static java.util.List<java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement>> OIHIOOCCCHCCROOIHIRCOIIRRRHRCC(com.google.gson.JsonObject);
+    Code:
+         0: aload_0
+         1: ldc           #9                  // String bones
+         3: invokevirtual #99                 // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+         6: astore_1
+         7: aload_1
+         8: ifnonnull     21
+        11: new           #50                 // class java/util/ArrayList
+        14: dup
+        15: invokespecial #136                // Method java/util/ArrayList."<init>":()V
+        18: goto          32
+        21: new           #50                 // class java/util/ArrayList
+        24: dup
+        25: aload_1
+        26: invokestatic  #106                // Method COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+        29: invokespecial #137                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+        32: areturn
+
+  public static java.util.Set<java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement>> HHHIHHHCCHIORIOORIHOICHOORCOOR(com.google.gson.JsonObject);
+    Code:
+         0: aload_0
+         1: ldc           #16                 // String rotation
+         3: invokevirtual #100                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+         6: ifne          13
+         9: invokestatic  #83                 // Method com/google/common/collect/ImmutableSet.of:()Lcom/google/common/collect/ImmutableSet;
+        12: areturn
+        13: aload_0
+        14: ldc           #16                 // String rotation
+        16: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        19: astore_1
+        20: aload_1
+        21: invokevirtual #94                 // Method com/google/gson/JsonElement.isJsonArray:()Z
+        24: ifeq          44
+        27: new           #49                 // class java/util/AbstractMap$SimpleEntry
+        30: dup
+        31: ldc           #2                  // String 0
+        33: aload_1
+        34: invokevirtual #90                 // Method com/google/gson/JsonElement.getAsJsonArray:()Lcom/google/gson/JsonArray;
+        37: invokespecial #135                // Method java/util/AbstractMap$SimpleEntry."<init>":(Ljava/lang/Object;Ljava/lang/Object;)V
+        40: invokestatic  #84                 // Method com/google/common/collect/ImmutableSet.of:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableSet;
+        43: areturn
+        44: aload_1
+        45: invokevirtual #95                 // Method com/google/gson/JsonElement.isJsonPrimitive:()Z
+        48: ifeq          104
+        51: aload_1
+        52: invokevirtual #92                 // Method com/google/gson/JsonElement.getAsJsonPrimitive:()Lcom/google/gson/JsonPrimitive;
+        55: astore_2
+        56: new           #23                 // class com/google/gson/Gson
+        59: dup
+        60: invokespecial #85                 // Method com/google/gson/Gson."<init>":()V
+        63: astore_3
+        64: aload_3
+        65: iconst_3
+        66: anewarray     #26                 // class com/google/gson/JsonPrimitive
+        69: dup
+        70: iconst_0
+        71: aload_2
+        72: aastore
+        73: dup
+        74: iconst_1
+        75: aload_2
+        76: aastore
+        77: dup
+        78: iconst_2
+        79: aload_2
+        80: aastore
+        81: invokestatic  #139                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+        84: invokevirtual #87                 // Method com/google/gson/Gson.toJsonTree:(Ljava/lang/Object;)Lcom/google/gson/JsonElement;
+        87: astore        4
+        89: new           #49                 // class java/util/AbstractMap$SimpleEntry
+        92: dup
+        93: ldc           #2                  // String 0
+        95: aload         4
+        97: invokespecial #135                // Method java/util/AbstractMap$SimpleEntry."<init>":(Ljava/lang/Object;Ljava/lang/Object;)V
+       100: invokestatic  #84                 // Method com/google/common/collect/ImmutableSet.of:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableSet;
+       103: areturn
+       104: aload_1
+       105: invokevirtual #91                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       108: invokestatic  #106                // Method COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+       111: areturn
+
+  public static java.util.Set<java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement>> RCRCIRCCHIIHOCCRRICHICCCRHRHIH(com.google.gson.JsonObject);
+    Code:
+         0: aload_0
+         1: ldc           #14                 // String position
+         3: invokevirtual #100                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+         6: ifne          13
+         9: invokestatic  #83                 // Method com/google/common/collect/ImmutableSet.of:()Lcom/google/common/collect/ImmutableSet;
+        12: areturn
+        13: aload_0
+        14: ldc           #14                 // String position
+        16: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        19: astore_1
+        20: aload_1
+        21: invokevirtual #94                 // Method com/google/gson/JsonElement.isJsonArray:()Z
+        24: ifeq          44
+        27: new           #49                 // class java/util/AbstractMap$SimpleEntry
+        30: dup
+        31: ldc           #2                  // String 0
+        33: aload_1
+        34: invokevirtual #90                 // Method com/google/gson/JsonElement.getAsJsonArray:()Lcom/google/gson/JsonArray;
+        37: invokespecial #135                // Method java/util/AbstractMap$SimpleEntry."<init>":(Ljava/lang/Object;Ljava/lang/Object;)V
+        40: invokestatic  #84                 // Method com/google/common/collect/ImmutableSet.of:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableSet;
+        43: areturn
+        44: aload_1
+        45: invokevirtual #95                 // Method com/google/gson/JsonElement.isJsonPrimitive:()Z
+        48: ifeq          104
+        51: aload_1
+        52: invokevirtual #92                 // Method com/google/gson/JsonElement.getAsJsonPrimitive:()Lcom/google/gson/JsonPrimitive;
+        55: astore_2
+        56: new           #23                 // class com/google/gson/Gson
+        59: dup
+        60: invokespecial #85                 // Method com/google/gson/Gson."<init>":()V
+        63: astore_3
+        64: aload_3
+        65: iconst_3
+        66: anewarray     #26                 // class com/google/gson/JsonPrimitive
+        69: dup
+        70: iconst_0
+        71: aload_2
+        72: aastore
+        73: dup
+        74: iconst_1
+        75: aload_2
+        76: aastore
+        77: dup
+        78: iconst_2
+        79: aload_2
+        80: aastore
+        81: invokestatic  #139                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+        84: invokevirtual #87                 // Method com/google/gson/Gson.toJsonTree:(Ljava/lang/Object;)Lcom/google/gson/JsonElement;
+        87: astore        4
+        89: new           #49                 // class java/util/AbstractMap$SimpleEntry
+        92: dup
+        93: ldc           #2                  // String 0
+        95: aload         4
+        97: invokespecial #135                // Method java/util/AbstractMap$SimpleEntry."<init>":(Ljava/lang/Object;Ljava/lang/Object;)V
+       100: invokestatic  #84                 // Method com/google/common/collect/ImmutableSet.of:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableSet;
+       103: areturn
+       104: aload_1
+       105: invokevirtual #91                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       108: invokestatic  #106                // Method COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+       111: areturn
+
+  public static java.util.Set<java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement>> CCHRCIIOCOOCHICHORRHRRORCHOIOH(com.google.gson.JsonObject);
+    Code:
+         0: aload_0
+         1: ldc           #17                 // String scale
+         3: invokevirtual #100                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+         6: ifne          13
+         9: invokestatic  #83                 // Method com/google/common/collect/ImmutableSet.of:()Lcom/google/common/collect/ImmutableSet;
+        12: areturn
+        13: aload_0
+        14: ldc           #17                 // String scale
+        16: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        19: astore_1
+        20: aload_1
+        21: invokevirtual #94                 // Method com/google/gson/JsonElement.isJsonArray:()Z
+        24: ifeq          44
+        27: new           #49                 // class java/util/AbstractMap$SimpleEntry
+        30: dup
+        31: ldc           #2                  // String 0
+        33: aload_1
+        34: invokevirtual #90                 // Method com/google/gson/JsonElement.getAsJsonArray:()Lcom/google/gson/JsonArray;
+        37: invokespecial #135                // Method java/util/AbstractMap$SimpleEntry."<init>":(Ljava/lang/Object;Ljava/lang/Object;)V
+        40: invokestatic  #84                 // Method com/google/common/collect/ImmutableSet.of:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableSet;
+        43: areturn
+        44: aload_1
+        45: invokevirtual #95                 // Method com/google/gson/JsonElement.isJsonPrimitive:()Z
+        48: ifeq          104
+        51: aload_1
+        52: invokevirtual #92                 // Method com/google/gson/JsonElement.getAsJsonPrimitive:()Lcom/google/gson/JsonPrimitive;
+        55: astore_2
+        56: new           #23                 // class com/google/gson/Gson
+        59: dup
+        60: invokespecial #85                 // Method com/google/gson/Gson."<init>":()V
+        63: astore_3
+        64: aload_3
+        65: iconst_3
+        66: anewarray     #26                 // class com/google/gson/JsonPrimitive
+        69: dup
+        70: iconst_0
+        71: aload_2
+        72: aastore
+        73: dup
+        74: iconst_1
+        75: aload_2
+        76: aastore
+        77: dup
+        78: iconst_2
+        79: aload_2
+        80: aastore
+        81: invokestatic  #139                // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+        84: invokevirtual #87                 // Method com/google/gson/Gson.toJsonTree:(Ljava/lang/Object;)Lcom/google/gson/JsonElement;
+        87: astore        4
+        89: new           #49                 // class java/util/AbstractMap$SimpleEntry
+        92: dup
+        93: ldc           #2                  // String 0
+        95: aload         4
+        97: invokespecial #135                // Method java/util/AbstractMap$SimpleEntry."<init>":(Ljava/lang/Object;Ljava/lang/Object;)V
+       100: invokestatic  #84                 // Method com/google/common/collect/ImmutableSet.of:(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableSet;
+       103: areturn
+       104: aload_1
+       105: invokevirtual #91                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       108: invokestatic  #106                // Method COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+       111: areturn
+
+  public static java.util.ArrayList<java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement>> IROOICRHIOHHCHCHOCCRCROCRRCOHR(com.google.gson.JsonObject);
+    Code:
+         0: aload_0
+         1: ldc           #18                 // String sound_effects
+         3: invokevirtual #99                 // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+         6: astore_1
+         7: aload_1
+         8: ifnonnull     21
+        11: new           #50                 // class java/util/ArrayList
+        14: dup
+        15: invokespecial #136                // Method java/util/ArrayList."<init>":()V
+        18: goto          32
+        21: new           #50                 // class java/util/ArrayList
+        24: dup
+        25: aload_1
+        26: invokestatic  #106                // Method COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+        29: invokespecial #137                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+        32: areturn
+
+  public static java.util.ArrayList<java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement>> IHIHROICRRHCROCIIIOOHIIHICORIH(com.google.gson.JsonObject);
+    Code:
+         0: aload_0
+         1: ldc           #13                 // String particle_effects
+         3: invokevirtual #99                 // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+         6: astore_1
+         7: aload_1
+         8: ifnonnull     21
+        11: new           #50                 // class java/util/ArrayList
+        14: dup
+        15: invokespecial #136                // Method java/util/ArrayList."<init>":()V
+        18: goto          32
+        21: new           #50                 // class java/util/ArrayList
+        24: dup
+        25: aload_1
+        26: invokestatic  #106                // Method COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+        29: invokespecial #137                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+        32: areturn
+
+  public static java.util.ArrayList<java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement>> ORHHHIOORROROCCHCIRHHCIHHHIHRC(com.google.gson.JsonObject);
+    Code:
+         0: aload_0
+         1: ldc           #19                 // String timeline
+         3: invokevirtual #99                 // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+         6: astore_1
+         7: aload_1
+         8: ifnonnull     21
+        11: new           #50                 // class java/util/ArrayList
+        14: dup
+        15: invokespecial #136                // Method java/util/ArrayList."<init>":()V
+        18: goto          32
+        21: new           #50                 // class java/util/ArrayList
+        24: dup
+        25: aload_1
+        26: invokestatic  #106                // Method COCRHOOHOCCIIRORRHHCRCHOHHCHCI:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+        29: invokespecial #137                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+        32: areturn
+
+  private static com.google.gson.JsonElement CRRRHIIOROHIIOHRHHHRHOHIHCROHC(java.util.Set<java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement>>, java.lang.String);
+    Code:
+         0: aload_0
+         1: invokeinterface #157,  1          // InterfaceMethod java/util/Set.stream:()Ljava/util/stream/Stream;
+         6: aload_1
+         7: invokedynamic #160,  0            // InvokeDynamic #0:test:(Ljava/lang/String;)Ljava/util/function/Predicate;
+        12: invokeinterface #158,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        17: invokeinterface #159,  1          // InterfaceMethod java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+        22: aload_1
+        23: invokedynamic #161,  0            // InvokeDynamic #1:get:(Ljava/lang/String;)Ljava/util/function/Supplier;
+        28: invokevirtual #140                // Method java/util/Optional.orElseThrow:(Ljava/util/function/Supplier;)Ljava/lang/Object;
+        31: checkcast     #56                 // class java/util/Map$Entry
+        34: invokeinterface #156,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        39: checkcast     #24                 // class com/google/gson/JsonElement
+        42: areturn
+
+  public static java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement> RRHICHRIRRRCORIIIOICHIOIROCCRO(com.google.gson.JsonObject, java.lang.String);
+    Code:
+         0: new           #49                 // class java/util/AbstractMap$SimpleEntry
+         3: dup
+         4: aload_1
+         5: aload_0
+         6: invokestatic  #105                // Method COCICIOHOOIIHHHIRCHORHIIHOHRIR:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+         9: aload_1
+        10: invokestatic  #108                // Method CRRRHIIOROHIIOHRHHHRHOHIHCROHC:(Ljava/util/Set;Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        13: invokespecial #135                // Method java/util/AbstractMap$SimpleEntry."<init>":(Ljava/lang/Object;Ljava/lang/Object;)V
+        16: areturn
+
+  public static java.util.Set<java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement>> COCRHOOHOCCIIRORRHHCRCHOHHCHCI(com.google.gson.JsonObject);
+    Code:
+         0: aload_0
+         1: invokevirtual #97                 // Method com/google/gson/JsonObject.entrySet:()Ljava/util/Set;
+         4: areturn
+
+  public static software.bernie.geckolib3.core.builder.Animation CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(java.util.Map$Entry<java.lang.String, com.google.gson.JsonElement>, com.moonsworth.lunar.CRRRHIIOROHIIOHRHHHRHOHIHCROHC.ORRHOCCIOCCOHRHRRCRHRCROROCIOI.HHHIHHHCCHIORIOORIHOICHOORCOOR);
+    Code:
+         0: new           #61                 // class software/bernie/geckolib3/core/builder/Animation
+         3: dup
+         4: invokespecial #142                // Method software/bernie/geckolib3/core/builder/Animation."<init>":()V
+         7: astore_2
+         8: aload_0
+         9: invokeinterface #156,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+        14: checkcast     #24                 // class com/google/gson/JsonElement
+        17: invokevirtual #91                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+        20: astore_3
+        21: aload_2
+        22: aload_0
+        23: invokeinterface #155,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+        28: checkcast     #43                 // class java/lang/String
+        31: putfield      #72                 // Field software/bernie/geckolib3/core/builder/Animation.animationName:Ljava/lang/String;
+        34: aload_3
+        35: ldc           #7                  // String animation_length
+        37: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        40: astore        4
+        42: aload_2
+        43: aload         4
+        45: ifnonnull     52
+        48: aconst_null
+        49: goto          63
+        52: aload         4
+        54: invokevirtual #89                 // Method com/google/gson/JsonElement.getAsDouble:()D
+        57: invokestatic  #102                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.IOOIRIRICCIHRCHRIRIROHIRHICROH:(D)D
+        60: invokestatic  #128                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        63: putfield      #71                 // Field software/bernie/geckolib3/core/builder/Animation.animationLength:Ljava/lang/Double;
+        66: aload_2
+        67: new           #36                 // class com/moonsworth/lunar/client/util/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC
+        70: dup
+        71: invokespecial #124                // Method com/moonsworth/lunar/client/util/ICOIIRIRRICCHHCCHRIHCHIROCOOHO/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC."<init>":()V
+        74: putfield      #73                 // Field software/bernie/geckolib3/core/builder/Animation.boneAnimations:Ljava/util/Map;
+        77: aload_3
+        78: ldc           #12                 // String loop
+        80: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+        83: astore        5
+        85: aload_2
+        86: aload         5
+        88: ifnull        103
+        91: aload         5
+        93: invokevirtual #88                 // Method com/google/gson/JsonElement.getAsBoolean:()Z
+        96: ifeq          103
+        99: iconst_1
+       100: goto          104
+       103: iconst_0
+       104: putfield      #75                 // Field software/bernie/geckolib3/core/builder/Animation.loop:Z
+       107: aload_3
+       108: invokestatic  #113                // Method IROOICRHIOHHCHCHOCCRCROCRRCOHR:(Lcom/google/gson/JsonObject;)Ljava/util/ArrayList;
+       111: astore        6
+       113: aload         6
+       115: ifnull        208
+       118: aload         6
+       120: invokevirtual #138                // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+       123: astore        7
+       125: aload         7
+       127: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       132: ifeq          208
+       135: aload         7
+       137: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       142: checkcast     #56                 // class java/util/Map$Entry
+       145: astore        8
+       147: aload_2
+       148: getfield      #77                 // Field software/bernie/geckolib3/core/builder/Animation.soundKeyFrames:Ljava/util/List;
+       151: new           #63                 // class software/bernie/geckolib3/core/keyframe/EventKeyFrame
+       154: dup
+       155: aload         8
+       157: invokeinterface #155,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       162: checkcast     #43                 // class java/lang/String
+       165: invokestatic  #127                // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+       168: ldc2_w        #66                 // double 20.0d
+       171: dmul
+       172: invokestatic  #128                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       175: aload         8
+       177: invokeinterface #156,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       182: checkcast     #24                 // class com/google/gson/JsonElement
+       185: invokevirtual #91                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       188: ldc           #10                 // String effect
+       190: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       193: invokevirtual #93                 // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+       196: invokespecial #144                // Method software/bernie/geckolib3/core/keyframe/EventKeyFrame."<init>":(Ljava/lang/Double;Ljava/lang/Object;)V
+       199: invokeinterface #151,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       204: pop
+       205: goto          125
+       208: aload_3
+       209: invokestatic  #112                // Method IHIHROICRRHCROCIIIOOHIIHICORIH:(Lcom/google/gson/JsonObject;)Ljava/util/ArrayList;
+       212: astore        7
+       214: aload         7
+       216: ifnull        375
+       219: aload         7
+       221: invokevirtual #138                // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+       224: astore        8
+       226: aload         8
+       228: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       233: ifeq          375
+       236: aload         8
+       238: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       243: checkcast     #56                 // class java/util/Map$Entry
+       246: astore        9
+       248: aload         9
+       250: invokeinterface #156,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       255: checkcast     #24                 // class com/google/gson/JsonElement
+       258: invokevirtual #91                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       261: astore        10
+       263: aload         10
+       265: ldc           #10                 // String effect
+       267: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       270: astore        11
+       272: aload         10
+       274: ldc           #11                 // String locator
+       276: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       279: astore        12
+       281: aload         10
+       283: ldc           #15                 // String pre_effect_script
+       285: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       288: astore        13
+       290: aload_2
+       291: getfield      #76                 // Field software/bernie/geckolib3/core/builder/Animation.particleKeyFrames:Ljava/util/List;
+       294: new           #64                 // class software/bernie/geckolib3/core/keyframe/ParticleEventKeyFrame
+       297: dup
+       298: aload         9
+       300: invokeinterface #155,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       305: checkcast     #43                 // class java/lang/String
+       308: invokestatic  #127                // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+       311: ldc2_w        #66                 // double 20.0d
+       314: dmul
+       315: invokestatic  #128                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       318: aload         11
+       320: ifnonnull     328
+       323: ldc           #1                  // String
+       325: goto          333
+       328: aload         11
+       330: invokevirtual #93                 // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+       333: aload         12
+       335: ifnonnull     343
+       338: ldc           #1                  // String
+       340: goto          348
+       343: aload         12
+       345: invokevirtual #93                 // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+       348: aload         13
+       350: ifnonnull     358
+       353: ldc           #1                  // String
+       355: goto          363
+       358: aload         13
+       360: invokevirtual #93                 // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+       363: invokespecial #145                // Method software/bernie/geckolib3/core/keyframe/ParticleEventKeyFrame."<init>":(Ljava/lang/Double;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+       366: invokeinterface #151,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       371: pop
+       372: goto          226
+       375: aload_3
+       376: invokestatic  #115                // Method ORHHHIOORROROCCHCIRHHCIHHHIHRC:(Lcom/google/gson/JsonObject;)Ljava/util/ArrayList;
+       379: astore        8
+       381: aload         8
+       383: ifnull        468
+       386: aload         8
+       388: invokevirtual #138                // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+       391: astore        9
+       393: aload         9
+       395: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       400: ifeq          468
+       403: aload         9
+       405: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       410: checkcast     #56                 // class java/util/Map$Entry
+       413: astore        10
+       415: aload_2
+       416: getfield      #74                 // Field software/bernie/geckolib3/core/builder/Animation.customInstructionKeyframes:Ljava/util/List;
+       419: new           #63                 // class software/bernie/geckolib3/core/keyframe/EventKeyFrame
+       422: dup
+       423: aload         10
+       425: invokeinterface #155,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       430: checkcast     #43                 // class java/lang/String
+       433: invokestatic  #127                // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+       436: ldc2_w        #66                 // double 20.0d
+       439: dmul
+       440: invokestatic  #128                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       443: aload         10
+       445: invokeinterface #156,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       450: checkcast     #24                 // class com/google/gson/JsonElement
+       453: invokestatic  #119                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RRHICHRIRRRCORIIIOICHIOIROCCRO:(Lcom/google/gson/JsonElement;)Lcom/eliotlash/molang/ast/Evaluatable;
+       456: invokespecial #144                // Method software/bernie/geckolib3/core/keyframe/EventKeyFrame."<init>":(Ljava/lang/Double;Ljava/lang/Object;)V
+       459: invokeinterface #151,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       464: pop
+       465: goto          393
+       468: iconst_0
+       469: istore        9
+       471: invokestatic  #125                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+       474: invokevirtual #101                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;
+       477: invokevirtual #121                // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.RHRHCIRIICHOHRCOCCCIHRORCCCHHR:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RHRIIIOICIOOICOHOIHHIIRORHORIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+       480: invokevirtual #122                // Method com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RHRIIIOICIOOICOHOIHHIIRORHORIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.COHCROOROHIIHOIHIRCCOCIICIRORR:()Z
+       483: ifeq          506
+       486: invokestatic  #125                // Method com/moonsworth/lunar/client/util/OCCCRIOCCCOCOHHROCOICRIIHCICIC.ORIOIOOCRRCIOIORORCHICHCRCIOIC:()Lcom/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC;
+       489: invokevirtual #101                // Method com/moonsworth/lunar/client/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.HCHOCOCCCICHICOCHCCCORIOOHCIRI:()Lcom/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC;
+       492: invokevirtual #121                // Method com/moonsworth/lunar/client/OCOIRIOIHHHOOIRICRIOCRORIIOROI/OOOIOHCCCRHHIIRHHIORRIOIRORICO/CCIHRCIHIIRIRCCRORROORHRRRICCC.RHRHCIRIICHOHRCOCCCIHRORCCCHHR:()Lcom/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RHRIIIOICIOOICOHOIHHIIRORHORIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+       495: getfield      #70                 // Field com/moonsworth/lunar/client/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC/RHRIIIOICIOOICOHOIHHIIRORHORIR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRHROICHOIHOOROOOOROCROIOICIOH:Lcom/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO;
+       498: invokevirtual #120                // Method com/moonsworth/lunar/client/IOIHHCOIHRCIOHIHCOHIIHCRHHRCOH/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CRROCOHOCHOCHHCOCRCRHCOROOIIIR:()Ljava/lang/Boolean;
+       501: invokevirtual #126                // Method java/lang/Boolean.booleanValue:()Z
+       504: istore        9
+       506: aload_3
+       507: invokestatic  #114                // Method OIHIOOCCCHCCROOIHIRCOIIRRRHRCC:(Lcom/google/gson/JsonObject;)Ljava/util/List;
+       510: astore        10
+       512: aload         10
+       514: invokeinterface #152,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       519: astore        11
+       521: aload         11
+       523: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       528: ifeq          893
+       531: aload         11
+       533: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       538: checkcast     #56                 // class java/util/Map$Entry
+       541: astore        12
+       543: new           #62                 // class software/bernie/geckolib3/core/keyframe/BoneAnimation
+       546: dup
+       547: invokespecial #143                // Method software/bernie/geckolib3/core/keyframe/BoneAnimation."<init>":()V
+       550: astore        13
+       552: aload         13
+       554: aload         12
+       556: invokeinterface #155,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       561: checkcast     #43                 // class java/lang/String
+       564: putfield      #78                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.boneName:Ljava/lang/String;
+       567: aload         12
+       569: invokeinterface #156,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       574: checkcast     #24                 // class com/google/gson/JsonElement
+       577: invokevirtual #91                 // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+       580: astore        14
+       582: aload         14
+       584: invokestatic  #103                // Method CCHRCIIOCOOCHICHORRHRRORCHOIOH:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+       587: astore        15
+       589: aload         13
+       591: new           #50                 // class java/util/ArrayList
+       594: dup
+       595: aload         15
+       597: invokespecial #137                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+       600: invokestatic  #118                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RCIROCCCRORRRCOCCOIRIOIROCIICH:(Ljava/util/List;)Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       603: putfield      #81                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.scaleKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       606: goto          679
+       609: astore        15
+       611: iload         9
+       613: ifeq          650
+       616: ldc           #6                  // String Invalid molang in file %s at scale keyframe: %s
+       618: iconst_2
+       619: anewarray     #42                 // class java/lang/Object
+       622: dup
+       623: iconst_0
+       624: aload_1
+       625: invokevirtual #131                // Method java/lang/Object.toString:()Ljava/lang/String;
+       628: aastore
+       629: dup
+       630: iconst_1
+       631: aload         14
+       633: ldc           #16                 // String rotation
+       635: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       638: invokevirtual #96                 // Method com/google/gson/JsonElement.toString:()Ljava/lang/String;
+       641: aastore
+       642: invokestatic  #123                // Method com/moonsworth/lunar/client/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC:(Ljava/lang/Object;[Ljava/lang/Object;)V
+       645: aload         15
+       647: invokevirtual #82                 // Method com/eliotlash/molang/ParseException.printStackTrace:()V
+       650: aload         13
+       652: new           #65                 // class software/bernie/geckolib3/core/keyframe/VectorKeyFrameList
+       655: dup
+       656: invokespecial #146                // Method software/bernie/geckolib3/core/keyframe/VectorKeyFrameList."<init>":()V
+       659: putfield      #81                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.scaleKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       662: goto          679
+       665: astore        15
+       667: aload         13
+       669: new           #65                 // class software/bernie/geckolib3/core/keyframe/VectorKeyFrameList
+       672: dup
+       673: invokespecial #146                // Method software/bernie/geckolib3/core/keyframe/VectorKeyFrameList."<init>":()V
+       676: putfield      #81                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.scaleKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       679: aload         14
+       681: invokestatic  #116                // Method RCRCIRCCHIIHOCCRRICHICCCRHRHIH:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+       684: astore        15
+       686: aload         13
+       688: new           #50                 // class java/util/ArrayList
+       691: dup
+       692: aload         15
+       694: invokespecial #137                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+       697: invokestatic  #118                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.RCIROCCCRORRRCOCCOIRIOIROCIICH:(Ljava/util/List;)Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       700: putfield      #79                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.positionKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       703: goto          776
+       706: astore        15
+       708: iload         9
+       710: ifeq          747
+       713: ldc           #4                  // String Invalid molang in file %s at position keyframe: %s
+       715: iconst_2
+       716: anewarray     #42                 // class java/lang/Object
+       719: dup
+       720: iconst_0
+       721: aload_1
+       722: invokevirtual #131                // Method java/lang/Object.toString:()Ljava/lang/String;
+       725: aastore
+       726: dup
+       727: iconst_1
+       728: aload         14
+       730: ldc           #16                 // String rotation
+       732: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       735: invokevirtual #96                 // Method com/google/gson/JsonElement.toString:()Ljava/lang/String;
+       738: aastore
+       739: invokestatic  #123                // Method com/moonsworth/lunar/client/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC:(Ljava/lang/Object;[Ljava/lang/Object;)V
+       742: aload         15
+       744: invokevirtual #82                 // Method com/eliotlash/molang/ParseException.printStackTrace:()V
+       747: aload         13
+       749: new           #65                 // class software/bernie/geckolib3/core/keyframe/VectorKeyFrameList
+       752: dup
+       753: invokespecial #146                // Method software/bernie/geckolib3/core/keyframe/VectorKeyFrameList."<init>":()V
+       756: putfield      #79                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.positionKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       759: goto          776
+       762: astore        15
+       764: aload         13
+       766: new           #65                 // class software/bernie/geckolib3/core/keyframe/VectorKeyFrameList
+       769: dup
+       770: invokespecial #146                // Method software/bernie/geckolib3/core/keyframe/VectorKeyFrameList."<init>":()V
+       773: putfield      #79                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.positionKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       776: aload         14
+       778: invokestatic  #109                // Method HHHIHHHCCHIORIOORIHOICHOORCOOR:(Lcom/google/gson/JsonObject;)Ljava/util/Set;
+       781: astore        15
+       783: aload         13
+       785: new           #50                 // class java/util/ArrayList
+       788: dup
+       789: aload         15
+       791: invokespecial #137                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+       794: invokestatic  #117                // Method com/moonsworth/lunar/client/CRHICOOOCRHRIIHHOHHCRHICHIHROC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OHICCRROROHOORIOHHOIHIHHIRCOHC/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC/OOCOIOIHCHOOHHROIHHRIRHIOCCOHO.CHRCRHIHIIIHCRIHHOHHCCCHHHICOC:(Ljava/util/List;)Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       797: putfield      #80                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.rotationKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       800: goto          873
+       803: astore        15
+       805: iload         9
+       807: ifeq          844
+       810: ldc           #5                  // String Invalid molang in file %s at rotation keyframe: %s
+       812: iconst_2
+       813: anewarray     #42                 // class java/lang/Object
+       816: dup
+       817: iconst_0
+       818: aload_1
+       819: invokevirtual #131                // Method java/lang/Object.toString:()Ljava/lang/String;
+       822: aastore
+       823: dup
+       824: iconst_1
+       825: aload         14
+       827: ldc           #16                 // String rotation
+       829: invokevirtual #98                 // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       832: invokevirtual #96                 // Method com/google/gson/JsonElement.toString:()Ljava/lang/String;
+       835: aastore
+       836: invokestatic  #123                // Method com/moonsworth/lunar/client/OICHIRCRICRRCCOCCIRIIOCOOHOHCR/CIOOHHCHIIHOOIIRRIIHHRCOICOIOC.CIOIIIIRCOOIHOIRHHHHIIIIIOIIHC:(Ljava/lang/Object;[Ljava/lang/Object;)V
+       839: aload         15
+       841: invokevirtual #82                 // Method com/eliotlash/molang/ParseException.printStackTrace:()V
+       844: aload         13
+       846: new           #65                 // class software/bernie/geckolib3/core/keyframe/VectorKeyFrameList
+       849: dup
+       850: invokespecial #146                // Method software/bernie/geckolib3/core/keyframe/VectorKeyFrameList."<init>":()V
+       853: putfield      #80                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.rotationKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       856: goto          873
+       859: astore        15
+       861: aload         13
+       863: new           #65                 // class software/bernie/geckolib3/core/keyframe/VectorKeyFrameList
+       866: dup
+       867: invokespecial #146                // Method software/bernie/geckolib3/core/keyframe/VectorKeyFrameList."<init>":()V
+       870: putfield      #80                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.rotationKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+       873: aload_2
+       874: getfield      #73                 // Field software/bernie/geckolib3/core/builder/Animation.boneAnimations:Ljava/util/Map;
+       877: aload         13
+       879: getfield      #78                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.boneName:Ljava/lang/String;
+       882: aload         13
+       884: invokeinterface #153,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       889: pop
+       890: goto          521
+       893: aload_2
+       894: getfield      #71                 // Field software/bernie/geckolib3/core/builder/Animation.animationLength:Ljava/lang/Double;
+       897: ifnonnull     919
+       900: aload_2
+       901: aload_2
+       902: getfield      #73                 // Field software/bernie/geckolib3/core/builder/Animation.boneAnimations:Ljava/util/Map;
+       905: invokeinterface #154,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       910: invokestatic  #111                // Method HRIIORRRCCIIHRRIOHOHHIHROCIOHI:(Ljava/util/Collection;)D
+       913: invokestatic  #128                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       916: putfield      #71                 // Field software/bernie/geckolib3/core/builder/Animation.animationLength:Ljava/lang/Double;
+       919: aload_2
+       920: areturn
+      Exception table:
+         from    to  target type
+           582   606   609   Class com/eliotlash/molang/ParseException
+           582   606   665   Class java/lang/Exception
+           679   703   706   Class com/eliotlash/molang/ParseException
+           679   703   762   Class java/lang/Exception
+           776   800   803   Class com/eliotlash/molang/ParseException
+           776   800   859   Class java/lang/Exception
+
+  private static double HRIIORRRCCIIHRRIOHOHHIHROCIOHI(java.util.Collection<software.bernie.geckolib3.core.keyframe.BoneAnimation>);
+    Code:
+         0: dconst_0
+         1: dstore_1
+         2: aload_0
+         3: invokeinterface #148,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+         8: astore_3
+         9: aload_3
+        10: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          88
+        18: aload_3
+        19: invokeinterface #150,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #62                 // class software/bernie/geckolib3/core/keyframe/BoneAnimation
+        27: astore        4
+        29: aload         4
+        31: getfield      #80                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.rotationKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+        34: invokevirtual #147                // Method software/bernie/geckolib3/core/keyframe/VectorKeyFrameList.getLastKeyframeTime:()D
+        37: dstore        5
+        39: aload         4
+        41: getfield      #79                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.positionKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+        44: invokevirtual #147                // Method software/bernie/geckolib3/core/keyframe/VectorKeyFrameList.getLastKeyframeTime:()D
+        47: dstore        7
+        49: aload         4
+        51: getfield      #81                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimation.scaleKeyFrames:Lsoftware/bernie/geckolib3/core/keyframe/VectorKeyFrameList;
+        54: invokevirtual #147                // Method software/bernie/geckolib3/core/keyframe/VectorKeyFrameList.getLastKeyframeTime:()D
+        57: dstore        9
+        59: iconst_4
+        60: newarray       double
+        62: dup
+        63: iconst_0
+        64: dload_1
+        65: dastore
+        66: dup
+        67: iconst_1
+        68: dload         5
+        70: dastore
+        71: dup
+        72: iconst_2
+        73: dload         7
+        75: dastore
+        76: dup
+        77: iconst_3
+        78: dload         9
+        80: dastore
+        81: invokestatic  #107                // Method CRHICOOOCRHRIIHHOHHCRHICHIHROC:([D)D
+        84: dstore_1
+        85: goto          9
+        88: dload_1
+        89: dconst_0
+        90: dcmpl
+        91: ifne          100
+        94: ldc2_w        #68                 // double 1.7976931348623157E308d
+        97: goto          101
+       100: dload_1
+       101: dreturn
+
+  static java.util.List<com.eliotlash.molang.ast.Evaluatable> HRIIORRRCCIIHRRIOHOHHIHROCIOHI(com.google.gson.JsonArray);
+    Code:
+         0: new           #23                 // class com/google/gson/Gson
+         3: dup
+         4: invokespecial #85                 // Method com/google/gson/Gson."<init>":()V
+         7: aload_0
+         8: ldc           #50                 // class java/util/ArrayList
+        10: invokevirtual #86                 // Method com/google/gson/Gson.fromJson:(Lcom/google/gson/JsonElement;Ljava/lang/Class;)Ljava/lang/Object;
+        13: checkcast     #54                 // class java/util/List
+        16: areturn
+
+  public static double CRHICOOOCRHRIIHHOHHCRHICHIHROC(double...);
+    Code:
+         0: dconst_0
+         1: dstore_1
+         2: aload_0
+         3: astore_3
+         4: aload_3
+         5: arraylength
+         6: istore        4
+         8: iconst_0
+         9: istore        5
+        11: iload         5
+        13: iload         4
+        15: if_icmpge     37
+        18: aload_3
+        19: iload         5
+        21: daload
+        22: dstore        6
+        24: dload         6
+        26: dload_1
+        27: invokestatic  #129                // Method java/lang/Math.max:(DD)D
+        30: dstore_1
+        31: iinc          5, 1
+        34: goto          11
+        37: dload_1
+        38: dreturn
+
+  private static org.json.JSONException HRCOCIRIRICRIHICCICIRIIRHOCCHI(java.lang.String);
+    Code:
+         0: new           #60                 // class org/json/JSONException
+         3: dup
+         4: aload_0
+         5: invokedynamic #162,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        10: invokespecial #141                // Method org/json/JSONException."<init>":(Ljava/lang/String;)V
+        13: areturn
+
+  private static boolean CIOOHHCHIIHOOIIRRIIHHRCOICOIOC(java.lang.String, java.util.Map$Entry);
+    Code:
+         0: aload_1
+         1: invokeinterface #155,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+         6: checkcast     #43                 // class java/lang/String
+         9: aload_0
+        10: invokevirtual #132                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        13: ireturn
+}

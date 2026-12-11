@@ -32,6 +32,7 @@ public final class WaypointCatalogModel {
         void requireWritable();
         boolean add(Waypoint value);
         void persistWaypoints();
+        default void waypointRenamed(Waypoint original, String server, String world, String name) { }
         void settingsChanged();
         String clipboard();
         void clipboard(String text);
@@ -55,6 +56,13 @@ public final class WaypointCatalogModel {
     }
 
     public NativeModuleSettings.Page catalog() { return new Catalog(); }
+    /** Carries the real draft across native entry points without inventing a second store. */
+    public interface EditorPage extends NativeModuleSettings.Page {
+        Waypoint original();
+        Waypoint snapshot();
+    }
+    public NativeModuleSettings.Page importDocument(String document) { return new ImportSelection(decode(document)); }
+    public String exportDocument(List<Waypoint> selected) { return new ExportPage(selected).document(); }
     public NativeModuleSettings.Page editor(Waypoint original) {
         if (original != null && !host.manager().waypoints.contains(original)) throw new IllegalStateException("Waypoint was removed");
         Waypoint source = original == null ? host.playerLocation() : original;
@@ -422,7 +430,8 @@ public final class WaypointCatalogModel {
     }
 
     private void renderBindings(Page page, Waypoint.RenderConfig config, boolean group) {
-        if (!group) page.toggle("showText", "Show text", () -> config.showText, v -> config.showText = v);
+        page.toggle("showText", "Show text", () -> config.showText, v -> config.showText = v);
+        page.text("icon", "Icon", 128, config::icon, config::icon);
         page.toggle("showBeam", "Show beam", () -> config.showBeam, v -> config.showBeam = v);
         page.toggle("highlightBlock", "Highlight block", () -> config.highlightBlock, v -> config.highlightBlock = v);
         page.toggle("showDistance", "Show distance", () -> config.showDistance, v -> config.showDistance = v);
@@ -455,7 +464,7 @@ public final class WaypointCatalogModel {
         return (int) Math.round(alpha * 255) << 24 | Color.HSBtoRGB(hsv[0], hsv[1], hsv[2]) & 0xffffff;
     }
 
-    private final class Editor extends Page {
+    private final class Editor extends Page implements EditorPage {
         private Waypoint original;
         private final Waypoint draft;
         Editor(Waypoint original, Waypoint source) {
@@ -492,6 +501,8 @@ public final class WaypointCatalogModel {
         }
         public String id() { return "waypoints.editor." + (original == null ? "new" : WaypointCatalogModel.this.id(original)); }
         public String title() { return original == null ? "Create Waypoint" : "Edit Waypoint"; }
+        public Waypoint original() { return original; }
+        public Waypoint snapshot() { return copy(draft); }
         public boolean enabled(String id) {
             if (id.equals("location")) return host.playerLocation() != null;
             if (original == null) return true;
@@ -521,6 +532,7 @@ public final class WaypointCatalogModel {
                 if (original == null) {
                     Waypoint value = copy(draft); if (!host.add(value)) throw new IllegalArgumentException("That name already exists in this connection and world"); original = value;
                 } else {
+                    host.waypointRenamed(original, draft.server, draft.world, draft.name);
                     if (original.renderConfig == Waypoint.RenderConfig.DEFAULT) original.renderConfig = new Waypoint.RenderConfig();
                     original.copyEditable(draft); original.server = draft.server; original.world = draft.world;
                     original.visible = draft.visible; original.sortIndex = draft.sortIndex; original.distance = -1;

@@ -75,6 +75,7 @@ public final class CommunicationModules {
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> { CommunicationEvidence.close(); kills.close(); chat.close(); screenshots.close(); hotkeys.model.close(); radio.close(); });
         installed = true;
         CommunicationEvidence.install();
+        ImagePreviewRuntimeEvidence.install();
     }
 
     /** Native command/menu route, also usable by the coordinator's settings menu. */

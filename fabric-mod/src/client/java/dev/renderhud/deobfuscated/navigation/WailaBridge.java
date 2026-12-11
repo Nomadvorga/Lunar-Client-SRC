@@ -1,11 +1,14 @@
 package dev.renderhud.deobfuscated.navigation;
 
+import com.google.gson.JsonObject;
 import dev.lunarmodules.core.Anchor;
+import dev.lunarmodules.core.HudColor;
 import dev.lunarmodules.modules.waila.PreviewRenderer;
 import dev.lunarmodules.modules.waila.Targeting;
 import dev.lunarmodules.modules.waila.Waila;
 import dev.renderhud.inventorypack.render.PortableDrawContext;
 import dev.renderhud.deobfuscated.editor.PortableHudEditor;
+import dev.renderhud.deobfuscated.PortableSettings;
 import dev.lunarmodules.core.HudPlacement;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
@@ -35,34 +38,83 @@ final class WailaBridge extends NavigationBridge {
         public String plainText() { return nativeText.getString(); }
     }
     private final Map<String, ItemStack> items = new HashMap<>();
-    final Waila owner = new Waila(new Waila.Metrics() {
-        public float width(String value) { return MinecraftClient.getInstance().textRenderer.getWidth(value); }
-        public float width(Waila.Component value) { return MinecraftClient.getInstance().textRenderer.getWidth(text(value)); }
-        public int height() { return MinecraftClient.getInstance().textRenderer.fontHeight; }
-    }, new Waila.Translations() {
-        public String text(String group, String key, Object... args) {
-            return switch (key) {
-                case "tool" -> "Tool: " + args[0];
-                case "breakTime" -> "Base break time: " + args[0];
-                case "light" -> "Light: " + args[0];
-                case "instant" -> "Instant";
-                case "unbreakable" -> "Unbreakable";
-                default -> key.isEmpty() ? "" : Character.toUpperCase(key.charAt(0)) + key.substring(1);
-            };
-        }
-        public Waila.Component baby(Waila.Component name, String key, String fallback) {
-            return new Component(Text.literal("Baby ").append(WailaBridge.text(name)));
-        }
-    });
+    final Waila owner;
 
     WailaBridge() {
+        this(new Waila(new Waila.Metrics() {
+            public float width(String value) { return MinecraftClient.getInstance().textRenderer.getWidth(value); }
+            public float width(Waila.Component value) { return MinecraftClient.getInstance().textRenderer.getWidth(text(value)); }
+            public int height() { return MinecraftClient.getInstance().textRenderer.fontHeight; }
+        }, new Waila.Translations() {
+            public String text(String group, String key, Object... args) {
+                return switch (key) {
+                    case "tool" -> "Tool: " + args[0];
+                    case "breakTime" -> "Base break time: " + args[0];
+                    case "light" -> "Light: " + args[0];
+                    case "instant" -> "Instant";
+                    case "unbreakable" -> "Unbreakable";
+                    default -> key.isEmpty() ? "" : Character.toUpperCase(key.charAt(0)) + key.substring(1);
+                };
+            }
+            public Waila.Component baby(Waila.Component name, String key, String fallback) {
+                return new Component(Text.literal("Baby ").append(WailaBridge.text(name)));
+            }
+        }));
+    }
+
+    WailaBridge(Waila owner) {
         super("waila", Waila.ID);
+        this.owner = java.util.Objects.requireNonNull(owner);
         owner.hud.anchor = Anchor.TOP_CENTER;
         owner.hud.y = 14;
     }
     public Object settings() { return Map.of("options", owner.settings, "hud", owner.hud); }
     public boolean enabled() { return owner.hud.enabled; }
     public void enabled(boolean value) { owner.hud.enabled = value; }
+    public JsonObject save() {
+        JsonObject data = PortableSettings.save(settings());
+        JsonObject options = data.getAsJsonObject("options");
+        // These functional colors have no reflected scalar fields. Persist the actual
+        // painter owner, rather than a second editable snapshot that can become stale.
+        options.addProperty("blockCoordsColor", owner.settings.blockCoordsColor.at(0));
+        options.addProperty("correctToolColor", owner.settings.correctToolColor.at(0));
+        options.addProperty("breakTimeColor", owner.settings.breakTimeColor.at(0));
+        options.addProperty("lightLevelColor", owner.settings.lightLevelColor.at(0));
+        options.addProperty("backgroundColor", owner.settings.backgroundColor.at(0));
+        options.addProperty("textColor", owner.settings.textColor.at(0));
+        options.addProperty("borderColor", owner.settings.borderColor.at(0));
+        return data;
+    }
+    public void load(JsonObject data) {
+        JsonObject scalars = data.deepCopy();
+        JsonObject options = scalars.has("options") ? scalars.getAsJsonObject("options") : new JsonObject();
+        // Decode all seven before mutating the owner. Older files omit these fields;
+        // absent colors keep constructed defaults (or the current value during a patch).
+        HudColor blockCoords = color(options, "blockCoordsColor", owner.settings.blockCoordsColor);
+        HudColor correctTool = color(options, "correctToolColor", owner.settings.correctToolColor);
+        HudColor breakTime = color(options, "breakTimeColor", owner.settings.breakTimeColor);
+        HudColor lightLevel = color(options, "lightLevelColor", owner.settings.lightLevelColor);
+        HudColor background = color(options, "backgroundColor", owner.settings.backgroundColor);
+        HudColor text = color(options, "textColor", owner.settings.textColor);
+        HudColor border = color(options, "borderColor", owner.settings.borderColor);
+        PortableSettings.load(settings(), scalars);
+        owner.settings.blockCoordsColor = blockCoords;
+        owner.settings.correctToolColor = correctTool;
+        owner.settings.breakTimeColor = breakTime;
+        owner.settings.lightLevelColor = lightLevel;
+        owner.settings.backgroundColor = background;
+        owner.settings.textColor = text;
+        owner.settings.borderColor = border;
+        changed();
+    }
+    private static HudColor color(JsonObject options, String key, HudColor fallback) {
+        var value = options.remove(key);
+        if (value == null || value.isJsonNull()) return fallback;
+        long packed = value.getAsBigDecimal().longValueExact();
+        if (packed < Integer.MIN_VALUE || packed > 0xffff_ffffL)
+            throw new IllegalArgumentException(key + " must be a packed 32-bit ARGB color");
+        return HudColor.constant((int) packed);
+    }
     public String limitations() { return "Live vanilla block/entity targets, native names/items, coordinates, tool tags, hardness and light. Break time follows portable base hardness policy, not held-tool mining speed. Lunar cosmetics, sprays, companions, Gecko and Hypixel NPC classification are unavailable."; }
 
     /**

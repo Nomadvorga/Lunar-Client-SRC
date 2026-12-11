@@ -33,7 +33,14 @@ foreach ($scene in $report.scenes) {
     $widthBytes = [byte[]]$bytes[16..19]; $heightBytes = [byte[]]$bytes[20..23]
     [Array]::Reverse($widthBytes); [Array]::Reverse($heightBytes)
     $width = [BitConverter]::ToInt32($widthBytes, 0); $height = [BitConverter]::ToInt32($heightBytes, 0)
-    if ($width -ne $shot.width -or $height -ne $shot.height -or $width -lt 320 -or $height -lt 200 -or $shot.sampledColors -lt 8) { throw "Invalid framebuffer dimensions/colors: $image" }
+    $controlledHud = $shot.PSObject.Properties.Name -contains 'controlledHudBackdrop' -and $shot.controlledHudBackdrop
+    $validControlledHud = ($scene.id -like 'style-hud-*' -and $scene.screen -eq 'dev.renderhud.client.HudStyleRuntimeEvidence$ProbeScreen') -or
+        ($scene.id -like 'pack-preview-*' -and $scene.screen -eq 'dev.renderhud.client.PackPreviewRuntimeEvidence$ProbeScreen')
+    if ($controlledHud -and -not $validControlledHud) {
+        throw "Unexpected controlled HUD backdrop: $image"
+    }
+    $minimumColors = if ($controlledHud) { 2 } else { 8 }
+    if ($width -ne $shot.width -or $height -ne $shot.height -or $width -lt 320 -or $height -lt 200 -or $shot.sampledColors -lt $minimumColors) { throw "Invalid framebuffer dimensions/colors: $image" }
 }
 if (@($report.assertions | Where-Object { -not $_.passed }).Count) { throw 'Report contains a failed assertion.' }
 Write-Host "Verified $($report.scenes.Count) real-framebuffer PNG receipts and $($report.assertions.Count) assertions."

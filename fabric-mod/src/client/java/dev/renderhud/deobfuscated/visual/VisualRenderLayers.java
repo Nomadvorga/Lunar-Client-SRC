@@ -47,7 +47,12 @@ final class VisualRenderLayers extends RenderLayer {
         if (potion == null) potion = of("renderhud_shiny_potion", VertexFormats.POSITION_TEXTURE, VertexFormat.DrawMode.QUADS, 4096,
                 MultiPhaseParameters.builder().program(GLINT_PROGRAM)
                         .texture(new Texture(ItemRenderer.ITEM_ENCHANTMENT_GLINT, TriState.FALSE, false))
-                        .texturing(GLINT_TEXTURING).transparency(GLINT_TRANSPARENCY)
+                        .texturing(GLINT_TEXTURING).transparency(new Transparency("renderhud_potion_additive", () -> {
+                            RenderSystem.enableBlend();
+                            // Potion RGB is premultiplied by the recovered request's alpha at draw time.
+                            // Vanilla SRC_COLOR/ONE glint ignores alpha and squares the requested color.
+                            RenderSystem.blendFuncSeparate(1, 1, 0, 1);
+                        }, () -> { RenderSystem.disableBlend(); RenderSystem.defaultBlendFunc(); }))
                         .depthTest(LEQUAL_DEPTH_TEST).writeMaskState(COLOR_MASK).cull(DISABLE_CULLING).build(false));
         return potion;
     }

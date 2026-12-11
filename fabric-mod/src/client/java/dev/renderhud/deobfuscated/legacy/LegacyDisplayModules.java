@@ -130,11 +130,11 @@ public final class LegacyDisplayModules {
             try (var canvas = new LegacyCanvas(context, id())) {
                 DIRECTION.render(canvas, new DirectionHud.Frame(context.getScaledWindowWidth(), context.getScaledWindowHeight(), false,
                         client.options.playerListKey.isPressed(), directionEntity(client.player), directionEntity(client.getCameraEntity())),
-                        () -> new DirectionHud.MarkerSnapshot(false, List.of(), null, List.of(), false, List.of(), false, List.of()));
+                        dev.renderhud.deobfuscated.navigation.CompassMarkers::snapshot);
                 canvas.painted();
             }
         }
-        public String limitations() { return "All four portable compass painters use native yaw and imported textures. Waypoint/team/external categories are explicitly disabled until their owning runtime supplies a marker snapshot."; }
+        public String limitations() { return "All four portable compass painters use native yaw and imported textures. Live Waypoints, local marker flags and visible native scoreboard teammates supply the recovered marker painters. Lunar friends, advertised remote positions and Apollo Team View require their transports; native scoreboard membership is a Fabric integration policy."; }
     }
     public static final class ArmorSettings {
         public final Armorstatus.Settings owner = ARMOR.settings;

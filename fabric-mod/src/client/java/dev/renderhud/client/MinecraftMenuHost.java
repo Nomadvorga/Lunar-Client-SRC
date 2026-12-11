@@ -4,8 +4,14 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.renderhud.core.HudSettings;
+import dev.renderhud.cosmetics.wardrobe.LocalCosmeticCatalog;
+import dev.renderhud.cosmetics.wardrobe.LocalWardrobe;
 import dev.renderhud.menu.MenuBridge;
+import dev.renderhud.menu.NativeModuleSettings;
 import dev.renderhud.menu.UiStateStore;
+import dev.renderhud.menu.WebCosmetics;
+import dev.renderhud.menu.WebWaypoints;
+import dev.renderhud.deobfuscated.navigation.NavigationModules;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
@@ -30,6 +36,22 @@ final class MinecraftMenuHost implements MenuBridge.Host {
     private final MenuController menus;
     private final RenderHudClient hud;
     private final WebModuleSettings moduleSettings;
+    private final LocalWardrobe wardrobe = new LocalWardrobe(
+            FabricLoader.getInstance().getConfigDir().resolve("renderhud-wardrobe.json"), LocalCosmeticCatalog::bundled);
+    private final WebCosmetics cosmetics;
+    private final NativeModuleSettings.Page lockerSettings;
+    final dev.renderhud.deobfuscated.navigation.MarkerWheelHost markerWheel = new dev.renderhud.deobfuscated.navigation.MarkerWheelHost();
+    private final WebWaypoints waypoints = new WebWaypoints(NavigationModules::waypointHost, new WebWaypoints.Files() {
+        public String importDocument() {
+            String path = chooseWaypointFile(false);
+            return path == null ? null : NavigationModules.waypointHost().read(path);
+        }
+        public void exportDocument(String document) {
+            String path = chooseWaypointFile(true);
+            if (path != null) NavigationModules.waypointHost().export(path, document);
+        }
+        public String searchDirectory() { return FabricLoader.getInstance().getGameDir().toAbsolutePath().toString(); }
+    });
     private final UiStateStore uiStore = new UiStateStore(FabricLoader.getInstance().getConfigDir().resolve("renderhud-ui.json"));
     private JsonObject ui;
 
@@ -40,6 +62,8 @@ final class MinecraftMenuHost implements MenuBridge.Host {
             Screen parent = parent();
             menus.enqueue(() -> hud.openNativeModuleSettings(id, parent));
         });
+        cosmetics = new WebCosmetics(wardrobe, () -> menus.enqueue(() -> menus.bridge().showLocker()));
+        lockerSettings = LunarGlobalSettingsPage.create();
         try { ui = uiStore.load(); }
         catch (IOException failure) { ui = new JsonObject(); }
     }
@@ -56,12 +80,51 @@ final class MinecraftMenuHost implements MenuBridge.Host {
     public int fps() { return client.getCurrentFps(); }
     public HudSettings hudSettings() { return hud.settings(); }
     public void persistHudSettings(HudSettings settings) { hud.applyAndSave(settings); }
+    public boolean localLockerAvailable() { return true; }
+    LocalWardrobe wardrobe() { return wardrobe; }
     public JsonElement webPayload(String name, String argument) {
+        JsonElement marker = markerWheel.payload(name, argument);
+        if (marker != null) return marker;
         if (name.equals("accounts") && argument.isEmpty()) return accounts();
-        return moduleSettings.payload(name, argument);
+        JsonElement waypoint = waypoints.payload(name, argument);
+        if (waypoint != null) return waypoint;
+        JsonElement cosmetic = cosmetics.payload(name, argument);
+        if (cosmetic != null) return cosmetic;
+        JsonElement modules = moduleSettings.payload(name, argument);
+        return name.equals("settings") && argument.isEmpty() && modules != null
+                ? WebCosmetics.settings(modules.getAsJsonObject(), lockerSettings) : modules;
     }
+    public JsonElement webResult(String provider, String operation, JsonArray args) {
+        JsonElement marker = markerWheel.action(provider, operation, args, menus::finishMarkerWheel);
+        if (marker != null) return marker;
+        JsonElement cosmetic = cosmetics.action(provider, operation, args);
+        if (cosmetic != null) return cosmetic;
+        return waypoints.action(provider, operation, args);
+    }
+    public JsonElement webCommand(String method, JsonArray args) { return menus.cosmeticCommand(method, args); }
+    private String chooseWaypointFile(boolean save) {
+        try (var dialog = new WaypointFileDialog(save)) { return dialog.choose(); }
+    }
+    private static final class WaypointFileDialog implements AutoCloseable {
+        private final java.awt.FileDialog dialog;
+        WaypointFileDialog(boolean save) {
+            dialog = new java.awt.FileDialog((java.awt.Frame) null, save ? "Export Waypoints" : "Import Waypoints",
+                    save ? java.awt.FileDialog.SAVE : java.awt.FileDialog.LOAD);
+            dialog.setDirectory(FabricLoader.getInstance().getGameDir().toString());
+            dialog.setFile(save ? "waypoints-export.json" : "*.json");
+        }
+        String choose() {
+            dialog.setVisible(true);
+            return dialog.getFile() == null ? null : java.nio.file.Path.of(dialog.getDirectory(), dialog.getFile()).toString();
+        }
+        public void close() { dialog.dispose(); }
+    }
+    public void confirmWaypointDelete(JsonObject reference) { menus.confirmWaypointDelete(reference); }
+    void waypointEntry(dev.lunarmodules.modules.waypoints.Waypoint draft) { waypoints.entry(draft); }
+    void leaveWaypoints() { waypoints.leave(); }
     public boolean webAction(String provider, String operation, JsonArray args) {
-        return moduleSettings.action(provider, operation, args);
+        return WebCosmetics.settingsAction(provider, operation, args, lockerSettings)
+                || moduleSettings.action(provider, operation, args);
     }
     public JsonObject uiState() { return ui.deepCopy(); }
     public void persistUiState(JsonObject state) {
@@ -90,6 +153,7 @@ final class MinecraftMenuHost implements MenuBridge.Host {
     }
     public void quit() { menus.enqueue(client::scheduleStop); }
     public void closeGui() {
+        if (menus.markerWheelActive()) { menus.unmountMarkerWheel(); return; }
         Screen screen = parent();
         menus.enqueue(() -> {
             if (screen instanceof LunarMenuScreen menu) menu.close();

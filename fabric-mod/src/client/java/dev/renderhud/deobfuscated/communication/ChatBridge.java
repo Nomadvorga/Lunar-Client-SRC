@@ -17,6 +17,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 final class ChatBridge implements ModuleBridge {
+    private final NativeImagePreview imageServices = new NativeImagePreview();
     private final Map<Text, Integer> ids = new IdentityHashMap<>();
     private int nextId;
     private Text previousMessage;
@@ -41,21 +42,13 @@ final class ChatBridge implements ModuleBridge {
         public void error(Exception error, String context) { CommunicationModules.LOG.warn(context, error); }
         public void rebuildAliasOptions() {} public void refreshAliasScreen() {}
         public List<CommandAliases.Panel> visibleAliasPanels() { return List.of(); }
-    }, new Chat.FilterCatalog(List.of(), null, List.of(), null), new HoverImagePreview.Services() {
-        public String topPrivateDomain(String host) { return com.google.common.net.InternetDomainName.from(host).topPrivateDomain().toString(); }
-        public Future<java.awt.image.BufferedImage> submit(Callable<java.awt.image.BufferedImage> task) { throw new UnsupportedOperationException("Remote image preview transport is not installed"); }
-        public HoverImagePreview.Connection open(HoverImagePreview.Request request) { throw new UnsupportedOperationException("Remote image preview transport is not installed"); }
-        public long cacheNanos() { return System.nanoTime(); }
-        public Object createNativeTexture(java.awt.image.BufferedImage image) { throw new UnsupportedOperationException("Remote image preview transport is not installed"); }
-        public void deleteTexture(String resource) {} public void loadTexture(String resource, Object texture) {}
-        public void error(Exception e) { CommunicationModules.LOG.warn("Image preview unavailable", e); }
-    });
+    }, new Chat.FilterCatalog(List.of(), null, List.of(), null), imageServices);
     public String id() { return "chat"; }
     public String sourceId() { return Chat.ID; }
     public Object settings() { return model.settings; }
     public boolean enabled() { return model.enabled; }
     public void enabled(boolean value) { model.enabled = value; }
-    public String limitations() { return "MISMATCH retained. Native history/filter/timestamps/stacking/copy/aliases/visibility. Built-in profanity lists, remote image preview, original smooth/layout/input compositor are unavailable. Vanilla network length limits remain."; }
+    public String limitations() { return "MISMATCH retained. Native history/filter/timestamps/stacking/copy/aliases/visibility and recovered hover-image policy with native texture upload. HTTPS transport has 5 s deadlines, an 8 MiB/16 MP limit and rejects redirects. Built-in profanity lists and original version smooth/layout/input compositor remain unresolved. Vanilla network length limits remain."; }
     private ChatHudAccess access() { return (ChatHudAccess)CommunicationModules.CLIENT.inGameHud.getChatHud(); }
     private File root() { return CommunicationModules.directory().toFile(); }
     public JsonObject save() { return CommunicationModules.json(model.save()); }
@@ -98,19 +91,38 @@ final class ChatBridge implements ModuleBridge {
     void hover(double x, double y) {
         var a = access(); int index = a.communication$index(a.communication$x(x), a.communication$y(y)); int entry = -1;
         if (index >= 0) for (int i = 0; i <= index && i < a.communication$visible().size(); i++) if (a.communication$visible().get(i).endOfEntry()) entry++;
-        var lines = a.communication$messages(); Chat.hoveredMessage(entry >= 0 && entry < lines.size() ? ids.getOrDefault(lines.get(entry).content(), -1) : -1);
+        var lines = a.communication$messages();
+        Text hovered = entry >= 0 && entry < lines.size() ? lines.get(entry).content() : null;
+        Chat.hoveredMessage(hovered == null ? -1 : ids.getOrDefault(hovered, -1));
+        if (!enabled() || hovered == null || !model.settings.hoverImagePreview
+                || !model.preview().hover(null, hovered.getString(), true)) resetPreview();
     }
+    void renderPreview(net.minecraft.client.gui.DrawContext context, int x, int y) {
+        if (!enabled() || !(CommunicationModules.CLIENT.currentScreen instanceof ChatScreen)) { resetPreview(); return; }
+        try (var draw = new dev.renderhud.inventorypack.render.PortableDrawContext(context)) {
+            draw.push();
+            try {
+                // The recovered modern pointer is bottom-origin; GLFW chat events are top-origin.
+                model.preview().render(new HoverImagePreview.Frame(context.getScaledWindowWidth(), context.getScaledWindowHeight(),
+                        new HoverImagePreview.Pointer(x, context.getScaledWindowHeight() - y), null, true,
+                        Screen.hasShiftDown(), true), NativeImagePreview.canvas(draw));
+            } finally { draw.pop(); }
+        }
+    }
+    void resetPreview() { model.preview().reset(); imageServices.releaseTexture(); }
+    boolean imageTextureLoaded() { return imageServices.textureLoaded(); }
     void key(String key) {
         var c = CommunicationModules.CLIENT;
         if (c.currentScreen instanceof ChatScreen) {
+            model.preview().key(false, true, key);
             var binding = model.settings.copyChatBind; int modifiers = CommunicationModules.modifiers();
             boolean matches = key.equals(binding.value()) && (!binding.shift() || (modifiers & 1) != 0) && (!binding.control() || (modifiers & 2) != 0) && (!binding.alt() || (modifiers & 4) != 0);
             model.copy(matches, false, true);
         } else if (c.currentScreen == null && key.equals(model.settings.chatVisibilityKeybind)) model.visibilityKey();
     }
     boolean rightClick(int button) { return model.rightClick(button, true, CommunicationModules.CLIENT.currentScreen instanceof ChatScreen, false, true); }
-    public void disconnected() { model.worldChanged(); ids.clear(); nextId = 0; previousMessage = null; Chat.hoveredMessage(-1); NativeText.clear(); }
-    public void close() { model.preview().reset(); model.preview().clearCache(); }
+    public void disconnected() { resetPreview(); model.worldChanged(); ids.clear(); nextId = 0; previousMessage = null; Chat.hoveredMessage(-1); NativeText.clear(); }
+    public void close() { resetPreview(); model.preview().clearCache(); imageServices.close(); }
     static void play(String resource) { if (!CommunicationModules.smoke()) CommunicationModules.CLIENT.getSoundManager().play(PositionedSoundInstance.master(SoundEvent.of(Identifier.of(resource)), 1)); }
     public List<ModuleBridge.Action> actions() { return List.of(new ModuleBridge.Action("Chat actions / aliases", () -> CommunicationModules.CLIENT.setScreen(screen(CommunicationModules.CLIENT.currentScreen)))); }
     Screen screen(Screen parent) {
@@ -132,7 +144,7 @@ final class ChatBridge implements ModuleBridge {
                     button("Edit alias fields", () -> client.setScreen(new SettingsPage(this, ChatBridge.this, alias, () -> {})));
                     button("Remove alias", () -> { model.aliases.remove(alias); CommunicationModules.persist(ChatBridge.this); clearAndInit(); });
                 }
-                notice = "Remote image previews and bundled profanity lists unavailable"; done();
+                notice = "Image previews: hover a supported HTTPS link; Ctrl cycles links, Shift expands"; done();
             }
         };
     }

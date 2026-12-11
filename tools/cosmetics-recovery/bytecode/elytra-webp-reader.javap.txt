@@ -1,0 +1,464 @@
+class com.luciad.imageio.webp.WebPReader extends javax.imageio.ImageReader {
+  private byte[] fData;
+
+  private int fWidth;
+
+  private int fHeight;
+
+  com.luciad.imageio.webp.WebPReader(javax.imageio.spi.ImageReaderSpi);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #58                 // Method javax/imageio/ImageReader."<init>":(Ljavax/imageio/spi/ImageReaderSpi;)V
+         5: return
+
+  public void setInput(java.lang.Object, boolean, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iload_3
+         4: invokespecial #59                 // Method javax/imageio/ImageReader.setInput:(Ljava/lang/Object;ZZ)V
+         7: aload_0
+         8: aconst_null
+         9: putfield      #31                 // Field fData:[B
+        12: aload_0
+        13: iconst_m1
+        14: putfield      #33                 // Field fWidth:I
+        17: aload_0
+        18: iconst_m1
+        19: putfield      #32                 // Field fHeight:I
+        22: return
+
+  public int getNumImages(boolean);
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  private void readHeader();
+    Code:
+         0: aload_0
+         1: getfield      #33                 // Field fWidth:I
+         4: iconst_m1
+         5: if_icmpeq     17
+         8: aload_0
+         9: getfield      #32                 // Field fHeight:I
+        12: iconst_m1
+        13: if_icmpeq     17
+        16: return
+        17: aload_0
+        18: invokevirtual #41                 // Method readData:()V
+        21: aload_0
+        22: getfield      #31                 // Field fData:[B
+        25: iconst_0
+        26: aload_0
+        27: getfield      #31                 // Field fData:[B
+        30: arraylength
+        31: invokestatic  #35                 // Method com/luciad/imageio/webp/WebP.getInfo:([BII)[I
+        34: astore_1
+        35: aload_0
+        36: aload_1
+        37: iconst_0
+        38: iaload
+        39: putfield      #33                 // Field fWidth:I
+        42: aload_0
+        43: aload_1
+        44: iconst_1
+        45: iaload
+        46: putfield      #32                 // Field fHeight:I
+        49: return
+
+  private void readData();
+    Code:
+         0: aload_0
+         1: getfield      #31                 // Field fData:[B
+         4: ifnull        8
+         7: return
+         8: aload_0
+         9: invokevirtual #39                 // Method getInput:()Ljava/lang/Object;
+        12: checkcast     #28                 // class javax/imageio/stream/ImageInputStream
+        15: astore_1
+        16: aload_1
+        17: invokeinterface #63,  1           // InterfaceMethod javax/imageio/stream/ImageInputStream.length:()J
+        22: lstore_2
+        23: lload_2
+        24: ldc2_w        #29                 // long 2147483647l
+        27: lcmp
+        28: ifle          45
+        31: new           #17                 // class java/io/IOException
+        34: dup
+        35: lload_2
+        36: invokedynamic #67,  0             // InvokeDynamic #0:makeConcatWithConstants:(J)Ljava/lang/String;
+        41: invokespecial #53                 // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+        44: athrow
+        45: aload_1
+        46: invokeinterface #62,  1           // InterfaceMethod javax/imageio/stream/ImageInputStream.getStreamPosition:()J
+        51: lconst_0
+        52: lcmp
+        53: ifeq          78
+        56: aload_0
+        57: invokevirtual #40                 // Method isSeekForwardOnly:()Z
+        60: ifeq          71
+        63: new           #17                 // class java/io/IOException
+        66: dup
+        67: invokespecial #52                 // Method java/io/IOException."<init>":()V
+        70: athrow
+        71: aload_1
+        72: lconst_0
+        73: invokeinterface #66,  3           // InterfaceMethod javax/imageio/stream/ImageInputStream.seek:(J)V
+        78: lload_2
+        79: lconst_0
+        80: lcmp
+        81: ifle          101
+        84: lload_2
+        85: l2i
+        86: newarray       byte
+        88: astore        4
+        90: aload_1
+        91: aload         4
+        93: invokeinterface #65,  2           // InterfaceMethod javax/imageio/stream/ImageInputStream.readFully:([B)V
+        98: goto          157
+       101: new           #16                 // class java/io/ByteArrayOutputStream
+       104: dup
+       105: invokespecial #48                 // Method java/io/ByteArrayOutputStream."<init>":()V
+       108: astore        5
+       110: sipush        4096
+       113: newarray       byte
+       115: astore        6
+       117: aload_1
+       118: aload         6
+       120: invokeinterface #64,  2           // InterfaceMethod javax/imageio/stream/ImageInputStream.read:([B)I
+       125: dup
+       126: istore        7
+       128: iconst_m1
+       129: if_icmpeq     145
+       132: aload         5
+       134: aload         6
+       136: iconst_0
+       137: iload         7
+       139: invokevirtual #51                 // Method java/io/ByteArrayOutputStream.write:([BII)V
+       142: goto          117
+       145: aload         5
+       147: invokevirtual #49                 // Method java/io/ByteArrayOutputStream.close:()V
+       150: aload         5
+       152: invokevirtual #50                 // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+       155: astore        4
+       157: aload_0
+       158: aload         4
+       160: putfield      #31                 // Field fData:[B
+       163: return
+
+  private void checkIndex(int);
+    Code:
+         0: iload_1
+         1: ifeq          18
+         4: new           #18                 // class java/lang/IndexOutOfBoundsException
+         7: dup
+         8: iload_1
+         9: invokedynamic #68,  0             // InvokeDynamic #1:makeConcatWithConstants:(I)Ljava/lang/String;
+        14: invokespecial #54                 // Method java/lang/IndexOutOfBoundsException."<init>":(Ljava/lang/String;)V
+        17: athrow
+        18: return
+
+  public int getWidth(int);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: invokevirtual #38                 // Method checkIndex:(I)V
+         5: aload_0
+         6: invokevirtual #42                 // Method readHeader:()V
+         9: aload_0
+        10: getfield      #33                 // Field fWidth:I
+        13: ireturn
+
+  public int getHeight(int);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: invokevirtual #38                 // Method checkIndex:(I)V
+         5: aload_0
+         6: invokevirtual #42                 // Method readHeader:()V
+         9: aload_0
+        10: getfield      #32                 // Field fHeight:I
+        13: ireturn
+
+  public javax.imageio.metadata.IIOMetadata getStreamMetadata();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public javax.imageio.metadata.IIOMetadata getImageMetadata(int);
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public java.util.Iterator<javax.imageio.ImageTypeSpecifier> getImageTypes(int);
+    Code:
+         0: iconst_2
+         1: invokestatic  #60                 // Method javax/imageio/ImageTypeSpecifier.createFromBufferedImageType:(I)Ljavax/imageio/ImageTypeSpecifier;
+         4: invokestatic  #56                 // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+         7: invokeinterface #61,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        12: areturn
+
+  public javax.imageio.ImageReadParam getDefaultReadParam();
+    Code:
+         0: new           #9                  // class com/luciad/imageio/webp/WebPReadParam
+         3: dup
+         4: invokespecial #36                 // Method com/luciad/imageio/webp/WebPReadParam."<init>":()V
+         7: areturn
+
+  public java.awt.image.BufferedImage read(int, javax.imageio.ImageReadParam);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: invokevirtual #38                 // Method checkIndex:(I)V
+         5: aload_0
+         6: invokevirtual #41                 // Method readData:()V
+         9: aload_0
+        10: invokevirtual #42                 // Method readHeader:()V
+        13: aload_2
+        14: ifnull        24
+        17: aload_2
+        18: checkcast     #9                  // class com/luciad/imageio/webp/WebPReadParam
+        21: goto          31
+        24: new           #9                  // class com/luciad/imageio/webp/WebPReadParam
+        27: dup
+        28: invokespecial #36                 // Method com/luciad/imageio/webp/WebPReadParam."<init>":()V
+        31: astore_3
+        32: iconst_4
+        33: newarray       int
+        35: astore        4
+        37: aload_3
+        38: invokevirtual #37                 // Method com/luciad/imageio/webp/WebPReadParam.getDecoderOptions:()Lcom/luciad/imageio/webp/WebPDecoderOptions;
+        41: aload_0
+        42: getfield      #31                 // Field fData:[B
+        45: iconst_0
+        46: aload_0
+        47: getfield      #31                 // Field fData:[B
+        50: arraylength
+        51: aload         4
+        53: invokestatic  #34                 // Method com/luciad/imageio/webp/WebP.decode:(Lcom/luciad/imageio/webp/WebPDecoderOptions;[BII[I)[I
+        56: astore        5
+        58: aload         4
+        60: iconst_1
+        61: iaload
+        62: istore        6
+        64: aload         4
+        66: iconst_2
+        67: iaload
+        68: istore        7
+        70: aload         4
+        72: iconst_3
+        73: iaload
+        74: ifeq          81
+        77: iconst_1
+        78: goto          82
+        81: iconst_0
+        82: istore        8
+        84: iload         8
+        86: ifeq          112
+        89: new           #14                 // class java/awt/image/DirectColorModel
+        92: dup
+        93: bipush        32
+        95: ldc           #3                  // int 16711680
+        97: ldc           #2                  // int 65280
+        99: sipush        255
+       102: ldc           #1                  // int -16777216
+       104: invokespecial #46                 // Method java/awt/image/DirectColorModel."<init>":(IIIII)V
+       107: astore        9
+       109: goto          131
+       112: new           #14                 // class java/awt/image/DirectColorModel
+       115: dup
+       116: bipush        24
+       118: ldc           #3                  // int 16711680
+       120: ldc           #2                  // int 65280
+       122: sipush        255
+       125: iconst_0
+       126: invokespecial #46                 // Method java/awt/image/DirectColorModel."<init>":(IIIII)V
+       129: astore        9
+       131: aload         9
+       133: iload         6
+       135: iload         7
+       137: invokevirtual #44                 // Method java/awt/image/ColorModel.createCompatibleSampleModel:(II)Ljava/awt/image/SampleModel;
+       140: astore        10
+       142: new           #13                 // class java/awt/image/DataBufferInt
+       145: dup
+       146: aload         5
+       148: iload         6
+       150: iload         7
+       152: imul
+       153: invokespecial #45                 // Method java/awt/image/DataBufferInt."<init>":([II)V
+       156: astore        11
+       158: aload         10
+       160: aload         11
+       162: aconst_null
+       163: invokestatic  #47                 // Method java/awt/image/WritableRaster.createWritableRaster:(Ljava/awt/image/SampleModel;Ljava/awt/image/DataBuffer;Ljava/awt/Point;)Ljava/awt/image/WritableRaster;
+       166: astore        12
+       168: new           #11                 // class java/awt/image/BufferedImage
+       171: dup
+       172: aload         9
+       174: aload         12
+       176: iconst_0
+       177: new           #23                 // class java/util/Hashtable
+       180: dup
+       181: invokespecial #57                 // Method java/util/Hashtable."<init>":()V
+       184: invokespecial #43                 // Method java/awt/image/BufferedImage."<init>":(Ljava/awt/image/ColorModel;Ljava/awt/image/WritableRaster;ZLjava/util/Hashtable;)V
+       187: areturn
+}
+public final class com.luciad.imageio.webp.WebP {
+  private static boolean NATIVE_LIBRARY_LOADED;
+
+  public static final com.luciad.imageio.webp.WebPImageReaderSpi IMAGE_READER;
+
+  public static final com.luciad.imageio.webp.WebPImageWriterSpi IMAGE_WRITER;
+
+  static synchronized void loadNativeLibrary();
+    Code:
+         0: getstatic     #28                 // Field NATIVE_LIBRARY_LOADED:Z
+         3: ifne          13
+         6: invokestatic  #33                 // Method com/luciad/imageio/webp/NativeLibraryUtils.loadLibrary:()V
+         9: iconst_1
+        10: putstatic     #28                 // Field NATIVE_LIBRARY_LOADED:Z
+        13: return
+
+  private com.luciad.imageio.webp.WebP();
+    Code:
+         0: aload_0
+         1: invokespecial #46                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static int[] decode(com.luciad.imageio.webp.WebPDecoderOptions, byte[], int, int, int[]);
+    Code:
+         0: aload_0
+         1: ifnonnull     14
+         4: new           #18                 // class java/lang/NullPointerException
+         7: dup
+         8: ldc           #2                  // String Decoder options may not be null
+        10: invokespecial #45                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: aload_1
+        15: ifnonnull     28
+        18: new           #18                 // class java/lang/NullPointerException
+        21: dup
+        22: ldc           #3                  // String Input data may not be null
+        24: invokespecial #45                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        27: athrow
+        28: iload_2
+        29: iload_3
+        30: iadd
+        31: aload_1
+        32: arraylength
+        33: if_icmple     46
+        36: new           #17                 // class java/lang/IllegalArgumentException
+        39: dup
+        40: ldc           #5                  // String Offset/length exceeds array size
+        42: invokespecial #44                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        45: athrow
+        46: aload_0
+        47: getfield      #30                 // Field com/luciad/imageio/webp/WebPDecoderOptions.fPointer:J
+        50: aload_1
+        51: iload_2
+        52: iload_3
+        53: aload         4
+        55: invokestatic  #51                 // Method java/nio/ByteOrder.nativeOrder:()Ljava/nio/ByteOrder;
+        58: getstatic     #32                 // Field java/nio/ByteOrder.BIG_ENDIAN:Ljava/nio/ByteOrder;
+        61: invokevirtual #47                 // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+        64: invokestatic  #36                 // Method decode:(J[BII[IZ)[I
+        67: astore        5
+        69: aload         4
+        71: iconst_0
+        72: iaload
+        73: invokestatic  #34                 // Method com/luciad/imageio/webp/VP8StatusCode.getStatusCode:(I)Lcom/luciad/imageio/webp/VP8StatusCode;
+        76: astore        6
+        78: getstatic     #29                 // Field com/luciad/imageio/webp/WebP$1.$SwitchMap$com$luciad$imageio$webp$VP8StatusCode:[I
+        81: aload         6
+        83: invokevirtual #35                 // Method com/luciad/imageio/webp/VP8StatusCode.ordinal:()I
+        86: iaload
+        87: lookupswitch  { // 2
+
+                       1: 112
+
+                       2: 115
+                 default: 123
+            }
+       112: goto          141
+       115: new           #20                 // class java/lang/OutOfMemoryError
+       118: dup
+       119: invokespecial #48                 // Method java/lang/OutOfMemoryError."<init>":()V
+       122: athrow
+       123: new           #16                 // class java/io/IOException
+       126: dup
+       127: aload         6
+       129: invokestatic  #49                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       132: invokedynamic #52,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       137: invokespecial #43                 // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+       140: athrow
+       141: aload         5
+       143: areturn
+
+  private static native int[] decode(long, byte[], int, int, int[], boolean);
+
+  public static int[] getInfo(byte[], int, int);
+    Code:
+         0: iconst_2
+         1: newarray       int
+         3: astore_3
+         4: aload_0
+         5: iload_1
+         6: iload_2
+         7: aload_3
+         8: invokestatic  #39                 // Method getInfo:([BII[I)I
+        11: istore        4
+        13: iload         4
+        15: ifne          28
+        18: new           #16                 // class java/io/IOException
+        21: dup
+        22: ldc           #4                  // String Invalid WebP data
+        24: invokespecial #43                 // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+        27: athrow
+        28: aload_3
+        29: areturn
+
+  private static native int getInfo(byte[], int, int, int[]);
+
+  public static byte[] encodeRGBA(com.luciad.imageio.webp.WebPEncoderOptions, byte[], int, int, int);
+    Code:
+         0: aload_0
+         1: getfield      #31                 // Field com/luciad/imageio/webp/WebPEncoderOptions.fPointer:J
+         4: aload_1
+         5: iload_2
+         6: iload_3
+         7: iload         4
+         9: invokestatic  #38                 // Method encodeRGBA:(J[BIII)[B
+        12: areturn
+
+  private static native byte[] encodeRGBA(long, byte[], int, int, int);
+
+  public static byte[] encodeRGB(com.luciad.imageio.webp.WebPEncoderOptions, byte[], int, int, int);
+    Code:
+         0: aload_0
+         1: getfield      #31                 // Field com/luciad/imageio/webp/WebPEncoderOptions.fPointer:J
+         4: aload_1
+         5: iload_2
+         6: iload_3
+         7: iload         4
+         9: invokestatic  #37                 // Method encodeRGB:(J[BIII)[B
+        12: areturn
+
+  private static native byte[] encodeRGB(long, byte[], int, int, int);
+
+  static {};
+    Code:
+         0: iconst_0
+         1: putstatic     #28                 // Field NATIVE_LIBRARY_LOADED:Z
+         4: invokestatic  #40                 // Method loadNativeLibrary:()V
+         7: new           #14                 // class com/luciad/imageio/webp/WebPImageReaderSpi
+        10: dup
+        11: invokespecial #41                 // Method com/luciad/imageio/webp/WebPImageReaderSpi."<init>":()V
+        14: putstatic     #26                 // Field IMAGE_READER:Lcom/luciad/imageio/webp/WebPImageReaderSpi;
+        17: new           #15                 // class com/luciad/imageio/webp/WebPImageWriterSpi
+        20: dup
+        21: invokespecial #42                 // Method com/luciad/imageio/webp/WebPImageWriterSpi."<init>":()V
+        24: putstatic     #27                 // Field IMAGE_WRITER:Lcom/luciad/imageio/webp/WebPImageWriterSpi;
+        27: return
+}

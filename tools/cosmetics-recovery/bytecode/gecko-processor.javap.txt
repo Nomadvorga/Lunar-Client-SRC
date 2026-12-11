@@ -1,0 +1,753 @@
+public class software.bernie.geckolib3.core.processor.AnimationProcessor<T extends software.bernie.geckolib3.core.IAnimatable> {
+  public boolean reloadAnimations;
+
+  private java.util.List<software.bernie.geckolib3.core.processor.IBone> modelRendererList;
+
+  private double lastTickValue;
+
+  private java.util.Set<java.lang.Integer> animatedEntities;
+
+  private final software.bernie.geckolib3.core.IAnimatableModel animatedModel;
+
+  public software.bernie.geckolib3.core.processor.AnimationProcessor(software.bernie.geckolib3.core.IAnimatableModel);
+    Code:
+         0: aload_0
+         1: invokespecial #81                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iconst_0
+         6: putfield      #60                 // Field reloadAnimations:Z
+         9: aload_0
+        10: new           #13                 // class java/util/ArrayList
+        13: dup
+        14: invokespecial #86                 // Method java/util/ArrayList."<init>":()V
+        17: putfield      #59                 // Field modelRendererList:Ljava/util/List;
+        20: aload_0
+        21: ldc2_w        #39                 // double -1.0d
+        24: putfield      #58                 // Field lastTickValue:D
+        27: aload_0
+        28: new           #16                 // class java/util/HashSet
+        31: dup
+        32: invokespecial #94                 // Method java/util/HashSet."<init>":()V
+        35: putfield      #56                 // Field animatedEntities:Ljava/util/Set;
+        38: aload_0
+        39: aload_1
+        40: putfield      #57                 // Field animatedModel:Lsoftware/bernie/geckolib3/core/IAnimatableModel;
+        43: return
+
+  public void tickAnimation(software.bernie.geckolib3.core.IAnimatable, java.lang.Integer, double, software.bernie.geckolib3.core.event.predicate.AnimationEvent, com.eliotlash.molang.ast.Evaluator, com.eliotlash.molang.variables.ExecutionContext, boolean);
+    Code:
+         0: dload_3
+         1: aload_0
+         2: getfield      #58                 // Field lastTickValue:D
+         5: dcmpl
+         6: ifeq          21
+         9: aload_0
+        10: getfield      #56                 // Field animatedEntities:Ljava/util/Set;
+        13: invokeinterface #125,  1          // InterfaceMethod java/util/Set.clear:()V
+        18: goto          35
+        21: aload_0
+        22: getfield      #56                 // Field animatedEntities:Ljava/util/Set;
+        25: aload_2
+        26: invokeinterface #126,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        31: ifeq          35
+        34: return
+        35: aload_0
+        36: dload_3
+        37: putfield      #58                 // Field lastTickValue:D
+        40: aload_0
+        41: getfield      #56                 // Field animatedEntities:Ljava/util/Set;
+        44: aload_2
+        45: invokeinterface #124,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        50: pop
+        51: aload_1
+        52: invokeinterface #130,  1          // InterfaceMethod software/bernie/geckolib3/core/IAnimatable.getFactory:()Lsoftware/bernie/geckolib3/core/manager/AnimationFactory;
+        57: aload_2
+        58: invokevirtual #106                // Method software/bernie/geckolib3/core/manager/AnimationFactory.getOrCreateAnimationData:(Ljava/lang/Integer;)Lsoftware/bernie/geckolib3/core/manager/AnimationData;
+        61: astore        9
+        63: aload_0
+        64: invokevirtual #107                // Method createNewDirtyTracker:()Ljava/util/HashMap;
+        67: astore        10
+        69: aload_0
+        70: aload         9
+        72: invokevirtual #104                // Method software/bernie/geckolib3/core/manager/AnimationData.getBoneSnapshotCollection:()Ljava/util/HashMap;
+        75: invokevirtual #109                // Method updateBoneSnapshots:(Ljava/util/HashMap;)V
+        78: aload         9
+        80: invokevirtual #104                // Method software/bernie/geckolib3/core/manager/AnimationData.getBoneSnapshotCollection:()Ljava/util/HashMap;
+        83: astore        11
+        85: aload         9
+        87: invokevirtual #103                // Method software/bernie/geckolib3/core/manager/AnimationData.getAnimationControllers:()Ljava/util/Map;
+        90: invokeinterface #121,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        95: invokeinterface #114,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+       100: astore        12
+       102: aload         12
+       104: invokeinterface #115,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       109: ifeq          855
+       112: aload         12
+       114: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       119: checkcast     #27                 // class software/bernie/geckolib3/core/controller/AnimationController
+       122: astore        13
+       124: aload_0
+       125: getfield      #60                 // Field reloadAnimations:Z
+       128: ifeq          144
+       131: aload         13
+       133: invokevirtual #99                 // Method software/bernie/geckolib3/core/controller/AnimationController.markNeedsReload:()V
+       136: aload         13
+       138: invokevirtual #98                 // Method software/bernie/geckolib3/core/controller/AnimationController.getBoneAnimationQueues:()Ljava/util/HashMap;
+       141: invokevirtual #88                 // Method java/util/HashMap.clear:()V
+       144: aload         13
+       146: aload         9
+       148: getfield      #55                 // Field software/bernie/geckolib3/core/manager/AnimationData.isFirstTick:Z
+       151: putfield      #44                 // Field software/bernie/geckolib3/core/controller/AnimationController.isJustStarting:Z
+       154: aload         5
+       156: aload         13
+       158: invokevirtual #101                // Method software/bernie/geckolib3/core/event/predicate/AnimationEvent.setController:(Lsoftware/bernie/geckolib3/core/controller/AnimationController;)V
+       161: aload         13
+       163: dload_3
+       164: aload         5
+       166: aload_0
+       167: getfield      #59                 // Field modelRendererList:Ljava/util/List;
+       170: aload         11
+       172: aload         6
+       174: aload         7
+       176: iload         8
+       178: invokevirtual #100                // Method software/bernie/geckolib3/core/controller/AnimationController.process:(DLsoftware/bernie/geckolib3/core/event/predicate/AnimationEvent;Ljava/util/List;Ljava/util/HashMap;Lcom/eliotlash/molang/ast/Evaluator;Lcom/eliotlash/molang/variables/ExecutionContext;Z)V
+       181: aload         13
+       183: invokevirtual #98                 // Method software/bernie/geckolib3/core/controller/AnimationController.getBoneAnimationQueues:()Ljava/util/HashMap;
+       186: invokevirtual #93                 // Method java/util/HashMap.values:()Ljava/util/Collection;
+       189: invokeinterface #114,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+       194: astore        14
+       196: aload         14
+       198: invokeinterface #115,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       203: ifeq          852
+       206: aload         14
+       208: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       213: checkcast     #31                 // class software/bernie/geckolib3/core/keyframe/BoneAnimationQueue
+       216: astore        15
+       218: aload         15
+       220: getfield      #45                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimationQueue.bone:Lsoftware/bernie/geckolib3/core/processor/IBone;
+       223: astore        16
+       225: aload         11
+       227: aload         16
+       229: invokeinterface #133,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getName:()Ljava/lang/String;
+       234: invokevirtual #91                 // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       237: checkcast     #24                 // class org/apache/commons/lang3/tuple/Pair
+       240: invokevirtual #96                 // Method org/apache/commons/lang3/tuple/Pair.getRight:()Ljava/lang/Object;
+       243: checkcast     #36                 // class software/bernie/geckolib3/core/snapshot/BoneSnapshot
+       246: astore        17
+       248: aload         16
+       250: invokeinterface #132,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getInitialSnapshot:()Lsoftware/bernie/geckolib3/core/snapshot/BoneSnapshot;
+       255: astore        18
+       257: aload         15
+       259: getfield      #49                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimationQueue.rotationXQueue:Lsoftware/bernie/geckolib3/core/keyframe/AnimationPointQueue;
+       262: invokevirtual #102                // Method software/bernie/geckolib3/core/keyframe/AnimationPointQueue.poll:()Ljava/lang/Object;
+       265: checkcast     #29                 // class software/bernie/geckolib3/core/keyframe/AnimationPoint
+       268: astore        19
+       270: aload         15
+       272: getfield      #50                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimationQueue.rotationYQueue:Lsoftware/bernie/geckolib3/core/keyframe/AnimationPointQueue;
+       275: invokevirtual #102                // Method software/bernie/geckolib3/core/keyframe/AnimationPointQueue.poll:()Ljava/lang/Object;
+       278: checkcast     #29                 // class software/bernie/geckolib3/core/keyframe/AnimationPoint
+       281: astore        20
+       283: aload         15
+       285: getfield      #51                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimationQueue.rotationZQueue:Lsoftware/bernie/geckolib3/core/keyframe/AnimationPointQueue;
+       288: invokevirtual #102                // Method software/bernie/geckolib3/core/keyframe/AnimationPointQueue.poll:()Ljava/lang/Object;
+       291: checkcast     #29                 // class software/bernie/geckolib3/core/keyframe/AnimationPoint
+       294: astore        21
+       296: aload         15
+       298: getfield      #46                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimationQueue.positionXQueue:Lsoftware/bernie/geckolib3/core/keyframe/AnimationPointQueue;
+       301: invokevirtual #102                // Method software/bernie/geckolib3/core/keyframe/AnimationPointQueue.poll:()Ljava/lang/Object;
+       304: checkcast     #29                 // class software/bernie/geckolib3/core/keyframe/AnimationPoint
+       307: astore        22
+       309: aload         15
+       311: getfield      #47                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimationQueue.positionYQueue:Lsoftware/bernie/geckolib3/core/keyframe/AnimationPointQueue;
+       314: invokevirtual #102                // Method software/bernie/geckolib3/core/keyframe/AnimationPointQueue.poll:()Ljava/lang/Object;
+       317: checkcast     #29                 // class software/bernie/geckolib3/core/keyframe/AnimationPoint
+       320: astore        23
+       322: aload         15
+       324: getfield      #48                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimationQueue.positionZQueue:Lsoftware/bernie/geckolib3/core/keyframe/AnimationPointQueue;
+       327: invokevirtual #102                // Method software/bernie/geckolib3/core/keyframe/AnimationPointQueue.poll:()Ljava/lang/Object;
+       330: checkcast     #29                 // class software/bernie/geckolib3/core/keyframe/AnimationPoint
+       333: astore        24
+       335: aload         15
+       337: getfield      #52                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimationQueue.scaleXQueue:Lsoftware/bernie/geckolib3/core/keyframe/AnimationPointQueue;
+       340: invokevirtual #102                // Method software/bernie/geckolib3/core/keyframe/AnimationPointQueue.poll:()Ljava/lang/Object;
+       343: checkcast     #29                 // class software/bernie/geckolib3/core/keyframe/AnimationPoint
+       346: astore        25
+       348: aload         15
+       350: getfield      #53                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimationQueue.scaleYQueue:Lsoftware/bernie/geckolib3/core/keyframe/AnimationPointQueue;
+       353: invokevirtual #102                // Method software/bernie/geckolib3/core/keyframe/AnimationPointQueue.poll:()Ljava/lang/Object;
+       356: checkcast     #29                 // class software/bernie/geckolib3/core/keyframe/AnimationPoint
+       359: astore        26
+       361: aload         15
+       363: getfield      #54                 // Field software/bernie/geckolib3/core/keyframe/BoneAnimationQueue.scaleZQueue:Lsoftware/bernie/geckolib3/core/keyframe/AnimationPointQueue;
+       366: invokevirtual #102                // Method software/bernie/geckolib3/core/keyframe/AnimationPointQueue.poll:()Ljava/lang/Object;
+       369: checkcast     #29                 // class software/bernie/geckolib3/core/keyframe/AnimationPoint
+       372: astore        27
+       374: aload         10
+       376: aload         16
+       378: invokeinterface #133,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getName:()Ljava/lang/String;
+       383: invokevirtual #91                 // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       386: checkcast     #37                 // class software/bernie/geckolib3/core/snapshot/DirtyTracker
+       389: astore        28
+       391: aload         28
+       393: ifnonnull     399
+       396: goto          196
+       399: aload         19
+       401: ifnull        561
+       404: aload         20
+       406: ifnull        561
+       409: aload         21
+       411: ifnull        561
+       414: aload         16
+       416: aload         19
+       418: aload         13
+       420: getfield      #43                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingType:Lsoftware/bernie/geckolib3/core/easing/EasingType;
+       423: aload         13
+       425: getfield      #41                 // Field software/bernie/geckolib3/core/controller/AnimationController.customEasingMethod:Ljava/util/function/Function;
+       428: aload         13
+       430: getfield      #42                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingArgs:Ljava/util/List;
+       433: invokestatic  #113                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(Lsoftware/bernie/geckolib3/core/keyframe/AnimationPoint;Lsoftware/bernie/geckolib3/core/easing/EasingType;Ljava/util/function/Function;Ljava/util/List;)F
+       436: aload         18
+       438: getfield      #70                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueX:F
+       441: fadd
+       442: invokeinterface #147,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setRotationX:(F)V
+       447: aload         16
+       449: aload         20
+       451: aload         13
+       453: getfield      #43                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingType:Lsoftware/bernie/geckolib3/core/easing/EasingType;
+       456: aload         13
+       458: getfield      #41                 // Field software/bernie/geckolib3/core/controller/AnimationController.customEasingMethod:Ljava/util/function/Function;
+       461: aload         13
+       463: getfield      #42                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingArgs:Ljava/util/List;
+       466: invokestatic  #113                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(Lsoftware/bernie/geckolib3/core/keyframe/AnimationPoint;Lsoftware/bernie/geckolib3/core/easing/EasingType;Ljava/util/function/Function;Ljava/util/List;)F
+       469: aload         18
+       471: getfield      #71                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueY:F
+       474: fadd
+       475: invokeinterface #148,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setRotationY:(F)V
+       480: aload         16
+       482: aload         21
+       484: aload         13
+       486: getfield      #43                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingType:Lsoftware/bernie/geckolib3/core/easing/EasingType;
+       489: aload         13
+       491: getfield      #41                 // Field software/bernie/geckolib3/core/controller/AnimationController.customEasingMethod:Ljava/util/function/Function;
+       494: aload         13
+       496: getfield      #42                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingArgs:Ljava/util/List;
+       499: invokestatic  #113                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(Lsoftware/bernie/geckolib3/core/keyframe/AnimationPoint;Lsoftware/bernie/geckolib3/core/easing/EasingType;Ljava/util/function/Function;Ljava/util/List;)F
+       502: aload         18
+       504: getfield      #72                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueZ:F
+       507: fadd
+       508: invokeinterface #149,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setRotationZ:(F)V
+       513: aload         17
+       515: aload         16
+       517: invokeinterface #137,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getRotationX:()F
+       522: putfield      #70                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueX:F
+       525: aload         17
+       527: aload         16
+       529: invokeinterface #138,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getRotationY:()F
+       534: putfield      #71                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueY:F
+       537: aload         17
+       539: aload         16
+       541: invokeinterface #139,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getRotationZ:()F
+       546: putfield      #72                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueZ:F
+       549: aload         17
+       551: iconst_1
+       552: putfield      #62                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.isCurrentlyRunningRotationAnimation:Z
+       555: aload         28
+       557: iconst_1
+       558: putfield      #77                 // Field software/bernie/geckolib3/core/snapshot/DirtyTracker.hasRotationChanged:Z
+       561: aload         22
+       563: ifnull        705
+       566: aload         23
+       568: ifnull        705
+       571: aload         24
+       573: ifnull        705
+       576: aload         16
+       578: aload         22
+       580: aload         13
+       582: getfield      #43                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingType:Lsoftware/bernie/geckolib3/core/easing/EasingType;
+       585: aload         13
+       587: getfield      #41                 // Field software/bernie/geckolib3/core/controller/AnimationController.customEasingMethod:Ljava/util/function/Function;
+       590: aload         13
+       592: getfield      #42                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingArgs:Ljava/util/List;
+       595: invokestatic  #113                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(Lsoftware/bernie/geckolib3/core/keyframe/AnimationPoint;Lsoftware/bernie/geckolib3/core/easing/EasingType;Ljava/util/function/Function;Ljava/util/List;)F
+       598: invokeinterface #144,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setPositionX:(F)V
+       603: aload         16
+       605: aload         23
+       607: aload         13
+       609: getfield      #43                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingType:Lsoftware/bernie/geckolib3/core/easing/EasingType;
+       612: aload         13
+       614: getfield      #41                 // Field software/bernie/geckolib3/core/controller/AnimationController.customEasingMethod:Ljava/util/function/Function;
+       617: aload         13
+       619: getfield      #42                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingArgs:Ljava/util/List;
+       622: invokestatic  #113                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(Lsoftware/bernie/geckolib3/core/keyframe/AnimationPoint;Lsoftware/bernie/geckolib3/core/easing/EasingType;Ljava/util/function/Function;Ljava/util/List;)F
+       625: invokeinterface #145,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setPositionY:(F)V
+       630: aload         16
+       632: aload         24
+       634: aload         13
+       636: getfield      #43                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingType:Lsoftware/bernie/geckolib3/core/easing/EasingType;
+       639: aload         13
+       641: getfield      #41                 // Field software/bernie/geckolib3/core/controller/AnimationController.customEasingMethod:Ljava/util/function/Function;
+       644: aload         13
+       646: getfield      #42                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingArgs:Ljava/util/List;
+       649: invokestatic  #113                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(Lsoftware/bernie/geckolib3/core/keyframe/AnimationPoint;Lsoftware/bernie/geckolib3/core/easing/EasingType;Ljava/util/function/Function;Ljava/util/List;)F
+       652: invokeinterface #146,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setPositionZ:(F)V
+       657: aload         17
+       659: aload         16
+       661: invokeinterface #134,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getPositionX:()F
+       666: putfield      #67                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetX:F
+       669: aload         17
+       671: aload         16
+       673: invokeinterface #135,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getPositionY:()F
+       678: putfield      #68                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetY:F
+       681: aload         17
+       683: aload         16
+       685: invokeinterface #136,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getPositionZ:()F
+       690: putfield      #69                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetZ:F
+       693: aload         17
+       695: iconst_1
+       696: putfield      #61                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.isCurrentlyRunningPositionAnimation:Z
+       699: aload         28
+       701: iconst_1
+       702: putfield      #76                 // Field software/bernie/geckolib3/core/snapshot/DirtyTracker.hasPositionChanged:Z
+       705: aload         25
+       707: ifnull        849
+       710: aload         26
+       712: ifnull        849
+       715: aload         27
+       717: ifnull        849
+       720: aload         16
+       722: aload         25
+       724: aload         13
+       726: getfield      #43                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingType:Lsoftware/bernie/geckolib3/core/easing/EasingType;
+       729: aload         13
+       731: getfield      #41                 // Field software/bernie/geckolib3/core/controller/AnimationController.customEasingMethod:Ljava/util/function/Function;
+       734: aload         13
+       736: getfield      #42                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingArgs:Ljava/util/List;
+       739: invokestatic  #113                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(Lsoftware/bernie/geckolib3/core/keyframe/AnimationPoint;Lsoftware/bernie/geckolib3/core/easing/EasingType;Ljava/util/function/Function;Ljava/util/List;)F
+       742: invokeinterface #150,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setScaleX:(F)V
+       747: aload         16
+       749: aload         26
+       751: aload         13
+       753: getfield      #43                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingType:Lsoftware/bernie/geckolib3/core/easing/EasingType;
+       756: aload         13
+       758: getfield      #41                 // Field software/bernie/geckolib3/core/controller/AnimationController.customEasingMethod:Ljava/util/function/Function;
+       761: aload         13
+       763: getfield      #42                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingArgs:Ljava/util/List;
+       766: invokestatic  #113                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(Lsoftware/bernie/geckolib3/core/keyframe/AnimationPoint;Lsoftware/bernie/geckolib3/core/easing/EasingType;Ljava/util/function/Function;Ljava/util/List;)F
+       769: invokeinterface #151,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setScaleY:(F)V
+       774: aload         16
+       776: aload         27
+       778: aload         13
+       780: getfield      #43                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingType:Lsoftware/bernie/geckolib3/core/easing/EasingType;
+       783: aload         13
+       785: getfield      #41                 // Field software/bernie/geckolib3/core/controller/AnimationController.customEasingMethod:Ljava/util/function/Function;
+       788: aload         13
+       790: getfield      #42                 // Field software/bernie/geckolib3/core/controller/AnimationController.easingArgs:Ljava/util/List;
+       793: invokestatic  #113                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(Lsoftware/bernie/geckolib3/core/keyframe/AnimationPoint;Lsoftware/bernie/geckolib3/core/easing/EasingType;Ljava/util/function/Function;Ljava/util/List;)F
+       796: invokeinterface #152,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setScaleZ:(F)V
+       801: aload         17
+       803: aload         16
+       805: invokeinterface #140,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getScaleX:()F
+       810: putfield      #73                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueX:F
+       813: aload         17
+       815: aload         16
+       817: invokeinterface #141,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getScaleY:()F
+       822: putfield      #74                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueY:F
+       825: aload         17
+       827: aload         16
+       829: invokeinterface #142,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getScaleZ:()F
+       834: putfield      #75                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueZ:F
+       837: aload         17
+       839: iconst_1
+       840: putfield      #63                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.isCurrentlyRunningScaleAnimation:Z
+       843: aload         28
+       845: iconst_1
+       846: putfield      #78                 // Field software/bernie/geckolib3/core/snapshot/DirtyTracker.hasScaleChanged:Z
+       849: goto          196
+       852: goto          102
+       855: aload_0
+       856: iconst_0
+       857: putfield      #60                 // Field reloadAnimations:Z
+       860: aload         9
+       862: invokevirtual #105                // Method software/bernie/geckolib3/core/manager/AnimationData.getResetSpeed:()D
+       865: dstore        12
+       867: aload         10
+       869: invokevirtual #90                 // Method java/util/HashMap.entrySet:()Ljava/util/Set;
+       872: invokeinterface #127,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       877: astore        14
+       879: aload         14
+       881: invokeinterface #115,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       886: ifeq          1499
+       889: aload         14
+       891: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       896: checkcast     #20                 // class java/util/Map$Entry
+       899: astore        15
+       901: aload         15
+       903: invokeinterface #123,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       908: checkcast     #37                 // class software/bernie/geckolib3/core/snapshot/DirtyTracker
+       911: getfield      #79                 // Field software/bernie/geckolib3/core/snapshot/DirtyTracker.model:Lsoftware/bernie/geckolib3/core/processor/IBone;
+       914: astore        16
+       916: aload         16
+       918: invokeinterface #132,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getInitialSnapshot:()Lsoftware/bernie/geckolib3/core/snapshot/BoneSnapshot;
+       923: astore        17
+       925: aload         11
+       927: aload         15
+       929: invokeinterface #122,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       934: invokevirtual #91                 // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       937: checkcast     #24                 // class org/apache/commons/lang3/tuple/Pair
+       940: invokevirtual #96                 // Method org/apache/commons/lang3/tuple/Pair.getRight:()Ljava/lang/Object;
+       943: checkcast     #36                 // class software/bernie/geckolib3/core/snapshot/BoneSnapshot
+       946: astore        18
+       948: aload         18
+       950: ifnonnull     989
+       953: iload         8
+       955: ifeq          879
+       958: new           #7                  // class java/lang/RuntimeException
+       961: dup
+       962: aload         15
+       964: invokeinterface #123,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       969: checkcast     #37                 // class software/bernie/geckolib3/core/snapshot/DirtyTracker
+       972: getfield      #79                 // Field software/bernie/geckolib3/core/snapshot/DirtyTracker.model:Lsoftware/bernie/geckolib3/core/processor/IBone;
+       975: invokeinterface #133,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getName:()Ljava/lang/String;
+       980: invokedynamic #153,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       985: invokespecial #82                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;)V
+       988: athrow
+       989: aload         15
+       991: invokeinterface #123,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       996: checkcast     #37                 // class software/bernie/geckolib3/core/snapshot/DirtyTracker
+       999: getfield      #77                 // Field software/bernie/geckolib3/core/snapshot/DirtyTracker.hasRotationChanged:Z
+      1002: ifne          1158
+      1005: aload         18
+      1007: getfield      #62                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.isCurrentlyRunningRotationAnimation:Z
+      1010: ifeq          1026
+      1013: aload         18
+      1015: dload_3
+      1016: d2f
+      1017: putfield      #65                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.mostRecentResetRotationTick:F
+      1020: aload         18
+      1022: iconst_0
+      1023: putfield      #62                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.isCurrentlyRunningRotationAnimation:Z
+      1026: dload_3
+      1027: aload         18
+      1029: getfield      #65                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.mostRecentResetRotationTick:F
+      1032: f2d
+      1033: dsub
+      1034: dload         12
+      1036: ddiv
+      1037: dconst_1
+      1038: invokestatic  #80                 // Method java/lang/Math.min:(DD)D
+      1041: dstore        19
+      1043: aload         16
+      1045: dload         19
+      1047: aload         18
+      1049: getfield      #70                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueX:F
+      1052: f2d
+      1053: aload         17
+      1055: getfield      #70                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueX:F
+      1058: f2d
+      1059: invokestatic  #112                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(DDD)F
+      1062: invokeinterface #147,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setRotationX:(F)V
+      1067: aload         16
+      1069: dload         19
+      1071: aload         18
+      1073: getfield      #71                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueY:F
+      1076: f2d
+      1077: aload         17
+      1079: getfield      #71                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueY:F
+      1082: f2d
+      1083: invokestatic  #112                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(DDD)F
+      1086: invokeinterface #148,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setRotationY:(F)V
+      1091: aload         16
+      1093: dload         19
+      1095: aload         18
+      1097: getfield      #72                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueZ:F
+      1100: f2d
+      1101: aload         17
+      1103: getfield      #72                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueZ:F
+      1106: f2d
+      1107: invokestatic  #112                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(DDD)F
+      1110: invokeinterface #149,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setRotationZ:(F)V
+      1115: dload         19
+      1117: dconst_1
+      1118: dcmpl
+      1119: iflt          1158
+      1122: aload         18
+      1124: aload         16
+      1126: invokeinterface #137,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getRotationX:()F
+      1131: putfield      #70                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueX:F
+      1134: aload         18
+      1136: aload         16
+      1138: invokeinterface #138,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getRotationY:()F
+      1143: putfield      #71                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueY:F
+      1146: aload         18
+      1148: aload         16
+      1150: invokeinterface #139,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getRotationZ:()F
+      1155: putfield      #72                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.rotationValueZ:F
+      1158: aload         15
+      1160: invokeinterface #123,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      1165: checkcast     #37                 // class software/bernie/geckolib3/core/snapshot/DirtyTracker
+      1168: getfield      #76                 // Field software/bernie/geckolib3/core/snapshot/DirtyTracker.hasPositionChanged:Z
+      1171: ifne          1327
+      1174: aload         18
+      1176: getfield      #61                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.isCurrentlyRunningPositionAnimation:Z
+      1179: ifeq          1195
+      1182: aload         18
+      1184: dload_3
+      1185: d2f
+      1186: putfield      #64                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.mostRecentResetPositionTick:F
+      1189: aload         18
+      1191: iconst_0
+      1192: putfield      #61                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.isCurrentlyRunningPositionAnimation:Z
+      1195: dload_3
+      1196: aload         18
+      1198: getfield      #64                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.mostRecentResetPositionTick:F
+      1201: f2d
+      1202: dsub
+      1203: dload         12
+      1205: ddiv
+      1206: dconst_1
+      1207: invokestatic  #80                 // Method java/lang/Math.min:(DD)D
+      1210: dstore        19
+      1212: aload         16
+      1214: dload         19
+      1216: aload         18
+      1218: getfield      #67                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetX:F
+      1221: f2d
+      1222: aload         17
+      1224: getfield      #67                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetX:F
+      1227: f2d
+      1228: invokestatic  #112                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(DDD)F
+      1231: invokeinterface #144,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setPositionX:(F)V
+      1236: aload         16
+      1238: dload         19
+      1240: aload         18
+      1242: getfield      #68                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetY:F
+      1245: f2d
+      1246: aload         17
+      1248: getfield      #68                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetY:F
+      1251: f2d
+      1252: invokestatic  #112                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(DDD)F
+      1255: invokeinterface #145,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setPositionY:(F)V
+      1260: aload         16
+      1262: dload         19
+      1264: aload         18
+      1266: getfield      #69                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetZ:F
+      1269: f2d
+      1270: aload         17
+      1272: getfield      #69                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetZ:F
+      1275: f2d
+      1276: invokestatic  #112                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(DDD)F
+      1279: invokeinterface #146,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setPositionZ:(F)V
+      1284: dload         19
+      1286: dconst_1
+      1287: dcmpl
+      1288: iflt          1327
+      1291: aload         18
+      1293: aload         16
+      1295: invokeinterface #134,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getPositionX:()F
+      1300: putfield      #67                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetX:F
+      1303: aload         18
+      1305: aload         16
+      1307: invokeinterface #135,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getPositionY:()F
+      1312: putfield      #68                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetY:F
+      1315: aload         18
+      1317: aload         16
+      1319: invokeinterface #136,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getPositionZ:()F
+      1324: putfield      #69                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.positionOffsetZ:F
+      1327: aload         15
+      1329: invokeinterface #123,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      1334: checkcast     #37                 // class software/bernie/geckolib3/core/snapshot/DirtyTracker
+      1337: getfield      #78                 // Field software/bernie/geckolib3/core/snapshot/DirtyTracker.hasScaleChanged:Z
+      1340: ifne          1496
+      1343: aload         18
+      1345: getfield      #63                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.isCurrentlyRunningScaleAnimation:Z
+      1348: ifeq          1364
+      1351: aload         18
+      1353: dload_3
+      1354: d2f
+      1355: putfield      #66                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.mostRecentResetScaleTick:F
+      1358: aload         18
+      1360: iconst_0
+      1361: putfield      #63                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.isCurrentlyRunningScaleAnimation:Z
+      1364: dload_3
+      1365: aload         18
+      1367: getfield      #66                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.mostRecentResetScaleTick:F
+      1370: f2d
+      1371: dsub
+      1372: dload         12
+      1374: ddiv
+      1375: dconst_1
+      1376: invokestatic  #80                 // Method java/lang/Math.min:(DD)D
+      1379: dstore        19
+      1381: aload         16
+      1383: dload         19
+      1385: aload         18
+      1387: getfield      #73                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueX:F
+      1390: f2d
+      1391: aload         17
+      1393: getfield      #73                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueX:F
+      1396: f2d
+      1397: invokestatic  #112                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(DDD)F
+      1400: invokeinterface #150,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setScaleX:(F)V
+      1405: aload         16
+      1407: dload         19
+      1409: aload         18
+      1411: getfield      #74                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueY:F
+      1414: f2d
+      1415: aload         17
+      1417: getfield      #74                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueY:F
+      1420: f2d
+      1421: invokestatic  #112                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(DDD)F
+      1424: invokeinterface #151,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setScaleY:(F)V
+      1429: aload         16
+      1431: dload         19
+      1433: aload         18
+      1435: getfield      #75                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueZ:F
+      1438: f2d
+      1439: aload         17
+      1441: getfield      #75                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueZ:F
+      1444: f2d
+      1445: invokestatic  #112                // Method software/bernie/geckolib3/core/util/MathUtil.lerpValues:(DDD)F
+      1448: invokeinterface #152,  2          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.setScaleZ:(F)V
+      1453: dload         19
+      1455: dconst_1
+      1456: dcmpl
+      1457: iflt          1496
+      1460: aload         18
+      1462: aload         16
+      1464: invokeinterface #140,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getScaleX:()F
+      1469: putfield      #73                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueX:F
+      1472: aload         18
+      1474: aload         16
+      1476: invokeinterface #141,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getScaleY:()F
+      1481: putfield      #74                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueY:F
+      1484: aload         18
+      1486: aload         16
+      1488: invokeinterface #142,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getScaleZ:()F
+      1493: putfield      #75                 // Field software/bernie/geckolib3/core/snapshot/BoneSnapshot.scaleValueZ:F
+      1496: goto          879
+      1499: aload         9
+      1501: iconst_0
+      1502: putfield      #55                 // Field software/bernie/geckolib3/core/manager/AnimationData.isFirstTick:Z
+      1505: return
+
+  private java.util.HashMap<java.lang.String, software.bernie.geckolib3.core.snapshot.DirtyTracker> createNewDirtyTracker();
+    Code:
+         0: new           #15                 // class java/util/HashMap
+         3: dup
+         4: invokespecial #87                 // Method java/util/HashMap."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: getfield      #59                 // Field modelRendererList:Ljava/util/List;
+        12: invokeinterface #119,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        17: astore_2
+        18: aload_2
+        19: invokeinterface #115,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        24: ifeq          62
+        27: aload_2
+        28: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        33: checkcast     #35                 // class software/bernie/geckolib3/core/processor/IBone
+        36: astore_3
+        37: aload_1
+        38: aload_3
+        39: invokeinterface #133,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getName:()Ljava/lang/String;
+        44: new           #37                 // class software/bernie/geckolib3/core/snapshot/DirtyTracker
+        47: dup
+        48: iconst_0
+        49: iconst_0
+        50: iconst_0
+        51: aload_3
+        52: invokespecial #111                // Method software/bernie/geckolib3/core/snapshot/DirtyTracker."<init>":(ZZZLsoftware/bernie/geckolib3/core/processor/IBone;)V
+        55: invokevirtual #92                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        58: pop
+        59: goto          18
+        62: aload_1
+        63: areturn
+
+  private void updateBoneSnapshots(java.util.HashMap<java.lang.String, org.apache.commons.lang3.tuple.Pair<software.bernie.geckolib3.core.processor.IBone, software.bernie.geckolib3.core.snapshot.BoneSnapshot>>);
+    Code:
+         0: aload_0
+         1: getfield      #59                 // Field modelRendererList:Ljava/util/List;
+         4: invokeinterface #119,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore_2
+        10: aload_2
+        11: invokeinterface #115,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        16: ifeq          73
+        19: aload_2
+        20: invokeinterface #116,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        25: checkcast     #35                 // class software/bernie/geckolib3/core/processor/IBone
+        28: astore_3
+        29: aload_1
+        30: aload_3
+        31: invokeinterface #133,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getName:()Ljava/lang/String;
+        36: invokevirtual #89                 // Method java/util/HashMap.containsKey:(Ljava/lang/Object;)Z
+        39: ifne          70
+        42: aload_1
+        43: aload_3
+        44: invokeinterface #133,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getName:()Ljava/lang/String;
+        49: aload_3
+        50: new           #36                 // class software/bernie/geckolib3/core/snapshot/BoneSnapshot
+        53: dup
+        54: aload_3
+        55: invokeinterface #132,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getInitialSnapshot:()Lsoftware/bernie/geckolib3/core/snapshot/BoneSnapshot;
+        60: invokespecial #110                // Method software/bernie/geckolib3/core/snapshot/BoneSnapshot."<init>":(Lsoftware/bernie/geckolib3/core/snapshot/BoneSnapshot;)V
+        63: invokestatic  #97                 // Method org/apache/commons/lang3/tuple/Pair.of:(Ljava/lang/Object;Ljava/lang/Object;)Lorg/apache/commons/lang3/tuple/Pair;
+        66: invokevirtual #92                 // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        69: pop
+        70: goto          10
+        73: return
+
+  public software.bernie.geckolib3.core.processor.IBone getBone(java.lang.String);
+    Code:
+         0: aload_0
+         1: getfield      #59                 // Field modelRendererList:Ljava/util/List;
+         4: invokeinterface #120,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+         9: aload_1
+        10: invokedynamic #154,  0            // InvokeDynamic #1:test:(Ljava/lang/String;)Ljava/util/function/Predicate;
+        15: invokeinterface #128,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        20: invokeinterface #129,  1          // InterfaceMethod java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+        25: aconst_null
+        26: invokevirtual #95                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        29: checkcast     #35                 // class software/bernie/geckolib3/core/processor/IBone
+        32: areturn
+
+  public void registerModelRenderer(software.bernie.geckolib3.core.processor.IBone);
+    Code:
+         0: aload_1
+         1: invokeinterface #143,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.saveInitialSnapshot:()V
+         6: aload_0
+         7: getfield      #59                 // Field modelRendererList:Ljava/util/List;
+        10: aload_1
+        11: invokeinterface #117,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        16: pop
+        17: return
+
+  public void clearModelRendererList();
+    Code:
+         0: aload_0
+         1: getfield      #59                 // Field modelRendererList:Ljava/util/List;
+         4: invokeinterface #118,  1          // InterfaceMethod java/util/List.clear:()V
+         9: return
+
+  public java.util.List<software.bernie.geckolib3.core.processor.IBone> getModelRendererList();
+    Code:
+         0: aload_0
+         1: getfield      #59                 // Field modelRendererList:Ljava/util/List;
+         4: areturn
+
+  public void preAnimationSetup(software.bernie.geckolib3.core.IAnimatable, double);
+    Code:
+         0: aload_0
+         1: getfield      #57                 // Field animatedModel:Lsoftware/bernie/geckolib3/core/IAnimatableModel;
+         4: aload_1
+         5: dload_2
+         6: invokeinterface #131,  4          // InterfaceMethod software/bernie/geckolib3/core/IAnimatableModel.setMolangQueries:(Lsoftware/bernie/geckolib3/core/IAnimatable;D)V
+        11: return
+
+  private static boolean lambda$getBone$0(java.lang.String, software.bernie.geckolib3.core.processor.IBone);
+    Code:
+         0: aload_1
+         1: invokeinterface #133,  1          // InterfaceMethod software/bernie/geckolib3/core/processor/IBone.getName:()Ljava/lang/String;
+         6: aload_0
+         7: invokevirtual #83                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        10: ireturn
+}

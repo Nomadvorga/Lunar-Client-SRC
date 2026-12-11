@@ -1,0 +1,40 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/pig_bat_wings/pig_bat_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/pig_bat_wings/pig_bat_wings.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/pig_bat_wings/pig_bat_wings.anim.json",
+  "cosmetic_options": [
+    {
+      "type": "float",
+      "id": "Size",
+      "molang_query": "option.size",
+      "default": 5,
+      "min": 3,
+      "max": 7
+    }
+  ],
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "15",
+        "states": [
+          {
+            "anim": "moving",
+            "plays_when": "q.is_moving || q.is_flying",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "10"
+          },
+          {
+            "anim": "idle",
+            "plays_when": "1",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "10"
+          }
+        ]
+      }
+    ]
+  }
+}

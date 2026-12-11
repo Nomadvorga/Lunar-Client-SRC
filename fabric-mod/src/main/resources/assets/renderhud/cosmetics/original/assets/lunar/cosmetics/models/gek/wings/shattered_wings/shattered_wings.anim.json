@@ -1,0 +1,152 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"main": {
+			"loop": true,
+			"bones": {
+				"left": {
+					"rotation": {
+						"vector": [0, "45 + lunar.lopsided_wave(q.life_time * 180, 20) * 22.5", "lunar.lopsided_wave(q.life_time * 180 + 45, 20) * 6"]
+					}
+				},
+				"back_left": {
+					"rotation": {
+						"vector": [0, "lunar.lopsided_wave(q.life_time * 180 - 45, 20) * 22.5", "lunar.lopsided_wave(q.life_time * 180 - 180 + 22.5, 20) * -12.25"]
+					}
+				}
+			}
+		},
+		"idle": {
+			"loop": true,
+			"bones": {
+				"left": {
+					"rotation": {
+						"vector": [0, "45 + lunar.lopsided_wave(q.life_time * 180, 20) * 22.5", "lunar.lopsided_wave(q.life_time * 180 + 45, 20) * 6"]
+					}
+				},
+				"back_left": {
+					"rotation": {
+						"vector": [0, "lunar.lopsided_wave(q.life_time * 180 - 45, 20) * 22.5", "lunar.lopsided_wave(q.life_time * 180 - 180 + 22.5, 20) * -12.25"]
+					}
+				},
+				"right": {
+					"rotation": {
+						"vector": [0, "-45 - lunar.lopsided_wave(q.life_time * 180, 20) * 22.5", "-lunar.lopsided_wave(q.life_time * 180 + 45, 20) * 6"]
+					}
+				},
+				"back_right": {
+					"rotation": {
+						"vector": [0, "-lunar.lopsided_wave(q.life_time * 180 - 45, 20) * 22.5", "-lunar.lopsided_wave(q.life_time * 180 - 180 + 22.5, 20) * -12.25"]
+					}
+				}
+			}
+		},
+		"float": {
+			"loop": true,
+			"bones": {
+				"shard1": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180 - 45)", "math.cos(q.life_time * 90 - 45)", "1 + math.cos(q.life_time * 90 - 45)"]
+					}
+				},
+				"shard2": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180)", "-1 - math.cos(q.life_time * 90)", "1 - math.cos(q.life_time * 90)"]
+					}
+				},
+				"shard3": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180 + 22.5)", "math.cos(q.life_time * 90 + 22.5)", "1 - math.cos(q.life_time * 90 + 22.5)"]
+					}
+				},
+				"shard4": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180 + 45)", "math.cos(q.life_time * 90 + 45)", "-math.cos(q.life_time * 90 + 45)"]
+					}
+				},
+				"shard5": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180 - 22.5)", "math.cos(q.life_time * 90 - 22.5)", "1 - math.cos(q.life_time * 90 - 22.5)"]
+					}
+				},
+				"shard6": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180 - 45 - 22.5)", "math.cos(q.life_time * 90 - 45 - 22.5)", "1 - math.cos(q.life_time * 90 - 45 - 22.5)"]
+					}
+				},
+				"shard7": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180 + 45)", "math.cos(q.life_time * 90 + 45)", "-math.cos(q.life_time * 90 + 45)"]
+					}
+				},
+				"shard8": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180 - 45)", "math.cos(q.life_time * 90 - 45)", "1 + math.cos(q.life_time * 90 - 45)"]
+					}
+				},
+				"shard9": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180)", "-1 - math.cos(q.life_time * 90)", "1 - math.cos(q.life_time * 90)"]
+					}
+				},
+				"shard10": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180 + 22.5)", "math.cos(q.life_time * 90 + 22.5)", "1 - math.cos(q.life_time * 90 + 22.5)"]
+					}
+				},
+				"shard11": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180 - 22.5)", "math.cos(q.life_time * 90 - 22.5)", "1 - math.cos(q.life_time * 90 - 22.5)"]
+					}
+				},
+				"shard12": {
+					"position": {
+						"vector": ["-0.5 + math.sin(q.life_time * 180 - 45 - 22.5)", "math.cos(q.life_time * 90 - 45 - 22.5)", "1 - math.cos(q.life_time * 90 - 45 - 22.5)"]
+					}
+				}
+			}
+		},
+		"moving": {
+			"loop": true,
+			"bones": {
+				"left": {
+					"rotation": {
+						"vector": [
+							"lunar.lopsided_wave(  q.life_time * 360  + c.distance_moved * 45, 20) * 12",
+							"45 + lunar.lopsided_wave(  q.life_time * 360  + c.distance_moved * 45, 20) * 22.5",
+							"lunar.lopsided_wave(  q.life_time * 360 + 45  + c.distance_moved * 45, 20) * 6"
+						]
+					}
+				},
+				"back_left": {
+					"rotation": {
+						"vector": [
+							0,
+							"lunar.lopsided_wave(  q.life_time * 360 - 45  + c.distance_moved * 45, 20) * 30",
+							"lunar.lopsided_wave(  q.life_time * 360 - 360 + 22.5  + c.distance_moved * 45, 20) * -12.25"
+						]
+					}
+				},
+				"right": {
+					"rotation": {
+						"vector": [
+							"lunar.lopsided_wave(  q.life_time * 360  + c.distance_moved * 45, 20) * 12",
+							"-45 - lunar.lopsided_wave(  q.life_time * 360  + c.distance_moved * 45, 20) * 22.5",
+							"-lunar.lopsided_wave(  q.life_time * 360 + 45  + c.distance_moved * 45, 20) * 6"
+						]
+					}
+				},
+				"back_right": {
+					"rotation": {
+						"vector": [
+							0,
+							"-lunar.lopsided_wave(  q.life_time * 360 - 45  + c.distance_moved * 45, 20) * 30",
+							"-lunar.lopsided_wave(  q.life_time * 360 - 360 + 22.5  + c.distance_moved * 45, 20) * -12.25"
+						]
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

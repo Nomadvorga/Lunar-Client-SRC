@@ -1,0 +1,26 @@
+{
+  "type": "hat",
+  "attached_bone": "HEAD",
+  "model": "lunar:cosmetics/models/gek/hats/styngrred/styngrred.geo.json",
+  "texture": "lunar:cosmetics/models/gek/hats/styngrred/styngrred.webp",
+  "animation": "lunar:cosmetics/models/gek/hats/styngrred/styngrred.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "8",
+        "states": [
+          {
+            "anim": "listening",
+            "plays_when": "q.is_radio_playing"
+          },
+          {
+            "anim": "idle",
+            "plays_when": "1"
+          }
+        ]
+      }
+    ]
+  }
+}

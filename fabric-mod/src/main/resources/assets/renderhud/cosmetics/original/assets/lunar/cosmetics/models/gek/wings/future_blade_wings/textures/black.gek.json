@@ -1,0 +1,58 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/future_blade_wings/future_blade_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/future_blade_wings/textures/black.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/future_blade_wings/future_blade_wings.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "molang_controller",
+        "default_transition_ticks": "0",
+        "states": [
+          {
+            "anim": "molang",
+            "plays_when": "1"
+          }
+        ]
+      },
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "15",
+        "states": [
+          {
+            "anim": "fold",
+            "plays_when": "v.state == 3",
+            "transition_easing": "easeInOutBack"
+          },
+          {
+            "anim": "moving",
+            "plays_when": "v.state == 2",
+            "transition_easing": "easeInOutBack"
+          },
+          {
+            "anim": "unfold",
+            "plays_when": "v.state == 1",
+            "transition_easing": "easeInOutBack"
+          },
+          {
+            "anim": "main",
+            "plays_when": "1",
+            "transition_easing": "easeInOutBack"
+          }
+        ]
+      },
+      {
+        "name": "dots_controller",
+        "default_transition_ticks": "0",
+        "states": [
+          {
+            "anim": "dots",
+            "plays_when": "1"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -80,6 +80,10 @@ public final class LegacyHudModules {
     public static MomentumModule momentum() { return MOMENTUM; }
     static ClockModule clock() { return CLOCK; }
     static MemoryModule memory() { return MEMORY; }
+    static DayCounterModule day() { return DAYS; }
+    static PlaytimeModule playtime() { return PLAYTIME; }
+    static CpsModule cps() { return CPS; }
+    static ServerAddressModule serverAddress() { return SERVER; }
 
     static void install() {
         if (installed) return;
@@ -242,7 +246,7 @@ public final class LegacyHudModules {
         String host = ServerAddress.parse(server.address).getAddress().toLowerCase(Locale.ROOT);
         return host.equals("hypixel.net") || host.endsWith(".hypixel.net");
     }
-    private static ServerAddressModule.ServerProvider server(MinecraftClient client) {
+    static ServerAddressModule.ServerProvider server(MinecraftClient client) {
         return new ServerAddressModule.ServerProvider() {
             public ServerAddressModule.ServerData currentServer() {
                 var value = client.getCurrentServerEntry(); if (value == null) return null;

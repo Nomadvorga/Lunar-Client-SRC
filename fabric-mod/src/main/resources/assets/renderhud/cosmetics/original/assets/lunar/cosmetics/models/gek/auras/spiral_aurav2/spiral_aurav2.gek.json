@@ -1,0 +1,43 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/auras/spiral_aurav2/spiral_aurav2.geo.json",
+  "texture": "lunar:cosmetics/models/gek/auras/spiral_aurav2/spiral_aurav2.webp",
+  "animation": "lunar:cosmetics/models/gek/auras/spiral_aurav2/spiral_aurav2.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "8",
+        "states": [
+          {
+            "anim": "horizontal",
+            "plays_when": "q.is_swimming || q.is_elytra_flying"
+          },
+          {
+            "anim": "gui",
+            "plays_when": "q.is_in_gui",
+            "transition_easing": "easeInOutSine"
+          },
+          {
+            "anim": "main",
+            "plays_when": "1"
+          }
+        ]
+      }
+    ]
+  },
+  "transformations": [
+    {
+      "transformType": "translate",
+      "values": {
+        "gui": {
+          "x": -0.275,
+          "y": -0.1,
+          "z": 0.0
+        }
+      }
+    }
+  ]
+}

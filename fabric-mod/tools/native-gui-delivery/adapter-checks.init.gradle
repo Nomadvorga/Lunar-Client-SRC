@@ -5,7 +5,10 @@ gradle.projectsEvaluated {
         'RecoveredSettingsSchema': 'dev.renderhud.deobfuscated.settings.RecoveredSettingsSchemaTest',
         'NativeSettingsAdapter': 'dev.renderhud.client.NativeSettingsAdapterTest',
         'GlobalSettings': 'dev.renderhud.menu.LunarGlobalSettingsCheck',
-        'BrowserDelta': 'dev.renderhud.menu.ModBrowserPreferencesDeltaCheck'
+        'BrowserDelta': 'dev.renderhud.menu.ModBrowserPreferencesDeltaCheck',
+        'CosmeticResources': 'dev.renderhud.cosmetics.render.CosmeticResourceCheck',
+        'NativeCosmeticGeometry': 'dev.renderhud.cosmetics.render.NativeCosmeticGeometryCheck',
+        'WebModelElements': 'dev.renderhud.cosmetics.render.WebModelElementCheck'
     ]
     checks.each { label, entry ->
         project.tasks.register('deliveryCheck' + label, JavaExec) {
@@ -17,5 +20,46 @@ gradle.projectsEvaluated {
     }
     project.tasks.register('deliveryAdapterChecks') {
         dependsOn checks.keySet().collect { 'deliveryCheck' + it }
+    }
+    project.tasks.register('deliveryCheckMarkerWheelDrain', JavaExec) {
+        dependsOn project.tasks.named('testClasses'), project.tasks.named('clientClasses')
+        classpath = project.sourceSets.test.runtimeClasspath + project.sourceSets.client.runtimeClasspath
+        mainClass = 'dev.renderhud.menu.NativeMarkerWheelCheck'
+        args project.layout.buildDirectory.file('wheel-drain-offscreen/result.json').get().asFile.absolutePath
+        jvmArgs '-XX:-CreateCoredumpOnCrash'
+    }
+    project.tasks.register('deliveryCheckLocalLocker', JavaExec) {
+        dependsOn project.tasks.named('testClasses'), project.tasks.named('clientClasses')
+        classpath = project.sourceSets.test.runtimeClasspath + project.sourceSets.client.runtimeClasspath
+        mainClass = 'dev.renderhud.menu.NativeLockerCheck'
+        args project.layout.buildDirectory.file('locker-offscreen-' + UUID.randomUUID() + '/result.json').get().asFile.absolutePath
+        jvmArgs '-XX:-CreateCoredumpOnCrash'
+    }
+    project.tasks.register('deliveryCheckCosmeticCatalog', JavaExec) {
+        dependsOn project.tasks.named('testClasses')
+        classpath = project.sourceSets.test.runtimeClasspath
+        mainClass = 'dev.renderhud.cosmetics.catalog.CosmeticCatalogCheck'
+    }
+    project.tasks.register('deliveryCheckNativeImageSource', JavaExec) {
+        dependsOn project.tasks.named('testClasses'), project.tasks.named('clientClasses')
+        classpath = project.sourceSets.test.runtimeClasspath + project.sourceSets.client.runtimeClasspath
+        mainClass = 'dev.renderhud.menu.NativeImageSourceCheck'
+        args project.layout.buildDirectory.file('native-image-source-' + UUID.randomUUID() + '/result.json').get().asFile.absolutePath
+        jvmArgs '-XX:-CreateCoredumpOnCrash'
+    }
+    def atlasClasses = project.layout.buildDirectory.dir('classes/java/delivery-cosmetic-atlas')
+    def atlasCompile = project.tasks.register('deliveryCompileCosmeticAtlas', JavaCompile) {
+        dependsOn project.tasks.named('clientClasses')
+        source project.file('tools/cosmetics/CosmeticAtlasCheck.java')
+        classpath = project.sourceSets.client.runtimeClasspath + project.sourceSets.main.output
+        destinationDirectory = atlasClasses
+        options.release = 21
+        options.encoding = 'UTF-8'
+    }
+    project.tasks.register('deliveryCheckCosmeticAtlas', JavaExec) {
+        dependsOn atlasCompile
+        classpath = project.files(atlasClasses) + project.sourceSets.client.runtimeClasspath + project.sourceSets.main.output
+        mainClass = 'dev.renderhud.cosmetics.render.CosmeticAtlasCheck'
+        args project.layout.buildDirectory.file('cosmetic-atlas-' + UUID.randomUUID() + '/result.json').get().asFile.absolutePath
     }
 }

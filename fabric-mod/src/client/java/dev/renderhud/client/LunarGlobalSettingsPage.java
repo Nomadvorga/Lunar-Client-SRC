@@ -65,6 +65,24 @@ public final class LunarGlobalSettingsPage implements NativeModuleSettings.Page 
         owner().bindings.put(id, new Binding(Objects.requireNonNull(read), Objects.requireNonNull(applyAndSave)));
     }
 
+    /** The native wardrobe renderer consumes the same persisted values as Locker and SETTINGS. */
+    static void bindCosmeticRuntime(dev.renderhud.cosmetics.render.CosmeticRenderRuntime runtime) {
+        Owner settings = owner();
+        Runnable apply = () -> runtime.settings(new dev.renderhud.cosmetics.cloth.CosmeticRenderPolicy.GlobalSettings(
+                Boolean.TRUE.equals(settings.local.get("renderClothCloaks")),
+                Boolean.TRUE.equals(settings.local.get("showCloakOnElytra")),
+                Boolean.TRUE.equals(settings.local.get("scaleHatWithSkinLayer"))),
+                Boolean.TRUE.equals(settings.local.get("renderCosmeticParticles")),
+                (String) settings.local.get("cosmeticRenderMode"));
+        for (String id : List.of("renderClothCloaks", "showCloakOnElytra", "renderCosmeticParticles", "cosmeticRenderMode")) {
+            settings.bindings.put(id, new Binding(() -> settings.local.get(id), value -> {
+                settings.saveLocal(id, value);
+                apply.run();
+            }));
+        }
+        apply.run();
+    }
+
     @Override public String id() { return category == null ? "global-settings" : "global-settings:" + category; }
     @Override public String title() { return category == null ? "Settings" : switch (category) {
         case "general" -> "General";

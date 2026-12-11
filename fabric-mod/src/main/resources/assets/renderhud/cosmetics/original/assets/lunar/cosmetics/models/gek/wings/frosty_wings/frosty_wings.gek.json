@@ -1,0 +1,42 @@
+{
+  "type": "pet",
+  "attached_bone": "SHOULDER",
+  "model": "lunar:cosmetics/models/gek/wings/frosty_wings/frosty_wings.geo.json",
+  "texture": "lunar:cosmetics/models/gek/wings/frosty_wings/frosty_wings.webp",
+  "animation": "lunar:cosmetics/models/gek/wings/frosty_wings/frosty_wings.anim.json",
+  "state_machine": {
+    "name": "molang",
+    "controllers": [
+      {
+        "name": "main_controller",
+        "default_transition_ticks": "8",
+        "states": [
+          {
+            "anim": "moving",
+            "plays_when": "q.is_moving || q.is_flying",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "10"
+          },
+          {
+            "anim": "idle",
+            "plays_when": "1",
+            "transition_easing": "easeInOutSine",
+            "transition_ticks": "10"
+          }
+        ]
+      }
+    ]
+  },
+  "transformations": [
+    {
+      "transformType": "translate",
+      "values": {
+        "gui": {
+          "x": -0.275,
+          "y": -0.1,
+          "z": 0.0
+        }
+      }
+    }
+  ]
+}

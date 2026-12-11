@@ -33,6 +33,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 import org.joml.Vector4f;
 import org.lwjgl.opengl.GL14;
 
@@ -205,13 +206,14 @@ final class NativeWorldBackend {
         BufferBuilder buffer = Tessellator.getInstance().begin(VertexFormat.DrawMode.LINES, VertexFormats.LINES);
         for (Segment line : segments) {
             Vec3d normal = line.to.subtract(line.from).normalize();
-            for (Vec3d point : new Vec3d[]{line.from, line.to}) buffer.vertex((float) point.x, (float) point.y, (float) point.z)
-                    .color(line.color).normal((float) normal.x, (float) normal.y, (float) normal.z);
+            Vector3f direction = localTransform.transformDirection(new Vector3f((float) normal.x, (float) normal.y, (float) normal.z)).normalize();
+            for (Vec3d point : new Vec3d[]{line.from, line.to}) buffer.vertex(localTransform, (float) point.x, (float) point.y, (float) point.z)
+                    .color(line.color).normal(direction.x, direction.y, direction.z);
         }
-        // Vanilla's callback stack contains the entity/local transform. Global model-view
-        // supplies the camera rotation, as it does for drawWithGlobalProgram's baked vertices.
-        Matrix4f modelView = new Matrix4f(RenderSystem.getModelViewMatrix()).mul(localTransform);
-        shader.initializeUniforms(VertexFormat.DrawMode.LINES, modelView, RenderSystem.getProjectionMatrix(), MinecraftClient.getInstance().getWindow());
+        // rendertype_lines.vsh computes fog_distance(Position, FogShape) BEFORE ModelViewMat.
+        // Bake the local/camera translation into both positions and line directions, as native
+        // vertex consumers do, so nearby chunk lines do not receive fog from absolute world XYZ.
+        shader.initializeUniforms(VertexFormat.DrawMode.LINES, RenderSystem.getModelViewMatrix(), RenderSystem.getProjectionMatrix(), MinecraftClient.getInstance().getWindow());
         shader.bind();
         try { BufferRenderer.draw(buffer.end()); } finally { shader.unbind(); }
     }
